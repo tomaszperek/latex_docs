@@ -1,0 +1,767 @@
+\documentclass[aspectratio=169,11pt,t,envcountsect,professionalfonts]{beamer}
+\usepackage[main=polish,shorthands=off]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\makeatletter
+\def\input@path{{styles/}}
+\makeatother
+
+\usepackage[autostyle]{csquotes}
+\usepackage[
+  backend=bibtex,
+  style=numeric,
+  maxbibnames=3,
+  giveninits=true,
+  doi=false,
+  isbn=false,
+  url=false,
+]{biblatex}
+\addbibresource{refs.bib}
+\renewcommand*{\bibfont}{\footnotesize}
+
+\input{macros}
+
+\graphicspath{{figures/}}
+
+\title[Monotoniczność, ekstrema i wypukłość]{Monotoniczność i ekstrema lokalne funkcji --- warunki dla funkcji różniczkowalnych}
+\subtitle{Funkcje wypukłe i wklęsłe, nierówność Jensena oraz badanie wypukłości za pomocą pochodnej}
+\author{Tomasz Perek}
+\institute{Matematyka zaoczna III rok\\ UKSW}
+\date{2026}
+
+\begin{document}
+
+\begin{frame}[plain,t,noframenumbering]
+  \titlepage
+\end{frame}
+
+% ======================================================================
+\section{Wstęp}
+% ======================================================================
+
+\begin{frame}{Motywacja: od pochodnej do kształtu wykresu}
+  Rachunek różniczkowy przekształca geometryczne pytania o przebieg funkcji $\fun{f}{I}{\R}$ w badanie znaku jej pochodnych:
+  \begin{itemize}
+    \item \textbf{I rząd ($f'$):} przedziały monotoniczności oraz punkty ekstremów lokalnych;
+    \item \textbf{II rząd ($f''$):} wypukłość, wklęsłość (kierunek wygięcia wykresu) oraz punkty przegięcia.
+  \end{itemize}
+
+  \pause
+  \medskip
+  \begin{block}{Główny motyw wykładu}
+    W analizie matematycznej równie ważne jak same twierdzenia jest precyzyjne rozróżnienie między:
+    \begin{enumerate}
+      \item \textbf{warunkiem koniecznym} (zawęża zbiór kandydatów, np. $f'(x_0) = 0$),
+      \item \textbf{warunkiem dostatecznym} (gwarantuje własność, np. $f' > 0$ lub $f'' > 0$),
+      \item \textbf{pełną równoważnością} --- oraz klasycznymi \textbf{kontrprzykładami} ($x^3$, $x^4$, $\abs{x}$, $-\frac{1}{x}$, $\sqrt[3]{x}$).
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Plan prezentacji}
+  \begin{center}
+  \begin{tikzpicture}[
+      box/.style={draw, rounded corners, fill=blue!8, minimum width=2.85cm, minimum height=1.0cm, align=center, font=\footnotesize},
+      arr/.style={-latex, thick}]
+    \node[box] (M) at (0,0) {Monotoniczność\\ i znak $f'$};
+    \node[box] (E) at (3.5,0) {Ekstrema lokalne\\ Fermat, Met. I--III};
+    \node[box] (W) at (7.0,0) {Wypukłość\\ i nierówność Jensena};
+    \node[box] (P) at (10.5,0) {Kryteria $f'$, $f''$\\ i przegięcia};
+    \draw[arr] (M) -- (E);
+    \draw[arr] (E) -- (W);
+    \draw[arr] (W) -- (P);
+  \end{tikzpicture}
+  \end{center}
+
+  \pause
+  \medskip
+  \begin{itemize}
+    \item \textbf{Cz. 2:} definicje monotoniczności, kryteria różniczkowe, kontrprzykłady i nierówności
+    \item \textbf{Cz. 3:} ekstrema lokalne, twierdzenie Fermata, Metody I, II i III, przykłady
+    \item \textbf{Cz. 4:} definicja wypukłości/wklęsłości, ilorazy różnicowe, nierówność Jensena i AM--GM
+    \item \textbf{Cz. 5:} kryteria pierwszej i drugiej pochodnej, własność stycznej, punkty przegięcia
+    \item \textbf{Cz. 6:} tabela zbiorcza i literatura (źródło główne: wykład prof. M. Grochowskiego \cite{grochowski})
+  \end{itemize}
+\end{frame}
+
+% ======================================================================
+\section{Monotoniczność funkcji i warunki różniczkowe}
+% ======================================================================
+
+\begin{frame}{Definicje monotoniczności}
+  \begin{mydef}[Monotoniczność na zbiorze $D \subs \R$]
+    Funkcję $\fun{f}{D}{\R}$ nazywamy na zbiorze $D$:
+    \begin{itemize}
+      \item \textbf{niemalejącą} (słabo rosnącą), gdy $\forall\, x_1, x_2 \in D:\; x_1 < x_2 \implies f(x_1) \mlr f(x_2)$;
+      \item \textbf{ściśle rosnącą}, gdy $\forall\, x_1, x_2 \in D:\; x_1 < x_2 \implies f(x_1) < f(x_2)$;
+      \item \textbf{nierosnącą} / \textbf{ściśle malejącą} --- analogicznie z nierównością $\wlr$ / $>$.
+    \end{itemize}
+  \end{mydef}
+
+  \pause
+  \smallskip
+  \begin{mydef}[Monotoniczność w punkcie $x_0$]
+    Mówimy, że $f$ jest \textbf{rosnąca w punkcie} $x_0 \in \Int D$, gdy istnieje $\delta > 0$ takie, że
+    \begin{equation*}
+      x \in (x_0 - \delta, x_0) \implies f(x) < f(x_0), \qquad x \in (x_0, x_0 + \delta) \implies f(x) > f(x_0).
+    \end{equation*}
+  \end{mydef}
+
+  \pause
+  \smallskip
+  \textbf{Uwaga:} W kryteriach różniczkowych kluczowe jest założenie, że dziedzina $I$ jest \textbf{przedziałem} (zbiorem spójnym).
+\end{frame}
+
+\begin{frame}{Znak pochodnej w punkcie vs na przedziale}
+  {\small \textbf{Narzędzie pomocnicze (bez dowodu):} Twierdzenie Lagrange'a: dla $f$ ciągłej na $[a, b]$ i różniczkowalnej na $(a, b)$ istnieje $c \in (a, b)$ takie, że $f(b) - f(a) = f'(c)(b - a)$.}
+
+  \pause
+  \vspace{2pt}
+  \begin{mylem}[Znak pochodnej w punkcie]
+    Jeśli $f'(x_0) > 0$ (odp. $f'(x_0) < 0$), to $f$ jest rosnąca (odp. malejąca) \textbf{w punkcie} $x_0$.
+  \end{mylem}
+  \vspace{-4pt}
+  {\footnotesize \textbf{Dowód:} Z $\lim_{x \to x_0} \frac{f(x)-f(x_0)}{x-x_0} = f'(x_0) > 0$ wynika, że na pewnym $(x_0-\delta, x_0+\delta) \setminus \{x_0\}$ iloraz różnicowy jest dodatni.}
+
+  \pause
+  \vspace{2pt}
+  \begin{alertblock}{Uwaga! $f'(x_0) > 0$ NIE implikuje monotoniczności na żadnym otoczeniu $x_0$}
+    \small
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+    Dla $f(x) = x + 2x^2 \sin\frac{1}{x}$ ($x \neq 0$) oraz $f(0) = 0$ mamy $f'(0) = 1 > 0$, lecz dla $x \neq 0$:
+    \begin{equation*}
+      f'(x) = 1 + 4x \sin\frac{1}{x} - 2\cos\frac{1}{x},
+    \end{equation*}
+    co w każdym otoczeniu $0$ przyjmuje oba znaki (np. $f'(\frac{1}{2k\pi}) = -1 < 0$).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Kryteria różniczkowe monotoniczności na przedziale}
+  \begin{mythm}[Monotoniczność słaba --- warunek konieczny i dostateczny \cite{grochowski}]
+    \small
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{2pt}%
+    Niech $I \subs \R$ będzie przedziałem, $f$ ciągła na $I$ i różniczkowalna na $\Int I$. Wówczas:
+    \begin{align*}
+      f \text{ niemalejąca na } I &\iff \forall\, x \in \Int I:\; f'(x) \wlr 0, \\
+      f \text{ nierosnąca na } I &\iff \forall\, x \in \Int I:\; f'(x) \mlr 0.
+    \end{align*}
+  \end{mythm}
+  \vspace{-4pt}
+  {\footnotesize \textbf{Dowód:} ($\implies$) iloraz różnicowy $\wlr 0 \implies f'(x) \wlr 0$. ($\Longleftarrow$) z tw. Lagrange'a $f(x_2)-f(x_1) = f'(c)(x_2-x_1) \wlr 0$.}
+
+  \pause
+  \vspace{2pt}
+  \begin{mythm}[Monotoniczność ścisła --- pełna charakteryzacja]
+    {\small Przy tych samych założeniach $f$ jest \textbf{ściśle rosnąca} na $I$ wtedy i tylko wtedy, gdy $f'(x) \wlr 0$ na $\Int I$ oraz $f'$ \textbf{nie znika tożsamościowo} na żadnym podprzedziale $(c, d) \subs I$.}
+  \end{mythm}
+
+  \pause
+  \vspace{2pt}
+  \begin{mywn}[Warunek dostateczny]
+    {\small Jeśli $f'(x) > 0$ (odp. $f'(x) < 0$) na $\Int I$, to $f$ jest ściśle rosnąca (odp. ściśle malejąca) na $I$.}
+  \end{mywn}
+\end{frame}
+
+\begin{frame}{Klasyczne kontrprzykłady dla monotoniczności}
+  \begin{block}{1. Warunek $f' > 0$ NIE jest konieczny dla ścisłego wzrostu}
+    $f(x) = x^3$ na $\R$: $f'(x) = 3x^2 \wlr 0$ i zeruje się tylko w jednym punkcie $x = 0$ (nie na przedziale). Funkcja jest ściśle rosnąca na całym $\R$, mimo że $f'(0) = 0$.
+  \end{block}
+
+  \pause
+  \smallskip
+  \begin{alertblock}{2. Założenie o przedziale jest niezbędne}
+    $f(x) = -\frac{1}{x}$ na $D = \R \setminus \{0\}$ spełnia $f'(x) = \frac{1}{x^2} > 0$ w całej dziedzinie, lecz NIE jest rosnąca na $D$: dla $-1 < 1$ mamy $f(-1) = 1 > -1 = f(1)$. Jest ściśle rosnąca osobno na $(-\infty, 0)$ oraz $(0, +\infty)$.
+  \end{alertblock}
+
+  \pause
+  \smallskip
+  \begin{alertblock}{3. Brak ciągłości psuje wniosek nawet na przedziale}
+    Funkcja części ułamkowej $f(x) = x - \lfloor x \rfloor$ na $\R$ spełnia $f'(x) = 1 > 0$ dla wszystkich $x \notin \Z$, ale z powodu skoków w punktach całkowitych nie jest rosnąca na $\R$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Zastosowanie monotoniczności do dowodzenia nierówności}
+  \begin{block}{Przykład 1: Nierówność Jordana $\sin x > \frac{2}{\pi} x$ dla $x \in \left(0, \frac{\pi}{2}\right)$ \cite{grochowski}}
+    Rozważmy $g(x) = \frac{\sin x}{x}$ na $\left(0, \frac{\pi}{2}\right]$. Wówczas
+    \begin{equation*}
+      g'(x) = \frac{x\cos x - \sin x}{x^2} = \frac{\cos x}{x^2}(x - \operatorname{tg} x).
+    \end{equation*}
+    Dla $h(x) = \operatorname{tg} x - x$ mamy $h(0)=0$ i $h'(x) = \operatorname{tg}^2 x > 0$, więc $\operatorname{tg} x > x$ na $\left(0, \frac{\pi}{2}\right)$, stąd $g'(x) < 0$.
+    Zatem $g$ jest ściśle malejąca na $\left(0, \frac{\pi}{2}\right]$, skąd dla $x \in \left(0, \frac{\pi}{2}\right)$:
+    \begin{equation*}
+      \frac{\sin x}{x} = g(x) > g\!\left(\frac{\pi}{2}\right) = \frac{2}{\pi} \implies \sin x > \frac{2}{\pi} x.
+    \end{equation*}
+  \end{block}
+
+  \pause
+  \smallskip
+  \begin{block}{Przykład 2: $\cos x > 1 - \frac{x^2}{2}$ dla $x > 0$}
+    Dla $\varphi(x) = \cos x - 1 + \frac{x^2}{2}$ mamy $\varphi(0) = 0$ oraz $\varphi'(x) = x - \sin x > 0$ dla $x > 0$ (bo $(x - \sin x)' = 1 - \cos x \wlr 0$ z izolowanymi zerami). Stąd $\varphi(x) > \varphi(0) = 0$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Quiz 1: Monotoniczność (Prawda czy fałsz?)}
+  \begin{enumerate}
+    \item Jeśli funkcja różniczkowalna $\fun{f}{\R}{\R}$ jest ściśle rosnąca na $\R$, to $f'(x) > 0$ dla każdego $x \in \R$.
+    \bigskip
+    \item Jeśli funkcja $f$ jest różniczkowalna na całej swojej dziedzinie $D \subs \R$ i $f'(x) > 0$ dla każdego $x \in D$, to $f$ jest ściśle rosnąca na $D$.
+    \bigskip
+    \item Jeśli funkcja $f$ ma dodatnią pochodną $f'(x_0) > 0$, to istnieje przedział $(x_0 - \delta, x_0 + \delta)$, na którym $f$ jest rosnąca.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Quiz 1 --- odpowiedzi}
+  \begin{enumerate}
+    \item \NIE --- kontrprzykład: $f(x) = x^3$ jest ściśle rosnąca na $\R$, ale $f'(0) = 0$. Warunkiem koniecznym jest $f'(x) \wlr 0$ wraz z brakiem podprzedziału, na którym $f' \equiv 0$.
+    \pause
+    \medskip
+    \item \NIE --- dziedzina $D$ musi być \textbf{przedziałem}. Kontrprzykład: $f(x) = -\frac{1}{x}$ na $\R \setminus \{0\}$ spełnia $f'(x) = \frac{1}{x^2} > 0$, ale $f(-1) = 1 > -1 = f(1)$.
+    \pause
+    \medskip
+    \item \NIE --- warunek $f'(x_0) > 0$ gwarantuje jedynie wzrost \textbf{w punkcie} $x_0$, a nie na całym jego otoczeniu. Kontrprzykład: $f(x) = x + 2x^2\sin\frac{1}{x}$ ($f(0)=0$) ma $f'(0)=1>0$, lecz pochodna $f'$ oscyluje wokół $0$.
+  \end{enumerate}
+\end{frame}
+
+% ======================================================================
+\section{Ekstrema lokalne funkcji różniczkowalnych}
+% ======================================================================
+
+\begin{frame}{Ekstremum lokalne i twierdzenie Fermata}
+  \begin{mydef}[Ekstremum lokalne]
+    Punkt $x_0 \in D$ nazywamy punktem \textbf{maksimum lokalnego} (odp. \textbf{minimum lokalnego}) funkcji $\fun{f}{D}{\R}$, jeśli istnieje $\delta > 0$ takie, że dla wszystkich $x \in D \cap (x_0 - \delta, x_0 + \delta)$:
+    \begin{equation*}
+      f(x) \mlr f(x_0) \qquad (\text{odp. } f(x) \wlr f(x_0)).
+    \end{equation*}
+    Jeśli dla $x \neq x_0$ nierówność jest ostra, ekstremum nazywamy \textbf{właściwym} (ścisłym).
+  \end{mydef}
+
+  \pause
+  \smallskip
+  \begin{mythm}[Twierdzenie Fermata --- warunek konieczny \cite{grochowski}]
+    Jeśli $f$ osiąga ekstremum lokalne w punkcie wewnętrznym $x_0 \in \Int D$ i istnieje skończona pochodna $f'(x_0)$, to
+    \begin{equation*}
+      f'(x_0) = 0.
+    \end{equation*}
+  \end{mythm}
+  \vspace{-4pt}
+  {\footnotesize \textbf{Dowód (dla maksimum):} Dla $h \neq 0$ bliskich $0$ mamy $f(x_0+h) - f(x_0) \mlr 0$, stąd
+  $f'(x_0) = \lim_{h \to 0^+} \frac{f(x_0+h)-f(x_0)}{h} \mlr 0$ oraz $f'(x_0) = \lim_{h \to 0^-} \frac{f(x_0+h)-f(x_0)}{h} \wlr 0$, czyli $f'(x_0) = 0$.}
+\end{frame}
+
+\begin{frame}{Kontrprzykłady do twierdzenia Fermata}
+  Twierdzenie Fermata wyznacza jedynie zbiór \textbf{punktów podejrzanych}: punkty stacjonarne ($f'(x_0)=0$), punkty nieróżniczkowalności oraz końce dziedziny.
+
+  \pause
+  \smallskip
+  \begin{alertblock}{1. $f'(x_0) = 0$ NIE jest warunkiem dostatecznym}
+    $f(x) = x^3$: $f'(0) = 0$, lecz funkcja jest ściśle rosnąca na $\R$ --- brak ekstremum w $x_0 = 0$.
+  \end{alertblock}
+
+  \pause
+  \smallskip
+  \begin{block}{2. Ekstremum może istnieć bez pochodnej}
+    $f(x) = \abs{x}$ (ostrze: $f'_-(0)=-1$, $f'_+(0)=1$) oraz $f(x) = x^{2/3}$ ($f'_-(0)=-\infty$, $f'_+(0)=+\infty$) osiągają w $x_0 = 0$ minimum właściwe, choć nie mają pochodnej w $0$.
+  \end{block}
+
+  \pause
+  \smallskip
+  \begin{block}{3. Istotność założenia $x_0 \in \Int D$}
+    $f(x) = x$ na $[0, 1]$ przyjmuje minimum w $x = 0$ i maksimum w $x = 1$, mimo że $f'(x) = 1 \neq 0$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Warunek dostateczny --- Metoda I (zmiana znaku $f'$)}
+  \begin{mythm}[Metoda I: kryterium zmiany znaku pierwszej pochodnej \cite{grochowski}]
+    Niech $f$ będzie \textbf{ciągła} na $(x_0-\delta, x_0+\delta)$ i różniczkowalna na $(x_0-\delta, x_0) \cup (x_0, x_0+\delta)$. Wówczas:
+    \begin{itemize}
+      \item $f' > 0$ na $(x_0-\delta, x_0)$ i $f' < 0$ na $(x_0, x_0+\delta)$ ($+ \to -$) $\implies$ \textbf{maksimum właściwe} w $x_0$;
+      \item $f' < 0$ na $(x_0-\delta, x_0)$ i $f' > 0$ na $(x_0, x_0+\delta)$ ($- \to +$) $\implies$ \textbf{minimum właściwe} w $x_0$;
+      \item stały znak $f'$ po obu stronach $x_0$ ($+ \to +$ lub $- \to -$) $\implies$ \textbf{brak ekstremum} w $x_0$.
+    \end{itemize}
+  \end{mythm}
+
+  \onslide<2->{
+  \vspace{-6pt}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.64]
+    % Panel 1: Maksimum
+    \begin{scope}[xshift=0cm]
+      \draw[-latex, gray] (-1.6,0) -- (1.7,0) node[right, black, font=\scriptsize] {$x$};
+      \draw[-latex, gray] (0,-0.2) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
+      \draw[very thick, blue!75!black, domain=-1.2:1.2, samples=50] plot (\x, {1.35 - 0.8*\x*\x});
+      \fill[red!75!black] (0,1.35) circle (2.2pt);
+      \node[font=\scriptsize, green!50!black] at (-0.95, 1.35) {$f' > 0$};
+      \node[font=\scriptsize, red!75!black] at (0.95, 1.35) {$f' < 0$};
+      \node[font=\scriptsize] at (0, -0.55) {\textbf{Maksimum ($+ \to -$)}};
+    \end{scope}
+    % Panel 2: Minimum
+    \begin{scope}[xshift=5.2cm]
+      \draw[-latex, gray] (-1.6,0) -- (1.7,0) node[right, black, font=\scriptsize] {$x$};
+      \draw[-latex, gray] (0,-0.2) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
+      \draw[very thick, blue!75!black, domain=-1.2:1.2, samples=50] plot (\x, {0.3 + 0.8*\x*\x});
+      \fill[red!75!black] (0,0.3) circle (2.2pt);
+      \node[font=\scriptsize, red!75!black] at (-0.95, 0.55) {$f' < 0$};
+      \node[font=\scriptsize, green!50!black] at (0.95, 0.55) {$f' > 0$};
+      \node[font=\scriptsize] at (0, -0.55) {\textbf{Minimum ($- \to +$)}};
+    \end{scope}
+    % Panel 3: Brak ekstremum
+    \begin{scope}[xshift=10.4cm]
+      \draw[-latex, gray] (-1.6,0) -- (1.7,0) node[right, black, font=\scriptsize] {$x$};
+      \draw[-latex, gray] (0,-0.2) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
+      \draw[very thick, blue!75!black, domain=-1.05:1.05, samples=50] plot (\x, {0.85 + 0.65*\x*\x*\x});
+      \fill[orange!85!black] (0,0.85) circle (2.2pt);
+      \node[font=\scriptsize, green!50!black] at (-0.85, 1.25) {$f' > 0$};
+      \node[font=\scriptsize, green!50!black] at (0.95, 0.55) {$f' > 0$};
+      \node[font=\scriptsize] at (0, -0.55) {\textbf{Brak ekstremum ($+ \to +$)}};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-4pt}
+  {\footnotesize \textbf{Ważne:} Nie wymaga się istnienia $f'(x_0)$ (działa też dla $\abs{x}$, $x^{2/3}$), lecz \textbf{ciągłość w $x_0$} jest konieczna!}
+  }
+\end{frame}
+
+\begin{frame}{Warunek dostateczny --- Metoda II (druga pochodna)}
+  \begin{mythm}[Metoda II: kryterium drugiej pochodnej \cite{grochowski}]
+    Niech $f$ będzie różniczkowalna na otoczeniu punktu $x_0$, niech $f'(x_0) = 0$ oraz istnieje skończona druga pochodna $f''(x_0)$. Wówczas:
+    \begin{itemize}
+      \item $f''(x_0) < 0 \implies$ $f$ ma w $x_0$ \textbf{maksimum lokalne właściwe};
+      \item $f''(x_0) > 0 \implies$ $f$ ma w $x_0$ \textbf{minimum lokalne właściwe}.
+    \end{itemize}
+  \end{mythm}
+
+  \pause
+  \smallskip
+  \textbf{Dowód (w dwóch linijkach):} Stosujemy Lemat o znaku pochodnej w punkcie do funkcji $g := f'$. Skoro $g(x_0) = 0$ i np. $g'(x_0) = f''(x_0) > 0$, to istnieje $\delta > 0$ takie, że $f'(x) < 0$ na $(x_0 - \delta, x_0)$ oraz $f'(x) > 0$ na $(x_0, x_0 + \delta)$. Teza wynika z Metody I.
+
+  \pause
+  \smallskip
+  \begin{alertblock}{Gdy $f'(x_0) = 0$ oraz $f''(x_0) = 0$, Metoda II nie rozstrzyga!}
+    Wszystkie trzy funkcje spełniają $f'(0) = f''(0) = 0$:
+    \quad $f(x) = x^4$ (min.), \quad $f(x) = -x^4$ (maks.), \quad $f(x) = x^3$ (brak ekstremum).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Metoda III (pochodne wyższych rzędów) i wzmianka o $\Rn$}
+  \textbf{Narzędzie (bez dowodu):} Wzór Taylora z resztą Peano dla $f$ klasy $C^n$ (istniejące $f^{(n)}(x_0)$):
+  \begin{equation*}
+    f(x) = f(x_0) + \sum_{k=1}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + o\big((x - x_0)^n\big) \quad (x \to x_0).
+  \end{equation*}
+
+  \pause
+  \begin{mythm}[Metoda III: kryterium pochodnych wyższych rzędów \cite{grochowski,fichtenholz}]
+    Jeśli $f'(x_0) = \ldots = f^{(n-1)}(x_0) = 0$ oraz $f^{(n)}(x_0) \neq 0$ ($n \wlr 2$), to:
+    \begin{itemize}
+      \item dla $n$ \textbf{parzystego}: ekstremum właściwe ($f^{(n)}(x_0) > 0$: minimum; $f^{(n)}(x_0) < 0$: maksimum);
+      \item dla $n$ \textbf{nieparzystego}: \textbf{brak} ekstremum lokalnego w punkcie $x_0$.
+    \end{itemize}
+  \end{mythm}
+
+  \pause
+  \smallskip
+  {\small \textbf{Wzmianka (Analiza II, $\Rn$):} Dla funkcji wielu zmiennych warunkiem koniecznym jest $\nabla f(x_0) = 0$, a dostatecznym --- dodatnia (minimum) lub ujemna (maksimum) określoność macierzy drugiej różniczki (hesjanu $D^2 f(x_0)$).}
+\end{frame}
+
+\begin{frame}{Przykłady rachunkowe i kontrprzykład dla Metody I}
+  \begin{block}{Przykłady zastosowania Metod I i III \cite{grochowski}}
+    \begin{itemize}
+      \item $f(x) = (x+2)^2(x-1)^3$: $f'(x) = (x+2)(x-1)^2(5x+4)$. Zera: $-2, -\frac{4}{5}, 1$.
+        Znak $f'$: $+ \to -$ w $-2$ (\textbf{maks.}), $- \to +$ w $-\frac{4}{5}$ (\textbf{min.}), $+ \to +$ w $1$ (\textbf{brak} ekstremum mimo $f'(1)=0$).
+      \item $f(x) = (x - 1)^4$: $f'(1) = f''(1) = f'''(1) = 0$, $f^{(4)}(1) = 24 > 0$ ($n=4$ parzyste) $\implies$ \textbf{minimum właściwe} (Metoda III).
+    \end{itemize}
+  \end{block}
+
+  \pause
+  \smallskip
+  \begin{alertblock}{Nawet Metoda I nie jest warunkiem koniecznym dla funkcji różniczkowalnej!}
+    Rozważmy funkcję
+    \begin{equation*}
+      g(x) = \begin{cases} x^2\left(2 + \sin\frac{1}{x}\right) & \text{dla } x \neq 0, \\ 0 & \text{dla } x = 0. \end{cases}
+    \end{equation*}
+    Ponieważ $g(x) \wlr x^2 > 0 = g(0)$ dla $x \neq 0$, w $x_0 = 0$ jest \textbf{ścisłe minimum} (i $g'(0)=0$). Jednak $g'(x) = 2x(2 + \sin\frac{1}{x}) - \cos\frac{1}{x}$ zmienia znak nieskończenie wiele razy z obu stron $0$!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Quiz 2: Ekstrema lokalne (Prawda czy fałsz?)}
+  \begin{enumerate}
+    \item Jeśli funkcja $f$ ma w punkcie $x_0 \in \R$ minimum lokalne i $f'(x_0) = 0$, to musi zachodzić $f''(x_0) > 0$ (o ile $f''(x_0)$ istnieje).
+    \bigskip
+    \item Jeśli $f$ jest ciągła w $x_0$, $f'(x) > 0$ dla $x < x_0$ oraz $f'(x) < 0$ dla $x > x_0$ (na małym sąsiedztwie $x_0$), to $f$ ma w $x_0$ maksimum lokalne, nawet jeśli $f'(x_0)$ nie istnieje.
+    \bigskip
+    \item Jeśli funkcja różniczkowalna $f$ osiąga w $x_0$ ścisłe minimum lokalne, to istnieje $\delta > 0$ takie, że $f'(x) \mlr 0$ na $(x_0 - \delta, x_0)$ oraz $f'(x) \wlr 0$ na $(x_0, x_0 + \delta)$.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Quiz 2 --- odpowiedzi}
+  \begin{enumerate}
+    \item \NIE --- może być $f''(x_0) = 0$! Kontrprzykład: $f(x) = x^4$ ma minimum w $0$, ale $f''(0) = 0$. (Warunkiem koniecznym dla dwukrotnie różniczkowalnej funkcji z minimum jest słaba nierówność $f''(x_0) \wlr 0$).
+    \pause
+    \medskip
+    \item \TAK --- dokładnie to orzeka Metoda I (np. $f(x) = -\abs{x}$ w $x_0 = 0$). Ciągłość w $x_0$ wystarcza, pochodna w samym $x_0$ nie musi istnieć.
+    \pause
+    \medskip
+    \item \NIE --- kontrprzykład $g(x) = x^2(2 + \sin\frac{1}{x})$ ($g(0)=0$) ma ścisłe minimum w $0$ i jest wszędzie różniczkowalna, ale $g'$ przyjmuje oba znaki na dowolnie małych jednostronnych sąsiedztwach $0$.
+  \end{enumerate}
+\end{frame}
+
+% ======================================================================
+\section{Funkcje wypukłe i wklęsłe. Nierówność Jensena}
+% ======================================================================
+
+\begin{frame}{Definicja funkcji wypukłej i wklęsłej}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \begin{mydef}[Wypukłość i wklęsłość \cite{grochowski}]
+        Niech $I \subs \R$ będzie przedziałem. Funkcję $\fun{f}{I}{\R}$ nazywamy:
+        \begin{itemize}
+          \item \textbf{wypukłą} na $I$, gdy dla wszystkich $x_1, x_2 \in I$ oraz $q_1, q_2 \wlr 0$, $q_1 + q_2 = 1$:
+          \begin{equation*}
+            f(q_1 x_1 + q_2 x_2) \mlr q_1 f(x_1) + q_2 f(x_2);
+          \end{equation*}
+          \item \textbf{wklęsłą} na $I$, gdy zachodzi nierówność $\wlr$ (równoważnie: $-f$ jest wypukła).
+        \end{itemize}
+        Jeśli dla $x_1 \neq x_2$ i $q_1, q_2 > 0$ nierówność jest \textbf{ostra}, mówimy o \textbf{ścisłej} wypukłości / wklęsłości.
+      \end{mydef}
+      \onslide<2->{\footnotesize \textbf{Sens geometryczny:} łuk wykresu funkcji wypukłej leży \textbf{nie wyżej} niż każda cięciwa łącząca jego punkty.}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \onslide<2->{
+      \vspace{0.35cm}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.82]
+        \draw[-latex, gray] (-0.3,0) -- (5.5,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[-latex, gray] (0,-0.3) -- (0,3.9) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!75!black, domain=0.2:5.0, samples=60]
+          plot (\x, {0.18*(\x-1.1)*(\x-1.1) + 0.55}) node[right, font=\scriptsize] {$f$};
+        \coordinate (X1) at (0.7, {0.18*(0.7-1.1)*(0.7-1.1) + 0.55});
+        \coordinate (X2) at (4.7, {0.18*(4.7-1.1)*(4.7-1.1) + 0.55});
+        \coordinate (XM) at (3.1, {0.18*(3.1-1.1)*(3.1-1.1) + 0.55});
+        \coordinate (CM) at (3.1, {0.4*(0.18*(0.7-1.1)*(0.7-1.1) + 0.55) + 0.6*(0.18*(4.7-1.1)*(4.7-1.1) + 0.55)});
+        \draw[thick, red!75!black] (X1) -- (X2) node[pos=0.2, above left, font=\scriptsize] {cięciwa};
+        \draw[dashed, gray] (0.7,0) node[below, black, font=\scriptsize] {$x_1$} -- (X1);
+        \draw[dashed, gray] (4.7,0) node[below, black, font=\scriptsize] {$x_2$} -- (X2);
+        \draw[dashed, gray] (3.1,0) node[below, black, font=\scriptsize] {$q_1 x_1 + q_2 x_2$} -- (CM);
+        \fill[blue!75!black] (X1) circle (2pt) (X2) circle (2pt);
+        \fill[blue!75!black] (XM) circle (2.2pt) node[below right, xshift=1pt, yshift=-2pt, font=\scriptsize] {$f(q_1 x_1 + q_2 x_2)$};
+        \fill[red!75!black] (CM) circle (2.2pt) node[above left, yshift=2pt, font=\scriptsize] {$q_1 f(x_1) + q_2 f(x_2)$};
+      \end{tikzpicture}
+      \end{center}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Podstawowe własności funkcji wypukłych}
+  Niech $I \subs \R$ będzie przedziałem:
+  \begin{enumerate}
+    \item Funkcja afiniczna $f(x) = ax + b$ jest zarazem wypukła i wklęsła (nieściśle).
+    \item Jeśli $f, g$ są wypukłe na $I$ i $c \wlr 0$, to $cf$ oraz $f + g$ są wypukłe na $I$.
+    \item Jeśli $f$ jest wypukła, a $\varphi$ jest \textbf{niemalejąca i wypukła}, to $\varphi \circ f$ jest wypukła.
+    \pause
+    \item \textbf{Funkcja odwrotna} $g = f^{-1}$ dla bijekcji $f$:
+      \begin{itemize}
+        \item $f$ wypukła i \textbf{rosnąca} $\iff$ $f^{-1}$ \textbf{wklęsła} i rosnąca (np. $e^x \leftrightarrow \ln x$);
+        \item $f$ wypukła i \textbf{malejąca} $\iff$ $f^{-1}$ \textbf{wypukła} i malejąca (np. $\frac{1}{x} \leftrightarrow \frac{1}{x}$ na $(0,+\infty)$!).
+      \end{itemize}
+    \pause
+    \item Niestała funkcja wypukła na $I$ \textbf{nie osiąga maksimum globalnego} w żadnym punkcie $x_0 \in \Int I$.
+    \item Każda funkcja wypukła na przedziale \textbf{otwartym} $(a, b)$ jest na nim automatycznie \textbf{ciągła} (na końcach przedziału domkniętego może mieć skok w górę).
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Charakteryzacja przez ilorazy różnicowe}
+  \begin{mylem}[Monotoniczność ilorazów różnicowych \cite{grochowski,fichtenholz}]
+    Funkcja $\fun{f}{I}{\R}$ jest wypukła (odp. ściśle wypukła) na przedziale $I$ wtedy i tylko wtedy, gdy dla wszystkich $x_1 < x < x_2$ z $I$ zachodzą nierówności (odp. ostre):
+    \begin{equation*}
+      \frac{f(x) - f(x_1)}{x - x_1} \mlr \frac{f(x_2) - f(x_1)}{x_2 - x_1} \mlr \frac{f(x_2) - f(x)}{x_2 - x}.
+    \end{equation*}
+  \end{mylem}
+
+  \pause
+  \begin{block}{Szkic dowodu (równoważne przekształcenia algebraiczne)}
+    \small
+    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+    Zapisując $x = \frac{x_2 - x}{x_2 - x_1} x_1 + \frac{x - x_1}{x_2 - x_1} x_2$, definicja wypukłości przybiera postać
+    \begin{equation*}
+      (x_2 - x_1) f(x) \mlr (x_2 - x) f(x_1) + (x - x_1) f(x_2).
+    \end{equation*}
+    Rozpisanie lewej strony jako $(x_2 - x)f(x) + (x - x_1)f(x)$ daje skrajną nierówność, a odjęcie $(x_2 - x_1)f(x_1)$ lub $(x_2 - x_1)f(x_2)$ --- obie nierówności z wyrazem środkowym.
+  \end{block}
+
+  \pause
+  \vspace{2pt}
+  {\small \textbf{Pomost do rachunku różniczkowego:} nachylenie siecznej rośnie wraz z argumentem --- przejście graniczne prowadzi wprost do monotoniczności pochodnej $f'$!}
+\end{frame}
+
+\begin{frame}{Nierówność Jensena (1906)}
+  \begin{mythm}[Nierówność Jensena \cite{fichtenholz,kuratowski}]
+    \small
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+    Niech $\fun{f}{I}{\R}$ będzie wypukła na przedziale $I$. Dla dowolnych $x_1, \ldots, x_n \in I$ oraz wag $q_1, \ldots, q_n \wlr 0$ ($\sum_{i=1}^n q_i = 1$) zachodzi
+    \begin{equation*}
+      f\!\left(\sum_{i=1}^n q_i x_i\right) \mlr \sum_{i=1}^n q_i f(x_i).
+    \end{equation*}
+    Dla funkcji wklęsłej znak jest przeciwny ($\wlr$). Jeśli $f$ jest ściśle wypukła i $q_i > 0$, to równość zachodzi $\iff x_1 = \ldots = x_n$.
+  \end{mythm}
+
+  \pause
+  \begin{minipage}{\textwidth}
+  \footnotesize
+  \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \textbf{Dowód (indukcja względem $n$):} Dla $n = 2$ to definicja. Dla $n \to n+1$ (gdy $S := 1 - q_{n+1} > 0$) kładziemy $y := \sum_{i=1}^n \frac{q_i}{S} x_i \in I$:
+  \begin{align*}
+    f\!\left(\sum_{i=1}^{n+1} q_i x_i\right)
+    &= f(Sy + q_{n+1} x_{n+1}) \mlr S f(y) + q_{n+1} f(x_{n+1}) \\
+    &\mlr S \sum_{i=1}^n \frac{q_i}{S} f(x_i) + q_{n+1} f(x_{n+1}) = \sum_{i=1}^{n+1} q_i f(x_i).
+  \end{align*}
+  \end{minipage}
+
+  \pause
+  \vspace{2pt}
+  {\footnotesize \textbf{Uwaga (Analiza II):} Wersja całkowa: $f\!\left(\frac{1}{b-a}\int_a^b g(t)\,dt\right) \mlr \frac{1}{b-a}\int_a^b f(g(t))\,dt$.\par}
+\end{frame}
+
+\begin{frame}{Klasyczne zastosowania nierówności Jensena}
+  \begin{block}{1. Ważona i klasyczna nierówność AM--GM}
+    \small
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+    Funkcja $f(x) = -\ln x$ na $(0, +\infty)$ jest ściśle wypukła ($f''(x) = \frac{1}{x^2} > 0$). Dla $x_i > 0$ i $q_i > 0$ ($\sum q_i = 1$) nierówność Jensena daje
+    \begin{equation*}
+      -\ln\!\left(\sum_{i=1}^n q_i x_i\right) \mlr \sum_{i=1}^n q_i (-\ln x_i) = -\ln\!\left(\prod_{i=1}^n x_i^{q_i}\right)
+      \implies \prod_{i=1}^n x_i^{q_i} \mlr \sum_{i=1}^n q_i x_i.
+    \end{equation*}
+    Dla równych wag $q_i = \frac{1}{n}$: $\sqrt[n]{x_1 x_2 \cdots x_n} \mlr \frac{x_1 + \ldots + x_n}{n}$, z równością $\iff x_1 = \ldots = x_n$.
+  \end{block}
+
+  \pause
+  \vspace{2pt}
+  \begin{block}{2. Nierówność między średnią arytmetyczną a potęgową ($p > 1$)}
+    \small
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+    Dla $f(x) = x^p$ ($p > 1$) ściśle wypukłej na $[0, +\infty)$ i wag $q_i = \frac{1}{n}$:
+    \begin{equation*}
+      \left(\frac{x_1 + \ldots + x_n}{n}\right)^p \mlr \frac{x_1^p + \ldots + x_n^p}{n}
+      \implies \frac{x_1 + \ldots + x_n}{n} \mlr \left(\frac{x_1^p + \ldots + x_n^p}{n}\right)^{1/p}.
+    \end{equation*}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Quiz 3: Wypukłość i nierówność Jensena (Prawda czy fałsz?)}
+  \begin{enumerate}
+    \item Jeżeli bijekcja $f$ jest wypukła i ściśle malejąca, to funkcja odwrotna $f^{-1}$ jest wklęsła i ściśle malejąca.
+    \bigskip
+    \item Każda funkcja wypukła na przedziale otwartym $(a, b)$ jest na nim ciągła.
+    \bigskip
+    \item Dla dowolnych $x_1, \ldots, x_n > 0$ z nierówności Jensena dla wklęsłej funkcji $\ln x$ wynika, że średnia geometryczna nigdy nie przekracza średniej arytmetycznej.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Quiz 3 --- odpowiedzi}
+  \begin{enumerate}
+    \item \NIE --- nałożenie malejącej funkcji $g = f^{-1}$ na nierówność $f(q_1 x_1 + q_2 x_2) \mlr q_1 y_1 + q_2 y_2$ \textbf{odwraca jej zwrot}, skąd $g(q_1 y_1 + q_2 y_2) \mlr q_1 g(y_1) + q_2 g(y_2)$, czyli $f^{-1}$ pozostaje \textbf{wypukła} (przykład: $f(x) = f^{-1}(x) = \frac{1}{x}$ na $(0, +\infty)$).
+    \pause
+    \medskip
+    \item \TAK --- ciągłość na przedziale otwartym wynika z samej nierówności wypukłości (dopiero na końcach przedziału domkniętego możliwy jest skok w górę).
+    \pause
+    \medskip
+    \item \TAK --- dla wklęsłej funkcji $\ln x$ mamy $\frac{1}{n}\sum \ln x_i \mlr \ln\!\left(\frac{1}{n}\sum x_i\right)$, co po eksponencjacji daje dokładnie $\sqrt[n]{x_1 \cdots x_n} \mlr \frac{1}{n}(x_1 + \ldots + x_n)$.
+  \end{enumerate}
+\end{frame}
+
+% ======================================================================
+\section{Badanie wypukłości z zastosowaniem pochodnej}
+% ======================================================================
+
+\begin{frame}{Kryterium pierwszej pochodnej i własność stycznej}
+  \begin{mythm}[Charakteryzacja wypukłości przez $f'$ \cite{grochowski}]
+    Niech $\fun{f}{I}{\R}$ będzie różniczkowalna na przedziale otwartym $I$. Wówczas:
+    \begin{itemize}
+      \item $f$ jest wypukła (odp. ściśle wypukła) na $I$ $\iff$ $f'$ jest niemalejąca (odp. ściśle rosnąca) na $I$;
+      \item $f$ jest wklęsła (odp. ściśle wklęsła) na $I$ $\iff$ $f'$ jest nierosnąca (odp. ściśle malejąca) na $I$.
+    \end{itemize}
+  \end{mythm}
+  \vspace{-4pt}
+  {\footnotesize \textbf{Dowód:} ($\implies$) przejście graniczne w Lemacie o ilorazach różnicowych daje $f'(x_1) \mlr \frac{f(x_2)-f(x_1)}{x_2-x_1} \mlr f'(x_2)$. ($\Longleftarrow$) tw. Lagrange'a daje $f'(c_1) \mlr f'(c_2)$ dla $x_1 < c_1 < x < c_2 < x_2$.}
+
+  \pause
+  \vspace{2pt}
+  \begin{mywn}[Własność stycznej]
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+    Funkcja różniczkowalna $f$ na przedziale otwartym $I$ jest wypukła (odp. ściśle wypukła) wtedy i tylko wtedy, gdy dla wszystkich $x, x_0 \in I$ ($x \neq x_0$):
+    \begin{equation*}
+      f(x) \wlr f(x_0) + f'(x_0)(x - x_0) \qquad (\text{odp. } >).
+    \end{equation*}
+    Wykres funkcji wypukłej leży \textbf{nie niżej} niż każda jego styczna (wklęsłej --- nie wyżej).
+  \end{mywn}
+\end{frame}
+
+\begin{frame}{Kryterium drugiej pochodnej}
+  \begin{mythm}[Kryterium drugiej pochodnej \cite{grochowski}]
+    Niech $\fun{f}{I}{\R}$ będzie dwukrotnie różniczkowalna na przedziale otwartym $I$. Wówczas:
+    \begin{enumerate}
+      \item $f$ jest wypukła na $I$ $\iff$ $f''(x) \wlr 0$ na $I$ (wklęsła $\iff$ $f''(x) \mlr 0$);
+      \item $f$ jest \textbf{ściśle wypukła} na $I$ $\iff$ $f''(x) \wlr 0$ na $I$ oraz $f''$ nie znika tożsamościowo na żadnym niezdegenerowanym podprzedziale $(c, d) \subs I$.
+    \end{enumerate}
+  \end{mythm}
+  \vspace{-4pt}
+  {\footnotesize \textbf{Dowód:} Bezpośrednie złożenie charakteryzacji przez $f'$ z twierdzeniami o monotoniczności dla $g = f'$.}
+
+  \pause
+  \smallskip
+  \begin{mywn}[Warunek dostateczny]
+    Jeśli $f''(x) > 0$ (odp. $f''(x) < 0$) dla wszystkich $x \in I$, to $f$ jest ściśle wypukła (odp. ściśle wklęsła) na $I$.
+  \end{mywn}
+
+  \pause
+  \smallskip
+  \begin{alertblock}{Kontrprzykłady}
+    \textbf{1.} $f(x) = x^4$ jest ściśle wypukła na $\R$, choć $f''(0) = 0$ (więc $f'' > 0$ NIE jest konieczne).\\
+    \textbf{2.} $f(x) = \abs{x}$ jest wypukła na $\R$, choć nie ma pochodnej w $0$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Punkty przegięcia --- definicja i kryteria}
+  \begin{mydef}[Punkt przegięcia]
+    {\small Punkt $x_0 \in \Int I$, w którym $f$ jest ciągła, nazywamy \textbf{punktem przegięcia}, jeśli na pewnym $(x_0-\delta, x_0)$ funkcja $f$ jest ściśle wypukła, a na $(x_0, x_0+\delta)$ ściśle wklęsła (albo odwrotnie).}
+  \end{mydef}
+
+  \pause
+  \vspace{1pt}
+  \begin{mythm}[Warunki konieczny i dostateczny dla punktu przegięcia \cite{grochowski}]
+    {\small
+    \begin{enumerate}
+      \item \textbf{(Konieczny)} Jeśli $x_0$ jest punktem przegięcia, $f$ jest różniczkowalna na otoczeniu $x_0$ i istnieje $f''(x_0)$, to $f''(x_0) = 0$ \emph{($f'$ ma w $x_0$ ekstremum $\implies$ tw. Fermata daje $f''(x_0) = 0$)}.
+      \item \textbf{(Dostateczny)} Jeśli $f$ jest ciągła w $x_0$ i $f''$ \textbf{zmienia znak} w $x_0$ (w szczególności, gdy $f''(x_0) = 0$ i $f'''(x_0) \neq 0$), to $x_0$ jest punktem przegięcia.
+    \end{enumerate}}
+  \end{mythm}
+
+  \pause
+  \vspace{1pt}
+  \begin{alertblock}{Kontrprzykłady}
+    {\small $f(x) = x^4$: $f''(0) = 0$, lecz $f''(x) = 12x^2 > 0$ dla $x \neq 0$ $\implies$ \textbf{brak} przegięcia.\\
+    $f(x) = \sqrt[3]{x}$: brak $f'(0), f''(0)$, lecz $f''(x) = -\frac{2}{9}x^{-5/3}$ zmienia znak w $0$ $\implies$ \textbf{punkt przegięcia}.}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Przykłady: krzywa Gaussa i funkcja wymierna}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \textbf{1. Krzywa Gaussa} $f(x) = e^{-x^2/2}$:\\
+      {\footnotesize $f'(x) = -x e^{-x^2/2}$, \quad $f''(x) = (x^2 - 1)e^{-x^2/2}$.}
+      \begin{center}
+      \begin{tikzpicture}[xscale=0.92, yscale=2.05]
+        \fill[red!8] (-1, 0) rectangle (1, 1.15);
+        \fill[blue!6] (-2.9, 0) rectangle (-1, 1.15);
+        \fill[blue!6] (1, 0) rectangle (2.9, 1.15);
+        \draw[-latex, gray] (-3.0, 0) -- (3.1, 0) node[right, black, font=\scriptsize] {$x$};
+        \draw[-latex, gray] (0, -0.08) -- (0, 1.25) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!75!black, domain=-2.85:2.85, samples=80]
+          plot (\x, {exp(-0.5*\x*\x)});
+        \draw[thick, orange!80!black, dashed, domain=0.3:1.85]
+          plot (\x, {0.6065*(2 - \x)});
+        \draw[thick, orange!80!black, dashed, domain=-1.85:-0.3]
+          plot (\x, {0.6065*(2 + \x)});
+        \draw[dotted, gray] (-1, 0) node[below, black, font=\scriptsize] {$-1$} -- (-1, 0.6065);
+        \draw[dotted, gray] (1, 0) node[below, black, font=\scriptsize] {$1$} -- (1, 0.6065);
+        \fill[red!75!black] (-1, 0.6065) circle (2pt) (1, 0.6065) circle (2pt);
+        \node[font=\tiny, blue!70!black] at (-2.0, 0.96) {$f'' > 0$};
+        \node[font=\tiny, red!70!black] at (0, 0.35) {$f'' < 0$};
+        \node[font=\tiny, blue!70!black] at (2.0, 0.96) {$f'' > 0$};
+        \node[font=\tiny, red!75!black, anchor=west] at (1.15, 0.72) {$(1, e^{-1/2})$};
+        \node[font=\tiny, red!75!black, anchor=east] at (-1.15, 0.72) {$(-1, e^{-1/2})$};
+      \end{tikzpicture}
+      \end{center}
+      \vspace{-4pt}
+      {\footnotesize Wypukła na $(-\infty, -1)$ i $(1, +\infty)$, wklęsła na $(-1, 1)$, punkty przegięcia $x = \pm 1$ (styczne przecinają wykres).}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \onslide<2->{
+      \textbf{2. Funkcja wymierna} \cite{grochowski}:
+      \begin{equation*}
+        f(x) = \frac{x^3}{x^2 - 9}, \qquad D_f = \R \setminus \{-3, 3\}.
+      \end{equation*}
+      \vspace{-6pt}
+      {\footnotesize
+      \begin{align*}
+        f'(x) &= \frac{x^2(x^2 - 27)}{(x^2 - 9)^2}, &
+        f''(x) &= \frac{18x(x^2 + 27)}{(x^2 - 9)^3}.
+      \end{align*}
+      \begin{itemize}
+        \item \textbf{Ekstrema:} maks. w $-3\sqrt{3}$, min. w $3\sqrt{3}$; w $x = 0$ jest $f'(0) = 0$, ale \textbf{brak ekstremum}.
+        \item \textbf{Wypukłość ($f'' > 0$):} $(-3, 0)$ oraz $(3, +\infty)$.
+        \item \textbf{Wklęsłość ($f'' < 0$):} $(-\infty, -3)$ oraz $(0, 3)$.
+        \item \textbf{Punkt przegięcia:} tylko $(0, 0)$ (pozioma styczna). Punkty $x = \pm 3$ \textbf{nie są} punktami przegięcia, bo $\pm 3 \notin D_f$!
+      \end{itemize}
+      }
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Quiz 4: Pochodne, wypukłość i punkty przegięcia}
+  \begin{enumerate}
+    \item Jeśli funkcja $f \in C^2(\R)$ jest ściśle wypukła na $\R$, to $f''(x) > 0$ dla każdego $x \in \R$.
+    \bigskip
+    \item Jeśli $f$ jest dwukrotnie różniczkowalna na $\R$ i $f''(x_0) = 0$, to $x_0$ jest punktem przegięcia funkcji $f$.
+    \bigskip
+    \item Jeśli w punkcie $x_0$ funkcja $f$ nie ma pochodnej $f'(x_0)$, to $x_0$ nie może być punktem przegięcia.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Quiz 4 --- odpowiedzi}
+  \begin{enumerate}
+    \item \NIE --- kontrprzykład: $f(x) = x^4$ jest ściśle wypukła na $\R$, ale $f''(0) = 0$. Warunkiem koniecznym i dostatecznym jest $f'' \wlr 0$ bez podprzedziałów, na których $f'' \equiv 0$.
+    \pause
+    \medskip
+    \item \NIE --- $f''(x_0) = 0$ jest jedynie warunkiem \textbf{koniecznym}. Kontrprzykład: $f(x) = x^4$ ma $f''(0) = 0$, ale brak zmiany znaku $f''$ (brak przegięcia).
+    \pause
+    \medskip
+    \item \NIE --- kontrprzykład: $f(x) = \sqrt[3]{x}$ jest ciągła w $0$, ma $f'' > 0$ dla $x < 0$ i $f'' < 0$ dla $x > 0$, więc $x_0 = 0$ jest punktem przegięcia (ze styczną pionową), mimo że $f'(0)$ nie istnieje.
+  \end{enumerate}
+\end{frame}
+
+% ======================================================================
+\section{Podsumowanie i literatura}
+% ======================================================================
+
+\begin{frame}{Podsumowanie: warunki konieczne, dostateczne i kontrprzykłady}
+  \renewcommand{\arraystretch}{1.14}
+  {\scriptsize
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{2.95cm}}
+    \toprule
+    \textbf{Własność} & \textbf{Warunek konieczny} & \textbf{Warunek dostateczny} & \textbf{Kontrprzykłady} \\
+    \midrule
+    Ściśle rosnąca na przedziale $I$ & $f' \wlr 0$ na $I$ (i brak podprzedziału z $f' \equiv 0$) & $f' > 0$ na $\Int I$ ($f$ ciągła na $I$) & $x^3$ ($f'(0)=0$); $-\frac{1}{x}$ na $\R\setminus\{0\}$ \\
+    \addlinespace[3pt]
+    Ekstremum w $x_0 \in \Int D_f$ & $f'(x_0) = 0$ (Tw. Fermata, gdy $f'(x_0)$ istnieje) & Zmiana znaku $f'$ (Met. I) lub $f'(x_0)=0, f''(x_0)\neq 0$ (Met. II) & $x^3$; $\abs{x}$; $x^4$; $x^2(2+\sin\frac{1}{x})$ \\
+    \addlinespace[3pt]
+    Ściśle wypukła na przedziale $I$ & $f'$ ściśle rosnąca; $f'' \wlr 0$ (bez podprzedziału $f'' \equiv 0$) & $f'' > 0$ na $\Int I$ ($f$ ciągła na $I$) & $x^4$ ($f''(0)=0$); $\abs{x}$ (brak $f'(0)$) \\
+    \addlinespace[3pt]
+    Punkt przegięcia w $x_0 \in \Int I$ & $f''(x_0) = 0$ (gdy $f$ różniczk. obok $x_0$ i istnieje $f''(x_0)$) & Zmiana znaku $f''$ w $x_0$ ($f$ ciągła w $x_0$) lub $f''(x_0)=0, f'''(x_0)\neq 0$ & $x^4$ ($f''(0)=0$); $\sqrt[3]{x}$ (brak $f'(0)$) \\
+    \bottomrule
+  \end{tabular}
+  }
+
+  \pause
+  \vspace{3pt}
+  \begin{block}{Kluczowa synteza}
+    {\small Wypukłość funkcji różniczkowalnej to dokładnie monotoniczność jej pochodnej $f'$ --- dzięki temu cała teoria II rzędu (kryterium $f''$, przegięcia) odzwierciedla teorię I rzędu, a nierówność Jensena przenosi wypukłość na klasyczne nierówności analizy (AM--GM).}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Literatura}
+  \nocite{*}
+  \printbibliography[heading=none]
+\end{frame}
+
+\end{document}

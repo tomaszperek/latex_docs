@@ -1,0 +1,197 @@
+\section{Przykłady zastosowania ortogonalizacji Grama-Schmidta dla konkretnych baz}
+
+W niniejszym rozdziale ilustrujemy działanie procedury Grama-Schmidta z Twierdzenia \ref{tw:gram-schmidt} na konkretnych bazach i układach liniowo niezależnych w różnych liniowych przestrzeniach euklidesowych. Rozpatrujemy kolejno klasyczne przypadki w $\R^3$ i $\R^4$ ze standardowym iloczynem skalarnym, przypadek niestandardowego iloczynu skalarnego oraz bazę jednomianów w przestrzeni wielomianów z iloczynem całkowym. Rozdział zamykamy krótkim omówieniem zachowania algorytmu dla układów liniowo zależnych oraz uwagami na temat rozkładu $QR$ i stabilności numerycznej.
+
+\subsection{Baza w przestrzeni \texorpdfstring{$\R^3$}{R3} ze standardowym iloczynem skalarnym}
+
+\begin{przyklad}[Ortogonalizacja i ortonormalizacja bazy w $\R^3$]\label{przyk:r3}
+    Rozważmy przestrzeń euklidesową $(\R^3, \inner{\cdot}{\cdot}_{\mathrm{st}})$ z bazą
+    \begin{equation*}
+        v_1 = (1, -1, 1), \qquad v_2 = (1, 0, 1), \qquad v_3 = (1, 1, 2).
+    \end{equation*}
+    (Liniową niezależność potwierdza wyznacznik $\det[v_1, v_2, v_3] = 1 \neq 0$.) Zastosujemy wzory \eqref{eq:gs} krok po kroku.
+
+    \textbf{Krok 1.} Przyjmujemy
+    \begin{equation*}
+        w_1 = v_1 = (1, -1, 1),
+    \end{equation*}
+    przy czym $\inner{w_1}{w_1} = 1^2 + (-1)^2 + 1^2 = 3$, czyli $\norm{w_1} = \sqrt{3}$.
+
+    \textbf{Krok 2.} Obliczamy $\inner{v_2}{w_1} = 1 \cdot 1 + 0 \cdot (-1) + 1 \cdot 1 = 2$, skąd
+    \begin{equation*}
+        w_2 = v_2 - \frac{\inner{v_2}{w_1}}{\inner{w_1}{w_1}} w_1
+        = (1, 0, 1) - \frac{2}{3}(1, -1, 1)
+        = \left(\frac{1}{3}, \frac{2}{3}, \frac{1}{3}\right).
+    \end{equation*}
+    Sprawdzamy: $\inner{w_2}{w_1} = \frac{1}{3} - \frac{2}{3} + \frac{1}{3} = 0$ oraz $\inner{w_2}{w_2} = \frac{1 + 4 + 1}{9} = \frac{2}{3}$, czyli $\norm{w_2} = \sqrt{\frac{2}{3}} = \frac{\sqrt{6}}{3}$.
+
+    \textbf{Krok 3.} Wyznaczamy iloczyny skalarne:
+    \begin{equation*}
+        \inner{v_3}{w_1} = 1 - 1 + 2 = 2, \qquad
+        \inner{v_3}{w_2} = 1 \cdot \frac{1}{3} + 1 \cdot \frac{2}{3} + 2 \cdot \frac{1}{3} = \frac{5}{3}.
+    \end{equation*}
+    Zatem
+    \begin{align*}
+        w_3 &= v_3 - \frac{\inner{v_3}{w_1}}{\inner{w_1}{w_1}} w_1 - \frac{\inner{v_3}{w_2}}{\inner{w_2}{w_2}} w_2 \\
+        &= (1, 1, 2) - \frac{2}{3}(1, -1, 1) - \frac{5/3}{2/3}\left(\frac{1}{3}, \frac{2}{3}, \frac{1}{3}\right) \\
+        &= \left(\frac{1}{3}, \frac{5}{3}, \frac{4}{3}\right) - \left(\frac{5}{6}, \frac{10}{6}, \frac{5}{6}\right)
+        = \left(-\frac{1}{2}, 0, \frac{1}{2}\right).
+    \end{align*}
+    Bezpośrednie sprawdzenie daje $\inner{w_3}{w_1} = -\frac{1}{2} + 0 + \frac{1}{2} = 0$, $\inner{w_3}{w_2} = -\frac{1}{6} + 0 + \frac{1}{6} = 0$ oraz $\inner{w_3}{w_3} = \frac{1}{2}$, czyli $\norm{w_3} = \frac{\sqrt{2}}{2}$.
+
+    Otrzymaliśmy bazę ortogonalną
+    \begin{equation*}
+        w_1 = (1, -1, 1), \qquad w_2 = \left(\frac{1}{3}, \frac{2}{3}, \frac{1}{3}\right), \qquad w_3 = \left(-\frac{1}{2}, 0, \frac{1}{2}\right).
+    \end{equation*}
+    Po unormowaniu wektorów (Wniosek \ref{wn:ortonormalizacja}) uzyskujemy bazę ortonormalną $(\R^3, \inner{\cdot}{\cdot}_{\mathrm{st}})$:
+    \begin{equation*}
+        e_1 = \frac{1}{\sqrt{3}}(1, -1, 1), \qquad
+        e_2 = \frac{1}{\sqrt{6}}(1, 2, 1), \qquad
+        e_3 = \frac{1}{\sqrt{2}}(-1, 0, 1).
+    \end{equation*}
+\end{przyklad}
+
+\begin{uwaga}[Zależność wyniku od kolejności wektorów]
+    Wynik procedury Grama-Schmidta zależy istotnie od uporządkowania wektorów bazy wyjściowej. Gdybyśmy w Przykładzie \ref{przyk:r3} zamienili kolejność pierwszych dwóch wektorów i rozpoczęli od $v_1' = (1, 0, 1)$, $v_2' = (1, -1, 1)$, $v_3' = (1, 1, 2)$, otrzymalibyśmy $w_1' = (1, 0, 1)$ oraz
+    \begin{equation*}
+        w_2' = (1, -1, 1) - \frac{2}{2}(1, 0, 1) = (0, -1, 0),
+    \end{equation*}
+    a więc zupełnie inną bazę ortogonalną tej samej płaszczyzny $\lin(v_1, v_2)$.
+\end{uwaga}
+
+\subsection{Układ liniowo niezależny w przestrzeni \texorpdfstring{$\R^4$}{R4}}
+
+\begin{przyklad}[Ortogonalizacja bazy podprzestrzeni w $\R^4$ i rzut ortogonalny, za \cite{Turek}]\label{przyk:r4}
+    W kartezjańskiej przestrzeni euklidesowej $(\R^4, \inner{\cdot}{\cdot}_{\mathrm{st}})$ rozważmy liniowo niezależny układ trzech wektorów
+    \begin{equation*}
+        v_1 = \begin{bmatrix} 2 \\ -2 \\ 0 \\ 0 \end{bmatrix}, \qquad
+        v_2 = \begin{bmatrix} 1 \\ 0 \\ 1 \\ 1 \end{bmatrix}, \qquad
+        v_3 = \begin{bmatrix} 1 \\ 0 \\ 1 \\ 0 \end{bmatrix}.
+    \end{equation*}
+    Wyznaczymy bazę ortogonalną i ortonormalną podprzestrzeni $W = \lin(v_1, v_2, v_3)$, a następnie obliczymy rzut ortogonalny wektora $v = [1, 1, 0, 0]^T$ na $W$.
+
+    Stosując procedurę Grama-Schmidta, dostajemy kolejno:
+    \begin{equation*}
+        w_1 = v_1 = \begin{bmatrix} 2 \\ -2 \\ 0 \\ 0 \end{bmatrix}, \qquad \inner{w_1}{w_1} = 8,
+    \end{equation*}
+    \begin{equation*}
+        w_2 = v_2 - \frac{\inner{v_2}{w_1}}{\inner{w_1}{w_1}} w_1
+        = \begin{bmatrix} 1 \\ 0 \\ 1 \\ 1 \end{bmatrix} - \frac{2}{8} \begin{bmatrix} 2 \\ -2 \\ 0 \\ 0 \end{bmatrix}
+        = \begin{bmatrix} 1 \\ 0 \\ 1 \\ 1 \end{bmatrix} - \begin{bmatrix} \frac{1}{2} \\[3pt] -\frac{1}{2} \\[3pt] 0 \\ 0 \end{bmatrix}
+        = \begin{bmatrix} \frac{1}{2} \\[3pt] \frac{1}{2} \\[3pt] 1 \\ 1 \end{bmatrix}, \qquad \inner{w_2}{w_2} = \frac{5}{2},
+    \end{equation*}
+    oraz wobec $\inner{v_3}{w_1} = 2$ i $\inner{v_3}{w_2} = \frac{1}{2} + 1 = \frac{3}{2}$:
+    \begin{align*}
+        w_3 &= v_3 - \frac{\inner{v_3}{w_1}}{\inner{w_1}{w_1}} w_1 - \frac{\inner{v_3}{w_2}}{\inner{w_2}{w_2}} w_2
+        = \begin{bmatrix} 1 \\ 0 \\ 1 \\ 0 \end{bmatrix}
+        - \frac{2}{8} \begin{bmatrix} 2 \\ -2 \\ 0 \\ 0 \end{bmatrix}
+        - \frac{3/2}{5/2} \begin{bmatrix} \frac{1}{2} \\[3pt] \frac{1}{2} \\[3pt] 1 \\ 1 \end{bmatrix} \\[4pt]
+        &= \begin{bmatrix} \frac{1}{2} \\[3pt] \frac{1}{2} \\[3pt] 1 \\ 0 \end{bmatrix}
+        - \begin{bmatrix} \frac{3}{10} \\[3pt] \frac{3}{10} \\[3pt] \frac{3}{5} \\[3pt] \frac{3}{5} \end{bmatrix}
+        = \begin{bmatrix} \frac{1}{5} \\[3pt] \frac{1}{5} \\[3pt] \frac{2}{5} \\[3pt] -\frac{3}{5} \end{bmatrix},
+        \qquad \inner{w_3}{w_3} = \frac{1 + 1 + 4 + 9}{25} = \frac{3}{5}.
+    \end{align*}
+    Po unormowaniu $\left(\norm{w_1} = 2\sqrt{2}, \norm{w_2} = \frac{\sqrt{10}}{2}, \norm{w_3} = \frac{\sqrt{15}}{5}\right)$ otrzymujemy bazę ortonormalną podprzestrzeni $W$:
+    \begin{equation*}
+        e_1 = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ -1 \\ 0 \\ 0 \end{bmatrix}, \qquad
+        e_2 = \frac{1}{\sqrt{10}} \begin{bmatrix} 1 \\ 1 \\ 2 \\ 2 \end{bmatrix}, \qquad
+        e_3 = \frac{1}{\sqrt{15}} \begin{bmatrix} 1 \\ 1 \\ 2 \\ -3 \end{bmatrix}.
+    \end{equation*}
+
+    Korzystając ze wzoru na rzut ortogonalny w bazie ortonormalnej (Twierdzenie \ref{tw:rzut-ort}), dla wektora $v = [1, 1, 0, 0]^T$ obliczamy $\inner{v}{e_1} = 0$, $\inner{v}{e_2} = \frac{2}{\sqrt{10}}$, $\inner{v}{e_3} = \frac{2}{\sqrt{15}}$, skąd
+    \begin{equation*}
+        P(v) = \frac{2}{10} \begin{bmatrix} 1 \\ 1 \\ 2 \\ 2 \end{bmatrix} + \frac{2}{15} \begin{bmatrix} 1 \\ 1 \\ 2 \\ -3 \end{bmatrix}
+        = \begin{bmatrix} \frac{1}{3} \\[3pt] \frac{1}{3} \\[3pt] \frac{2}{3} \\[3pt] 0 \end{bmatrix}.
+    \end{equation*}
+    Wektor błędu wynosi $v - P(v) = \left[\frac{2}{3}, \frac{2}{3}, -\frac{2}{3}, 0\right]^T$ (łatwo sprawdzić, że jest on prostopadły do $v_1, v_2, v_3$), a odległość wektora $v$ od podprzestrzeni $W$ jest na mocy Twierdzenia \ref{tw:odleglosc} równa $\dist(v, W) = \norm{v - P(v)} = \frac{2\sqrt{3}}{3}$.
+\end{przyklad}
+
+\subsection{Ortogonalizacja względem niestandardowego iloczynu skalarnego}
+
+Aby podkreślić, że wynik ortogonalizacji zależy nie tylko od samych wektorów, lecz również od struktury euklidesowej przestrzeni, rozważmy bazę standardową $\R^3$ przy niestandardowym iloczynie skalarnym.
+
+\begin{przyklad}[Baza standardowa w $\R^3$ z niestandardowym iloczynem skalarnym]\label{przyk:niestandardowy}
+    W przestrzeni $\R^3$ rozważmy iloczyn skalarny z Przykładu \ref{przyk:przestrzenie-euklidesowe}(2):
+    \begin{equation*}
+        \inner{(x_1, x_2, x_3)}{(y_1, y_2, y_3)} = x_1 y_1 + 2x_1 y_2 + 2x_2 y_1 + 9x_2 y_2 + 4x_3 y_3
+    \end{equation*}
+    oraz bazę standardową $v_1 = (1, 0, 0)$, $v_2 = (0, 1, 0)$, $v_3 = (0, 0, 1)$. Baza ta nie jest ortogonalna ani unormowana względem zadanego iloczynu, gdyż $\inner{v_1}{v_2} = 2 \neq 0$, $\inner{v_2}{v_2} = 9$ oraz $\inner{v_3}{v_3} = 4$.
+
+    Stosujemy proces Grama-Schmidta:
+    \begin{itemize}
+        \item $w_1 = v_1 = (1, 0, 0)$, gdzie $\inner{w_1}{w_1} = 1$,
+        \item ponieważ $\inner{v_2}{w_1} = 2$, otrzymujemy
+              \begin{equation*}
+                  w_2 = v_2 - \frac{\inner{v_2}{w_1}}{\inner{w_1}{w_1}} w_1 = (0, 1, 0) - 2(1, 0, 0) = (-2, 1, 0),
+              \end{equation*}
+              przy czym $\inner{w_2}{w_2} = (-2)^2 + 4(-2)\cdot 1 + 9 \cdot 1^2 = 5$,
+        \item ponieważ $\inner{v_3}{w_1} = 0$ oraz $\inner{v_3}{w_2} = 0$, dostajemy $w_3 = v_3 = (0, 0, 1)$, gdzie $\inner{w_3}{w_3} = 4$.
+    \end{itemize}
+    Po unormowaniu otrzymujemy bazę ortonormalną przestrzeni $\R^3$ względem tego iloczynu skalarnego:
+    \begin{equation*}
+        e_1 = (1, 0, 0), \qquad e_2 = \frac{1}{\sqrt{5}}(-2, 1, 0), \qquad e_3 = \left(0, 0, \frac{1}{2}\right).
+    \end{equation*}
+\end{przyklad}
+
+\subsection{Baza w przestrzeni wielomianów (wielomiany Legendre'a)}
+
+Ogólność Twierdzenia \ref{tw:gram-schmidt} pozwala stosować procedurę Grama-Schmidta także w podprzestrzeniach przestrzeni funkcyjnych, takich jak przestrzeń wielomianów $\R[x]$ z Przykładu \ref{przyk:przestrzenie-euklidesowe}(3).
+
+\begin{przyklad}[Ortogonalizacja bazy jednomianów w przestrzeni wielomianów]\label{przyk:legendre}
+    Rozważmy podprzestrzeń $\R_3[x]$ wielomianów stopnia co najwyżej $3$ z całkowym iloczynem skalarnym
+    \begin{equation*}
+        \inner{p}{q} = \int_{-1}^{1} p(t)q(t)\,dt
+    \end{equation*}
+    oraz standardową bazę jednomianów $v_0(x) = 1$, $v_1(x) = x$, $v_2(x) = x^2$, $v_3(x) = x^3$. Zauważmy najpierw, że dla nieparzystego $k$ zachodzi $\int_{-1}^{1} t^k\,dt = 0$, a dla parzystego $k$ mamy $\int_{-1}^{1} t^k\,dt = \frac{2}{k+1}$.
+
+    Przeprowadzamy kolejne kroki ortogonalizacji Grama-Schmidta:
+    \begin{enumerate}
+        \item $w_0(x) = 1$, przy czym $\inner{w_0}{w_0} = \int_{-1}^{1} 1\,dt = 2$.
+        \item Ponieważ $\inner{x}{1} = 0$, mamy $w_1(x) = x$ oraz $\inner{w_1}{w_1} = \int_{-1}^{1} t^2\,dt = \frac{2}{3}$.
+        \item Ponieważ $\inner{x^2}{1} = \frac{2}{3}$ oraz $\inner{x^2}{x} = 0$, dostajemy
+              \begin{equation*}
+                  w_2(x) = x^2 - \frac{2/3}{2} \cdot 1 - 0 \cdot x = x^2 - \frac{1}{3},
+              \end{equation*}
+              a kwadrat normy wynosi
+              \begin{equation*}
+                  \inner{w_2}{w_2} = \int_{-1}^{1} \left(t^4 - \frac{2}{3}t^2 + \frac{1}{9}\right) dt = \frac{2}{5} - \frac{4}{9} + \frac{2}{9} = \frac{8}{45}.
+              \end{equation*}
+        \item Ponieważ iloczyny funkcji nieparzystej $x^3$ z parzystymi wielomianami $w_0$ oraz $w_2$ są równe $0$, zaś $\inner{x^3}{x} = \int_{-1}^{1} t^4\,dt = \frac{2}{5}$, otrzymujemy
+              \begin{equation*}
+                  w_3(x) = x^3 - \frac{2/5}{2/3} x = x^3 - \frac{3}{5} x,
+              \end{equation*}
+              przy czym $\inner{w_3}{w_3} = \int_{-1}^{1} \left(t^6 - \frac{6}{5}t^4 + \frac{9}{25}t^2\right) dt = \frac{2}{7} - \frac{12}{25} + \frac{6}{25} = \frac{8}{175}$.
+    \end{enumerate}
+    Wielomiany $w_0, w_1, w_2, w_3$ (po przeskalowaniu tak, aby $P_k(1) = 1$) to pierwsze cztery klasyczne \textbf{wielomiany Legendre'a}:
+    \begin{equation*}
+        P_0(x) = 1, \qquad P_1(x) = x, \qquad P_2(x) = \frac{1}{2}(3x^2 - 1), \qquad P_3(x) = \frac{1}{2}(5x^3 - 3x).
+    \end{equation*}
+    Po unormowaniu w normie całkowej uzyskujemy bazę ortonormalną przestrzeni $\R_3[x]$:
+    \begin{equation*}
+        e_0(x) = \frac{1}{\sqrt{2}}, \quad
+        e_1(x) = \sqrt{\frac{3}{2}}\,x, \quad
+        e_2(x) = \sqrt{\frac{5}{8}}(3x^2 - 1), \quad
+        e_3(x) = \sqrt{\frac{7}{8}}(5x^3 - 3x).
+    \end{equation*}
+    Baza ta znajduje szerokie zastosowanie w teorii aproksymacji średniokwadratowej funkcji (Twierdzenie \ref{tw:odleglosc}) oraz w metodach kwadratur Gaussa.
+\end{przyklad}
+
+\subsection{Uwagi praktyczne: układy liniowo zależne, rozkład \texorpdfstring{$QR$}{QR} i stabilność numeryczna}
+
+Na zakończenie tego rozdziału odnotujmy trzy istotne aspekty praktycznego stosowania procedury Grama-Schmidta.
+
+\begin{uwaga}[Rozpoznawanie układów liniowo zależnych]
+    Jeżeli procedurę \eqref{eq:gs} zastosujemy do układu liniowo zależnego $(v_1, \ldots, v_n)$, to w pierwszym kroku $k$, dla którego $v_k \in \lin(v_1, \ldots, v_{k-1})$, otrzymamy $w_k = v_k - \proj_{\lin(v_1, \ldots, v_{k-1})}(v_k) = 0$. Na przykład w $(\R^4, \inner{\cdot}{\cdot}_{\mathrm{st}})$ dla układu $v_1 = (1, -1, 1, -1)$, $v_2 = (1, 1, 3, -1)$, $v_3 = (-3, 7, 1, 3)$ dostajemy kolejno $w_1 = (1, -1, 1, -1)$, $w_2 = (0, 2, 2, 0)$ oraz
+    \begin{equation*}
+        w_3 = (-3, 7, 1, 3) - \frac{-12}{4}(1, -1, 1, -1) - \frac{16}{8}(0, 2, 2, 0) = (0, 0, 0, 0),
+    \end{equation*}
+    co ujawnia liniową zależność ($v_3 = -5v_1 + 2v_2$). Pomijając pojawiające się wektory zerowe, można z dowolnego skończonego układu wektorów otrzymać bazę ortogonalną rozpinanej przez niego podprzestrzeni.
+\end{uwaga}
+
+\begin{uwaga}[Związek z rozkładem $QR$ i stabilnością numeryczną]
+    W kartezjańskiej przestrzeni euklidesowej $\Rn$ zastosowanie ortonormalizacji Grama-Schmidta do liniowo niezależnych kolumn $v_1, \ldots, v_n$ macierzy odwracalnej $A = [v_1, \ldots, v_n] \in M_n(\R)$ daje macierz ortogonalną $Q = [e_1, \ldots, e_n]$ oraz macierz górnotrójkątną $R = [r_{ij}]$ o dodatnich wyrazach na przekątnej ($r_{ij} = \inner{v_j}{e_i}$ dla $i < j$ oraz $r_{jj} = \norm{w_j} > 0$) taką, że
+    \begin{equation*}
+        A = QR.
+    \end{equation*}
+    W arytmetyce zmiennoprzecinkowej bezpośrednia realizacja wzoru \eqref{eq:gs} (tzw. \emph{klasyczny algorytm Grama-Schmidta}, CGS) może prowadzić do stopniowej utraty ortogonalności wskutek błędów zaokrągleń, zwłaszcza gdy wektory wyjściowe są niemal liniowo zależne. W zastosowaniach numerycznych stosuje się wówczas algebraicznie równoważny \emph{zmodyfikowany algorytm Grama-Schmidta} (MGS), w którym kolejne rzuty odejmuje się sekwencyjnie od bieżąco aktualizowanego wektora, co znacząco poprawia stabilność numeryczną obliczeń.
+\end{uwaga}

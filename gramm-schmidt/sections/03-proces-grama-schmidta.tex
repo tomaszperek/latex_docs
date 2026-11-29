@@ -1,0 +1,237 @@
+\section{Proces ortogonalizacji Grama-Schmidta i rzut ortogonalny}
+
+W niniejszym rozdziale przedstawiamy centralny wynik pierwszej części pracy --- twierdzenie o ortogonalizacji Grama-Schmidta --- oraz wyprowadzamy z niego najważniejsze konsekwencje strukturalne dla skończenie wymiarowych podprzestrzeni liniowych przestrzeni euklidesowych: istnienie i jednoznaczność rzutu ortogonalnego, własność najlepszej aproksymacji oraz twierdzenie o rozkładzie na sumę ortogonalną. Wywód opiera się na wykładzie S. Turka \cite{Turek}, uzupełnionym o uwagi dotyczące dopełniania układów ortogonalnych z \cite{Mecel}.
+
+\subsection{Twierdzenie o ortogonalizacji Grama-Schmidta}
+
+W rozdziale 2 wykazaliśmy, że każdy układ ortogonalny niezerowych wektorów jest liniowo niezależny (Twierdzenie \ref{tw:ort-lin-niez}). Proces Grama-Schmidta rozwiązuje zagadnienie odwrotne: pozwala w sposób konstruktywny przekształcić dowolny skończony układ liniowo niezależny w układ ortogonalny generujący dokładnie te same podprzestrzenie początkowe.
+
+\begin{tw}[Ortogonalizacja Grama-Schmidta]\label{tw:gram-schmidt}
+    Niech $(v_1, \ldots, v_n)$ będzie liniowo niezależnym układem wektorów w liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$. Zdefiniujmy indukcyjnie układ wektorów $(w_1, \ldots, w_n)$ wzorami:
+    \begin{equation}\label{eq:gs}
+        w_1 := v_1, \qquad w_k := v_k - \sum_{i=1}^{k-1} \frac{\inner{v_k}{w_i}}{\inner{w_i}{w_i}} w_i \qquad (k = 2, \ldots, n).
+    \end{equation}
+    Wówczas wektory $w_1, \ldots, w_n$ są niezerowe i spełniają następujące warunki:
+    \begin{enumerate}
+        \item $w_i \perp w_j$ dla wszystkich $i \neq j$ (układ $(w_1, \ldots, w_n)$ jest ortogonalny),
+        \item $\lin(w_1, \ldots, w_k) = \lin(v_1, \ldots, v_k)$ dla każdego $k \in \{1, \ldots, n\}$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Zastosujemy indukcję względem $k \in \{1, \ldots, n\}$, wykazując jednocześnie poprawność wzoru \eqref{eq:gs} (czyli niezerowość mianowników $\inner{w_i}{w_i}$), niezerowość wektora $w_k$ oraz warunki (1) i (2) dla układu $(w_1, \ldots, w_k)$.
+
+    Dla $k = 1$ mamy $w_1 = v_1$. Ponieważ układ $(v_1, \ldots, v_n)$ jest liniowo niezależny, wektor $v_1$ jest niezerowy, a warunki (1) i (2) są spełnione w sposób oczywisty.
+
+    Załóżmy teraz, że dla pewnego $k \in \{2, \ldots, n\}$ układ $(w_1, \ldots, w_{k-1})$ składa się z wektorów niezerowych oraz spełnia warunki:
+    \begin{equation*}
+        w_i \perp w_j \quad (1 \mlr i < j \mlr k - 1) \qquad \text{oraz} \qquad \lin(w_1, \ldots, w_{k-1}) = \lin(v_1, \ldots, v_{k-1}).
+    \end{equation*}
+    Ponieważ $w_1, \ldots, w_{k-1}$ są niezerowe, mamy $\inner{w_i}{w_i} > 0$ dla każdego $i = 1, \ldots, k - 1$, zatem wzór \eqref{eq:gs} poprawnie określa wektor $w_k$.
+
+    Z definicji \eqref{eq:gs} i założenia indukcyjnego wynika natychmiast, że
+    \begin{equation*}
+        v_k - w_k = \sum_{i=1}^{k-1} \frac{\inner{v_k}{w_i}}{\inner{w_i}{w_i}} w_i \in \lin(w_1, \ldots, w_{k-1}) = \lin(v_1, \ldots, v_{k-1}).
+    \end{equation*}
+    Wynika stąd po pierwsze, że $w_k \neq 0$: gdyby bowiem $w_k = 0$, to mielibyśmy $v_k \in \lin(v_1, \ldots, v_{k-1})$, co przeczy liniowej niezależności układu $(v_1, \ldots, v_n)$. Po drugie, skoro $w_k \in \lin(v_1, \ldots, v_k)$ oraz $v_k = w_k + (v_k - w_k) \in \lin(w_1, \ldots, w_k)$, a ponadto $\lin(w_1, \ldots, w_{k-1}) = \lin(v_1, \ldots, v_{k-1})$, otrzymujemy równość
+    \begin{equation*}
+        \lin(w_1, \ldots, w_k) = \lin(v_1, \ldots, v_k),
+    \end{equation*}
+    czyli warunek (2).
+
+    Pozostaje sprawdzić ortogonalność $w_j \perp w_k$ dla każdego $j \in \{1, \ldots, k - 1\}$. Korzystając z dwuliniowości iloczynu skalarnego oraz z ortogonalności układu $(w_1, \ldots, w_{k-1})$, obliczamy:
+    \begin{align*}
+        \inner{w_j}{w_k}
+        &= \inner{w_j}{v_k - \sum_{i=1}^{k-1} \frac{\inner{v_k}{w_i}}{\inner{w_i}{w_i}} w_i}
+        = \inner{w_j}{v_k} - \sum_{i=1}^{k-1} \frac{\inner{v_k}{w_i}}{\inner{w_i}{w_i}} \inner{w_j}{w_i} \\
+        &= \inner{w_j}{v_k} - \frac{\inner{v_k}{w_j}}{\inner{w_j}{w_j}} \inner{w_j}{w_j}
+        = \inner{w_j}{v_k} - \inner{v_k}{w_j} = 0.
+    \end{align*}
+    Zatem układ $(w_1, \ldots, w_k)$ jest ortogonalny, co na mocy zasady indukcji matematycznej kończy dowód.
+\end{dow}
+
+Dzieląc każdy z otrzymanych wektorów ortogonalnych $w_k$ przez jego normę, otrzymujemy układ ortonormalny.
+
+\begin{wn}[Ortonormalizacja i istnienie bazy ortonormalnej]\label{wn:ortonormalizacja}
+    Niech $(v_1, \ldots, v_n)$ będzie liniowo niezależnym układem wektorów w liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$, a $(w_1, \ldots, w_n)$ układem ortogonalnym otrzymanym za pomocą procedury \eqref{eq:gs}. Wówczas układ
+    \begin{equation*}
+        e_k := \frac{1}{\norm{w_k}} w_k \qquad (k = 1, \ldots, n)
+    \end{equation*}
+    jest układem ortonormalnym spełniającym $\lin(e_1, \ldots, e_k) = \lin(v_1, \ldots, v_k)$ dla każdego $k = 1, \ldots, n$. Ponadto wzór \eqref{eq:gs} można równoważnie zapisać w postaci
+    \begin{equation*}
+        w_k = v_k - \sum_{i=1}^{k-1} \inner{v_k}{e_i} e_i, \qquad e_k = \frac{w_k}{\norm{w_k}}.
+    \end{equation*}
+    W szczególności każda skończenie wymiarowa liniowa przestrzeń euklidesowa (oraz każda skończenie wymiarowa podprzestrzeń dowolnej przestrzeni euklidesowej) posiada bazę ortogonalną i bazę ortonormalną.
+\end{wn}
+
+W dowodzie kolejnego wniosku skorzystamy z klasycznego twierdzenia Steinitza z algebry liniowej (zob. np. \cite{Bialynicki,Kostrikin}), które przytaczamy poniżej bez dowodu.
+
+\begin{tw}[Steinitza o wymianie]\label{tw:steinitz}
+    Niech $V$ będzie przestrzenią liniową nad $\R$. Jeżeli $(u_1, \ldots, u_k)$ jest układem liniowo niezależnym w $V$, a $(b_1, \ldots, b_n)$ jest układem generującym przestrzeń $V$ (tj. $\lin(b_1, \ldots, b_n) = V$), to $k \mlr n$ oraz po odpowiedniej zmianie numeracji wektorów $b_1, \ldots, b_n$ układ $(u_1, \ldots, u_k, b_{k+1}, \ldots, b_n)$ również generuje przestrzeń $V$.
+
+    W szczególności, jeżeli $(b_1, \ldots, b_n)$ jest bazą przestrzeni $V$, to układ liniowo niezależny $(u_1, \ldots, u_k)$ można dopełnić pewnymi $n - k$ wektorami tej bazy do bazy przestrzeni $V$.
+\end{tw}
+
+\begin{wn}[Dopełnianie układu ortogonalnego do bazy]\label{wn:dopelnienie-bazy}
+    W skończenie wymiarowej liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ każdy układ ortogonalny wektorów niezerowych $(u_1, \ldots, u_k)$ (odpowiednio: układ ortonormalny) można dopełnić do bazy ortogonalnej (odpowiednio: ortonormalnej) przestrzeni $V$.
+\end{wn}
+
+\begin{dow}
+    Na mocy Twierdzenia \ref{tw:ort-lin-niez} układ $(u_1, \ldots, u_k)$ jest liniowo niezależny. Z Twierdzenia \ref{tw:steinitz} (Steinitza o wymianie) możemy dopełnić go wektorami $v_{k+1}, \ldots, v_n$ do bazy $(u_1, \ldots, u_k, v_{k+1}, \ldots, v_n)$ przestrzeni $V$. Stosując procedurę Grama-Schmidta \eqref{eq:gs} do tej bazy, w pierwszych $k$ krokach otrzymujemy bez zmian wektory $w_i = u_i$ (ponieważ dla $1 \mlr i < j \mlr k$ zachodzi $\inner{u_j}{u_i} = 0$), a kolejne kroki wyznaczają wektory $w_{k+1}, \ldots, w_n$ dopełniające $(u_1, \ldots, u_k)$ do bazy ortogonalnej $V$. W przypadku układu ortonormalnego wystarczy dodatkowo unormować wektory $w_{k+1}, \ldots, w_n$.
+\end{dow}
+
+\begin{uwaga}[Interpretacja geometryczna]
+    W kroku $k$-tym algorytmu Grama-Schmidta suma
+    \begin{equation*}
+        \sum_{i=1}^{k-1} \frac{\inner{v_k}{w_i}}{\inner{w_i}{w_i}} w_i
+    \end{equation*}
+    jest składową wektora $v_k$ leżącą w podprzestrzeni $W_{k-1} = \lin(v_1, \ldots, v_{k-1}) = \lin(w_1, \ldots, w_{k-1})$ (jak pokażemy w podrozdziale \ref{subsec:rzut}, jest to dokładnie rzut ortogonalny $v_k$ na $W_{k-1}$). Odjęcie tej składowej od $v_k$ pozostawia wektor $w_k$ prostopadły do całej podprzestrzeni $W_{k-1}$ (por. Rysunek \ref{fig:gs-geometria}).
+\end{uwaga}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.15]
+        \coordinate (O) at (0,0);
+        \coordinate (V1) at (3.6,0);
+        \coordinate (V2) at (2.2,2.1);
+        \coordinate (P2) at (2.2,0);
+        \coordinate (W2) at (0,2.1);
+
+        % Oś lin(v1)
+        \draw[gray!50, dashed] (-0.5,0) -- (4.5,0) node[right, black] {$\lin(v_1) = \lin(w_1)$};
+
+        % Wektory wejściowe
+        \draw[-latex, very thick, blue!75!black] (O) -- (V1) node[below] {$w_1 = v_1$};
+        \draw[-latex, very thick, black] (O) -- (V2) node[above right] {$v_2$};
+
+        % Rzut i składowa prostopadła
+        \draw[-latex, very thick, orange!85!black] (O) -- (P2) node[midway, below] {$\frac{\inner{v_2}{w_1}}{\inner{w_1}{w_1}} w_1$};
+        \draw[-latex, very thick, red!75!black] (O) -- (W2) node[left] {$w_2 = v_2 - \frac{\inner{v_2}{w_1}}{\inner{w_1}{w_1}} w_1$};
+
+        % Linie pomocnicze równoległoboku
+        \draw[dashed, gray!80!black] (P2) -- (V2);
+        \draw[dashed, gray!80!black] (W2) -- (V2);
+
+        % Kąt prosty
+        \draw (0,0.28) -- (0.28,0.28) -- (0.28,0);
+    \end{tikzpicture}
+    \caption{Geometryczna interpretacja kroku $k = 2$ procedury Grama-Schmidta: wektor $w_2$ powstaje z $v_2$ przez odjęcie jego rzutu na kierunek $w_1 = v_1$.}
+    \label{fig:gs-geometria}
+\end{figure}
+
+\begin{uwaga}[Jednoznaczność z dokładnością do znaków]
+    Dla ustalonego uporządkowanego układu liniowo niezależnego $(v_1, \ldots, v_n)$ każdy układ ortonormalny $(e_1, \ldots, e_n)$ spełniający $\lin(e_1, \ldots, e_k) = \lin(v_1, \ldots, v_k)$ dla wszystkich $k = 1, \ldots, n$ jest wyznaczony jednoznacznie z dokładnością do znaków poszczególnych wektorów $e_k$. Jeśli dodatkowo narzucimy warunek $\inner{v_k}{e_k} > 0$ dla każdego $k = 1, \ldots, n$, to baza ortonormalna $(e_1, \ldots, e_n)$ jest jedyna i pokrywa się z wynikiem ortonormalizacji Grama-Schmidta. Istotnie, z $\inner{v_k}{w_k} = \inner{w_k + (v_k - w_k)}{w_k} = \norm{w_k}^2 > 0$ wynika $\inner{v_k}{e_k} = \norm{w_k} > 0$.
+\end{uwaga}
+
+\subsection{Rzut ortogonalny i rozkład na sumę ortogonalną}\label{subsec:rzut}
+
+Twierdzenie \ref{tw:gram-schmidt} pozwala bez żadnych dodatkowych założeń o wymiarze całej przestrzeni $V$ skonstruować rzut ortogonalny na dowolną skończenie wymiarową podprzestrzeń $W \subs V$.
+
+\begin{tw}[O rzucie ortogonalnym]\label{tw:rzut-ort}
+    Niech $W$ będzie skończenie wymiarową podprzestrzenią liniową przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$. Istnieje wówczas dokładnie jedno przekształcenie liniowe $\fun{P}{V}{W}$ takie, że:
+    \begin{enumerate}
+        \item $P(w) = w$ dla każdego $w \in W$,
+        \item $v - P(v) \perp W$ dla każdego $v \in V$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    \textit{Istnienie.} Jeżeli $W = \{0\}$, to przekształcenie zerowe $P(v) = 0$ spełnia warunki (1) i (2). Załóżmy teraz, że $m = \dim W \wlr 1$. Stosując Twierdzenie \ref{tw:gram-schmidt} do dowolnej bazy podprzestrzeni $W$, otrzymujemy bazę ortogonalną $(w_1, \ldots, w_m)$ podprzestrzeni $W$. Określmy odwzorowanie $\fun{P}{V}{W}$ wzorem
+    \begin{equation}\label{eq:wzor-rzut}
+        P(v) := \sum_{i=1}^{m} \frac{\inner{v}{w_i}}{\inner{w_i}{w_i}} w_i.
+    \end{equation}
+    Liniowość przekształcenia $P$ wynika wprost z liniowości iloczynu skalarnego względem pierwszej zmiennej: dla dowolnych $v_1, v_2 \in V$ oraz $a \in \R$ mamy
+    \begin{equation*}
+        P(v_1 + v_2) = \sum_{i=1}^{m} \frac{\inner{v_1 + v_2}{w_i}}{\inner{w_i}{w_i}} w_i = P(v_1) + P(v_2), \qquad P(av_1) = \sum_{i=1}^{m} \frac{\inner{av_1}{w_i}}{\inner{w_i}{w_i}} w_i = aP(v_1).
+    \end{equation*}
+    Aby sprawdzić warunek (2), ustalmy $v \in V$ oraz dowolny indeks $j \in \{1, \ldots, m\}$. Korzystając z ortogonalności bazy $(w_1, \ldots, w_m)$, dostajemy
+    \begin{equation*}
+        \inner{w_j}{v - P(v)} = \inner{w_j}{v} - \sum_{i=1}^{m} \frac{\inner{v}{w_i}}{\inner{w_i}{w_i}} \inner{w_j}{w_i} = \inner{w_j}{v} - \frac{\inner{v}{w_j}}{\inner{w_j}{w_j}} \inner{w_j}{w_j} = 0.
+    \end{equation*}
+    Ponieważ $(w_1, \ldots, w_m)$ rozpina $W$, na mocy Uwagi \ref{uw:dopelnienie} wynika stąd $v - P(v) \perp W$.
+
+    Dla sprawdzenia (1) niech $w \in W$. Wówczas $w - P(w) \in W$, a jednocześnie na mocy (2) wektor $w - P(w)$ jest ortogonalny do $W$. Stąd $\inner{w - P(w)}{w - P(w)} = 0$, czyli $w - P(w) = 0$, a więc $P(w) = w$.
+
+    \textit{Jednoznaczność.} Przypuśćmy, że odwzorowanie $\fun{R}{V}{W}$ również spełnia warunki (1) i (2), i ustalmy dowolny wektor $v \in V$. Wówczas $v - P(v) \perp W$ oraz $v - R(v) \perp W$, skąd
+    \begin{equation*}
+        P(v) - R(v) = (v - R(v)) - (v - P(v)) \perp W.
+    \end{equation*}
+    Z drugiej strony $P(v) - R(v) \in W$, więc $\inner{P(v) - R(v)}{P(v) - R(v)} = 0$, co implikuje $P(v) = R(v)$. Wobec dowolności $v \in V$ otrzymujemy $R = P$.
+\end{dow}
+
+\begin{defi}[Rzut ortogonalny]
+    Jedyne odwzorowanie $\fun{P}{V}{W}$ spełniające warunki (1) i (2) Twierdzenia \ref{tw:rzut-ort} nazywamy \textbf{rzutem ortogonalnym} (lub \textbf{prostopadłym}) przestrzeni $V$ na podprzestrzeń $W$ i oznaczamy przez $P$ lub $\proj_W$. Jeżeli $(e_1, \ldots, e_m)$ jest bazą ortonormalną podprzestrzeni $W$, to wzór \eqref{eq:wzor-rzut} upraszcza się do postaci
+    \begin{equation*}
+        P(v) = \sum_{i=1}^{m} \inner{v}{e_i} e_i.
+    \end{equation*}
+\end{defi}
+
+W szczególności w kroku $k$-tym algorytmu Grama-Schmidta \eqref{eq:gs} zachodzi równość $w_k = v_k - \proj_{W_{k-1}}(v_k)$, gdzie $W_{k-1} = \lin(v_1, \ldots, v_{k-1})$. Rzut ortogonalny ma ponadto kluczową własność metryczną: wyznacza najbliższy element podprzestrzeni $W$ dla zadanego wektora $v \in V$.
+
+\begin{tw}[Własność najlepszej aproksymacji]\label{tw:odleglosc}
+    Niech $W$ będzie skończenie wymiarową podprzestrzenią liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$, a $\fun{P}{V}{W}$ rzutem ortogonalnym na $W$. Wówczas dla każdego wektora $v \in V$ zachodzi
+    \begin{equation*}
+        \norm{v - P(v)} = \dist(v, W) = \inf\setof{\norm{v - u}}{u \in W},
+    \end{equation*}
+    przy czym infimum to jest osiągane wyłącznie dla $u = P(v)$.
+\end{tw}
+
+\begin{dow}
+    Niech $u \in W$ będzie dowolnym wektorem. Ponieważ $v - P(v) \perp W$ oraz $P(v) - u \in W$, wektory $v - P(v)$ i $P(v) - u$ są ortogonalne. Na mocy formuły Pitagorasa otrzymujemy
+    \begin{equation*}
+        \norm{v - u}^2 = \norm{(v - P(v)) + (P(v) - u)}^2 = \norm{v - P(v)}^2 + \norm{P(v) - u}^2 \wlr \norm{v - P(v)}^2.
+    \end{equation*}
+    Stąd $\norm{v - P(v)} \mlr \norm{v - u}$, przy czym dla $u \neq P(v)$ mamy $\norm{P(v) - u}^2 > 0$, a więc nierówność ostrą $\norm{v - P(v)} < \norm{v - u}$.
+\end{dow}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        % Podprzestrzeń W (płaszczyzna)
+        \fill[blue!8] (-0.8,-0.5) -- (4.2,-0.5) -- (5.4,1.1) -- (0.4,1.1) -- cycle;
+        \draw[blue!60!black, thick] (-0.8,-0.5) -- (4.2,-0.5) -- (5.4,1.1) -- (0.4,1.1) -- cycle;
+        \node[blue!60!black] at (4.7,0.75) {$W$};
+
+        % Punkty
+        \coordinate (O) at (0.6,0.1);
+        \coordinate (P) at (3.2,0.45);
+        \coordinate (V) at (3.2,2.55);
+        \coordinate (Upt) at (1.5,0.75);
+
+        % Wektory
+        \draw[-latex, very thick, black] (O) -- (V) node[midway, above left] {$v$};
+        \draw[-latex, very thick, blue!75!black] (O) -- (P) node[midway, below right] {$P(v)$};
+        \draw[-latex, very thick, red!75!black] (P) -- (V) node[midway, right] {$v - P(v) \in W^\perp$};
+        \draw[dashed, gray!80!black, thick] (V) -- (Upt);
+        \fill[gray!80!black] (Upt) circle (1.5pt) node[below left] {$u$};
+
+        % Kąt prosty
+        \draw (3.2,0.72) -- (2.93,0.68) -- (2.93,0.41);
+    \end{tikzpicture}
+    \caption{Geometryczna interpretacja rzutu ortogonalnego $P(v)$ oraz własności najlepszej aproksymacji (Twierdzenie \ref{tw:odleglosc}).}
+    \label{fig:rzut-prostopadly}
+\end{figure}
+
+Istnienie rzutu ortogonalnego pozwala natychmiast uzyskać rozkład przestrzeni na sumę ortogonalną dowolnej skończenie wymiarowej podprzestrzeni i jej dopełnienia ortogonalnego.
+
+\begin{tw}[O sumie ortogonalnej]\label{tw:suma-ort}
+    Niech $W$ będzie skończenie wymiarową podprzestrzenią liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$. Wówczas zachodzi rozkład na sumę ortogonalną
+    \begin{equation*}
+        V = W \oplus W^\perp.
+    \end{equation*}
+    Jeżeli dodatkowo $\dim V = n < \infty$, to $\dim W^\perp = n - \dim W$ oraz $(W^\perp)^\perp = W$.
+\end{tw}
+
+\begin{dow}
+    Z Uwagi \ref{uw:dopelnienie} wiemy, że $W^\perp$ jest podprzestrzenią liniową $V$ oraz $W \cap W^\perp = \{0\}$. Niech $\fun{P}{V}{W}$ będzie rzutem ortogonalnym na $W$ (Twierdzenie \ref{tw:rzut-ort}). Dla każdego $v \in V$ mamy $P(v) \in W$ oraz $v - P(v) \in W^\perp$, a zatem
+    \begin{equation*}
+        v = P(v) + (v - P(v)) \in W + W^\perp.
+    \end{equation*}
+    Stąd $V = W + W^\perp$, czyli $V = W \oplus W^\perp$.
+
+    Jeśli $\dim V = n < \infty$, to z twierdzenia o wymiarze sumy prostej dostajemy $\dim W^\perp = n - \dim W$. Ponieważ z definicji $W \subs (W^\perp)^\perp$ oraz $\dim (W^\perp)^\perp = n - \dim W^\perp = \dim W$, zachodzi równość $(W^\perp)^\perp = W$.
+\end{dow}
+
+\begin{uwaga}[Rzut i symetria ortogonalna]
+    W ogólnym języku rozkładów na sumę prostą $V = V_1 \oplus V_2$ (gdzie $v = v_1 + v_2$ z $v_1 \in V_1$, $v_2 \in V_2$) przekształcenie $T(v_1 + v_2) = v_1$ nazywa się rzutem na $V_1$ równoległym do $V_2$, natomiast $S(v_1 + v_2) = v_1 - v_2$ nazywa się symetrią względem $V_1$ równoległą do $V_2$. Rzut ortogonalny $P$ na podprzestrzeń $W$ jest więc rzutem na $W$ równoległym do $W^\perp$, zaś przekształcenie $S(v) = 2P(v) - v$ nazywamy \textbf{symetrią ortogonalną} względem $W$.
+\end{uwaga}

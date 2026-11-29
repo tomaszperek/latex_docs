@@ -1,0 +1,34 @@
+\section{Podsumowanie}
+
+W niniejszej pracy przedstawiono spójny aparat analizy matematycznej służący do badania lokalnego i globalnego kształtu wykresu funkcji rzeczywistej jednej zmiennej. Rozważania podzielono na dwie komplementarne części odpowiadające kolejnym stopniom różniczkowania funkcji: własności pierwszego rzędu (monotoniczność i ekstrema lokalne) oraz własności drugiego rzędu (wypukłość, wklęsłość i punkty przegięcia).
+
+Najważniejszym wspólnym motywem obu części jest wyraźne rozróżnienie między warunkami \textbf{koniecznymi}, warunkami \textbf{dostatecznymi} oraz pełnymi \textbf{charakteryzacjami równoważnymi}:
+\begin{itemize}
+    \item w badaniu monotoniczności na przedziale warunek $f' > 0$ jest dostateczny dla ścisłego wzrostu, lecz nie jest konieczny ($f(x) = x^3$); pełną równoważność daje nieujemność $f'$ wraz z brakiem przedziałów stałości ($f' \not\equiv 0$ na podprzedziałach), przy czym kluczową rolę odgrywa założenie, że dziedzina jest przedziałem ($f(x) = -\frac{1}{x}$ na $\R \setminus \{0\}$);
+    \item w badaniu ekstremów lokalnych twierdzenie Fermata ($f'(x_0) = 0$) stanowi warunek konieczny jedynie dla punktów wewnętrznych, w których funkcja jest różniczkowalna; kryteria dostateczne oparte na zmianie znaku $f'$ (Metoda I), znaku $f''(x_0)$ (Metoda II) oraz pierwszej niezerowej pochodnej wyższego rzędu (Metoda III) tworzą hierarchię narzędzi o rosnących wymaganiach regularności;
+    \item wypukłość, zdefiniowana geometrycznie przez położenie wykresu pod cięciwami, prowadzi wprost do nierówności Jensena --- uniwersalnego narzędzia dowodzenia klasycznych nierówności (m.in. ważonej nierówności AM--GM oraz nierówności między średnimi potęgowymi);
+    \item dzięki monotoniczności ilorazów różnicowych wypukłość funkcji różniczkowalnej sprowadza się dokładnie do monotoniczności jej pierwszej pochodnej, co natychmiast przenosi wszystkie twierdzenia (i subtelne kontrprzykłady) z Rozdziału 2 na poziom drugiej pochodnej i punktów przegięcia.
+\end{itemize}
+
+Zestawienie najważniejszych twierdzeń, relacji logicznych oraz klasycznych kontrprzykładów zebrano w Tabeli \ref{tab:podsumowanie}.
+
+\begin{table}[ht]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{3.0cm}}
+        \toprule
+        \textbf{Własność} & \textbf{Warunek konieczny} & \textbf{Warunek dostateczny} & \textbf{Kluczowy kontrprzykład} \\
+        \midrule
+        Ściśle rosnąca na przedziale $I$ & $f'(x) \wlr 0$ na $I$ (i brak podprzedziału z $f' \equiv 0$) & $f'(x) > 0$ na $\Int I$ (dla $f$ ciągłej na $I$) & $x^3$ ($f'(0)=0$); $-\frac{1}{x}$ na $\R \setminus \{0\}$ \\
+        \addlinespace
+        Ekstremum lokalne w $x_0 \in \Int D_f$ & $f'(x_0) = 0$ (Tw. Fermata, gdy $f'(x_0)$ istnieje) & Zmiana znaku $f'$ w $x_0$ (Metoda I) lub $f'(x_0)=0, f''(x_0) \neq 0$ (Metoda II) & $x^3$ (brak ekstr.); $\abs{x}$ (brak $f'(0)$); $x^4$ ($f''(0)=0$) \\
+        \addlinespace
+        Ściśle wypukła na przedziale $I$ & $f'$ ściśle rosnąca; $f''(x) \wlr 0$ (i brak podprzedziału z $f'' \equiv 0$) & $f''(x) > 0$ na $\Int I$ (dla $f$ ciągłej na $I$) & $x^4$ ($f''(0)=0$); $\abs{x}$ (brak $f'(0)$) \\
+        \addlinespace
+        Punkt przegięcia w $x_0 \in \Int I$ & $f''(x_0) = 0$ (gdy $f$ różniczk. obok $x_0$ i istnieje $f''(x_0)$) & Zmiana znaku $f''$ w $x_0$ (dla $f$ ciągłej w $x_0$) lub $f''(x_0)=0, f'''(x_0) \neq 0$ & $x^4$ ($f''(0)=0$, brak przeg.); $\sqrt[3]{x}$ (brak $f'(0)$) \\
+        \bottomrule
+    \end{tabular}
+    \caption{Zestawienie warunków koniecznych, warunków dostatecznych oraz klasycznych kontrprzykładów dla monotoniczności, ekstremów lokalnych, wypukłości i punktów przegięcia.}
+    \label{tab:podsumowanie}
+\end{table}

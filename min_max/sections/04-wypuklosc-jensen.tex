@@ -1,0 +1,218 @@
+\section{Funkcje wypukłe i wklęsłe. Nierówność Jensena}
+
+W niniejszym rozdziale wprowadzamy definicje funkcji wypukłej i wklęsłej, omawiamy ich sens geometryczny i elementarne własności, wyprowadzamy charakteryzację za pomocą ilorazów różnicowych, a następnie dowodzimy nierówności Jensena oraz pokazujemy jej klasyczne zastosowania. Podstawą wywodu są wykład \cite{Grochowski} oraz podręczniki \cite{Fichtenholz,Kuratowski}.
+
+\subsection{Definicja, interpretacja geometryczna i podstawowe własności}
+
+\begin{defi}[Funkcja wypukła i wklęsła]\label{def:wypuklosc}
+    Niech $I \subs \R$ będzie przedziałem (dowolnego typu). Funkcję $\fun{f}{I}{\R}$ nazywamy:
+    \begin{enumerate}
+        \item \textbf{wypukłą} na $I$, jeżeli dla wszystkich $x_1, x_2 \in I$ oraz dla wszystkich wag $q_1, q_2 \wlr 0$ takich, że $q_1 + q_2 = 1$, zachodzi nierówność
+        \begin{equation}\label{eq:wypuklosc}
+            f(q_1 x_1 + q_2 x_2) \mlr q_1 f(x_1) + q_2 f(x_2);
+        \end{equation}
+        \item \textbf{wklęsłą} na $I$, jeżeli dla wszystkich $x_1, x_2 \in I$ oraz $q_1, q_2 \wlr 0$, $q_1 + q_2 = 1$, zachodzi nierówność przeciwna
+        \begin{equation}\label{eq:wkleslosc}
+            f(q_1 x_1 + q_2 x_2) \wlr q_1 f(x_1) + q_2 f(x_2).
+        \end{equation}
+    \end{enumerate}
+    Jeżeli w \eqref{eq:wypuklosc} (odpowiednio: w \eqref{eq:wkleslosc}) dla każdych różnych punktów $x_1 \neq x_2$ z $I$ oraz wszystkich $q_1, q_2 > 0$ z $q_1 + q_2 = 1$ zachodzi \textbf{nierówność ostra}, to funkcję $f$ nazywamy \textbf{ściśle wypukłą} (odpowiednio: \textbf{ściśle wklęsłą}) na $I$.
+\end{defi}
+
+Równoważnie, podstawiając $q_1 = 1 - t$ i $q_2 = t$ dla $t \in [0, 1]$, warunek wypukłości \eqref{eq:wypuklosc} zapisuje się jako
+\begin{equation*}
+    f\big((1 - t)x_1 + t x_2\big) \mlr (1 - t) f(x_1) + t f(x_2).
+\end{equation*}
+Zauważmy, że gdy $x_1 < x < x_2$ należą do $I$, to punkt $x$ zapisuje się jednoznacznie jako kombinacja wypukła $x = q_1 x_1 + q_2 x_2$ z dodatnimi wagami
+\begin{equation*}
+    q_1 = \frac{x_2 - x}{x_2 - x_1}, \qquad q_2 = \frac{x - x_1}{x_2 - x_1} \qquad (q_1 + q_2 = 1).
+\end{equation*}
+Równanie cięciwy łączącej punkty $(x_1, f(x_1))$ oraz $(x_2, f(x_2))$ wykresu funkcji $f$ ma wówczas postać
+\begin{equation*}
+    y(x) = f(x_1) + \frac{f(x_2) - f(x_1)}{x_2 - x_1}(x - x_1) = \frac{x_2 - x}{x_2 - x_1} f(x_1) + \frac{x - x_1}{x_2 - x_1} f(x_2) = q_1 f(x_1) + q_2 f(x_2).
+\end{equation*}
+Stąd wynika bezpośrednia \textbf{interpretacja geometryczna}: funkcja $f$ jest wypukła na przedziale $I$ wtedy i tylko wtedy, gdy łuk jej wykresu nad dowolnym podprzedziałem $[x_1, x_2] \subs I$ leży \textbf{nie wyżej} (poniżej lub na) cięciwie łączącej końce $(x_1, f(x_1))$ i $(x_2, f(x_2))$ (por. Rysunek \ref{fig:wypuklosc-cieciwa}). Analogicznie wykres funkcji wklęsłej leży nad każdą swoją cięciwą.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.0]
+        \draw[-latex, gray] (-0.5,0) -- (6.2,0) node[right, black] {$x$};
+        \draw[-latex, gray] (0,-0.4) -- (0,4.2) node[above, black] {$y$};
+
+        % Wykres funkcji wypukłej f(x) = 0.2*(x-1.2)^2 + 0.5
+        \draw[very thick, blue!75!black, domain=0.2:5.3, samples=70] plot (\x, {0.18*(\x-1.1)*(\x-1.1) + 0.55}) node[right] {$y = f(x)$};
+
+        % Punkty x1, x, x2
+        \coordinate (X1) at (0.8, {0.18*(0.8-1.1)*(0.8-1.1) + 0.55});
+        \coordinate (X2) at (4.8, {0.18*(4.8-1.1)*(4.8-1.1) + 0.55});
+        \coordinate (XM) at (3.2, {0.18*(3.2-1.1)*(3.2-1.1) + 0.55});
+        \coordinate (CM) at (3.2, {0.4*(0.18*(0.8-1.1)*(0.8-1.1) + 0.55) + 0.6*(0.18*(4.8-1.1)*(4.8-1.1) + 0.55)});
+
+        % Cięciwa
+        \draw[thick, red!75!black] (X1) -- (X2) node[pos=0.22, above left, font=\small] {cięciwa};
+
+        % Rzutowania na oś x
+        \draw[dashed, gray] (0.8,0) node[below, black, font=\small] {$x_1$} -- (X1);
+        \draw[dashed, gray] (4.8,0) node[below, black, font=\small] {$x_2$} -- (X2);
+        \draw[dashed, gray] (3.2,0) node[below, black, font=\small] {$q_1 x_1 + q_2 x_2$} -- (CM);
+
+        % Punkty i etykiety
+        \fill[blue!75!black] (X1) circle (2pt);
+        \fill[blue!75!black] (X2) circle (2pt);
+        \fill[blue!75!black] (XM) circle (2pt) node[below right, xshift=2pt, yshift=-3pt, font=\footnotesize] {$f(q_1 x_1 + q_2 x_2)$};
+        \fill[red!75!black] (CM) circle (2pt) node[above left, yshift=3pt, font=\footnotesize] {$q_1 f(x_1) + q_2 f(x_2)$};
+    \end{tikzpicture}
+    \caption{Interpretacja geometryczna funkcji wypukłej: dla każdego punktu $q_1 x_1 + q_2 x_2$ z odcinka $[x_1, x_2]$ wartość funkcji leży nie wyżej niż cięciwa łącząca punkty $(x_1, f(x_1))$ i $(x_2, f(x_2))$.}
+    \label{fig:wypuklosc-cieciwa}
+\end{figure}
+
+Wprost z Definicji \ref{def:wypuklosc} wynika, że funkcja $f$ jest wklęsła (odpowiednio: ściśle wklęsła) wtedy i tylko wtedy, gdy funkcja $-f$ jest wypukła (odpowiednio: ściśle wypukła). Pozwala to sprowadzać twierdzenia dla funkcji wklęsłych do odpowiednich wyników dla funkcji wypukłych. Poniższy fakt zbiera podstawowe własności funkcji wypukłych (por. \cite{Grochowski}).
+
+\begin{fakt}[Podstawowe własności funkcji wypukłych]\label{fakt:wlasnosci-wypuklych}
+    Niech $I \subs \R$ będzie przedziałem.
+    \begin{enumerate}
+        \item Funkcja afiniczna $f(x) = ax + b$ jest jednocześnie wypukła i wklęsła (ale nie jest ani ściśle wypukła, ani ściśle wklęsła).
+        \item Jeżeli $f, g$ są funkcjami wypukłymi na $I$ oraz $c \wlr 0$, to funkcje $c f$ oraz $f + g$ są wypukłe na $I$.
+        \item Jeżeli $\fun{f}{I}{J}$ jest wypukła, a $\fun{\varphi}{J}{\R}$ jest niemalejąca i wypukła, to złożenie $\varphi \circ f$ jest funkcją wypukłą na $I$.
+        \item Jeżeli bijekcje $\fun{f}{I}{J}$ oraz $\fun{g = f^{-1}}{J}{I}$ są funkcjami wzajemnie odwrotnymi, to:
+              \begin{enumerate}
+                  \item $f$ jest wypukła i rosnąca wtedy i tylko wtedy, gdy $g$ jest wklęsła i rosnąca;
+                  \item $f$ jest wypukła i malejąca wtedy i tylko wtedy, gdy $g$ jest wypukła i malejąca.
+              \end{enumerate}
+        \item Niestała funkcja wypukła na przedziale $I$ nie może osiągać swojej wartości największej (maksimum globalnego) w żadnym punkcie wewnętrznym $x_0 \in \Int I$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{dow}
+    Własności (1) i (2) wynikają bezpośrednio z liniowości prawej strony nierówności \eqref{eq:wypuklosc}. Dla dowodu (3) zauważmy, że dla $x_1, x_2 \in I$ oraz $q_1, q_2 \wlr 0$ ($q_1 + q_2 = 1$) mamy $f(q_1 x_1 + q_2 x_2) \mlr q_1 f(x_1) + q_2 f(x_2)$, a z monotoniczności i wypukłości funkcji $\varphi$ dostajemy
+    \begin{equation*}
+        \varphi\big(f(q_1 x_1 + q_2 x_2)\big) \mlr \varphi\big(q_1 f(x_1) + q_2 f(x_2)\big) \mlr q_1 \varphi(f(x_1)) + q_2 \varphi(f(x_2)).
+    \end{equation*}
+    Aby wykazać (4), ustalmy $y_1 = f(x_1)$, $y_2 = f(x_2) \in J$. Wypukłość $f$ daje $f(q_1 x_1 + q_2 x_2) \mlr q_1 y_1 + q_2 y_2$. Nakładając na obie strony funkcję odwrotną $g = f^{-1}$, otrzymujemy:
+    \begin{itemize}
+        \item gdy $f$ (a więc i $g$) jest rosnąca: $q_1 g(y_1) + q_2 g(y_2) \mlr g(q_1 y_1 + q_2 y_2)$, czyli $g$ jest wklęsła;
+        \item gdy $f$ (a więc i $g$) jest malejąca: zwrot nierówności ulega odwróceniu, tj. $q_1 g(y_1) + q_2 g(y_2) \wlr g(q_1 y_1 + q_2 y_2)$, czyli $g$ pozostaje wypukła (przykładem jest $f(x) = g(x) = \frac{1}{x}$ na $(0, +\infty)$).
+    \end{itemize}
+    Implikacje odwrotne wynikają z symetrii ról funkcji $f$ i $g$.
+
+    Na koniec wykażemy (5). Przypuśćmy, że funkcja wypukła $f$ osiąga maksimum globalne $M = f(x_0)$ w punkcie wewnętrznym $x_0 \in \Int I$, i ustalmy dowolny punkt $x \in I \setminus \{x_0\}$. Ponieważ $x_0 \in \Int I$, istnieje punkt $y \in I$ leżący po przeciwnej stronie $x_0$ niż $x$, skąd $x_0 = t x + (1 - t) y$ dla pewnego $t \in (0, 1)$. Z wypukłości $f$ oraz z nierówności $f(x) \mlr M$, $f(y) \mlr M$ otrzymujemy
+    \begin{equation*}
+        M = f(x_0) \mlr t f(x) + (1 - t) f(y) \mlr t M + (1 - t) M = M.
+    \end{equation*}
+    Zatem $t(M - f(x)) + (1 - t)(M - f(y)) = 0$. Skoro $t > 0$ i oba składniki są nieujemne, musi być $f(x) = M$. Wobec dowolności $x \in I$ funkcja $f$ jest stała.
+\end{dow}
+
+\begin{uwaga}[Ciągłość funkcji wypukłej]\label{uw:ciaglosc-wypuklej}
+    W Definicji \ref{def:wypuklosc} nie trzeba zakładać ciągłości funkcji $f$ na przedziale otwartym: można wykazać (zob. \cite{Fichtenholz,Kuratowski}), że każda funkcja wypukła na przedziale otwartym $(a, b)$ jest na nim automatycznie ciągła. Na końcach przedziału domkniętego funkcja wypukła może jednak mieć nieciągłość skokową w górę --- przykładem jest funkcja $f(x) = 0$ dla $x \in [0, 1)$ oraz $f(1) = 1$, która spełnia nierówność \eqref{eq:wypuklosc} na całym $[0, 1]$, lecz nie jest ciągła w $x = 1$.
+\end{uwaga}
+
+\subsection{Charakteryzacja przez ilorazy różnicowe}
+
+Kluczowym pomostem między geometryczną definicją wypukłości a rachunkiem różniczkowym jest monotoniczność ilorazów różnicowych (por. \cite{Grochowski}).
+
+\begin{lem}[Monotoniczność ilorazów różnicowych funkcji wypukłej]\label{lem:ilorazy-roznicowe}
+    Funkcja $\fun{f}{I}{\R}$ określona na przedziale $I$ jest wypukła na $I$ wtedy i tylko wtedy, gdy dla wszystkich punktów $x_1, x, x_2 \in I$ spełniających $x_1 < x < x_2$ zachodzą nierówności
+    \begin{equation}\label{eq:ilorazy-wypuklosc}
+        \frac{f(x) - f(x_1)}{x - x_1} \mlr \frac{f(x_2) - f(x_1)}{x_2 - x_1} \mlr \frac{f(x_2) - f(x)}{x_2 - x}.
+    \end{equation}
+    Funkcja $f$ jest ściśle wypukła na $I$ wtedy i tylko wtedy, gdy w \eqref{eq:ilorazy-wypuklosc} zachodzą nierówności ostre.
+\end{lem}
+
+\begin{dow}
+    Dla dowolnych $x_1 < x < x_2$ w przedziale $I$ zapiszmy $x = \frac{x_2 - x}{x_2 - x_1} x_1 + \frac{x - x_1}{x_2 - x_1} x_2$. Definicja wypukłości \eqref{eq:wypuklosc} dla tych punktów przybiera równoważną postać
+    \begin{equation}\label{eq:wypuklosc-liniowa}
+        (x_2 - x_1) f(x) \mlr (x_2 - x) f(x_1) + (x - x_1) f(x_2).
+    \end{equation}
+    Zauważmy, że lewą stronę można zapisać jako $(x_2 - x)f(x) + (x - x_1)f(x)$. Przenosząc wyrazy na przeciwne strony, otrzymujemy równoważnie
+    \begin{equation*}
+        (x_2 - x)\big(f(x) - f(x_1)\big) \mlr (x - x_1)\big(f(x_2) - f(x)\big),
+    \end{equation*}
+    co po podzieleniu przez dodatni iloczyn $(x - x_1)(x_2 - x)$ daje skrajną nierówność
+    \begin{equation}\label{eq:ilorazy-skrajne}
+        \frac{f(x) - f(x_1)}{x - x_1} \mlr \frac{f(x_2) - f(x)}{x_2 - x}.
+    \end{equation}
+    Z kolei odejmując od obu stron \eqref{eq:wypuklosc-liniowa} wyraz $(x_2 - x_1) f(x_1)$ (odpowiednio: $(x_2 - x_1) f(x_2)$), dostajemy równoważnie
+    \begin{align*}
+        (x_2 - x_1)\big(f(x) - f(x_1)\big) &\mlr (x - x_1)\big(f(x_2) - f(x_1)\big) \iff \frac{f(x) - f(x_1)}{x - x_1} \mlr \frac{f(x_2) - f(x_1)}{x_2 - x_1}, \\
+        (x_2 - x)\big(f(x_2) - f(x_1)\big) &\mlr (x_2 - x_1)\big(f(x_2) - f(x)\big) \iff \frac{f(x_2) - f(x_1)}{x_2 - x_1} \mlr \frac{f(x_2) - f(x)}{x_2 - x}.
+    \end{align*}
+    Ponieważ wszystkie powyższe przekształcenia są równoważnościami (a w przypadku ścisłej wypukłości wszystkie nieostre nierówności zamieniają się w ostre), dowód jest zakończony.
+\end{dow}
+
+Geometrycznie Lemat \ref{lem:ilorazy-roznicowe} oznacza, że współczynnik kierunkowy siecznej łączącej ustalony punkt $(x_1, f(x_1))$ z punktem $(x, f(x))$ rośnie (słabo lub ściśle) wraz ze wzrostem argumentu $x$.
+
+\subsection{Nierówność Jensena i jej zastosowania}
+
+Uogólnieniem nierówności \eqref{eq:wypuklosc} z dwóch punktów na dowolną skończoną kombinację wypukłą $n$ punktów jest słynna nierówność Johana Jensena (1906).
+
+\begin{tw}[Nierówność Jensena]\label{tw:jensen}
+    Niech $\fun{f}{I}{\R}$ będzie funkcją wypukłą na przedziale $I \subs \R$. Wówczas dla dowolnej liczby naturalnej $n \wlr 1$, dowolnych punktów $x_1, \ldots, x_n \in I$ oraz dowolnych wag $q_1, \ldots, q_n \wlr 0$ spełniających warunek $\sum_{i=1}^{n} q_i = 1$ zachodzi $q_1 x_1 + \ldots + q_n x_n \in I$ oraz
+    \begin{equation}\label{eq:jensen}
+        f\left(\sum_{i=1}^{n} q_i x_i\right) \mlr \sum_{i=1}^{n} q_i f(x_i).
+    \end{equation}
+    Jeżeli funkcja $f$ jest wklęsła na $I$, to zachodzi nierówność przeciwna:
+    \begin{equation*}
+        f\left(\sum_{i=1}^{n} q_i x_i\right) \wlr \sum_{i=1}^{n} q_i f(x_i).
+    \end{equation*}
+    Ponadto, jeżeli $f$ jest ściśle wypukła (lub ściśle wklęsła) i wszystkie wagi są dodatnie ($q_i > 0$), to równość w \eqref{eq:jensen} zachodzi wtedy i tylko wtedy, gdy $x_1 = x_2 = \ldots = x_n$.
+\end{tw}
+
+\begin{dow}
+    Zauważmy najpierw, że jeśli $m = \min_i x_i$ i $M = \max_i x_i$, to $m, M \in I$ oraz
+    \begin{equation*}
+        m = \sum_{i=1}^{n} q_i m \mlr \sum_{i=1}^{n} q_i x_i \mlr \sum_{i=1}^{n} q_i M = M,
+    \end{equation*}
+    skąd wobec przedziałowości zbioru $I$ otrzymujemy $\sum_{i=1}^{n} q_i x_i \in [m, M] \subs I$.
+
+    Nierówność \eqref{eq:jensen} udowodnimy przez indukcję względem $n \wlr 1$.
+    \begin{itemize}
+        \item Dla $n = 1$ mamy $q_1 = 1$, więc obie strony są równe $f(x_1)$. Dla $n = 2$ nierówność \eqref{eq:jensen} jest dokładnie definicją wypukłości \eqref{eq:wypuklosc}.
+        \item Załóżmy teraz, że teza zachodzi dla pewnego $n \wlr 2$, i rozważmy punkty $x_1, \ldots, x_{n+1} \in I$ oraz wagi $q_1, \ldots, q_{n+1} \wlr 0$ o sumie równej $1$. Jeżeli $q_{n+1} = 1$, to $q_1 = \ldots = q_n = 0$ i teza jest oczywista. Załóżmy zatem, że $q_{n+1} < 1$, czyli $S := 1 - q_{n+1} = q_1 + \ldots + q_n > 0$. Wprowadźmy znormalizowane wagi $p_i := \frac{q_i}{S} \wlr 0$ ($i = 1, \ldots, n$), które spełniają $\sum_{i=1}^{n} p_i = 1$, oraz punkt $y := \sum_{i=1}^{n} p_i x_i \in I$. Wówczas
+        \begin{equation*}
+            \sum_{i=1}^{n+1} q_i x_i = S y + q_{n+1} x_{n+1}, \qquad S + q_{n+1} = 1.
+        \end{equation*}
+        Stosując najpierw definicję wypukłości \eqref{eq:wypuklosc} do dwóch punktów $y, x_{n+1} \in I$ z wagami $S, q_{n+1}$, a następnie założenie indukcyjne do punktu $y = \sum_{i=1}^{n} p_i x_i$, otrzymujemy
+        \begin{align*}
+            f\left(\sum_{i=1}^{n+1} q_i x_i\right)
+            &= f(S y + q_{n+1} x_{n+1}) \mlr S f(y) + q_{n+1} f(x_{n+1}) \\
+            &\mlr S \sum_{i=1}^{n} \frac{q_i}{S} f(x_i) + q_{n+1} f(x_{n+1})
+            = \sum_{i=1}^{n+1} q_i f(x_i).
+        \end{align*}
+    \end{itemize}
+    Z zasady indukcji matematycznej nierówność \eqref{eq:jensen} zachodzi dla każdego $n \wlr 1$. W przypadku funkcji wklęsłej $f$ stosujemy \eqref{eq:jensen} do funkcji wypukłej $-f$.
+
+    Jeżeli $f$ jest ściśle wypukła i $q_1, \ldots, q_{n+1} > 0$, to w kroku indukcyjnym równość wymaga jednocześnie równości $f(Sy + q_{n+1}x_{n+1}) = Sf(y) + q_{n+1}f(x_{n+1})$ (co wobec $S, q_{n+1} > 0$ implikuje $y = x_{n+1}$) oraz równości $f(y) = \sum_{i=1}^{n} p_i f(x_i)$ (co na mocy założenia indukcyjnego implikuje $x_1 = \ldots = x_n = y$). Stąd $x_1 = \ldots = x_{n+1}$.
+\end{dow}
+
+Nierówność Jensena pozwala w niezwykle elegancki sposób dowodzić wielu fundamentalnych nierówności analizy matematycznej (zob. \cite{Fichtenholz,Kuratowski}). Poniżej przedstawiamy dwa najważniejsze przykłady (wypukłość funkcji $\ln$, $x^p$ uzasadnimy rygorystycznie w Rozdziale 5 za pomocą drugiej pochodnej).
+
+\begin{przyklad}[Nierówność między średnią arytmetyczną a geometryczną (AM--GM)]\label{przyk:am-gm}
+    Rozważmy funkcję $f(x) = -\ln x$ na przedziale $(0, +\infty)$. Ponieważ $f''(x) = \frac{1}{x^2} > 0$, funkcja $f$ jest ściśle wypukła na $(0, +\infty)$ (co wykażemy w Twierdzeniu \ref{tw:wypuklosc-druga}). Dla dowolnych liczb dodatnich $x_1, \ldots, x_n > 0$ oraz wag $q_1, \ldots, q_n > 0$ ($\sum_{i=1}^n q_i = 1$) nierówność Jensena \eqref{eq:jensen} daje
+    \begin{equation*}
+        -\ln\left(\sum_{i=1}^{n} q_i x_i\right) \mlr \sum_{i=1}^{n} q_i (-\ln x_i) = -\ln\left(\prod_{i=1}^{n} x_i^{q_i}\right).
+    \end{equation*}
+    Mnożąc przez $-1$ i korzystając ze ścisłej monotoniczności funkcji wykładniczej, otrzymujemy \textbf{ważoną nierówność między średnią arytmetyczną a geometryczną}:
+    \begin{equation*}
+        \prod_{i=1}^{n} x_i^{q_i} \mlr \sum_{i=1}^{n} q_i x_i,
+    \end{equation*}
+    z równością wtedy i tylko wtedy, gdy $x_1 = \ldots = x_n$. W szczególnym przypadku równych wag $q_1 = \ldots = q_n = \frac{1}{n}$ dostajemy klasyczną nierówność AM--GM:
+    \begin{equation*}
+        \sqrt[n]{x_1 x_2 \cdots x_n} \mlr \frac{x_1 + x_2 + \ldots + x_n}{n}.
+    \end{equation*}
+\end{przyklad}
+
+\begin{przyklad}[Nierówność między średnią arytmetyczną a średnią potęgową]
+    Dla ustalonego wykładnika $p > 1$ funkcja $f(x) = x^p$ jest ściśle wypukła na $[0, +\infty)$ (gdyż $f''(x) = p(p-1)x^{p-2} > 0$ dla $x > 0$). Stosując Twierdzenie \ref{tw:jensen} z wagami równymi $q_i = \frac{1}{n}$ do nieujemnych liczb $x_1, \ldots, x_n \wlr 0$, uzyskujemy
+    \begin{equation*}
+        \left(\frac{x_1 + \ldots + x_n}{n}\right)^p \mlr \frac{x_1^p + \ldots + x_n^p}{n}, \qquad \text{czyli} \qquad \frac{x_1 + \ldots + x_n}{n} \mlr \left(\frac{x_1^p + \ldots + x_n^p}{n}\right)^{1/p}.
+    \end{equation*}
+    W szczególności dla $p = 2$ jest to klasyczna nierówność między średnią arytmetyczną a kwadratową: $\frac{1}{n}\sum_{i=1}^n x_i \mlr \sqrt{\frac{1}{n}\sum_{i=1}^n x_i^2}$.
+\end{przyklad}
+
+\begin{uwaga}[Postać całkowa nierówności Jensena]
+    W analizie całkowej (Analiza Matematyczna II) dyskretna suma ważona $\sum q_i x_i$ uogólnia się do średniej całkowej: jeżeli $g$ jest funkcją ciągłą (lub całkowalną w sensie Riemanna) na $[a, b]$ o wartościach w przedziale $I$, a $f$ jest ciągłą funkcją wypukłą na $I$, to zachodzi całkowa nierówność Jensena
+    \begin{equation*}
+        f\left(\frac{1}{b - a} \int_a^b g(t)\,dt\right) \mlr \frac{1}{b - a} \int_a^b f(g(t))\,dt.
+    \end{equation*}
+    Jej dowód w ramach całki Riemanna wynika wprost z przejścia granicznego w nierówności \eqref{eq:jensen} zastosowanej do sum całkowych o równych wagach $q_i = \frac{1}{n}$.
+\end{uwaga}

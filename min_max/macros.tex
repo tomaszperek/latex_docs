@@ -1,0 +1,43 @@
+% Makra i definicje środowisk
+
+%% Skróty i zbiory liczbowe:
+\newcommand{\mlr}{\leqslant}
+\newcommand{\wlr}{\geqslant}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Real}[1]{\R^{#1}}
+\newcommand{\Rn}{\Real{n}}
+
+%% Makra analizy matematycznej:
+\renewcommand{\abs}[1]{\left| #1 \right|}
+\renewcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\fun}[3]{#1 \colon #2 \to #3}
+\newcommand{\subs}{\subseteq}
+\newcommand{\sups}{\supseteq}
+\newcommand{\setof}[2]{\left\{#1 \colon #2 \right\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+% Środowiska twierdzeniowe
+\newtheorem{tw}{Twierdzenie}[section]
+\newtheorem{lem}[tw]{Lemat}
+\newtheorem{wn}[tw]{Wniosek}
+\theoremstyle{definition}
+\newtheorem{defi}[tw]{Definicja}
+\newtheorem{uwaga}[tw]{Uwaga}
+\newtheorem{fakt}[tw]{Fakt}
+\newtheorem{przyklad}[tw]{Przykład}
+
+\renewcommand\thetw{\thesection.\arabic{tw}}
+\renewcommand\thedefi{\thesection.\arabic{defi}}
+\renewcommand\theuwaga{\thesection.\arabic{uwaga}}
+\renewcommand\thelem{\thesection.\arabic{lem}}
+\renewcommand\thewn{\thesection.\arabic{wn}}
+\renewcommand\thefakt{\thesection.\arabic{fakt}}
+\renewcommand\theprzyklad{\thesection.\arabic{przyklad}}
+
+\newenvironment{dow}{\begin{proof}[\textbf{Dowód}]}{\end{proof}}

@@ -1,0 +1,53 @@
+% Makra i definicje środowisk
+
+%% Przykłady komend bez argumentów:
+\newcommand{\mlr}{\leqslant} %% skrót na symbol "mniejsze lub równe"
+\newcommand{\wlr}{\geqslant} %% skrót na symbol "większe lub równe"
+\newcommand{\R}{\mathbb{R}} %% zbiór liczb rzeczywistych
+\newcommand{\N}{\mathbb{N}} %% zbiór liczb naturalnych
+\newcommand{\Z}{\mathbb{Z}} %% zbiór liczb całkowitych
+\newcommand{\Q}{\mathbb{Q}} %% zbiór liczb wymiernych
+\newcommand{\C}{\mathbb{C}} %% zbiór liczb zespolonych
+\newcommand{\Real}[1]{\R^{#1}}
+\newcommand{\Rn}{\Real{n}}
+\newcommand{\Cn}{\C^{n}}
+
+%% Makra dla przestrzeni euklidesowych, ortogonalizacji i wyznacznika Grama:
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle} %% iloczyn skalarny
+\newcommand{\proj}{\operatorname{proj}} %% rzut ortogonalny
+\newcommand{\lin}{\operatorname{lin}} %% powłoka liniowa
+\newcommand{\spn}{\operatorname{span}} %% powłoka liniowa (alternatywnie)
+\newcommand{\dist}{\operatorname{dist}} %% odległość
+\newcommand{\vol}{\operatorname{vol}} %% objętość równoległościanu
+
+\newcommand{\sequence}[1]{\left({#1}_n\right)_{n\in\N}} %% ciąg nieskończony
+\newcommand{\seqlim}[1]{\lim\limits_{n\to\infty}{#1}_n}
+\newcommand{\pair}[2]{\left\langle {#1}, {#2} \right\rangle} %% para uporządkowana
+\newcommand{\subs}{\subseteq} % inkluzja
+\newcommand{\sups}{\supseteq} % odwrócona inkluzja
+\newcommand{\setof}[2]{\left\{#1 \colon #2 \right\}} % zbiór postaci { ... : ... }
+\renewcommand{\Im}{\operatorname{Im}} % część urojona
+\renewcommand{\Re}{\operatorname{Re}} % część rzeczywista
+\newcommand{\fun}[3]{#1 \colon #2 \to #3}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\separator}{\begin{center}***\end{center}} % Trzy gwiazdki oddzielające paragrafy
+
+% Środowiska twierdzeniowe
+\newtheorem{tw}{Twierdzenie}[section]
+\newtheorem{lem}[tw]{Lemat}
+\newtheorem{wn}[tw]{Wniosek}
+\theoremstyle{definition}
+\newtheorem{defi}[tw]{Definicja}
+\newtheorem{uwaga}[tw]{Uwaga}
+\newtheorem{fakt}[tw]{Fakt}
+\newtheorem{przyklad}[tw]{Przykład}
+
+\renewcommand\thetw{\thesection.\arabic{tw}}
+\renewcommand\thedefi{\thesection.\arabic{defi}}
+\renewcommand\theuwaga{\thesection.\arabic{uwaga}}
+\renewcommand\thelem{\thesection.\arabic{lem}}
+\renewcommand\thewn{\thesection.\arabic{wn}}
+\renewcommand\thefakt{\thesection.\arabic{fakt}}
+\renewcommand\theprzyklad{\thesection.\arabic{przyklad}}
+
+\newenvironment{dow}{\begin{proof}[\textbf{Dowód}]}{\end{proof}}

@@ -1,0 +1,58 @@
+\documentclass[a4paper]{wmpart}
+
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsthm}
+\usepackage[colorlinks]{hyperref}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,calc}
+\usetikzlibrary{babel}
+\nonfrenchspacing
+
+\input{macros}
+
+\bibliographystyle{plain}
+
+\uczelnia{Uniwersytet Kardynała Stefana Wyszyńskiego w Warszawie}
+\instytut{Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych}
+%autor pracy:
+\author{Tomasz Perek}
+%numer albumu:
+\nralbumu{128883}
+
+\title{Monotoniczność i ekstrema lokalne funkcji --- warunki dla funkcji różniczkowalnych. Wypukłość, wklęsłość i nierówność Jensena}
+\kierunek{matematyka zaoczna}
+
+\date{2026}
+\keywords{monotoniczność funkcji, ekstrema lokalne, twierdzenie Fermata, warunki konieczne i dostateczne, funkcja wypukła, funkcja wklęsła, nierówność Jensena, punkt przegięcia}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Niniejsza praca poświęcona jest badaniu monotoniczności, ekstremów lokalnych oraz wypukłości i wklęsłości funkcji rzeczywistych jednej zmiennej rzeczywistej z wykorzystaniem rachunku różniczkowego. W pierwszej części przedstawiono definicje monotoniczności oraz ekstremów lokalnych, a następnie sformułowano i udowodniono różniczkowe warunki konieczne i dostateczne (m.in. twierdzenie Fermata, kryterium zmiany znaku pierwszej pochodnej, kryterium drugiej pochodnej oraz uogólnienie dla pochodnych wyższych rzędów), ilustrując ich działanie oraz ograniczenia szeregiem przykładów i kontrprzykładów. Drugą część poświęcono funkcjom wypukłym i wklęsłym: podano ich definicje, interpretację geometryczną, charakteryzację przez ilorazy różnicowe, dowód nierówności Jensena wraz z klasycznymi zastosowaniami (m.in. nierówność między średnimi AM--GM), a także różniczkowe kryteria badania wypukłości, wklęsłości i punktów przegięcia.
+\end{abstract}
+
+
+\tableofcontents
+
+
+\input{sections/01-wstep}
+\input{sections/02-monotonicznosc}
+\input{sections/03-ekstrema-lokalne}
+\input{sections/04-wypuklosc-jensen}
+\input{sections/05-wypuklosc-pochodna}
+\input{sections/06-podsumowanie}
+\input{sections/bibliografia}
+
+\end{document}

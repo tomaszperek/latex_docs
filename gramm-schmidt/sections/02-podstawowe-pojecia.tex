@@ -1,0 +1,219 @@
+\section{Podstawowe pojęcia}
+
+Zanim przejdziemy do właściwego procesu ortogonalizacji Grama-Schmidta oraz teorii wyznacznika Grama, wprowadzimy podstawowe pojęcia i własności liniowych przestrzeni euklidesowych. W niniejszym rozdziale, wzorując się na wykładzie S. Turka \cite{Turek} oraz uzupełniając go przykładami z \cite{Mecel}, określamy iloczyn skalarny, normę, indukowaną przez nią metrykę, kąt między wektorami, a także relację ortogonalności i pojęcie baz ortogonalnych oraz ortonormalnych.
+
+\subsection{Pojęcie liniowej przestrzeni euklidesowej}
+
+W całej pracy rozważamy przestrzenie liniowe nad ciałem liczb rzeczywistych $\R$. Wektor zerowy przestrzeni liniowej oznaczamy symbolem $0$ (w \cite{Turek} stosuje się również oznaczenie $\theta$).
+
+\begin{defi}[Iloczyn skalarny i liniowa przestrzeń euklidesowa]
+    Niech $V$ będzie przestrzenią liniową nad ciałem $\R$. Przekształcenie
+    \begin{equation*}
+        \fun{\inner{\cdot}{\cdot}}{V \times V}{\R}
+    \end{equation*}
+    przyporządkowujące parze wektorów $(v, w) \in V \times V$ skalar $\inner{v}{w}$ nazywamy \textbf{iloczynem skalarnym} na przestrzeni $V$, jeżeli dla dowolnych wektorów $v, w, v_1, v_2 \in V$ oraz skalara $a \in \R$ spełnione są następujące warunki:
+    \begin{enumerate}
+        \item $\inner{v}{w} = \inner{w}{v}$ (symetria),
+        \item $\inner{v_1 + v_2}{w} = \inner{v_1}{w} + \inner{v_2}{w}$ (addytywność względem pierwszej zmiennej),
+        \item $\inner{av}{w} = a\inner{v}{w}$ (jednorodność względem pierwszej zmiennej),
+        \item $\inner{v}{v} > 0$ dla $v \neq 0$ (dodatnia określoność).
+    \end{enumerate}
+    Przestrzeń liniową $V$ wraz z wyróżnionym iloczynem skalarnym $\inner{\cdot}{\cdot}$, czyli parę $(V, \inner{\cdot}{\cdot})$, nazywamy \textbf{liniową przestrzenią euklidesową}.
+\end{defi}
+
+W przeciwieństwie do części podręczników ograniczających to pojęcie do przestrzeni skończenie wymiarowych, powyższa definicja obejmuje również przestrzenie nieskończenie wymiarowe (takie jak przestrzeń wielomianów $\R[x]$ czy przestrzeń funkcji ciągłych $C[a, b]$). Założenie skończoności wymiaru będziemy formułować jawnie tam, gdzie jest ono istotne. Z symetrii i liniowości względem pierwszej zmiennej wynikają natychmiast analogiczne własności dla drugiej zmiennej oraz zerowanie się iloczynu skalarnego na wektorze zerowym.
+
+\begin{lem}[Podstawowe własności rachunkowe iloczynu skalarnego]\label{lem:iloczyn-wlasnosci}
+    Jeśli $(V, \inner{\cdot}{\cdot})$ jest liniową przestrzenią euklidesową, to dla dowolnych $v, w, v_1, v_2 \in V$ oraz $a \in \R$ zachodzą wzory:
+    \begin{enumerate}
+        \item $\inner{w}{v_1 + v_2} = \inner{w}{v_1} + \inner{w}{v_2}$,
+        \item $\inner{w}{av} = a\inner{w}{v}$,
+        \item $\inner{0}{v} = \inner{v}{0} = 0$.
+    \end{enumerate}
+\end{lem}
+
+\begin{dow}
+    Korzystając z warunków (1)--(3) definicji iloczynu skalarnego, otrzymujemy:
+    \begin{align*}
+        \inner{w}{v_1 + v_2} &= \inner{v_1 + v_2}{w} = \inner{v_1}{w} + \inner{v_2}{w} = \inner{w}{v_1} + \inner{w}{v_2}, \\
+        \inner{w}{av} &= \inner{av}{w} = a\inner{v}{w} = a\inner{w}{v}, \\
+        \inner{v}{0} &= \inner{0}{v} = \inner{0 \cdot v}{v} = 0\inner{v}{v} = 0,
+    \end{align*}
+    co kończy dowód.
+\end{dow}
+
+Ponadto dla dowolnej podprzestrzeni liniowej $W \subs V$ obcięcie $\inner{\cdot}{\cdot}|_{W \times W}$ czyni z $(W, \inner{\cdot}{\cdot}|_{W \times W})$ liniową przestrzeń euklidesową.
+
+\begin{defi}[Norma wektora]
+    W liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ \textbf{normą} (lub \textbf{długością}) wektora $v \in V$ nazywamy liczbę nieujemną
+    \begin{equation*}
+        \norm{v} := \sqrt{\inner{v}{v}}.
+    \end{equation*}
+\end{defi}
+
+\begin{przyklad}\label{przyk:przestrzenie-euklidesowe}
+    W dalszej części pracy szczególnie często korzystać będziemy z następujących liniowych przestrzeni euklidesowych:
+    \begin{enumerate}
+        \item \textbf{Kartezjańska przestrzeń euklidesowa} $(\Rn, \inner{\cdot}{\cdot}_{\mathrm{st}})$, w której dla wektorów kolumnowych $X = [x_1, \ldots, x_n]^T$ oraz $Y = [y_1, \ldots, y_n]^T$ standardowy iloczyn skalarny i norma dane są wzorami
+              \begin{equation*}
+                  \inner{X}{Y}_{\mathrm{st}} := X^T Y = \sum_{i=1}^n x_i y_i, \qquad \norm{X} = \sqrt{\sum_{i=1}^n x_i^2}.
+              \end{equation*}
+        \item \textbf{Niestandardowy iloczyn skalarny w $\Rn$}, zadany ogólnie wzorem $\inner{X}{Y} = X^T A Y = \sum_{i,j=1}^n a_{ij} x_i y_j$ dla odpowiedniej macierzy symetrycznej dodatnio określonej $A = [a_{ij}] \in M_n(\R)$. Przykładem w $\R^3$ jest
+              \begin{equation*}
+                  \inner{(x_1, x_2, x_3)}{(y_1, y_2, y_3)} = x_1 y_1 + 2x_1 y_2 + 2x_2 y_1 + 9x_2 y_2 + 4x_3 y_3,
+              \end{equation*}
+              gdyż dla $(x_1, x_2, x_3) \neq 0$ zachodzi $(x_1 + 2x_2)^2 + 5x_2^2 + 4x_3^2 > 0$. Zauważmy, że długość tego samego wektora zależy od wybranego iloczynu skalarnego: wektor $(3, 4) \in \R^2$ ma normę $5$ względem iloczynu standardowego, lecz $\sqrt{41}$ względem iloczynu $\inner{(x_1, x_2)}{(y_1, y_2)} = x_1 y_1 + 2x_2 y_2$.
+        \item \textbf{Przestrzeń rzeczywistych wielomianów} $\R[x]$ (lub ogólniej przestrzeń funkcji ciągłych $C[a, b]$) z całkowym iloczynem skalarnym
+              \begin{equation*}
+                  \inner{p}{q} := \int_a^b p(t)q(t)\,dt, \qquad \norm{p} = \sqrt{\int_a^b p^2(t)\,dt}.
+              \end{equation*}
+              W szczególności dla $[a, b] = [0, 1]$ lub $[a, b] = [-1, 1]$ uzyskujemy naturalną strukturę euklidesową w przestrzeni wielomianów $\R[x]$ oraz jej skończenie wymiarowych podprzestrzeniach $\R_n[x]$ wielomianów stopnia co najwyżej $n$.
+    \end{enumerate}
+\end{przyklad}
+
+Fundamentalne oszacowanie wiążące iloczyn skalarny z normami wektorów wyraża nierówność Cauchy'ego-Schwarza.
+
+\begin{tw}[Nierówność Cauchy'ego-Schwarza]\label{tw:schwarz}
+    W liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ dla dowolnych wektorów $v, w \in V$ prawdziwa jest nierówność
+    \begin{equation*}
+        \inner{v}{w}^2 \mlr \inner{v}{v}\inner{w}{w} = \norm{v}^2 \norm{w}^2,
+    \end{equation*}
+    równoważnie $\abs{\inner{v}{w}} \mlr \norm{v}\norm{w}$. Ponadto równość zachodzi wtedy i tylko wtedy, gdy wektory $v, w$ są liniowo zależne.
+\end{tw}
+
+\begin{dow}
+    Jeżeli $v = 0$, to obie strony nierówności są równe $0$ (zachodzi więc równość), a układ $(v, w)$ jest liniowo zależny. Załóżmy teraz, że $v \neq 0$, i rozważmy trójmian kwadratowy zmiennej rzeczywistej $t$:
+    \begin{equation*}
+        f(t) := \inner{tv + w}{tv + w} = t^2 \inner{v}{v} + 2t\inner{v}{w} + \inner{w}{w}.
+    \end{equation*}
+    Ponieważ $\inner{v}{v} > 0$ oraz $f(t) \wlr 0$ dla każdego $t \in \R$, wyróżnik tego trójmianu musi być niedodatni:
+    \begin{equation*}
+        \Delta = 4\inner{v}{w}^2 - 4\inner{v}{v}\inner{w}{w} \mlr 0,
+    \end{equation*}
+    co daje żądaną nierówność $\inner{v}{w}^2 \mlr \inner{v}{v}\inner{w}{w}$.
+
+    Jeżeli w nierówności zachodzi równość (przy $v \neq 0$), to $\Delta = 0$, istnieje zatem pierwiastek rzeczywisty $a \in \R$ taki, że $f(a) = \inner{av + w}{av + w} = 0$. Z dodatniej określoności wynika $av + w = 0$, czyli wektory $v$ i $w$ są liniowo zależne. Odwrotnie, jeśli $v \neq 0$ oraz $v, w$ są liniowo zależne, to $w = av$ dla pewnego $a \in \R$, skąd
+    \begin{equation*}
+        \inner{v}{w}^2 = \inner{v}{av}^2 = a^2 \inner{v}{v}^2 = \inner{v}{v}\inner{av}{av} = \inner{v}{v}\inner{w}{w},
+    \end{equation*}
+    co kończy dowód.
+\end{dow}
+
+\begin{tw}[Własności normy]\label{tw:wlasnosci-normy}
+    W liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ norma $\norm{v} = \sqrt{\inner{v}{v}}$ spełnia dla wszystkich $v, w \in V$ oraz $a \in \R$ następujące własności:
+    \begin{enumerate}
+        \item $\norm{v} \wlr 0$, przy czym $\norm{v} = 0 \iff v = 0$,
+        \item $\norm{av} = \abs{a}\norm{v}$,
+        \item $\norm{v + w} \mlr \norm{v} + \norm{w}$ (nierówność trójkąta).
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Własność (1) wynika bezpośrednio z dodatniej określoności iloczynu skalarnego i Lematu \ref{lem:iloczyn-wlasnosci}, natomiast (2) z równości $\norm{av} = \sqrt{\inner{av}{av}} = \sqrt{a^2 \inner{v}{v}} = \abs{a}\norm{v}$. Aby udowodnić (3), stosujemy nierówność Cauchy'ego-Schwarza (Twierdzenie \ref{tw:schwarz}):
+    \begin{equation*}
+        \norm{v + w}^2 = \inner{v + w}{v + w} = \norm{v}^2 + 2\inner{v}{w} + \norm{w}^2 \mlr \norm{v}^2 + 2\norm{v}\norm{w} + \norm{w}^2 = (\norm{v} + \norm{w})^2.
+    \end{equation*}
+    Wyciągając pierwiastek kwadratowy z obu stron, otrzymujemy $\norm{v + w} \mlr \norm{v} + \norm{w}$.
+\end{dow}
+
+Z Twierdzenia \ref{tw:wlasnosci-normy} wynika natychmiast, że w każdej liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ funkcja $\fun{d}{V \times V}{[0, +\infty)}$ określona wzorem
+\begin{equation*}
+    d(v, w) := \norm{v - w}
+\end{equation*}
+jest \textbf{metryką} na $V$, tzn. dla wszystkich $u, v, w \in V$ spełnia warunki: $d(v, w) = 0 \iff v = w$, $d(v, w) = d(w, v)$ oraz $d(u, w) \mlr d(u, v) + d(v, w)$. Dla dowolnego niepustego podzbioru $A \subs V$ oraz wektora $v \in V$ liczbę
+\begin{equation*}
+    \dist(v, A) := \inf\setof{\norm{v - a}}{a \in A}
+\end{equation*}
+nazywamy \textbf{odległością} wektora $v$ od zbioru $A$.
+
+Na mocy nierówności Cauchy'ego-Schwarza dla każdych dwóch niezerowych wektorów $v, w \in V$ zachodzi oszacowanie
+\begin{equation*}
+    -1 \mlr \frac{\inner{v}{w}}{\norm{v}\norm{w}} \mlr 1.
+\end{equation*}
+Ponieważ funkcja cosinus jest bijekcją przedziału $[0, \pi]$ na $[-1, 1]$, możemy zdefiniować kąt między wektorami.
+
+\begin{defi}[Kąt między wektorami]
+    \textbf{Kątem} między niezerowymi wektorami $v, w \in V$ nazywamy jedyną liczbę $\alpha \in [0, \pi]$ spełniającą warunek
+    \begin{equation*}
+        \cos\alpha = \frac{\inner{v}{w}}{\norm{v}\norm{w}}.
+    \end{equation*}
+\end{defi}
+
+Uwzględniając powyższą definicję w rozwinięciu $\norm{v - w}^2 = \inner{v - w}{v - w}$, otrzymujemy znane z geometrii elementarnej \textbf{twierdzenie cosinusów}:
+\begin{equation*}
+    \norm{v - w}^2 = \norm{v}^2 + \norm{w}^2 - 2\norm{v}\norm{w}\cos\alpha.
+\end{equation*}
+
+\subsection{Ortogonalność i układy ortonormalne}
+
+Szczególny przypadek geometryczny odpowiada kątowi prostemu $\alpha = \frac{\pi}{2}$, czyli zerowaniu się iloczynu skalarnego.
+
+\begin{defi}[Ortogonalność wektorów i podprzestrzeni]
+    Niech $(V, \inner{\cdot}{\cdot})$ będzie liniową przestrzenią euklidesową.
+    \begin{enumerate}
+        \item Wektory $v, w \in V$ nazywamy \textbf{ortogonalnymi} (lub \textbf{prostopadłymi}), co zapisujemy $v \perp w$, jeżeli $\inner{v}{w} = 0$.
+        \item Podprzestrzenie liniowe $U, W \subs V$ nazywamy \textbf{ortogonalnymi} (co zapisujemy $U \perp W$), jeżeli $u \perp w$ dla wszystkich $u \in U$ oraz $w \in W$. W szczególności zapis $v \perp W$ oznacza $\lin(v) \perp W$, tj. $\inner{v}{w} = 0$ dla każdego $w \in W$.
+        \item Dla dowolnego podzbioru $X \subs V$ jego \textbf{dopełnieniem ortogonalnym} nazywamy zbiór
+              \begin{equation*}
+                  X^\perp := \setof{v \in V}{\forall_{x \in X}\; v \perp x}.
+              \end{equation*}
+    \end{enumerate}
+\end{defi}
+
+\begin{uwaga}\label{uw:dopelnienie}
+    Dla każdego podzbioru $X \subs V$ zbiór $X^\perp$ jest podprzestrzenią liniową przestrzeni $V$. Rzeczywiście, dla dowolnych $a, b \in \R$, $u, v \in X^\perp$ oraz $x \in X$ zachodzi $\inner{au + bv}{x} = a\inner{u}{x} + b\inner{v}{x} = 0$. Ponadto, jeśli $W = \lin(w_1, \ldots, w_k)$, to $v \in W^\perp$ wtedy i tylko wtedy, gdy $\inner{v}{w_i} = 0$ dla każdego $i = 1, \ldots, k$.
+
+    Jeżeli $U \perp W$, to $U \cap W = \{0\}$ (istotnie, dla $v \in U \cap W$ mamy $v \perp v$, czyli $\inner{v}{v} = 0$, skąd $v = 0$). Jeżeli ponadto $V = U + W$, to $V$ jest sumą prostą podprzestrzeni $U$ i $W$; mówimy wówczas, że $V$ jest \textbf{sumą ortogonalną} podprzestrzeni $U$ i $W$, co zapisujemy $V = U \oplus W$.
+\end{uwaga}
+
+Warto pamiętać, że relacja ortogonalności zależy istotnie od wybranego iloczynu skalarnego: wektory $(1, 0, 0)$ i $(0, 1, 0)$ są ortogonalne w $(\R^3, \inner{\cdot}{\cdot}_{\mathrm{st}})$, lecz dla iloczynu z Przykładu \ref{przyk:przestrzenie-euklidesowe}(2) ich iloczyn skalarny wynosi $2 \neq 0$.
+
+Bezpośrednio z rozwinięcia $\norm{v \pm w}^2 = \norm{v}^2 \pm 2\inner{v}{w} + \norm{w}^2$ wynika \textbf{formuła Pitagorasa}: dla dowolnych $v, w \in V$ zachodzi równoważność
+\begin{equation*}
+    v \perp w \iff \norm{v - w}^2 = \norm{v}^2 + \norm{w}^2 \iff \norm{v + w}^2 = \norm{v}^2 + \norm{w}^2.
+\end{equation*}
+
+\begin{defi}[Układy i bazy ortogonalne oraz ortonormalne]
+    Niech $(V, \inner{\cdot}{\cdot})$ będzie liniową przestrzenią euklidesową.
+    \begin{enumerate}
+        \item Układ wektorów $(w_1, \ldots, w_k)$ w $V$ nazywamy \textbf{układem ortogonalnym} (lub \textbf{prostopadłym}), jeżeli $w_i \perp w_j$ dla wszystkich $i \neq j$.
+        \item Układ ortogonalny $(e_1, \ldots, e_k)$ nazywamy \textbf{układem ortonormalnym}, jeżeli dodatkowo $\norm{e_i} = 1$ dla każdego $i = 1, \ldots, k$, tj. $\inner{e_i}{e_j} = \delta_{ij}$ dla wszystkich $i, j \in \{1, \ldots, k\}$ (gdzie $\delta_{ij}$ oznacza deltę Kroneckera).
+        \item Układ ortogonalny wektorów niezerowych (odpowiednio: układ ortonormalny) rozpinający przestrzeń $V$ nazywamy \textbf{bazą ortogonalną} (odpowiednio: \textbf{bazą ortonormalną}) przestrzeni $V$.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Liniowa niezależność układu ortogonalnego]\label{tw:ort-lin-niez}
+    Jeżeli układ wektorów niezerowych $(w_1, \ldots, w_k)$ w liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ jest ortogonalny, to jest liniowo niezależny.
+\end{tw}
+
+\begin{dow}
+    Załóżmy, że $\sum_{i=1}^k a_i w_i = 0$ dla pewnych skalarów $a_1, \ldots, a_k \in \R$. Wówczas dla każdego $j \in \{1, \ldots, k\}$ mamy
+    \begin{equation*}
+        0 = \inner{\sum_{i=1}^k a_i w_i}{w_j} = \sum_{i=1}^k a_i \inner{w_i}{w_j} = a_j \norm{w_j}^2.
+    \end{equation*}
+    Ponieważ wektory $w_j$ są niezerowe, mamy $\norm{w_j}^2 > 0$, a stąd $a_j = 0$ dla każdego $j = 1, \ldots, k$.
+\end{dow}
+
+Jedną z najważniejszych korzyści płynących ze stosowania baz ortogonalnych i ortonormalnych są bezpośrednie wzory na współrzędne dowolnego wektora, zwane współczynnikami Fouriera.
+
+\begin{fakt}[Współrzędne wektora w bazie ortogonalnej i ortonormalnej]\label{fakt:wspolrzedne}
+    Niech $(w_1, \ldots, w_n)$ będzie bazą ortogonalną przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$. Wówczas dla każdego wektora $v = \sum_{i=1}^n a_i w_i \in V$ jego współrzędne w tej bazie wynoszą
+    \begin{equation*}
+        a_i = \frac{\inner{v}{w_i}}{\inner{w_i}{w_i}} = \frac{\inner{v}{w_i}}{\norm{w_i}^2} \qquad (i = 1, \ldots, n).
+    \end{equation*}
+    W szczególności, jeżeli $(e_1, \ldots, e_n)$ jest bazą ortonormalną przestrzeni $V$, to
+    \begin{equation*}
+        v = \sum_{i=1}^n \inner{v}{e_i} e_i \qquad \text{oraz} \qquad \inner{v}{u} = \sum_{i=1}^n \inner{v}{e_i}\inner{u}{e_i}
+    \end{equation*}
+    dla dowolnych wektorów $v, u \in V$.
+\end{fakt}
+
+\begin{dow}
+    Dla ustalonego $j \in \{1, \ldots, n\}$ obliczamy
+    \begin{equation*}
+        \inner{v}{w_j} = \inner{\sum_{i=1}^n a_i w_i}{w_j} = \sum_{i=1}^n a_i \inner{w_i}{w_j} = a_j \inner{w_j}{w_j},
+    \end{equation*}
+    skąd wobec $\inner{w_j}{w_j} > 0$ dostajemy $a_j = \inner{v}{w_j}/\inner{w_j}{w_j}$. Dla bazy ortonormalnej mamy $\inner{e_j}{e_j} = 1$, więc $a_j = \inner{v}{e_j}$, a wzór na $\inner{v}{u}$ wynika natychmiast z dwuliniowości iloczynu skalarnego i warunku $\inner{e_i}{e_j} = \delta_{ij}$.
+\end{dow}
+
+Pozostaje kluczowe pytanie: czy w każdej skończenie wymiarowej podprzestrzeni przestrzeni euklidesowej istnieje baza ortogonalna (a po unormowaniu ortonormalna) i jak wyznaczyć ją efektywnie z dowolnego układu liniowo niezależnego? Konstruktywnej odpowiedzi na to pytanie dostarcza w kolejnym rozdziale proces ortogonalizacji Grama-Schmidta.

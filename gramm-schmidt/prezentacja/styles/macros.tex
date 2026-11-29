@@ -1,0 +1,32 @@
+% Talk notation. Add commands here.
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\let\Rn\relax
+\newcommand{\Rn}{\mathbb{R}^n}
+\newcommand{\Cn}{\mathbb{C}^n}
+
+\newcommand{\eps}{\varepsilon}
+
+% Przestrzenie euklidesowe, ortogonalizacja i wyznacznik Grama
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\lin}{lin}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\vol}{vol}
+
+\theoremstyle{definition}
+\newtheorem{mydef}{Definicja}[section]
+
+\theoremstyle{plain}
+\newtheorem{mythm}[mydef]{Twierdzenie}
+\newtheorem{mywn}[mydef]{Wniosek}
+
+% Quiz: odpowiedzi
+\newcommand{\TAK}{\textcolor{green!50!black}{\textbf{TAK}}}
+\newcommand{\NIE}{\textcolor{red!70!black}{\textbf{NIE}}}

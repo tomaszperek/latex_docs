@@ -1,0 +1,234 @@
+\section{Ekstrema lokalne funkcji różniczkowalnych}
+
+W niniejszym rozdziale definiujemy pojęcie ekstremum lokalnego, dowodzimy warunku koniecznego (twierdzenie Fermata) oraz trzech kryteriów dostatecznych dla funkcji różniczkowalnych, a następnie ilustrujemy je przykładami rachunkowymi i kontrprzykładami (por. \cite{Grochowski,Fichtenholz,Leja}).
+
+\subsection{Definicje i warunek konieczny istnienia ekstremum}
+
+\begin{defi}[Ekstremum lokalne]\label{def:ekstremum}
+    Niech funkcja $\fun{f}{X}{\R}$ będzie określona w pewnym otoczeniu punktu wewnętrznego $x_0 \in \Int X$. Mówimy, że funkcja $f$ osiąga w punkcie $x_0$:
+    \begin{enumerate}
+        \item \textbf{maksimum lokalne} (odpowiednio: \textbf{minimum lokalne}), jeżeli istnieje $\delta > 0$ takie, że $(x_0 - \delta, x_0 + \delta) \subs X$ oraz dla wszystkich $x \in (x_0 - \delta, x_0 + \delta)$ zachodzi
+        \begin{equation*}
+            f(x) \mlr f(x_0) \qquad \text{(odpowiednio: } f(x) \wlr f(x_0)\text{)};
+        \end{equation*}
+        \item \textbf{maksimum lokalne właściwe} lub \textbf{ścisłe} (odpowiednio: \textbf{minimum lokalne właściwe} lub \textbf{ścisłe}), jeżeli istnieje $\delta > 0$ takie, że $(x_0 - \delta, x_0 + \delta) \subs X$ oraz dla wszystkich $x \in (x_0 - \delta, x_0 + \delta) \setminus \{x_0\}$ zachodzi ostra nierówność
+        \begin{equation*}
+            f(x) < f(x_0) \qquad \text{(odpowiednio: } f(x) > f(x_0)\text{)}.
+        \end{equation*}
+    \end{enumerate}
+    Maksima lokalne i minima lokalne nazywamy wspólnie \textbf{ekstremami lokalnymi}.
+\end{defi}
+
+Należy odróżniać ekstrema lokalne od \textbf{ekstremów globalnych} (wartości największej i najmniejszej funkcji na całej dziedzinie $X$). Funkcja może mieć wiele ekstremów lokalnych, a nie mieć ekstremum globalnego (np. $f(x) = x^3 - 3x$ na $\R$), albo odwrotnie --- osiągać wartość największą i najmniejszą na końcach przedziału domkniętego, nie mając żadnego ekstremum lokalnego wewnątrz przedziału (np. $f(x) = x$ na $[0, 1]$). Warto ponadto zauważyć (za \cite{Grochowski}), że z twierdzenia Weierstrassa o przyjmowaniu kresów wynika własność naprzemienności ekstremów: jeżeli funkcja ciągła osiąga dwa maksima lokalne właściwe w punktach $x_1 < x_2$, to na przedziale $[x_1, x_2]$ przyjmuje wartość najmniejszą w pewnym punkcie wewnętrznym $x_3 \in (x_1, x_2)$, w którym osiąga minimum lokalne (i analogicznie między dwoma minimami leży maksimum).
+
+Podstawowym narzędziem wyznaczania punktów podejrzanych o istnienie ekstremum jest twierdzenie Fermata.
+
+\begin{tw}[Twierdzenie Fermata --- warunek konieczny istnienia ekstremum]\label{tw:fermat}
+    Niech funkcja $f$ będzie określona w otoczeniu punktu $x_0$ i różniczkowalna w $x_0$. Jeżeli $f$ osiąga w punkcie $x_0$ ekstremum lokalne, to
+    \begin{equation*}
+        f'(x_0) = 0.
+    \end{equation*}
+\end{tw}
+
+\begin{dow}
+    Przypuśćmy nie wprost, że $f'(x_0) \neq 0$. Wówczas zachodzi $f'(x_0) > 0$ albo $f'(x_0) < 0$. Na mocy Lematu \ref{lem:znak-pochodnej-punkt} funkcja $f$ jest odpowiednio rosnąca albo malejąca w punkcie $x_0$, co oznacza istnienie $\delta > 0$ takiego, że w każdym otoczeniu $(x_0 - \eta, x_0 + \eta)$ ($\eta \mlr \delta$) istnieją zarówno punkty, w których $f(x) < f(x_0)$, jak i punkty, w których $f(x) > f(x_0)$. Przeczy to założeniu, że $f$ osiąga w $x_0$ ekstremum lokalne. Zatem $f'(x_0) = 0$.
+\end{dow}
+
+Punkt $x_0$, w którym $f'(x_0) = 0$, nazywamy \textbf{punktem stacjonarnym} (lub \textbf{krytycznym}) funkcji $f$. W przypadku funkcji dopuszczających pojedyncze punkty nieróżniczkowalności warunek konieczny przybiera praktyczną postać: jeżeli $f$ osiąga w punkcie wewnętrznym $x_0$ ekstremum lokalne, to albo $f'(x_0) = 0$, albo pochodna $f'(x_0)$ nie istnieje.
+
+\begin{uwaga}[Kontrprzykłady do twierdzenia Fermata]\label{uw:kontrprzyk-fermat}
+    Twierdzenie \ref{tw:fermat} jest wyłącznie warunkiem koniecznym, a każde z jego założeń jest istotne:
+    \begin{enumerate}
+        \item \textbf{Brak dostateczności warunku $f'(x_0) = 0$:} dla funkcji $f(x) = x^3$ zachodzi $f'(0) = 0$, lecz funkcja jest ściśle rosnąca na $\R$, więc nie ma w $x_0 = 0$ ekstremum lokalnego.
+        \item \textbf{Ekstremum w punkcie nieróżniczkowalności:} funkcja $f(x) = \abs{x}$ osiąga w $x_0 = 0$ minimum właściwe, choć nie ma tam pochodnej ($f'_-(0) = -1$, $f'_+(0) = 1$). Podobnie $f(x) = x^{2/3}$ osiąga minimum właściwe w $x_0 = 0$, mimo że $f'_-(0) = -\infty$ i $f'_+(0) = +\infty$ (por. \cite{Grochowski}).
+        \item \textbf{Istotność założenia o punkcie wewnętrznym:} funkcja $f(x) = x$ na przedziale domkniętym $[0, 1]$ przyjmuje wartość najmniejszą w $x = 0$ i największą w $x = 1$, mimo że $f'(x) = 1 \neq 0$ w całym przedziale.
+    \end{enumerate}
+\end{uwaga}
+
+\subsection{Warunki dostateczne istnienia ekstremum lokalnego}
+
+Aby rozstrzygnąć, czy w punkcie podejrzanym rzeczywiście istnieje ekstremum lokalne, stosuje się warunki dostateczne. W analizie funkcji jednej zmiennej wyróżniamy trzy podstawowe metody.
+
+\begin{tw}[Warunek dostateczny --- Metoda I: zmiana znaku pierwszej pochodnej]\label{tw:ekstremum-metoda1}
+    Niech funkcja $f$ będzie ciągła na przedziale $(x_0 - \delta, x_0 + \delta)$ ($\delta > 0$) oraz różniczkowalna na $(x_0 - \delta, x_0) \cup (x_0, x_0 + \delta)$. Wówczas:
+    \begin{enumerate}
+        \item jeżeli $f'(x) > 0$ dla $x \in (x_0 - \delta, x_0)$ oraz $f'(x) < 0$ dla $x \in (x_0, x_0 + \delta)$ (zmiana znaku z ,,$+$'' na ,,$-$'' przy przejściu przez $x_0$), to $f$ osiąga w $x_0$ maksimum lokalne właściwe;
+        \item jeżeli $f'(x) < 0$ dla $x \in (x_0 - \delta, x_0)$ oraz $f'(x) > 0$ dla $x \in (x_0, x_0 + \delta)$ (zmiana znaku z ,,$-$'' na ,,$+$''), to $f$ osiąga w $x_0$ minimum lokalne właściwe;
+        \item jeżeli pochodna $f'$ zachowuje ten sam stały znak ($f' > 0$ lub $f' < 0$) na obu przedziałach $(x_0 - \delta, x_0)$ oraz $(x_0, x_0 + \delta)$, to $f$ nie osiąga ekstremum w punkcie $x_0$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    W przypadku (1) funkcja $f$ jest ciągła na $[x_0 - \frac{\delta}{2}, x_0]$ i $f' > 0$ na $(x_0 - \frac{\delta}{2}, x_0)$, więc na mocy Wniosku \ref{wn:monot-dost} jest ściśle rosnąca na $(x_0 - \delta, x_0]$. Zatem $f(x) < f(x_0)$ dla każdego $x \in (x_0 - \delta, x_0)$. Analogicznie, ponieważ $f$ jest ciągła na $[x_0, x_0 + \delta)$ i $f' < 0$ na $(x_0, x_0 + \delta)$, jest ściśle malejąca na $[x_0, x_0 + \delta)$, skąd $f(x) < f(x_0)$ dla każdego $x \in (x_0, x_0 + \delta)$. Łącznie daje to $f(x) < f(x_0)$ dla wszystkich $x \in (x_0 - \delta, x_0 + \delta) \setminus \{x_0\}$, czyli maksimum lokalne właściwe w $x_0$.
+
+    Przypadek (2) dowodzi się analogicznie (lub przechodząc do $-f$). W przypadku (3), jeśli na przykład $f' > 0$ na obu przedziałach, to $f$ jest ściśle rosnąca na $(x_0 - \delta, x_0]$ oraz na $[x_0, x_0 + \delta)$, a stąd ściśle rosnąca na całym przedziale $(x_0 - \delta, x_0 + \delta)$; nie może więc osiągać ekstremum w $x_0$.
+\end{dow}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=0.95]
+        % Maksimum lokalne
+        \begin{scope}[xshift=0cm]
+            \draw[-latex, gray] (-1.5,0) -- (1.6,0) node[right, black, font=\footnotesize] {$x$};
+            \draw[-latex, gray] (0,-0.3) -- (0,2.0) node[above, black, font=\footnotesize] {$y$};
+            \draw[very thick, blue!75!black, domain=-1.2:1.2, samples=60] plot (\x, {1.4 - 0.8*\x*\x});
+            \draw[dashed, red!75!black] (-0.8,1.4) -- (0.8,1.4);
+            \fill[red!75!black] (0,1.4) circle (2pt);
+            \node[font=\footnotesize, green!50!black] at (-0.85,1.65) {$f' > 0$};
+            \node[font=\footnotesize, red!75!black] at (0.85,1.65) {$f' < 0$};
+            \node[font=\footnotesize] at (0,-0.75) {Maksimum ($+ \to -$)};
+        \end{scope}
+
+        % Minimum lokalne
+        \begin{scope}[xshift=4.7cm]
+            \draw[-latex, gray] (-1.5,0) -- (1.6,0) node[right, black, font=\footnotesize] {$x$};
+            \draw[-latex, gray] (0,-0.3) -- (0,2.0) node[above, black, font=\footnotesize] {$y$};
+            \draw[very thick, blue!75!black, domain=-1.2:1.2, samples=60] plot (\x, {0.4 + 0.8*\x*\x});
+            \draw[dashed, red!75!black] (-0.8,0.4) -- (0.8,0.4);
+            \fill[red!75!black] (0,0.4) circle (2pt);
+            \node[font=\footnotesize, red!75!black] at (-0.85,1.65) {$f' < 0$};
+            \node[font=\footnotesize, green!50!black] at (0.85,1.65) {$f' > 0$};
+            \node[font=\footnotesize] at (0,-0.75) {Minimum ($- \to +$)};
+        \end{scope}
+
+        % Brak ekstremum (x^3)
+        \begin{scope}[xshift=9.4cm]
+            \draw[-latex, gray] (-1.5,0) -- (1.6,0) node[right, black, font=\footnotesize] {$x$};
+            \draw[-latex, gray] (0,-0.3) -- (0,2.0) node[above, black, font=\footnotesize] {$y$};
+            \draw[very thick, blue!75!black, domain=-1.05:1.05, samples=60] plot (\x, {0.9 + 0.75*\x*\x*\x});
+            \draw[dashed, red!75!black] (-0.8,0.9) -- (0.8,0.9);
+            \fill[red!75!black] (0,0.9) circle (2pt);
+            \node[font=\footnotesize, green!50!black] at (-0.85,1.65) {$f' > 0$};
+            \node[font=\footnotesize, green!50!black] at (0.85,1.65) {$f' > 0$};
+            \node[font=\footnotesize] at (0,-0.75) {Brak ekstremum ($+ \to +$)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Ilustracja Metody I (Twierdzenie \ref{tw:ekstremum-metoda1}): zmiana znaku pierwszej pochodnej przy przejściu przez punkt stacjonarny $x_0$.}
+    \label{fig:ekstrema-metoda1}
+\end{figure}
+
+Zauważmy, że w Twierdzeniu \ref{tw:ekstremum-metoda1} nie zakładamy istnienia $f'(x_0)$ --- istotna jest jedynie ciągłość funkcji $f$ w samym punkcie $x_0$. Bez założenia ciągłości w $x_0$ twierdzenie przestaje być prawdziwe (np. dla $f(x) = -x^2$ przy $x \neq 0$ i $f(0) = -1$ mamy $f' > 0$ na lewo i $f' < 0$ na prawo od zera, lecz w $x_0 = 0$ funkcja osiąga minimum, a nie maksimum!).
+
+Drugie kryterium wykorzystuje znak drugiej pochodnej w punkcie stacjonarnym (Twierdzenie 3.14 w \cite{Grochowski}).
+
+\begin{tw}[Warunek dostateczny --- Metoda II: kryterium drugiej pochodnej]\label{tw:ekstremum-metoda2}
+    Niech funkcja $f$ będzie różniczkowalna w otoczeniu punktu $x_0$ oraz dwukrotnie różniczkowalna w punkcie $x_0$, przy czym $f'(x_0) = 0$. Wówczas:
+    \begin{enumerate}
+        \item jeżeli $f''(x_0) > 0$, to $f$ osiąga w $x_0$ minimum lokalne właściwe;
+        \item jeżeli $f''(x_0) < 0$, to $f$ osiąga w $x_0$ maksimum lokalne właściwe.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Załóżmy, że $f'(x_0) = 0$ oraz $f''(x_0) > 0$. Ponieważ $f''(x_0) = (f')'(x_0) > 0$, stosując Lemat \ref{lem:znak-pochodnej-punkt} do funkcji $f'$, stwierdzamy istnienie $\delta > 0$ takiego, że
+    \begin{equation*}
+        f'(x) < f'(x_0) = 0 \quad \text{dla } x \in (x_0 - \delta, x_0) \qquad \text{oraz} \qquad f'(x) > f'(x_0) = 0 \quad \text{dla } x \in (x_0, x_0 + \delta).
+    \end{equation*}
+    Zatem pochodna $f'$ zmienia znak z ,,$-$'' na ,,$+$'' przy przejściu przez $x_0$. Na mocy Twierdzenia \ref{tw:ekstremum-metoda1}(2) funkcja $f$ osiąga w punkcie $x_0$ minimum lokalne właściwe. Przypadek $f''(x_0) < 0$ dowodzimy analogicznie: wówczas $f'$ jest malejąca w $x_0$, więc zmienia znak z ,,$+$'' na ,,$-$'', co daje maksimum lokalne właściwe.
+\end{dow}
+
+Jeżeli $f'(x_0) = 0$ oraz $f''(x_0) = 0$, to Metoda II nie rozstrzyga o istnieniu ekstremum: funkcja $f(x) = x^4$ ma w zerze minimum właściwe, $f(x) = -x^4$ ma maksimum właściwe, a $f(x) = x^3$ nie ma ekstremum, mimo że dla wszystkich trzech zachodzi $f'(0) = f''(0) = 0$. W takich sytuacjach pomocne jest uogólnienie dla pochodnych wyższych rzędów, korzystające ze wzoru Taylora z resztą Peano, który jako wynik z odrębnego działu analizy przytaczamy bez dowodu (zob. \cite{Grochowski,Fichtenholz}).
+
+\begin{fakt}[Wzór Taylora z resztą Peano]\label{fakt:taylor}
+    Jeżeli funkcja $f$ jest $(n-1)$-krotnie różniczkowalna w otoczeniu punktu $x_0$ oraz istnieje $f^{(n)}(x_0)$ ($n \wlr 1$), to istnieje funkcja $\alpha$ taka, że $\lim_{x \to x_0} \alpha(x) = 0$ oraz
+    \begin{equation*}
+        f(x) = f(x_0) + \sum_{k=1}^{n} \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + \alpha(x)(x - x_0)^n.
+    \end{equation*}
+\end{fakt}
+
+\begin{tw}[Warunek dostateczny --- pochodne wyższych rzędów]\label{tw:ekstremum-metoda3}
+    Niech $n \wlr 2$ będzie liczbą naturalną, a funkcja $f$ niech będzie $(n-1)$-krotnie różniczkowalna w otoczeniu punktu $x_0$ oraz $n$-krotnie różniczkowalna w $x_0$. Załóżmy, że
+    \begin{equation*}
+        f'(x_0) = f''(x_0) = \ldots = f^{(n-1)}(x_0) = 0 \qquad \text{oraz} \qquad f^{(n)}(x_0) \neq 0.
+    \end{equation*}
+    Wówczas:
+    \begin{enumerate}
+        \item jeżeli $n$ jest liczbą nieparzystą, to $f$ nie osiąga ekstremum w punkcie $x_0$;
+        \item jeżeli $n$ jest liczbą parzystą i $f^{(n)}(x_0) > 0$, to $f$ osiąga w $x_0$ minimum lokalne właściwe;
+        \item jeżeli $n$ jest liczbą parzystą i $f^{(n)}(x_0) < 0$, to $f$ osiąga w $x_0$ maksimum lokalne właściwe.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Z Faktu \ref{fakt:taylor} i zerowania się pierwszych $n - 1$ pochodnych w $x_0$ otrzymujemy dla $x$ z otoczenia $x_0$:
+    \begin{equation*}
+        f(x) - f(x_0) = \left(\frac{f^{(n)}(x_0)}{n!} + \alpha(x)\right) (x - x_0)^n, \qquad \text{gdzie } \lim_{x \to x_0} \alpha(x) = 0.
+    \end{equation*}
+    Ponieważ $\frac{f^{(n)}(x_0)}{n!} \neq 0$ oraz $\alpha(x) \to 0$ przy $x \to x_0$, istnieje $\delta > 0$ takie, że dla wszystkich $x \in (x_0 - \delta, x_0 + \delta)$ wyrażenie $\frac{f^{(n)}(x_0)}{n!} + \alpha(x)$ jest niezerowe i ma ten sam znak co liczba $f^{(n)}(x_0)$.
+    \begin{itemize}
+        \item Jeśli $n$ jest nieparzyste, to czynnik $(x - x_0)^n$ jest ujemny dla $x < x_0$ i dodatni dla $x > x_0$, więc różnica $f(x) - f(x_0)$ zmienia znak przy przejściu przez $x_0$; funkcja nie osiąga zatem ekstremum w $x_0$.
+        \item Jeśli $n$ jest parzyste, to $(x - x_0)^n > 0$ dla wszystkich $x \neq x_0$. Wówczas dla $x \in (x_0 - \delta, x_0 + \delta) \setminus \{x_0\}$ znak różnicy $f(x) - f(x_0)$ jest identyczny ze znakiem $f^{(n)}(x_0)$: przy $f^{(n)}(x_0) > 0$ mamy $f(x) > f(x_0)$ (minimum właściwe), a przy $f^{(n)}(x_0) < 0$ mamy $f(x) < f(x_0)$ (maksimum właściwe).
+    \end{itemize}
+\end{dow}
+
+\begin{uwaga}[Nawiązanie do funkcji wielu zmiennych]
+    W analizie funkcji wielu zmiennych $\fun{f}{U}{\R}$ ($U \subs \Rn$ otwarty) analogonem twierdzenia Fermata jest zerowanie się gradientu $\nabla f(x_0) = 0$ (tj. wszystkich pochodnych cząstkowych pierwszego rzędu), natomiast rolę drugiej pochodnej w Metodzie II przejmuje macierz drugich pochodnych cząstkowych (hesjan $H_f(x_0)$): jej dodatnia określoność implikuje minimum lokalne, ujemna określoność --- maksimum lokalne, a nieokreśloność --- brak ekstremum (punkt siodłowy). Zagadnienie to wykracza poza zakres Analizy Matematycznej I i II (zob. \cite{Grochowski}).
+\end{uwaga}
+
+\subsection{Przykłady rachunkowe i kontrprzykłady}
+
+\begin{przyklad}[Metoda I: wielomian z punktem stacjonarnym bez ekstremum \cite{Grochowski}]\label{przyk:wielomian-ekstremum}
+    Wyznaczymy ekstrema lokalne funkcji $f(x) = (x + 2)^2 (x - 1)^3$ na $\R$. Obliczamy pochodną:
+    \begin{equation*}
+        f'(x) = 2(x + 2)(x - 1)^3 + 3(x + 2)^2 (x - 1)^2 = (x + 2)(x - 1)^2 (5x + 4).
+    \end{equation*}
+    Punktami stacjonarnymi są $x_1 = -2$, $x_2 = -\frac{4}{5}$ oraz $x_3 = 1$. Ponieważ czynnik $(x - 1)^2$ jest nieujemny, znak pochodnej $f'(x)$ dla $x \neq 1$ pokrywa się ze znakiem trójmianu $(x + 2)(5x + 4)$:
+    \begin{equation*}
+        f'(x) > 0 \text{ na } (-\infty, -2) \cup \left(-\frac{4}{5}, 1\right) \cup (1, +\infty), \qquad f'(x) < 0 \text{ na } \left(-2, -\frac{4}{5}\right).
+    \end{equation*}
+    Na mocy Twierdzenia \ref{tw:ekstremum-metoda1}:
+    \begin{itemize}
+        \item w punkcie $x_1 = -2$ pochodna zmienia znak z ,,$+$'' na ,,$-$'' --- istnieje maksimum lokalne właściwe $f(-2) = 0$;
+        \item w punkcie $x_2 = -\frac{4}{5}$ pochodna zmienia znak z ,,$-$'' na ,,$+$'' --- istnieje minimum lokalne właściwe $f\left(-\frac{4}{5}\right) = -\frac{26244}{3125}$;
+        \item w punkcie $x_3 = 1$ pochodna nie zmienia znaku (pozostaje dodatnia po obu stronach) --- brak ekstremum lokalnego.
+    \end{itemize}
+\end{przyklad}
+
+\begin{przyklad}[Metoda I: punkty nieróżniczkowalności \cite{Grochowski}]\label{przyk:nierozniczkowalnosc}
+    Zbadamy ekstrema lokalne funkcji $f(x) = x^{2/3} - (x^2 - 1)^{1/3}$ określonej na $\R$ (rozumiejąc potęgi wymierne jako rzeczywiste pierwiastki trzeciego stopnia: $\sqrt[3]{x^2} - \sqrt[3]{x^2 - 1}$). Funkcja $f$ jest ciągła na całej prostej $\R$, a dla $x \notin \{0, -1, 1\}$ jej pochodna wynosi
+    \begin{equation*}
+        f'(x) = \frac{2}{3} x^{-1/3} - \frac{2}{3} x (x^2 - 1)^{-2/3} = \frac{2}{3} \cdot \frac{(x^2 - 1)^{2/3} - x^{4/3}}{x^{1/3}(x^2 - 1)^{2/3}}.
+    \end{equation*}
+    Równanie $f'(x) = 0$ sprowadza się do $(x^2 - 1)^2 = x^4$, czyli $1 - 2x^2 = 0$, skąd $x = \pm \frac{1}{\sqrt{2}}$. W punktach $x \in \{0, -1, 1\}$ pochodna nie istnieje (granice jednostronne $f'$ są nieskończone). Zatem punktami podejrzanymi o istnienie ekstremum są $x \in \left\{-1, -\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}}, 1\right\}$.
+
+    Ponieważ $(x^2 - 1)^{2/3} > 0$ dla $x \neq \pm 1$, znak licznika zgadza się ze znakiem wyrażenia $1 - 2x^2$, a znak mianownika ze znakiem $x$. Stąd:
+    \begin{itemize}
+        \item dla $x \in (-\infty, -1) \cup \left(-1, -\frac{1}{\sqrt{2}}\right)$ mamy $f'(x) > 0$; przy $x = -1$ nie ma zmiany znaku ($\lim_{x \to -1^\pm} f'(x) = +\infty$), więc brak ekstremum;
+        \item dla $x \in \left(-\frac{1}{\sqrt{2}}, 0\right)$ mamy $f'(x) < 0$, zatem w $x = -\frac{1}{\sqrt{2}}$ funkcja osiąga maksimum lokalne właściwe $f\left(-\frac{1}{\sqrt{2}}\right) = \sqrt[3]{4}$;
+        \item dla $x \in \left(0, \frac{1}{\sqrt{2}}\right)$ mamy $f'(x) > 0$, więc w punkcie nieróżniczkowalności $x = 0$ pochodna zmienia znak z ,,$-$'' na ,,$+$'' ($\lim_{x \to 0^-} f'(x) = -\infty$, $\lim_{x \to 0^+} f'(x) = +\infty$) i funkcja osiąga minimum lokalne właściwe $f(0) = 1$;
+        \item dla $x \in \left(\frac{1}{\sqrt{2}}, 1\right) \cup (1, +\infty)$ mamy $f'(x) < 0$; w $x = \frac{1}{\sqrt{2}}$ jest maksimum lokalne właściwe $\sqrt[3]{4}$, natomiast w $x = 1$ brak ekstremum ($\lim_{x \to 1^\pm} f'(x) = -\infty$).
+    \end{itemize}
+\end{przyklad}
+
+\begin{przyklad}[Metoda II: funkcja trygonometryczna \cite{Grochowski}]\label{przyk:trygonometryczna}
+    Wyznaczymy ekstrema lokalne funkcji $f(x) = \sin^3 x + \cos^3 x$. Ze względu na okresowość o okresie $2\pi$ wystarczy rozważyć przedział $[0, 2\pi)$. Obliczamy pierwszą i drugą pochodną:
+    \begin{align*}
+        f'(x) &= 3\sin^2 x \cos x - 3\cos^2 x \sin x = 3\sin x \cos x (\sin x - \cos x), \\
+        f''(x) &= 6\sin x \cos x (\sin x + \cos x) - 3(\sin^3 x + \cos^3 x).
+    \end{align*}
+    Punktami stacjonarnymi w $[0, 2\pi)$ są miejsca zerowe $\sin x$, $\cos x$ oraz $\sin x - \cos x$, czyli
+    \begin{equation*}
+        x \in \left\{0, \frac{\pi}{4}, \frac{\pi}{2}, \pi, \frac{5\pi}{4}, \frac{3\pi}{2}\right\}.
+    \end{equation*}
+    Badając znak drugiej pochodnej w kolejnych punktach stacjonarnych, otrzymujemy:
+    \begin{align*}
+        f''(0) &= -3 < 0, & f''\left(\frac{\pi}{4}\right) &= \frac{3\sqrt{2}}{2} > 0, & f''\left(\frac{\pi}{2}\right) &= -3 < 0, \\
+        f''(\pi) &= 3 > 0, & f''\left(\frac{5\pi}{4}\right) &= -\frac{3\sqrt{2}}{2} < 0, & f''\left(\frac{3\pi}{2}\right) &= 3 > 0.
+    \end{align*}
+    Z Twierdzenia \ref{tw:ekstremum-metoda2} funkcja osiąga maksima lokalne właściwe w punktach $0$ ($f(0)=1$), $\frac{\pi}{2}$ ($f(\frac{\pi}{2})=1$) oraz $\frac{5\pi}{4}$ ($f(\frac{5\pi}{4})=-\frac{\sqrt{2}}{2}$), a minima lokalne właściwe w punktach $\frac{\pi}{4}$ ($f(\frac{\pi}{4})=\frac{\sqrt{2}}{2}$), $\pi$ ($f(\pi)=-1$) oraz $\frac{3\pi}{2}$ ($f(\frac{3\pi}{2})=-1$).
+\end{przyklad}
+
+\begin{przyklad}[Metoda III oraz kontrprzykład pokazujący brak konieczności Metody I]
+    \leavevmode
+    \begin{enumerate}
+        \item Dla funkcji $f(x) = (x - 1)^4$ mamy $f'(1) = 0$, $f''(1) = 0$ oraz $f'''(1) = 0$, więc Metoda II nie rozstrzyga. Ponieważ jednak $f^{(4)}(1) = 24 > 0$ i rząd $n = 4$ jest parzysty, Twierdzenie \ref{tw:ekstremum-metoda3} daje natychmiast minimum lokalne właściwe w punkcie $x_0 = 1$.
+        \item Nawet warunek zmiany znaku pochodnej z Metody I nie jest warunkiem koniecznym istnienia ekstremum funkcji różniczkowalnej. Rozważmy funkcję
+        \begin{equation*}
+            g(x) = \begin{cases}
+                x^2\left(2 + \sin\frac{1}{x}\right) & \text{dla } x \neq 0, \\
+                0 & \text{dla } x = 0.
+            \end{cases}
+        \end{equation*}
+        Ponieważ $2 + \sin\frac{1}{x} \wlr 1$, dla każdego $x \neq 0$ zachodzi $g(x) \wlr x^2 > 0 = g(0)$, więc $g$ ma w punkcie $x_0 = 0$ ścisłe minimum lokalne (a nawet globalne). Funkcja $g$ jest różniczkowalna na całej prostej $\R$ z $g'(0) = 0$ oraz $g'(x) = 2x\left(2 + \sin\frac{1}{x}\right) - \cos\frac{1}{x}$ dla $x \neq 0$. W każdym otoczeniu zera pochodna $g'$ przyjmuje nieskończenie wiele razy zarówno wartości dodatnie (np. dla $x_k = \frac{1}{(2k+1)\pi}$), jak i ujemne (dla $y_k = \frac{1}{2k\pi}$ przy $k \wlr 1$), nie ma więc stałego znaku na żadnym jednostronnym sąsiedztwie zera.
+    \end{enumerate}
+\end{przyklad}

@@ -1,0 +1,160 @@
+\section{Monotoniczność funkcji i warunki różniczkowe}
+
+W niniejszym rozdziale definiujemy podstawowe rodzaje monotoniczności funkcji rzeczywistej jednej zmiennej oraz wyprowadzamy ich charakteryzację za pomocą pierwszej pochodnej, opierając się na wykładzie \cite{Grochowski} oraz podręcznikach \cite{Fichtenholz,Kuratowski}.
+
+\subsection{Definicje monotoniczności}
+
+\begin{defi}[Funkcja monotoniczna na zbiorze]\label{def:monotonicznosc}
+    Niech $\fun{f}{X}{\R}$ będzie funkcją określoną na niepustym podzbiorze $X \subs \R$. Mówimy, że funkcja $f$ jest na zbiorze $X$:
+    \begin{enumerate}
+        \item \textbf{niemalejąca} (lub \textbf{słabo rosnąca}), jeżeli dla dowolnych $x_1, x_2 \in X$ warunek $x_1 < x_2$ implikuje $f(x_1) \mlr f(x_2)$;
+        \item \textbf{nierosnąca} (lub \textbf{słabo malejąca}), jeżeli dla dowolnych $x_1, x_2 \in X$ warunek $x_1 < x_2$ implikuje $f(x_1) \wlr f(x_2)$;
+        \item \textbf{rosnąca} (lub \textbf{ściśle rosnąca}), jeżeli dla dowolnych $x_1, x_2 \in X$ warunek $x_1 < x_2$ implikuje $f(x_1) < f(x_2)$;
+        \item \textbf{malejąca} (lub \textbf{ściśle malejąca}), jeżeli dla dowolnych $x_1, x_2 \in X$ warunek $x_1 < x_2$ implikuje $f(x_1) > f(x_2)$.
+    \end{enumerate}
+    Funkcję spełniającą jeden z warunków (1)--(2) nazywamy \textbf{monotoniczną} na $X$, a spełniającą (3) lub (4) --- \textbf{ściśle monotoniczną} na $X$.
+\end{defi}
+
+W badaniu własności lokalnych przydatne jest również pojęcie monotoniczności w punkcie (por. \cite{Grochowski}).
+
+\begin{defi}[Monotoniczność w punkcie]\label{def:monot-punkt}
+    Niech funkcja $f$ będzie określona w pewnym otoczeniu punktu $x_0 \in \R$. Mówimy, że $f$ jest \textbf{rosnąca w punkcie $x_0$} (odpowiednio: \textbf{malejąca w punkcie $x_0$}), jeżeli istnieje liczba $\delta > 0$ taka, że dla każdego $x \in (x_0 - \delta, x_0)$ zachodzi $f(x) < f(x_0)$ (odpowiednio: $f(x) > f(x_0)$) oraz dla każdego $x \in (x_0, x_0 + \delta)$ zachodzi $f(x) > f(x_0)$ (odpowiednio: $f(x) < f(x_0)$).
+\end{defi}
+
+\begin{uwaga}\label{uw:dziedzina-przedzial}
+    Pojęcie monotoniczności ma najpełniejsze powiązanie z rachunkiem różniczkowym wtedy, gdy dziedzina (lub rozważany jej podzbiór) jest \textbf{przedziałem} $I \subs \R$. Jeżeli dziedzina nie jest przedziałem, to funkcja może być ściśle rosnąca na każdej jej składowej spójnej, a mimo to nie być monotoniczna na całej dziedzinie. Przykładem jest funkcja $f(x) = -\frac{1}{x}$ określona na $X = (-\infty, 0) \cup (0, +\infty)$: jest ona ściśle rosnąca osobno na $(-\infty, 0)$ i osobno na $(0, +\infty)$, lecz nie jest rosnąca na $X$, ponieważ $-1 < 1$, a $f(-1) = 1 > -1 = f(1)$.
+\end{uwaga}
+
+\subsection{Związek monotoniczności z pierwszą pochodną}
+
+W dowodach twierdzeń o monotoniczności na przedziale podstawowym narzędziem jest twierdzenie Lagrange'a o wartości średniej. Należy ono do odrębnego zagadnienia kursu analizy matematycznej, dlatego przytaczamy je poniżej (wraz z bezpośrednim wnioskiem o funkcjach stałych) bez dowodu (zob. \cite{Grochowski,Fichtenholz}).
+
+\begin{fakt}[Twierdzenie Lagrange'a o wartości średniej]\label{fakt:lagrange}
+    Jeżeli funkcja $\fun{f}{[a, b]}{\R}$ jest ciągła na przedziale domkniętym $[a, b]$ i różniczkowalna na przedziale otwartym $(a, b)$, to istnieje punkt $c \in (a, b)$ taki, że
+    \begin{equation*}
+        f(b) - f(a) = f'(c)(b - a).
+    \end{equation*}
+    W szczególności, jeżeli $f'(x) = 0$ dla każdego $x \in (a, b)$, to funkcja $f$ jest stała na $[a, b]$.
+\end{fakt}
+
+Zaczniemy od lokalnego związku między znakiem pochodnej w jednym punkcie a zachowaniem funkcji w jego otoczeniu.
+
+\begin{lem}[Znak pochodnej w punkcie]\label{lem:znak-pochodnej-punkt}
+    Niech funkcja $f$ będzie określona w pewnym otoczeniu punktu $x_0$ i różniczkowalna w $x_0$. Jeżeli $f'(x_0) > 0$ (odpowiednio: $f'(x_0) < 0$), to $f$ jest rosnąca (odpowiednio: malejąca) w punkcie $x_0$.
+\end{lem}
+
+\begin{dow}
+    Załóżmy dla ustalenia uwagi, że $f'(x_0) > 0$. Z definicji pochodnej mamy
+    \begin{equation*}
+        \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0) > 0.
+    \end{equation*}
+    Z definicji granicy funkcji (przyjmując $\eps = \frac{1}{2}f'(x_0) > 0$) wynika istnienie liczby $\delta > 0$ takiej, że dla wszystkich $x \in (x_0 - \delta, x_0 + \delta) \setminus \{x_0\}$ zachodzi
+    \begin{equation*}
+        \frac{f(x) - f(x_0)}{x - x_0} > \frac{1}{2}f'(x_0) > 0.
+    \end{equation*}
+    Stąd dla $x \in (x_0 - \delta, x_0)$ mamy $x - x_0 < 0$, więc $f(x) - f(x_0) < 0$, tj. $f(x) < f(x_0)$. Analogicznie dla $x \in (x_0, x_0 + \delta)$ mamy $x - x_0 > 0$, skąd $f(x) > f(x_0)$. Zatem $f$ jest rosnąca w punkcie $x_0$. Dowód w przypadku $f'(x_0) < 0$ przebiega analogicznie (albo sprowadza się do powyższego przez rozważenie funkcji $-f$).
+\end{dow}
+
+\begin{uwaga}[Kontrprzykład: $f'(x_0) > 0$ nie implikuje monotoniczności na otoczeniu]\label{uw:kontrprzyklad-punkt}
+    Lemat \ref{lem:znak-pochodnej-punkt} gwarantuje jedynie porównanie wartości $f(x)$ z ustaloną wartością $f(x_0)$, nie zapewnia natomiast, że funkcja $f$ jest rosnąca na całym przedziale $(x_0 - \delta, x_0 + \delta)$! Klasycznym kontrprzykładem jest funkcja
+    \begin{equation*}
+        f(x) = \begin{cases}
+            x + 2x^2 \sin\frac{1}{x} & \text{dla } x \neq 0, \\
+            0 & \text{dla } x = 0.
+        \end{cases}
+    \end{equation*}
+    Bezpośrednio z definicji obliczamy
+    \begin{equation*}
+        f'(0) = \lim_{x \to 0} \frac{x + 2x^2 \sin\frac{1}{x}}{x} = \lim_{x \to 0} \left(1 + 2x\sin\frac{1}{x}\right) = 1 > 0,
+    \end{equation*}
+    natomiast dla $x \neq 0$ pochodna wynosi $f'(x) = 1 + 4x\sin\frac{1}{x} - 2\cos\frac{1}{x}$. Dla ciągu $x_k = \frac{1}{2k\pi} \to 0$ mamy $f'(x_k) = -1 < 0$, zaś dla $y_k = \frac{1}{(2k+1)\pi} \to 0$ mamy $f'(y_k) = 3 > 0$. W każdym otoczeniu zera pochodna przyjmuje więc wartości obu znaków, a zatem $f$ nie jest monotoniczna na żadnym przedziale zawierającym zero (por. \cite{Fichtenholz}). Przyczyną jest nieciągłość pochodnej $f'$ w punkcie $x_0 = 0$: gdyby $f'$ była ciągła w $x_0$ i $f'(x_0) > 0$, to zachodziłaby nierówność $f'(x) > 0$ na pewnym przedziale $(x_0 - \delta, x_0 + \delta)$, co w świetle kolejnego twierdzenia gwarantuje już ścisłą monotoniczność.
+\end{uwaga}
+
+Przechodzimy teraz do głównych twierdzeń charakteryzujących monotoniczność funkcji różniczkowalnej na przedziale (za \cite{Grochowski}).
+
+\begin{tw}[Warunek konieczny i dostateczny monotoniczności słabej]\label{tw:monot-slaba}
+    Niech $I \subs \R$ będzie przedziałem (skończonym lub nieskończonym, otwartym, domkniętym lub półotwartym), a funkcja $\fun{f}{I}{\R}$ niech będzie ciągła na $I$ oraz różniczkowalna we wnętrzu $\Int I$ tego przedziału. Wówczas:
+    \begin{enumerate}
+        \item $f$ jest niemalejąca na $I$ wtedy i tylko wtedy, gdy $f'(x) \wlr 0$ dla każdego $x \in \Int I$;
+        \item $f$ jest nierosnąca na $I$ wtedy i tylko wtedy, gdy $f'(x) \mlr 0$ dla każdego $x \in \Int I$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Udowodnimy punkt (1); punkt (2) wynika z (1) przez zastąpienie funkcji $f$ funkcją $-f$.
+
+    $(\Longrightarrow)$ Załóżmy, że funkcja $f$ jest niemalejąca na $I$, i ustalmy dowolny punkt $x \in \Int I$. Dla dostatecznie małych przyrostów $h > 0$ mamy $x + h \in I$ oraz $f(x + h) \wlr f(x)$, a więc iloraz różnicowy spełnia nierówność
+    \begin{equation*}
+        \frac{f(x + h) - f(x)}{h} \wlr 0.
+    \end{equation*}
+    Ponieważ $f$ jest różniczkowalna w $x$, granica prawostronna powyższego ilorazu istnieje i jest równa $f'(x)$. Z zachowania nieostrej nierówności przy przejściu granicznym dostajemy $f'(x) \wlr 0$.
+
+    $(\Longleftarrow)$ Załóżmy teraz, że $f'(c) \wlr 0$ dla każdego $c \in \Int I$. Wybierzmy dowolne dwa punkty $x_1, x_2 \in I$ spełniające $x_1 < x_2$. Ponieważ $[x_1, x_2] \subs I$, funkcja $f$ jest ciągła na $[x_1, x_2]$ i różniczkowalna na $(x_1, x_2) \subs \Int I$. Na mocy twierdzenia Lagrange'a (Fakt \ref{fakt:lagrange}) istnieje punkt $c \in (x_1, x_2)$ taki, że
+    \begin{equation*}
+        f(x_2) - f(x_1) = f'(c)(x_2 - x_1).
+    \end{equation*}
+    Ponieważ $f'(c) \wlr 0$ oraz $x_2 - x_1 > 0$, prawa strona jest nieujemna, skąd $f(x_1) \mlr f(x_2)$. Zatem $f$ jest niemalejąca na $I$.
+\end{dow}
+
+W przypadku monotoniczności ścisłej warunek $f'(x) > 0$ jest dostateczny, ale --- wbrew częstemu błędnemu przekonaniu --- nie jest konieczny. Pełną charakteryzację podaje poniższe twierdzenie (por. \cite{Grochowski}).
+
+\begin{tw}[Warunek konieczny i dostateczny monotoniczności ścisłej]\label{tw:monot-scisla}
+    Przy założeniach Twierdzenia \ref{tw:monot-slaba}:
+    \begin{enumerate}
+        \item funkcja $f$ jest ściśle rosnąca na $I$ wtedy i tylko wtedy, gdy $f'(x) \wlr 0$ dla wszystkich $x \in \Int I$ oraz pochodna $f'$ nie znika tożsamościowo na żadnym niezdegenerowanym podprzedziale przedziału $I$;
+        \item funkcja $f$ jest ściśle malejąca na $I$ wtedy i tylko wtedy, gdy $f'(x) \mlr 0$ dla wszystkich $x \in \Int I$ oraz pochodna $f'$ nie znika tożsamościowo na żadnym niezdegenerowanym podprzedziale przedziału $I$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Ponownie wystarczy wykazać punkt (1).
+
+    $(\Longrightarrow)$ Jeżeli $f$ jest ściśle rosnąca na $I$, to w szczególności jest niemalejąca, więc na mocy Twierdzenia \ref{tw:monot-slaba} zachodzi $f'(x) \wlr 0$ dla wszystkich $x \in \Int I$. Gdyby istniał podprzedział $[a, b] \subs I$ ($a < b$) taki, że $f'(x) = 0$ dla wszystkich $x \in (a, b)$, to na mocy Faktu \ref{fakt:lagrange} funkcja $f$ byłaby stała na $[a, b]$, co przeczy założeniu ścisłej monotoniczności.
+
+    $(\Longleftarrow)$ Skoro $f'(x) \wlr 0$ na $\Int I$, z Twierdzenia \ref{tw:monot-slaba} wynika, że $f$ jest niemalejąca na $I$. Przypuśćmy nie wprost, że $f$ nie jest ściśle rosnąca, tj. istnieją punkty $x_1, x_2 \in I$ takie, że $x_1 < x_2$ oraz $f(x_1) = f(x_2)$. Dla każdego punktu $x \in [x_1, x_2]$ z monotoniczności słabej mamy wówczas
+    \begin{equation*}
+        f(x_1) \mlr f(x) \mlr f(x_2) = f(x_1),
+    \end{equation*}
+    skąd $f(x) = f(x_1)$ na całym przedziale $[x_1, x_2]$. Oznacza to, że $f$ jest stała na $[x_1, x_2]$, a więc $f'(x) = 0$ dla wszystkich $x \in (x_1, x_2)$, wbrew założeniu. Zatem $f$ jest ściśle rosnąca na $I$.
+\end{dow}
+
+\begin{wn}[Warunek dostateczny ścisłej monotoniczności]\label{wn:monot-dost}
+    Jeżeli funkcja $f$ jest ciągła na przedziale $I$, różniczkowalna na $\Int I$ oraz $f'(x) > 0$ (odpowiednio: $f'(x) < 0$) dla każdego $x \in \Int I$, to $f$ jest ściśle rosnąca (odpowiednio: ściśle malejąca) na $I$.
+\end{wn}
+
+\begin{uwaga}[Kontrprzykłady dla warunków monotoniczności]\label{uw:kontrprzyk-monot}
+    Zestawmy trzy typowe pułapki przy stosowaniu Wniosku \ref{wn:monot-dost}:
+    \begin{enumerate}
+        \item \textbf{Brak konieczności warunku $f'(x) > 0$:} funkcja $f(x) = x^3$ jest ściśle rosnąca na całej prostej $\R$, mimo że $f'(0) = 0$. Pochodna $f'(x) = 3x^2 \wlr 0$ zeruje się jednak wyłącznie w izolowanym punkcie $x = 0$, więc założenia Twierdzenia \ref{tw:monot-scisla} są spełnione.
+        \item \textbf{Niezbędność spójności dziedziny:} dla $f(x) = -\frac{1}{x}$ na $\R \setminus \{0\}$ mamy $f'(x) = \frac{1}{x^2} > 0$ w całej dziedzinie, lecz funkcja nie jest rosnąca na $\R \setminus \{0\}$ (Uwaga \ref{uw:dziedzina-przedzial}).
+        \item \textbf{Niezbędność ciągłości na końcach lub w punktach osobliwych:} funkcja $f(x) = x - \lfloor x \rfloor$ (część ułamkowa) ma pochodną $f'(x) = 1 > 0$ w każdym punkcie niecałkowitym, ale z powodu punktów nieciągłości w $\Z$ nie jest rosnąca na żadnym przedziale zawierającym liczbę całkowitą.
+    \end{enumerate}
+\end{uwaga}
+
+\subsection{Przykłady zastosowania do dowodzenia nierówności}
+
+Twierdzenia \ref{tw:monot-slaba} i \ref{tw:monot-scisla} są niezwykle skutecznym narzędziem dowodzenia nierówności analitycznych. Poniższe dwa klasyczne przykłady pochodzą z wykładu \cite{Grochowski}.
+
+\begin{przyklad}[Nierówność Jordana]
+    Wykażemy, że dla każdego $x \in \left(0, \frac{\pi}{2}\right)$ zachodzi nierówność
+    \begin{equation*}
+        \sin x > \frac{2}{\pi} x.
+    \end{equation*}
+    Rozważmy funkcję pomocniczą $f(x) = \frac{\sin x}{x}$ dla $x \in \left(0, \frac{\pi}{2}\right]$. Jej pochodna na $\left(0, \frac{\pi}{2}\right)$ wynosi
+    \begin{equation*}
+        f'(x) = \frac{x\cos x - \sin x}{x^2} = \frac{\cos x}{x^2}(x - \tan x).
+    \end{equation*}
+    Dla $x \in \left(0, \frac{\pi}{2}\right)$ mamy $\cos x > 0$ oraz $\tan x > x$ (ponieważ dla $g(x) = \tan x - x$ zachodzi $g(0) = 0$ oraz $g'(x) = \frac{1}{\cos^2 x} - 1 > 0$). Stąd $f'(x) < 0$ na $\left(0, \frac{\pi}{2}\right)$, a więc na mocy Wniosku \ref{wn:monot-dost} funkcja $f$ jest ściśle malejąca na $\left(0, \frac{\pi}{2}\right]$. Zatem dla każdego $x \in \left(0, \frac{\pi}{2}\right)$ zachodzi
+    \begin{equation*}
+        \frac{\sin x}{x} = f(x) > f\left(\frac{\pi}{2}\right) = \frac{2}{\pi},
+    \end{equation*}
+    co daje żądaną nierówność $\sin x > \frac{2}{\pi} x$.
+\end{przyklad}
+
+\begin{przyklad}
+    Udowodnimy, że dla każdego $x > 0$ prawdziwa jest nierówność
+    \begin{equation*}
+        \cos x > 1 - \frac{x^2}{2}.
+    \end{equation*}
+    Zdefiniujmy funkcję $f(x) = \cos x - 1 + \frac{x^2}{2}$ na przedziale $[0, +\infty)$. Wówczas $f(0) = 0$ oraz $f'(x) = x - \sin x$. Ponieważ dla $x > 0$ zachodzi znana nierówność $\sin x < x$ (wynikająca z analogicznego badania funkcji $h(x) = x - \sin x$, gdyż $h(0) = 0$ i $h'(x) = 1 - \cos x \wlr 0$, nie znikając tożsamościowo na żadnym podprzedziale), mamy $f'(x) > 0$ dla $x > 0$. Z Wniosku \ref{wn:monot-dost} funkcja $f$ jest ściśle rosnąca na $[0, +\infty)$, zatem dla każdego $x > 0$ zachodzi $f(x) > f(0) = 0$, co jest równoważne dowodzonej nierówności.
+\end{przyklad}

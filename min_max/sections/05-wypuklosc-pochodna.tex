@@ -1,0 +1,255 @@
+\section{Badanie wypukłości i wklęsłości z zastosowaniem pochodnej}
+
+W niniejszym rozdziale łączymy definicję wypukłości z rachunkiem różniczkowym. Wyprowadzamy charakteryzacje wypukłości i wklęsłości za pomocą pierwszej i drugiej pochodnej, omawiamy geometryczną własność stycznej, a następnie wprowadzamy pojęcie punktu przegięcia wraz z warunkami koniecznymi i dostatecznymi jego istnienia. Całość ilustrujemy przykładami funkcji elementarnych, krzywej Gaussa oraz funkcji wymiernej (por. \cite{Grochowski,Fichtenholz,Kuratowski,Leja}).
+
+\subsection{Kryterium pierwszej pochodnej i własność stycznej}
+
+Lemat \ref{lem:ilorazy-roznicowe} o monotoniczności ilorazów różnicowych pozwala scharakteryzować wypukłość funkcji różniczkowalnej w języku monotoniczności jej pochodnej.
+
+\begin{tw}[Charakteryzacja wypukłości przez pierwszą pochodną]\label{tw:wypuklosc-pierwsza}
+    Niech $I \subs \R$ będzie przedziałem otwartym i niech $\fun{f}{I}{\R}$ będzie funkcją różniczkowalną na $I$. Wówczas:
+    \begin{enumerate}
+        \item $f$ jest wypukła (odpowiednio: ściśle wypukła) na $I$ wtedy i tylko wtedy, gdy pochodna $f'$ jest funkcją niemalejącą (odpowiednio: ściśle rosnącą) na $I$;
+        \item $f$ jest wklęsła (odpowiednio: ściśle wklęsła) na $I$ wtedy i tylko wtedy, gdy pochodna $f'$ jest funkcją nierosnącą (odpowiednio: ściśle malejącą) na $I$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Wystarczy udowodnić punkt (1), gdyż punkt (2) wynika z (1) przez rozważenie funkcji $-f$.
+
+    \textit{($\implies$)} Załóżmy, że $f$ jest wypukła na $I$, i ustalmy dowolne $x_1 < x_2$ w $I$. Dla każdego $x \in (x_1, x_2)$ na mocy Lematu \ref{lem:ilorazy-roznicowe} zachodzą nierówności
+    \begin{equation}\label{eq:ilorazy-do-granicy}
+        \frac{f(x) - f(x_1)}{x - x_1} \mlr \frac{f(x_2) - f(x_1)}{x_2 - x_1} \mlr \frac{f(x_2) - f(x)}{x_2 - x}.
+    \end{equation}
+    Przechodząc w pierwszej nierówności do granicy przy $x \to x_1^+$, a w drugiej przy $x \to x_2^-$, otrzymujemy
+    \begin{equation}\label{eq:pochodna-miedzy-ilorazem}
+        f'(x_1) \mlr \frac{f(x_2) - f(x_1)}{x_2 - x_1} \mlr f'(x_2).
+    \end{equation}
+    W szczególności $f'(x_1) \mlr f'(x_2)$, więc $f'$ jest niemalejąca na $I$.
+
+    Jeżeli ponadto $f$ jest ściśle wypukła na $I$, wybierzmy dowolny punkt pośredni $c \in (x_1, x_2)$. Stosując pierwszą część \eqref{eq:pochodna-miedzy-ilorazem} na przedziale $[x_1, c]$, ostrą nierówność z Lematu \ref{lem:ilorazy-roznicowe} dla trójki $x_1 < c < x_2$ oraz drugą część \eqref{eq:pochodna-miedzy-ilorazem} na przedziale $[c, x_2]$, dostajemy
+    \begin{equation*}
+        f'(x_1) \mlr \frac{f(c) - f(x_1)}{c - x_1} < \frac{f(x_2) - f(c)}{x_2 - c} \mlr f'(x_2),
+    \end{equation*}
+    skąd $f'(x_1) < f'(x_2)$, czyli $f'$ jest ściśle rosnąca na $I$.
+
+    \textit{($\Longleftarrow$)} Załóżmy, że $f'$ jest niemalejąca na $I$, i weźmy dowolne $x_1 < x < x_2$ z $I$. Z twierdzenia Lagrange'a o wartości średniej (Fakt \ref{fakt:lagrange}) zastosowanego osobno do przedziałów $[x_1, x]$ oraz $[x, x_2]$ istnieją punkty $c_1 \in (x_1, x)$ oraz $c_2 \in (x, x_2)$ takie, że
+    \begin{equation*}
+        \frac{f(x) - f(x_1)}{x - x_1} = f'(c_1), \qquad \frac{f(x_2) - f(x)}{x_2 - x} = f'(c_2).
+    \end{equation*}
+    Ponieważ $c_1 < x < c_2$ i pochodna $f'$ jest niemalejąca, mamy $f'(c_1) \mlr f'(c_2)$, czyli
+    \begin{equation*}
+        \frac{f(x) - f(x_1)}{x - x_1} \mlr \frac{f(x_2) - f(x)}{x_2 - x}.
+    \end{equation*}
+    Jak wykazano w dowodzie Lematu \ref{lem:ilorazy-roznicowe} (por. \eqref{eq:ilorazy-skrajne}), nierówność ta jest równoważna wypukłości funkcji $f$. Jeżeli $f'$ jest ściśle rosnąca, to $f'(c_1) < f'(c_2)$, co daje nierówność ostrą i w konsekwencji ścisłą wypukłość funkcji $f$.
+\end{dow}
+
+Bezpośrednią konsekwencją Twierdzenia \ref{tw:wypuklosc-pierwsza} jest ważna geometryczna charakteryzacja wypukłości przez położenie wykresu względem stycznych.
+
+\begin{wn}[Położenie wykresu względem stycznej]\label{wn:styczna}
+    Funkcja różniczkowalna $\fun{f}{I}{\R}$ na przedziale otwartym $I$ jest wypukła (odpowiednio: ściśle wypukła) na $I$ wtedy i tylko wtedy, gdy dla wszystkich $x, x_0 \in I$ (w przypadku ścisłej wypukłości: dla $x \neq x_0$) zachodzi nierówność
+    \begin{equation}\label{eq:styczna}
+        f(x) \wlr f(x_0) + f'(x_0)(x - x_0) \qquad (\text{odpowiednio: } >).
+    \end{equation}
+    Geometrycznie: wykres funkcji wypukłej leży nie niżej niż każda jego styczna (wykres funkcji wklęsłej leży nie wyżej niż każda jego styczna).
+\end{wn}
+
+\begin{dow}
+    \textit{($\implies$)} Jeśli $f$ jest wypukła i $x \neq x_0$, to z twierdzenia Lagrange'a istnieje punkt $c$ leżący ściśle między $x_0$ i $x$ taki, że $f(x) - f(x_0) = f'(c)(x - x_0)$. Gdy $x > x_0$, mamy $c > x_0$, więc na mocy Twierdzenia \ref{tw:wypuklosc-pierwsza} jest $f'(c) \wlr f'(x_0)$ i po pomnożeniu przez $x - x_0 > 0$ otrzymujemy $f(x) - f(x_0) \wlr f'(x_0)(x - x_0)$. Gdy $x < x_0$, mamy $c < x_0$, więc $f'(c) \mlr f'(x_0)$, a mnożenie przez $x - x_0 < 0$ odwraca zwrot nierówności, dając ten sam rezultat \eqref{eq:styczna}. Dla funkcji ściśle wypukłej nierówność między $f'(c)$ i $f'(x_0)$ jest ostra.
+
+    \textit{($\Longleftarrow$)} Załóżmy, że zachodzi \eqref{eq:styczna}. Ustalmy $x_1, x_2 \in I$ oraz $q_1, q_2 \wlr 0$ ($q_1 + q_2 = 1$) i połóżmy $x_0 = q_1 x_1 + q_2 x_2 \in I$. Stosując \eqref{eq:styczna} kolejno dla $x = x_1$ i $x = x_2$, dostajemy
+    \begin{align*}
+        f(x_1) &\wlr f(x_0) + f'(x_0)(x_1 - x_0), \\
+        f(x_2) &\wlr f(x_0) + f'(x_0)(x_2 - x_0).
+    \end{align*}
+    Mnożąc pierwszą nierówność przez $q_1$, drugą przez $q_2$ i dodając je stronami, zauważamy, że $q_1(x_1 - x_0) + q_2(x_2 - x_0) = (q_1 x_1 + q_2 x_2) - x_0 = 0$, skąd
+    \begin{equation*}
+        q_1 f(x_1) + q_2 f(x_2) \wlr (q_1 + q_2) f(x_0) = f(q_1 x_1 + q_2 x_2).
+    \end{equation*}
+    W przypadku nierówności ostrych dla $x \neq x_0$ oraz $q_1, q_2 > 0$ i $x_1 \neq x_2$ mamy $x_1 \neq x_0$ i $x_2 \neq x_0$, więc powyższa nierówność jest ostra.
+\end{dow}
+
+\begin{uwaga}[Przedziały domknięte i jednostronnie domknięte]
+    Jeżeli funkcja $\fun{f}{I}{\R}$ jest ciągła na przedziale dowolnego typu $I$ (np. $[a, b]$ lub $[0, +\infty)$), to przechodząc do granicy w Definicji \ref{def:wypuklosc}, łatwo sprawdzić, że wypukłość (odpowiednio: ścisła wypukłość) na $\Int I$ jest równoważna wypukłości na całym przedziale $I$. Dzięki temu kryteria różniczkowe z niniejszego rozdziału można bezpośrednio stosować na przedziałach domkniętych i półotwartych dla funkcji ciągłych na $I$ i różniczkowalnych w $\Int I$.
+\end{uwaga}
+
+\subsection{Kryterium drugiej pochodnej}
+
+Łącząc Twierdzenie \ref{tw:wypuklosc-pierwsza} z kryteriami monotoniczności z Rozdziału 2 (Twierdzenia \ref{tw:monot-slaba} i \ref{tw:monot-scisla}) zastosowanymi do funkcji $g = f'$, otrzymujemy podstawowe w praktyce kryterium drugiej pochodnej (por. \cite{Grochowski}).
+
+\begin{tw}[Kryterium drugiej pochodnej dla wypukłości i wklęsłości]\label{tw:wypuklosc-druga}
+    Niech $I \subs \R$ będzie przedziałem otwartym i niech $\fun{f}{I}{\R}$ będzie funkcją dwukrotnie różniczkowalną na $I$. Wówczas:
+    \begin{enumerate}
+        \item $f$ jest wypukła na $I$ wtedy i tylko wtedy, gdy $f''(x) \wlr 0$ dla każdego $x \in I$;
+        \item $f$ jest wklęsła na $I$ wtedy i tylko wtedy, gdy $f''(x) \mlr 0$ dla każdego $x \in I$;
+        \item $f$ jest ściśle wypukła na $I$ wtedy i tylko wtedy, gdy $f''(x) \wlr 0$ dla każdego $x \in I$ oraz $f''$ nie znika tożsamościowo na żadnym niezdegenerowanym podprzedziale $(c, d) \subs I$;
+        \item $f$ jest ściśle wklęsła na $I$ wtedy i tylko wtedy, gdy $f''(x) \mlr 0$ dla każdego $x \in I$ oraz $f''$ nie znika tożsamościowo na żadnym niezdegenerowanym podprzedziale $(c, d) \subs I$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Na mocy Twierdzenia \ref{tw:wypuklosc-pierwsza} funkcja $f$ jest wypukła (odpowiednio: ściśle wypukła) na $I$ wtedy i tylko wtedy, gdy funkcja różniczkowalna $g := f'$ jest niemalejąca (odpowiednio: ściśle rosnąca) na $I$. Ponieważ $g' = f''$, punkty (1) i (3) wynikają wprost z Twierdzeń \ref{tw:monot-slaba} oraz \ref{tw:monot-scisla} zastosowanych do funkcji $g$. Punkty (2) i (4) otrzymujemy analogicznie dla funkcji $-f$.
+\end{dow}
+
+\begin{wn}[Warunek dostateczny ścisłej wypukłości i wklęsłości]\label{wn:wypuklosc-dost}
+    Niech $\fun{f}{I}{\R}$ będzie dwukrotnie różniczkowalna na przedziale otwartym $I$. Jeżeli $f''(x) > 0$ dla każdego $x \in I$, to $f$ jest ściśle wypukła na $I$. Jeżeli $f''(x) < 0$ dla każdego $x \in I$, to $f$ jest ściśle wklęsła na $I$.
+\end{wn}
+
+\begin{uwaga}[Kontrprzykłady do kryterium drugiej pochodnej]\label{uw:kontrprzyk-wypuklosc}
+    Warto odnotować dwa istotne zastrzeżenia analogiczne do tych dla monotoniczności:
+    \begin{enumerate}
+        \item \textbf{Warunek $f''(x) > 0$ nie jest konieczny dla ścisłej wypukłości.} Funkcja $f(x) = x^4$ ma drugą pochodną $f''(x) = 12x^2 \wlr 0$, która zeruje się wyłącznie w pojedynczym punkcie $x = 0$. Z punktu (3) Twierdzenia \ref{tw:wypuklosc-druga} funkcja $x^4$ jest ściśle wypukła na całym $\R$, mimo że $f''(0) = 0$. Podobnie $f(x) = -x^4$ jest ściśle wklęsła na $\R$, choć $f''(0) = 0$.
+        \item \textbf{Wypukłość nie wymaga różniczkowalności.} Funkcja $f(x) = \abs{x}$ jest wypukła na $\R$ (z nierówności trójkąta $\abs{q_1 x_1 + q_2 x_2} \mlr q_1\abs{x_1} + q_2\abs{x_2}$), lecz nie posiada pochodnej (tym bardziej drugiej pochodnej) w punkcie $x = 0$.
+    \end{enumerate}
+\end{uwaga}
+
+\subsection{Punkty przegięcia}
+
+Punkty, w których wykres funkcji zmienia kierunek wypukłości, nazywamy punktami przegięcia.
+
+\begin{defi}[Punkt przegięcia]\label{def:przegiecie}
+    Niech funkcja $\fun{f}{I}{\R}$ będzie ciągła w punkcie wewnętrznym $x_0 \in \Int I$. Punkt $x_0$ (a także punkt wykresu $(x_0, f(x_0))$) nazywamy \textbf{punktem przegięcia} funkcji $f$, jeżeli istnieje $\delta > 0$ takie, że $(x_0 - \delta, x_0 + \delta) \subs I$ oraz zachodzi jeden z dwóch przypadków:
+    \begin{itemize}
+        \item $f$ jest ściśle wypukła na $(x_0 - \delta, x_0)$ i ściśle wklęsła na $(x_0, x_0 + \delta)$, albo
+        \item $f$ jest ściśle wklęsła na $(x_0 - \delta, x_0)$ i ściśle wypukła na $(x_0, x_0 + \delta)$.
+    \end{itemize}
+\end{defi}
+
+\begin{tw}[Warunki konieczny i dostateczny dla punktu przegięcia]\label{tw:przegiecie}
+    Niech $I \subs \R$ będzie przedziałem otwartym oraz $x_0 \in I$.
+    \begin{enumerate}
+        \item \textbf{(Warunek konieczny)} Jeżeli $x_0$ jest punktem przegięcia funkcji $f$, funkcja $f$ jest różniczkowalna na pewnym otoczeniu $(x_0 - \delta, x_0 + \delta) \subs I$ oraz istnieje skończona druga pochodna $f''(x_0)$, to
+        \begin{equation*}
+            f''(x_0) = 0.
+        \end{equation*}
+        \item \textbf{(Warunek dostateczny --- zmiana znaku drugiej pochodnej)} Jeżeli $f$ jest ciągła w $x_0$, dwukrotnie różniczkowalna na sąsiedztwie $(x_0 - \delta, x_0) \cup (x_0, x_0 + \delta) \subs I$ oraz druga pochodna $f''$ zmienia znak przy przejściu przez $x_0$, tj.
+        \begin{itemize}
+            \item $f''(x) < 0$ dla $x \in (x_0 - \delta, x_0)$ oraz $f''(x) > 0$ dla $x \in (x_0, x_0 + \delta)$, albo
+            \item $f''(x) > 0$ dla $x \in (x_0 - \delta, x_0)$ oraz $f''(x) < 0$ dla $x \in (x_0, x_0 + \delta)$,
+        \end{itemize}
+        to $x_0$ jest punktem przegięcia funkcji $f$.
+        \item \textbf{(Warunek dostateczny --- trzecia pochodna)} Jeżeli $f$ jest dwukrotnie różniczkowalna na pewnym otoczeniu punktu $x_0$, spełnia $f''(x_0) = 0$ oraz istnieje $f'''(x_0) \neq 0$, to $x_0$ jest punktem przegięcia funkcji $f$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    \textit{(1)} Bez straty ogólności załóżmy, że $f$ jest ściśle wypukła na $(x_0 - \delta, x_0)$ i ściśle wklęsła na $(x_0, x_0 + \delta)$ (dla drugiego przypadku rozważamy $-f$). Skoro $f$ jest ciągła w $x_0$, jest wypukła na przedziale $(x_0 - \delta, x_0]$ oraz wklęsła na $[x_0, x_0 + \delta)$. Ustalmy dowolne $x \in (x_0 - \delta, x_0)$. Dla każdego $t \in (x, x_0)$ na mocy \eqref{eq:pochodna-miedzy-ilorazem} oraz Lematu \ref{lem:ilorazy-roznicowe} mamy
+    \begin{equation*}
+        f'(x) \mlr \frac{f(t) - f(x)}{t - x} \mlr \frac{f(x_0) - f(t)}{x_0 - t}.
+    \end{equation*}
+    Przechodząc do granicy przy $t \to x_0^-$, dostajemy $f'(x) \mlr f'(x_0)$ dla każdego $x \in (x_0 - \delta, x_0)$. Analogicznie z wklęsłości na $[x_0, x_0 + \delta)$ dla dowolnego $y \in (x_0, x_0 + \delta)$ i $t \in (x_0, y)$ zachodzi
+    \begin{equation*}
+        \frac{f(t) - f(x_0)}{t - x_0} \wlr \frac{f(y) - f(t)}{y - t} \wlr f'(y),
+    \end{equation*}
+    co w granicy $t \to x_0^+$ daje $f'(x_0) \wlr f'(y)$. Oznacza to, że pierwsza pochodna $f'$ osiąga w punkcie $x_0$ maksimum lokalne (w drugim przypadku --- minimum lokalne). Ponieważ istnieje pochodna funkcji $f'$ w punkcie $x_0$, równa $f''(x_0)$, z twierdzenia Fermata (Twierdzenie \ref{tw:fermat}) zastosowanego do funkcji $f'$ natychmiast wynika $f''(x_0) = 0$.
+
+    \textit{(2)} Na mocy Wniosku \ref{wn:wypuklosc-dost} funkcja $f$ jest na jednym z półotoczeń $(x_0 - \delta, x_0)$, $(x_0, x_0 + \delta)$ ściśle wypukła, a na drugim ściśle wklęsła. Wobec ciągłości funkcji $f$ w $x_0$ oznacza to, że $x_0$ jest punktem przegięcia.
+
+    \textit{(3)} Stosując Lemat \ref{lem:znak-pochodnej-punkt} do funkcji $g := f''$ w punkcie $x_0$, w którym $g(x_0) = 0$ oraz $g'(x_0) = f'''(x_0) \neq 0$, otrzymujemy istnienie $\delta > 0$ takiego, że $f''$ ma stałe i przeciwne znaki na $(x_0 - \delta, x_0)$ oraz $(x_0, x_0 + \delta)$. Teza wynika teraz z punktu (2).
+\end{dow}
+
+\begin{uwaga}[Kontrprzykłady i interpretacja geometryczna punktu przegięcia]\label{uw:kontrprzyk-przegiecie}
+    \leavevmode
+    \begin{enumerate}
+        \item \textbf{Warunek $f''(x_0) = 0$ nie jest dostateczny.} Dla funkcji $f(x) = x^4$ zachodzi $f''(0) = 0$, lecz dla $x \neq 0$ mamy $f''(x) = 12x^2 > 0$, więc $x_0 = 0$ nie jest punktem przegięcia (funkcja jest wszędzie ściśle wypukła).
+        \item \textbf{Punkt przegięcia bez istnienia pochodnej.} Funkcja $f(x) = \sqrt[3]{x}$ jest ciągła na $\R$, a dla $x \neq 0$ jej pochodne wynoszą $f'(x) = \frac{1}{3}x^{-2/3}$ oraz $f''(x) = -\frac{2}{9}x^{-5/3}$. Stąd $f''(x) > 0$ dla $x < 0$ (ściśle wypukła) i $f''(x) < 0$ dla $x > 0$ (ściśle wklęsła). Na mocy punktu (2) Twierdzenia \ref{tw:przegiecie} punkt $x_0 = 0$ jest punktem przegięcia, mimo że nie istnieje ani $f'(0)$, ani $f''(0)$ (wykres ma w $0$ styczną pionową).
+        \item \textbf{Przecinanie wykresu przez styczną.} Jeżeli w punkcie przegięcia $x_0$ funkcja $f$ jest różniczkowalna, to na mocy Wniosku \ref{wn:styczna} styczna do wykresu w punkcie $(x_0, f(x_0))$ przecina wykres: po jednej stronie $x_0$ wykres leży powyżej stycznej, a po drugiej poniżej niej.
+    \end{enumerate}
+\end{uwaga}
+
+\subsection{Przykłady badania wypukłości, wklęsłości i punktów przegięcia}
+
+\begin{przyklad}[Podstawowe funkcje elementarne]\label{przyk:wypuklosc-elementarne}
+    Z Wniosku \ref{wn:wypuklosc-dost} natychmiast wynikają własności wypukłości klasycznych funkcji analizy:
+    \begin{itemize}
+        \item $f(x) = e^x$ na $\R$: $f''(x) = e^x > 0$, więc funkcja wykładnicza jest ściśle wypukła na $\R$.
+        \item $f(x) = \ln x$ na $(0, +\infty)$: $f''(x) = -\frac{1}{x^2} < 0$, więc logarytm naturalny jest ściśle wklęsły (a funkcja $-\ln x$ z Przykładu \ref{przyk:am-gm} jest ściśle wypukła, co domyka przedstawiony wcześniej dowód nierówności AM--GM).
+        \item $f(x) = x^r$ na $(0, +\infty)$ dla ustalonego $r \in \R$: mamy $f''(x) = r(r - 1) x^{r - 2}$. Stąd:
+        \begin{itemize}
+            \item dla $r > 1$ lub $r < 0$ jest $r(r - 1) > 0$, więc $x^r$ jest ściśle wypukła na $(0, +\infty)$;
+            \item dla $0 < r < 1$ jest $r(r - 1) < 0$, więc $x^r$ jest ściśle wklęsła na $(0, +\infty)$;
+            \item dla $r \in \{0, 1\}$ funkcja jest afiniczna (zarazem wypukła i wklęsła).
+        \end{itemize}
+    \end{itemize}
+\end{przyklad}
+
+\begin{przyklad}[Krzywa Gaussa $f(x) = e^{-x^2/2}$]\label{przyk:gauss}
+    Zbadajmy wypukłość, wklęsłość oraz punkty przegięcia funkcji $f(x) = e^{-x^2/2}$ określonej na całej prostej $\R$. Obliczamy dwie pierwsze pochodne:
+    \begin{equation*}
+        f'(x) = -x e^{-x^2/2}, \qquad f''(x) = (x^2 - 1) e^{-x^2/2} = (x - 1)(x + 1) e^{-x^2/2}.
+    \end{equation*}
+    Ponieważ $e^{-x^2/2} > 0$ dla każdego $x \in \R$, znak $f''(x)$ pokrywa się ze znakiem trójmianu $x^2 - 1$:
+    \begin{itemize}
+        \item $f''(x) > 0$ na $(-\infty, -1)$ oraz $(1, +\infty)$ --- funkcja jest tam \textbf{ściśle wypukła};
+        \item $f''(x) < 0$ na $(-1, 1)$ --- funkcja jest tam \textbf{ściśle wklęsła};
+        \item w punktach $x = -1$ oraz $x = 1$ druga pochodna $f''$ zeruje się i zmienia znak, więc $(-1, e^{-1/2})$ oraz $(1, e^{-1/2})$ są \textbf{punktami przegięcia} wykresu (por. Rysunek \ref{fig:gauss-przegiecie}). W punkcie $x = 0$ mamy ponadto $f'(0) = 0$ i $f''(0) = -1 < 0$, czyli ścisłe maksimum lokalne (i globalne) $f(0) = 1$.
+    \end{itemize}
+\end{przyklad}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[xscale=1.65, yscale=2.6]
+        % Cieniowanie przedziału wklęsłości (-1, 1)
+        \fill[red!8] (-1, 0) rectangle (1, 1.15);
+        \fill[blue!6] (-3.2, 0) rectangle (-1, 1.15);
+        \fill[blue!6] (1, 0) rectangle (3.2, 1.15);
+
+        % Osie
+        \draw[-latex, gray] (-3.3, 0) -- (3.4, 0) node[right, black] {$x$};
+        \draw[-latex, gray] (0, -0.1) -- (0, 1.28) node[above, black] {$y$};
+
+        % Wykres krzywej Gaussa
+        \draw[very thick, blue!75!black, domain=-3.2:3.2, samples=100]
+            plot (\x, {exp(-0.5*\x*\x)});
+
+        % Styczne w punktach przegięcia x = -1 i x = 1:
+        % W x=1: y = e^{-1/2} - e^{-1/2}(x-1) = e^{-1/2}(2 - x)
+        \draw[thick, orange!80!black, dashed, domain=0.25:1.85]
+            plot (\x, {0.6065*(2 - \x)});
+        \draw[thick, orange!80!black, dashed, domain=-1.85:-0.25]
+            plot (\x, {0.6065*(2 + \x)});
+
+        % Rzutowania i punkty przegięcia
+        \draw[dotted, gray] (-1, 0) node[below, black, font=\small] {$-1$} -- (-1, 0.6065);
+        \draw[dotted, gray] (1, 0) node[below, black, font=\small] {$1$} -- (1, 0.6065);
+        \fill[red!75!black] (-1, 0.6065) circle (1.8pt);
+        \fill[red!75!black] (1, 0.6065) circle (1.8pt);
+        \fill[blue!75!black] (0, 1) circle (1.6pt) node[above right, font=\footnotesize] {$(0, 1)$};
+
+        % Etykiety obszarów
+        \node[font=\footnotesize, blue!70!black] at (-2.15, 0.96) {$f'' > 0$ (wypukła)};
+        \node[font=\footnotesize, red!70!black] at (0, 0.35) {$f'' < 0$ (wklęsła)};
+        \node[font=\footnotesize, blue!70!black] at (2.15, 0.96) {$f'' > 0$ (wypukła)};
+        \node[font=\footnotesize, red!75!black, anchor=west] at (1.18, 0.72) {pkt przegięcia $(1, e^{-1/2})$};
+        \node[font=\footnotesize, red!75!black, anchor=east] at (-1.18, 0.72) {$(-1, e^{-1/2})$};
+    \end{tikzpicture}
+    \caption{Wykres krzywej Gaussa $f(x) = e^{-x^2/2}$ z zaznaczonymi przedziałami wypukłości ($f'' > 0$), przedziałem wklęsłości ($f'' < 0$) oraz punktami przegięcia $x = \pm 1$, w których styczne (linie przerywane) przecinają wykres.}
+    \label{fig:gauss-przegiecie}
+\end{figure}
+
+\begin{przyklad}[Kompleksowe badanie funkcji wymiernej \cite{Grochowski}]\label{przyk:wymierna}
+    Rozważmy funkcję wymierną
+    \begin{equation*}
+        f(x) = \frac{x^3}{x^2 - 9}, \qquad D_f = \R \setminus \{-3, 3\}.
+    \end{equation*}
+    Na dziedzinie $D_f$ funkcja jest gładka (klasy $C^\infty$), a jej pierwsza i druga pochodna wynoszą:
+    \begin{align*}
+        f'(x) &= \frac{3x^2(x^2 - 9) - x^3 \cdot 2x}{(x^2 - 9)^2} = \frac{x^2(x^2 - 27)}{(x^2 - 9)^2}, \\
+        f''(x) &= \frac{(4x^3 - 54x)(x^2 - 9) - (x^4 - 27x^2) \cdot 4x}{(x^2 - 9)^3} = \frac{18x(x^2 + 27)}{(x^2 - 9)^3}.
+    \end{align*}
+    \begin{enumerate}
+        \item \textbf{Monotoniczność i ekstrema lokalne:} Ponieważ $\frac{x^2}{(x^2 - 9)^2} > 0$ dla $x \in D_f \setminus \{0\}$, znak pochodnej $f'$ wyznacza czynnik $x^2 - 27 = (x - 3\sqrt{3})(x + 3\sqrt{3})$:
+        \begin{itemize}
+            \item $f'(x) > 0$ na $(-\infty, -3\sqrt{3})$ i $(3\sqrt{3}, +\infty)$ --- funkcja jest tam ściśle rosnąca;
+            \item $f'(x) \mlr 0$ na $(-3\sqrt{3}, -3)$, $(-3, 3)$ (z jedynym zerem w $x = 0$) oraz $(3, 3\sqrt{3})$ --- na każdym z tych trzech przedziałów osobno funkcja jest ściśle malejąca (Twierdzenie \ref{tw:monot-scisla}).
+        \end{itemize}
+        Z Metody I (Twierdzenie \ref{tw:ekstremum-metoda1}) funkcja osiąga \textbf{maksimum lokalne} w $x = -3\sqrt{3}$ o wartości $f(-3\sqrt{3}) = -\frac{9\sqrt{3}}{2}$ oraz \textbf{minimum lokalne} w $x = 3\sqrt{3}$ o wartości $f(3\sqrt{3}) = \frac{9\sqrt{3}}{2}$. W punkcie stacjonarnym $x = 0$ pochodna $f'$ nie zmienia znaku (jest ujemna po obu stronach $0$), więc w $x = 0$ \textbf{nie ma ekstremum lokalnego}.
+
+        \item \textbf{Wypukłość, wklęsłość i punkty przegięcia:} Czynnik $18(x^2 + 27)$ jest zawsze dodatni, więc znak $f''(x)$ pokrywa się ze znakiem wyrażenia $x(x - 3)(x + 3)$:
+        \begin{itemize}
+            \item $f''(x) < 0$ na $(-\infty, -3)$ oraz $(0, 3)$ --- funkcja jest tam \textbf{ściśle wklęsła};
+            \item $f''(x) > 0$ na $(-3, 0)$ oraz $(3, +\infty)$ --- funkcja jest tam \textbf{ściśle wypukła}.
+        \end{itemize}
+        W punkcie $x = 0 \in D_f$ druga pochodna $f''$ zmienia znak z dodatniego na ujemny, zatem punkt $(0, 0)$ jest jedynym \textbf{punktem przegięcia} funkcji $f$ (ponieważ dodatkowo $f'(0) = 0$, styczna w punkcie przegięcia jest pozioma: $y = 0$). Natomiast punkty $x = -3$ i $x = 3$, mimo zmiany znaku $f''$ po ich obu stronach, \textbf{nie są punktami przegięcia}, ponieważ nie należą do dziedziny $D_f$ (występują tam asymptoty pionowe).
+    \end{enumerate}
+\end{przyklad}
