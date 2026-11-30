@@ -69,8 +69,12 @@ Bezpośrednią konsekwencją Twierdzenia \ref{tw:wypuklosc-pierwsza} jest ważna
     W przypadku nierówności ostrych dla $x \neq x_0$ oraz $q_1, q_2 > 0$ i $x_1 \neq x_2$ mamy $x_1 \neq x_0$ i $x_2 \neq x_0$, więc powyższa nierówność jest ostra.
 \end{dow}
 
-\begin{uwaga}[Przedziały domknięte i jednostronnie domknięte]
-    Jeżeli funkcja $\fun{f}{I}{\R}$ jest ciągła na przedziale dowolnego typu $I$ (np. $[a, b]$ lub $[0, +\infty)$), to przechodząc do granicy w Definicji \ref{def:wypuklosc}, łatwo sprawdzić, że wypukłość (odpowiednio: ścisła wypukłość) na $\Int I$ jest równoważna wypukłości na całym przedziale $I$. Dzięki temu kryteria różniczkowe z niniejszego rozdziału można bezpośrednio stosować na przedziałach domkniętych i półotwartych dla funkcji ciągłych na $I$ i różniczkowalnych w $\Int I$.
+\begin{uwaga}[Przedziały domknięte i jednostronnie domknięte]\label{uw:przedzialy-domkniete}
+    Jeżeli funkcja $\fun{f}{I}{\R}$ jest ciągła na przedziale dowolnego typu $I$ (np. $[a, b]$ lub $[0, +\infty)$), to wypukłość (odpowiednio: ścisła wypukłość) na $\Int I$ jest równoważna wypukłości (odpowiednio: ścisłej wypukłości) na całym przedziale $I$. Dla wypukłości słabej wynika to wprost z przejścia granicznego w Definicji \ref{def:wypuklosc}. Dla wypukłości ścisłej z przejścia granicznego dostajemy najpierw wypukłość słabą na $I$, a dla dowolnych $x_1 < x < x_2$ w $I$ wystarczy dobrać punkty pośrednie $u, v \in \Int I$ takie, że $x_1 < u < x < v < x_2$: na mocy Lematu \ref{lem:ilorazy-roznicowe} i ścisłej wypukłości na $\Int I$ zachodzi wówczas
+    \begin{equation*}
+        \frac{f(x) - f(x_1)}{x - x_1} \mlr \frac{f(x) - f(u)}{x - u} < \frac{f(v) - f(x)}{v - x} \mlr \frac{f(x_2) - f(x)}{x_2 - x},
+    \end{equation*}
+    co daje nierówność ostrą dla $(x_1, x, x_2)$. Dzięki temu kryteria różniczkowe z niniejszego rozdziału można bezpośrednio stosować na przedziałach domkniętych i półotwartych dla funkcji ciągłych na $I$ i różniczkowalnych w $\Int I$.
 \end{uwaga}
 
 \subsection{Kryterium drugiej pochodnej}
@@ -212,13 +216,14 @@ Punkty, w których wykres funkcji zmienia kierunek wypukłości, nazywamy punkta
         % Rzutowania i punkty przegięcia
         \draw[dotted, gray] (-1, 0) node[below, black, font=\small] {$-1$} -- (-1, 0.6065);
         \draw[dotted, gray] (1, 0) node[below, black, font=\small] {$1$} -- (1, 0.6065);
-        \fill[red!75!black] (-1, 0.6065) circle (1.8pt);
-        \fill[red!75!black] (1, 0.6065) circle (1.8pt);
-        \fill[blue!75!black] (0, 1) circle (1.6pt) node[above right, font=\footnotesize] {$(0, 1)$};
+        \node[circle, fill=red!75!black, inner sep=1.7pt] at (-1, 0.6065) {};
+        \node[circle, fill=red!75!black, inner sep=1.7pt] at (1, 0.6065) {};
+        \node[circle, fill=blue!75!black, inner sep=1.6pt] at (0, 1) {};
+        \node[above right, blue!75!black, font=\footnotesize] at (0, 1) {$(0, 1)$};
 
         % Etykiety obszarów
         \node[font=\footnotesize, blue!70!black] at (-2.15, 0.96) {$f'' > 0$ (wypukła)};
-        \node[font=\footnotesize, red!70!black] at (0, 0.35) {$f'' < 0$ (wklęsła)};
+        \node[font=\footnotesize, red!70!black, fill=red!8, inner sep=1.5pt] at (0, 0.35) {$f'' < 0$ (wklęsła)};
         \node[font=\footnotesize, blue!70!black] at (2.15, 0.96) {$f'' > 0$ (wypukła)};
         \node[font=\footnotesize, red!75!black, anchor=west] at (1.18, 0.72) {pkt przegięcia $(1, e^{-1/2})$};
         \node[font=\footnotesize, red!75!black, anchor=east] at (-1.18, 0.72) {$(-1, e^{-1/2})$};

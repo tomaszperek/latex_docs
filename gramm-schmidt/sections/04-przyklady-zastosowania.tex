@@ -1,6 +1,6 @@
-\section{Przykłady zastosowania ortogonalizacji Grama-Schmidta dla konkretnych baz}
+\section{Przykłady zastosowania ortogonalizacji Grama--Schmidta dla konkretnych baz}
 
-W niniejszym rozdziale ilustrujemy działanie procedury Grama-Schmidta z Twierdzenia \ref{tw:gram-schmidt} na konkretnych bazach i układach liniowo niezależnych w różnych liniowych przestrzeniach euklidesowych. Rozpatrujemy kolejno klasyczne przypadki w $\R^3$ i $\R^4$ ze standardowym iloczynem skalarnym, przypadek niestandardowego iloczynu skalarnego oraz bazę jednomianów w przestrzeni wielomianów z iloczynem całkowym. Rozdział zamykamy krótkim omówieniem zachowania algorytmu dla układów liniowo zależnych oraz uwagami na temat rozkładu $QR$ i stabilności numerycznej.
+W niniejszym rozdziale ilustrujemy działanie procedury Grama--Schmidta z Twierdzenia \ref{tw:gram-schmidt} na konkretnych bazach i układach liniowo niezależnych w różnych liniowych przestrzeniach euklidesowych. Rozpatrujemy kolejno klasyczne przypadki w $\R^3$ i $\R^4$ ze standardowym iloczynem skalarnym, przypadek niestandardowego iloczynu skalarnego oraz bazę jednomianów w przestrzeni wielomianów z iloczynem całkowym. Rozdział zamykamy krótkim omówieniem zachowania algorytmu dla układów liniowo zależnych oraz uwagami na temat rozkładu $QR$ i stabilności numerycznej.
 
 \subsection{Baza w przestrzeni \texorpdfstring{$\R^3$}{R3} ze standardowym iloczynem skalarnym}
 
@@ -52,7 +52,7 @@ W niniejszym rozdziale ilustrujemy działanie procedury Grama-Schmidta z Twierdz
 \end{przyklad}
 
 \begin{uwaga}[Zależność wyniku od kolejności wektorów]
-    Wynik procedury Grama-Schmidta zależy istotnie od uporządkowania wektorów bazy wyjściowej. Gdybyśmy w Przykładzie \ref{przyk:r3} zamienili kolejność pierwszych dwóch wektorów i rozpoczęli od $v_1' = (1, 0, 1)$, $v_2' = (1, -1, 1)$, $v_3' = (1, 1, 2)$, otrzymalibyśmy $w_1' = (1, 0, 1)$ oraz
+    Wynik procedury Grama--Schmidta zależy istotnie od uporządkowania wektorów bazy wyjściowej. Gdybyśmy w Przykładzie \ref{przyk:r3} zamienili kolejność pierwszych dwóch wektorów i rozpoczęli od $v_1' = (1, 0, 1)$, $v_2' = (1, -1, 1)$, $v_3' = (1, 1, 2)$, otrzymalibyśmy $w_1' = (1, 0, 1)$ oraz
     \begin{equation*}
         w_2' = (1, -1, 1) - \frac{2}{2}(1, 0, 1) = (0, -1, 0),
     \end{equation*}
@@ -70,7 +70,7 @@ W niniejszym rozdziale ilustrujemy działanie procedury Grama-Schmidta z Twierdz
     \end{equation*}
     Wyznaczymy bazę ortogonalną i ortonormalną podprzestrzeni $W = \lin(v_1, v_2, v_3)$, a następnie obliczymy rzut ortogonalny wektora $v = [1, 1, 0, 0]^T$ na $W$.
 
-    Stosując procedurę Grama-Schmidta, dostajemy kolejno:
+    Stosując procedurę Grama--Schmidta, dostajemy kolejno:
     \begin{equation*}
         w_1 = v_1 = \begin{bmatrix} 2 \\ -2 \\ 0 \\ 0 \end{bmatrix}, \qquad \inner{w_1}{w_1} = 8,
     \end{equation*}
@@ -98,7 +98,7 @@ W niniejszym rozdziale ilustrujemy działanie procedury Grama-Schmidta z Twierdz
         e_3 = \frac{1}{\sqrt{15}} \begin{bmatrix} 1 \\ 1 \\ 2 \\ -3 \end{bmatrix}.
     \end{equation*}
 
-    Korzystając ze wzoru na rzut ortogonalny w bazie ortonormalnej (Twierdzenie \ref{tw:rzut-ort}), dla wektora $v = [1, 1, 0, 0]^T$ obliczamy $\inner{v}{e_1} = 0$, $\inner{v}{e_2} = \frac{2}{\sqrt{10}}$, $\inner{v}{e_3} = \frac{2}{\sqrt{15}}$, skąd
+    Korzystając ze wzoru na rzut ortogonalny w bazie ortonormalnej (Definicja \ref{def:rzut-ort}), dla wektora $v = [1, 1, 0, 0]^T$ obliczamy $\inner{v}{e_1} = 0$, $\inner{v}{e_2} = \frac{2}{\sqrt{10}}$, $\inner{v}{e_3} = \frac{2}{\sqrt{15}}$, skąd
     \begin{equation*}
         P(v) = \frac{2}{10} \begin{bmatrix} 1 \\ 1 \\ 2 \\ 2 \end{bmatrix} + \frac{2}{15} \begin{bmatrix} 1 \\ 1 \\ 2 \\ -3 \end{bmatrix}
         = \begin{bmatrix} \frac{1}{3} \\[3pt] \frac{1}{3} \\[3pt] \frac{2}{3} \\[3pt] 0 \end{bmatrix}.
@@ -117,7 +117,7 @@ Aby podkreślić, że wynik ortogonalizacji zależy nie tylko od samych wektoró
     \end{equation*}
     oraz bazę standardową $v_1 = (1, 0, 0)$, $v_2 = (0, 1, 0)$, $v_3 = (0, 0, 1)$. Baza ta nie jest ortogonalna ani unormowana względem zadanego iloczynu, gdyż $\inner{v_1}{v_2} = 2 \neq 0$, $\inner{v_2}{v_2} = 9$ oraz $\inner{v_3}{v_3} = 4$.
 
-    Stosujemy proces Grama-Schmidta:
+    Stosujemy proces Grama--Schmidta:
     \begin{itemize}
         \item $w_1 = v_1 = (1, 0, 0)$, gdzie $\inner{w_1}{w_1} = 1$,
         \item ponieważ $\inner{v_2}{w_1} = 2$, otrzymujemy
@@ -135,7 +135,7 @@ Aby podkreślić, że wynik ortogonalizacji zależy nie tylko od samych wektoró
 
 \subsection{Baza w przestrzeni wielomianów (wielomiany Legendre'a)}
 
-Ogólność Twierdzenia \ref{tw:gram-schmidt} pozwala stosować procedurę Grama-Schmidta także w podprzestrzeniach przestrzeni funkcyjnych, takich jak przestrzeń wielomianów $\R[x]$ z Przykładu \ref{przyk:przestrzenie-euklidesowe}(3).
+Ogólność Twierdzenia \ref{tw:gram-schmidt} pozwala stosować procedurę Grama--Schmidta także w podprzestrzeniach przestrzeni funkcyjnych, takich jak przestrzeń wielomianów $\R[x]$ z Przykładu \ref{przyk:przestrzenie-euklidesowe}(3).
 
 \begin{przyklad}[Ortogonalizacja bazy jednomianów w przestrzeni wielomianów]\label{przyk:legendre}
     Rozważmy podprzestrzeń $\R_3[x]$ wielomianów stopnia co najwyżej $3$ z całkowym iloczynem skalarnym
@@ -144,7 +144,7 @@ Ogólność Twierdzenia \ref{tw:gram-schmidt} pozwala stosować procedurę Grama
     \end{equation*}
     oraz standardową bazę jednomianów $v_0(x) = 1$, $v_1(x) = x$, $v_2(x) = x^2$, $v_3(x) = x^3$. Zauważmy najpierw, że dla nieparzystego $k$ zachodzi $\int_{-1}^{1} t^k\,dt = 0$, a dla parzystego $k$ mamy $\int_{-1}^{1} t^k\,dt = \frac{2}{k+1}$.
 
-    Przeprowadzamy kolejne kroki ortogonalizacji Grama-Schmidta:
+    Przeprowadzamy kolejne kroki ortogonalizacji Grama--Schmidta:
     \begin{enumerate}
         \item $w_0(x) = 1$, przy czym $\inner{w_0}{w_0} = \int_{-1}^{1} 1\,dt = 2$.
         \item Ponieważ $\inner{x}{1} = 0$, mamy $w_1(x) = x$ oraz $\inner{w_1}{w_1} = \int_{-1}^{1} t^2\,dt = \frac{2}{3}$.
@@ -178,7 +178,7 @@ Ogólność Twierdzenia \ref{tw:gram-schmidt} pozwala stosować procedurę Grama
 
 \subsection{Uwagi praktyczne: układy liniowo zależne, rozkład \texorpdfstring{$QR$}{QR} i stabilność numeryczna}
 
-Na zakończenie tego rozdziału odnotujmy trzy istotne aspekty praktycznego stosowania procedury Grama-Schmidta.
+Na zakończenie tego rozdziału odnotujmy trzy istotne aspekty praktycznego stosowania procedury Grama--Schmidta.
 
 \begin{uwaga}[Rozpoznawanie układów liniowo zależnych]
     Jeżeli procedurę \eqref{eq:gs} zastosujemy do układu liniowo zależnego $(v_1, \ldots, v_n)$, to w pierwszym kroku $k$, dla którego $v_k \in \lin(v_1, \ldots, v_{k-1})$, otrzymamy $w_k = v_k - \proj_{\lin(v_1, \ldots, v_{k-1})}(v_k) = 0$. Na przykład w $(\R^4, \inner{\cdot}{\cdot}_{\mathrm{st}})$ dla układu $v_1 = (1, -1, 1, -1)$, $v_2 = (1, 1, 3, -1)$, $v_3 = (-3, 7, 1, 3)$ dostajemy kolejno $w_1 = (1, -1, 1, -1)$, $w_2 = (0, 2, 2, 0)$ oraz
@@ -188,10 +188,223 @@ Na zakończenie tego rozdziału odnotujmy trzy istotne aspekty praktycznego stos
     co ujawnia liniową zależność ($v_3 = -5v_1 + 2v_2$). Pomijając pojawiające się wektory zerowe, można z dowolnego skończonego układu wektorów otrzymać bazę ortogonalną rozpinanej przez niego podprzestrzeni.
 \end{uwaga}
 
-\begin{uwaga}[Związek z rozkładem $QR$ i stabilnością numeryczną]
-    W kartezjańskiej przestrzeni euklidesowej $\Rn$ zastosowanie ortonormalizacji Grama-Schmidta do liniowo niezależnych kolumn $v_1, \ldots, v_n$ macierzy odwracalnej $A = [v_1, \ldots, v_n] \in M_n(\R)$ daje macierz ortogonalną $Q = [e_1, \ldots, e_n]$ oraz macierz górnotrójkątną $R = [r_{ij}]$ o dodatnich wyrazach na przekątnej ($r_{ij} = \inner{v_j}{e_i}$ dla $i < j$ oraz $r_{jj} = \norm{w_j} > 0$) taką, że
+\begin{uwaga}[Rozkład $QR$ macierzy]\label{uw:rozklad-qr}
+    Proces ortonormalizacji Grama--Schmidta ma bezpośrednią interpretację macierzową, prowadzącą do jednego z najważniejszych rozkładów algebry liniowej --- \textbf{rozkładu $QR$}. Rozważmy dowolną (w ogólności prostokątną) macierz $A = [v_1, \ldots, v_n] \in M_{m \times n}(\R)$ ($m \wlr n$) o liniowo niezależnych kolumnach $v_1, \ldots, v_n \in \R^m$ w przestrzeni $(\R^m, \inner{\cdot}{\cdot}_{\mathrm{st}})$. Stosując do jej kolumn ortonormalizację Grama--Schmidta (Wniosek \ref{wn:ortonormalizacja}), otrzymujemy układ ortonormalny $(e_1, \ldots, e_n)$ w $\R^m$ taki, że $\lin(e_1, \ldots, e_j) = \lin(v_1, \ldots, v_j)$ dla każdego $j = 1, \ldots, n$. Z Faktu \ref{fakt:wspolrzedne} wynika, że każda kolumna $v_j$ wyraża się jako kombinacja liniowa wyłącznie wektorów $e_1, \ldots, e_j$:
     \begin{equation*}
-        A = QR.
+        v_j = \sum_{i=1}^j r_{ij} e_i, \qquad \text{gdzie } r_{ij} = \inner{v_j}{e_i} \text{ dla } i < j \text{ oraz } r_{jj} = \inner{v_j}{e_j} = \norm{w_j} > 0.
     \end{equation*}
-    W arytmetyce zmiennoprzecinkowej bezpośrednia realizacja wzoru \eqref{eq:gs} (tzw. \emph{klasyczny algorytm Grama-Schmidta}, CGS) może prowadzić do stopniowej utraty ortogonalności wskutek błędów zaokrągleń, zwłaszcza gdy wektory wyjściowe są niemal liniowo zależne. W zastosowaniach numerycznych stosuje się wówczas algebraicznie równoważny \emph{zmodyfikowany algorytm Grama-Schmidta} (MGS), w którym kolejne rzuty odejmuje się sekwencyjnie od bieżąco aktualizowanego wektora, co znacząco poprawia stabilność numeryczną obliczeń.
+    Zestawiając wektory $e_1, \ldots, e_n$ w kolumny macierzy $Q = [e_1, \ldots, e_n] \in M_{m \times n}(\R)$ oraz współczynniki $r_{ij}$ w macierz górnotrójkątną $R = [r_{ij}] \in M_n(\R)$ (z $r_{ij} = 0$ dla $i > j$), otrzymujemy tzw. \textbf{zredukowany rozkład $QR$}:
+    \begin{equation*}
+        A = QR,
+    \end{equation*}
+    w którym kolumny macierzy $Q$ są ortonormalne ($Q^T Q = I_n$), a macierz $R$ jest górnotrójkątna o dodatnich wyrazach na głównej przekątnej (a zatem odwracalna). Na mocy Uwagi \ref{uw:jednoznacznosc-gs} rozkład ten jest dla macierzy o liniowo niezależnych kolumnach wyznaczony jednoznacznie przy warunku $r_{jj} > 0$.
+
+    W szczególnym przypadku macierzy kwadratowej odwracalnej $A \in M_n(\R)$ ($m = n$) macierz $Q \in M_n(\R)$ jest \textbf{macierzą ortogonalną} ($Q^T Q = Q Q^T = I_n$, czyli $Q^{-1} = Q^T$). W przypadku prostokątnym ($m > n$) można ponadto dopełnić układ $(e_1, \ldots, e_n)$ do bazy ortonormalnej całej przestrzeni $\R^m$ (Wniosek \ref{wn:dopelnienie-bazy}), a macierz $R$ uzupełnić u dołu $m - n$ wierszami zerowymi, uzyskując \textbf{pełny rozkład $QR$}: $A = \widetilde{Q}\widetilde{R}$, gdzie $\widetilde{Q} \in M_m(\R)$ jest macierzą ortogonalną, zaś $\widetilde{R} \in M_{m \times n}(\R)$ jest macierzą górnotrójkątną.
+
+    Dla bazy $(v_1, v_2, v_3)$ z Przykładu \ref{przyk:r3} zredukowany (a zarazem pełny) rozkład $QR$ macierzy $A = [v_1, v_2, v_3]$ ma jawną postać
+    \begin{equation*}
+        \begin{bmatrix}
+            1 & 1 & 1 \\
+            -1 & 0 & 1 \\
+            1 & 1 & 2
+        \end{bmatrix}
+        =
+        \begin{bmatrix}
+            \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{2}} \\[4pt]
+            -\frac{1}{\sqrt{3}} & \frac{2}{\sqrt{6}} & 0 \\[4pt]
+            \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{2}}
+        \end{bmatrix}
+        \begin{bmatrix}
+            \sqrt{3} & \frac{2}{\sqrt{3}} & \frac{2}{\sqrt{3}} \\[4pt]
+            0 & \frac{2}{\sqrt{6}} & \frac{5}{\sqrt{6}} \\[4pt]
+            0 & 0 & \frac{1}{\sqrt{2}}
+        \end{bmatrix}.
+    \end{equation*}
+
+    Znaczenie rozkładu $QR$ wynika z jego fundamentalnych zastosowań obliczeniowych:
+    \begin{itemize}
+        \item \emph{Rozwiązywanie układów równań liniowych:} dla odwracalnej macierzy $A = QR \in M_n(\R)$ układ $Ax = b$ sprowadza się po pomnożeniu przez $Q^T$ do układu górnotrójkątnego $Rx = Q^T b$, który rozwiązuje się bez odwracania macierzy $A$ metodą podstawiania wstecznego (ponieważ ostatnie równanie zawiera tylko jedną niewiadomą $x_n$, wyznacza się kolejno $x_n, x_{n-1}, \ldots, x_1$, podstawiając obliczone już wartości do poprzednich równań).
+        \item \emph{Zadanie najmniejszych kwadratów:} w zastosowaniach (np. przy dopasowywaniu prostej lub krzywej do wielu danych pomiarowych) często pojawia się nadokreślony układ równań $Ax \approx b$ (tzn. układ o większej liczbie równań niż niewiadomych, $m > n$, który na ogół nie ma dokładnego rozwiązania). Szuka się wówczas takiego wektora $x \in \R^n$, dla którego całkowity błąd przybliżenia mierzony sumą kwadratów odchyleń $\norm{Ax - b}^2$ jest możliwie najmniejszy. Przy założeniu liniowej niezależności kolumn macierzy $A$ geometrycznie polega to na wyznaczeniu rzutu ortogonalnego wektora $b$ na podprzestrzeń $W = \lin(v_1, \ldots, v_n)$ (Twierdzenie \ref{tw:odleglosc}), a warunek prostopadłości $Ax - b \perp W$ sprowadza się przy rozkładzie $A = QR$ do układu górnotrójkątnego $Q^T(QRx - b) = 0$, czyli $Rx = Q^T b$ (zob. Przykład \ref{przyk:najmniejsze-kwadraty}).
+        \item \emph{Wyznaczanie wartości własnych (iteracyjny algorytm $QR$):} dla macierzy kwadratowej $A_0 := A$ w kolejnych krokach wyznacza się rozkład $A_k = Q_k R_k$, po czym mnoży czynniki w odwrotnej kolejności, tworząc nową macierz $A_{k+1} := R_k Q_k$. Ponieważ $A_{k+1} = Q_k^T A_k Q_k = Q_k^{-1} A_k Q_k$, każda kolejna macierz $A_{k+1}$ jest podobna do $A$, a więc ma dokładnie te same wartości własne. Przy odpowiednich założeniach ciąg $(A_k)$ zbiega do postaci trójkątnej (lub blokowo trójkątnej), z której przekątnej można odczytać wartości własne macierzy $A$ \cite{LeonBjorckGander} (zob. Przykład \ref{przyk:algorytm-qr}).
+    \end{itemize}
 \end{uwaga}
+
+\begin{przyklad}[Szacowanie cen domów metodą najmniejszych kwadratów]\label{przyk:najmniejsze-kwadraty}
+    Dysponujemy danymi o czterech sprzedanych domach, opisanych dwiema zmiennymi --- powierzchnią użytkową $s$ (w setkach $\mathrm{m}^2$) oraz powierzchnią działki $d$ (w arach) --- wraz z ich cenami rynkowymi (w tys. zł):
+    \begin{center}
+        \begin{tabular}{cccc}
+            \hline
+            Dom & Powierzchnia $s$ [$\times 100\ \mathrm{m}^2$] & Działka $d$ [ary] & Cena $b$ [tys. zł] \\
+            \hline
+            1 & $1$ & $5$ & $620$ \\
+            2 & $2$ & $4$ & $1110$ \\
+            3 & $2$ & $7$ & $1160$ \\
+            4 & $4$ & $12$ & $2210$ \\
+            \hline
+        \end{tabular}
+    \end{center}
+    Chcemy dobrać prosty model liniowy $\text{cena} \approx x_1 s + x_2 d$, w którym $x_1$ oznacza średni koszt $100\ \mathrm{m}^2$ domu, a $x_2$ --- średnią wartość $1$ ara działki. Prowadzi to do nadokreślonego układu czterech równań z dwiema niewiadomymi $Ax \approx b$:
+    \begin{equation*}
+        A = \begin{bmatrix} 1 & 5 \\ 2 & 4 \\ 2 & 7 \\ 4 & 12 \end{bmatrix}, \qquad
+        x = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}, \qquad
+        b = \begin{bmatrix} 620 \\ 1110 \\ 1160 \\ 2210 \end{bmatrix}.
+    \end{equation*}
+    Układ ten jest sprzeczny (nie istnieje para $(x_1, x_2)$ dająca dokładnie wszystkie cztery ceny), więc wyznaczamy rozwiązanie w sensie najmniejszych kwadratów za pomocą zredukowanego rozkładu $A = QR$.
+
+    \textbf{Krok 1 (rozkład $A = QR$).} Stosujemy ortonormalizację Grama--Schmidta do kolumn $v_1 = [1, 2, 2, 4]^T$ oraz $v_2 = [5, 4, 7, 12]^T$:
+    \begin{itemize}
+        \item $r_{11} = \norm{v_1} = \sqrt{1 + 4 + 4 + 16} = 5$, skąd $e_1 = \frac{1}{5}[1, 2, 2, 4]^T$,
+        \item $r_{12} = \inner{v_2}{e_1} = \frac{5 + 8 + 14 + 48}{5} = 15$, skąd
+              \begin{equation*}
+                  w_2 = v_2 - 15 e_1 = [5, 4, 7, 12]^T - 3[1, 2, 2, 4]^T = [2, -2, 1, 0]^T,
+              \end{equation*}
+              oraz $r_{22} = \norm{w_2} = \sqrt{4 + 4 + 1 + 0} = 3$ i $e_2 = \frac{1}{3}[2, -2, 1, 0]^T$.
+    \end{itemize}
+    Otrzymujemy zredukowany rozkład $A = QR$ o macierzach
+    \begin{equation*}
+        Q = \begin{bmatrix}
+            \frac{1}{5} & \frac{2}{3} \\[3pt]
+            \frac{2}{5} & -\frac{2}{3} \\[3pt]
+            \frac{2}{5} & \frac{1}{3} \\[3pt]
+            \frac{4}{5} & 0
+        \end{bmatrix}, \qquad
+        R = \begin{bmatrix}
+            5 & 15 \\
+            0 & 3
+        \end{bmatrix}.
+    \end{equation*}
+
+    \textbf{Krok 2 (obliczenie $Q^T b$).} Mnożąc $Q^T$ przez wektor cen $b$, dostajemy
+    \begin{equation*}
+        Q^T b = \begin{bmatrix} \inner{e_1}{b} \\ \inner{e_2}{b} \end{bmatrix}
+        = \begin{bmatrix}
+            \frac{1}{5}(620 + 2220 + 2320 + 8840) \\[3pt]
+            \frac{1}{3}(1240 - 2220 + 1160 + 0)
+        \end{bmatrix}
+        = \begin{bmatrix} 2800 \\ 60 \end{bmatrix}.
+    \end{equation*}
+
+    \textbf{Krok 3 (podstawianie wsteczne dla $Rx = Q^T b$).} Układ górnotrójkątny ma postać
+    \begin{equation*}
+        \begin{cases}
+            5x_1 + 15x_2 = 2800, \\
+            3x_2 = 60.
+        \end{cases}
+    \end{equation*}
+    Z drugiego równania otrzymujemy od razu $x_2 = 20$, a po podstawieniu tej wartości do pierwszego równania $5x_1 = 2800 - 300 = 2500$, czyli $x_1 = 500$.
+
+    Najlepszy w sensie najmniejszych kwadratów model przyjmuje więc postać $\text{cena} \approx 500 s + 20 d$ (tj. ok. $5\ \text{tys. zł}$ za $1\ \mathrm{m}^2$ domu i $20\ \text{tys. zł}$ za $1$ ar działki). Przewidywane przez model ceny wynoszą $Ax = [600, 1080, 1140, 2240]^T$, a wektor odchyleń $b - Ax = [20, 30, 20, -30]^T$ jest rzeczywiście prostopadły do obu kolumn macierzy $A$ ($\inner{b - Ax}{v_1} = 0$ oraz $\inner{b - Ax}{v_2} = 0$). Uzyskany wzór pozwala oszacować cenę kolejnego domu --- na przykład dla domu o powierzchni $150\ \mathrm{m}^2$ ($s = 1{,}5$) na działce $6$ arów model wskazuje $500 \cdot 1{,}5 + 20 \cdot 6 = 870\ \text{tys. zł}$.
+\end{przyklad}
+
+\begin{przyklad}[Wyznaczanie wartości własnych za pomocą algorytmu $QR$]\label{przyk:algorytm-qr}
+    Zilustrujmy działanie iteracyjnego algorytmu $QR$ dla macierzy symetrycznej
+    \begin{equation*}
+        A_0 = \begin{bmatrix} 3 & 4 \\ 4 & 3 \end{bmatrix}.
+    \end{equation*}
+    Z równania charakterystycznego $\det(A_0 - \lambda I) = (3 - \lambda)^2 - 16 = 0$ wiemy, że jej dokładne wartości własne wynoszą $\lambda_1 = 7$ oraz $\lambda_2 = -1$.
+
+    \textbf{Krok 1 ($A_0 = Q_0 R_0 \implies A_1 = R_0 Q_0$).} Oznaczmy kolumny macierzy $A_0$ przez $v_1 = [3, 4]^T$ oraz $v_2 = [4, 3]^T$ i zastosujmy do nich ortonormalizację Grama--Schmidta (Wniosek \ref{wn:ortonormalizacja}):
+    \begin{itemize}
+        \item $w_1 = v_1 = [3, 4]^T$, skąd $r_{11} = \norm{w_1} = \sqrt{3^2 + 4^2} = 5$ oraz
+              \begin{equation*}
+                  e_1 = \frac{w_1}{\norm{w_1}} = \frac{1}{5}\begin{bmatrix} 3 \\ 4 \end{bmatrix}.
+              \end{equation*}
+        \item Obliczamy $r_{12} = \inner{v_2}{e_1} = \frac{4 \cdot 3 + 3 \cdot 4}{5} = \frac{24}{5}$ i odejmujemy rzut $v_2$ na kierunek $e_1$:
+              \begin{equation*}
+                  w_2 = v_2 - r_{12} e_1 = \begin{bmatrix} 4 \\ 3 \end{bmatrix} - \frac{24}{25}\begin{bmatrix} 3 \\ 4 \end{bmatrix} = \frac{7}{25}\begin{bmatrix} 4 \\ -3 \end{bmatrix},
+              \end{equation*}
+              skąd $r_{22} = \norm{w_2} = \frac{7}{25}\sqrt{4^2 + (-3)^2} = \frac{7}{5}$ oraz
+              \begin{equation*}
+                  e_2 = \frac{w_2}{\norm{w_2}} = \frac{1}{5}\begin{bmatrix} 4 \\ -3 \end{bmatrix}.
+              \end{equation*}
+    \end{itemize}
+    Zestawiając $Q_0 = [e_1, e_2]$ oraz $R_0 = \bigl[\begin{smallmatrix} r_{11} & r_{12} \\ 0 & r_{22} \end{smallmatrix}\bigr]$, dostajemy rozkład $A_0 = Q_0 R_0$:
+    \begin{equation*}
+        Q_0 = \frac{1}{5}\begin{bmatrix} 3 & 4 \\ 4 & -3 \end{bmatrix}, \qquad
+        R_0 = \frac{1}{5}\begin{bmatrix} 25 & 24 \\ 0 & 7 \end{bmatrix}.
+    \end{equation*}
+    Mnożąc czynniki w odwrotnej kolejności, wyznaczamy macierz $A_1$:
+    \begin{equation*}
+        A_1 = R_0 Q_0
+        = \frac{1}{25}\begin{bmatrix} 25 & 24 \\ 0 & 7 \end{bmatrix}\begin{bmatrix} 3 & 4 \\ 4 & -3 \end{bmatrix}
+        = \frac{1}{25}\begin{bmatrix} 171 & 28 \\ 28 & -21 \end{bmatrix}
+        = \begin{bmatrix} 6{,}84 & 1{,}12 \\ 1{,}12 & -0{,}84 \end{bmatrix}.
+    \end{equation*}
+
+    \textbf{Krok 2 ($A_1 = Q_1 R_1 \implies A_2 = R_1 Q_1$).} Powtarzamy identyczną procedurę ortonormalizacji dla kolumn macierzy $A_1$, czyli $v_1^{(1)} = [6{,}84;\, 1{,}12]^T$ (o normie $r_{11}^{(1)} = \sqrt{6{,}84^2 + 1{,}12^2} = \sqrt{48{,}04} \approx 6{,}9311$) oraz $v_2^{(1)} = [1{,}12;\, -0{,}84]^T$, otrzymując rozkład $A_1 = Q_1 R_1$:
+    \begin{equation*}
+        Q_1 \approx \begin{bmatrix} 0{,}9869 & 0{,}1616 \\ 0{,}1616 & -0{,}9869 \end{bmatrix}, \qquad
+        R_1 \approx \begin{bmatrix} 6{,}9311 & 0{,}9695 \\ 0 & 1{,}0099 \end{bmatrix},
+    \end{equation*}
+    a po pomnożeniu czynników w odwrotnej kolejności:
+    \begin{equation*}
+        A_2 = R_1 Q_1 \approx \begin{bmatrix} 6{,}9967 & 0{,}1632 \\ 0{,}1632 & -0{,}9967 \end{bmatrix}.
+    \end{equation*}
+
+    \textbf{Krok 3 ($A_2 = Q_2 R_2 \implies A_3 = R_2 Q_2$).} Analogicznie rozkładamy $A_2 = Q_2 R_2$:
+    \begin{equation*}
+        Q_2 \approx \begin{bmatrix} 0{,}9997 & 0{,}0233 \\ 0{,}0233 & -0{,}9997 \end{bmatrix}, \qquad
+        R_2 \approx \begin{bmatrix} 6{,}9986 & 0{,}1399 \\ 0 & 1{,}0002 \end{bmatrix},
+    \end{equation*}
+    skąd dostajemy
+    \begin{equation*}
+        A_3 = R_2 Q_2 \approx \begin{bmatrix} 6{,}9999 & 0{,}0233 \\ 0{,}0233 & -0{,}9999 \end{bmatrix}.
+    \end{equation*}
+    W kolejnych iteracjach wyrazy poza przekątną szybko dążą do zera ($4 \to 1{,}12 \to 0{,}1632 \to 0{,}0233$), natomiast na przekątnej już po trzech krokach pojawiają się dokładne wartości własne $\lambda_1 = 7$ oraz $\lambda_2 = -1$ z dokładnością do czterech miejsc po przecinku (przy czym w każdym kroku ślad wynosi $6$, a wyznacznik $-7$, co potwierdza podobieństwo macierzy $A_k$).
+\end{przyklad}
+
+\begin{uwaga}[Stabilność numeryczna]\label{uw:stabilnosc}
+    W komputerowej arytmetyce zmiennoprzecinkowej bezpośrednia realizacja wzoru \eqref{eq:gs} (tzw. \emph{klasyczny algorytm Grama--Schmidta}, CGS) może prowadzić do stopniowej utraty ortogonalności wskutek błędów zaokrągleń, zwłaszcza gdy wektory wyjściowe są niemal liniowo zależne \cite{Bjorck,LeonBjorckGander}. Aby temu przeciwdziałać, stosuje się algebraicznie równoważny \emph{zmodyfikowany algorytm Grama--Schmidta} (MGS), w którym kolejne rzuty odejmuje się sekwencyjnie od bieżąco aktualizowanego wektora.
+
+    Różnicę między obiema wersjami najlepiej widać w kroku $k = 3$ (gdy mamy już wektory ortonormalne $e_1, e_2$ i chcemy wyznaczyć $w_3$ z $v_3$):
+    \begin{itemize}
+        \item \emph{Wersja klasyczna (CGS):} oba rzuty oblicza się z wyjściowego wektora $v_3$ i odejmuje naraz:
+              \begin{equation*}
+                  w_3 = v_3 - \inner{v_3}{e_1} e_1 - \inner{v_3}{e_2} e_2.
+              \end{equation*}
+        \item \emph{Wersja zmodyfikowana (MGS):} wektor aktualizuje się etapami --- najpierw usuwa się składową w kierunku $e_1$, a rzut na $e_2$ liczy się już z poprawionego wektora $u$:
+              \begin{equation*}
+                  u := v_3 - \inner{v_3}{e_1} e_1, \qquad w_3 := u - \inner{u}{e_2} e_2.
+              \end{equation*}
+    \end{itemize}
+    W dokładnej arytmetyce oba wzory dają ten sam wynik, ponieważ wobec $\inner{e_1}{e_2} = 0$ zachodzi $\inner{u}{e_2} = \inner{v_3}{e_2} - \inner{v_3}{e_1}\inner{e_1}{e_2} = \inner{v_3}{e_2}$. W obliczeniach przybliżonych zaokrąglenia sprawiają jednak, że $\inner{e_1}{e_2}$ może minimalnie różnić się od zera; w wersji MGS drugi krok koryguje bezpośrednio bieżący wektor $u$ (usuwając również błąd wprowadzony w pierwszym kroku), co znacząco poprawia zachowanie ortogonalności (zob. Przykład \ref{przyk:utrata-ortogonalnosci}).
+\end{uwaga}
+
+\begin{przyklad}[Utrata ortogonalności w arytmetyce zmiennoprzecinkowej]\label{przyk:utrata-ortogonalnosci}
+    Rozważmy klasyczny przykład \cite{Bjorck,LeonBjorckGander} trzech liniowo niezależnych wektorów w przestrzeni $(\R^4, \inner{\cdot}{\cdot}_{\mathrm{st}})$:
+    \begin{equation*}
+        v_1 = \begin{bmatrix} 1 \\ \eps \\ 0 \\ 0 \end{bmatrix}, \qquad
+        v_2 = \begin{bmatrix} 1 \\ 0 \\ \eps \\ 0 \end{bmatrix}, \qquad
+        v_3 = \begin{bmatrix} 1 \\ 0 \\ 0 \\ \eps \end{bmatrix},
+    \end{equation*}
+    gdzie $\eps > 0$ jest liczbą na tyle małą, że w komputerowej arytmetyce zmiennoprzecinkowej suma $1 + \eps^2$ zaokrągla się do $1$, podczas gdy samo $\eps$ jest wciąż różne od zera (w standardowej arytmetyce podwójnej precyzji zachodzi to np. dla $\eps = 10^{-8}$, gdyż $1 + 10^{-16}$ zaokrągla się do $1$).
+
+    \textbf{Krok 1.} Mamy $\norm{v_1} = \sqrt{1 + \eps^2} \approx 1$, zatem komputer przyjmuje $e_1 = v_1 = [1, \eps, 0, 0]^T$.
+
+    \textbf{Krok 2.} Ponieważ $\inner{v_2}{e_1} = 1$, otrzymujemy
+    \begin{equation*}
+        w_2 = v_2 - \inner{v_2}{e_1} e_1 = \begin{bmatrix} 0 \\ -\eps \\ \eps \\ 0 \end{bmatrix}, \qquad
+        e_2 = \frac{w_2}{\norm{w_2}} = \frac{1}{\sqrt{2}}\begin{bmatrix} 0 \\ -1 \\ 1 \\ 0 \end{bmatrix}.
+    \end{equation*}
+    Zauważmy, że $e_1$ i $e_2$ nie są idealnie prostopadłe: wskutek zaokrąglenia z kroku 1 mamy $\inner{e_1}{e_2} = -\frac{\eps}{\sqrt{2}} \neq 0$.
+
+    \textbf{Krok 3.} Porównajmy teraz wynik obu wersji algorytmu:
+    \begin{itemize}
+        \item \emph{Wersja klasyczna (CGS):} oba rzuty liczy się z oryginalnego wektora $v_3 = [1, 0, 0, \eps]^T$, skąd $\inner{v_3}{e_1} = 1$ oraz $\inner{v_3}{e_2} = 0$. Zatem
+              \begin{equation*}
+                  w_3^{\mathrm{CGS}} = v_3 - 1 \cdot e_1 - 0 \cdot e_2 = \begin{bmatrix} 0 \\ -\eps \\ 0 \\ \eps \end{bmatrix}, \qquad
+                  e_3^{\mathrm{CGS}} = \frac{1}{\sqrt{2}}\begin{bmatrix} 0 \\ -1 \\ 0 \\ 1 \end{bmatrix}.
+              \end{equation*}
+              Obliczając iloczyn skalarny otrzymanych wektorów, dostajemy
+              \begin{equation*}
+                  \inner{e_2}{e_3^{\mathrm{CGS}}} = \frac{1}{2}(0 + 1 + 0 + 0) = \frac{1}{2},
+              \end{equation*}
+              co oznacza kąt $60^\circ$ zamiast $90^\circ$ --- nastąpiła całkowita utrata ortogonalności.
+        \item \emph{Wersja zmodyfikowana (MGS):} najpierw odejmujemy od $v_3$ rzut na $e_1$, otrzymując $u = v_3 - \inner{v_3}{e_1} e_1 = [0, -\eps, 0, \eps]^T$. Teraz rzut na $e_2$ liczymy już z poprawionego wektora $u$: $\inner{u}{e_2} = \frac{\eps}{\sqrt{2}} \neq 0$, skąd
+              \begin{equation*}
+                  w_3^{\mathrm{MGS}} = u - \frac{\eps}{\sqrt{2}} e_2 = \begin{bmatrix} 0 \\ -\frac{\eps}{2} \\[3pt] -\frac{\eps}{2} \\[3pt] \eps \end{bmatrix}, \qquad
+                  e_3^{\mathrm{MGS}} = \frac{1}{\sqrt{6}}\begin{bmatrix} 0 \\ -1 \\ -1 \\ 2 \end{bmatrix}.
+              \end{equation*}
+              W tym przypadku $\inner{e_2}{e_3^{\mathrm{MGS}}} = \frac{1}{\sqrt{12}}(0 + 1 - 1 + 0) = 0$ (a $\inner{e_1}{e_3^{\mathrm{MGS}}} = -\frac{\eps}{\sqrt{6}} \approx 0$), czyli układ zachowuje ortogonalność z dokładnością rzędu $\eps$.
+    \end{itemize}
+\end{przyklad}

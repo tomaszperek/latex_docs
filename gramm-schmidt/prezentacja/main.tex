@@ -18,7 +18,7 @@
 
 \usepackage[autostyle]{csquotes}
 \usepackage[
-  backend=bibtex,
+  backend=biber,
   style=numeric,
   maxbibnames=3,
   giveninits=true,
@@ -33,8 +33,23 @@
 
 \graphicspath{{figures/}}
 
+% Wyłączenie domyślnych ikon nawigacji i dodanie dyskretnej stopki z numerem slajdu
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth,ht=1.8ex,dp=0.6ex,leftskip=1.2em]{author in head/foot}%
+      \usebeamerfont{title in head/foot}\color{gray!75!black}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=1.8ex,dp=0.6ex,rightskip=1.2em]{date in head/foot}%
+      \hfill\usebeamerfont{page number in head/foot}\color{gray!75!black}\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
 % Krótki tytuł w stopce
-\title[Ortogonalizacja Grama-Schmidta i wyznacznik Grama]{Ortogonalizacja Grama-Schmidta z przykładami jej zastosowania dla konkretnej bazy}
+\title[Ortogonalizacja Grama--Schmidta i wyznacznik Grama]{Ortogonalizacja Grama--Schmidta z przykładami jej zastosowania dla konkretnej bazy}
 \subtitle{Wyznacznik Grama i jego własności}
 \author{Tomasz Perek}
 \institute{Matematyka zaoczna III rok\\ UKSW}
@@ -62,7 +77,7 @@
   \medskip
   \begin{block}{Dwa kluczowe pytania}
     \begin{enumerate}
-      \item Jak z dowolnego układu liniowo niezależnego (konkretnej bazy) skonstruować bazę ortogonalną / ortonormalną? $\longrightarrow$ \textbf{proces Grama-Schmidta} (Gram 1883, Schmidt 1907).
+      \item Jak z dowolnego układu liniowo niezależnego (konkretnej bazy) skonstruować bazę ortogonalną / ortonormalną? $\longrightarrow$ \textbf{proces Grama--Schmidta} (Gram 1883, Schmidt 1907).
       \pause
       \item Jak z samych iloczynów skalarnych odczytać liniową niezależność, odległość od podprzestrzeni i objętość równoległościanu? $\longrightarrow$ \textbf{wyznacznik Grama}.
     \end{enumerate}
@@ -75,7 +90,7 @@
       box/.style={draw, rounded corners, fill=blue!8, minimum width=2.65cm, minimum height=1.0cm, align=center, font=\footnotesize},
       arr/.style={-latex, thick}]
     \node[box] (E) at (0,0) {przestrzeń euklidesowa\\ $(V, \inner{\cdot}{\cdot})$};
-    \node[box] (GS) at (3.45,0) {ortogonalizacja\\ Grama-Schmidta};
+    \node[box] (GS) at (3.45,0) {ortogonalizacja\\ Grama--Schmidta};
     \node[box] (R) at (6.9,0) {rzut ortogonalny\\ i przykłady baz};
     \node[box] (G) at (10.35,0) {wyznacznik Grama\\ $\Gamma$ i objętość $\vol$};
     \draw[arr] (E) -- (GS);
@@ -87,8 +102,8 @@
   \pause
   \medskip
   \begin{itemize}
-    \item \textbf{Cz. 2:} liniowe przestrzenie euklidesowe, norma, Cauchy-Schwarz, kąt, ortogonalność
-    \item \textbf{Cz. 3:} twierdzenie o ortogonalizacji Grama-Schmidta, rzut ortogonalny i $V = W \oplus W^\perp$
+    \item \textbf{Cz. 2:} liniowe przestrzenie euklidesowe, norma, Cauchy--Schwarz, kąt, ortogonalność
+    \item \textbf{Cz. 3:} twierdzenie o ortogonalizacji Grama--Schmidta, rzut ortogonalny i $V = W \oplus W^\perp$
     \item \textbf{Cz. 4:} przykłady dla konkretnych baz ($\R^3$, $\R^4$, iloczyn niestandardowy, wielomiany Legendre'a)
     \item \textbf{Cz. 5:} macierz i wyznacznik Grama, kryterium niezależności, odległość i objętość
     \item \textbf{Cz. 6:} podsumowanie
@@ -120,16 +135,16 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Norma, nierówność Cauchy'ego-Schwarza i kąt}
+\begin{frame}{Norma, nierówność Cauchy'ego--Schwarza i kąt}
   \begin{mydef}[Norma, metryka i odległość]
     $\norm{v} := \sqrt{\inner{v}{v}}$, \quad $d(v,w) := \norm{v - w}$, \quad $\dist(v, A) := \inf\{\norm{v - a} \colon a \in A\}$.
   \end{mydef}
 
   \pause
-  \begin{mythm}[Nierówność Cauchy'ego-Schwarza]
-    Dla dowolnych $v, w \in V$ zachodzi $\inner{v}{w}^2 \le \norm{v}^2 \norm{w}^2$, czyli $|\inner{v}{w}| \le \norm{v}\norm{w}$. Równość zachodzi wtedy i tylko wtedy, gdy wektory $v, w$ są liniowo zależne.
+  \begin{mythm}[Nierówność Cauchy'ego--Schwarza]
+    Dla dowolnych $v, w \in V$ zachodzi $\inner{v}{w}^2 \mlr \norm{v}^2 \norm{w}^2$, czyli $|\inner{v}{w}| \mlr \norm{v}\norm{w}$. Równość zachodzi wtedy i tylko wtedy, gdy wektory $v, w$ są liniowo zależne.
   \end{mythm}
-  \textit{Idea dowodu:} dla $v \neq 0$ trójmian $f(t) = \inner{tv + w}{tv + w} \ge 0$ ma wyróżnik $\Delta = 4\inner{v}{w}^2 - 4\norm{v}^2\norm{w}^2 \le 0$.
+  \textit{Idea dowodu:} dla $v \neq 0$ trójmian $f(t) = \inner{tv + w}{tv + w} \wlr 0$ ma wyróżnik $\Delta = 4\inner{v}{w}^2 - 4\norm{v}^2\norm{w}^2 \mlr 0$.
 
   \pause
   \smallskip
@@ -169,7 +184,7 @@
   \begin{enumerate}
     \item Czy prostopadłość dwóch ustalonych wektorów w $\R^3$ zależy od wyboru iloczynu skalarnego?
     \item Czy każdy układ ortogonalny wektorów w przestrzeni euklidesowej jest liniowo niezależny (bez żadnych dodatkowych założeń)?
-    \item Czy w nierówności Cauchy'ego-Schwarza równość $|\inner{v}{w}| = \norm{v}\norm{w}$ zachodzi wtedy i tylko wtedy, gdy $v$ i $w$ są liniowo zależne?
+    \item Czy w nierówności Cauchy'ego--Schwarza równość $|\inner{v}{w}| = \norm{v}\norm{w}$ zachodzi wtedy i tylko wtedy, gdy $v$ i $w$ są liniowo zależne?
   \end{enumerate}
 \end{frame}
 
@@ -184,18 +199,19 @@
 \end{frame}
 
 % ======================================================================
-\section{Proces ortogonalizacji Grama-Schmidta i rzut ortogonalny}
+\section{Proces ortogonalizacji Grama--Schmidta i rzut ortogonalny}
 % ======================================================================
 
-\begin{frame}{Twierdzenie o ortogonalizacji Grama-Schmidta}
-  \begin{mythm}[Ortogonalizacja Grama-Schmidta]
+\begin{frame}{Twierdzenie o ortogonalizacji Grama--Schmidta}
+  \begin{mythm}[Ortogonalizacja Grama--Schmidta]
     Dla układu liniowo niezależnego $(v_1, \ldots, v_n)$ w $(V, \inner{\cdot}{\cdot})$ określmy indukcyjnie:
-    \vspace{-4pt}
+    \vspace{-5pt}
     \[
       w_1 := v_1, \qquad w_k := v_k - \sum_{i=1}^{k-1} \frac{\inner{v_k}{w_i}}{\inner{w_i}{w_i}} w_i \qquad (k = 2, \ldots, n).
     \]
-    \vspace{-6pt}
-    Wówczas wektory $w_1, \ldots, w_n$ są niezerowe oraz spełniają warunki:
+    \vspace{-10pt}
+
+    \noindent Wówczas wektory $w_1, \ldots, w_n$ są niezerowe oraz spełniają warunki:
     \begin{enumerate}
       \item $w_i \perp w_j$ dla $i \neq j$ (układ ortogonalny),
       \item $\lin(w_1, \ldots, w_k) = \lin(v_1, \ldots, v_k)$ dla każdego $k = 1, \ldots, n$.
@@ -203,6 +219,7 @@
   \end{mythm}
 
   \pause
+  \vspace{-3pt}
   \textit{Szkic dowodu (indukcja po $k$):}
   \begin{itemize}
     \item $v_k - w_k \in \lin(v_1,\ldots,v_{k-1}) \implies w_k \neq 0$ oraz $\lin(w_1,\ldots,w_k) = \lin(v_1,\ldots,v_k)$;
@@ -210,7 +227,7 @@
   \end{itemize}
 
   \pause
-  \smallskip
+  \vspace{2pt}
   \textbf{Ortonormalizacja:} $e_k := w_k / \norm{w_k}$. Stąd każda skończenie wymiarowa podprzestrzeń posiada bazę ortonormalną, a każdy układ ortonormalny można do niej dopełnić.
 \end{frame}
 
@@ -231,14 +248,15 @@
     \begin{column}{0.49\textwidth}
       \onslide<1->
       \begin{center}
-      \begin{tikzpicture}[scale=0.92]
+      \begin{tikzpicture}[scale=0.88]
         \coordinate (O) at (0,0);
-        \coordinate (V1) at (3.2,0);
-        \coordinate (V2) at (2.0,2.3);
-        \coordinate (P2) at (2.0,0);
+        \coordinate (V1) at (3.4,0);
+        \coordinate (V2) at (1.7,2.3);
+        \coordinate (P2) at (1.7,0);
         \coordinate (W2) at (0,2.3);
 
-        \draw[gray!55, dashed] (-0.3,0) -- (4.0,0) node[above left, black, font=\footnotesize] {$\lin(v_1) = \lin(w_1)$};
+        \draw[gray!55, dashed] (-0.3,0) -- (4.3,0);
+        \node[above, black, font=\footnotesize] at (3.25, 0.08) {$\lin(v_1) = \lin(w_1)$};
         \draw[-latex, very thick, blue!75!black] (O) -- (V1) node[below, font=\small] {$w_1 = v_1$};
         \draw[-latex, very thick, black] (O) -- (V2) node[above right, font=\small] {$v_2$};
         \draw[-latex, very thick, orange!85!black] (O) -- (P2) node[midway, below, font=\footnotesize] {$\frac{\inner{v_2}{w_1}}{\inner{w_1}{w_1}} w_1$};
@@ -266,14 +284,14 @@
           \item $v - P(v) \perp W$ dla każdego $v \in V$.
         \end{enumerate}
       \end{mythm}
-      \vspace{-4pt}
+      \vspace{-6pt}
       W bazie ortogonalnej $(w_i)$ / ortonormalnej $(e_i)$ podprzestrzeni $W$:
-      \vspace{-4pt}
+      \vspace{-5pt}
       \[
         P(v) = \sum_{i=1}^m \frac{\inner{v}{w_i}}{\inner{w_i}{w_i}} w_i = \sum_{i=1}^m \inner{v}{e_i} e_i.
       \]
       \pause
-      \vspace{-8pt}
+      \vspace{-10pt}
       \begin{mythm}[Najlepsza aproksymacja]
         $\norm{v - P(v)} = \dist(v, W) = \inf_{u \in W} \norm{v - u}$ (jedyne minimum dla $u = P(v)$).
       \end{mythm}}
@@ -289,13 +307,14 @@
         \coordinate (O) at (0.6,0.1);
         \coordinate (P) at (3.1,0.42);
         \coordinate (V) at (3.1,2.6);
-        \coordinate (Upt) at (1.5,0.72);
+        \coordinate (Upt) at (2.15,-0.22);
 
         \draw[-latex, very thick, black] (O) -- (V) node[midway, above left] {$v$};
-        \draw[-latex, very thick, blue!75!black] (O) -- (P) node[midway, below right] {$P(v)$};
+        \draw[-latex, very thick, blue!75!black] (O) -- (P) node[pos=0.32, below=1pt, font=\small] {$P(v)$};
         \draw[-latex, very thick, red!75!black] (P) -- (V) node[midway, right, font=\small] {$v - P(v)$};
         \draw[dashed, gray!80!black, thick] (V) -- (Upt);
-        \fill[gray!80!black] (Upt) circle (1.5pt) node[below left] {$u$};
+        \draw[dotted, gray!80!black, thick] (P) -- (Upt);
+        \fill[gray!80!black] (Upt) circle (1.7pt) node[right=2pt, font=\small] {$u$};
         \draw (3.1,0.68) -- (2.84,0.64) -- (2.84,0.38);
       \end{tikzpicture}
       \end{center}
@@ -305,7 +324,7 @@
       \[
         \begin{aligned}
           \norm{v - u}^2 &= \norm{v - P(v)}^2 + \norm{P(v) - u}^2 \\
-                         &\ge \norm{v - P(v)}^2.
+                         &\wlr \norm{v - P(v)}^2.
         \end{aligned}
       \]}
     \end{column}
@@ -315,20 +334,24 @@
 \begin{frame}{Rozkład na sumę ortogonalną $V = W \oplus W^\perp$}
   \begin{mythm}[O sumie ortogonalnej]
     Niech $W$ będzie skończenie wymiarową podprzestrzenią liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$. Wówczas
+    \vspace{-4pt}
     \[
-      V = W \oplus W^\perp.
+      V = W \oplus W^\perp \qquad \text{oraz} \qquad (W^\perp)^\perp = W.
     \]
-    Jeżeli dodatkowo $\dim V = n < \infty$, to $\dim W^\perp = n - \dim W$ oraz $(W^\perp)^\perp = W$.
+    \vspace{-8pt}
+
+    \noindent Jeżeli dodatkowo $\dim V = n < \infty$, to $\dim W^\perp = n - \dim W$.
   \end{mythm}
 
   \pause
+  \vspace{-2pt}
   \textit{Dowód:} $W \cap W^\perp = \{0\}$, a dla każdego $v \in V$ rozkład $v = P(v) + (v - P(v))$ daje $P(v) \in W$ i $v - P(v) \in W^\perp$.
 
   \pause
-  \medskip
-  \begin{block}{Związek z algorytmem Grama-Schmidta i symetrią ortogonalną}
+  \vspace{2pt}
+  \begin{block}{Związek z algorytmem Grama--Schmidta i symetrią ortogonalną}
     \begin{itemize}
-      \item W $k$-tym kroku procesu Grama-Schmidta mamy dokładnie $w_k = v_k - \proj_{W_{k-1}}(v_k)$, gdzie $W_{k-1} = \lin(v_1, \ldots, v_{k-1})$.
+      \item W $k$-tym kroku procesu Grama--Schmidta mamy dokładnie $w_k = v_k - \proj_{W_{k-1}}(v_k)$, gdzie $W_{k-1} = \lin(v_1, \ldots, v_{k-1})$.
       \item Rzut $P$ jest rzutem na $W$ równoległym do $W^\perp$, zaś $S(v) = 2P(v) - v$ jest \textbf{symetrią ortogonalną} względem $W$.
     \end{itemize}
   \end{block}
@@ -337,7 +360,7 @@
 \begin{frame}{Quiz: ortogonalizacja i rzut ortogonalny}
   \begin{enumerate}
     \item Czy do skonstruowania rzutu ortogonalnego $P\colon V \to W$ konieczne jest założenie, że cała przestrzeń $V$ ma skończony wymiar?
-    \item Czy w procesie Grama-Schmidta zamiana kolejności wektorów wejściowych zawsze daje dokładnie tę samą bazę ortonormalną?
+    \item Czy w procesie Grama--Schmidta zamiana kolejności wektorów wejściowych zawsze daje dokładnie tę samą bazę ortonormalną?
     \item Czy dla skończenie wymiarowej podprzestrzeni $W \subseteq V$ wektor $u \in W$ minimalizujący odległość $\norm{v - u}$ jest wyznaczony jednoznacznie?
   \end{enumerate}
 \end{frame}
@@ -359,30 +382,32 @@
 \begin{frame}{Przykład 1: baza w $\R^3$ ze standardowym iloczynem skalarnym}
   Ortogonalizujemy bazę w $(\R^3, \inner{\cdot}{\cdot}_{\mathrm{st}})$: \quad $v_1 = (1, -1, 1)$, \ $v_2 = (1, 0, 1)$, \ $v_3 = (1, 1, 2)$.
 
+  \vspace{-3pt}
   \begin{enumerate}
     \item $w_1 = v_1 = (1, -1, 1)$, \qquad $\inner{w_1}{w_1} = 3$.
     \pause
     \item $\inner{v_2}{w_1} = 2$, więc
-          \vspace{-4pt}
+          \vspace{-6pt}
           \[
             w_2 = (1, 0, 1) - \frac{2}{3}(1, -1, 1) = \left(\frac{1}{3}, \frac{2}{3}, \frac{1}{3}\right), \qquad \inner{w_2}{w_2} = \frac{2}{3}.
           \]
-    \vspace{-8pt}
+    \vspace{-10pt}
     \pause
     \item $\inner{v_3}{w_1} = 2$, \ $\inner{v_3}{w_2} = \frac{5}{3}$, więc
-          \vspace{-4pt}
+          \vspace{-6pt}
           \[
             w_3 = (1, 1, 2) - \frac{2}{3}(1, -1, 1) - \frac{5/3}{2/3}\left(\frac{1}{3}, \frac{2}{3}, \frac{1}{3}\right) = \left(-\frac{1}{2}, 0, \frac{1}{2}\right), \qquad \inner{w_3}{w_3} = \frac{1}{2}.
           \]
   \end{enumerate}
   \pause
-  \vspace{-4pt}
+  \vspace{-8pt}
   \begin{block}{Wynikowa baza ortonormalna $(\R^3, \inner{\cdot}{\cdot}_{\mathrm{st}})$}
-    \vspace{-4pt}
+    \vspace{-5pt}
     \[
       e_1 = \frac{1}{\sqrt{3}}(1, -1, 1), \qquad e_2 = \frac{1}{\sqrt{6}}(1, 2, 1), \qquad e_3 = \frac{1}{\sqrt{2}}(-1, 0, 1).
     \]
   \end{block}
+  \vspace{-3pt}
   {\footnotesize \textit{Uwaga:} zamiana $v_1 \leftrightarrow v_2$ daje $w_1' = (1,0,1)$, $w_2' = (0,-1,0)$ --- inną bazę płaszczyzny $\lin(v_1, v_2)$.}
 \end{frame}
 
@@ -392,7 +417,7 @@
     v_1 = [2, -2, 0, 0]^T, \qquad v_2 = [1, 0, 1, 1]^T, \qquad v_3 = [1, 0, 1, 0]^T.
   \]
   \pause
-  \textbf{Kroki Grama-Schmidta:}
+  \textbf{Kroki Grama--Schmidta:}
   \begin{itemize}
     \item $w_1 = [2, -2, 0, 0]^T$ ($\norm{w_1}^2 = 8$),
     \item $w_2 = v_2 - \frac{2}{8}w_1 = \left[\frac{1}{2}, \frac{1}{2}, 1, 1\right]^T$ ($\norm{w_2}^2 = \frac{5}{2}$),
@@ -419,7 +444,7 @@
 
   \pause
   \smallskip
-  \textbf{Proces Grama-Schmidta:}
+  \textbf{Proces Grama--Schmidta:}
   \begin{itemize}
     \item $w_1 = (1, 0, 0)$, \quad $\inner{w_1}{w_1} = 1$,
     \item $w_2 = (0, 1, 0) - \frac{2}{1}(1, 0, 0) = (-2, 1, 0)$, \quad $\inner{w_2}{w_2} = 4 - 8 + 9 = 5$,
@@ -440,23 +465,25 @@
       {\small
       Rozważamy $\R_3[x]$ z $\inner{p}{q} = \int_{-1}^{1} p(t)q(t)\,dt$ oraz bazą jednomianów $1, x, x^2, x^3$.
 
-      \smallskip
-      \textbf{Wynik Grama-Schmidta:}
-      \begin{itemize}
-        \item $w_0(x) = 1$ ($\norm{w_0}^2 = 2$), \quad $w_1(x) = x$ ($\norm{w_1}^2 = \frac{2}{3}$),
+      \vspace{2pt}
+      \textbf{Wynik Grama--Schmidta:}
+      \begin{itemize}\setlength{\itemsep}{0.5pt}
+        \item $w_0(x) = 1$ ($\norm{w_0}^2 = 2$),
+        \item $w_1(x) = x$ ($\norm{w_1}^2 = \frac{2}{3}$),
         \item $w_2(x) = x^2 - \frac{1}{3}$ ($\norm{w_2}^2 = \frac{8}{45}$),
         \item $w_3(x) = x^3 - \frac{3}{5}x$ ($\norm{w_3}^2 = \frac{8}{175}$).
       \end{itemize}
 
       \pause
-      \smallskip
+      \vspace{-2pt}
       Po przeskalowaniu $P_k(1) = 1$ --- \textbf{wielomiany Legendre'a}:
-      \vspace{-4pt}
+      \vspace{-6pt}
       \[\begin{aligned}
         P_0(x) &= 1, & P_1(x) &= x, \\
         P_2(x) &= \tfrac{1}{2}(3x^2 - 1), & P_3(x) &= \tfrac{1}{2}(5x^3 - 3x).
       \end{aligned}\]
-      \vspace{-6pt}
+      \vspace{-10pt}
+
       \noindent{\footnotesize \textbf{Zastosowania:} aproksymacja średniokwadratowa funkcji, kwadratury Gaussa.}}
     \end{column}
     \begin{column}{0.40\textwidth}
@@ -502,15 +529,15 @@
           gdzie $Q = [e_1, \ldots, e_n]$ jest macierzą ortogonalną, a $R = [r_{ij}]$ macierzą górnotrójkątną ($r_{ij} = \inner{v_j}{e_i}$ dla $i < j$, $r_{jj} = \norm{w_j} > 0$).
     \pause
     \medskip
-    \item \textbf{Stabilność numeryczna:} w arytmetyce zmiennoprzecinkowej klasyczny algorytm (CGS) może tracić ortogonalność; w praktyce stosuje się algebraicznie równoważny \textbf{zmodyfikowany algorytm Grama-Schmidta (MGS)} z sekwencyjnym odejmowaniem rzutów.
+    \item \textbf{Stabilność numeryczna:} w arytmetyce zmiennoprzecinkowej klasyczny algorytm (CGS) może tracić ortogonalność; w praktyce stosuje się algebraicznie równoważny \textbf{zmodyfikowany algorytm Grama--Schmidta (MGS)} z sekwencyjnym odejmowaniem rzutów \cite{bjorck,leon-bjorck-gander}.
   \end{itemize}
 \end{frame}
 
 \begin{frame}{Quiz: przykłady zastosowania}
   \begin{enumerate}
     \item Czy baza standardowa w $\R^3$ jest zawsze bazą ortonormalną, niezależnie od przyjętego iloczynu skalarnego?
-    \item Czy zastosowanie algorytmu Grama-Schmidta do układu liniowo zależnego kończy się błędem bez żadnej informacji o układzie?
-    \item Czy w rozkładzie $A = QR$ otrzymanym z ortonormalizacji Grama-Schmidta wyrazy na przekątnej macierzy $R$ są dodatnie?
+    \item Czy zastosowanie algorytmu Grama--Schmidta do układu liniowo zależnego kończy się błędem bez żadnej informacji o układzie?
+    \item Czy w rozkładzie $A = QR$ otrzymanym z ortonormalizacji Grama--Schmidta wyrazy na przekątnej macierzy $R$ są dodatnie?
   \end{enumerate}
 \end{frame}
 
@@ -531,33 +558,39 @@
 \begin{frame}{Macierz Grama i wyznacznik Grama}
   \begin{mydef}[Macierz i wyznacznik Grama]
     Dla układu wektorów $(v_1, \ldots, v_m)$ w $(V, \inner{\cdot}{\cdot})$ definiujemy \textbf{macierz Grama} i \textbf{wyznacznik Grama}:
+    \vspace{-4pt}
     \[
       G(v_1, \ldots, v_m) := \big[\inner{v_i}{v_j}\big]_{i,j=1}^m \in M_m(\R), \qquad \Gamma(v_1, \ldots, v_m) := \det G(v_1, \ldots, v_m).
     \]
   \end{mydef}
+  \vspace{-4pt}
   \begin{itemize}
     \item $G$ jest symetryczna; dla układu ortogonalnego --- diagonalna z $\norm{v_i}^2$; dla ortonormalnego --- $I_m$.
     \item Dla $v = \sum a_i v_i$, $w = \sum b_j v_j$ zachodzi $\inner{v}{w} = a^T G(v_1, \ldots, v_m) b$.
   \end{itemize}
 
   \pause
+  \vspace{-3pt}
   \begin{mythm}[Zmiana układu wektorów i niezależność od kolejności]
     Jeżeli $w_k = \sum_{i=1}^m a_{ik} v_i$ ($A = [a_{ij}] \in M_m(\R)$), to
+    \vspace{-4pt}
     \[
       G(w_1, \ldots, w_m) = A^T G(v_1, \ldots, v_m) A \quad \text{oraz} \quad \Gamma(w_1, \ldots, w_m) = (\det A)^2\,\Gamma(v_1, \ldots, v_m).
     \]
-    W szczególności dla każdej permutacji $\sigma$: \quad $\Gamma(v_{\sigma(1)}, \ldots, v_{\sigma(m)}) = \Gamma(v_1, \ldots, v_m)$.
+    \vspace{-8pt}
+
+    \noindent W szczególności dla każdej permutacji $\sigma$: \quad $\Gamma(v_{\sigma(1)}, \ldots, v_{\sigma(m)}) = \Gamma(v_1, \ldots, v_m)$.
   \end{mythm}
 \end{frame}
 
-\begin{frame}{Własności algebraiczne i związek z Gramem-Schmidtem}
+\begin{frame}{Własności algebraiczne i związek z Gramem--Schmidtem}
   \begin{mythm}[Kryterium liniowej niezależności]
     Układ $(v_1, \ldots, v_m)$ jest liniowo niezależny wtedy i tylko wtedy, gdy $\Gamma(v_1, \ldots, v_m) \neq 0$.
   \end{mythm}
 
   \pause
-  \begin{mythm}[Wyznacznik Grama a ortogonalizacja Grama-Schmidta]
-    Jeżeli $(w_1, \ldots, w_m)$ jest wynikiem ortogonalizacji Grama-Schmidta układu liniowo niezależnego $(v_1, \ldots, v_m)$, to
+  \begin{mythm}[Wyznacznik Grama a ortogonalizacja Grama--Schmidta]
+    Jeżeli $(w_1, \ldots, w_m)$ jest wynikiem ortogonalizacji Grama--Schmidta układu liniowo niezależnego $(v_1, \ldots, v_m)$, to
     \[
       \Gamma(v_1, \ldots, v_m) = \Gamma(w_1, \ldots, w_m) = \norm{w_1}^2 \cdot \norm{w_2}^2 \cdot \ldots \cdot \norm{w_m}^2 > 0.
     \]
@@ -566,7 +599,7 @@
 
   \pause
   \begin{mywn}[Nieujemność i nierówność Hadamarda]
-    $0 \le \Gamma(v_1, \ldots, v_m) \le \norm{v_1}^2 \cdots \norm{v_m}^2$. Dla niezerowych $v_i$ równość zachodzi $\iff$ układ jest ortogonalny.
+    $0 \mlr \Gamma(v_1, \ldots, v_m) \mlr \norm{v_1}^2 \cdots \norm{v_m}^2$. Dla niezerowych $v_i$ równość w drugiej nierówności zachodzi $\iff$ układ jest ortogonalny.
   \end{mywn}
 \end{frame}
 
@@ -618,7 +651,7 @@
         $\vol = \sqrt{\Gamma}$ jest \textbf{jedyną} funkcją nieujemną spełniającą:
         \begin{enumerate}
           \item $\vol(v) = \norm{v}$,
-          \item $\vol(v_1, \ldots, v_m) = \norm{v_m - P(v_m)}\,\vol(v_1, \ldots, v_{m-1})$.
+          \item $\vol(v_1, \ldots, v_m) = \norm{v_m - P(v_m)}\,\vol(v_1, \ldots, v_{m-1})$ dla $m \wlr 2$, gdzie $P = \proj_{\lin(v_1, \ldots, v_{m-1})}$.
         \end{enumerate}
       \end{mythm}}
     \end{column}
@@ -652,23 +685,27 @@
 \begin{frame}{Wyznacznik macierzy, endomorfizmy i kryterium Sylvestera}
   W $(\Rn, \inner{\cdot}{\cdot}_{\mathrm{st}})$ dla macierzy $A = [A_1, \ldots, A_n] \in M_n(\R)$ mamy $G(A_1, \ldots, A_n) = A^T A$, więc $\Gamma(A_1, \ldots, A_n) = (\det A)^2$.
 
+  \vspace{-3pt}
   \begin{mywn}[Objętość równoległościanu w $\Rn$]
-    $\vol(A_1, \ldots, A_n) = |\det A|$ \quad (oraz z nierówności Hadamarda: $|\det A| \le \prod_{k=1}^n \norm{A_k}$).
+    $\vol(A_1, \ldots, A_n) = |\det A|$ \quad (oraz z nierówności Hadamarda: $|\det A| \mlr \prod_{k=1}^n \norm{A_k}$).
   \end{mywn}
 
   \pause
+  \vspace{-3pt}
   \begin{mythm}[Zmiana objętości przy endomorfizmie]
     Dla endomorfizmu $T\colon V \to V$ $n$-wymiarowej przestrzeni euklidesowej i dowolnej bazy $(v_1, \ldots, v_n)$:
+    \vspace{-5pt}
     \[
       \vol(T(v_1), \ldots, T(v_n)) = |\det T| \cdot \vol(v_1, \ldots, v_n).
     \]
   \end{mythm}
+  \vspace{-5pt}
   {\footnotesize \textit{Dowód:} jeśli $A$ jest macierzą $T$ w bazie $(v_i)$, to $\Gamma(T(v_1),\ldots,T(v_n)) = (\det A)^2\Gamma(v_1,\ldots,v_n) = (\det T)^2\Gamma(v_1,\ldots,v_n)$.}
 
   \pause
-  \smallskip
+  \vspace{2pt}
   \begin{block}{Kryterium Sylvestera (por. \cite{mecel})}
-    Symetryczna forma dwuliniowa o macierzy $A = [f(v_i, v_j)]$ jest iloczynem skalarnym $\iff$ wszystkie jej wiodące minory główne są dodatnie: $\det A^{(k)} > 0$ dla $k = 1, \ldots, n$.
+    Symetryczna forma dwuliniowa o macierzy $A = [f(v_i, v_j)]$ w bazie $(v_1, \ldots, v_n)$ przestrzeni $V$ jest iloczynem skalarnym $\iff$ wszystkie jej wiodące minory główne są dodatnie: $\det A^{(k)} > 0$ dla $k = 1, \ldots, n$.
   \end{block}
 \end{frame}
 
@@ -682,11 +719,11 @@
 
 \begin{frame}{Quiz: wyznacznik Grama --- odpowiedzi}
   \begin{enumerate}
-    \item \NIE{} --- dla układu zależnego $\Gamma = 0$, a dla niezależnego $\Gamma = \norm{w_1}^2 \cdots \norm{w_m}^2 > 0$, więc zawsze $\Gamma \ge 0$.
+    \item \NIE{} --- dla układu zależnego $\Gamma = 0$, a dla niezależnego $\Gamma = \norm{w_1}^2 \cdots \norm{w_m}^2 > 0$, więc zawsze $\Gamma \wlr 0$.
     \pause
     \item \NIE{} --- przy permutacji zachodzi $\Gamma(v_{\sigma(1)}, \ldots, v_{\sigma(m)}) = (\det A)^2 \Gamma(v_1, \ldots, v_m) = (\pm 1)^2 \Gamma = \Gamma$.
     \pause
-    \item \TAK{} --- wynika to wprost z nierówności Hadamarda $\vol(v_1, \ldots, v_m) = \sqrt{\Gamma} \le \norm{v_1} \cdots \norm{v_m}$, z równością dokładnie dla układu ortogonalnego.
+    \item \TAK{} --- wynika to wprost z nierówności Hadamarda $\vol(v_1, \ldots, v_m) = \sqrt{\Gamma} \mlr \norm{v_1} \cdots \norm{v_m}$, z równością dokładnie dla układu ortogonalnego.
   \end{enumerate}
 \end{frame}
 
@@ -695,16 +732,16 @@
 % ======================================================================
 
 \begin{frame}{Podsumowanie}
-  \begin{itemize}
+  \begin{itemize}\setlength{\itemsep}{1.5pt}
     \item \textbf{Struktura euklidesowa:} iloczyn skalarny indukuje normę, metrykę, kąt i prostopadłość, a w bazach ortonormalnych sprowadza rachunki do współczynników Fouriera.
     \pause
-    \item \textbf{Ortogonalizacja Grama-Schmidta:} przekształca każdy skończony układ liniowo niezależny w układ ortogonalny / ortonormalny z zachowaniem podprzestrzeni początkowych $\lin(w_1,\ldots,w_k) = \lin(v_1,\ldots,v_k)$.
+    \item \textbf{Ortogonalizacja Grama--Schmidta:} przekształca każdy skończony układ liniowo niezależny w układ ortogonalny / ortonormalny z zachowaniem podprzestrzeni początkowych $\lin(w_1,\ldots,w_k) = \lin(v_1,\ldots,v_k)$.
     \pause
     \item \textbf{Konsekwencje strukturalne:} istnienie i jednoznaczność rzutu ortogonalnego $P\colon V \to W$, własność najlepszej aproksymacji oraz rozkład $V = W \oplus W^\perp$ (bez założenia $\dim V < \infty$).
     \pause
     \item \textbf{Uniwersalność w przykładach:} ten sam algorytm działa w $\R^3$, $\R^4$, przy niestandardowym iloczynie skalarnym oraz w przestrzeni wielomianów (wielomiany Legendre'a); w praktyce prowadzi do rozkładu $QR$.
     \pause
-    \item \textbf{Wyznacznik Grama:} łączy algebrę z geometrią --- $\Gamma = \prod \norm{w_i}^2 \ge 0$ rozstrzyga liniową niezależność, wyznacza $\dist(v, W)$ i definiuje $m$-wymiarową objętość równoległościanu $\vol = \sqrt{\Gamma}$.
+    \item \textbf{Wyznacznik Grama:} łączy algebrę z geometrią --- $\Gamma = \prod \norm{w_i}^2 \wlr 0$ rozstrzyga liniową niezależność, wyznacza $\dist(v, W)$ i definiuje $m$-wymiarową objętość równoległościanu $\vol = \sqrt{\Gamma}$.
   \end{itemize}
 \end{frame}
 

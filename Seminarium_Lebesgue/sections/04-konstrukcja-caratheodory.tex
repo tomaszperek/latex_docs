@@ -1,5 +1,5 @@
 \section{Konstrukcja Carathéodory'ego i mierzalność w sensie Lebesgue'a}
-Zewnętrzna miara Lebesgue'a posiada znakomite własności geometryczne — pokrywa się z objętością kostek i jest niezmiennicza na przesunięcia. Posiada jednak poważną wadę: z faktu, że dwa zbiory są rozłączne, nie wynika wcale, że miara ich sumy jest sumą ich miar (zachodzi jedynie podaddytywność). Mamy zatem funkcję, która mierzy wszystko, ale nie zawsze addytywnie. Powstaje fundamentalny dylemat: jak wyselekcjonować rodzinę takich podzbiorów, dla których postulowana przeliczalna addytywność zostanie w pełni odzyskana? Rozwiązanie tego problemu podał Constantin Carathéodory, wprowadzając warunek czysto geometrycznego rozcinania przestrzeni.
+Zewnętrzna miara Lebesgue'a posiada znakomite własności geometryczne --- pokrywa się z objętością kostek i jest niezmiennicza na przesunięcia. Posiada jednak poważną wadę: z faktu, że dwa zbiory są rozłączne, nie wynika wcale, że miara ich sumy jest sumą ich miar (zachodzi jedynie podaddytywność). Mamy zatem funkcję, która mierzy wszystko, ale nie zawsze addytywnie. Powstaje fundamentalny dylemat: jak wyselekcjonować rodzinę takich podzbiorów, dla których postulowana przeliczalna addytywność zostanie w pełni odzyskana? Rozwiązanie tego problemu podał Constantin Carathéodory, wprowadzając warunek czysto geometrycznego rozcinania przestrzeni \cite{Plebanek}.
 
 \subsection{Warunek mierzalności i twierdzenie Carathéodory'ego} \begin{defi}[Warunek Carathéodory'ego] Niech $\phi \colon \mathcal{P}(X) \to [0, +\infty]$ będzie miarą zewnętrzną na zbiorze $X$. Zbiór $A \subseteq X$ nazywamy \textbf{mierzalnym względem $\phi$ w sensie Carathéodory'ego} (lub krótko: \textbf{$\phi$-mierzalnym}), jeżeli dla każdego zbioru testowego $T \subseteq X$ spełniony jest warunek:
     \begin{equation}\label{eq:caratheodory_condition}
@@ -33,10 +33,10 @@ Zewnętrzna miara Lebesgue'a posiada znakomite własności geometryczne — pokr
     zatem $\emptyset \in \mathcal{M}_\phi$. Warunek \eqref{eq:caratheodory_condition} jest symetryczny ze względu na dopełnienie, ponieważ $T \setminus A = T \cap A^c$ oraz $T \cap A = T \setminus A^c$.
     Stąd jeśli $A \in \mathcal{M}_\phi$, to $A^c \in \mathcal{M}_\phi$.
     Niech teraz $A, B \in \mathcal{M}_\phi$ i niech $T \subseteq X$ będzie dowolnym zbiorem testowym. Korzystając z mierzalności $A$, a następnie $B$ dla zbioru testowego $T \setminus A$, otrzymujemy:
-    \begin{align}
+    \begin{align*}
         \phi(T) & = \phi(T \cap A) + \phi(T \setminus A)                                               \\
                 & = \phi(T \cap A) + \phi((T \setminus A) \cap B) + \phi((T \setminus A) \setminus B).
-    \end{align} Zauważmy, że:
+    \end{align*} Zauważmy, że:
     \begin{equation*}
         (T \cap A) \cup ((T \setminus A) \cap B) = T \cap (A \cup B) \quad \text{oraz} \quad (T \setminus A) \setminus B = T \setminus (A \cup B).
     \end{equation*}
@@ -45,15 +45,15 @@ Zewnętrzna miara Lebesgue'a posiada znakomite własności geometryczne — pokr
         \phi(T \cap (A \cup B)) \mlr \phi(T \cap A) + \phi((T \setminus A) \cap B). \end{equation*}
     Wstawiając to do powyższej równości, otrzymujemy:
     \begin{equation*}
-        \phi(T) \ge \phi(T \cap (A \cup B)) + \phi(T \setminus (A \cup B)),
+        \phi(T) \wlr \phi(T \cap (A \cup B)) + \phi(T \setminus (A \cup B)),
     \end{equation*}
     co dowodzi, że $A \cup B \in \mathcal{M}_\phi$. Zatem $\mathcal{M}_\phi$ jest algebrą zbiorów.
 
     \paragraph{Krok 2: Skończona addytywność warunku rozcinania.}
     Niech $A, B \in \mathcal{M}_\phi$ będą zbiorami rozłącznymi ($A \cap B = \emptyset$). Podstawiając w warunku mierzalności $A$ zbiór testowy $T \cap (A \cup B)$, dostajemy:
-    \begin{equation}\label{eq:disjoint_split}
+    \begin{equation*}
         \phi(T \cap (A \cup B)) = \phi(T \cap A) + \phi(T \cap B).
-    \end{equation}
+    \end{equation*}
     Przez prostą indukcję: jeżeli zbiory $A_1, \dots, A_m \in \mathcal{M}_\phi$ są parami rozłączne, to dla każdego $T \subseteq X$:
     \begin{equation}\label{eq:finite_disjoint_split}
         \phi\left(T \cap \bigcup_{j=1}^m A_j\right) = \sum_{j=1}^m \phi(T \cap A_j).
@@ -61,25 +61,25 @@ Zewnętrzna miara Lebesgue'a posiada znakomite własności geometryczne — pokr
 
     \paragraph{Krok 3: Zamkniętość $\mathcal{M}_\phi$ na przeliczalne sumy.}
     Niech $\{A_j\}_{j=1}^\infty \subseteq \mathcal{M}_\phi$ będzie ciągiem parami rozłącznych zbiorów mierzalnych i niech $A = \bigcup_{j=1}^\infty A_j$. Dla dowolnego $m \in \N$, kładąc $B_m = \bigcup_{j=1}^m A_j \in \mathcal{M}_\phi$, mamy dla dowolnego $T \subseteq X$:
-    \begin{align}
+    \begin{align*}
         \phi(T) & = \phi(T \cap B_m) + \phi(T \setminus B_m)                                                                      \\
                 & = \sum_{j=1}^m \phi(T \cap A_j) + \phi(T \setminus B_m) \quad \text{(na mocy \eqref{eq:finite_disjoint_split})} \\
                 & \wlr \sum_{j=1}^m \phi(T \cap A_j) + \phi(T \setminus A),
-    \end{align}
+    \end{align*}
     gdzie w ostatnim kroku skorzystaliśmy z faktu, że $B_m \subseteq A \implies T \setminus A \subseteq T \setminus B_m$ i monotoniczności $\phi$.
     Ponieważ nierówność ta zachodzi dla każdego $m$, przechodząc do granicy $m \to \infty$, uzyskujemy:
-    \begin{equation*}
-        \phi(T) \ge \sum_{j=1}^\infty \phi(T \cap A_j) + \phi(T \setminus A) \ge \phi(T \cap A) + \phi(T \setminus A),
-    \end{equation*}
+    \begin{equation}\label{eq:carath_step3}
+        \phi(T) \wlr \sum_{j=1}^\infty \phi(T \cap A_j) + \phi(T \setminus A) \wlr \phi(T \cap A) + \phi(T \setminus A),
+    \end{equation}
     gdzie ostatnia nierówność wynika z przeliczalnej podaddytywności $\phi$. To dowodzi, że $A \in \mathcal{M}_\phi$. Każdą przeliczalną sumę zbiorów $\bigcup_{j=1}^\infty E_j$ z algebry można zapisać jako sumę zbiorów parami rozłącznych: $A_1 = E_1$, $A_j = E_j \setminus \bigcup_{k=1}^{j-1} E_k \in \mathcal{M}_\phi$.
     Wobec tego $\mathcal{M}_\phi$ jest zamknięta na przeliczalne sumy, czyli jest $\sigma$-algebrą.
 
     \paragraph{Krok 4: $\phi|_{\mathcal{M}_\phi}$ jest miarą zupełną.}
-    Kładąc w równości \eqref{eq:finite_disjoint_split} zbiór testowy $T = A = \bigcup_{j=1}^\infty A_j$, otrzymujemy:
+    Dla dowolnego ciągu parami rozłącznych zbiorów $\{A_j\}_{j=1}^\infty \subseteq \mathcal{M}_\phi$ połóżmy w nierówności \eqref{eq:carath_step3} zbiór testowy $T = A := \bigcup_{j=1}^\infty A_j$. Ponieważ $A \cap A_j = A_j$ oraz $A \setminus A = \emptyset$, otrzymujemy:
     \begin{equation*}
-        \phi\left(\bigcup_{j=1}^\infty A_j\right) \wlr \sum_{j=1}^\infty \phi(A_j).
+        \phi\left(\bigcup_{j=1}^\infty A_j\right) \wlr \sum_{j=1}^\infty \phi(A_j) + \phi(\emptyset) = \sum_{j=1}^\infty \phi(A_j).
     \end{equation*}
-    Nierówność przeciwna wynika z podaddytywności miary zewnętrznej. Zatem $\phi$ jest przeliczalnie addytywna na $\mathcal{M}_\phi$. Pozostaje wykazać zupełność. Załóżmy, że $Z \subseteq X$ spełnia $\phi(Z) = 0$ oraz niech $E \subseteq Z$. Z monotoniczności $\phi$ wynika, że $\phi(E) = 0$. Wtedy dla dowolnego $T \subseteq X$:
+    Nierówność przeciwna wynika z podaddytywności miary zewnętrznej. Zatem $\phi|_{\mathcal{M}_\phi}$ jest przeliczalnie addytywna (czyli jest miarą w sensie Definicji~\ref{def:miara}). Pozostaje wykazać zupełność. Załóżmy, że $Z \subseteq X$ spełnia $\phi(Z) = 0$ oraz niech $E \subseteq Z$. Z monotoniczności $\phi$ wynika, że $\phi(E) = 0$. Wtedy dla dowolnego $T \subseteq X$:
     \begin{equation*}
         \phi(T \cap E) \mlr \phi(E) = 0 \implies \phi(T \cap E) = 0,
     \end{equation*} skąd:
@@ -88,7 +88,7 @@ Zewnętrzna miara Lebesgue'a posiada znakomite własności geometryczne — pokr
     \end{equation*}
     Zatem każdy podzbiór zbioru o mierze zero jest $\phi$-mierzalny, co kończy dowód zupełności.
 \end{dow}
-\subsection{Mierzalność zbiorów borelowskich i definicja miary $\lambda^n$}
+\subsection{Mierzalność zbiorów borelowskich i definicja miary Lebesgue'a \texorpdfstring{$\lambda^n$}{}}
 Aby wykazać, że rodzina zbiorów mierzalnych jest wystarczająco bogata (w szczególności zawiera wszystkie zbiory borelowskie), zbadamy związek miary zewnętrznej z metryką przestrzeni.
 \begin{defi}[Metryczna miara zewnętrzna]
     Niech $(X, d)$ będzie przestrzenią metryczną. Miarę zewnętrzną $\phi \colon \mathcal{P}(X) \to [0, +\infty]$ nazywamy \textbf{metryczną miarą zewnętrzną}, jeżeli jest ona addytywna na zbiorach odseparowanych metrycznie, to znaczy:

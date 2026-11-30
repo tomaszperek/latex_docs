@@ -33,12 +33,27 @@
 
 \graphicspath{{figures/}}
 
+% Wyłączenie domyślnych ikon nawigacji i dodanie dyskretnej stopki z numerem slajdu
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.4ex,dp=1ex,leftskip=1.2em]{author in head/foot}%
+      \usebeamerfont{title in head/foot}\color{gray!75!black}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1ex,rightskip=1.2em]{date in head/foot}%
+      \hfill\usebeamerfont{page number in head/foot}\color{gray!75!black}\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
 % The optional argument is the short title used in the footline.
-\title[Miara Lebesgue'a w $\mathbb{R}^n$]{Konstrukcja miary Lebesgue'a w $\mathbb{R}^n$}
+\title[Miara Lebesgue'a w \texorpdfstring{$\mathbb{R}^n$}{Rn}]{Konstrukcja miary Lebesgue'a w \texorpdfstring{$\mathbb{R}^n$}{Rn}}
 \subtitle{Charakteryzacja zbiorów mierzalnych i własności miary}
 \author{Tomasz Perek}
 \institute{Matematyka zaoczna III rok\\ UKSW}
-\date{\today}
+\date{2026}
 
 \begin{document}
 
@@ -84,7 +99,7 @@
   \end{center}
 
   \begin{itemize}
-    \item Rozdz.~2: rodziny zbiorów, kostki, zbiory borelowskie
+    \item Rozdz.~2: rodziny zbiorów, pojęcie miary, kostki, zbiory borelowskie
     \item Rozdz.~3: zewnętrzna miara Lebesgue'a $\lzn$
     \item Rozdz.~4: konstrukcja Carathéodory'ego, $\BorelRn \subseteq \LRn$
     \item Rozdz.~5: charakteryzacja zbiorów mierzalnych, zbiór Vitalego
@@ -175,8 +190,8 @@
     Funkcję $\phi\colon \Pow(X) \to [0, +\infty]$ nazywamy \textbf{miarą zewnętrzną}, jeżeli:
     \begin{enumerate}
       \item $\phi(\emptyset) = 0$,
-      \item $A \subseteq B \Rightarrow \phi(A) \le \phi(B)$ \hfill (monotoniczność)
-      \item $\phi\big(\bigcup_j A_j\big) \le \sum_j \phi(A_j)$ \hfill (przeliczalna podaddytywność)
+      \item $A \subseteq B \Rightarrow \phi(A) \mlr \phi(B)$ \hfill (monotoniczność)
+      \item $\phi\big(\bigcup_j A_j\big) \mlr \sum_j \phi(A_j)$ \hfill (przeliczalna podaddytywność)
     \end{enumerate}
   \end{mydef}
 
@@ -190,7 +205,7 @@
 
 \begin{frame}{Idea: przybliżanie z zewnątrz}
   \begin{center}
-    \includegraphics[height=0.62\textheight]{miara_zewnetrzna_v4.png}
+    \includegraphics[height=0.68\textheight]{miara_zewnetrzna_v4.png}
   \end{center}
   Zgrubne pokrycie kostkami daje nadmiar; infimum po coraz drobniejszych pokryciach daje $\lzn(A)$.
 \end{frame}
@@ -199,7 +214,7 @@
   \begin{mythm}[Objętość kostki]
     Dla dowolnej kostki $P \subseteq \Rn$: \quad $\lzn(P) = V^n(P)$.
   \end{mythm}
-  \textit{Idea:} „$\le$” --- $P$ pokrywa samą siebie; „$\ge$” --- zwartość $\overline{P}$ pozwala przejść do skończonego pokrycia i porównać objętości.
+  \textit{Idea:} „$\mlr$” --- $P$ pokrywa samą siebie; „$\wlr$” --- zwartość podkostki $P_0 \subseteq P$ (z~$V^n(P_0) > V^n(P) - \eps$) pozwala przejść do skończonego podpokrycia i porównać objętości.
 
   \begin{mythm}[Własności $\lzn$]
     \begin{enumerate}
@@ -222,8 +237,8 @@
 \begin{frame}{Quiz: miara zewnętrzna --- odpowiedzi}
   \begin{enumerate}
     \item \NIE{} --- jest tylko przeliczalnie podaddytywna; zbiór Vitalego pokaże, że addytywność może zawodzić.
-    \item \TAK{} --- $j$-tą liczbę wymierną pokrywamy przedziałem długości $\eps 2^{-j}$, co daje sumę $\le \eps$.
-    \item \NIE{} --- dla $\Q \cap [0,1]$ pokrycia skończone dają zawsze sumę $\ge 1$ (zewnętrzna miara Jordana).
+    \item \TAK{} --- $j$-tą liczbę wymierną pokrywamy przedziałem długości $\eps 2^{-j}$, co daje sumę $\mlr \eps$.
+    \item \NIE{} --- dla $\Q \cap [0,1]$ pokrycia skończone dają zawsze sumę $\wlr 1$ (zewnętrzna miara Jordana).
   \end{enumerate}
 \end{frame}
 
@@ -240,7 +255,7 @@
           \phi(T) = \phi(T \cap A) + \phi(T \setminus A).
         \]
       \end{mydef}
-      Nierówność „$\le$” zachodzi zawsze (podaddytywność), więc sprawdzamy tylko „$\ge$”.
+      Nierówność „$\mlr$” zachodzi zawsze (podaddytywność), więc sprawdzamy tylko „$\wlr$”.
 
       \medskip
       Intuicja: $A$ „tnie” każdy zbiór $T$ czysto, bez straty ani nadmiaru miary.
@@ -274,15 +289,15 @@
     \begin{enumerate}
       \item $\mathcal{M}_\phi$ jest $\sigma$-algebrą;
       \item $\phi|_{\mathcal{M}_\phi}$ jest miarą (przeliczalnie addytywną);
-      \item miara $\phi|_{\mathcal{M}_\phi}$ jest zupełna: $\phi(Z) = 0 \Rightarrow Z \in \mathcal{M}_\phi$.
+      \item miara $\phi|_{\mathcal{M}_\phi}$ jest zupełna: $E \subseteq Z,\ \phi(Z) = 0 \Rightarrow E \in \mathcal{M}_\phi$.
     \end{enumerate}
   \end{mythm}
 
   \textit{Szkic dowodu:}
   \begin{itemize}
     \item warunek jest symetryczny względem $A \leftrightarrow X \setminus A$, więc $\mathcal{M}_\phi$ jest zamknięta na dopełnienia;
-    \item dla dwóch zbiorów sprawdza się warunek, rozcinając $T$ na cztery części; stąd algebra;
-    \item dla sum przeliczalnych rozłącznych: indukcja daje $\phi(T) \ge \sum_{j\le k} \phi(T \cap A_j) + \phi(T \setminus \bigcup_j A_j)$, potem $k \to \infty$.
+    \item dla dwóch zbiorów sprawdza się warunek, rozcinając $T$ na trzy części ($T \cap A$, $(T \setminus A) \cap B$, $(T \setminus A) \setminus B$); stąd algebra;
+    \item dla sum przeliczalnych rozłącznych: indukcja daje $\phi(T) \wlr \sum_{j\mlr k} \phi(T \cap A_j) + \phi(T \setminus \bigcup_j A_j)$, potem $k \to \infty$.
   \end{itemize}
 \end{frame}
 
@@ -298,7 +313,7 @@
     \end{enumerate}
   \end{mythm}
 
-  \textit{Dowód (2):} pokrywamy $A \cup B$ kostkami o średnicy $< \dist(A,B)/3$. Żadna kostka nie trafia jednocześnie w $A$ i $B$, więc pokrycie rozpada się na pokrycie $A$ i pokrycie $B$: $\lzn(A) + \lzn(B) \le \lzn(A \cup B) + \eps$.
+  \textit{Dowód (2):} pokrywamy $A \cup B$ kostkami o średnicy $< \dist(A,B)/3$. Żadna kostka nie trafia jednocześnie w $A$ i $B$, więc pokrycie rozpada się na pokrycie $A$ i pokrycie $B$: $\lzn(A) + \lzn(B) \mlr \lzn(A \cup B) + \eps$.
 
   \begin{mydef}[Miara Lebesgue'a]
     $\LRn := \mathcal{M}_{\lzn}$, \quad $\lambda^n := \lzn|_{\LRn}$. \quad Zatem $\BorelRn \subseteq \LRn$.
@@ -308,14 +323,14 @@
 \begin{frame}{Quiz: konstrukcja Carathéodory'ego}
   \begin{enumerate}
     \item Czy zbiór $Z$ o mierze zewnętrznej $\lzn(Z) = 0$ jest mierzalny w sensie Lebesgue'a?
-    \item Czy do sprawdzenia warunku Carathéodory'ego wystarczy nierówność $\phi(T) \ge \phi(T \cap A) + \phi(T \setminus A)$?
+    \item Czy do sprawdzenia warunku Carathéodory'ego wystarczy nierówność $\phi(T) \wlr \phi(T \cap A) + \phi(T \setminus A)$?
     \item Czy każdy zbiór domknięty w $\Rn$ jest mierzalny w sensie Lebesgue'a?
   \end{enumerate}
 \end{frame}
 
 \begin{frame}{Quiz: konstrukcja Carathéodory'ego --- odpowiedzi}
   \begin{enumerate}
-    \item \TAK{} --- $\lzn(T \cap Z) = 0$ i $\lzn(T \setminus Z) \le \lzn(T)$, więc warunek zachodzi.
+    \item \TAK{} --- $\lzn(T \cap Z) = 0$ i $\lzn(T \setminus Z) \mlr \lzn(T)$, więc warunek zachodzi.
     \item \TAK{} --- nierówność przeciwna wynika zawsze z podaddytywności miary zewnętrznej.
     \item \TAK{} --- zbiór domknięty jest borelowski, a $\BorelRn \subseteq \LRn$.
   \end{enumerate}
@@ -395,7 +410,7 @@
   \textit{Idea:} z warunku (5) $A = B \cup C$, a zbiór $C$ miary zero mieści się w zbiorze typu $G_\delta$ miary zero.
 \end{frame}
 
-\begin{frame}{Zbiór Cantora: mierzalny, ale nie zawsze borelowski}
+\begin{frame}{Zbiór Cantora: podzbiory mierzalne nie muszą być borelowskie}
   \begin{center}
   \begin{tikzpicture}[xscale=10, yscale=0.55]
     \draw[line width=3pt, blue!70!black] (0,0) -- (1,0);
@@ -418,28 +433,28 @@
   \end{center}
 
   \begin{itemize}
-    \item $C = \bigcap_k C_k$ jest domknięty, $\lambda^1(C) \le (2/3)^k \to 0$, a mimo to $\#C = \mathfrak{c}$.
-    \item Z zupełności każdy podzbiór $C$ jest mierzalny: $\#\LRn \ge \#\Pow(C) = 2^{\mathfrak{c}}$.
+    \item $C = \bigcap_k C_k \subseteq [0,1]$ jest domknięty (a więc borelowski), $\lambda^1(C) \mlr (2/3)^k \to 0$, a mimo to $\#C = \mathfrak{c}$.
+    \item Z zupełności każdy podzbiór $C$ (a dla $n \wlr 2$ zbioru $C \times [0,1]^{n-1} \subseteq \Rn$) jest mierzalny: $\#\LRn \wlr \#\Pow(C) = 2^{\mathfrak{c}}$.
     \item Natomiast $\#\BorelRn = \mathfrak{c} < 2^{\mathfrak{c}}$, więc $\BorelRn \subsetneq \LRn$.
   \end{itemize}
 \end{frame}
 
 \begin{frame}{Zbiór Vitalego}
   \begin{mythm}[Vitali]
-    Przy aksjomacie wyboru istnieje podzbiór $[0,1]$ niemierzalny w sensie Lebesgue'a.
+    Przy aksjomacie wyboru istnieje podzbiór $[0,1]$ niemierzalny w sensie Lebesgue'a (analogicznie w $\Rn$ dla $[0,1]^n$ z relacją $x - y \in \Q^n$).
   \end{mythm}
-  \textit{Szkic:}
+  \textit{Szkic (dla $n = 1$):}\vspace{-2pt}
   \begin{itemize}
     \item $x \sim y \iff x - y \in \Q$; z aksjomatu wyboru bierzemy $V \subseteq [0,1]$ --- po jednym reprezentancie z każdej klasy.
     \item Dla wymiernych $r_k \in [-1,1]$ zbiory $V_k = V + r_k$ są parami rozłączne i
       \[
         [0,1] \subseteq \bigcup_{k} V_k \subseteq [-1,2].
       \]
-    \item Gdyby $V$ był mierzalny, to $\lambda(V_k) = \lambda(V)$ i
+    \item Gdyby $V$ był mierzalny, to $\lambda^1(V_k) = \lambda^1(V)$ i
       \[
-        1 \le \sum_{k=1}^\infty \lambda(V) \le 3.
+        1 \mlr \sum_{k=1}^\infty \lambda^1(V) \mlr 3.
       \]
-      Dla $\lambda(V) = 0$ suma to $0$, dla $\lambda(V) > 0$ suma to $\infty$ --- sprzeczność.
+      Dla $\lambda^1(V) = 0$ suma to $0$, dla $\lambda^1(V) > 0$ suma to $+\infty$ --- sprzeczność.
   \end{itemize}
 \end{frame}
 
@@ -455,7 +470,7 @@
   \begin{enumerate}
     \item \NIE{} --- zbiorów mierzalnych jest $2^{\mathfrak{c}}$ (podzbiory zbioru Cantora), a borelowskich tylko $\mathfrak{c}$.
     \item \TAK{} --- po $k$ krokach zostaje zbiór miary $(2/3)^k \to 0$, a $C$ ma moc continuum.
-    \item \NIE{} --- Solovay (1970): przy założeniu istnienia liczby nieosiągalnej jest model ZF, w którym każdy podzbiór $\R$ jest mierzalny.
+    \item \NIE{} --- istnienie zbioru niemierzalnego wymaga aksjomatu wyboru (R.~Solovay w~1970~r. pokazał, że nie wynika ono z samych aksjomatów ZF).
   \end{enumerate}
 \end{frame}
 
@@ -477,7 +492,7 @@
 
 \begin{frame}{Własności geometryczne}
   \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.43\textwidth}
       \begin{mythm}
         Dla $A \in \LRn$, $x_0 \in \Rn$, $s \in \R$:
         \begin{itemize}
@@ -490,9 +505,76 @@
         Izometrie $\Phi(x) = Ox + x_0$ ($\det O = \pm 1$) zachowują miarę, np.\ obroty i symetrie.
       \end{mywn}
     \end{column}
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.55\textwidth}
       \begin{center}
-        \includegraphics[width=\textwidth]{wlasnosci_miary_lebesguea.png}
+      \begin{tikzpicture}[scale=0.84, every node/.style={font=\scriptsize}]
+        % 1. Translacja
+        \begin{scope}[shift={(0, 3.65)}]
+          \node[anchor=south] at (1.8, 2.58) {\textbf{1. Translacja}};
+          \draw[gray!35] (0,0) rectangle (3.6,2.55);
+          \draw[-latex, gray!65] (0.2,0.2) -- (3.4,0.2);
+          \draw[-latex, gray!65] (0.2,0.2) -- (0.2,2.35);
+          \filldraw[fill=blue!28, draw=blue!70!black, thick]
+            plot[smooth cycle, tension=0.7] coordinates {(0.55,0.6) (1.15,0.48) (1.42,0.92) (1.08,1.32) (0.6,1.15)};
+          \node[blue!60!black] at (0.98,0.88) {$A$};
+          \filldraw[fill=orange!35, draw=orange!80!black, thick]
+            plot[smooth cycle, tension=0.7] coordinates {(1.95,1.45) (2.6,1.33) (2.92,1.77) (2.55,2.17) (2.02,2.0)};
+          \node[orange!60!black, font=\tiny] at (2.46,1.76) {$x_0\!+\!A$};
+          \draw[-latex, very thick] (1.22,1.15) -- (2.02,1.62);
+          \node[above left] at (1.66,1.38) {$x_0$};
+        \end{scope}
+
+        % 2. Skalowanie
+        \begin{scope}[shift={(4.1, 3.65)}]
+          \node[anchor=south] at (1.8, 2.58) {\textbf{2. Skalowanie ($s=2$)}};
+          \draw[gray!35] (0,0) rectangle (3.6,2.55);
+          \draw[-latex, gray!65] (0.35,0.38) -- (3.35,0.38);
+          \draw[-latex, gray!65] (0.55,0.2) -- (0.55,2.42);
+          \filldraw[fill=orange!28, draw=orange!80!black, thick, dashed] (0.55,0.38) rectangle (2.35,2.18);
+          \draw[orange!60!black, thin, dotted] (1.45,0.38) -- (1.45,2.18);
+          \draw[orange!60!black, thin, dotted] (0.55,1.28) -- (2.35,1.28);
+          \filldraw[fill=blue!30, draw=blue!70!black, thick] (0.55,0.38) rectangle (1.45,1.28);
+          \node[blue!60!black] at (1.0,0.83) {$A$};
+          \node[orange!65!black] at (1.9,1.73) {$2A$};
+          \node[below, font=\tiny] at (0.55,0.35) {$0$};
+          \node[below, font=\tiny] at (1.45,0.35) {$1$};
+          \node[below, font=\tiny] at (2.35,0.35) {$2$};
+          \node[left, font=\tiny] at (0.52,1.28) {$1$};
+          \node[left, font=\tiny] at (0.52,2.18) {$2$};
+        \end{scope}
+
+        % 3. Obrót (izometria)
+        \begin{scope}[shift={(0, 0)}]
+          \node[anchor=south] at (1.8, 2.58) {\textbf{3. Obrót ($|\det O|=1$)}};
+          \draw[gray!35] (0,0) rectangle (3.6,2.55);
+          \draw[-latex, gray!65] (0.2,1.28) -- (3.4,1.28);
+          \draw[-latex, gray!65] (1.8,0.18) -- (1.8,2.4);
+          \filldraw[fill=blue!28, draw=blue!70!black, thick, opacity=0.75] (1.8,1.28) ellipse (1.15 and 0.42);
+          \begin{scope}[shift={(1.8,1.28)}, rotate=45]
+            \filldraw[fill=teal!32, draw=teal!75!black, thick, opacity=0.75] (0,0) ellipse (1.15 and 0.42);
+          \end{scope}
+          \fill[black] (1.8,1.28) circle (1.3pt);
+          \draw[-latex, thick] (1.8+0.88,1.28) arc[start angle=0, end angle=45, radius=0.88];
+          \node[right, font=\tiny] at (2.68,1.7) {$45^\circ$};
+          \node[blue!60!black] at (3.0,0.86) {$A$};
+          \node[teal!65!black] at (0.95,2.18) {$O(A)$};
+        \end{scope}
+
+        % 4. Ścinanie
+        \begin{scope}[shift={(4.1, 0)}]
+          \node[anchor=south] at (1.8, 2.58) {\textbf{4. Ścinanie ($\det T=1$)}};
+          \draw[gray!35] (0,0) rectangle (3.6,2.55);
+          \draw[gray!45, dashed] (0.4,0.55) -- (3.35,0.55);
+          \draw[gray!45, dashed] (0.4,1.8) -- (3.35,1.8);
+          \filldraw[fill=blue!28, draw=blue!70!black, thick] (0.6,0.55) rectangle (1.5,1.8);
+          \node[blue!60!black] at (1.05,1.18) {$A$};
+          \filldraw[fill=orange!32, draw=orange!80!black, thick] (1.85,0.55) -- (2.75,0.55) -- (3.25,1.8) -- (2.35,1.8) -- cycle;
+          \node[orange!65!black] at (2.55,1.18) {$T(A)$};
+          \draw[latex-latex, thin] (0.38,0.55) -- (0.38,1.8) node[midway, left, font=\tiny] {$h$};
+          \draw[latex-latex, thin] (0.6,0.35) -- (1.5,0.35) node[midway, below, font=\tiny] {$a$};
+          \draw[latex-latex, thin] (1.85,0.35) -- (2.75,0.35) node[midway, below, font=\tiny] {$a$};
+        \end{scope}
+      \end{tikzpicture}
       \end{center}
     \end{column}
   \end{columns}
@@ -541,10 +623,10 @@
       \begin{mythm}[Bezatomowość]
         Każdy zbiór $A \in \LRn$ z $\lambda^n(A) > 0$ zawiera mierzalny $B$ z $0 < \lambda^n(B) < \lambda^n(A)$.
       \end{mythm}
-      \textit{Idea:} $f(t) = \lambda^n(A \cap \{x_1 \le t\})$ jest ciągła i rośnie od $0$ do $\lambda^n(A)$ (dla $A$ ograniczonego), więc przyjmuje wartość $\frac12 \lambda^n(A)$.
+      \textit{Idea:} bierzemy $A_m = A \cap [-m,m]^n$ o skończonej mierze dodatniej; $f(t) = \lambda^n(A_m \cap \{x_1 \mlr t\})$ jest ciągła i rośnie od $0$ do $\lambda^n(A_m)$, więc przyjmuje wartość $\frac12 \lambda^n(A_m)$.
 
       \begin{mywn}[Własność Darboux]
-        Dla $0 \le c \le \lambda^n(A)$ istnieje mierzalny $B \subseteq A$ z $\lambda^n(B) = c$.
+        Dla $c \in \R$ z $0 \mlr c \mlr \lambda^n(A)$ istnieje mierzalny $B \subseteq A$ z $\lambda^n(B) = c$.
       \end{mywn}
     \end{column}
     \begin{column}{0.4\textwidth}
@@ -566,7 +648,7 @@
   \end{columns}
 
   \smallskip
-  \textbf{Steinhaus:} jeśli $\lambda^n(A) > 0$, to $A - A$ zawiera kulę $B(0,\delta)$. Daje to drugi dowód niemierzalności zbioru Vitalego, bo $(V - V) \cap \Q = \{0\}$.
+  \textbf{Steinhaus:} jeśli $A \in \LRn$ i $\lambda^n(A) > 0$, to $A - A$ zawiera kulę $B(0,\delta)$. Daje to drugi dowód niemierzalności zbioru Vitalego, bo $(V - V) \cap \Q = \{0\}$.
 \end{frame}
 
 \begin{frame}{Quiz: własności miary Lebesgue'a}
@@ -580,7 +662,7 @@
 \begin{frame}{Quiz: własności miary Lebesgue'a --- odpowiedzi}
   \begin{enumerate}
     \item \TAK{} --- obrót jest izometrią o macierzy ortogonalnej, a $|\det O| = 1$.
-    \item \NIE{} --- każdy zbiór miary dodatniej da się przeciąć hiperpłaszczyzną na dwie części o połowie miary.
+    \item \NIE{} --- każdy zbiór miary dodatniej zawiera podzbiór ograniczony o skończonej mierze dodatniej, który można przeciąć hiperpłaszczyzną na dwie części o połowie miary.
     \item \NIE{} --- we wzorze występuje $|\det T|$, więc $\lambda^n(T(A)) = 2\,\lambda^n(A)$; miara nie bywa ujemna.
   \end{enumerate}
 \end{frame}

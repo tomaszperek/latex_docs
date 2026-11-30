@@ -1,6 +1,6 @@
 \section{Wyznacznik Grama i jego własności}
 
-Drugą część pracy poświęcamy macierzy Grama oraz jej wyznacznikowi --- pojęciom ściśle powiązanym z iloczynem skalarnym i procesem ortogonalizacji Grama-Schmidta. Wyznacznik Grama łączy własności algebraiczne układu wektorów (kryterium liniowej niezależności) z jego własnościami metrycznymi i geometrycznymi (odległość wektora od podprzestrzeni, wielowymiarowa objętość równoległościanu oraz interpretacja wyznacznika endomorfizmu). Rozdział opiera się na §1.3 wykładu S. Turka \cite{Turek}, uzupełnionym o uwagi z \cite{Mecel}.
+Drugą część pracy poświęcamy macierzy Grama oraz jej wyznacznikowi --- pojęciom ściśle powiązanym z iloczynem skalarnym i procesem ortogonalizacji Grama--Schmidta. Wyznacznik Grama łączy własności algebraiczne układu wektorów (kryterium liniowej niezależności) z jego własnościami metrycznymi i geometrycznymi (odległość wektora od podprzestrzeni, wielowymiarowa objętość równoległościanu oraz interpretacja wyznacznika endomorfizmu). Rozdział opiera się na §1.3 wykładu S. Turka \cite{Turek}, uzupełnionym o uwagi z \cite{Mecel}.
 
 \subsection{Macierz Grama i wyznacznik Grama}
 
@@ -69,7 +69,7 @@ Poniższy lemat opisuje, jak zmieniają się macierz i wyznacznik Grama przy lin
     Połóżmy $w_k := v_{\sigma(k)}$ dla $k = 1, \ldots, m$. Wówczas $w_k = \sum_{i=1}^m a_{ik} v_i$, gdzie $A = [a_{ij}]$ jest macierzą permutacji odpowiadającą $\sigma$ (tj. $a_{\sigma(k), k} = 1$ oraz pozostałe wyrazy są równe $0$). Ponieważ wyznacznik macierzy permutacji jest równy znakowi permutacji $\operatorname{sgn}(\sigma) \in \{-1, 1\}$, mamy $(\det A)^2 = 1$. Z Lematu \ref{lem:gram-zmiana} wynika zatem natychmiast $\Gamma(w_1, \ldots, w_m) = \Gamma(v_1, \ldots, v_m)$.
 \end{dow}
 
-\subsection{Własności algebraiczne i związek z ortogonalizacją Grama-Schmidta}
+\subsection{Własności algebraiczne i związek z ortogonalizacją Grama--Schmidta}
 
 Pierwsza podstawowa własność wyznacznika Grama dostarcza wygodnego kryterium liniowej niezależności układu wektorów.
 
@@ -103,10 +103,10 @@ Pierwsza podstawowa własność wyznacznika Grama dostarcza wygodnego kryterium 
     Z dodatniej określoności iloczynu skalarnego wynika stąd $\sum_{i=1}^m a_i v_i = 0$, co oznacza, że układ $(v_1, \ldots, v_m)$ jest liniowo zależny.
 \end{dow}
 
-Kolejne twierdzenie ustanawia bezpośredni związek między wyznacznikiem Grama a procesem ortogonalizacji Grama-Schmidta. Wynika z niego w szczególności, że wyznacznik Grama nigdy nie jest ujemny.
+Kolejne twierdzenie ustanawia bezpośredni związek między wyznacznikiem Grama a procesem ortogonalizacji Grama--Schmidta. Wynika z niego w szczególności, że wyznacznik Grama nigdy nie jest ujemny.
 
-\begin{tw}[Wyznacznik Grama a ortogonalizacja Grama-Schmidta]\label{tw:gram-gs}
-    Niech $(v_1, \ldots, v_m)$ będzie układem liniowo niezależnym w liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$. Jeżeli układ ortogonalny $(w_1, \ldots, w_m)$ otrzymano z $(v_1, \ldots, v_m)$ w procesie ortogonalizacji Grama-Schmidta \eqref{eq:gs}, to
+\begin{tw}[Wyznacznik Grama a ortogonalizacja Grama--Schmidta]\label{tw:gram-gs}
+    Niech $(v_1, \ldots, v_m)$ będzie układem liniowo niezależnym w liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$. Jeżeli układ ortogonalny $(w_1, \ldots, w_m)$ otrzymano z $(v_1, \ldots, v_m)$ w procesie ortogonalizacji Grama--Schmidta \eqref{eq:gs}, to
     \begin{equation*}
         \Gamma(v_1, \ldots, v_m) = \Gamma(w_1, \ldots, w_m) = \norm{w_1}^2 \cdot \norm{w_2}^2 \cdot \ldots \cdot \norm{w_m}^2 > 0.
     \end{equation*}
@@ -142,15 +142,15 @@ Z Twierdzeń \ref{tw:gram-niez} oraz \ref{tw:gram-gs} wynikają od razu dwa waż
 \end{wn}
 
 \begin{dow}
-    Jeżeli układ $(v_1, \ldots, v_m)$ jest liniowo zależny, to z Twierdzenia \ref{tw:gram-niez} mamy $\Gamma(v_1, \ldots, v_m) = 0$, więc obie nierówności zachodzą trywialnie (a dla niezerowych wektorów druga nierówność jest ostra). Załóżmy teraz, że układ jest liniowo niezależny, i niech $(w_1, \ldots, w_m)$ będzie wynikiem jego ortogonalizacji Grama-Schmidta. Wówczas $w_1 = v_1$, a dla $k \wlr 2$ mamy rozkład $v_k = P_{k-1}(v_k) + w_k$, gdzie $P_{k-1}(v_k) \in \lin(v_1, \ldots, v_{k-1})$ oraz $w_k \perp P_{k-1}(v_k)$. Z formuły Pitagorasa wynika
+    Jeżeli układ $(v_1, \ldots, v_m)$ jest liniowo zależny, to z Twierdzenia \ref{tw:gram-niez} mamy $\Gamma(v_1, \ldots, v_m) = 0$, więc obie nierówności zachodzą trywialnie (a dla niezerowych wektorów druga nierówność jest ostra). Załóżmy teraz, że układ jest liniowo niezależny, i niech $(w_1, \ldots, w_m)$ będzie wynikiem jego ortogonalizacji Grama--Schmidta. Wówczas $w_1 = v_1$, a dla $k \wlr 2$, oznaczając $W_{k-1} := \lin(v_1, \ldots, v_{k-1})$, mamy rozkład $v_k = \proj_{W_{k-1}}(v_k) + w_k$, gdzie $\proj_{W_{k-1}}(v_k) \in W_{k-1}$ oraz $w_k \perp \proj_{W_{k-1}}(v_k)$. Z formuły Pitagorasa wynika
     \begin{equation*}
-        \norm{v_k}^2 = \norm{P_{k-1}(v_k)}^2 + \norm{w_k}^2 \wlr \norm{w_k}^2,
+        \norm{v_k}^2 = \norm{\proj_{W_{k-1}}(v_k)}^2 + \norm{w_k}^2 \wlr \norm{w_k}^2,
     \end{equation*}
-    przy czym równość zachodzi wtedy i tylko wtedy, gdy $P_{k-1}(v_k) = 0$, czyli $v_k \perp \lin(v_1, \ldots, v_{k-1})$. Mnożąc te nierówności dla $k = 1, \ldots, m$ i korzystając z Twierdzenia \ref{tw:gram-gs}, dostajemy
+    przy czym równość zachodzi wtedy i tylko wtedy, gdy $\proj_{W_{k-1}}(v_k) = 0$, czyli $v_k \perp W_{k-1}$. Mnożąc te nierówności dla $k = 1, \ldots, m$ i korzystając z Twierdzenia \ref{tw:gram-gs}, dostajemy
     \begin{equation*}
         0 < \Gamma(v_1, \ldots, v_m) = \prod_{k=1}^m \norm{w_k}^2 \mlr \prod_{k=1}^m \norm{v_k}^2,
     \end{equation*}
-    z równością wtedy i tylko wtedy, gdy $v_k \perp \lin(v_1, \ldots, v_{k-1})$ dla każdego $k = 2, \ldots, m$, co jest równoważne ortogonalności układu $(v_1, \ldots, v_m)$.
+    z równością wtedy i tylko wtedy, gdy $v_k \perp W_{k-1}$ dla każdego $k = 2, \ldots, m$, co jest równoważne ortogonalności układu $(v_1, \ldots, v_m)$.
 \end{dow}
 
 Twierdzenie \ref{tw:gram-gs} prowadzi także do niezwykle praktycznego wzoru na odległość wektora od podprzestrzeni bez konieczności wyznaczania bazy ortogonalnej tej podprzestrzeni.
@@ -163,7 +163,7 @@ Twierdzenie \ref{tw:gram-gs} prowadzi także do niezwykle praktycznego wzoru na 
 \end{wn}
 
 \begin{dow}
-    Jeżeli $v \in W$, to $P(v) = v$, a układ $(v_1, \ldots, v_m, v)$ jest liniowo zależny, więc na mocy Twierdzenia \ref{tw:gram-niez} zachodzi $\Gamma(v_1, \ldots, v_m, v) = 0$ i obie strony wzoru są równe $0$. Załóżmy teraz, że $v \notin W$; wówczas układ $(v_1, \ldots, v_m, v)$ jest liniowo niezależny. Niech $(w_1, \ldots, w_m, w)$ będzie wynikiem ortogonalizacji Grama-Schmidta układu $(v_1, \ldots, v_m, v)$. Ze wzorów \eqref{eq:gs} oraz \eqref{eq:wzor-rzut} wynika bezpośrednio, że $w = v - P(v)$. Stosując Twierdzenie \ref{tw:gram-gs} dwukrotnie, otrzymujemy
+    Jeżeli $v \in W$, to $P(v) = v$, a układ $(v_1, \ldots, v_m, v)$ jest liniowo zależny, więc na mocy Twierdzenia \ref{tw:gram-niez} zachodzi $\Gamma(v_1, \ldots, v_m, v) = 0$ i obie strony wzoru są równe $0$. Załóżmy teraz, że $v \notin W$; wówczas układ $(v_1, \ldots, v_m, v)$ jest liniowo niezależny. Niech $(w_1, \ldots, w_m, w)$ będzie wynikiem ortogonalizacji Grama--Schmidta układu $(v_1, \ldots, v_m, v)$. Ze wzorów \eqref{eq:gs} oraz \eqref{eq:wzor-rzut} wynika bezpośrednio, że $w = v - P(v)$. Stosując Twierdzenie \ref{tw:gram-gs} dwukrotnie, otrzymujemy
     \begin{equation*}
         \Gamma(v_1, \ldots, v_m, v) = \norm{w_1}^2 \cdots \norm{w_m}^2 \cdot \norm{w}^2 = \Gamma(v_1, \ldots, v_m) \cdot \norm{v - P(v)}^2,
     \end{equation*}
@@ -280,6 +280,26 @@ Otrzymujemy stąd klasyczną interpretację geometryczną wyznacznika macierzy (
     \end{equation*}
 \end{wn}
 
+\begin{przyklad}[Ilustracja liczbowa dla baz z rozdziału 4]\label{przyk:vol-ilustracja}
+    Powróćmy do układów wektorów z rozdziału 4, aby zweryfikować uzyskane zależności:
+    \begin{enumerate}
+        \item Dla bazy $(v_1, v_2, v_3)$ w $\R^3$ z Przykładu \ref{przyk:r3} mieliśmy $\det[v_1, v_2, v_3] = 1$, a kwadraty norm wektorów ortogonalnych wyniosły $\norm{w_1}^2 = 3$, $\norm{w_2}^2 = \frac{2}{3}$ oraz $\norm{w_3}^2 = \frac{1}{2}$. Zgodnie z Twierdzeniem \ref{tw:gram-gs} oraz Wnioskiem \ref{wn:vol-det} zachodzi
+              \begin{equation*}
+                  \Gamma(v_1, v_2, v_3) = \prod_{k=1}^3 \norm{w_k}^2 = 3 \cdot \frac{2}{3} \cdot \frac{1}{2} = 1 = (\det[v_1, v_2, v_3])^2,
+              \end{equation*}
+              zatem objętość równoległościanu $R(v_1, v_2, v_3)$ wynosi $\vol(v_1, v_2, v_3) = 1$.
+        \item Dla układu $(v_1, v_2, v_3)$ w $\R^4$ z Przykładu \ref{przyk:r4} mieliśmy $\norm{w_1}^2 = 8$, $\norm{w_2}^2 = \frac{5}{2}$ oraz $\norm{w_3}^2 = \frac{3}{5}$, skąd na mocy Twierdzenia \ref{tw:gram-gs} otrzymujemy
+              \begin{equation*}
+                  \Gamma(v_1, v_2, v_3) = 8 \cdot \frac{5}{2} \cdot \frac{3}{5} = 12, \qquad \vol(v_1, v_2, v_3) = 2\sqrt{3}.
+              \end{equation*}
+              Uwzględniając wyznaczoną w Przykładzie \ref{przyk:r4} odległość wektora $v = [1, 1, 0, 0]^T$ od podprzestrzeni $W = \lin(v_1, v_2, v_3)$, równą $\dist(v, W) = \frac{2\sqrt{3}}{3}$, z Wniosku \ref{wn:odleglosc-gram} dostajemy
+              \begin{equation*}
+                  \Gamma(v_1, v_2, v_3, v) = \Gamma(v_1, v_2, v_3) \cdot \dist(v, W)^2 = 12 \cdot \frac{4}{3} = 16,
+              \end{equation*}
+              czyli $\vol(v_1, v_2, v_3, v) = 4$. Niezależne obliczenie wyznacznika macierzy $4 \times 4$ o kolumnach $v_1, v_2, v_3, v$ daje $\det[v_1, v_2, v_3, v] = -4$, co zgodnie z Wnioskiem \ref{wn:vol-det} stanowi bezpośrednią kontrolę poprawności wszystkich wcześniejszych rachunków: $\abs{\det[v_1, v_2, v_3, v]} = 4$.
+    \end{enumerate}
+\end{przyklad}
+
 Uogólnienie powyższej obserwacji na dowolne endomorfizmy liniowej przestrzeni euklidesowej opisuje następujące twierdzenie.
 
 \begin{tw}[Zmiana objętości przy endomorfizmie]\label{tw:vol-endo}
@@ -298,5 +318,5 @@ Uogólnienie powyższej obserwacji na dowolne endomorfizmy liniowej przestrzeni 
 \end{dow}
 
 \begin{uwaga}[Kryterium Sylvestera]\label{uw:sylvester}
-    Dodatniość wyznaczników Grama układów liniowo niezależnych leży również u podstaw \emph{kryterium Sylvestera}, charakteryzującego iloczyny skalarne na skończenie wymiarowej przestrzeni liniowej $V$ z bazą $(v_1, \ldots, v_n)$. Symetryczna funkcja dwuliniowa $\fun{f}{V \times V}{\R}$ o macierzy $A = [f(v_i, v_j)] \in M_n(\R)$ jest iloczynem skalarnym na $V$ wtedy i tylko wtedy, gdy wszystkie wiodące minory główne macierzy $A$ są dodatnie, tj. $\det A^{(k)} > 0$ dla $k = 1, \ldots, n$ (gdzie $A^{(k)}$ powstaje z $A$ przez pozostawienie pierwszych $k$ wierszy i kolumn). Konieczność tego warunku wynika wprost z Twierdzenia \ref{tw:gram-gs}, gdyż $A^{(k)} = G(v_1, \ldots, v_k)$; dowód dostateczności wykorzystuje indukcję po wymiarze oraz redukcję macierzy $A$ do postaci diagonalnej operacjami analogicznymi do procesu Grama-Schmidta.
+    Dodatniość wyznaczników Grama układów liniowo niezależnych leży również u podstaw \emph{kryterium Sylvestera}, charakteryzującego iloczyny skalarne na skończenie wymiarowej przestrzeni liniowej $V$ z bazą $(v_1, \ldots, v_n)$. Symetryczna funkcja dwuliniowa $\fun{f}{V \times V}{\R}$ o macierzy $A = [f(v_i, v_j)] \in M_n(\R)$ jest iloczynem skalarnym na $V$ wtedy i tylko wtedy, gdy wszystkie wiodące minory główne macierzy $A$ są dodatnie, tj. $\det A^{(k)} > 0$ dla $k = 1, \ldots, n$ (gdzie $A^{(k)}$ powstaje z $A$ przez pozostawienie pierwszych $k$ wierszy i kolumn). Konieczność tego warunku wynika wprost z Twierdzenia \ref{tw:gram-gs}, gdyż $A^{(k)} = G(v_1, \ldots, v_k)$; dowód dostateczności wykorzystuje indukcję po wymiarze oraz redukcję macierzy $A$ do postaci diagonalnej operacjami analogicznymi do procesu Grama--Schmidta.
 \end{uwaga}

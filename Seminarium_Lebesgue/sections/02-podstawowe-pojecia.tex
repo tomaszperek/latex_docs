@@ -1,42 +1,90 @@
 \section{Podstawowe pojęcia}
-Zanim przystąpimy do konstrukcji narzędzi mierzących skomplikowane zbiory, musimy precyzyjnie określić środowisko, w którym będziemy operować. Nie możemy oczekiwać, że każda dowolna rodzina podzbiorów zachowa się stabilnie przy operacjach sumowania czy dopełniania. W niniejszym rozdziale wprowadzamy zatem algebraiczny szkielet teorii — od pierścieni i ciał, przez kluczowe pojęcie $\sigma$-algebry, aż po topologię euklidesową przestrzeni $\Rn$, która wyznaczy geometryczny punkt odniesienia dla pojęcia objętości.
+Zanim przystąpimy do konstrukcji narzędzi mierzących skomplikowane zbiory, musimy precyzyjnie określić środowisko, w którym będziemy operować. Nie możemy oczekiwać, że każda dowolna rodzina podzbiorów zachowa się stabilnie przy operacjach sumowania czy dopełniania. W niniejszym rozdziale wprowadzamy zatem algebraiczny szkielet teorii --- od pierścieni, algebr, $\sigma$-algebr i ogólnego pojęcia miary, aż po topologię euklidesową przestrzeni $\Rn$, która wyznaczy geometryczny punkt odniesienia dla pojęcia objętości \cite{Plebanek}.
 
-\subsection{Struktury rodzin zbiorów}
+\subsection{Struktury rodzin zbiorów i pojęcie miary}
 W poniższych definicjach niech $X$ będzie ustalonym niepustym zbiorem.
 \begin{defi}[Pierścień zbiorów]
     \textbf{Pierścieniem podzbiorów} przestrzeni $X$ nazywamy rodzinę $\mathcal{R} \subs \mathcal{P}(X)$, zawierającą $\emptyset$, zamkniętą na skończone sumy i różnice zbiorów, tj. spełniającą warunki:
     \begin{enumerate}
-        \item $\emptyset \in \mathcal{R}$
-        \item $\forall_{A, B \in \mathcal{R}} A \cup B \in \mathcal{R}$
-        \item $\forall_{A, B \in \mathcal{R}} A \setminus B \in \mathcal{R}$
+        \item $\emptyset \in \mathcal{R}$,
+        \item $\forall_{A, B \in \mathcal{R}}\; A \cup B \in \mathcal{R}$,
+        \item $\forall_{A, B \in \mathcal{R}}\; A \setminus B \in \mathcal{R}$.
     \end{enumerate}
 \end{defi}
 
 \begin{defi}[Algebra (ciało) zbiorów]
-    \textbf{Algebrą (bądź ciałem)} podzbiorów przestrzeni $X$  nazywamy pierścień $\mathcal{F}$ podzbiorów $X$, zawierający całą przestrzeń $X$. Równoważnie, algebrę podzbiorów przestrzeni $X$ możemy zdefiniować jako rodzinę $\mathcal{F}$ podzbiorów przestrzeni $X$ spełniającą następujące warunki:
+    \textbf{Algebrą (bądź ciałem)} podzbiorów przestrzeni $X$ nazywamy pierścień $\mathcal{F}$ podzbiorów $X$, zawierający całą przestrzeń $X$. Równoważnie, algebrę podzbiorów przestrzeni $X$ możemy zdefiniować jako rodzinę $\mathcal{F} \subs \mathcal{P}(X)$ spełniającą następujące warunki:
     \begin{enumerate}
-        \item $\emptyset \in \mathcal{F}$
-        \item $\forall_{A,B \in \mathcal{F}} A \cup B \in \mathcal{F}$
-        \item $\forall_{A \in \mathcal{F}} X \setminus A \in \mathcal{F}$
+        \item $\emptyset \in \mathcal{F}$,
+        \item $\forall_{A,B \in \mathcal{F}}\; A \cup B \in \mathcal{F}$,
+        \item $\forall_{A \in \mathcal{F}}\; X \setminus A \in \mathcal{F}$.
     \end{enumerate}
 \end{defi}
 
 \begin{defi}[$\sigma$-algebra ($\sigma$-ciało)]
-    \textbf{$\sigma$-ciałem (lub przeliczalnie addytywnym ciałem)} podzbiorów przestrzeni $X$ nazywamy rodzinę $\mathcal{M}$ podzbiorów $X$ spełniającą następujące warunki:
+    \textbf{$\sigma$-algebrą (lub $\sigma$-ciałem)} podzbiorów przestrzeni $X$ nazywamy rodzinę $\mathcal{M} \subs \mathcal{P}(X)$ spełniającą następujące warunki:
     \begin{enumerate}
-        \item $\emptyset \in \mathcal{M}$
-        \item $\forall_{A \in \mathcal{M}} X \setminus A \in \mathcal{M}$
-        \item $\forall_{A_1, A_2, \ldots \in \mathcal{M}} \bigcup_{n = 1}^\infty A_n \in \mathcal{M}$
+        \item $\emptyset \in \mathcal{M}$,
+        \item $\forall_{A \in \mathcal{M}}\; X \setminus A \in \mathcal{M}$,
+        \item $\forall_{A_1, A_2, \ldots \in \mathcal{M}}\; \bigcup_{n = 1}^\infty A_n \in \mathcal{M}$.
     \end{enumerate}
     Parę $(X, \mathcal{M})$ nazywamy \textbf{przestrzenią mierzalną}, a zbiory należące do rodziny $\mathcal{M}$ zbiorami $\mathcal{M}$-mierzalnymi (lub mierzalnymi).
-    $\sigma$-algebra podzbiorów przestrzeni $X$ jest więc algebrą w której ,,warunek sumy'' rozszerzono na sumę przeliczalnej rodziny zbiorów. W oczywisty sposób każda $\sigma$-algebra jest algebrą, choć odwrotne twierdzenie nie zawsze jest prawdziwe.
+    $\sigma$-algebra podzbiorów przestrzeni $X$ jest więc algebrą, w której ,,warunek sumy'' rozszerzono na sumę przeliczalnej rodziny zbiorów. W oczywisty sposób każda $\sigma$-algebra jest algebrą, choć odwrotne twierdzenie nie zawsze jest prawdziwe.
 \end{defi}
 
 \begin{defi}[$\sigma$-algebra generowana]
-    $\sigma$-algebrą generowaną przez rodzinę zbiorów $\mathcal{F}$ nazywamy najmniejszą $\sigma$-algebrę zawierającą tę rodzinę i oznaczamy $\sigma(\mathcal{F})$.
+    $\sigma$-algebrą generowaną przez rodzinę zbiorów $\mathcal{F} \subs \mathcal{P}(X)$ nazywamy najmniejszą $\sigma$-algebrę zawierającą tę rodzinę (tj. przekrój wszystkich $\sigma$-algebr podzbiorów $X$ zawierających $\mathcal{F}$) i oznaczamy przez $\sigma(\mathcal{F})$.
 \end{defi}
 
-\subsection{Elementarna geometria i topologia w $\Rn$}
+\begin{defi}[$\pi$-układ]\label{def:pi_uklad}
+    Rodzinę podzbiorów $\mathcal{K} \subs \mathcal{P}(X)$ nazywamy \textbf{$\pi$-układem}, jeżeli jest ona zamknięta na skończone przekroje, tj. spełnia warunek:
+    \begin{equation*}
+        \forall_{A, B \in \mathcal{K}}\; A \cap B \in \mathcal{K}.
+    \end{equation*}
+    Pojęcie to odgrywa kluczową rolę w badaniu jednoznaczności miar: jeżeli dwie miary $\mu, \nu$ na $\sigma$-algebrze $\sigma(\mathcal{K})$ zgadzają się na $\pi$-układzie $\mathcal{K}$ oraz istnieje ciąg zbiorów $\{E_m\}_{m=1}^\infty \subs \mathcal{K}$ pokrywający $X$ taki, że $\mu(E_m) = \nu(E_m) < +\infty$ dla każdego $m \in \N$, to $\mu = \nu$ na całej $\sigma$-algebrze $\sigma(\mathcal{K})$ (twierdzenie o jednoznaczności miary na $\pi$-układach, wynikające z lematu Dynkina o $\pi$- i $\lambda$-układach, zob.\ \cite{Plebanek}).
+\end{defi}
+
+\begin{defi}[Miara, zupełność i $\sigma$-skończoność]\label{def:miara}
+    Niech $(X, \mathcal{M})$ będzie przestrzenią mierzalną. Funkcję $\mu \colon \mathcal{M} \to [0, +\infty]$ nazywamy \textbf{miarą} na $\mathcal{M}$, jeżeli:
+    \begin{enumerate}
+        \item $\mu(\emptyset) = 0$,
+        \item dla każdego ciągu parami rozłącznych zbiorów $\{A_j\}_{j=1}^\infty \subs \mathcal{M}$ zachodzi warunek \textbf{przeliczalnej addytywności} ($\sigma$-addytywności):
+              \begin{equation*}
+                  \mu\left(\bigcup_{j=1}^\infty A_j\right) = \sum_{j=1}^\infty \mu(A_j).
+              \end{equation*}
+    \end{enumerate}
+    Trójkę $(X, \mathcal{M}, \mu)$ nazywamy \textbf{przestrzenią z miarą}. Mówimy ponadto, że:
+    \begin{itemize}
+        \item miara $\mu$ (oraz przestrzeń $(X, \mathcal{M}, \mu)$) jest \textbf{zupełna}, jeżeli dla każdego zbioru $Z \in \mathcal{M}$ spełniającego $\mu(Z) = 0$ każdy jego podzbiór $E \subs Z$ należy do $\mathcal{M}$ (a wówczas $\mu(E) = 0$);
+        \item miara $\mu$ jest \textbf{$\sigma$-skończona}, jeżeli istnieje ciąg zbiorów $\{X_k\}_{k=1}^\infty \subs \mathcal{M}$ taki, że $X = \bigcup_{k=1}^\infty X_k$ oraz $\mu(X_k) < +\infty$ dla każdego $k \in \N$.
+    \end{itemize}
+\end{defi}
+
+\begin{fakt}[Podstawowe własności miary]\label{fakt:wlasnosci_miary}
+    W dowolnej przestrzeni z miarą $(X, \mathcal{M}, \mu)$ zachodzą następujące własności:
+    \begin{enumerate}
+        \item \textbf{Monotoniczność:} jeżeli $A, B \in \mathcal{M}$ oraz $A \subs B$, to $\mu(A) \mlr \mu(B)$; jeśli ponadto $\mu(A) < +\infty$, to $\mu(B \setminus A) = \mu(B) - \mu(A)$.
+        \item \textbf{Przeliczalna podaddytywność:} dla dowolnego ciągu zbiorów $\{A_j\}_{j=1}^\infty \subs \mathcal{M}$ zachodzi
+              \begin{equation*}
+                  \mu\left(\bigcup_{j=1}^\infty A_j\right) \mlr \sum_{j=1}^\infty \mu(A_j).
+              \end{equation*}
+        \item \textbf{Ciągłość miary z dołu:} jeżeli ciąg $\{A_k\}_{k=1}^\infty \subs \mathcal{M}$ jest wstępujący ($A_1 \subs A_2 \subs \cdots$, co zapisujemy $A_k \uparrow A$, gdzie $A := \bigcup_{k=1}^\infty A_k$), to
+              \begin{equation*}
+                  \mu\left(\bigcup_{k=1}^\infty A_k\right) = \lim_{k \to \infty} \mu(A_k).
+              \end{equation*}
+    \end{enumerate}
+\end{fakt}
+
+\begin{dow}
+    (1) Ponieważ $B = A \cup (B \setminus A)$ jest sumą rozłączną, z addytywności mamy $\mu(B) = \mu(A) + \mu(B \setminus A) \wlr \mu(A)$; przy $\mu(A) < +\infty$ możemy odjąć $\mu(A)$ obustronnie.
+    (2) Rozłączając zbiory poprzez $B_1 := A_1$ oraz $B_j := A_j \setminus \bigcup_{i=1}^{j-1} A_i$ dla $j \wlr 2$, mamy $\bigcup_j A_j = \bigcup_j B_j$ oraz $B_j \subs A_j$, więc z $\sigma$-addytywności i (1) dostajemy $\mu(\bigcup_j A_j) = \sum_j \mu(B_j) \mlr \sum_j \mu(A_j)$.
+    (3) Przyjmując $A_0 := \emptyset$, przedstawiamy $A = \bigcup_{k=1}^\infty A_k$ jako sumę parami rozłącznych zbiorów $D_k := A_k \setminus A_{k-1} \in \mathcal{M}$. Ponieważ $\bigcup_{j=1}^m D_j = A_m$, z $\sigma$-addytywności otrzymujemy
+    \begin{equation*}
+        \mu(A) = \sum_{j=1}^\infty \mu(D_j) = \lim_{m \to \infty} \sum_{j=1}^m \mu(D_j) = \lim_{m \to \infty} \mu(A_m). \qedhere
+    \end{equation*}
+\end{dow}
+
+\subsection{Elementarna geometria i topologia w \texorpdfstring{$\Rn$}{Rn}}
 
 W całej pracy przestrzeń $\Rn$ ($n \in \N$, $n \wlr 1$) traktujemy jako $n$-wymiarową przestrzeń liniową nad ciałem liczb rzeczywistych $\R$. Punkty przestrzeni oznaczamy przez $x = (x_1, \ldots, x_n)$, $y = (y_1, \ldots, y_n) \in \Rn$.
 
@@ -57,7 +105,7 @@ W całej pracy przestrzeń $\Rn$ ($n \in \N$, $n \wlr 1$) traktujemy jako $n$-wy
         \item Zbiór $F \subseteq  \Rn$ nazywamy \textbf{zbiorem domkniętym}, jeżeli jego dopełnienie $F^c = \Rn \setminus F$ jest zbiorem otwartym ($F^c \in \mathrm{top}(\Rn)$).
               Rodzinę wszystkich zbiorów domkniętych oznaczamy przez $\mathrm{cotop}(\Rn)$.
 
-        \item Zbiór $K \subseteq  \Rn$ nazywamy \textbf{zbiorem zwartym}, jeżeli z każdego jego pokrycia zbiorami otwartymi można wybrać podpokrycie skończone. Na mocy twierdzenia Heinego-Borela zbiór $K \subseteq  \Rn$ jest zwarty wtedy i tylko wtedy, gdy jest domknięty i ograniczony w metryce euklidesowej.
+        \item Zbiór $K \subseteq \Rn$ nazywamy \textbf{zbiorem zwartym}, jeżeli z każdego jego pokrycia zbiorami otwartymi można wybrać podpokrycie skończone. Na mocy twierdzenia Heinego--Borela zbiór $K \subseteq \Rn$ jest zwarty wtedy i tylko wtedy, gdy jest domknięty i ograniczony w metryce euklidesowej.
 
         \item Dla dowolnego niepustego zbioru $A \subseteq \Rn$ liczbę
               \begin{equation*}
@@ -124,8 +172,14 @@ W całej pracy przestrzeń $\Rn$ ($n \in \N$, $n \wlr 1$) traktujemy jako $n$-wy
 \end{defi}
 \begin{wn} W przestrzeni euklidesowej $\Rn$ (i ogólniej w dowolnej przestrzeni metrycznej):
     \begin{enumerate}
-        \item Każdy zbiór domknięty jest typu $G_\delta$, tj. $\mathrm{cotop}(\Rn) \subseteq  G_\delta$.
-        \item Każdy zbiór otwarty jest typu $F_\sigma$, tj. $\mathrm{top}(\Rn) \subseteq  F_\sigma$.
-        \item Wszystkie zbiory klas $G_\delta$ oraz $F_\sigma$ są zbiorami borelowskimi ($G_\delta \subseteq  \BorelRn$ oraz $F_\sigma \subseteq  \BorelRn$).
+        \item Każdy zbiór domknięty jest typu $G_\delta$, tj. $\mathrm{cotop}(\Rn) \subseteq G_\delta$.
+        \item Każdy zbiór otwarty jest typu $F_\sigma$, tj. $\mathrm{top}(\Rn) \subseteq F_\sigma$.
+        \item Wszystkie zbiory klas $G_\delta$ oraz $F_\sigma$ są zbiorami borelowskimi ($G_\delta \subseteq \BorelRn$ oraz $F_\sigma \subseteq \BorelRn$).
     \end{enumerate}
 \end{wn}
+
+\begin{dow}
+    (1) Dla dowolnego zbioru domkniętego $F \subseteq \Rn$ zbiory $U_k := \{x \in \Rn \colon \dist(x, F) < \frac{1}{k}\}$ ($k \in \N$) są otwarte (funkcja $x \mapsto \dist(x, F)$ jest ciągła), a z domkniętości $F$ wynika równość $F = \bigcap_{k=1}^\infty U_k$ (dla $F = \emptyset$ mamy $\dist(x, \emptyset) = +\infty$, więc $U_k = \emptyset$). Zatem $F \in G_\delta$.
+    (2) Jeśli $U \subseteq \Rn$ jest otwarty, to $U^c$ jest domknięty, więc na mocy (1) mamy $U^c = \bigcap_{k=1}^\infty U_k$ dla pewnych zbiorów otwartych $U_k$; przechodząc do dopełnień, dostajemy $U = \bigcup_{k=1}^\infty U_k^c \in F_\sigma$.
+    (3) Wynika bezpośrednio z zamkniętości $\sigma$-algebry $\BorelRn$ na przeliczalne przekroje zbiorów otwartych oraz przeliczalne sumy zbiorów domkniętych.
+\end{dow}

@@ -1,4 +1,4 @@
-\section{Własności miary Lebesgue'a w $\Rn$}
+\section{Własności miary Lebesgue'a w \texorpdfstring{$\Rn$}{Rn}}
 
 Konstrukcja zbioru Vitalego pokazała, gdzie leży nieprzekraczalna granica teorii: nie da się zmierzyć wszystkich podzbiorów $\Rn$ w sposób przeliczalnie addytywny i niezmienniczy na translacje. Wiemy już dokładnie, jak wygląda dziedzina miary Lebesgue'a $\Leb{\Rn}$. Pora zatem zapytać o cechy samej miary: na ile zdefiniowana funkcja $\lambda^n$ jest wyjątkowa? Czy istnieją inne miary spełniające te same postulaty geometryczne? W niniejszym rozdziale wykażemy twierdzenia o jednoznaczności miary Lebesgue'a, zbadamy jej zachowanie przy izometriach i przekształceniach liniowych oraz udowodnimy, że jest ona bezatomowa.
 
@@ -7,40 +7,40 @@ Konstrukcja zbioru Vitalego pokazała, gdzie leży nieprzekraczalna granica teor
 Podstawowym pytaniem teorii miary jest to, na ile aksjomaty objętości oraz postulaty geometryczne determinują miarę Lebesgue'a. Poniższe twierdzenia pokazują, że miara ta jest wyznaczona jednoznacznie zarówno przez objętość kostek, jak i przez niezmienniczość na translacje wraz z normalizacją na kostce jednostkowej.
 
 \begin{tw}[Jednoznaczność przez objętość kostek]\label{tw:jednoznacznosc_kostki}
-    Niech $\mu$ będzie miarą określoną na $\sigma$-algebrze $\Leb{\Rn}$ taką, że dla każdej kostki domkniętej $P \subset \Rn$ zachodzi:
-    \begin{equation}
+    Niech $\mu$ będzie miarą określoną na $\sigma$-algebrze $\Leb{\Rn}$ taką, że dla każdej kostki domkniętej $P \subseteq \Rn$ zachodzi:
+    \begin{equation*}
         \mu(P) = V^n(P).
-    \end{equation}
+    \end{equation*}
     Wówczas $\mu = \lambda^n$ na całej $\sigma$-algebrze $\Leb{\Rn}$.
 \end{tw}
 
 \begin{dow}
-    Niech $A \in \Leb{\Rn}$ oraz niech $\{P_j\}_{j=1}^\infty$ będzie dowolnym ciągiem kostek domkniętych pokrywającym $A$, tj. $A \subset \bigcup_{j=1}^\infty P_j$. Z przeliczalnej podaddytywności miary $\mu$:
+    Niech $A \in \Leb{\Rn}$ oraz niech $\{P_j\}_{j=1}^\infty$ będzie dowolnym ciągiem kostek domkniętych pokrywającym $A$, tj. $A \subseteq \bigcup_{j=1}^\infty P_j$. Z przeliczalnej podaddytywności miary $\mu$:
     \begin{equation*}
-        \mu(A) \le \mu\left(\bigcup_{j=1}^\infty P_j\right) \le \sum_{j=1}^\infty \mu(P_j) = \sum_{j=1}^\infty V^n(P_j).
+        \mu(A) \mlr \mu\left(\bigcup_{j=1}^\infty P_j\right) \mlr \sum_{j=1}^\infty \mu(P_j) = \sum_{j=1}^\infty V^n(P_j).
     \end{equation*}
     Przechodząc do infimum po wszystkich przeliczalnych pokryciach kostkami domkniętymi, otrzymujemy bezpośrednio:
     \begin{equation*}
-        \mu(A) \le \lambda^{*n}(A) = \lambda^n(A).
+        \mu(A) \mlr \lambda^{*n}(A) = \lambda^n(A).
     \end{equation*}
 
-    Aby dowieść nierówności przeciwnej, załóżmy najpierw, że zbiór $A \in \Leb{\Rn}$ jest ograniczony. Wówczas istnieje duża kostka domknięta $P \supset A$. Zbiór $P \setminus A$ jest mierzalny, więc z pierwszej części dowodu:
+    Aby dowieść nierówności przeciwnej, załóżmy najpierw, że zbiór $A \in \Leb{\Rn}$ jest ograniczony. Wówczas istnieje duża kostka domknięta $P \supseteq A$. Zbiór $P \setminus A$ jest mierzalny, więc z pierwszej części dowodu:
     \begin{equation*}
-        \mu(P \setminus A) \le \lambda^n(P \setminus A) < +\infty.
+        \mu(P \setminus A) \mlr \lambda^n(P \setminus A) < +\infty.
     \end{equation*}
     Korzystając ze skończonej addytywności miar na zbiorach o skończonej mierze:
     \begin{equation*}
-        \mu(P) - \mu(A) \le \lambda^n(P) - \lambda^n(A).
+        \mu(P) - \mu(A) \mlr \lambda^n(P) - \lambda^n(A).
     \end{equation*}
     Ponieważ z założenia $\mu(P) = V^n(P) = \lambda^n(P) < +\infty$, odejmując tę wartość obustronnie, uzyskujemy:
     \begin{equation*}
-        \lambda^n(A) \le \mu(A),
+        \lambda^n(A) \mlr \mu(A),
     \end{equation*}
     co daje $\mu(A) = \lambda^n(A)$ dla wszystkich zbiorów ograniczonych.
 
     Gdy $A$ jest zbiorem nieograniczonym, definiujemy ciąg warstw rozłącznych:
     \begin{equation*}
-        A_1 = A \cap [-1, 1]^n, \quad A_j = A \cap \left( [-j, j]^n \setminus [-(j-1), j-1]^n \right) \quad \text{dla } j \ge 2.
+        A_1 = A \cap [-1, 1]^n, \quad A_j = A \cap \left( [-j, j]^n \setminus [-(j-1), j-1]^n \right) \quad \text{dla } j \wlr 2.
     \end{equation*}
     Zbiory $A_j$ są ograniczone, mierzalne i parami rozłączne, a ponadto $A = \bigcup_{j=1}^\infty A_j$. Z przeliczalnej addytywności obu miar:
     \begin{equation*}
@@ -66,7 +66,7 @@ Podstawowym pytaniem teorii miary jest to, na ile aksjomaty objętości oraz pos
     \begin{equation*}
         1 = \mu(P_0) = \sum_{j=1}^{k^n} \mu(Q_k) = k^n \mu(Q_k) \implies \mu(Q_k) = \frac{1}{k^n} = \lambda^n(Q_k).
     \end{equation*}
-    Dowolną kostkę o krawędziach wymiernych $\prod_{i=1}^n [a_i, b_i)$ (gdzie $a_i = \frac{p_i}{k}, b_i = \frac{q_i}{k}$) można złożyć ze skończonej liczby rozłącznych kostek przystających do $Q_k$. Stąd $\mu(P) = \lambda^n(P)$ dla każdej kostki o wierzchołkach wymiernych. Ponieważ rodzina takich kostek (wraz ze zbiorem pustym) tworzy $\pi$-układ generujący $\sigma$-algebrę borelowską $\BorelRn$, a miary są $\sigma$-skończone (przykryte ciągiem $[-m, m)^n$), z twierdzenia o jednoznaczności rozszerzenia miary na $\pi$-układach (lemat Dynkina o klasie monotonicznej) wynika, że $\mu(B) = \lambda^n(B)$ dla każdego $B \in \BorelRn$.
+    Dowolną kostkę o wierzchołkach wymiernych $\prod_{i=1}^n [a_i, b_i)$ (gdzie $a_i = \frac{p_i}{k}, b_i = \frac{q_i}{k}$ dla wspólnego mianownika $k \wlr 1$) można złożyć ze skończonej liczby rozłącznych kostek przystających do $Q_k$. Stąd $\mu(P) = \lambda^n(P)$ dla każdej kostki o wierzchołkach wymiernych. Niech $\mathcal{K}$ oznacza rodzinę wszystkich takich kostek wraz ze zbiorem pustym. Przekrój dwóch kostek $\prod_{i=1}^n [a_i, b_i)$ i $\prod_{i=1}^n [a_i', b_i')$ o końcach wymiernych jest albo pusty, albo jest kostką $\prod_{i=1}^n [\max(a_i, a_i'), \min(b_i, b_i')) \in \mathcal{K}$, zatem $\mathcal{K}$ jest $\pi$-układem (Definicja~\ref{def:pi_uklad}) generującym $\sigma$-algebrę borelowską $\BorelRn$. Ponadto przestrzeń $\Rn$ jest pokryta ciągiem kostek $E_m = [-m, m)^n \in \mathcal{K}$ ($m \in \N$), z których każda jest sumą $(2m)^n$ rozłącznych translacji $P_0$, więc $\mu(E_m) = \lambda^n(E_m) = (2m)^n < +\infty$. Z twierdzenia o jednoznaczności miary na $\pi$-układach (por.\ Definicja~\ref{def:pi_uklad} oraz \cite{Plebanek}) wynika zatem, że $\mu(B) = \lambda^n(B)$ dla każdego $B \in \BorelRn$.
 \end{dow}
 
 
@@ -75,8 +75,127 @@ Podstawowym pytaniem teorii miary jest to, na ile aksjomaty objętości oraz pos
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{wlasnosci_miary_lebesguea.png}
-    \caption{Geometryczna interpretacja kluczowych własności miary Lebesgue'a w $\Rn$: translacji, skalowania, izometrii, przekształceń liniowych, $\sigma$-addytywności oraz twierdzenia Steinhausa.}
+    \begin{tikzpicture}[scale=0.96, every node/.style={font=\footnotesize}]
+        % ===== PANEL 1: Translacja =====
+        \begin{scope}[shift={(0, 5.2)}]
+            \node[align=center, anchor=south] at (1.9, 3.15) {\textbf{1. Translacja}\\[-1pt]{\scriptsize $\lambda^n(x_0 + A) = \lambda^n(A)$}};
+            \draw[gray!35] (0,0) rectangle (3.8,3.05);
+            \draw[gray!20, step=0.6] (0,0) grid (3.8,3.05);
+            \draw[-latex, gray!70] (0.25,0.25) -- (3.6,0.25);
+            \draw[-latex, gray!70] (0.25,0.25) -- (0.25,2.85);
+            % Zbiór A
+            \filldraw[fill=blue!28, draw=blue!70!black, thick, opacity=0.85]
+                plot[smooth cycle, tension=0.7] coordinates {(0.6,0.72) (1.28,0.58) (1.58,1.05) (1.22,1.52) (0.65,1.35)};
+            \node[blue!60!black] at (1.08,1.03) {$A$};
+            % Zbiór x_0 + A
+            \filldraw[fill=orange!35, draw=orange!80!black, thick, opacity=0.85]
+                plot[smooth cycle, tension=0.7] coordinates {(2.1,1.72) (2.78,1.58) (3.12,2.05) (2.72,2.52) (2.15,2.35)};
+            \node[orange!60!black, font=\scriptsize] at (2.63,2.05) {$x_0\!+\!A$};
+            % Wektor przesunięcia
+            \draw[-latex, very thick, black] (1.35,1.32) -- (2.18,1.88);
+            \node[above left] at (1.82,1.62) {$x_0$};
+        \end{scope}
+
+        % ===== PANEL 2: Skalowanie =====
+        \begin{scope}[shift={(5.3, 5.2)}]
+            \node[align=center, anchor=south] at (1.9, 3.15) {\textbf{2. Skalowanie ($s=2$)}\\[-1pt]{\scriptsize $\lambda^n(sA) = |s|^n\lambda^n(A)$}};
+            \draw[gray!35] (0,0) rectangle (3.8,3.05);
+            % Układ współrzędnych: (0,0) w (0.55, 0.45), 1 jednostka = 1.1 cm
+            \draw[-latex, gray!70] (0.35,0.45) -- (3.55,0.45);
+            \draw[-latex, gray!70] (0.55,0.25) -- (0.55,2.9);
+            % 2A = [0,2]^2
+            \filldraw[fill=orange!28, draw=orange!80!black, thick, dashed] (0.55,0.45) rectangle (2.75,2.65);
+            \draw[orange!60!black, thin, dotted] (1.65,0.45) -- (1.65,2.65);
+            \draw[orange!60!black, thin, dotted] (0.55,1.55) -- (2.75,1.55);
+            % A = [0,1]^2
+            \filldraw[fill=blue!30, draw=blue!70!black, thick] (0.55,0.45) rectangle (1.65,1.55);
+            \node[blue!60!black, align=center] at (1.1,1.0) {$A$\\[-2pt]{\scriptsize $\lambda^2=1$}};
+            \node[orange!65!black, align=center] at (2.2,2.1) {$2A$\\[-2pt]{\scriptsize $\lambda^2=4$}};
+            % Podziałki
+            \node[below, font=\scriptsize] at (0.55,0.42) {$0$};
+            \node[below, font=\scriptsize] at (1.65,0.42) {$1$};
+            \node[below, font=\scriptsize] at (2.75,0.42) {$2$};
+            \node[left, font=\scriptsize] at (0.52,1.55) {$1$};
+            \node[left, font=\scriptsize] at (0.52,2.65) {$2$};
+        \end{scope}
+
+        % ===== PANEL 3: Izometrie (obrót) =====
+        \begin{scope}[shift={(10.6, 5.2)}]
+            \node[align=center, anchor=south] at (1.9, 3.15) {\textbf{3. Izometrie (obrót)}\\[-1pt]{\scriptsize $\lambda^n(O(A)) = \lambda^n(A)$}};
+            \draw[gray!35] (0,0) rectangle (3.8,3.05);
+            % Osie przechodzące przez początek układu (1.9, 1.5)
+            \draw[-latex, gray!65] (0.2,1.5) -- (3.6,1.5);
+            \draw[-latex, gray!65] (1.9,0.2) -- (1.9,2.85);
+            % Elipsa A
+            \filldraw[fill=blue!28, draw=blue!70!black, thick, opacity=0.75] (1.9,1.5) ellipse (1.25 and 0.48);
+            % Elipsa O(A) obrócona o 45 stopni wokół (1.9, 1.5)
+            \begin{scope}[shift={(1.9,1.5)}, rotate=45]
+                \filldraw[fill=teal!32, draw=teal!75!black, thick, opacity=0.75] (0,0) ellipse (1.25 and 0.48);
+            \end{scope}
+            % Środek obrotu
+            \fill[black] (1.9,1.5) circle (1.4pt);
+            \node[below right, font=\scriptsize] at (1.92,1.48) {$0$};
+            % Łuk obrotu
+            \draw[-latex, thick, black] (1.9+1.0,1.5) arc[start angle=0, end angle=45, radius=1.0];
+            \node[right, font=\scriptsize] at (2.92,1.98) {$45^\circ$};
+            \node[blue!60!black] at (3.22,1.05) {$A$};
+            \node[teal!65!black] at (1.0,2.52) {$O(A)$};
+        \end{scope}
+
+        % ===== PANEL 4: Ścinanie (przekształcenia liniowe) =====
+        \begin{scope}[shift={(0, 0)}]
+            \node[align=center, anchor=south] at (1.9, 3.15) {\textbf{4. Ścinanie ($\det T = 1$)}\\[-1pt]{\scriptsize $\lambda^n(T(A)) = |\det T|\,\lambda^n(A)$}};
+            \draw[gray!35] (0,0) rectangle (3.8,3.05);
+            % Linie pomocnicze wysokości
+            \draw[gray!45, dashed] (0.45,0.65) -- (3.55,0.65);
+            \draw[gray!45, dashed] (0.45,2.05) -- (3.55,2.05);
+            % Kwadrat A
+            \filldraw[fill=blue!28, draw=blue!70!black, thick] (0.65,0.65) rectangle (1.65,2.05);
+            \node[blue!60!black, align=center] at (1.15,1.35) {$A$\\[-1pt]{\scriptsize $a\cdot h$}};
+            % Równoległobok T(A)
+            \filldraw[fill=orange!32, draw=orange!80!black, thick] (2.0,0.65) -- (3.0,0.65) -- (3.5,2.05) -- (2.5,2.05) -- cycle;
+            \node[orange!65!black, align=center] at (2.75,1.35) {$T(A)$\\[-1pt]{\scriptsize $a\cdot h$}};
+            % Oznaczenia a i h
+            \draw[latex-latex, thin, black] (0.42,0.65) -- (0.42,2.05) node[midway, left, font=\scriptsize] {$h$};
+            \draw[latex-latex, thin, black] (0.65,0.42) -- (1.65,0.42) node[midway, below, font=\scriptsize] {$a$};
+            \draw[latex-latex, thin, black] (2.0,0.42) -- (3.0,0.42) node[midway, below, font=\scriptsize] {$a$};
+        \end{scope}
+
+        % ===== PANEL 5: sigma-addytywność =====
+        \begin{scope}[shift={(5.3, 0)}]
+            \node[align=center, anchor=south] at (1.9, 3.15) {\textbf{5. $\sigma$-addytywność}\\[-1pt]{\scriptsize $\lambda^n\bigl(\bigcup_i A_i\bigr) = \sum_i \lambda^n(A_i)$}};
+            \draw[gray!35] (0,0) rectangle (3.8,3.05);
+            \filldraw[fill=blue!28, draw=blue!70!black, thick] (1.1,2.1) circle (0.62);
+            \node[blue!60!black] at (1.1,2.1) {$A_1$};
+            \filldraw[fill=orange!32, draw=orange!80!black, thick] (2.55,2.25) circle (0.48);
+            \node[orange!65!black] at (2.55,2.25) {$A_2$};
+            \filldraw[fill=teal!30, draw=teal!75!black, thick] (1.25,0.95) circle (0.4);
+            \node[teal!65!black] at (1.25,0.95) {$A_3$};
+            \filldraw[fill=purple!25, draw=purple!70!black, thick] (2.7,1.1) circle (0.55);
+            \node[purple!65!black] at (2.7,1.1) {$A_4$};
+            \node[font=\scriptsize, fill=white, draw=gray!50, rounded corners=2pt, inner sep=2pt] at (1.9,0.28) {$A_i \cap A_j = \emptyset$ dla $i \neq j$};
+        \end{scope}
+
+        % ===== PANEL 6: Twierdzenie Steinhausa =====
+        \begin{scope}[shift={(10.6, 0)}]
+            \node[align=center, anchor=south] at (1.9, 3.15) {\textbf{6. Twierdzenie Steinhausa}\\[-1pt]{\scriptsize $B(0,\delta) \subseteq A - A$ gdy $\lambda^n(A)>0$}};
+            \draw[gray!35] (0,0) rectangle (3.8,3.05);
+            % Osie z prawdziwym zerem w środku (1.9, 1.5)
+            \draw[-latex, gray!65] (0.2,1.5) -- (3.6,1.5);
+            \draw[-latex, gray!65] (1.9,0.2) -- (1.9,2.85);
+            % Zbiór A - A (symetryczny względem 0)
+            \filldraw[fill=gray!15, draw=gray!70!black, dashed, thick]
+                (0.55,0.58) -- (3.05,0.38) -- (3.25,2.42) -- (0.75,2.62) -- cycle;
+            % Kula B(0, delta)
+            \filldraw[fill=teal!32, draw=teal!75!black, thick, opacity=0.85] (1.9,1.5) circle (0.75);
+            \fill[black] (1.9,1.5) circle (1.4pt);
+            \node[below left, font=\scriptsize] at (1.88,1.48) {$0$};
+            \draw[-latex, thick, black] (1.9,1.5) -- (1.9+0.53, 1.5+0.53) node[midway, above left, font=\scriptsize] {$\delta$};
+            \node[gray!40!black, font=\scriptsize] at (1.25,2.78) {$A - A$};
+            \node[teal!60!black, font=\scriptsize] at (2.48,0.65) {$B(0,\delta)$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Geometryczna interpretacja kluczowych własności miary Lebesgue'a w $\Rn$: translacji, skalowania, izometrii, ścinania (przekształceń liniowych), $\sigma$-addytywności oraz twierdzenia Steinhausa.}
     \label{fig:wlasnosci_miary}
 \end{figure}
 
@@ -88,15 +207,33 @@ Podstawowym pytaniem teorii miary jest to, na ile aksjomaty objętości oraz pos
     \end{enumerate}
 \end{tw}
 
+\begin{dow}
+    (1) Dla dowolnego zbioru testowego $T \subseteq \Rn$ mamy $T \cap (x_0 + A) = x_0 + ((T - x_0) \cap A)$ oraz $T \setminus (x_0 + A) = x_0 + ((T - x_0) \setminus A)$. Korzystając z niezmienniczości miary zewnętrznej na translacje (Twierdzenie~\ref{tw:wlasnosci_zewn}(4)) oraz warunku Carathéodory'ego dla $A$, otrzymujemy
+    \begin{align*}
+        \lambda^{*n}(T \cap (x_0 + A)) + \lambda^{*n}(T \setminus (x_0 + A))
+        &= \lambda^{*n}((T - x_0) \cap A) + \lambda^{*n}((T - x_0) \setminus A) \\
+        &= \lambda^{*n}(T - x_0) = \lambda^{*n}(T),
+    \end{align*}
+    zatem $x_0 + A \in \Leb{\Rn}$, a równość $\lambda^n(x_0 + A) = \lambda^n(A)$ wynika bezpośrednio z Twierdzenia~\ref{tw:wlasnosci_zewn}(4).
+
+    (2) Dla $s = 0$ zbiór $0 \cdot A$ jest pusty lub równy $\{0\}$, a więc jest mierzalny o mierze $0 = 0 \cdot \lambda^n(A)$ (przy konwencji $0 \cdot \infty = 0$). Dla $s \neq 0$ analogicznie z jednorodności miary zewnętrznej (Twierdzenie~\ref{tw:wlasnosci_zewn}(5)) dla dowolnego $T \subseteq \Rn$ dostajemy
+    \begin{align*}
+        \lambda^{*n}(T \cap sA) + \lambda^{*n}(T \setminus sA)
+        &= |s|^n\bigl(\lambda^{*n}(s^{-1}T \cap A) + \lambda^{*n}(s^{-1}T \setminus A)\bigr) \\
+        &= |s|^n \lambda^{*n}(s^{-1}T) = \lambda^{*n}(T),
+    \end{align*}
+    co dowodzi $sA \in \Leb{\Rn}$ oraz $\lambda^n(sA) = |s|^n \lambda^n(A)$.
+\end{dow}
+
 \begin{tw}[Przekształcenia liniowe]\label{tw:transformacja_liniowa}
-    Niech $T \colon \Rn \to \Rn$ będzie operatorem liniowym reprezentowanym przez macierz $M \in M_{n \times n}(\R)$. Jeżeli $A \in \Leb{\Rn}$, to $T(A) \in \Leb{\Rn}$ oraz:
-    \begin{equation}
+    Niech $T \colon \Rn \to \Rn$ będzie przekształceniem liniowym. Jeżeli $A \in \Leb{\Rn}$, to $T(A) \in \Leb{\Rn}$ oraz:
+    \begin{equation*}
         \lambda^n(T(A)) = |\det T| \cdot \lambda^n(A).
-    \end{equation}
+    \end{equation*}
 \end{tw}
 
 \begin{uwaga}[Intuicja geometryczna dla $n=2$]
-    Pełny dowód pomijamy; wyjaśnimy jedynie, skąd bierze się czynnik $|\det T|$ (por.\ Rysunek~\ref{fig:wlasnosci_miary}). Każdą odwracalną macierz $2\times 2$ można zapisać jako złożenie trzech typów prostych przekształceń:
+    Pełny dowód pomijamy (można go znaleźć np.\ w~\cite{Czyz}); wyjaśnimy jedynie, skąd bierze się czynnik $|\det T|$ (por.\ Rysunek~\ref{fig:wlasnosci_miary}). Każdą odwracalną macierz $2\times 2$ można zapisać jako złożenie trzech typów prostych przekształceń:
     \begin{enumerate}
         \item[(a)] \textbf{skalowania osi} $(x,y)\mapsto(ax,by)$: kwadrat jednostkowy przechodzi na prostokąt o bokach $|a|$ i $|b|$, więc pole mnoży się przez $|ab| = |\det T|$ (panel~2 rysunku);
         \item[(b)] \textbf{obrotu} (lub symetrii): figura jest przenoszona sztywno, pole się nie zmienia, a $|\det T| = 1$ (panel~3);
@@ -107,28 +244,28 @@ Podstawowym pytaniem teorii miary jest to, na ile aksjomaty objętości oraz pos
 
 \begin{wn}[Niezmienniczość względem izometrii]
     Każda izometria przestrzeni euklidesowej $\Phi \colon \Rn \to \Rn$ ma postać $\Phi(x) = Ox + x_0$, gdzie $O \in \mathrm{O}(n)$ jest macierzą ortogonalną ($O^T O = I$), a $x_0 \in \Rn$. Ponieważ $\det O = \pm 1$, dla każdego zbioru $A \in \Leb{\Rn}$ zachodzi:
-    \begin{equation}
+    \begin{equation*}
         \lambda^n(\Phi(A)) = |\det O| \cdot \lambda^n(A) = \lambda^n(A).
-    \end{equation}
+    \end{equation*}
     W szczególności miara Lebesgue'a jest niezmiennicza na obroty wokół środka układu współrzędnych oraz symetrie zwierciadlane.
 \end{wn}
 
 \subsection{Własności strukturalne: bezatomowość i własność Darboux}
 
 \begin{defi}[Atom miary]
-    Niech $(X, \mathcal{M}, \mu)$ będzie przestrzenią z miarą. Zbiór $A \in \mathcal{M}$ o mierze $\mu(A) > 0$ nazywamy \textbf{atomem miary} $\mu$, jeżeli dla każdego podzbioru mierzalnego $B \in \mathcal{M}, B \subset A$ zachodzi:
-    \begin{equation}
+    Niech $(X, \mathcal{M}, \mu)$ będzie przestrzenią z miarą. Zbiór $A \in \mathcal{M}$ o mierze $\mu(A) > 0$ nazywamy \textbf{atomem miary} $\mu$, jeżeli dla każdego podzbioru mierzalnego $B \in \mathcal{M}$, $B \subseteq A$, zachodzi:
+    \begin{equation*}
         \mu(B) = 0 \quad \text{albo} \quad \mu(B) = \mu(A).
-    \end{equation}
+    \end{equation*}
     Miarę $\mu$ nazywamy \textbf{bezatomową}, jeżeli nie posiada ona żadnych atomów.
 \end{defi}
 
-\begin{tw}[Bezatomowość miary Lebesgue'a]
+\begin{tw}[Bezatomowość miary Lebesgue'a]\label{tw:bezatomowosc}
     Miara Lebesgue'a $\lambda^n$ w $\Rn$ jest miarą bezatomową.
 \end{tw}
 
 \begin{dow}
-    Niech $A \in \Leb{\Rn}$ spełnia $\lambda^n(A) > 0$. Ponieważ $A = \bigcup_{m=1}^\infty \left(A \cap [-m, m]^n\right)$, z ciągłości miary z dołu istnieje $m \in \N$ takie, że zbiór $A_m := A \cap [-m, m]^n$ ma miarę $0 < \lambda^n(A_m) \mlr (2m)^n < +\infty$. Rozważmy półprzestrzenie $H_t = \{x \in \Rn \colon x_1 \mlr t\}$ dla $t \in \R$ i zdefiniujmy funkcję:
+    Niech $A \in \Leb{\Rn}$ spełnia $\lambda^n(A) > 0$. Ponieważ $A = \bigcup_{m=1}^\infty \left(A \cap [-m, m]^n\right)$, z ciągłości miary z dołu (Fakt~\ref{fakt:wlasnosci_miary}(3)) istnieje $m \in \N$ takie, że zbiór $A_m := A \cap [-m, m]^n$ ma miarę $0 < \lambda^n(A_m) \mlr (2m)^n < +\infty$. Rozważmy półprzestrzenie $H_t = \{x \in \Rn \colon x_1 \mlr t\}$ dla $t \in \R$ i zdefiniujmy funkcję:
     \begin{equation*}
         f(t) := \lambda^n(A_m \cap H_t).
     \end{equation*}
@@ -141,16 +278,20 @@ Podstawowym pytaniem teorii miary jest to, na ile aksjomaty objętości oraz pos
     \begin{equation*}
         f(t_0) = \lambda^n(A_m \cap H_{t_0}) = \frac{1}{2} \lambda^n(A_m).
     \end{equation*}
-    Kładąc $B = A_m \cap H_{t_0} \subset A$, otrzymujemy podzbiór mierzalny o mierze $0 < \lambda^n(B) = \frac{1}{2}\lambda^n(A_m) < \lambda^n(A_m) \mlr \lambda^n(A)$. Zbiór $A$ nie jest więc atomem, co dowodzi bezatomowości miary $\lambda^n$.
+    Kładąc $B = A_m \cap H_{t_0} \subseteq A$, otrzymujemy podzbiór mierzalny o mierze $0 < \lambda^n(B) = \frac{1}{2}\lambda^n(A_m) < \lambda^n(A_m) \mlr \lambda^n(A)$. Zbiór $A$ nie jest więc atomem, co dowodzi bezatomowości miary $\lambda^n$.
 \end{dow}
 
 \begin{wn}[Własność Darboux dla miary Lebesgue'a]
-    Dla każdego zbioru mierzalnego $A \in \Leb{\Rn}$ oraz dowolnej liczby rzeczywistej $c$ spełniającej $0 \le c \le \lambda^n(A)$ istnieje zbiór mierzalny $B \subset A$ taki, że:
-    \begin{equation}
+    Dla każdego zbioru mierzalnego $A \in \Leb{\Rn}$ oraz dowolnej liczby rzeczywistej $c$ spełniającej $0 \mlr c \mlr \lambda^n(A)$ istnieje zbiór mierzalny $B \subseteq A$ taki, że:
+    \begin{equation*}
         \lambda^n(B) = c.
-    \end{equation}
+    \end{equation*}
 \end{wn}
 
+\begin{dow}
+    Dla $c = 0$ wystarczy przyjąć $B = \emptyset$, a dla $c = \lambda^n(A) < +\infty$ --- zbiór $B = A$. Załóżmy więc, że $0 < c < \lambda^n(A)$ (również w przypadku $\lambda^n(A) = +\infty$). Ponieważ $A \cap [-m, m]^n \uparrow A$, z ciągłości miary z dołu (Fakt~\ref{fakt:wlasnosci_miary}(3)) istnieje $m \in \N$ takie, że zbiór $A_m := A \cap [-m, m]^n$ spełnia $c \mlr \lambda^n(A_m) < +\infty$. Stosując własność Darboux do ciągłej funkcji $f(t) = \lambda^n(A_m \cap H_t)$ z dowodu Twierdzenia~\ref{tw:bezatomowosc} (przyjmującej wartości od $0$ do $\lambda^n(A_m) \wlr c$), dostajemy punkt $t_0 \in \R$ taki, że zbiór mierzalny $B := A_m \cap H_{t_0} \subseteq A$ spełnia $\lambda^n(B) = f(t_0) = c$.
+\end{dow}
+
 \begin{uwaga}[Twierdzenie Steinhausa]
-    Dla zbioru $A \subset \Rn$ jego \textbf{zbiorem różnic} nazywamy zbiór $A - A := \{x - y \colon x, y \in A\}$. H.~Steinhaus udowodnił w 1920 roku, że jeżeli $A \in \Leb{\Rn}$ oraz $\lambda^n(A) > 0$, to zbiór $A - A$ zawiera pewną kulę otwartą $B(0, \delta)$, $\delta > 0$. Z twierdzenia tego wynika alternatywny dowód niemierzalności zbioru Vitalego $V$ z Twierdzenia~\ref{tw:vitali}: gdyby $V$ był mierzalny, miałby dodatnią miarę, tymczasem $(V - V) \cap \Q = \{0\}$, więc $V - V$ nie zawiera żadnego przedziału.
+    Dla zbioru $A \subseteq \Rn$ jego \textbf{zbiorem różnic} nazywamy zbiór $A - A := \{x - y \colon x, y \in A\}$. H.~Steinhaus udowodnił w 1920 roku, że jeżeli $A \in \Leb{\Rn}$ oraz $\lambda^n(A) > 0$, to zbiór $A - A$ zawiera pewną kulę otwartą $B(0, \delta)$ dla pewnego $\delta > 0$ \cite{Plebanek}. Z twierdzenia tego wynika alternatywny dowód niemierzalności zbioru Vitalego $V$ z Twierdzenia~\ref{tw:vitali}: gdyby $V$ był mierzalny, musiałby mieć dodatnią miarę (ponieważ $[0, 1] \subseteq \bigcup_{k=1}^\infty (V + r_k)$), tymczasem $(V - V) \cap \Q = \{0\}$, więc $V - V$ nie zawiera żadnego niepustego przedziału otwartego (gdyż każdy taki przedział zawiera niezerowe liczby wymierne).
 \end{uwaga}

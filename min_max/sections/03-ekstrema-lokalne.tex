@@ -59,7 +59,7 @@ Aby rozstrzygnąć, czy w punkcie podejrzanym rzeczywiście istnieje ekstremum l
 \end{tw}
 
 \begin{dow}
-    W przypadku (1) funkcja $f$ jest ciągła na $[x_0 - \frac{\delta}{2}, x_0]$ i $f' > 0$ na $(x_0 - \frac{\delta}{2}, x_0)$, więc na mocy Wniosku \ref{wn:monot-dost} jest ściśle rosnąca na $(x_0 - \delta, x_0]$. Zatem $f(x) < f(x_0)$ dla każdego $x \in (x_0 - \delta, x_0)$. Analogicznie, ponieważ $f$ jest ciągła na $[x_0, x_0 + \delta)$ i $f' < 0$ na $(x_0, x_0 + \delta)$, jest ściśle malejąca na $[x_0, x_0 + \delta)$, skąd $f(x) < f(x_0)$ dla każdego $x \in (x_0, x_0 + \delta)$. Łącznie daje to $f(x) < f(x_0)$ dla wszystkich $x \in (x_0 - \delta, x_0 + \delta) \setminus \{x_0\}$, czyli maksimum lokalne właściwe w $x_0$.
+    W przypadku (1) funkcja $f$ jest ciągła na $(x_0 - \delta, x_0]$ i $f' > 0$ na $(x_0 - \delta, x_0)$, więc na mocy Wniosku \ref{wn:monot-dost} jest ściśle rosnąca na $(x_0 - \delta, x_0]$. Zatem $f(x) < f(x_0)$ dla każdego $x \in (x_0 - \delta, x_0)$. Analogicznie, ponieważ $f$ jest ciągła na $[x_0, x_0 + \delta)$ i $f' < 0$ na $(x_0, x_0 + \delta)$, jest ściśle malejąca na $[x_0, x_0 + \delta)$, skąd $f(x) < f(x_0)$ dla każdego $x \in (x_0, x_0 + \delta)$. Łącznie daje to $f(x) < f(x_0)$ dla wszystkich $x \in (x_0 - \delta, x_0 + \delta) \setminus \{x_0\}$, czyli maksimum lokalne właściwe w $x_0$.
 
     Przypadek (2) dowodzi się analogicznie (lub przechodząc do $-f$). W przypadku (3), jeśli na przykład $f' > 0$ na obu przedziałach, to $f$ jest ściśle rosnąca na $(x_0 - \delta, x_0]$ oraz na $[x_0, x_0 + \delta)$, a stąd ściśle rosnąca na całym przedziale $(x_0 - \delta, x_0 + \delta)$; nie może więc osiągać ekstremum w $x_0$.
 \end{dow}
@@ -86,8 +86,8 @@ Aby rozstrzygnąć, czy w punkcie podejrzanym rzeczywiście istnieje ekstremum l
             \draw[very thick, blue!75!black, domain=-1.2:1.2, samples=60] plot (\x, {0.4 + 0.8*\x*\x});
             \draw[dashed, red!75!black] (-0.8,0.4) -- (0.8,0.4);
             \fill[red!75!black] (0,0.4) circle (2pt);
-            \node[font=\footnotesize, red!75!black] at (-0.85,1.65) {$f' < 0$};
-            \node[font=\footnotesize, green!50!black] at (0.85,1.65) {$f' > 0$};
+            \node[font=\footnotesize, red!75!black] at (-0.58,1.58) {$f' < 0$};
+            \node[font=\footnotesize, green!50!black] at (0.58,1.58) {$f' > 0$};
             \node[font=\footnotesize] at (0,-0.75) {Minimum ($- \to +$)};
         \end{scope}
 
@@ -98,8 +98,8 @@ Aby rozstrzygnąć, czy w punkcie podejrzanym rzeczywiście istnieje ekstremum l
             \draw[very thick, blue!75!black, domain=-1.05:1.05, samples=60] plot (\x, {0.9 + 0.75*\x*\x*\x});
             \draw[dashed, red!75!black] (-0.8,0.9) -- (0.8,0.9);
             \fill[red!75!black] (0,0.9) circle (2pt);
-            \node[font=\footnotesize, green!50!black] at (-0.85,1.65) {$f' > 0$};
-            \node[font=\footnotesize, green!50!black] at (0.85,1.65) {$f' > 0$};
+            \node[font=\footnotesize, green!50!black] at (-0.85,1.55) {$f' > 0$};
+            \node[font=\footnotesize, green!50!black] at (0.95,0.45) {$f' > 0$};
             \node[font=\footnotesize] at (0,-0.75) {Brak ekstremum ($+ \to +$)};
         \end{scope}
     \end{tikzpicture}
@@ -187,11 +187,11 @@ Jeżeli $f'(x_0) = 0$ oraz $f''(x_0) = 0$, to Metoda II nie rozstrzyga o istnien
 \begin{przyklad}[Metoda I: punkty nieróżniczkowalności \cite{Grochowski}]\label{przyk:nierozniczkowalnosc}
     Zbadamy ekstrema lokalne funkcji $f(x) = x^{2/3} - (x^2 - 1)^{1/3}$ określonej na $\R$ (rozumiejąc potęgi wymierne jako rzeczywiste pierwiastki trzeciego stopnia: $\sqrt[3]{x^2} - \sqrt[3]{x^2 - 1}$). Funkcja $f$ jest ciągła na całej prostej $\R$, a dla $x \notin \{0, -1, 1\}$ jej pochodna wynosi
     \begin{equation*}
-        f'(x) = \frac{2}{3} x^{-1/3} - \frac{2}{3} x (x^2 - 1)^{-2/3} = \frac{2}{3} \cdot \frac{(x^2 - 1)^{2/3} - x^{4/3}}{x^{1/3}(x^2 - 1)^{2/3}}.
+        f'(x) = \frac{2}{3} x^{-1/3} - \frac{2}{3} x (x^2 - 1)^{-2/3} = \frac{2}{3} \cdot \frac{\sqrt[3]{(x^2 - 1)^2} - \sqrt[3]{x^4}}{\sqrt[3]{x}\sqrt[3]{(x^2 - 1)^2}}.
     \end{equation*}
     Równanie $f'(x) = 0$ sprowadza się do $(x^2 - 1)^2 = x^4$, czyli $1 - 2x^2 = 0$, skąd $x = \pm \frac{1}{\sqrt{2}}$. W punktach $x \in \{0, -1, 1\}$ pochodna nie istnieje (granice jednostronne $f'$ są nieskończone). Zatem punktami podejrzanymi o istnienie ekstremum są $x \in \left\{-1, -\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}}, 1\right\}$.
 
-    Ponieważ $(x^2 - 1)^{2/3} > 0$ dla $x \neq \pm 1$, znak licznika zgadza się ze znakiem wyrażenia $1 - 2x^2$, a znak mianownika ze znakiem $x$. Stąd:
+    Ponieważ $\sqrt[3]{(x^2 - 1)^2} > 0$ dla $x \neq \pm 1$ oraz funkcja $t \mapsto \sqrt[3]{t}$ jest ściśle rosnąca, znak licznika zgadza się ze znakiem wyrażenia $(x^2 - 1)^2 - x^4 = 1 - 2x^2$, a znak mianownika ze znakiem $x$. Stąd:
     \begin{itemize}
         \item dla $x \in (-\infty, -1) \cup \left(-1, -\frac{1}{\sqrt{2}}\right)$ mamy $f'(x) > 0$; przy $x = -1$ nie ma zmiany znaku ($\lim_{x \to -1^\pm} f'(x) = +\infty$), więc brak ekstremum;
         \item dla $x \in \left(-\frac{1}{\sqrt{2}}, 0\right)$ mamy $f'(x) < 0$, zatem w $x = -\frac{1}{\sqrt{2}}$ funkcja osiąga maksimum lokalne właściwe $f\left(-\frac{1}{\sqrt{2}}\right) = \sqrt[3]{4}$;

@@ -1,6 +1,6 @@
 \section{Podstawowe pojęcia}
 
-Zanim przejdziemy do właściwego procesu ortogonalizacji Grama-Schmidta oraz teorii wyznacznika Grama, wprowadzimy podstawowe pojęcia i własności liniowych przestrzeni euklidesowych. W niniejszym rozdziale, wzorując się na wykładzie S. Turka \cite{Turek} oraz uzupełniając go przykładami z \cite{Mecel}, określamy iloczyn skalarny, normę, indukowaną przez nią metrykę, kąt między wektorami, a także relację ortogonalności i pojęcie baz ortogonalnych oraz ortonormalnych.
+Zanim przejdziemy do właściwego procesu ortogonalizacji Grama--Schmidta oraz teorii wyznacznika Grama, wprowadzimy podstawowe pojęcia i własności liniowych przestrzeni euklidesowych. W niniejszym rozdziale, wzorując się na wykładzie S. Turka \cite{Turek} oraz uzupełniając go przykładami z \cite{Mecel}, określamy iloczyn skalarny, normę, indukowaną przez nią metrykę, kąt między wektorami, a także relację ortogonalności i pojęcie baz ortogonalnych oraz ortonormalnych.
 
 \subsection{Pojęcie liniowej przestrzeni euklidesowej}
 
@@ -71,9 +71,9 @@ Ponadto dla dowolnej podprzestrzeni liniowej $W \subs V$ obcięcie $\inner{\cdot
     \end{enumerate}
 \end{przyklad}
 
-Fundamentalne oszacowanie wiążące iloczyn skalarny z normami wektorów wyraża nierówność Cauchy'ego-Schwarza.
+Fundamentalne oszacowanie wiążące iloczyn skalarny z normami wektorów wyraża nierówność Cauchy'ego--Schwarza.
 
-\begin{tw}[Nierówność Cauchy'ego-Schwarza]\label{tw:schwarz}
+\begin{tw}[Nierówność Cauchy'ego--Schwarza]\label{tw:schwarz}
     W liniowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ dla dowolnych wektorów $v, w \in V$ prawdziwa jest nierówność
     \begin{equation*}
         \inner{v}{w}^2 \mlr \inner{v}{v}\inner{w}{w} = \norm{v}^2 \norm{w}^2,
@@ -109,7 +109,7 @@ Fundamentalne oszacowanie wiążące iloczyn skalarny z normami wektorów wyraż
 \end{tw}
 
 \begin{dow}
-    Własność (1) wynika bezpośrednio z dodatniej określoności iloczynu skalarnego i Lematu \ref{lem:iloczyn-wlasnosci}, natomiast (2) z równości $\norm{av} = \sqrt{\inner{av}{av}} = \sqrt{a^2 \inner{v}{v}} = \abs{a}\norm{v}$. Aby udowodnić (3), stosujemy nierówność Cauchy'ego-Schwarza (Twierdzenie \ref{tw:schwarz}):
+    Własność (1) wynika bezpośrednio z dodatniej określoności iloczynu skalarnego i Lematu \ref{lem:iloczyn-wlasnosci}, natomiast (2) z równości $\norm{av} = \sqrt{\inner{av}{av}} = \sqrt{a^2 \inner{v}{v}} = \abs{a}\norm{v}$. Aby udowodnić (3), stosujemy nierówność Cauchy'ego--Schwarza (Twierdzenie \ref{tw:schwarz}):
     \begin{equation*}
         \norm{v + w}^2 = \inner{v + w}{v + w} = \norm{v}^2 + 2\inner{v}{w} + \norm{w}^2 \mlr \norm{v}^2 + 2\norm{v}\norm{w} + \norm{w}^2 = (\norm{v} + \norm{w})^2.
     \end{equation*}
@@ -126,7 +126,7 @@ jest \textbf{metryką} na $V$, tzn. dla wszystkich $u, v, w \in V$ spełnia waru
 \end{equation*}
 nazywamy \textbf{odległością} wektora $v$ od zbioru $A$.
 
-Na mocy nierówności Cauchy'ego-Schwarza dla każdych dwóch niezerowych wektorów $v, w \in V$ zachodzi oszacowanie
+Na mocy nierówności Cauchy'ego--Schwarza dla każdych dwóch niezerowych wektorów $v, w \in V$ zachodzi oszacowanie
 \begin{equation*}
     -1 \mlr \frac{\inner{v}{w}}{\norm{v}\norm{w}} \mlr 1.
 \end{equation*}
@@ -216,4 +216,4 @@ Jedną z najważniejszych korzyści płynących ze stosowania baz ortogonalnych 
     skąd wobec $\inner{w_j}{w_j} > 0$ dostajemy $a_j = \inner{v}{w_j}/\inner{w_j}{w_j}$. Dla bazy ortonormalnej mamy $\inner{e_j}{e_j} = 1$, więc $a_j = \inner{v}{e_j}$, a wzór na $\inner{v}{u}$ wynika natychmiast z dwuliniowości iloczynu skalarnego i warunku $\inner{e_i}{e_j} = \delta_{ij}$.
 \end{dow}
 
-Pozostaje kluczowe pytanie: czy w każdej skończenie wymiarowej podprzestrzeni przestrzeni euklidesowej istnieje baza ortogonalna (a po unormowaniu ortonormalna) i jak wyznaczyć ją efektywnie z dowolnego układu liniowo niezależnego? Konstruktywnej odpowiedzi na to pytanie dostarcza w kolejnym rozdziale proces ortogonalizacji Grama-Schmidta.
+Pozostaje kluczowe pytanie: czy w każdej skończenie wymiarowej podprzestrzeni przestrzeni euklidesowej istnieje baza ortogonalna (a po unormowaniu ortonormalna) i jak wyznaczyć ją efektywnie z dowolnego układu liniowo niezależnego? Konstruktywnej odpowiedzi na to pytanie dostarcza w kolejnym rozdziale proces ortogonalizacji Grama--Schmidta.

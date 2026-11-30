@@ -18,7 +18,7 @@
 
 \usepackage[autostyle]{csquotes}
 \usepackage[
-  backend=bibtex,
+  backend=biber,
   style=numeric,
   maxbibnames=3,
   giveninits=true,
@@ -32,6 +32,21 @@
 \input{macros}
 
 \graphicspath{{figures/}}
+
+% Wyłączenie domyślnych ikon nawigacji i dodanie dyskretnej stopki z numerem slajdu
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth,ht=1.8ex,dp=0.6ex,leftskip=1.2em]{author in head/foot}%
+      \usebeamerfont{title in head/foot}\color{gray!75!black}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=1.8ex,dp=0.6ex,rightskip=1.2em]{date in head/foot}%
+      \hfill\usebeamerfont{page number in head/foot}\color{gray!75!black}\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
 
 \title[Monotoniczność, ekstrema i wypukłość]{Monotoniczność i ekstrema lokalne funkcji --- warunki dla funkcji różniczkowalnych}
 \subtitle{Funkcje wypukłe i wklęsłe, nierówność Jensena oraz badanie wypukłości za pomocą pochodnej}
@@ -238,7 +253,7 @@
 
 \begin{frame}{Ekstremum lokalne i twierdzenie Fermata}
   \begin{mydef}[Ekstremum lokalne]
-    Punkt $x_0 \in D$ nazywamy punktem \textbf{maksimum lokalnego} (odp. \textbf{minimum lokalnego}) funkcji $\fun{f}{D}{\R}$, jeśli istnieje $\delta > 0$ takie, że dla wszystkich $x \in D \cap (x_0 - \delta, x_0 + \delta)$:
+    Punkt wewnętrzny $x_0 \in \Int D$ nazywamy punktem \textbf{maksimum lokalnego} (odp. \textbf{minimum lokalnego}) funkcji $\fun{f}{D}{\R}$, jeśli istnieje $\delta > 0$ takie, że $(x_0 - \delta, x_0 + \delta) \subs D$ oraz dla wszystkich $x \in (x_0 - \delta, x_0 + \delta)$:
     \begin{equation*}
       f(x) \mlr f(x_0) \qquad (\text{odp. } f(x) \wlr f(x_0)).
     \end{equation*}
@@ -293,40 +308,40 @@
   \onslide<2->{
   \vspace{-6pt}
   \begin{center}
-  \begin{tikzpicture}[scale=0.64]
+  \begin{tikzpicture}[scale=0.56]
     % Panel 1: Maksimum
     \begin{scope}[xshift=0cm]
       \draw[-latex, gray] (-1.6,0) -- (1.7,0) node[right, black, font=\scriptsize] {$x$};
       \draw[-latex, gray] (0,-0.2) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
       \draw[very thick, blue!75!black, domain=-1.2:1.2, samples=50] plot (\x, {1.35 - 0.8*\x*\x});
       \fill[red!75!black] (0,1.35) circle (2.2pt);
-      \node[font=\scriptsize, green!50!black] at (-0.95, 1.35) {$f' > 0$};
-      \node[font=\scriptsize, red!75!black] at (0.95, 1.35) {$f' < 0$};
-      \node[font=\scriptsize] at (0, -0.55) {\textbf{Maksimum ($+ \to -$)}};
+      \node[font=\scriptsize, green!50!black] at (-1.15, 1.42) {$f' > 0$};
+      \node[font=\scriptsize, red!75!black] at (1.15, 1.42) {$f' < 0$};
+      \node[font=\scriptsize] at (0, -0.58) {\textbf{Maksimum ($+ \to -$)}};
     \end{scope}
     % Panel 2: Minimum
-    \begin{scope}[xshift=5.2cm]
+    \begin{scope}[xshift=6.3cm]
       \draw[-latex, gray] (-1.6,0) -- (1.7,0) node[right, black, font=\scriptsize] {$x$};
       \draw[-latex, gray] (0,-0.2) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
       \draw[very thick, blue!75!black, domain=-1.2:1.2, samples=50] plot (\x, {0.3 + 0.8*\x*\x});
       \fill[red!75!black] (0,0.3) circle (2.2pt);
-      \node[font=\scriptsize, red!75!black] at (-0.95, 0.55) {$f' < 0$};
-      \node[font=\scriptsize, green!50!black] at (0.95, 0.55) {$f' > 0$};
-      \node[font=\scriptsize] at (0, -0.55) {\textbf{Minimum ($- \to +$)}};
+      \node[font=\scriptsize, red!75!black] at (-1.45, 0.48) {$f' < 0$};
+      \node[font=\scriptsize, green!50!black] at (1.45, 0.48) {$f' > 0$};
+      \node[font=\scriptsize] at (0, -0.58) {\textbf{Minimum ($- \to +$)}};
     \end{scope}
     % Panel 3: Brak ekstremum
-    \begin{scope}[xshift=10.4cm]
+    \begin{scope}[xshift=12.6cm]
       \draw[-latex, gray] (-1.6,0) -- (1.7,0) node[right, black, font=\scriptsize] {$x$};
       \draw[-latex, gray] (0,-0.2) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
       \draw[very thick, blue!75!black, domain=-1.05:1.05, samples=50] plot (\x, {0.85 + 0.65*\x*\x*\x});
       \fill[orange!85!black] (0,0.85) circle (2.2pt);
-      \node[font=\scriptsize, green!50!black] at (-0.85, 1.25) {$f' > 0$};
-      \node[font=\scriptsize, green!50!black] at (0.95, 0.55) {$f' > 0$};
-      \node[font=\scriptsize] at (0, -0.55) {\textbf{Brak ekstremum ($+ \to +$)}};
+      \node[font=\scriptsize, green!50!black] at (-1.05, 1.32) {$f' > 0$};
+      \node[font=\scriptsize, green!50!black] at (1.15, 0.48) {$f' > 0$};
+      \node[font=\scriptsize] at (0, -0.58) {\textbf{Brak ekstremum ($+ \to +$)}};
     \end{scope}
   \end{tikzpicture}
   \end{center}
-  \vspace{-4pt}
+  \vspace{-5pt}
   {\footnotesize \textbf{Ważne:} Nie wymaga się istnienia $f'(x_0)$ (działa też dla $\abs{x}$, $x^{2/3}$), lecz \textbf{ciągłość w $x_0$} jest konieczna!}
   }
 \end{frame}
@@ -352,8 +367,8 @@
   \end{alertblock}
 \end{frame}
 
-\begin{frame}{Metoda III (pochodne wyższych rzędów) i wzmianka o $\Rn$}
-  \textbf{Narzędzie (bez dowodu):} Wzór Taylora z resztą Peano dla $f$ klasy $C^n$ (istniejące $f^{(n)}(x_0)$):
+\begin{frame}{Metoda III (pochodne wyższych rzędów) i wzmianka o \texorpdfstring{$\Rn$}{Rn}}
+  \textbf{Narzędzie (bez dowodu):} Wzór Taylora z resztą Peano dla $f$ mającej pochodne do rzędu $n-1$ w otoczeniu $x_0$ oraz istniejące $f^{(n)}(x_0)$:
   \begin{equation*}
     f(x) = f(x_0) + \sum_{k=1}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + o\big((x - x_0)^n\big) \quad (x \to x_0).
   \end{equation*}
@@ -369,7 +384,7 @@
 
   \pause
   \smallskip
-  {\small \textbf{Wzmianka (Analiza II, $\Rn$):} Dla funkcji wielu zmiennych warunkiem koniecznym jest $\nabla f(x_0) = 0$, a dostatecznym --- dodatnia (minimum) lub ujemna (maksimum) określoność macierzy drugiej różniczki (hesjanu $D^2 f(x_0)$).}
+  {\small \textbf{Wzmianka (Analiza II, $\Rn$):} Dla funkcji wielu zmiennych warunkiem koniecznym jest $\nabla f(x_0) = 0$, a dostatecznym --- dodatnia (minimum) lub ujemna (maksimum) określoność macierzy drugich pochodnych cząstkowych (hesjanu $H_f(x_0)$).}
 \end{frame}
 
 \begin{frame}{Przykłady rachunkowe i kontrprzykład dla Metody I}
@@ -382,8 +397,9 @@
   \end{block}
 
   \pause
-  \smallskip
+  \vspace{-2pt}
   \begin{alertblock}{Nawet Metoda I nie jest warunkiem koniecznym dla funkcji różniczkowalnej!}
+    \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
     Rozważmy funkcję
     \begin{equation*}
       g(x) = \begin{cases} x^2\left(2 + \sin\frac{1}{x}\right) & \text{dla } x \neq 0, \\ 0 & \text{dla } x = 0. \end{cases}
@@ -422,6 +438,7 @@
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.54\textwidth}
       \begin{mydef}[Wypukłość i wklęsłość \cite{grochowski}]
+        \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
         Niech $I \subs \R$ będzie przedziałem. Funkcję $\fun{f}{I}{\R}$ nazywamy:
         \begin{itemize}
           \item \textbf{wypukłą} na $I$, gdy dla wszystkich $x_1, x_2 \in I$ oraz $q_1, q_2 \wlr 0$, $q_1 + q_2 = 1$:
@@ -436,23 +453,23 @@
     \end{column}
     \begin{column}{0.44\textwidth}
       \onslide<2->{
-      \vspace{0.35cm}
+      \vspace{0.15cm}
       \begin{center}
-      \begin{tikzpicture}[scale=0.82]
-        \draw[-latex, gray] (-0.3,0) -- (5.5,0) node[right, black, font=\scriptsize] {$x$};
-        \draw[-latex, gray] (0,-0.3) -- (0,3.9) node[above, black, font=\scriptsize] {$y$};
-        \draw[very thick, blue!75!black, domain=0.2:5.0, samples=60]
+      \begin{tikzpicture}[scale=0.80]
+        \draw[-latex, gray] (-0.3,0) -- (5.7,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[-latex, gray] (0,-0.3) -- (0,4.0) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!75!black, domain=0.2:5.25, samples=60]
           plot (\x, {0.18*(\x-1.1)*(\x-1.1) + 0.55}) node[right, font=\scriptsize] {$f$};
         \coordinate (X1) at (0.7, {0.18*(0.7-1.1)*(0.7-1.1) + 0.55});
-        \coordinate (X2) at (4.7, {0.18*(4.7-1.1)*(4.7-1.1) + 0.55});
-        \coordinate (XM) at (3.1, {0.18*(3.1-1.1)*(3.1-1.1) + 0.55});
-        \coordinate (CM) at (3.1, {0.4*(0.18*(0.7-1.1)*(0.7-1.1) + 0.55) + 0.6*(0.18*(4.7-1.1)*(4.7-1.1) + 0.55)});
-        \draw[thick, red!75!black] (X1) -- (X2) node[pos=0.2, above left, font=\scriptsize] {cięciwa};
+        \coordinate (X2) at (5.1, {0.18*(5.1-1.1)*(5.1-1.1) + 0.55});
+        \coordinate (XM) at (2.68, {0.18*(2.68-1.1)*(2.68-1.1) + 0.55});
+        \coordinate (CM) at (2.68, {0.55*(0.18*(0.7-1.1)*(0.7-1.1) + 0.55) + 0.45*(0.18*(5.1-1.1)*(5.1-1.1) + 0.55)});
+        \draw[thick, red!75!black] (X1) -- (X2) node[pos=0.22, above left, font=\scriptsize] {cięciwa};
         \draw[dashed, gray] (0.7,0) node[below, black, font=\scriptsize] {$x_1$} -- (X1);
-        \draw[dashed, gray] (4.7,0) node[below, black, font=\scriptsize] {$x_2$} -- (X2);
-        \draw[dashed, gray] (3.1,0) node[below, black, font=\scriptsize] {$q_1 x_1 + q_2 x_2$} -- (CM);
+        \draw[dashed, gray] (5.1,0) node[below, black, font=\scriptsize] {$x_2$} -- (X2);
+        \draw[dashed, gray] (2.68,0) node[below, black, font=\scriptsize] {$q_1 x_1 + q_2 x_2$} -- (CM);
         \fill[blue!75!black] (X1) circle (2pt) (X2) circle (2pt);
-        \fill[blue!75!black] (XM) circle (2.2pt) node[below right, xshift=1pt, yshift=-2pt, font=\scriptsize] {$f(q_1 x_1 + q_2 x_2)$};
+        \fill[blue!75!black] (XM) circle (2.2pt) node[below right, xshift=2pt, yshift=-2pt, font=\scriptsize] {$f(q_1 x_1 + q_2 x_2)$};
         \fill[red!75!black] (CM) circle (2.2pt) node[above left, yshift=2pt, font=\scriptsize] {$q_1 f(x_1) + q_2 f(x_2)$};
       \end{tikzpicture}
       \end{center}
@@ -468,7 +485,7 @@
     \item Jeśli $f, g$ są wypukłe na $I$ i $c \wlr 0$, to $cf$ oraz $f + g$ są wypukłe na $I$.
     \item Jeśli $f$ jest wypukła, a $\varphi$ jest \textbf{niemalejąca i wypukła}, to $\varphi \circ f$ jest wypukła.
     \pause
-    \item \textbf{Funkcja odwrotna} $g = f^{-1}$ dla bijekcji $f$:
+    \item \textbf{Funkcja odwrotna} $g = f^{-1}$ dla bijekcji $\fun{f}{I}{J}$ (gdzie $J$ jest przedziałem):
       \begin{itemize}
         \item $f$ wypukła i \textbf{rosnąca} $\iff$ $f^{-1}$ \textbf{wklęsła} i rosnąca (np. $e^x \leftrightarrow \ln x$);
         \item $f$ wypukła i \textbf{malejąca} $\iff$ $f^{-1}$ \textbf{wypukła} i malejąca (np. $\frac{1}{x} \leftrightarrow \frac{1}{x}$ na $(0,+\infty)$!).
@@ -617,13 +634,13 @@
   {\footnotesize \textbf{Dowód:} Bezpośrednie złożenie charakteryzacji przez $f'$ z twierdzeniami o monotoniczności dla $g = f'$.}
 
   \pause
-  \smallskip
+  \vspace{1pt}
   \begin{mywn}[Warunek dostateczny]
     Jeśli $f''(x) > 0$ (odp. $f''(x) < 0$) dla wszystkich $x \in I$, to $f$ jest ściśle wypukła (odp. ściśle wklęsła) na $I$.
   \end{mywn}
 
   \pause
-  \smallskip
+  \vspace{1pt}
   \begin{alertblock}{Kontrprzykłady}
     \textbf{1.} $f(x) = x^4$ jest ściśle wypukła na $\R$, choć $f''(0) = 0$ (więc $f'' > 0$ NIE jest konieczne).\\
     \textbf{2.} $f(x) = \abs{x}$ jest wypukła na $\R$, choć nie ma pochodnej w $0$.
@@ -673,9 +690,10 @@
           plot (\x, {0.6065*(2 + \x)});
         \draw[dotted, gray] (-1, 0) node[below, black, font=\scriptsize] {$-1$} -- (-1, 0.6065);
         \draw[dotted, gray] (1, 0) node[below, black, font=\scriptsize] {$1$} -- (1, 0.6065);
-        \fill[red!75!black] (-1, 0.6065) circle (2pt) (1, 0.6065) circle (2pt);
+        \node[circle, fill=red!75!black, inner sep=1.7pt] at (-1, 0.6065) {};
+        \node[circle, fill=red!75!black, inner sep=1.7pt] at (1, 0.6065) {};
         \node[font=\tiny, blue!70!black] at (-2.0, 0.96) {$f'' > 0$};
-        \node[font=\tiny, red!70!black] at (0, 0.35) {$f'' < 0$};
+        \node[font=\tiny, red!70!black, fill=red!8, inner sep=1.5pt] at (0, 0.35) {$f'' < 0$};
         \node[font=\tiny, blue!70!black] at (2.0, 0.96) {$f'' > 0$};
         \node[font=\tiny, red!75!black, anchor=west] at (1.15, 0.72) {$(1, e^{-1/2})$};
         \node[font=\tiny, red!75!black, anchor=east] at (-1.15, 0.72) {$(-1, e^{-1/2})$};
@@ -735,25 +753,25 @@
 % ======================================================================
 
 \begin{frame}{Podsumowanie: warunki konieczne, dostateczne i kontrprzykłady}
-  \renewcommand{\arraystretch}{1.14}
+  \renewcommand{\arraystretch}{1.08}
   {\scriptsize
   \begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{2.95cm}}
     \toprule
     \textbf{Własność} & \textbf{Warunek konieczny} & \textbf{Warunek dostateczny} & \textbf{Kontrprzykłady} \\
     \midrule
-    Ściśle rosnąca na przedziale $I$ & $f' \wlr 0$ na $I$ (i brak podprzedziału z $f' \equiv 0$) & $f' > 0$ na $\Int I$ ($f$ ciągła na $I$) & $x^3$ ($f'(0)=0$); $-\frac{1}{x}$ na $\R\setminus\{0\}$ \\
-    \addlinespace[3pt]
+    Ściśle rosnąca na przedziale $I$ & $f' \wlr 0$ na $\Int I$ i $f' \not\equiv 0$ na podprzedziałach (gdy $f'$ istnieje) & $f' > 0$ na $\Int I$ ($f$ ciągła na $I$) & $x^3$ ($f'(0)=0$); $-\frac{1}{x}$ na $\R\setminus\{0\}$ \\
+    \addlinespace[2pt]
     Ekstremum w $x_0 \in \Int D_f$ & $f'(x_0) = 0$ (Tw. Fermata, gdy $f'(x_0)$ istnieje) & Zmiana znaku $f'$ (Met. I) lub $f'(x_0)=0, f''(x_0)\neq 0$ (Met. II) & $x^3$; $\abs{x}$; $x^4$; $x^2(2+\sin\frac{1}{x})$ \\
-    \addlinespace[3pt]
-    Ściśle wypukła na przedziale $I$ & $f'$ ściśle rosnąca; $f'' \wlr 0$ (bez podprzedziału $f'' \equiv 0$) & $f'' > 0$ na $\Int I$ ($f$ ciągła na $I$) & $x^4$ ($f''(0)=0$); $\abs{x}$ (brak $f'(0)$) \\
-    \addlinespace[3pt]
+    \addlinespace[2pt]
+    Ściśle wypukła na przedziale $I$ & $f'$ ściśle rosnąca; $f'' \wlr 0$ i $f'' \not\equiv 0$ na podprzedziałach (gdy $f', f''$ istnieją) & $f'' > 0$ na $\Int I$ ($f$ ciągła na $I$) & $x^4$ ($f''(0)=0$); $\abs{x}$ (brak $f'(0)$) \\
+    \addlinespace[2pt]
     Punkt przegięcia w $x_0 \in \Int I$ & $f''(x_0) = 0$ (gdy $f$ różniczk. obok $x_0$ i istnieje $f''(x_0)$) & Zmiana znaku $f''$ w $x_0$ ($f$ ciągła w $x_0$) lub $f''(x_0)=0, f'''(x_0)\neq 0$ & $x^4$ ($f''(0)=0$); $\sqrt[3]{x}$ (brak $f'(0)$) \\
     \bottomrule
   \end{tabular}
   }
 
   \pause
-  \vspace{3pt}
+  \vspace{1pt}
   \begin{block}{Kluczowa synteza}
     {\small Wypukłość funkcji różniczkowalnej to dokładnie monotoniczność jej pochodnej $f'$ --- dzięki temu cała teoria II rzędu (kryterium $f''$, przegięcia) odzwierciedla teorię I rzędu, a nierówność Jensena przenosi wypukłość na klasyczne nierówności analizy (AM--GM).}
   \end{block}
