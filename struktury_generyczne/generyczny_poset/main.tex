@@ -1,0 +1,1287 @@
+\documentclass[a4paper]{wmpart}
+
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsthm}
+\usepackage[colorlinks,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,babel}
+\nonfrenchspacing
+
+\input{macros}
+
+\uczelnia{Uniwersytet Kardynała Stefana Wyszyńskiego w Warszawie}
+\instytut{Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych}
+\author{Tomasz Perek}
+\nralbumu{128883}
+\promotor{prof. dr hab. Wiesław Kubiś}
+\title{Generyczny częściowy porządek jako struktura generyczna}
+\kierunek{matematyka zaoczna}
+\date{2026}
+\keywords{struktury generyczne, klasa Fraïsségo, własność amalgamacji, struktura injektywna, jednorodność, teoria kategorii, Lemat Rasiowej--Sikorskiego, ciąg generyczny, częściowy porządek, twierdzenie Schmerla}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Praca stanowi szczegółowe, bogato ilustrowane opracowanie generycznego częściowego porządku $\ang{\PP, \mlr}$ jako granicy Fraïsségo klasy $\Pfin$ wszystkich skończonych zbiorów częściowo uporządkowanych (posetów), w ujęciu wykładów prof. Wiesława Kubisia ze struktur generycznych (roczniki 2023/2024 oraz 2024/2025). W pierwszej części wprowadzamy aparat relacyjnej teorii Fraïsségo (zanurzenia, zanurzenia kanoniczne, wiek struktury, aksjomaty klasy Fraïsségo, injektywność i jednorodność) na licznych przykładach, kontrprzykładach i ilustracjach. W drugiej części przedstawiamy od podstaw niezbędne pojęcia teorii kategorii (kategoria, kategoria odwrócona, funktor kowariantny, produkty, koprodukty, kogranica), formułujemy i dowodzimy Lemat Rasiowej--Sikorskiego oraz łączymy teorię Fraïsségo z kategoryjną konstrukcją ciągu generycznego. Następnie dowodzimy silnej własności amalgamacji dla $\Pfin$ przez jawne domknięcie przechodnie (ilustrując konstrukcję konkretnymi przykładami), charakteryzujemy $\ang{\PP, \mlr}$ przez jednopunktowy warunek rozszerzania $(E_1)$ oraz wykazujemy jego kluczowe własności strukturalne: uniwersalność, jednorodność, brak produktów i koproduktów dla par nieporównywalnych, samodualność i fraktalne samopodobieństwo. Całość zamyka twierdzenie klasyfikacyjne Schmerla (1979) wraz z interpretacją generyczności w sensie kategorii Baire'a.
+\end{abstract}
+
+\tableofcontents
+
+% ======================================================================
+\section{Struktury relacyjne, zanurzenia, wiek i klasy Fraïsségo}
+% ======================================================================
+
+Teoria struktur generycznych (zapoczątkowana przez R. Fraïsségo w pracy \cite{Fraisse}) bada, kiedy z rodziny skończonych struktur matematycznych można „posklejać” jedną, wyjątkowo symetryczną strukturę przeliczalną, zawierającą wszystkie obiekty tej rodziny jako podstruktury. W niniejszej pracy głównym obiektem badań są zbiory częściowo uporządkowane. Zaczniemy od precyzyjnego wprowadzenia wszystkich podstawowych pojęć z wykładów \cite{Kubis2024}, opatrując każde z nich konkretnymi przykładami, kontrprzykładami i rysunkami.
+
+\subsection{Posety, zanurzenia i zanurzenia kanoniczne}
+
+\begin{defi}[Zbiór częściowo uporządkowany (poset)]
+    \textbf{Zbiorem częściowo uporządkowanym} (w skrócie \textbf{posetem}, od ang. \emph{partially ordered set}) nazywamy strukturę relacyjną $\ang{X, \mlr}$, gdzie $X$ jest zbiorem (dopuszczamy $X = \emptyset$), a $\mlr \subs X \times X$ jest relacją binarną spełniającą dla wszystkich $x, y, z \in X$ trzy aksjomaty:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \emph{zwrotność}: $x \mlr x$;
+        \item \emph{przechodniość}: jeśli $x \mlr y$ oraz $y \mlr z$, to $x \mlr z$;
+        \item \emph{antysymetria}: jeśli $x \mlr y$ oraz $y \mlr x$, to $x = y$.
+    \end{enumerate}
+    Piszemy $x < y$, gdy $x \mlr y$ i $x \neq y$. Gdy ani $x \mlr y$, ani $y \mlr x$, mówimy, że elementy $x$ i $y$ są \textbf{nieporównywalne}, co zapisujemy jako $x \incomp y$. Poset nazywamy \textbf{liniowym} (lub \textbf{łańcuchem}), jeśli każde dwa jego elementy są porównywalne, natomiast \textbf{antyłańcuchem}, jeśli żadne dwa różne elementy nie są porównywalne.
+\end{defi}
+
+Skończone posety najwygodniej przedstawiać za pomocą \textbf{diagramów Hassego}: wierzchołki reprezentują elementy zbioru $X$, a krawędź biegnąca ku górze od $x$ do $y$ oznacza, że $x < y$ i nie istnieje żaden element pośredni $z$ spełniający $x < z < y$. Pozostałe relacje wynikają ze zwrotności oraz z przechodniości (podążania w górę wzdłuż ścieżek). Kilka najważniejszych skończonych posetów, do których będziemy wielokrotnie wracać w całej pracy, zebrano na Rysunku \ref{fig:posety}.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        v/.style={circle, draw=black, fill=white, inner sep=1.8pt, font=\scriptsize},
+        e/.style={thick},
+        lbl/.style={font=\footnotesize, align=center}]
+
+        % 1. Łańcuch C_3
+        \begin{scope}[xshift=0cm]
+            \node[v] (c1) at (0,0) {};
+            \node[v] (c2) at (0,0.75) {};
+            \node[v] (c3) at (0,1.5) {};
+            \draw[e] (c1) -- (c2) -- (c3);
+            \node[lbl] at (0,-0.55) {łańcuch $C_3$};
+        \end{scope}
+
+        % 2. Antyłańcuch A_3
+        \begin{scope}[xshift=2.2cm]
+            \node[v] (a1) at (-0.5,0.75) {};
+            \node[v] (a2) at (0,0.75) {};
+            \node[v] (a3) at (0.5,0.75) {};
+            \node[lbl] at (0,-0.55) {antyłańcuch $A_3$};
+        \end{scope}
+
+        % 3. Poset V
+        \begin{scope}[xshift=4.6cm]
+            \node[v] (v0) at (0,0.2) {};
+            \node[v] (v1) at (-0.45,1.2) {};
+            \node[v] (v2) at (0.45,1.2) {};
+            \draw[e] (v0) -- (v1) (v0) -- (v2);
+            \node[lbl] at (0,-0.55) {widełki $V$};
+        \end{scope}
+
+        % 4. Poset Lambda
+        \begin{scope}[xshift=6.8cm]
+            \node[v] (l1) at (-0.45,0.2) {};
+            \node[v] (l2) at (0.45,0.2) {};
+            \node[v] (l0) at (0,1.2) {};
+            \draw[e] (l1) -- (l0) (l2) -- (l0);
+            \node[lbl] at (0,-0.55) {odwrócone $\Lambda$};
+        \end{scope}
+
+        % 5. Diament M_2
+        \begin{scope}[xshift=9.1cm]
+            \node[v] (m0) at (0,0) {};
+            \node[v] (m1) at (-0.5,0.75) {};
+            \node[v] (m2) at (0.5,0.75) {};
+            \node[v] (m3) at (0,1.5) {};
+            \draw[e] (m0) -- (m1) -- (m3) -- (m2) -- (m0);
+            \node[lbl] at (0,-0.55) {diament $M_2$};
+        \end{scope}
+
+        % 6. Poset N
+        \begin{scope}[xshift=11.6cm]
+            \node[v] (n1) at (-0.45,0.2) {};
+            \node[v] (n2) at (-0.45,1.25) {};
+            \node[v] (n3) at (0.45,0.2) {};
+            \node[v] (n4) at (0.45,1.25) {};
+            \draw[e] (n1) -- (n2) (n3) -- (n2) (n3) -- (n4);
+            \node[lbl] at (0,-0.55) {poset $N$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Diagramy Hassego podstawowych skończonych posetów (kierunek porządku z dołu do góry). W posecie $N$ występują pary nieporównywalne na krzyż: dolny lewy element nie jest poniżej górnego prawego.}
+    \label{fig:posety}
+\end{figure}
+
+W teorii struktur relacyjnych kluczową rolę odgrywa pojęcie podstruktury oraz odwzorowania wiernie przenoszącego strukturę z jednego obiektu w drugi.
+
+\begin{defi}[Homomorfizm, zanurzenie, izomorfizm i zanurzenie kanoniczne \cite{Kubis2024}]
+    Niech $A = \ang{A, \mlr_A}$ oraz $B = \ang{B, \mlr_B}$ będą posetami.
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item Odwzorowanie $\fun{f}{A}{B}$ nazywamy \textbf{homomorfizmem} (lub odwzorowaniem \textbf{monotonicznym}), jeśli zachowuje relację porządku:
+        \begin{equation*}
+            \forall\, x, y \in A:\quad x \mlr_A y \implies f(x) \mlr_B f(y).
+        \end{equation*}
+        \item Odwzorowanie $\fun{e}{A}{B}$ nazywamy \textbf{zanurzeniem} (piszemy $\emb{e}{A}{B}$), jeśli zachowuje relację porządku w obie strony:
+        \begin{equation*}
+            \forall\, x, y \in A:\quad x \mlr_A y \iff e(x) \mlr_B e(y).
+        \end{equation*}
+        Zauważmy, że w przypadku posetów powyższa równoważność automatycznie implikuje różnowartościowość $e$: jeśli $e(x) = e(y)$, to $e(x) \mlr_B e(y)$ i $e(y) \mlr_B e(x)$, skąd $x \mlr_A y$ i $y \mlr_A x$, więc z antysymetrii $x = y$. Równoważnie, zanurzenie to izomorfizm z $A$ na podposet $e[A] = \ang{e[A], \mlr_B|_{e[A]}} \subs B$.
+        \item Zanurzenie będące surjekcją nazywamy \textbf{izomorfizmem} (piszemy $A \approx B$, gdy istnieje izomorfizm między $A$ i $B$). Izomorfizm $h \colon A \to A$ nazywamy \textbf{automorfizmem}; zbiór wszystkich automorfizmów struktury $A$ oznaczamy przez $\Aut(A)$.
+        \item Jeżeli $A \subs B$ oraz porządek na $A$ jest zawężeniem porządku na $B$ (czyli $\mlr_A = \mlr_B \cap (A \times A)$), to $A$ nazywamy \textbf{podstrukturą} (podposetem) struktury $B$, a odwzorowanie inkluzji $\emb{\iota}{A}{B}$ dane wzorem $\iota(a) = a$ dla każdego $a \in A$ nazywamy \textbf{zanurzeniem kanonicznym}.
+    \end{enumerate}
+\end{defi}
+
+Różnica między różnowartościowym homomorfizmem a zanurzeniem jest w przypadku posetów absolutnie fundamentalna --- pokazuje ją poniższy przykład oraz Rysunek \ref{fig:zanurzenie}.
+
+\begin{przyklad}[Zanurzenie, kontrprzykład z monotonicznością i zanurzenie kanoniczne]\label{przyk:zanurzenie}
+    Rozważmy trzy skończone posety: antyłańcuch dwuelementowy $A_2 = \ang{\{a, b\}, =}$ (gdzie $a \incomp b$), łańcuch dwuelementowy $C_2 = \ang{\{0, 1\}, \mlr}$ (gdzie $0 < 1$) oraz diament $M_2 = \ang{\{0, x, y, 1\}, \mlr}$ (gdzie $0 < x < 1$, $0 < y < 1$ oraz $x \incomp y$).
+    \begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+        \item \emph{Zanurzenie niekanoniczne:} Odwzorowanie $\fun{e}{A_2}{M_2}$ określone wzorem $e(a) = x$, $e(b) = y$ jest zanurzeniem ($\emb{e}{A_2}{M_2}$), ponieważ w $A_2$ zachodzi $a \incomp b$, a w $M_2$ zachodzi $x \incomp y$ (oraz oczywiście $a \mlr a \iff x \mlr x$ i $b \mlr b \iff y \mlr y$). Nie jest to jednak zanurzenie kanoniczne, gdyż zbiór $\{a, b\}$ nie jest podzbiorem $\{0, x, y, 1\}$ (odwzorowanie $e$ nie jest inkluzją).
+        \item \emph{Homomorfizm różnowartościowy niebędący zanurzeniem:} Odwzorowanie $\fun{f}{A_2}{C_2}$ zadane przez $f(a) = 0$, $f(b) = 1$ jest różnowartościowe i monotoniczne (jedyne relacje w $A_2$ to $a \mlr a$ i $b \mlr b$, które przechodzą na $0 \mlr 0$ i $1 \mlr 1$). Mimo to $f$ \textbf{nie jest zanurzeniem}, ponieważ $f(a) = 0 \mlr 1 = f(b)$, podczas gdy $a \not\mlr b$ w $A_2$. Odwzorowanie $f$ „dodało” nową porównywalność, niszcząc relację $a \incomp b$.
+        \item \emph{Zanurzenie kanoniczne:} Obraz $e[A_2] = \{x, y\}$ z relacją indukowaną z $M_2$ jest podposetem $M_2$ (izomorficznym z $A_2$), a inkluzja $\emb{\iota}{\{x, y\}}{M_2}$ dana wzorem $\iota(x) = x$, $\iota(y) = y$ jest \textbf{zanurzeniem kanonicznym}. W praktyce (jak uzasadnia Fakt 6 w wykładach \cite{Kubis2024}) każde zanurzenie $\emb{e}{A}{B}$ można zastąpić zanurzeniem kanonicznym, utożsamiając zbiór $A$ z jego izomorficzną kopią $e[A] \subs B$.
+    \end{enumerate}
+\end{przyklad}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        v/.style={circle, draw=black, fill=white, inner sep=1.6pt, font=\scriptsize},
+        vh/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.6pt, font=\scriptsize},
+        vr/.style={circle, draw=red!75!black, fill=red!12, inner sep=1.6pt, font=\scriptsize},
+        e/.style={thick},
+        mp/.style={-latex, dashed, blue!70!black, thick},
+        mpr/.style={-latex, dashed, red!75!black, thick}]
+
+        % Panel (a): Zanurzenie e: A_2 -> M_2
+        \begin{scope}[xshift=0cm]
+            \node[font=\footnotesize\bfseries] at (1.5,2.35) {(a) Zanurzenie $\emb{e}{A_2}{M_2}$};
+            \node[v, label=left:{\scriptsize $a$}] (a) at (0,0.6) {};
+            \node[v, label=left:{\scriptsize $b$}] (b) at (0,1.4) {};
+            \node[font=\scriptsize] at (0,0.05) {$A_2$ ($a \incomp b$)};
+
+            \node[v, label=below:{\scriptsize $0$}] (m0) at (2.5,0.2) {};
+            \node[vh, label=left:{\scriptsize $x$}] (mx) at (1.9,1.0) {};
+            \node[vh, label=right:{\scriptsize $y$}] (my) at (3.1,1.0) {};
+            \node[v, label=above:{\scriptsize $1$}] (m1) at (2.5,1.8) {};
+            \draw[e] (m0) -- (mx) -- (m1) -- (my) -- (m0);
+
+            \draw[mp] (a) to[bend right=12] node[below, font=\scriptsize] {$e$} (mx);
+            \draw[mp] (b) to[bend left=18] node[above, font=\scriptsize] {$e$} (my);
+            \node[font=\scriptsize, blue!70!black] at (1.6,-0.35) {zachowuje $a \incomp b \iff x \incomp y$};
+        \end{scope}
+
+        % Panel (b): Monotoniczne, NIE zanurzenie
+        \begin{scope}[xshift=5.2cm]
+            \node[font=\footnotesize\bfseries] at (1.15,2.35) {(b) Nie-zanurzenie $\fun{f}{A_2}{C_2}$};
+            \node[v, label=left:{\scriptsize $a$}] (a2) at (0,0.6) {};
+            \node[v, label=left:{\scriptsize $b$}] (b2) at (0,1.4) {};
+            \node[font=\scriptsize] at (0,0.05) {$A_2$};
+
+            \node[vr, label=right:{\scriptsize $0$}] (c0) at (2.1,0.5) {};
+            \node[vr, label=right:{\scriptsize $1$}] (c1) at (2.1,1.5) {};
+            \draw[e, red!75!black] (c0) -- (c1);
+            \node[font=\scriptsize] at (2.1,0.05) {$C_2$};
+
+            \draw[mpr] (a2) -- node[below, font=\scriptsize] {$f$} (c0);
+            \draw[mpr] (b2) -- node[above, font=\scriptsize] {$f$} (c1);
+            \node[font=\scriptsize, red!75!black] at (1.15,-0.35) {błąd: $0 < 1$, lecz $a \not< b$};
+        \end{scope}
+
+        % Panel (c): Zanurzenie kanoniczne
+        \begin{scope}[xshift=9.9cm]
+            \node[font=\footnotesize\bfseries] at (1.2,2.35) {(c) Zanurzenie kanoniczne};
+            \draw[rounded corners=6pt, draw=blue!70!black, fill=blue!6, dashed] (0.25,0.65) rectangle (2.15,1.35);
+            \node[v, label=below:{\scriptsize $0$}] (k0) at (1.2,0.15) {};
+            \node[vh, label=left:{\scriptsize $x$}] (kx) at (0.65,1.0) {};
+            \node[vh, label=right:{\scriptsize $y$}] (ky) at (1.75,1.0) {};
+            \node[v, label=above:{\scriptsize $1$}] (k1) at (1.2,1.85) {};
+            \draw[e] (k0) -- (kx) -- (k1) -- (ky) -- (k0);
+            \node[font=\scriptsize, blue!70!black] at (1.2,-0.35) {inkluzja $\{x, y\} \subs M_2$ ($\iota(t)=t$)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Ilustracja Przykładu \ref{przyk:zanurzenie}: różnica między poprawnym zanurzeniem porządkowym (a), różnowartościowym homomorfizmem niszczącym nieporównywalność (b) oraz zanurzeniem kanonicznym będącym zwykłą inkluzją (c).}
+    \label{fig:zanurzenie}
+\end{figure}
+
+\subsection{Wiek struktury}
+
+Chcąc opisać dużą (najczęściej nieskończoną) strukturę $X$ za pomocą jej skończonych „cegiełek”, wprowadzamy pojęcie wieku struktury \cite{Fraisse,Hodges,Kubis2024}.
+
+\begin{defi}[Wiek struktury]
+    \textbf{Wiekiem} struktury relacyjnej $X$ nazywamy klasę wszystkich skończonych struktur (tego samego typu), które zanurzają się w $X$:
+    \begin{equation*}
+        \Age(X) := \{A \text{ skończona struktura} : \exists\, \emb{e}{A}{X}\}.
+    \end{equation*}
+    Z definicji wiek $\Age(X)$ jest zamknięty na izomorfizmy (jeśli $A \in \Age(X)$ oraz $A' \approx A$, to $A' \in \Age(X)$) i zawiera w szczególności strukturę pustą $\emptyset$.
+\end{defi}
+
+\begin{przyklad}[Wieki konkretnych posetów]\label{przyk:wiek}
+    Rozważmy cztery naturalne przykłady obliczania wieku:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \emph{Porządki liniowe:} Niech $\Lfin$ oznacza klasę wszystkich skończonych porządków liniowych (łańcuchów $C_n$ dla $n \in \N$, wliczając $C_0 = \emptyset$). Wówczas
+        \begin{equation*}
+            \Age(\ang{\N, \mlr}) = \Age(\ang{\Z, \mlr}) = \Age(\ang{\Q, \mlr}) = \Age(\ang{\R, \mlr}) = \Lfin.
+        \end{equation*}
+        Każdy skończony podposet zbioru liniowo uporządkowanego jest bowiem skończonym łańcuchem, a w każdym nieskończonym łańcuchu można wybrać dowolny skończony podzbiór o $n$ elementach. Zauważmy ważny wniosek: \textbf{różne, nieizomorficzne struktury mogą mieć ten sam wiek} ($\ang{\N, \mlr} \not\approx \ang{\Q, \mlr}$, choć $\Age(\N) = \Age(\Q)$).
+        \item \emph{Nieskończony antyłańcuch:} Jeśli $A_\omega = \ang{\N, =}$, to każdy jego skończony podposet jest antyłańcuchem, więc $\Age(A_\omega) = \{A_n : n \in \N\}$.
+        \item \emph{Pełne drzewo binarne:} Niech $T_2 = \ang{\{0, 1\}^{<\omega}, \sqsubseteq}$ będzie zbiorem wszystkich skończonych ciągów zero-jedynkowych z porządkiem prefiksowym ($s \sqsubseteq t$, gdy $s$ jest początkowym odcinkiem $t$). Dla każdego elementu $t \in T_2$ zbiór jego poprzedników $\{s \in T_2 : s \sqsubseteq t\}$ jest łańcuchem. Dlatego $\Age(T_2)$ składa się wyłącznie ze skończonych \textbf{lasów} (skończonych posetów niezawierających ani odwróconych widełek $\Lambda$, ani diamentu $M_2$, ani posetu $N$). W szczególności $\Lambda \notin \Age(T_2)$, natomiast $V \in \Age(T_2)$ (np. $\{\emptyset, 0, 1\} \subs T_2$).
+        \item \emph{Potęga zbioru liczb naturalnych $\ang{\mathcal{P}(\N), \subs}$:} Okazuje się, że wiekiem posetu wszystkich podzbiorów $\N$ z inkluzją jest \textbf{cała klasa $\Pfin$ wszystkich skończonych posetów}! Istotnie, dla dowolnego skończonego posetu $A = \ang{A, \mlr_A}$ możemy utożsamić $A$ ze skończonym podzbiorem $\N$ i zdefiniować odwzorowanie $\fun{e}{A}{\mathcal{P}(\N)}$ przypisujące elementowi jego stożek dolny:
+        \begin{equation*}
+            e(x) := x^{\downarrow} = \{y \in A : y \mlr_A x\}.
+        \end{equation*}
+        Wówczas z przechodniości i zwrotności zachodzi $x \mlr_A z \iff x^{\downarrow} \subs z^{\downarrow}$, więc $\emb{e}{A}{\ang{\mathcal{P}(\N), \subs}}$. Przykładowo, dla widełek $V = \{a < b,\; a < c,\; b \incomp c\}$ dostajemy zanurzenie:
+        \begin{equation*}
+            e(a) = \{a\}, \qquad e(b) = \{a, b\}, \qquad e(c) = \{a, c\},
+        \end{equation*}
+        gdzie istotnie $\{a\} \subs \{a, b\}$, $\{a\} \subs \{a, c\}$ oraz $\{a, b\} \not\subs \{a, c\}$, $\{a, c\} \not\subs \{a, b\}$. Zauważmy jednak, że $\mathcal{P}(\N)$ ma moc continuum ($\mathfrak{c}$), podczas gdy celem teorii Fraïsségo jest znalezienie \emph{przeliczalnego} i maksymalnie symetrycznego (jednorodnego) posetu o wieku $\Pfin$.
+    \end{enumerate}
+\end{przyklad}
+
+\subsection{Klasa Fraïsségo: aksjomaty, przykłady i kontrprzykłady}
+
+W wykładach \cite{Kubis2024} podano aksjomatyczną charakteryzację klas skończonych struktur relacyjnych, z których daje się zbudować jedyną przeliczalną strukturę generyczną.
+
+\begin{defi}[Klasa Fraïsségo \cite{Fraisse,Kubis2024}]
+    Niepustą klasę $\F$ skończonych struktur relacyjnych ustalonego typu nazywamy \textbf{klasą Fraïsségo}, jeżeli spełnia cztery warunki:
+    \begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=2.8em]
+        \item[\textbf{(H)}] \emph{dziedziczność} (ang. \emph{Hereditary Property}): dla każdego $A \in \F$ i każdej skończonej struktury $X$, jeśli istnieje zanurzenie $\emb{e}{X}{A}$, to $X \in \F$;
+        \item[\textbf{(D)}] \emph{skierowanie} (ang. \emph{Joint Embedding Property}, JEP): dla każdych $A_1, A_2 \in \F$ istnieją $B \in \F$ oraz zanurzenia $\emb{e_1}{A_1}{B}$ i $\emb{e_2}{A_2}{B}$;
+        \item[\textbf{(C)}] \emph{przeliczalność}: $\F$ ma co najwyżej przeliczalnie wiele typów izomorficznych (klas abstrakcji relacji $\approx$);
+        \item[\textbf{(AP)}] \emph{własność amalgamacji} (ang. \emph{Amalgamation Property}): dla każdych $A, B_0, B_1 \in \F$ oraz zanurzeń $\emb{f}{A}{B_0}$ i $\emb{g}{A}{B_1}$ istnieją struktura $D \in \F$ i zanurzenia $\emb{f'}{B_0}{D}$, $\emb{g'}{B_1}{D}$ takie, że diagram przemienia się, tzn.
+        \begin{equation*}
+            f' \circ f = g' \circ g.
+        \end{equation*}
+    \end{enumerate}
+\end{defi}
+
+Intuicja geometryczna stojąca za warunkami \textbf{(D)} i \textbf{(AP)} została przedstawiona na Rysunku \ref{fig:d_ap}: skierowanie \textbf{(D)} wymaga, aby każde dwa obiekty klasy dało się umieścić w jednym wspólnym większym obiekcie, natomiast amalgamacja \textbf{(AP)} wymaga możliwości zgodnego „sklejenia” dwóch rozszerzeń $B_0$ i $B_1$ tej samej podstruktury $A$ w jeden obiekt $D \in \F$ bez niszczenia wewnętrznej struktury $B_0$ ani $B_1$.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        obj/.style={font=\normalsize},
+        ar/.style={-latex, thick},
+        ar2/.style={-latex, thick, blue!70!black}]
+
+        % Panel (a): Skierowanie (D)
+        \begin{scope}[xshift=0cm]
+            \node[font=\footnotesize\bfseries] at (1.3,2.35) {(a) Skierowanie (D)};
+            \node[obj] (A1) at (0,1.6) {$A_1$};
+            \node[obj] (A2) at (0,0.2) {$A_2$};
+            \node[obj, blue!70!black] (B) at (2.4,0.9) {$B$};
+            \draw[ar2] (A1) -- node[above, font=\scriptsize] {$e_1$} (B);
+            \draw[ar2] (A2) -- node[below, font=\scriptsize] {$e_2$} (B);
+        \end{scope}
+
+        % Panel (b): Kwadrat amalgamacji (AP)
+        \begin{scope}[xshift=4.6cm]
+            \node[font=\footnotesize\bfseries] at (1.35,2.35) {(b) Kwadrat amalgamacji (AP)};
+            \node[obj] (A) at (0,1.65) {$A$};
+            \node[obj] (B0) at (2.5,1.65) {$B_0$};
+            \node[obj] (B1) at (0,0.15) {$B_1$};
+            \node[obj, blue!70!black] (D) at (2.5,0.15) {$D$};
+            \draw[ar] (A) -- node[above, font=\scriptsize] {$f$} (B0);
+            \draw[ar] (A) -- node[left, font=\scriptsize] {$g$} (B1);
+            \draw[ar2] (B0) -- node[right, font=\scriptsize] {$f'$} (D);
+            \draw[ar2] (B1) -- node[below, font=\scriptsize] {$g'$} (D);
+            \node[font=\scriptsize, blue!70!black] at (1.25,0.9) {$f' \circ f = g' \circ g$};
+        \end{scope}
+
+        % Panel (c): Intuicja sklejania
+        \begin{scope}[xshift=9.6cm]
+            \node[font=\footnotesize\bfseries] at (1.6,2.35) {(c) Sklejanie $B_0$ i $B_1$ nad $A$};
+            \draw[rounded corners=12pt, fill=gray!8, draw=gray!70, thick] (-0.25,-0.15) rectangle (3.45,1.95);
+            \node[font=\scriptsize, gray!50!black] at (3.15,1.65) {$D$};
+            \draw[fill=green!10, draw=green!55!black, thick, fill opacity=0.75] (1.05,0.9) ellipse (1.05cm and 0.65cm);
+            \draw[fill=orange!12, draw=orange!75!black, thick, fill opacity=0.65] (2.15,0.9) ellipse (1.05cm and 0.65cm);
+            \node[font=\scriptsize, green!45!black] at (0.55,0.9) {$B_0$};
+            \node[font=\scriptsize, orange!70!black] at (2.65,0.9) {$B_1$};
+            \node[font=\scriptsize\bfseries, blue!70!black] at (1.6,0.9) {$A$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Ilustracja warunków (D) oraz (AP) klasy Fraïsségo. Strzałki niebieskie oznaczają obiekty i zanurzenia postulowane przez aksjomat.}
+    \label{fig:d_ap}
+\end{figure}
+
+Aby dobrze zrozumieć rolę każdego z czterech warunków, sprawdźmy przykłady klas, które je spełniają, oraz konkretne kontrprzykłady, w których dokładnie jeden z warunków zawodzi.
+
+\begin{przyklad}[Przykłady i kontrprzykłady dla aksjomatów (H), (D), (C) i (AP)]\label{przyk:aksjomaty}
+    Poniżej zestawiamy po jednym przykładzie i kontrprzykładzie dla każdego z czterech warunków:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \emph{Dziedziczność \textbf{(H)}:} Klasy $\Lfin$, $\Pfin$ oraz klasa skończonych grafów prostych spełniają \textbf{(H)}. Natomiast klasa skończonych \textbf{krat} (rozpatrywanych jako posety z zanurzeniami porządkowymi) \textbf{nie spełnia (H)}: diament $M_2$ jest kratą, lecz jego podposet $\{x, y\} \approx A_2$ nie ma kresu górnego ani dolnego, a więc nie jest kratą. Podobnie klasa wszystkich skończonych grafów spójnych nie spełnia \textbf{(H)} (usunięcie wierzchołka ze ścieżki $P_3$ rozspaja graf).
+        \item \emph{Skierowanie \textbf{(D)}:} W $\Pfin$ skierowanie jest natychmiastowe (dla $A_1, A_2 \in \Pfin$ wystarczy wziąć sumę rozłączną $B = A_1 \sqcup A_2$). Natomiast klasa $\F_{\mathrm{CA}}$ złożona ze wszystkich skończonych łańcuchów oraz wszystkich skończonych antyłańcuchów (bez innych posetów) spełnia \textbf{(H)} i \textbf{(C)}, lecz \textbf{nie spełnia (D)}: dwuelementowy łańcuch $C_2$ i dwuelementowy antyłańcuch $A_2$ należą do $\F_{\mathrm{CA}}$, ale nie istnieje w $\F_{\mathrm{CA}}$ żaden poset zawierający jednocześnie parę porównywalną i parę nieporównywalną! Klasycznym kontrprzykładem algebraicznym jest też klasa ciał skończonych: ciała $\mathbb{F}_2$ i $\mathbb{F}_3$ mają różne charakterystyki, więc nie zanurzają się w żadne wspólne ciało.
+        \item \emph{Przeliczalność \textbf{(C)}:} Każda klasa skończonych struktur w skończonej lub przeliczalnej sygnaturze relacyjnej (w szczególności $\Pfin$, $\Lfin$, grafy skończone) automatycznie spełnia \textbf{(C)}. Natomiast klasa wszystkich skończonych przestrzeni metrycznych z zanurzeniami izometrycznymi \textbf{nie spełnia (C)}: już przestrzenie dwuelementowe $\{x, y\}$ o odległości $d(x, y) = r > 0$ dają nieprzeliczalnie wiele (continuum $\mathfrak{c}$) typów izomorficznych. (Aby uzyskać klasę Fraïsségo przestrzeni metrycznych, prof. Kubiś ogranicza się w wykładach \cite{Kubis2024} do metryk o wartościach wymiernych $\Q$, co prowadzi do wymiernej przestrzeni Urysohna).
+        \item \emph{Własność amalgamacji \textbf{(AP)}:} Klasa $\Lfin$ skończonych łańcuchów oraz klasa wszystkich skończonych grafów prostych spełniają \textbf{(AP)}. Natomiast klasa $\mathcal{P}_{\mlr 2}$ wszystkich skończonych posetów o \textbf{wysokości co najwyżej $2$} (tzn. niezawierających żadnego trzyelementowego łańcucha $C_3$) spełnia \textbf{(H)}, \textbf{(D)} i \textbf{(C)}, lecz \textbf{nie spełnia (AP)}! Istotnie, niech $A = \{a\}$, $B_0 = \{x < a\}$ oraz $B_1 = \{a < y\}$ (z zanurzeniami kanonicznymi $A \subs B_0$ i $A \subs B_1$). Zarówno $B_0$, jak i $B_1$ mają wysokość $2$, więc należą do $\mathcal{P}_{\mlr 2}$. Jednak w każdym posecie $D$, w którym $B_0$ i $B_1$ zostaną sklejone wzdłuż elementu $a$, z przechodniości zachodzi $f'(x) < f'(a) = g'(a) < g'(y)$, co wymusza trzyelementowy łańcuch $C_3 \hookrightarrow D$ (Rysunek \ref{fig:brak_ap}). Zatem $D \notin \mathcal{P}_{\mlr 2}$.
+    \end{enumerate}
+\end{przyklad}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
+        va/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.7pt, font=\scriptsize},
+        e/.style={-latex, thick},
+        er/.style={-latex, thick, dashed, red!75!black}]
+
+        % A
+        \begin{scope}[xshift=0cm]
+            \node[va, label=left:{\scriptsize $a$}] (a0) at (0,0.8) {};
+            \node[font=\footnotesize] at (0,-0.45) {$A = \{a\} \in \mathcal{P}_{\mlr 2}$};
+        \end{scope}
+
+        % B0
+        \begin{scope}[xshift=2.8cm]
+            \node[v, label=left:{\scriptsize $x$}] (x1) at (0,0.2) {};
+            \node[va, label=left:{\scriptsize $a$}] (a1) at (0,1.2) {};
+            \draw[e] (x1) -- (a1);
+            \node[font=\footnotesize] at (0,-0.45) {$B_0 \in \mathcal{P}_{\mlr 2}$ (wys. $2$)};
+        \end{scope}
+
+        % B1
+        \begin{scope}[xshift=5.8cm]
+            \node[va, label=left:{\scriptsize $a$}] (a2) at (0,0.2) {};
+            \node[v, label=left:{\scriptsize $y$}] (y2) at (0,1.2) {};
+            \draw[e] (a2) -- (y2);
+            \node[font=\footnotesize] at (0,-0.45) {$B_1 \in \mathcal{P}_{\mlr 2}$ (wys. $2$)};
+        \end{scope}
+
+        \node[font=\large] at (7.8,0.7) {$\Longrightarrow$};
+
+        % D (łańcuch wysokości 3)
+        \begin{scope}[xshift=10.6cm]
+            \node[v, label=left:{\scriptsize $f'(x)$}] (x3) at (0,0) {};
+            \node[va, label=left:{\scriptsize $f'(a)=g'(a)$}] (a3) at (0,0.8) {};
+            \node[v, label=left:{\scriptsize $g'(y)$}] (y3) at (0,1.6) {};
+            \draw[e] (x3) -- (a3);
+            \draw[e] (a3) -- (y3);
+            \draw[er] (x3) to[bend right=40] node[right, font=\scriptsize, red!75!black] {$f'(x) < g'(y)$} (y3);
+            \node[font=\footnotesize, red!75!black] at (0.35,-0.45) {$D \notin \mathcal{P}_{\mlr 2}$ (wys. $\wlr 3$)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Kontrprzykład dla warunku (AP) w klasie $\mathcal{P}_{\mlr 2}$ skończonych posetów o wysokości $\mlr 2$: sklejenie dwóch łańcuchów dwuelementowych $B_0$ i $B_1$ w punkcie $a$ wymusza powstanie łańcucha trzyelementowego $C_3$.}
+    \label{fig:brak_ap}
+\end{figure}
+
+W pracy \cite{Kubis2024} udowodniono dwa bardzo przydatne fakty upraszczające weryfikację aksjomatów klasy Fraïsségo:
+\begin{itemize}[leftmargin=2em]
+    \item \emph{Fakt 6 z \cite{Kubis2024}:} Sprawdzając \textbf{(AP)}, wystarczy ograniczyć się do zanurzeń kanonicznych $A \subs B_0$ i $A \subs B_1$ takich, że $B_0 \cap B_1 = A$.
+    \item \emph{Fakt 7 z \cite{Kubis2024}:} Jeżeli klasa $\F$ ma obiekt słabo początkowy (tzn. taki $A_0 \in \F$, który zanurza się w każdy obiekt z $\F$ --- w klasach relacyjnych z pustą strukturą jest nim $A_0 = \emptyset$) oraz spełnia \textbf{(AP)}, to automatycznie spełnia również \textbf{(D)}.
+\end{itemize}
+
+\subsection{Injektywność, jednorodność i twierdzenie Fraïsségo}
+
+\begin{defi}[Struktura injektywna, uniwersalna i jednorodna \cite{Kubis2024}]
+    Niech $U$ będzie strukturą relacyjną o wieku $\F = \Age(U)$.
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item Strukturę $U$ nazywamy \textbf{injektywną} (względem $\F$), jeśli spełnia warunek rozszerzania:
+        \begin{equation*}
+            \text{\textbf{(E)}} \quad \forall\, A, B \in \F\; \Big(A \text{ podstruktura } B \implies \forall\, \emb{e}{A}{U}\; \exists\, \emb{f}{B}{U},\; f|_A = e\Big).
+        \end{equation*}
+        \item Strukturę $U$ nazywamy \textbf{uniwersalną} dla klasy $\F$, jeśli każda przeliczalna struktura $X$ o wieku $\Age(X) \subs \F$ zanurza się w $U$.
+        \item Strukturę $U$ nazywamy \textbf{jednorodną} (w sensie Fraïsségo), jeśli dla każdego $A \in \F$ i dowolnych zanurzeń $\emb{e_0, e_1}{A}{U}$ istnieje automorfizm $h \in \Aut(U)$ taki, że $e_1 = h \circ e_0$. Równoważnie: każdy izomorfizm między skończonymi podstrukturami $A_0, A_1 \subs U$ przedłuża się do automorfizmu $h \in \Aut(U)$.
+    \end{enumerate}
+\end{defi}
+
+\begin{przyklad}[Jednorodność $\ang{\Q, \mlr}$ oraz jej brak w $\ang{\N, \mlr}$]
+    Choć $\Age(\N) = \Age(\Q) = \Lfin$, struktura $\ang{\Q, \mlr}$ jest jednorodna, a $\ang{\N, \mlr}$ nie jest:
+    \begin{itemize}[leftmargin=2em]
+        \item W $\ang{\N, \mlr}$ podzbiory jednoelementowe $\{0\}$ i $\{1\}$ są izomorficzne (przez $h_0(0) = 1$), ale $h_0$ \textbf{nie przedłuża się} do żadnego automorfizmu $\N$, ponieważ $0$ jest elementem najmniejszym, natomiast poniżej $1$ leży element $0$. W gruncie rzeczy $\Aut(\ang{\N, \mlr}) = \{\id_{\N}\}$.
+        \item W $\ang{\Q, \mlr}$ każdy izomorfizm skończonych podzbiorów $a_1 < \dots < a_n$ na $b_1 < \dots < b_n$ przedłuża się do przedziałami liniowego (afinicznego) automorfizmu całej prostej $\Q$.
+    \end{itemize}
+\end{przyklad}
+
+Fundamentalny rezultat teorii łączy wszystkie powyższe pojęcia w jedno twierdzenie.
+
+\begin{tw}[Twierdzenie Fraïsségo \cite{Fraisse,Kubis2024}]\label{tw:fraisse}
+    Dla każdej klasy Fraïsségo $\F$ istnieje jedyna (z dokładnością do izomorfizmu) przeliczalna struktura injektywna $U = \FLim(\F)$ o wieku $\Age(U) = \F$, zwana \textbf{granicą Fraïsségo} klasy $\F$. Ponadto $U$ jest uniwersalna dla $\F$ oraz jednorodna. Odwrotnie, wiek każdej przeliczalnej struktury jednorodnej jest klasą Fraïsségo.
+\end{tw}
+
+\begin{przyklad}[Klasyczne granice Fraïsségo z wykładów \cite{Kubis2024}]
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $\FLim(\Lfin) \approx \ang{\Q, \mlr}$ --- gęsty porządek liniowy bez końców (twierdzenie Cantora).
+        \item Dla klasy $\mathcal{G}_{\mathrm{fin}}$ wszystkich skończonych grafów prostych granicą Fraïsségo $\FLim(\mathcal{G}_{\mathrm{fin}})$ jest \textbf{graf Rado} (graf losowy Erdősa--Rényiego).
+        \item Dla klasy $\Pfin$ wszystkich skończonych posetów granicą Fraïsségo jest tytułowy \textbf{generyczny poset} $\ang{\PP, \mlr} = \FLim(\Pfin)$, którego budowie i własnościom poświęcone są Rozdziały 3--5.
+    \end{enumerate}
+\end{przyklad}
+
+% ======================================================================
+\section{Wprowadzenie do teorii kategorii, Lemat Rasiowej--Sikorskiego i ciągi generyczne}
+% ======================================================================
+
+W wykładach prof. Wiesława Kubisia z rocznika 2023/2024 \cite{Kubis2023} konstrukcja struktur generycznych prowadzona jest w ogólnym, eleganckim języku \textbf{teorii kategorii}. Pozwala on nie tylko ujednolicić dowód istnienia granicy Fraïsségo za pomocą pojęcia \emph{ciągu generycznego} i \emph{kogranicy}, lecz także precyzyjnie zinterpretować własności porządkowe generycznego posetu (takie jak samodualność czy brak kresów). W tym rozdziale wprowadzamy od podstaw wszystkie pojęcia kategoryjne używane w dalszej części pracy oraz formułujemy i dowodzimy Lemat Rasiowej--Sikorskiego.
+
+\subsection{Kategorie, podkategorie i kategoria odwrócona}
+
+\begin{defi}[Kategoria \cite{Kubis2023}]
+    \textbf{Kategorią} nazywamy strukturę $\K = \ang{V, A, \dom, \cod, \circ}$, gdzie:
+    \begin{enumerate}[label=\textbf{(K\arabic*)},start=0,leftmargin=2.8em]
+        \item $V$ jest klasą \textbf{obiektów} (oznaczaną przez $\Ob(\K) := V$), $A$ jest klasą \textbf{strzałek} (zwanych też \textbf{morfizmami}), a $\dom, \cod \colon A \to V$ przypisują każdej strzałce $f \in A$ jej \textbf{dziedzinę} $\dom(f)$ i \textbf{przeciwdziedzinę} $\cod(f)$. Jeśli $\dom(f) = u$ i $\cod(f) = v$, piszemy $\fun{f}{u}{v}$; klasę wszystkich strzałek z $u$ do $v$ oznaczamy przez $\K(u, v)$.
+        \item $\circ$ jest częściowym działaniem dwuargumentowym (\textbf{składaniem}) na strzałkach: złożenie $f \circ g$ jest określone wtedy i tylko wtedy, gdy $\dom(f) = \cod(g)$, przy czym wówczas $\dom(f \circ g) = \dom(g)$ oraz $\cod(f \circ g) = \cod(f)$.
+        \item \emph{Łączność składania:} $(f \circ g) \circ h = f \circ (g \circ h)$ dla wszystkich strzałek $f, g, h$, dla których złożenia $f \circ g$ i $g \circ h$ są określone.
+        \item \emph{Istnienie identyczności:} dla każdego obiektu $v \in \Ob(\K)$ istnieje strzałka $\fun{\id_v}{v}{v}$ (tzw. pętla identycznościowa) taka, że $f \circ \id_v = f$ oraz $\id_v \circ g = g$ dla wszystkich strzałek $f, g$ spełniających $\dom(f) = v$ i $\cod(g) = v$.
+    \end{enumerate}
+\end{defi}
+
+Aksjomaty \textbf{(K2)} i \textbf{(K3)} zobrazowano graficznie na Rysunku \ref{fig:kat_aksjomaty}.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        pt/.style={circle, fill=black, inner sep=1.4pt},
+        ar/.style={-latex, thick},
+        ar2/.style={-latex, thick, blue!70!black},
+        ar3/.style={-latex, thick, green!50!black},
+        ar4/.style={-latex, thick, red!75!black}]
+
+        % Panel (a): Łączność (K2)
+        \begin{scope}[xshift=0cm]
+            \node[font=\footnotesize\bfseries] at (2.4,2.3) {(a) Łączność składania (K2)};
+            \node[pt, label=left:{\scriptsize $u$}] (u) at (0,0.9) {};
+            \node[pt, label=above:{\scriptsize $v$}] (v) at (1.5,1.7) {};
+            \node[pt, label=above:{\scriptsize $w$}] (w) at (3.3,1.7) {};
+            \node[pt, label=right:{\scriptsize $z$}] (z) at (4.6,0.5) {};
+
+            \draw[ar] (u) -- node[above left, font=\scriptsize] {$h$} (v);
+            \draw[ar] (v) -- node[above, font=\scriptsize] {$g$} (w);
+            \draw[ar] (w) -- node[above right, font=\scriptsize] {$f$} (z);
+            \draw[ar2] (u) -- node[above, font=\scriptsize] {$g \circ h$} (w);
+            \draw[ar3] (v) -- node[below left, font=\scriptsize] {$f \circ g$} (z);
+            \draw[ar4] (u) to[bend right=22] node[below, font=\scriptsize] {$(f \circ g) \circ h = f \circ (g \circ h)$} (z);
+        \end{scope}
+
+        % Panel (b): Identyczność (K3)
+        \begin{scope}[xshift=7.6cm]
+            \node[font=\footnotesize\bfseries] at (2.0,2.3) {(b) Identyczność $\id_v$ (K3)};
+            \node[pt, label=left:{\scriptsize $u$}] (u2) at (0,1.4) {};
+            \node[pt, label=above:{\scriptsize $v$}] (v2) at (2.0,0.85) {};
+            \node[pt, label=right:{\scriptsize $w$}] (w2) at (4.0,1.4) {};
+
+            \draw[ar] (u2) -- node[above, font=\scriptsize] {$g = \id_v \circ g$} (v2);
+            \draw[ar] (v2) -- node[above, font=\scriptsize] {$f = f \circ \id_v$} (w2);
+            \draw[ar3] (v2) to[out=-135, in=-45, looseness=11] node[below, font=\scriptsize] {$\id_v$} (v2);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Graficzna ilustracja aksjomatów kategorii (na wzór wykładów \cite{Kubis2023}): (a) łączność składania strzałek (K2); (b) neutralność pętli identycznościowej $\id_v$ (K3).}
+    \label{fig:kat_aksjomaty}
+\end{figure}
+
+\begin{przyklad}[Trzy kluczowe przykłady kategorii \cite{Kubis2023}]\label{przyk:kategorie}
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \emph{Kategoria zbiorów $\Ens$:} Obiektami są wszystkie zbiory, strzałkami są odwzorowania między zbiorami, składaniem jest zwykłe składanie funkcji, a identycznościami odwzorowania tożsamościowe $\id_X(x) = x$. Ograniczając strzałki wyłącznie do odwzorowań różnowartościowych (1--1), dostajemy podkategorię $\Ens^{1\text{-}1}$.
+        \item \emph{Kategoria $\Pfin$ skończonych posetów z zanurzeniami:} Obiektami są skończone posety, a strzałkami wszystkie zanurzenia porządkowe $\emb{f}{A}{B}$. Złożenie zanurzeń jest zanurzeniem, a $\id_A$ jest zanurzeniem. Analogicznie rozważamy większą kategorię $\LL$ wszystkich przeliczalnych posetów wraz z zanurzeniami.
+        \item \emph{Pojedynczy poset $\ang{X, \mlr}$ jako kategoria:} Każdy poset $\ang{X, \mlr}$ można traktować jako małą kategorię, przyjmując $\Ob(X) := X$ oraz uznając, że zbiór strzałek z $x$ do $y$ ma dokładnie jeden element (parę $\ang{x, y}$), gdy $x \mlr y$, oraz jest pusty, gdy $x \not\mlr y$:
+        \begin{equation*}
+            |X(x, y)| = \begin{cases}
+                1, & \text{gdy } x \mlr y, \\
+                0, & \text{gdy } x \not\mlr y.
+            \end{cases}
+        \end{equation*}
+        Wówczas istnienie identyczności $\id_x = \ang{x, x}$ odpowiada dokładnie \textbf{zwrotności}, a możliwość złożenia $\ang{y, z} \circ \ang{x, y} := \ang{x, z}$ odpowiada dokładnie \textbf{przechodniości} porządku! Łączność zachodzi automatycznie, ponieważ między każdymi dwoma obiektami istnieje co najwyżej jedna strzałka.
+    \end{enumerate}
+\end{przyklad}
+
+W każdej kategorii definiujemy następujące podstawowe pojęcia \cite{Kubis2023}:
+\begin{itemize}[leftmargin=2em]
+    \item Strzałkę $\fun{e}{u}{v}$ nazywamy \textbf{monomorfizmem}, jeśli dla wszystkich $f_1, f_2$ z $e \circ f_1 = e \circ f_2$ wynika $f_1 = f_2$ (w $\Ens$ są to dokładnie odwzorowania różnowartościowe, a w $\Pfin$ wszystkie zanurzenia są monomorfizmami).
+    \item Strzałkę $\fun{h}{u}{v}$ nazywamy \textbf{izomorfizmem}, gdy istnieje strzałka $\fun{g}{v}{u}$ (zwana odwrotnością $h^{-1}$) taka, że $h \circ g = \id_v$ oraz $g \circ h = \id_u$. Izomorfizm o $\dom(h) = \cod(h) = v$ nazywamy \textbf{automorfizmem}; zbiór $\Aut_{\K}(v)$ tworzy grupę ze składaniem.
+    \item \textbf{Podkategorią} kategorii $\K$ jest kategoria $\CC$ złożona z podklasy obiektów i strzałek $\K$ z tym samym składaniem i tymi samymi identycznościami; jest ona \textbf{pełna}, jeśli $\CC(u, v) = \K(u, v)$ dla każdych $u, v \in \Ob(\CC)$.
+    \item Obiekt $a \in \Ob(\K)$ nazywamy \textbf{początkowym}, jeśli dla każdego $x \in \Ob(\K)$ istnieje \emph{dokładnie jedna} strzałka z $a$ do $x$ (czyli $|\K(a, x)| = 1$), oraz \textbf{słabo początkowym}, jeśli istnieje \emph{co najmniej jedna} taka strzałka ($\K(a, x) \neq \emptyset$). Na przykład w kategoriach $\Ens$ oraz $\Pfin$ obiektem początkowym (a więc i słabo początkowym) jest zbiór pusty $\emptyset$ (jedyna strzałka to funkcja pusta $\emptyset \to X$), natomiast w posecie $\ang{X, \mlr}$ jako kategorii obiektem początkowym jest element najmniejszy (o ile istnieje).
+\end{itemize}
+
+\begin{defi}[Kategoria odwrócona \cite{Kubis2023}]
+    Dla kategorii $\K$ jej \textbf{kategorią odwróconą} (dualną) nazywamy kategorię $\K^{\mathrm{op}}$, która ma te same obiekty i te same strzałki co $\K$, lecz odwrócone kierunki strzałek ($\dom_{\K^{\mathrm{op}}}(f) := \cod_{\K}(f)$, $\cod_{\K^{\mathrm{op}}}(f) := \dom_{\K}(f)$) oraz odwrócone składanie: $f \circ_{\K^{\mathrm{op}}} g := g \circ_{\K} f$.
+\end{defi}
+
+\begin{przyklad}[Kategoria odwrócona posetu]
+    Jeśli poset $\ang{X, \mlr}$ potraktujemy jako kategorię, to odwrócenie kierunków strzałek zamienia każdą relację $x \mlr y$ na $y \mlr x$, czyli
+    \begin{equation*}
+        \ang{X, \mlr}^{\mathrm{op}} = \ang{X, \wlr}.
+    \end{equation*}
+    Na przykład $\ang{\N, \mlr}^{\mathrm{op}} = \ang{\N, \wlr}$ (nie jest izomorficzny z $\ang{\N, \mlr}$, gdyż ma element największy zamiast najmniejszego), natomiast $\ang{\Q, \mlr}^{\mathrm{op}} \approx \ang{\Q, \mlr}$ (przez izomorfizm $q \mapsto -q$). W Rozdziale 4 pokażemy, że generyczny poset również jest samodualny: $\PP^{\mathrm{op}} \approx \PP$.
+\end{przyklad}
+
+\subsection{Funktory, produkty, koprodukty i kogranice}
+
+\begin{defi}[Funktor kowariantny \cite{Kubis2023}]
+    Niech $\CC$ i $\K$ będą kategoriami. \textbf{Funktorem kowariantnym} (w skrócie: \textbf{funktorem}) $\fun{F}{\CC}{\K}$ nazywamy przyporządkowanie każdemu obiektowi $C \in \Ob(\CC)$ obiektu $F(C) \in \Ob(\K)$ oraz każdej strzałce $\fun{f}{C_1}{C_2}$ w $\CC$ strzałki $\fun{F(f)}{F(C_1)}{F(C_2)}$ w $\K$, spełniające dwa warunki:
+    \begin{enumerate}[label=\textbf{(F\arabic*)},start=0,leftmargin=2.8em]
+        \item $F(\id_C) = \id_{F(C)}$ dla każdego $C \in \Ob(\CC)$;
+        \item $F(f \circ g) = F(f) \circ F(g)$ dla wszystkich składalnych strzałek $f, g$ w $\CC$.
+    \end{enumerate}
+\end{defi}
+
+\begin{przyklad}[Dwa fundamentalne przykłady funktorów \cite{Kubis2023}]\label{przyk:funktory}
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \emph{Funktor między posetami:} Niech $\ang{X, \mlr_X}$ oraz $\ang{Y, \mlr_Y}$ będą posetami traktowanymi jako kategorie. Odwzorowanie $\fun{F}{X}{Y}$ jest funktorem kowariantnym wtedy i tylko wtedy, gdy dla każdej strzałki $x_0 \mlr_X x_1$ istnieje strzałka $F(x_0) \mlr_Y F(x_1)$ (warunki (F0)--(F1) są wówczas spełnione automatycznie z jedyności strzałek). Zatem \textbf{funktory kowariantne między posetami to dokładnie odwzorowania monotoniczne}! W świetle Przykładu \ref{przyk:zanurzenie}(b) wyjaśnia to, dlaczego sama funktorialność (monotoniczność) nie wystarcza do bycia zanurzeniem porządkowym.
+        \item \emph{Ciąg w kategorii:} Traktując zbiór liczb naturalnych $\ang{\N, \mlr}$ (z naturalnym porządkiem $0 \mlr 1 \mlr 2 \mlr \dots$) jako kategorię, nazywamy \textbf{ciągiem w kategorii $\K$} dowolny funktor $\fun{\vec{u}}{\ang{\N, \mlr}}{\K}$. Pisząc $U_n := \vec{u}(n)$ oraz $u_n^m := \vec{u}(n, m)$ dla $n \mlr m$, dostajemy nieskończony diagram
+        \begin{equation*}
+            U_0 \xrightarrow{u_0^1} U_1 \xrightarrow{u_1^2} U_2 \xrightarrow{u_2^3} \dots \xrightarrow{u_{n-1}^n} U_n \xrightarrow{u_n^{n+1}} U_{n+1} \longrightarrow \dots,
+        \end{equation*}
+        w którym $u_n^n = \id_{U_n}$ oraz $u_l^m \circ u_k^l = u_k^m$ dla $k \mlr l \mlr m$. W szczególności każdy wstępujący łańcuch podstruktur $U_0 \subs U_1 \subs U_2 \subs \dots$ z zanurzeniami kanonicznymi $u_n^m(x) = x$ jest ciągiem w kategorii $\Pfin$.
+    \end{enumerate}
+\end{przyklad}
+
+Kolejna para dualnych pojęć uniwersalnych --- produkt i koprodukt --- odgrywa istotną rolę w kategoryjnej interpretacji posetów.
+
+\begin{defi}[Produkt i koprodukt \cite{Kubis2023}]
+    Niech $\mathcal{X} = (X_s)_{s \in S}$ będzie indeksowaną rodziną obiektów kategorii $\K$ ($S \neq \emptyset$).
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \textbf{Stożkiem} nad $\mathcal{X}$ nazywamy parę $(Y, (f_s)_{s \in S})$, gdzie $Y \in \Ob(\K)$ i $\fun{f_s}{Y}{X_s}$ dla $s \in S$. \textbf{Produktem} rodziny $\mathcal{X}$ nazywamy stożek $(P, (\pi_s)_{s \in S})$ o własności uniwersalnej: dla każdego stożka $(Y, (f_s)_{s \in S})$ nad $\mathcal{X}$ istnieje \emph{dokładnie jedna} strzałka $\fun{h}{Y}{P}$ taka, że $\pi_s \circ h = f_s$ dla każdego $s \in S$. Produkt oznaczamy przez $\prod_{s \in S} X_s$ (dla dwóch obiektów: $X_1 \times X_2$).
+        \item Dualnie, \textbf{kostożkiem} nad $\mathcal{X}$ nazywamy parę $(Y, (f_s)_{s \in S})$ ze strzałkami $\fun{f_s}{X_s}{Y}$. \textbf{Koproduktem} rodziny $\mathcal{X}$ nazywamy kostożek $(K, (\varepsilon_s)_{s \in S})$ o własności uniwersalnej: dla każdego kostożka $(Y, (f_s)_{s \in S})$ istnieje \emph{dokładnie jedna} strzałka $\fun{h}{K}{Y}$ taka, że $h \circ \varepsilon_s = f_s$ dla każdego $s \in S$. Koprodukt oznaczamy przez $\coprod_{s \in S} X_s$ (jest on produktem w kategorii odwróconej $\K^{\mathrm{op}}$).
+    \end{enumerate}
+\end{defi}
+
+Diagramy uniwersalne produktu i koproduktu dla dwóch obiektów $X_1, X_2$ przedstawiono na Rysunku \ref{fig:prod_koprod}.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        obj/.style={font=\normalsize},
+        ar/.style={-latex, thick},
+        aru/.style={-latex, thick, dashed, red!75!black}]
+
+        % Produkt
+        \begin{scope}[xshift=0cm]
+            \node[font=\footnotesize\bfseries] at (1.8,2.55) {(a) Produkt $P = X_1 \times X_2$};
+            \node[obj] (Y) at (1.8,2.0) {$Y$};
+            \node[obj, blue!70!black] (P) at (1.8,0.85) {$P$};
+            \node[obj] (X1) at (0.3,0) {$X_1$};
+            \node[obj] (X2) at (3.3,0) {$X_2$};
+
+            \draw[ar] (Y) to[bend right=20] node[left, font=\scriptsize] {$f_1$} (X1);
+            \draw[ar] (Y) to[bend left=20] node[right, font=\scriptsize] {$f_2$} (X2);
+            \draw[ar, blue!70!black] (P) -- node[above left, font=\scriptsize] {$\pi_1$} (X1);
+            \draw[ar, blue!70!black] (P) -- node[above right, font=\scriptsize] {$\pi_2$} (X2);
+            \draw[aru] (Y) -- node[right, font=\scriptsize] {$\exists!\, h$} (P);
+        \end{scope}
+
+        % Koprodukt
+        \begin{scope}[xshift=6.8cm]
+            \node[font=\footnotesize\bfseries] at (1.8,2.55) {(b) Koprodukt $K = X_1 \sqcup X_2$};
+            \node[obj] (Y2) at (1.8,2.0) {$Y$};
+            \node[obj, blue!70!black] (K) at (1.8,0.85) {$K$};
+            \node[obj] (X1b) at (0.3,0) {$X_1$};
+            \node[obj] (X2b) at (3.3,0) {$X_2$};
+
+            \draw[ar] (X1b) to[bend left=20] node[left, font=\scriptsize] {$f_1$} (Y2);
+            \draw[ar] (X2b) to[bend right=20] node[right, font=\scriptsize] {$f_2$} (Y2);
+            \draw[ar, blue!70!black] (X1b) -- node[above left, font=\scriptsize] {$\varepsilon_1$} (K);
+            \draw[ar, blue!70!black] (X2b) -- node[above right, font=\scriptsize] {$\varepsilon_2$} (K);
+            \draw[aru] (K) -- node[right, font=\scriptsize] {$\exists!\, h$} (Y2);
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Własności uniwersalne produktu (a) i koproduktu (b) dla pary obiektów $X_1, X_2$. W kategorii posetu $\ang{X, \mlr}$ strzałki odpowiadają relacji $\mlr$, więc produkt to $\inf\{X_1, X_2\}$, a koprodukt to $\sup\{X_1, X_2\}$.}
+    \label{fig:prod_koprod}
+\end{figure}
+
+\begin{przyklad}[Produkty i koprodukty w $\Ens$ oraz w posetach \cite{Kubis2023}]\label{przyk:prod_poset}
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item W kategorii zbiorów $\Ens$ produktem rodziny $(X_s)_{s \in S}$ jest jej iloczyn kartezjański (z rzutami na współrzędne $\pi_s$), a koproduktem --- jej suma rozłączna $\bigcup_{s \in S} (X_s \times \{s\})$.
+        \item Niech $\ang{X, \mlr}$ będzie posetem traktowanym jako kategoria oraz $\emptyset \neq S \subs X$. Stożek nad $S$ to element $y \in X$ mający strzałkę do każdego $s \in S$, a więc dokładnie \textbf{ograniczenie dolne} zbioru $S$ ($\forall\, s \in S:\; y \mlr s$). Własność uniwersalna produktu wymaga, by dla każdego ograniczenia dolnego $y$ istniała strzałka $y \to p$, czyli $y \mlr p$. Zatem w kategorii posetu:
+        \begin{equation*}
+            \prod S = \inf S \quad (\text{kres dolny}), \qquad \coprod S = \sup S \quad (\text{kres górny}).
+        \end{equation*}
+        Przykładowo, w posecie $\ang{D_{12}, \mid}$ dzielników liczby $12$ ($D_{12} = \{1, 2, 3, 4, 6, 12\}$) produktem elementów $4$ i $6$ jest $\NWD(4, 6) = 2$, a ich koproduktem $\NWW(4, 6) = 12$. Z kolei poset będący \textbf{górną półkratą} (por. \cite{Kubis2024}) to dokładnie poset mający koprodukty dla wszystkich par elementów, a \textbf{krata} to poset mający produkty i koprodukty dla wszystkich par.
+    \end{enumerate}
+\end{przyklad}
+
+Do sformułowania kategoryjnej granicy Fraïsségo potrzebujemy wreszcie pojęcia \textbf{kogranicy ciągu}.
+
+\begin{defi}[Kogranica ciągu \cite{Kubis2023}]
+    Niech $\fun{\vec{u}}{\ang{\N, \mlr}}{\K}$ będzie ciągiem w kategorii $\K$ ($U_0 \xrightarrow{u_0^1} U_1 \xrightarrow{u_1^2} \dots$). \textbf{Kostożkiem} nad ciągiem $\vec{u}$ nazywamy parę $(Y, (f_n)_{n \in \N})$ złożoną z obiektu $Y \in \Ob(\K)$ i strzałek $\fun{f_n}{U_n}{Y}$ spełniających warunek zgodności $f_m \circ u_n^m = f_n$ dla wszystkich $n \mlr m$.
+    \textbf{Kogranicą} ciągu $\vec{u}$ nazywamy kostożek $(\varinjlim \vec{u}, (\varphi_n)_{n \in \N})$ o własności uniwersalnej \textbf{(KG)}: dla każdego kostożka $(Y, (f_n)_{n \in \N})$ nad $\vec{u}$ istnieje \emph{dokładnie jedna} strzałka $\fun{h}{\varinjlim \vec{u}}{Y}$ spełniająca $h \circ \varphi_n = f_n$ dla każdego $n \in \N$ (Rysunek \ref{fig:kogranica}).
+\end{defi}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        obj/.style={font=\normalsize},
+        ar/.style={-latex, thick},
+        arb/.style={-latex, thick, blue!70!black},
+        aru/.style={-latex, thick, dashed, red!75!black}]
+
+        \node[obj] (U0) at (0,0) {$U_0$};
+        \node[obj] (U1) at (2.0,0) {$U_1$};
+        \node[obj] (U2) at (4.0,0) {$U_2$};
+        \node[obj] (dots) at (5.6,0) {$\cdots$};
+        \node[obj] (Un) at (7.2,0) {$U_n$};
+        \node[obj] (dots2) at (8.8,0) {$\cdots$};
+
+        \node[obj, blue!70!black] (L) at (4.4,1.65) {$\varinjlim \vec{u}$};
+        \node[obj] (Y) at (4.4,3.0) {$Y$};
+
+        \draw[ar] (U0) -- node[below, font=\scriptsize] {$u_0^1$} (U1);
+        \draw[ar] (U1) -- node[below, font=\scriptsize] {$u_1^2$} (U2);
+        \draw[ar] (U2) -- (dots);
+        \draw[ar] (dots) -- (Un);
+        \draw[ar] (Un) -- (dots2);
+
+        \draw[arb] (U0) -- node[above left, font=\scriptsize] {$\varphi_0$} (L);
+        \draw[arb] (U1) -- node[left, font=\scriptsize] {$\varphi_1$} (L);
+        \draw[arb] (U2) -- node[right, font=\scriptsize] {$\varphi_2$} (L);
+        \draw[arb] (Un) -- node[above right, font=\scriptsize] {$\varphi_n$} (L);
+
+        \draw[ar] (U0) to[bend left=26] node[left, font=\scriptsize] {$f_0$} (Y);
+        \draw[ar] (Un) to[bend right=26] node[right, font=\scriptsize] {$f_n$} (Y);
+        \draw[aru] (L) -- node[right, font=\scriptsize] {$\exists!\, h$} (Y);
+    \end{tikzpicture}
+    \caption{Kogranica $\varinjlim \vec{u}$ ciągu $\vec{u} \colon \N \to \K$: każdy zgodny układ strzałek $f_n \colon U_n \to Y$ faktoryzuje się jednoznacznie przez kogranicę.}
+    \label{fig:kogranica}
+\end{figure}
+
+Kogranica ciągu, o ile istnieje, jest wyznaczona jednoznacznie z dokładnością do izomorfizmu (Fakt 5 w \cite{Kubis2023}). Najważniejszy dla nas przypadek opisuje poniższy fakt (Fakt 6 w \cite{Kubis2023}).
+
+\begin{fakt}[Kogranica łańcucha inkluzji \cite{Kubis2023}]
+    Jeżeli $U_0 \subs U_1 \subs U_2 \subs \dots$ jest wstępującym łańcuchem posetów z zanurzeniami kanonicznymi $u_n^m \colon U_n \hookrightarrow U_m$, to jego kogranicą w kategorii posetów z zanurzeniami jest suma mnogościowa
+    \begin{equation*}
+        \varinjlim \vec{u} = \bigcup_{n \in \N} U_n
+    \end{equation*}
+    z porządkiem będącym sumą relacji $\bigcup_{n \in \N} \mlr_{U_n}$ (wraz z inkluzjami $\varphi_n \colon U_n \hookrightarrow \bigcup_{k \in \N} U_k$).
+\end{fakt}
+
+\begin{przyklad}[Kogranice z życia codziennego]
+    Dla łańcucha skończonych przedziałów liczbowych $U_n = \{-n, -n+1, \dots, n\} \subs \Z$ z inkluzjami mamy $\varinjlim \vec{u} = \bigcup_{n \in \N} U_n = \ang{\Z, \mlr}$. Inny przykład z wykładu \cite{Kubis2023} (Przykład 8): w kategorii grup dla ciągu $Z_n = \ang{\Z, +}$ ze strzałkami $z_n^{n+1}(k) = 2k$ (mnożenie przez $2$, które nie jest inkluzją!) kogranicą jest grupa liczb dwójkowo wymiernych $\varinjlim \vec{z} \approx \ang{\{k/2^n : k \in \Z, n \in \N\}, +}$.
+\end{przyklad}
+
+\subsection{Zbiory współkońcowe, Lemat Rasiowej--Sikorskiego i ciąg generyczny}
+
+Aby w ogólnej kategorii skonstruować ciąg, którego kogranica będzie strukturą generyczną, prof. Kubiś w wykładach \cite{Kubis2023} wykorzystuje porządkową wersję Lematu Rasiowej--Sikorskiego. Sformułujemy ją teraz dokładnie wraz z dowodem.
+
+\begin{defi}[Zbiór współkońcowy \cite{Kubis2023}]
+    Niech $\ang{P, \mlr}$ będzie posetem. Podzbiór $D \subs P$ nazywamy \textbf{współkońcowym} (ang. \emph{cofinal}) w $P$, jeżeli dla każdego elementu $p \in P$ istnieje element $d \in D$ leżący powyżej niego:
+    \begin{equation*}
+        \forall\, p \in P\;\; \exists\, d \in D:\quad p \mlr d.
+    \end{equation*}
+\end{defi}
+
+\begin{przyklad}[Zbiory współkońcowe]
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item W posecie $\ang{\N, \mlr}$ zbiór liczb parzystych $D = \{2k : k \in \N\}$ jest współkońcowy (dla każdego $n \in \N$ mamy $n \mlr 2n \in D$), podobnie każdy podzbiór nieskończony $D \subs \N$. Natomiast żaden zbiór skończony $F \subs \N$ nie jest współkońcowy.
+        \item W posecie $\ang{\{0, 1\}^{<\omega}, \sqsubseteq}$ skończonych ciągów zero-jedynkowych z porządkiem prefiksowym, dla każdego $k \in \N$ zbiór $D_k = \{s \in \{0, 1\}^{<\omega} : |s| \wlr k \text{ oraz } s \text{ zawiera co najmniej } k \text{ jedynek}\}$ jest współkońcowy: każdy skończony ciąg $p$ można przedłużyć, dopisując na końcu $k$ jedynek.
+    \end{enumerate}
+\end{przyklad}
+
+\begin{lem}[Lemat Rasiowej--Sikorskiego, wersja porządkowa \cite{Kubis2023}]\label{lem:rs}
+    Niech $\ang{P, \mlr}$ będzie niepustym zbiorem częściowo uporządkowanym, a $\{D_n\}_{n \in \N}$ przeliczalną rodziną zbiorów współkońcowych w $P$. Wówczas istnieje niemalejący ciąg elementów
+    \begin{equation*}
+        p_0 \mlr p_1 \mlr p_2 \mlr \dots, \qquad p_n \in P \text{ dla każdego } n \in \N,
+    \end{equation*}
+    taki, że $p_n \in D_n$ dla każdego $n \in \N$.
+\end{lem}
+
+\begin{dow}
+    Ciąg $\{p_n\}_{n \in \N}$ budujemy rekurencyjnie (korzystając z przeliczalnego aksjomatu wyboru zależnego). Ponieważ $P$ jest niepusty, wybieramy dowolny $q \in P$; ze współkońcowości $D_0$ istnieje element $p_0 \in D_0$ (taki, że $q \mlr p_0$). Załóżmy teraz, że dla pewnego $n \wlr 1$ skonstruowaliśmy już elementy $p_0 \mlr p_1 \mlr \dots \mlr p_{n-1}$ spełniające $p_i \in D_i$ dla wszystkich $i < n$. Ponieważ zbiór $D_n$ jest współkońcowy w $P$, dla elementu $p_{n-1} \in P$ istnieje element $p_n \in D_n$ taki, że $p_{n-1} \mlr p_n$. Otrzymany w ten sposób ciąg spełnia tezę lematu.
+\end{dow}
+
+\begin{uwaga}
+    W klasycznej wersji Lematu Rasiowej--Sikorskiego (stosowanej w algebrach Boole'a i forsingu) zbiory gęste schodzą w dół zamiast w górę (tzn. pracujemy w kategorii odwróconej $\ang{P, \wlr}$), a z ciągu $p_0 \wlr p_1 \wlr \dots$ generuje się filtr przecinający wszystkie zadane zbiory gęste. Sformułowanie z Lematu \ref{lem:rs} jest dokładnie wersją z wykładu prof. Kubisia (\cite{Kubis2023}, Wykład 11, Lemat 1), dostosowaną do budowania rosnących ciągów w kategoriach.
+\end{uwaga}
+
+Możemy teraz precyzyjnie sformułować pojęcie \textbf{ciągu generycznego} w kategorii oraz kategoryjną konstrukcję granicy Fraïsségo. Mówimy, że podkategoria $\F \subs \K$ \textbf{dominuje} kategorię $\K$, jeśli: (D1) dla każdego $X \in \Ob(\K)$ istnieje strzałka $X \to F$ dla pewnego $F \in \Ob(\F)$, oraz (D2) dla każdego $F \in \Ob(\F)$, $Y \in \Ob(\K)$ i strzałki $\fun{f}{F}{Y}$ w $\K$ istnieją $F' \in \Ob(\F)$ i $\fun{g}{Y}{F'}$ takie, że $g \circ f \in \F$. Kategorię $\K$ nazywamy \textbf{przeliczalnie dominowaną}, jeśli istnieje jej przeliczalna podkategoria dominująca (np. dla $\Pfin$ wystarcza pełna podkategoria skończonych posetów o nośnikach będących skończonymi podzbiorami $\N$).
+
+\begin{defi}[Ciąg generyczny w kategorii \cite{Kubis2023}]
+    Ciąg $\fun{\vec{u}}{\ang{\N, \mlr}}{\K}$ w kategorii $\K$ nazywamy \textbf{ciągiem generycznym}, jeśli spełnia dwa warunki:
+    \begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=2.8em]
+        \item[\textbf{(U)}] \emph{uniwersalność:} dla każdego obiektu $X \in \Ob(\K)$ istnieje $n \in \N$ takie, że $\K(X, U_n) \neq \emptyset$ (czyli istnieje strzałka $X \to U_n$);
+        \item[\textbf{(A)}] \emph{własność absorpcji:} dla każdego $n \in \N$, każdego $Y \in \Ob(\K)$ oraz każdej strzałki $\fun{f}{U_n}{Y}$ w $\K$ istnieją $m \wlr n$ oraz strzałka $\fun{g}{Y}{U_m}$ taka, że
+        \begin{equation*}
+            g \circ f = u_n^m.
+        \end{equation*}
+    \end{enumerate}
+\end{defi}
+
+Intuicja stojąca za własnością absorpcji \textbf{(A)} jest niezwykle sugestywna (Rysunek \ref{fig:ciag_gen}): jakiekolwiek skończone rozszerzenie $f \colon U_n \to Y$ wybranego wyrazu ciągu $\vec{u}$ zostanie w pewnym późniejszym kroku $m \wlr n$ „wchłonięte” z powrotem do ciągu poprzez strzałkę $g \colon Y \to U_m$ zgodną ze strzałką przejścia $u_n^m$.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        obj/.style={font=\normalsize},
+        ar/.style={-latex, thick},
+        arr/.style={-latex, thick, red!75!black},
+        arg/.style={-latex, thick, dashed, green!50!black}]
+
+        \node[obj] (U0) at (0,1.4) {$U_0$};
+        \node[obj] (U1) at (1.8,1.4) {$U_1$};
+        \node[obj] (d1) at (3.2,1.4) {$\cdots$};
+        \node[obj] (Un) at (4.6,1.4) {$U_n$};
+        \node[obj] (Um) at (8.4,1.4) {$U_m$};
+        \node[obj] (d2) at (10.1,1.4) {$\cdots$};
+
+        \node[obj, green!45!black] (X) at (1.5,0) {$X$};
+        \node[obj, red!75!black] (Y) at (6.5,0) {$Y$};
+
+        \draw[ar] (U0) -- node[above, font=\scriptsize] {$u_0^1$} (U1);
+        \draw[ar] (U1) -- (d1);
+        \draw[ar] (d1) -- (Un);
+        \draw[ar] (Un) -- node[above, font=\scriptsize] {$u_n^m$} (Um);
+        \draw[ar] (Um) -- (d2);
+
+        \draw[arg] (X) -- node[above left, font=\scriptsize] {(U)} (Un);
+        \draw[arr] (Un) -- node[below left, font=\scriptsize] {$f$} (Y);
+        \draw[arg] (Y) -- node[below right, font=\scriptsize] {$g$ \ (A): $g \circ f = u_n^m$} (Um);
+    \end{tikzpicture}
+    \caption{Ciąg generyczny $\vec{u} \colon \N \to \K$ (na wzór wykładów \cite{Kubis2023}): warunek uniwersalności (U) gwarantuje pojawienie się kopii każdego $X \in \Ob(\K)$, a własność absorpcji (A) gwarantuje wchłonięcie każdego rozszerzenia $f \colon U_n \to Y$ w pewnym późniejszym kroku $U_m$.}
+    \label{fig:ciag_gen}
+\end{figure}
+
+\begin{tw}[Istnienie ciągu generycznego i jego kogranica \cite{Kubis2023}]\label{tw:ciag_gen}
+    Niech $\K$ będzie kategorią skierowaną, z własnością amalgamacji (AP) oraz przeliczalnie dominowaną (w szczególności: kategorią obiektów klasy Fraïsségo wraz z zanurzeniami). Wówczas istnieje ciąg generyczny $\fun{\vec{u}}{\N}{\K}$, a jego kogranica $U = \varinjlim \vec{u}$ jest jedyną (z dokładnością do izomorfizmu) strukturą jednorodną i uniwersalną --- pokrywa się zatem z granicą Fraïsségo $\FLim(\F)$.
+\end{tw}
+
+\begin{proof}[\textbf{Dowód (szkic roli Lematu Rasiowej--Sikorskiego \cite{Kubis2023})}]
+    Wybieramy przeliczalną podkategorię $\F \subs \K$ dominującą $\K$, która sama jest skierowana i ma własność amalgamacji (buduje się ją jako sumę łańcucha $\F_0 \subs \F_1 \subs \dots$, domykając kolejno na amalgamacje). Następnie rozważamy poset $\ang{P_{\F}, \mlr}$, którego elementami są \emph{skończone ciągi} w $\F$, tzn. funktory $\vec{x} \colon \{0, \dots, k-1\} \to \F$, uporządkowane przez przedłużanie ($\vec{x} \mlr \vec{y}$, gdy $\vec{y}$ jest przedłużeniem skończonego ciągu $\vec{x}$). W posecie $P_{\F}$ definiujemy dwie przeliczalne rodziny podzbiorów:
+    \begin{align*}
+        \mathcal{E}_F &:= \{\vec{x} \in P_{\F} : \exists\, i < \dom(\vec{x}),\;\; \F(F, X_i) \neq \emptyset\} \qquad (F \in \Ob(\F)), \\
+        \mathcal{D}_{n, f} &:= \{\vec{x} \in P_{\F} : n < \dom(\vec{x}) \text{ oraz jeśli } X_n = F, \text{ to } \exists\, m \wlr n\;\; \exists\, \fun{g}{F'}{X_m},\; g \circ f = x_n^m\}
+    \end{align*}
+    dla $n \in \N$ i każdej strzałki $\fun{f}{F}{F'}$ w $\F$. Ze skierowania $\F$ każdy zbiór $\mathcal{E}_F$ jest współkońcowy w $P_{\F}$, a z własności amalgamacji \textbf{(AP)} każdy zbiór $\mathcal{D}_{n, f}$ jest współkońcowy w $P_{\F}$ (sklejamy koniec skończonego ciągu $X_{m-1}$ z $F'$ nad $X_n = F$ i dopisujemy amalgamat $X_m$ na końcu ciągu!). Ponieważ rodzina $\{\mathcal{E}_F\} \cup \{\mathcal{D}_{n, f}\}$ jest przeliczalna, \textbf{Lemat Rasiowej--Sikorskiego} (Lemat \ref{lem:rs}) dostarcza rosnącego ciągu skończonych ciągów $\vec{x}_0 \mlr \vec{x}_1 \mlr \dots$ przecinającego wszystkie te zbiory. Ich suma $\vec{u} := \bigcup_{k \in \N} \vec{x}_k \colon \N \to \F$ jest szukanym ciągiem generycznym w $\K$.
+\end{proof}
+
+% ======================================================================
+\section{Klasa $\Pfin$ skończonych posetów i silna własność amalgamacji}
+% ======================================================================
+
+Przejdźmy teraz do głównego przedmiotu naszej pracy: klasy $\Pfin$ wszystkich skończonych posetów (wraz z posetem pustym $\emptyset$) oraz jej granicy Fraïsségo.
+
+\subsection{Dlaczego amalgamacja w $\Pfin$ jest ciekawsza niż w grafach?}
+
+Warto zestawić klasę $\Pfin$ z najprostszą klasą Fraïsségo omawianą na wykładach \cite{Kubis2024} --- klasą $\mathcal{G}_{\mathrm{fin}}$ skończonych grafów prostych.
+
+\begin{przyklad}[Amalgamacja w grafach prostych a problem przechodniości w posetach]
+    Niech $A = \{a\}$, $B_0 = \{x, a\}$ oraz $B_1 = \{a, y\}$ (przy $B_0 \cap B_1 = A$).
+    \begin{itemize}[leftmargin=2em]
+        \item Jeśli $B_0$ i $B_1$ są \textbf{grafami prostymi} z krawędziami $\{x, a\}$ w $B_0$ oraz $\{a, y\}$ w $B_1$, to ich najprostszym amalgamatem jest tzw. \emph{amalgamat swobodny} na $D = \{x, a, y\}$, w którym po prostu \textbf{nie dokładamy żadnej krawędzi} między $x \in B_0 \setminus A$ a $y \in B_1 \setminus A$ (otrzymujemy ścieżkę $x - a - y$).
+        \item Jeśli jednak $B_0$ i $B_1$ są \textbf{posetami} z relacjami $x <_{B_0} a$ oraz $a <_{B_1} y$, to pozostawienie $x \incomp y$ na zbiorze $D = \{x, a, y\}$ \textbf{nie daje posetu}, ponieważ psuje przechodniość! Relacja $x <_D y$ jest \emph{wymuszona} przez pośrednika $a \in A$.
+    \end{itemize}
+\end{przyklad}
+
+Kluczowe pytanie brzmi więc: czy dodanie wyłącznie relacji wymuszonych przez przechodniość nie zepsuje antysymetrii (tj. nie utworzy cykli $x <_D y <_D x$) oraz nie doda przypadkiem żadnych nowych relacji wewnątrz $B_0$ ani wewnątrz $B_1$? Odpowiedź jest twierdząca i daje nawet \textbf{silną własność amalgamacji} (tzn. amalgamat na samym zbiorze $D = B_0 \cup B_1$, bez utożsamiania żadnych dodatkowych punktów poza $A$).
+
+\subsection{Twierdzenie o silnej amalgamacji dla $\Pfin$}
+
+\begin{tw}[Klasa Fraïsségo $\Pfin$ i silna amalgamacja]\label{tw:sap}
+    Klasa $\Pfin$ wszystkich skończonych posetów jest klasą Fraïsségo. Co więcej, spełnia silną własność amalgamacji: dla dowolnych zanurzeń kanonicznych $A \subs B_0$ i $A \subs B_1$ w $\Pfin$ spełniających $B_0 \cap B_1 = A$ istnieje poset $D = \ang{B_0 \cup B_1, \mlr_D} \in \Pfin$ rozszerzający porządki $\mlr_{B_0}$ i $\mlr_{B_1}$.
+\end{tw}
+
+\begin{dow}
+    Sprawdzimy kolejno wszystkie cztery aksjomaty klasy Fraïsségo:
+    \begin{itemize}[leftmargin=2em]
+        \item \textbf{(H)} Podzbiór dowolnego posetu z zawężoną relacją nadal spełnia aksjomaty zwrotności, przechodniości i antysymetrii (są to zdania uniwersalne), a więc należy do $\Pfin$.
+        \item \textbf{(C)} Na ustalonym zbiorze $n$-elementowym istnieje co najwyżej $2^{n^2}$ relacji binarnych, skąd w $\Pfin$ jest co najwyżej przeliczalnie wiele typów izomorficznych.
+        \item \textbf{(D)} Ponieważ $\emptyset \in \Pfin$ jest obiektem słabo początkowym (a nawet początkowym), warunek \textbf{(D)} wynika z \textbf{(AP)} (Fakt 7 w \cite{Kubis2024}); można go też wykazać bezpośrednio, biorąc jako wspólne rozszerzenie posetów $A_1, A_2 \in \Pfin$ ich sumę rozłączną $A_1 \sqcup A_2$ z elementami z różnych składników wzajemnie nieporównywalnymi.
+    \end{itemize}
+
+    Przejdźmy do kluczowego dowodu \textbf{(AP)}. Zgodnie z Faktem 6 w \cite{Kubis2024} wystarczy rozważyć zanurzenia kanoniczne $A \subs B_0$ oraz $A \subs B_1$ spełniające $B_0 \cap B_1 = A$ (przy czym $\mlr_{B_0}|_A = \mlr_{B_1}|_A = \mlr_A$). Na zbiorze $D := B_0 \cup B_1$ definiujemy relację $\mlr_D$ jako jawne domknięcie przechodnie sumy $\mlr_{B_0} \cup \mlr_{B_1}$: dla $x, y \in D$ przyjmujemy $x \mlr_D y$ wtedy i tylko wtedy, gdy zachodzi jeden z czterech warunków:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.4em]
+        \item $x, y \in B_0$ oraz $x \mlr_{B_0} y$;
+        \item $x, y \in B_1$ oraz $x \mlr_{B_1} y$;
+        \item $x \in B_0 \setminus A$, $y \in B_1 \setminus A$ oraz istnieje $a \in A$ takie, że $x \mlr_{B_0} a$ i $a \mlr_{B_1} y$;
+        \item $x \in B_1 \setminus A$, $y \in B_0 \setminus A$ oraz istnieje $a \in A$ takie, że $x \mlr_{B_1} a$ i $a \mlr_{B_0} y$.
+    \end{enumerate}
+
+    Weryfikujemy teraz zachowanie wyjściowych porządków oraz wszystkie trzy aksjomaty posetu:
+
+    \emph{1. Zachowanie porządków na $B_0$ i $B_1$ oraz zwrotność.} Niech $x, y \in B_0$. Przypadki (3) i (4) są wykluczone, gdyż żaden z elementów nie należy do $B_1 \setminus A$. Przypadek (2) może zajść wyłącznie wtedy, gdy $x, y \in B_0 \cap B_1 = A$, lecz na $A$ relacje $\mlr_{B_0}$ i $\mlr_{B_1}$ są identyczne. Zatem dla wszystkich $x, y \in B_0$ mamy $x \mlr_D y \iff x \mlr_{B_0} y$. Symetrycznie $\mlr_D|_{B_1} = \mlr_{B_1}$. W szczególności inkluzje $B_0 \hookrightarrow D$ i $B_1 \hookrightarrow D$ są zanurzeniami kanonicznymi, a dla każdego $x \in D = B_0 \cup B_1$ zachodzi $x \mlr_D x$ (zwrotność).
+
+    \emph{2. Przechodniość.} Niech $x \mlr_D y$ oraz $y \mlr_D z$ dla $x, y, z \in D$. Jeśli wszystkie trzy elementy leżą w $B_0$ (lub wszystkie w $B_1$), teza wynika wprost z przechodniości $\mlr_{B_0}$ (lub $\mlr_{B_1}$). Z symetrii ról $B_0$ i $B_1$ wystarczy rozważyć trzy przypadki mieszane (z których pierwszy, „tam i z powrotem”, zilustrowano na Rysunku \ref{fig:sap_dowod}):
+    \begin{itemize}[leftmargin=2em]
+        \item \emph{Przypadek 2a:} $x \in B_0 \setminus A$, $y \in B_1 \setminus A$, $z \in B_0$. Z (3) istnieje $a_1 \in A$ takie, że $x \mlr_{B_0} a_1$ i $a_1 \mlr_{B_1} y$. Z kolei $y \mlr_D z$ implikuje istnienie $a_2 \in A$ takiego, że $y \mlr_{B_1} a_2$ i $a_2 \mlr_{B_0} z$ (dla $z \in B_0 \setminus A$ wynika to z (4), a dla $z \in A$ wystarczy położyć $a_2 := z$). Z przechodniości $\mlr_{B_1}$ dostajemy $a_1 \mlr_{B_1} a_2$. Ponieważ $a_1, a_2 \in A$, na mocy zgodności porządków na $A$ zachodzi również $a_1 \mlr_{B_0} a_2$. Łącząc to z $x \mlr_{B_0} a_1$ oraz $a_2 \mlr_{B_0} z$, z przechodniości $\mlr_{B_0}$ otrzymujemy $x \mlr_{B_0} z$, czyli $x \mlr_D z$ z (1).
+        \item \emph{Przypadek 2b:} $x \in B_0 \setminus A$, $y \in B_0$, $z \in B_1 \setminus A$. Mamy $x \mlr_{B_0} y$ oraz pewne $a \in A$ spełniające $y \mlr_{B_0} a$ i $a \mlr_{B_1} z$ (dla $y \in B_0 \setminus A$ wynika to z (3), a dla $y \in A$ bierzemy $a := y$). Przechodniość $\mlr_{B_0}$ daje $x \mlr_{B_0} a$, skąd $x \mlr_D z$ na mocy (3).
+        \item \emph{Przypadek 2c:} $x \in B_0 \setminus A$, $y \in B_1 \setminus A$, $z \in B_1 \setminus A$. Z (3) mamy $x \mlr_{B_0} a \mlr_{B_1} y$ dla pewnego $a \in A$, a z (2) zachodzi $y \mlr_{B_1} z$. Przechodniość $\mlr_{B_1}$ daje $a \mlr_{B_1} z$, więc z (3) zachodzi $x \mlr_D z$.
+    \end{itemize}
+
+    \emph{3. Antysymetria.} Załóżmy, że $x \mlr_D y$ oraz $y \mlr_D x$. Jeśli $x, y \in B_0$ lub $x, y \in B_1$, to $x = y$ wynika z antysymetrii $\mlr_{B_0}$ lub $\mlr_{B_1}$. Przypuśćmy nie wprost (bez straty ogólności), że $x \in B_0 \setminus A$ oraz $y \in B_1 \setminus A$. Wtedy na mocy (3) i (4) istnieją $a_1, a_2 \in A$ takie, że
+    \begin{equation*}
+        x \mlr_{B_0} a_1 \mlr_{B_1} y \qquad \text{oraz} \qquad y \mlr_{B_1} a_2 \mlr_{B_0} x.
+    \end{equation*}
+    Z przechodniości $\mlr_{B_1}$ otrzymujemy $a_1 \mlr_{B_1} a_2$, a ponieważ $a_1, a_2 \in A$, zachodzi też $a_1 \mlr_{B_0} a_2$. Z drugiej strony przechodniość $\mlr_{B_0}$ daje $a_2 \mlr_{B_0} x \mlr_{B_0} a_1$, więc $a_2 \mlr_{B_0} a_1$. Z antysymetrii $\mlr_{B_0}$ wynika stąd $a_1 = a_2$. W konsekwencji $a_1 \mlr_{B_0} x \mlr_{B_0} a_1$, co z antysymetrii $\mlr_{B_0}$ daje $x = a_1 \in A$ --- sprzeczność z założeniem $x \in B_0 \setminus A$.
+
+    Wykazaliśmy, że $\ang{D, \mlr_D} \in \Pfin$ jest poprawnym silnym amalgamatem $B_0$ i $B_1$ nad $A$.
+\end{dow}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        v/.style={circle, draw=black, fill=white, inner sep=1.8pt, font=\scriptsize},
+        va/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.8pt, font=\scriptsize},
+        e0/.style={-latex, thick, green!45!black},
+        e1/.style={-latex, thick, orange!75!black},
+        en/.style={-latex, thick, dashed, red!75!black}]
+
+        % Panel (a): Przechodniość 2a (tam i z powrotem)
+        \begin{scope}[xshift=0cm]
+            \node[font=\footnotesize\bfseries] at (2.2,2.55) {(a) Przechodniość „tam i z powrotem”};
+            \draw[rounded corners=6pt, draw=blue!60, fill=blue!5, dashed] (1.65,0.2) rectangle (2.75,2.05);
+            \node[font=\scriptsize, blue!70!black] at (2.2,1.85) {$A$};
+
+            \node[v] (x) at (0.15,0.5) {$x$};
+            \node[va] (a1) at (2.2,0.6) {$a_1$};
+            \node[v] (y) at (4.25,1.1) {$y$};
+            \node[va] (a2) at (2.2,1.4) {$a_2$};
+            \node[v] (z) at (0.15,1.75) {$z$};
+
+            \draw[e0] (x) -- node[below, font=\scriptsize] {$B_0$} (a1);
+            \draw[e1] (a1) -- node[below right, font=\scriptsize] {$B_1$} (y);
+            \draw[e1] (y) -- node[above right, font=\scriptsize] {$B_1$} (a2);
+            \draw[e0] (a2) -- node[above, font=\scriptsize] {$B_0$} (z);
+            \draw[en] (a1) -- node[left, font=\scriptsize] {$\mlr_A$} (a2);
+            \draw[en] (x) to[bend left=22] node[left, font=\scriptsize] {$x \mlr_{B_0} z$} (z);
+
+            \node[font=\scriptsize, green!45!black] at (0.2,-0.15) {$B_0 \setminus A$};
+            \node[font=\scriptsize, orange!75!black] at (4.25,-0.15) {$B_1 \setminus A$};
+        \end{scope}
+
+        % Panel (b): Brak cykli (antysymetria)
+        \begin{scope}[xshift=7.3cm]
+            \node[font=\footnotesize\bfseries] at (2.2,2.55) {(b) Antysymetria: brak cykli};
+            \draw[rounded corners=6pt, draw=blue!60, fill=blue!5, dashed] (1.65,0.2) rectangle (2.75,2.05);
+            \node[font=\scriptsize, blue!70!black] at (2.2,1.85) {$A$};
+
+            \node[v] (xb) at (0.2,1.05) {$x$};
+            \node[va] (a1b) at (2.2,0.6) {$a_1$};
+            \node[v] (yb) at (4.2,1.05) {$y$};
+            \node[va] (a2b) at (2.2,1.4) {$a_2$};
+
+            \draw[e0] (xb) -- node[below left, font=\scriptsize] {$B_0$} (a1b);
+            \draw[e1] (a1b) -- node[below right, font=\scriptsize] {$B_1$} (yb);
+            \draw[e1] (yb) -- node[above right, font=\scriptsize] {$B_1$} (a2b);
+            \draw[e0] (a2b) -- node[above left, font=\scriptsize] {$B_0$} (xb);
+
+            \node[font=\scriptsize, red!75!black, align=center] at (2.2,-0.3) {$a_1 \mlr_{B_1} a_2$ i $a_2 \mlr_{B_0} a_1 \implies a_1 = a_2$\\ $\implies x = a_1 \in A$ --- sprzeczność!};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Wizualizacja dwóch najistotniejszych kroków dowodu Twierdzenia \ref{tw:sap}: (a) w przechodniości „tam i z powrotem” relacja $a_1 \mlr_{B_1} a_2$ przenosi się do $B_0$ przez $A$; (b) cykl między $B_0 \setminus A$ a $B_1 \setminus A$ zapada się do punktu $a_1 = a_2 = x \in A$.}
+    \label{fig:sap_dowod}
+\end{figure}
+
+Aby zobaczyć, jak definicja (1)--(4) działa w nietrywialnej sytuacji, rozpatrzmy pełny, konkretny przykład sklejenia dwóch czteroelementowych posetów wzdłuż dwuelementowego antyłańcucha.
+
+\begin{przyklad}[Jawna amalgamacja dwóch 4-elementowych posetów]\label{przyk:sap_duzy}
+    Niech $A = \{a_1, a_2\}$ będzie antyłańcuchem dwuelementowym ($a_1 \incomp a_2$). Rozważmy dwa rozszerzenia kanoniczne $B_0$ i $B_1$ (Rysunek \ref{fig:sap_przyklad}):
+    \begin{itemize}[leftmargin=2em]
+        \item $B_0 = \{x, a_1, a_2, z\}$, gdzie $x < a_1$, $x < a_2$ oraz $a_2 < z$ (z przechodniości także $x < z$, natomiast $a_1 \incomp z$ i $a_1 \incomp a_2$);
+        \item $B_1 = \{w, a_1, a_2, y\}$, gdzie $a_1 < y$ oraz $w < a_2$ (wszystkie pozostałe pary są nieporównywalne, w szczególności $w \incomp y$, $w \incomp a_1$, $a_2 \incomp y$).
+    \end{itemize}
+    Wyznaczamy amalgamat $D = B_0 \cup B_1 = \{x, w, a_1, a_2, y, z\}$ według punktów (1)--(4) z dowodu Twierdzenia \ref{tw:sap}:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item Z (1) i (2) zachowujemy dokładnie wszystkie relacje wewnątrz $B_0$ oraz wewnątrz $B_1$.
+        \item Z (3) szukamy par $(u, v) \in (B_0 \setminus A) \times (B_1 \setminus A) = \{x, z\} \times \{w, y\}$ powiązanych przez element z $A$:
+        \begin{itemize}
+            \item dla $u = x$, $v = y$ mamy $x <_{B_0} a_1 <_{B_1} y$, więc \textbf{dopisujemy $x <_D y$};
+            \item dla $u = x$, $v = w$ żaden $a \in A$ nie spełnia $a \mlr_{B_1} w$, więc $x \not\mlr_D w$;
+            \item dla $u = z$ nie istnieje żaden $a \in A$ z $z \mlr_{B_0} a$, więc $z \not\mlr_D w$ i $z \not\mlr_D y$.
+        \end{itemize}
+        \item Z (4) szukamy par $(v, u) \in (B_1 \setminus A) \times (B_0 \setminus A) = \{w, y\} \times \{x, z\}$ powiązanych przez $A$:
+        \begin{itemize}
+            \item dla $v = w$, $u = z$ mamy $w <_{B_1} a_2 <_{B_0} z$, więc \textbf{dopisujemy $w <_D z$};
+            \item dla pozostałych par nie ma pośrednika w $A$, więc $w \not\mlr_D x$, $y \not\mlr_D x$, $y \not\mlr_D z$.
+        \end{itemize}
+    \end{enumerate}
+    Ostatecznie między $B_0 \setminus A$ a $B_1 \setminus A$ pojawiły się dokładnie dwie wymuszone relacje ($x <_D y$ przez $a_1$ oraz $w <_D z$ przez $a_2$), podczas gdy pary $(x, w)$, $(y, z)$ i $(w, y)$ pozostały nieporównywalne.
+\end{przyklad}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
+        va/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.7pt, font=\scriptsize},
+        e/.style={-latex, thick},
+        en/.style={-latex, thick, dashed, red!75!black}]
+
+        % B0
+        \begin{scope}[xshift=0cm]
+            \node[v] (x0) at (0.7,0) {$x$};
+            \node[va] (a10) at (0,0.95) {$a_1$};
+            \node[va] (a20) at (1.4,0.95) {$a_2$};
+            \node[v] (z0) at (1.4,1.9) {$z$};
+            \draw[e] (x0) -- (a10);
+            \draw[e] (x0) -- (a20);
+            \draw[e] (a20) -- (z0);
+            \node[font=\footnotesize] at (0.7,-0.55) {$B_0$};
+        \end{scope}
+
+        % B1
+        \begin{scope}[xshift=3.4cm]
+            \node[v] (w1) at (1.4,0) {$w$};
+            \node[va] (a11) at (0,0.95) {$a_1$};
+            \node[va] (a21) at (1.4,0.95) {$a_2$};
+            \node[v] (y1) at (0,1.9) {$y$};
+            \draw[e] (a11) -- (y1);
+            \draw[e] (w1) -- (a21);
+            \node[font=\footnotesize] at (0.7,-0.55) {$B_1$};
+        \end{scope}
+
+        \node[font=\large] at (6.05,0.95) {$\Longrightarrow$};
+
+        % Amalgamat D
+        \begin{scope}[xshift=8.1cm]
+            \node[v] (xd) at (0.7,0) {$x$};
+            \node[v] (wd) at (2.4,0) {$w$};
+            \node[va] (a1d) at (0.7,1.0) {$a_1$};
+            \node[va] (a2d) at (2.4,1.0) {$a_2$};
+            \node[v] (yd) at (0.7,2.0) {$y$};
+            \node[v] (zd) at (2.4,2.0) {$z$};
+
+            \draw[e] (xd) -- (a1d);
+            \draw[e] (xd) -- (a2d);
+            \draw[e] (wd) -- (a2d);
+            \draw[e] (a1d) -- (yd);
+            \draw[e] (a2d) -- (zd);
+
+            \draw[en] (xd) to[bend left=42] node[left, font=\scriptsize, red!75!black] {$x <_D y$} (yd);
+            \draw[en] (wd) to[bend right=42] node[right, font=\scriptsize, red!75!black] {$w <_D z$} (zd);
+
+            \node[font=\footnotesize] at (1.55,-0.55) {Amalgamat $D = B_0 \cup B_1$ nad $A = \{a_1, a_2\}$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Ilustracja Przykładu \ref{przyk:sap_duzy}: diagramy Hassego posetów $B_0$ i $B_1$ (wspólny podposet $A = \{a_1, a_2\}$ wyróżniono na niebiesko) oraz ich silny amalgamat $D$. Czerwone strzałki przerywane zaznaczają nowe relacje wymuszone przez przypadki (3) i (4) domknięcia przechodniego.}
+    \label{fig:sap_przyklad}
+\end{figure}
+
+Na mocy Twierdzeń \ref{tw:fraisse}, \ref{tw:ciag_gen} oraz \ref{tw:sap} otrzymujemy główny obiekt naszej pracy.
+
+\begin{defi}[Generyczny częściowy porządek]
+    \textbf{Generycznym częściowym porządkiem} (lub \textbf{generycznym posetem}) nazywamy jedyną (z dokładnością do izomorfizmu) granicę Fraïsségo klasy $\Pfin$:
+    \begin{equation*}
+        \ang{\PP, \mlr} := \FLim(\Pfin).
+    \end{equation*}
+    W ujęciu kategoryjnym \cite{Kubis2023} jest to kogranica $\varinjlim \vec{u} = \bigcup_{n \in \N} U_n$ dowolnego ciągu generycznego skończonych posetów $\vec{u} \colon \N \to \Pfin$.
+\end{defi}
+
+% ======================================================================
+\section{Jednopunktowy warunek rozszerzania $(E_1)$ i własności $\ang{\PP, \mlr}$}
+% ======================================================================
+
+Definicja injektywności \textbf{(E)} wymaga rozważania dowolnie dużych skończonych rozszerzeń $A \subs B$. Jednak, podobnie jak w charakteryzacji $\ang{\Q, \mlr}$ (gęstość bez końców) oraz grafu Rado (warunek Alicji \cite{Kubis2024}), dla posetów warunek \textbf{(E)} sprowadza się do wyjątkowo poręcznego warunku dołączania pojedynczego punktu.
+
+\subsection{Warunek $(E_1)$: definicja, przykłady i charakteryzacja $\ang{\PP, \mlr}$}
+
+\begin{defi}[Jednopunktowy warunek rozszerzania $(E_1)$]
+    Mówimy, że poset $\ang{P, \mlr}$ spełnia \textbf{warunek $(E_1)$}, jeżeli dla każdego skończonego podzbioru $F \subs P$ oraz każdego jego rozbicia $F = L \sqcup U \sqcup I$ na trzy zbiory parami rozłączne (dowolne z nich mogą być puste), spełniającego trzy warunki zgodności:
+    \begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+        \item $L$ jest domknięty w dół w $F$: jeśli $x \in F$, $l \in L$ i $x \mlr l$, to $x \in L$;
+        \item $U$ jest domknięty w górę w $F$: jeśli $x \in F$, $u \in U$ i $u \mlr x$, to $x \in U$;
+        \item każdy element z $L$ jest ostro mniejszy od każdego elementu z $U$: $\forall\, l \in L\;\; \forall\, u \in U:\; l < u$,
+    \end{enumerate}
+    istnieje element $p \in P \setminus F$ taki, że $l < p$ dla każdego $l \in L$, $p < u$ dla każdego $u \in U$ oraz $p \incomp w$ dla każdego $w \in I$ (w skrócie: $L < p < U$ oraz $p \incomp I$).
+\end{defi}
+
+Geometryczną ideę warunku $(E_1)$ przedstawia Rysunek \ref{fig:e1}. Warto dobrze przećwiczyć, jakie rozbicia $F = L \sqcup U \sqcup I$ są dopuszczalne, a jakie nie.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=1.0, transform shape]
+        % Zbiór U (góra)
+        \draw[rounded corners=7pt, fill=blue!8, draw=blue!70!black, thick] (-1.65, 2.35) rectangle (1.65, 3.25);
+        \node[font=\footnotesize, blue!70!black] at (0, 2.8) {$U$ (domknięty w górę w $F$)};
+        % Zbiór L (dół)
+        \draw[rounded corners=7pt, fill=green!8, draw=green!50!black, thick] (-1.65, -0.45) rectangle (1.65, 0.45);
+        \node[font=\footnotesize, green!50!black] at (0, 0.0) {$L$ (domknięty w dół w $F$)};
+        % Punkt p (środek)
+        \node[circle, draw=red!75!black, fill=red!12, thick, inner sep=3pt, font=\footnotesize\bfseries] (P) at (0, 1.4) {$p$};
+        % Zbiór I (bok)
+        \draw[rounded corners=7pt, fill=orange!10, draw=orange!80!black, thick] (2.4, 0.8) rectangle (4.65, 2.0);
+        \node[font=\footnotesize, orange!80!black, align=center] at (3.52, 1.4) {$I$\\ ($p \incomp w$ dla $w \in I$)};
+        % Strzałki
+        \draw[-latex, thick, green!50!black] (-0.65, 0.45) -- (P);
+        \draw[-latex, thick, green!50!black] (0.65, 0.45) -- (P);
+        \draw[-latex, thick, blue!70!black] (P) -- (-0.65, 2.35);
+        \draw[-latex, thick, blue!70!black] (P) -- (0.65, 2.35);
+        \draw[dashed, thick, orange!80!black] (P) -- node[above, font=\scriptsize] {$\incomp$} (2.4, 1.4);
+        \draw[-latex, dotted, gray!70!black, thick] (-1.8, 0.2) to[bend left=22] node[left, font=\scriptsize] {$l < u$} (-1.8, 2.6);
+    \end{tikzpicture}
+    \caption{Schemat jednopunktowego warunku rozszerzania $(E_1)$: dla każdego dopuszczalnego rozbicia $F = L \sqcup U \sqcup I$ w posecie istnieje punkt $p \notin F$ leżący ostro nad $L$, ostro pod $U$ i nieporównywalny z $I$.}
+    \label{fig:e1}
+\end{figure}
+
+\begin{przyklad}[Dopuszczalne i niedopuszczalne rozbicia w warunku $(E_1)$]\label{przyk:e1}
+    Niech $F = \{a, b, c\}$ tworzy widełki $V$, tzn. $a < b$, $a < c$ oraz $b \incomp c$.
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \emph{Rozbicie dopuszczalne:} $L = \{a\}$, $U = \{b\}$, $I = \{c\}$. Zbiór $L = \{a\}$ jest domknięty w dół, $U = \{b\}$ jest domknięty w górę, oraz $a < b$. Warunek $(E_1)$ daje punkt $p$ spełniający $a < p < b$ oraz $p \incomp c$.
+        \item \emph{Inne rozbicie dopuszczalne:} $L = \{a, b\}$, $U = \emptyset$, $I = \{c\}$. Warunki (a)--(c) zachodzą (warunek (c) pusto, bo $U = \emptyset$). Z $(E_1)$ dostajemy $p$ takie, że $a < p$, $b < p$ oraz $p \incomp c$.
+        \item \emph{Rozbicie niedopuszczalne:} $L = \{b\}$, $U = \emptyset$, $I = \{a, c\}$. Łamie ono warunek (a), gdyż $a < b \in L$, a $a \notin L$. Rzeczywiście, żaden poset nie może mieć elementu $p$ spełniającego jednocześnie $b < p$ i $p \incomp a$: z przechodniości $a < b < p$ wymusza $a < p$!
+        \item \emph{Rozbicie niedopuszczalne:} $L = \{a, b\}$, $U = \{c\}$, $I = \emptyset$. Choć $L$ jest domknięty w dół, a $U$ w górę, złamany jest warunek (c), gdyż $b \not< c$. Istnienie $p$ z $b < p < c$ wymusiłoby z przechodniości $b < c$, co przeczy $b \incomp c$ w $F$.
+    \end{enumerate}
+\end{przyklad}
+
+\begin{tw}[Charakteryzacja generycznego posetu]\label{tw:char}
+    Dla przeliczalnego posetu $P = \ang{P, \mlr}$ następujące trzy warunki są równoważne:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item $P$ spełnia jednopunktowy warunek rozszerzania $(E_1)$;
+        \item $P$ jest strukturą injektywną (spełnia warunek \textbf{(E)} dla klasy $\Pfin$);
+        \item $P \approx \ang{\PP, \mlr}$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    $(1) \iff (2)$: Zauważmy najpierw, że dla skończonego podposetu $F \subs P$ i punktu $p \notin F$, relacja na $F \cup \{p\}$ określona przez $L < p < U$ i $p \incomp I$ jest poprawnym częściowym porządkiem rozszerzającym $\mlr_F$ wtedy i tylko wtedy, gdy rozbicie $F = L \sqcup U \sqcup I$ spełnia warunki (a)--(c). (Konieczność widać wprost z przechodniości, jak w Przykładzie \ref{przyk:e1}; dostateczność sprawdza się natychmiast dla wszystkich trójek zawierających $p$). Wynika stąd od razu implikacja $(2) \implies (1)$, gdyż wystarczy zastosować \textbf{(E)} do zanurzenia kanonicznego $F \hookrightarrow P$ i jednopunktowego rozszerzenia $F \subs F \cup \{p\} \in \Pfin$.
+
+    Dla dowodu implikacji odwrotnej $(1) \implies (2)$ stosujemy indukcję względem liczby dokładanych punktów $k = |B \setminus A|$ (identycznie jak w Faktach 1--2 w wykładach \cite{Kubis2024}). Dla $k = 0$ mamy $B = A$ i wystarczy wziąć $f = e$. Jeśli $k \wlr 1$, wybieramy dowolny punkt $b_0 \in B \setminus A$ i kładziemy $B' := B \setminus \{b_0\}$. Z założenia indukcyjnego (bo $|B' \setminus A| = k - 1$) istnieje zanurzenie $\emb{f'}{B'}{P}$ rozszerzające $e$. Kładąc $F := f'[B']$ oraz
+    \begin{equation*}
+        L := \{f'(x) : x \in B',\; x <_B b_0\}, \quad U := \{f'(x) : x \in B',\; b_0 <_B x\}, \quad I := F \setminus (L \cup U),
+    \end{equation*}
+    otrzymujemy dopuszczalne rozbicie zbioru $F$, ponieważ $B$ jest posetem. Z warunku $(E_1)$ istnieje $p \in P \setminus F$ spełniające $L < p < U$ i $p \incomp I$. Kładąc $f|_{B'} := f'$ oraz $f(b_0) := p$, dostajemy szukane zanurzenie $\emb{f}{B}{P}$ rozszerzające $e$.
+
+    $(2) \iff (3)$: Ponieważ z $(E_1)$ (a więc i z \textbf{(E)}) łatwo wynika $\Age(P) = \Pfin$ (krok po kroku zanurzamy każdy skończony poset, startując od $\emptyset$), równoważność wynika wprost z Twierdzenia Fraïsségo (Twierdzenie \ref{tw:fraisse}), którego część o jednoznaczności dowodzi się metodą „tam i z powrotem” (ang. \emph{back-and-forth}, \cite{Kubis2024}).
+\end{dow}
+
+\begin{przyklad}[Zanurzanie posetu $N$ w $\ang{\PP, \mlr}$ krok po kroku za pomocą $(E_1)$]\label{przyk:zanurz_N}
+    Pokażmy w praktyce, jak w dowolnym posecie spełniającym $(E_1)$ budujemy kopię posetu $N = \{v_1, v_2, v_3, v_4\}$ o relacjach $v_1 < v_2$, $v_3 < v_2$, $v_3 < v_4$ (pozostałe pary nieporównywalne):
+    \begin{enumerate}[label=\textbf{Krok \arabic*:},leftmargin=4.2em]
+        \item Dla $F_0 = \emptyset$ (z $L = U = I = \emptyset$) warunek $(E_1)$ daje dowolny element $p_1 \in P$.
+        \item Dla $F_1 = \{p_1\}$ wybieramy $L = \{p_1\}$, $U = I = \emptyset$; dostajemy $p_2 \in P$ z $p_1 < p_2$.
+        \item Dla $F_2 = \{p_1, p_2\}$ wybieramy $L = \emptyset$, $U = \{p_2\}$, $I = \{p_1\}$ (dopuszczalne, bo $U$ domknięte w górę); dostajemy $p_3 \in P$ z $p_3 < p_2$ oraz $p_3 \incomp p_1$.
+        \item Dla $F_3 = \{p_1, p_2, p_3\}$ wybieramy $L = \{p_3\}$, $U = \emptyset$, $I = \{p_1, p_2\}$ (dopuszczalne, bo $p_3$ jest minimalny w $F_3$); dostajemy $p_4 \in P$ z $p_3 < p_4$ oraz $p_4 \incomp p_1$, $p_4 \incomp p_2$.
+    \end{enumerate}
+    Zbiór $\{p_1, p_2, p_3, p_4\} \subs P$ jest izomorficzny z posetem $N$.
+\end{przyklad}
+
+\subsection{Własności strukturalne generycznego posetu}
+
+Uzbrojeni w warunek $(E_1)$ oraz język kategorii z Rozdziału 2, możemy teraz udowodnić bogaty zestaw zaskakujących własności struktury $\ang{\PP, \mlr}$.
+
+\begin{fakt}[Własności strukturalne $\ang{\PP, \mlr}$]\label{fakt:wlasnosci}
+    Generyczny częściowy porządek $\ang{\PP, \mlr}$ posiada następujące własności:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \textbf{Uniwersalność:} Każdy przeliczalny poset (w szczególności $\ang{\Q, \mlr}$, $\ang{\Z, \mlr}$, nieskończony antyłańcuch $A_\omega$, pełne drzewo binarne $T_2$, jak też dowolna przeliczalna krata czy algebra Boole'a) zanurza się porządkowo w $\PP$.
+        \item \textbf{Jednorodność:} Każdy izomorfizm między skończonymi podzbiorami $\PP$ przedłuża się do automorfizmu $h \in \Aut(\PP)$. W szczególności grupa $\Aut(\PP)$ działa przechodnio na elementach, na parach porównywalnych $a < b$ oraz na parach nieporównywalnych $a \incomp b$.
+        \item \textbf{Gęstość i brak końców:} $\PP$ nie ma elementów minimalnych ani maksymalnych; co więcej, dla każdych $a < b$ w $\PP$ istnieje nieskończenie wiele elementów $c$ spełniających $a < c < b$.
+        \item \textbf{Brak kresów (produktów i koproduktów) dla par nieporównywalnych:} Każde dwa elementy $a, b \in \PP$ mają nieskończenie wiele wspólnych ograniczeń górnych i dolnych, lecz \textbf{żadna para nieporównywalna $a \incomp b$ nie posiada kresu górnego $\sup\{a, b\}$ ani kresu dolnego $\inf\{a, b\}$}. Zatem $\PP$ \emph{nie jest kratą ani nawet półkratą} (por. \cite{Kubis2024}), a traktowany jako kategoria (Przykład \ref{przyk:prod_poset}) nie posiada produktów ani koproduktów dla par nieporównywalnych!
+        \item \textbf{Samodualność:} Kategoria odwrócona $\PP^{\mathrm{op}} = \ang{\PP, \wlr}$ jest izomorficzna z $\ang{\PP, \mlr}$.
+        \item \textbf{Fraktalne samopodobieństwo:} Dla dowolnych $a, b \in \PP$ z $a < b$ wszystkie poniższe podposety są izomorficzne z całym generycznym posetem $\ang{\PP, \mlr}$:
+        \begin{itemize}
+            \item przedział otwarty $(a, b) := \{x \in \PP : a < x < b\}$,
+            \item stożki otwarte $a^\uparrow := \{x \in \PP : x > a\}$ oraz $a^\downarrow := \{x \in \PP : x < a\}$,
+            \item zbiór elementów nieporównywalnych z $a$, tj. $a^\incomp := \{x \in \PP : x \incomp a\}$.
+        \end{itemize}
+    \end{enumerate}
+\end{fakt}
+
+\begin{dow}
+    \emph{Ad (1)--(2):} Wynikają bezpośrednio z Twierdzenia Fraïsségo (Twierdzenie \ref{tw:fraisse}), ponieważ dla każdego przeliczalnego posetu $X$ zachodzi $\Age(X) \subs \Pfin$.
+
+    \emph{Ad (3):} Dla dowolnego $a \in \PP$ stosujemy $(E_1)$ do $F = \{a\}$: biorąc $L = \{a\}, U = I = \emptyset$, dostajemy $p > a$ (brak elementu maksymalnego), a biorąc $U = \{a\}, L = I = \emptyset$, dostajemy $q < a$ (brak elementu minimalnego). Dla $a < b$ i dowolnego skończonego zbioru $S \subs (a, b)$ kładziemy $F = \{a, b\} \cup S$ z $L = \{a\}$, $U = \{b\}$, $I = S$, co daje nowy punkt $c \in (a, b) \setminus S$; stąd przedział $(a, b)$ jest nieskończony.
+
+    \emph{Ad (4):} Dla $a, b \in \PP$ i dowolnego skończonego zbioru wspólnych ograniczeń górnych $S$ stosujemy $(E_1)$ do $F = \{a, b\} \cup S$ z $L = \{a, b\}$, $U = \emptyset$, $I = S$ (gdy $a \incomp b$; lub z $L = \{a, b\} \cup S$ ogólnie), dostając nieskończenie wiele wspólnych ograniczeń górnych (i dualnie dolnych). Przypuśćmy teraz nie wprost, że dla pary nieporównywalnej $a \incomp b$ istnieje kres górny $u = \sup\{a, b\}$. Wówczas $a < u$ oraz $b < u$ (gdyż $a \incomp b$ wyklucza $u = a$ i $u = b$). Rozważmy zbiór $F = \{a, b, u\}$ z rozbiciem $L = \{a, b\}$, $U = \{u\}$ oraz $I = \emptyset$. Łatwo sprawdzić warunki (a)--(c): $L$ jest domknięty w dół, $U$ w górę, oraz każdy element z $L$ jest ostro mniejszy od $u$. Na mocy $(E_1)$ istnieje element $p \in \PP \setminus F$ taki, że $a < p$, $b < p$ oraz $p < u$ (Rysunek \ref{fig:brak_kresow}(a)). Zatem $p$ jest wspólnym ograniczeniem górnym $\{a, b\}$ ostro mniejszym od $u$ --- sprzeczność z definicją $\sup\{a, b\}$! Dowód dla $\inf\{a, b\}$ jest całkowicie dualny (zamieniamy role $L$ i $U$).
+
+    \emph{Ad (5):} Zauważmy, że w definicji warunku $(E_1)$ odwrócenie porządku ($\mlr$ na $\wlr$) zamienia jedynie zbiór domknięty w dół $L$ ze zbiorem domkniętym w górę $U$, zachowując warunek (c) oraz nieporównywalność z $I$. Stąd $\PP^{\mathrm{op}} = \ang{\PP, \wlr}$ jest przeliczalnym posetem spełniającym $(E_1)$, a więc z Twierdzenia \ref{tw:char} zachodzi $\PP^{\mathrm{op}} \approx \PP$.
+
+    \emph{Ad (6):} Na mocy Twierdzenia \ref{tw:char} wystarczy dla każdego z podposetów $(a, b)$, $a^\uparrow$, $a^\downarrow$, $a^\incomp$ sprawdzić, że jest przeliczalny (oczywiste, jako podzbiór $\PP$) i spełnia warunek $(E_1)$:
+    \begin{itemize}[leftmargin=2em]
+        \item \emph{Dla $a^\incomp$:} Niech $F \subs a^\incomp$ będzie skończony, a $F = L \sqcup U \sqcup I$ będzie rozbiciem spełniającym (a)--(c). Ponieważ $a \incomp x$ dla każdego $x \in F$, powiększenie zbioru $F$ do $F' := F \cup \{a\}$ z rozbiciem $L' := L$, $U' := U$, $I' := I \cup \{a\}$ nadal spełnia (a)--(c) w całym $\PP$. Stosując $(E_1)$ w $\PP$, dostajemy punkt $p \in \PP \setminus F'$ spełniający $L < p < U$ oraz $p \incomp I \cup \{a\}$. W szczególności $p \incomp a$, czyli $p \in a^\incomp \setminus F$. Zatem $a^\incomp$ spełnia $(E_1)$, skąd $a^\incomp \approx \PP$.
+        \item \emph{Dla $(a, b)$:} Dla skończonego $F \subs (a, b)$ i dopuszczalnego rozbicia $F = L \sqcup U \sqcup I$ kładziemy $F' := F \cup \{a, b\}$ oraz $L' := L \cup \{a\}$, $U' := U \cup \{b\}$, $I' := I$. Ponieważ $a < x < b$ dla każdego $x \in F$, rozbicie $F' = L' \sqcup U' \sqcup I'$ spełnia (a)--(c) w $\PP$. Punkt $p \in \PP \setminus F'$ dany przez $(E_1)$ spełnia $a < p < b$ (czyli $p \in (a, b) \setminus F$) oraz $L < p < U$, $p \incomp I$. Stąd $(a, b) \approx \PP$.
+        \item \emph{Dla $a^\uparrow$ i $a^\downarrow$:} Analogicznie kładziemy $L' := L \cup \{a\}$, $U' := U$, $I' := I$ (dla $a^\uparrow$) oraz $L' := L$, $U' := U \cup \{a\}$, $I' := I$ (dla $a^\downarrow$). \qedhere
+    \end{itemize}
+\end{dow}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
+        vp/.style={circle, draw=red!75!black, fill=red!14, inner sep=1.7pt, font=\scriptsize},
+        e/.style={-latex, thick},
+        er/.style={-latex, thick, dashed, red!75!black}]
+
+        % Panel (a): Brak sup{a,b}
+        \begin{scope}[xshift=0cm]
+            \node[font=\footnotesize\bfseries] at (1.6,2.85) {(a) Dowód braku $\sup\{a, b\}$ ($a \incomp b$)};
+            \node[v] (a) at (0.5,0.3) {$a$};
+            \node[v] (b) at (2.7,0.3) {$b$};
+            \node[v] (u) at (1.6,2.2) {$u$};
+            \node[vp] (p) at (1.6,1.2) {$p$};
+
+            \draw[e, gray!70] (a) to[bend left=18] (u);
+            \draw[e, gray!70] (b) to[bend right=18] (u);
+            \draw[er] (a) -- (p);
+            \draw[er] (b) -- (p);
+            \draw[er] (p) -- node[right, font=\scriptsize, red!75!black] {$p < u$} (u);
+
+            \node[font=\scriptsize, gray!55!black] at (1.6,0.3) {$a \incomp b$};
+            \node[font=\scriptsize, align=center] at (1.6,-0.35) {$L = \{a, b\},\; U = \{u\},\; I = \emptyset$\\ $\implies p$ przeczy minimalności $u$};
+        \end{scope}
+
+        % Panel (b): Fraktalne samopodobieństwo wokół punktu a
+        \begin{scope}[xshift=7.0cm]
+            \node[font=\footnotesize\bfseries] at (2.4,2.85) {(b) Samopodobieństwo $\PP \setminus \{a\} = a^\uparrow \sqcup a^\downarrow \sqcup a^\incomp$};
+            % Stożek górny
+            \draw[fill=blue!10, draw=blue!70!black, thick] (2.4,1.2) -- (1.3,2.45) -- (3.5,2.45) -- cycle;
+            \node[font=\scriptsize, blue!70!black] at (2.4,2.05) {$a^\uparrow \approx \PP$};
+            % Stożek dolny
+            \draw[fill=green!10, draw=green!50!black, thick] (2.4,1.2) -- (1.3,-0.05) -- (3.5,-0.05) -- cycle;
+            \node[font=\scriptsize, green!45!black] at (2.4,0.35) {$a^\downarrow \approx \PP$};
+            % Strefy nieporównywalne (lewa i prawa)
+            \draw[rounded corners=6pt, fill=orange!10, draw=orange!80!black, dashed] (-0.25,0.55) rectangle (1.1,1.85);
+            \draw[rounded corners=6pt, fill=orange!10, draw=orange!80!black, dashed] (3.7,0.55) rectangle (5.05,1.85);
+            \node[font=\scriptsize, orange!75!black, align=center] at (0.42,1.2) {$a^\incomp$\\ $\approx \PP$};
+            \node[font=\scriptsize, orange!75!black, align=center] at (4.38,1.2) {$a^\incomp$\\ $\approx \PP$};
+            % Punkt a
+            \node[circle, draw=red!75!black, fill=red!15, thick, inner sep=2.2pt, font=\scriptsize\bfseries] at (2.4,1.2) {$a$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Ilustracja Faktu \ref{fakt:wlasnosci}: (a) wstawienie elementu $p$ między parę nieporównywalną $\{a, b\}$ a dowolne wspólne ograniczenie górne $u$ wyklucza istnienie $\sup\{a, b\}$; (b) każdy z trzech obszarów wyznaczonych przez dowolny punkt $a \in \PP$ jest wierną kopią całego $\PP$.}
+    \label{fig:brak_kresow}
+\end{figure}
+
+% ======================================================================
+\section{Klasyfikacja Schmerla (1979) i generyczność w sensie Baire'a}
+% ======================================================================
+
+W tej ostatniej części umieścimy generyczny poset na mapie wszystkich przeliczalnych posetów jednorodnych oraz wyjaśnimy, w jakim precyzyjnym sensie jest on „typowym” (generycznym) posetem na zbiorze $\N$.
+
+\subsection{Twierdzenie klasyfikacyjne Schmerla}
+
+W 1979 roku J. H. Schmerl \cite{Schmerl} udowodnił pełną klasyfikację wszystkich przeliczalnych jednorodnych zbiorów częściowo uporządkowanych. Okazuje się, że lista takich struktur jest zaskakująco krótka --- istnieje ich zaledwie przeliczalnie wiele.
+
+\begin{tw}[Schmerl, 1979 \cite{Schmerl}]\label{tw:schmerl}
+    Każdy przeliczalny jednorodny poset jest izomorficzny z dokładnie jedną ze struktur czterech poniższych rodzin (gdzie parametr $n$ przebiega $1 \mlr n \mlr \omega$, przy czym $\omega = |\N|$):
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+        \item \textbf{Antyłańcuchy $A_n$:} zbiór mocy $n$ bez porównywalnych par różnych elementów;
+        \item \textbf{Antyłańcuchy łańcuchów $B_n$:} suma rozłączna $n$ parami nieporównywalnych kopii $\ang{\Q, \mlr}$ (w szczególności $B_1 \approx \ang{\Q, \mlr}$);
+        \item \textbf{Łańcuchy antyłańcuchów $C_n$:} zbiór $n \times \Q$ z porządkiem $\ang{i, q} < \ang{j, r} \iff q < r$ (elementy na tym samym poziomie $q$ są wzajemnie nieporównywalne, natomiast każdy element poziomu $q$ jest mniejszy od każdego elementu wyższego poziomu $r > q$);
+        \item \textbf{Generyczny poset $\ang{\PP, \mlr}$:} jedyny uniwersalny przeliczalny poset jednorodny.
+    \end{enumerate}
+\end{tw}
+
+Zestawienie czterech rodzin z Twierdzenia \ref{tw:schmerl} zawarto w Tabeli \ref{tab:schmerl}, a strukturę trzech „mniejszych” rodzin ($A_n, B_n, C_n$) zilustrowano na Rysunku \ref{fig:schmerl}.
+
+\begin{table}[ht]
+    \centering
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{3.5cm}}
+        \toprule
+        \textbf{Symbol} & \textbf{Nazwa} & \textbf{Opis struktury} & \textbf{Przykładowy zakazany podposet} \\
+        \midrule
+        $A_n$ & Antyłańcuch & Zbiór mocy $n$, brak relacji $<$ & $C_2$ (łańcuch 2-el.) \\
+        $B_n$ & Antyłańcuch łańcuchów & Suma rozłączna $n$ kopii $\ang{\Q, \mlr}$ & widełki $V$, odwrócone $\Lambda$ \\
+        $C_n$ & Łańcuch antyłańcuchów & $n \times \Q$, $\ang{i, q} < \ang{j, r} \iff q < r$ & poset $N$ (oraz $A_{n+1}$) \\
+        $\ang{\PP, \mlr}$ & \textbf{Generyczny poset} & $\FLim(\Pfin)$ --- jedyny uniwersalny & \textbf{brak} ($\Age(\PP) = \Pfin$) \\
+        \bottomrule
+    \end{tabular}
+    \caption{Pełna klasyfikacja przeliczalnych jednorodnych posetów (Twierdzenie Schmerla \cite{Schmerl}).}
+    \label{tab:schmerl}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        v/.style={circle, draw=black, fill=white, inner sep=1.6pt},
+        vb/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.6pt},
+        ar/.style={-latex, thick}]
+
+        % A_3
+        \begin{scope}[xshift=0cm]
+            \node[font=\footnotesize\bfseries] at (0.8,2.5) {(a) $A_3$ (antyłańcuch)};
+            \node[vb] at (0.2,1.1) {};
+            \node[vb] at (0.8,1.1) {};
+            \node[vb] at (1.4,1.1) {};
+            \node[font=\scriptsize] at (0.8,0.1) {brak porównywalności};
+        \end{scope}
+
+        % B_2
+        \begin{scope}[xshift=4.2cm]
+            \node[font=\footnotesize\bfseries] at (1.0,2.5) {(b) $B_2$ (dwie kopie $\Q$)};
+            \draw[ar, blue!70!black] (0.4,0.2) -- (0.4,2.1);
+            \draw[ar, blue!70!black] (1.6,0.2) -- (1.6,2.1);
+            \foreach \y in {0.5, 0.95, 1.4, 1.8} {
+                \node[vb] at (0.4,\y) {};
+                \node[vb] at (1.6,\y) {};
+            }
+            \node[font=\scriptsize] at (0.4,-0.05) {$\Q_1$};
+            \node[font=\scriptsize] at (1.6,-0.05) {$\Q_2$};
+            \node[font=\scriptsize, gray!60!black] at (1.0,1.15) {$\incomp$};
+        \end{scope}
+
+        % C_2
+        \begin{scope}[xshift=8.8cm]
+            \node[font=\footnotesize\bfseries] at (1.3,2.5) {(c) $C_2 = 2 \times \Q$ (poziomy $A_2$)};
+            \foreach \y/\lbl in {0.45/$q_1$, 1.15/$q_2$, 1.85/$q_3$} {
+                \draw[rounded corners=4pt, draw=orange!80!black, fill=orange!8, dashed] (0.1,\y-0.18) rectangle (1.9,\y+0.18);
+                \node[vb] (l\y) at (0.55,\y) {};
+                \node[vb] (r\y) at (1.45,\y) {};
+                \node[font=\scriptsize, orange!75!black] at (2.25,\y) {\lbl};
+            }
+            % Strzałki między poziomami (wszystkie do wszystkich wyżej)
+            \draw[->, gray!75] (0.55,0.63) -- (0.55,0.97);
+            \draw[->, gray!75] (0.55,0.63) -- (1.40,0.97);
+            \draw[->, gray!75] (1.45,0.63) -- (0.60,0.97);
+            \draw[->, gray!75] (1.45,0.63) -- (1.45,0.97);
+
+            \draw[->, gray!75] (0.55,1.33) -- (0.55,1.67);
+            \draw[->, gray!75] (0.55,1.33) -- (1.40,1.67);
+            \draw[->, gray!75] (1.45,1.33) -- (0.60,1.67);
+            \draw[->, gray!75] (1.45,1.33) -- (1.45,1.67);
+            \node[font=\scriptsize] at (1.1,-0.05) {$q_1 < q_2 < q_3$ w $\Q$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Ilustracja trzech nieuniwersalnych rodzin jednorodnych z Twierdzenia Schmerla (Twierdzenie \ref{tw:schmerl}): (a) antyłańcuch $A_3$; (b) antyłańcuch łańcuchów $B_2$; (c) łańcuch antyłańcuchów $C_2$ (każdy punkt niższego poziomu jest mniejszy od każdego punktu wyższego poziomu).}
+    \label{fig:schmerl}
+\end{figure}
+
+\begin{przyklad}[Dlaczego $B_n$ i $C_n$ nie są uniwersalne?]
+    W każdej z rodzin $B_n$ i $C_n$ istnieją proste skończone posety, których nie można w niej zanurzyć:
+    \begin{itemize}[leftmargin=2em]
+        \item \emph{Zakazane wzorce w $B_n$:} W strukturze $B_n$ relacja porównywalności jest relacją równoważności (dwa elementy są porównywalne dokładnie wtedy, gdy leżą w tej samej kopii $\Q$). Dlatego w $B_n$ nie można zanurzyć widełek $V = \{a < b,\; a < c,\; b \incomp c\}$: gdyby $a, b, c \in B_n$, to $a < b$ i $a < c$ wymuszałyby przynależność $a, b, c$ do tej samej kopii $\Q$, a wtedy $b$ i $c$ musiałyby być porównywalne!
+        \item \emph{Zakazane wzorce w $C_n$:} W strukturze $C_n = n \times \Q$ relacja nieporównywalności (wraz z równością) jest relacją równoważności: dwa punkty są nieporównywalne dokładnie wtedy, gdy mają tę samą drugą współrzędną w $\Q$. Dlatego w $C_n$ \textbf{nie można zanurzyć posetu $N$} z Rysunku \ref{fig:posety} ($v_1 < v_2$, $v_3 < v_2$, $v_3 < v_4$, pozostałe pary nieporównywalne): gdyby $\emb{e}{N}{C_n}$ i $e(v_k) = \ang{i_k, q_k}$, to z $v_1 \incomp v_3$, $v_1 \incomp v_4$ i $v_2 \incomp v_4$ mielibyśmy kolejno $q_1 = q_3$, $q_1 = q_4$ oraz $q_2 = q_4$, skąd $q_3 = q_4$, co przeczy $v_3 < v_4$ (wymagającemu $q_3 < q_4$)!
+    \end{itemize}
+\end{przyklad}
+
+\subsection{Generyczność w sensie kategorii Baire'a a losowość grafu Rado}
+
+Na zakończenie warto zestawić znaczenie przymiotnika „generyczny” dla grafu Rado i dla generycznego posetu $\ang{\PP, \mlr}$.
+
+Jak omawiano na wykładach \cite{Kubis2024}, \textbf{graf Rado} ma piękną charakteryzację probabilistyczną: losując niezależnie (z prawdopodobieństwem $1/2$) obecność każdej krawędzi między parami liczb naturalnych, z prawdopodobieństwem $1$ otrzymujemy graf izomorficzny z grafem Rado. Dla posetów \textbf{taka naiwna konstrukcja losowa nie działa}, ponieważ niezależne losowanie par $(n, m) \in \N \times \N$ z prawdopodobieństwem $1$ łamie przechodniość i antysymetrię (w gruncie rzeczy niemal wszystkie skończone posety na $n$ elementach mają wysokość $3$, co wynika ze słynnego twierdzenia Kleitmana--Rothschilda).
+
+Mimo to generyczność $\ang{\PP, \mlr}$ ma w pełni ścisły sens \textbf{topologiczny (kategorii Baire'a)}:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+    \item Zbiór wszystkich relacji binarnych na $\N$ utożsamiamy z przestrzenią Cantora $\{0, 1\}^{\N \times \N}$ (z topologią produktową, będącą przestrzenią polską, tj. zupełną i ośrodkową przestrzenią metryzowalną). Bazowe zbiory otwarte mają postać
+    \begin{equation*}
+        [F, \mlr_F] := \{R \in \{0, 1\}^{\N \times \N} : R|_{F \times F} = \mlr_F\},
+    \end{equation*}
+    czyli ustalają przebieg relacji na zadanym skończonym podzbiorze $F \subs \N$.
+    \item Podzbiór $\Pos(\N) \subs \{0, 1\}^{\N \times \N}$ złożony ze wszystkich częściowych porządków na $\N$ jest w $\{0, 1\}^{\N \times \N}$ \textbf{domknięty}, ponieważ zaprzeczenie któregokolwiek z aksjomatów posetu (zwrotności, przechodniości lub antysymetrii) świadczy się na skończonym (co najwyżej trójelementowym) podzbiorze $\N$, czyli tworzy zbiór otwarty. Jako domknięty podzbiór przestrzeni polskiej, $\Pos(\N)$ sam jest \textbf{przestrzenią polską}.
+    \item Dla każdego ustalonego skończonego $F \subs \N$ oraz każdego rozbicia $F = L \sqcup U \sqcup I$ rozważmy zbiór $G_{F, L, U, I} \subs \Pos(\N)$ tych posetów $R$, w których: \emph{albo} rozbicie $F = L \sqcup U \sqcup I$ nie jest dopuszczalne dla $R|_F$, \emph{albo} istnieje $p \in \N \setminus F$ realizujące warunek $(E_1)$ (tzn. $L <_R p <_R U$ i $p \incomp_R I$).
+    \begin{itemize}
+        \item Zbiór $G_{F, L, U, I}$ jest \textbf{otwarty}, bo zarówno niedopuszczalność na $F$, jak i istnienie świadka $p \in \N \setminus F$ zależy wyłącznie od skończonego podzbioru $F \cup \{p\} \subs \N$.
+        \item Zbiór $G_{F, L, U, I}$ jest \textbf{gęsty} w $\Pos(\N)$: mając dowolny niepusty zbiór bazowy $[K, \mlr_K] \cap \Pos(\N)$ (gdzie $K \subs \N$ jest skończony; bez straty ogólności $F \subs K$), jeżeli rozbicie $F = L \sqcup U \sqcup I$ jest dopuszczalne, to na mocy \textbf{silnej własności amalgamacji} (Twierdzenie \ref{tw:sap}) możemy skleić $K$ z jednopunktowym rozszerzeniem $F \cup \{p\}$ (dla dowolnego $p \in \N \setminus K$) nad $F$, a następnie rozszerzyć otrzymany skończony poset na całe $\N$ (np. dopisując elementy $\N \setminus (K \cup \{p\})$ jako nieporównywalne). Otrzymany poset należy jednocześnie do $[K, \mlr_K]$ oraz do $G_{F, L, U, I}$!
+    \end{itemize}
+    \item Ponieważ jest tylko przeliczalnie wiele skończonych podzbiorów $F \subs \N$ i ich rozbić na trzy części, zbiór posetów na $\N$ spełniających warunek $(E_1)$ jest przekrojem przeliczalnej rodziny zbiorów otwartych i gęstych:
+    \begin{equation*}
+        \{R \in \Pos(\N) : \ang{\N, R} \approx \ang{\PP, \mlr}\} = \bigcap_{F, L, U, I} G_{F, L, U, I}.
+    \end{equation*}
+    Jest to więc zbiór \textbf{rezydualny} (gęsty typu $G_\delta$) w przestrzeni polskiej $\Pos(\N)$. Z punktu widzenia twierdzenia Baire'a o kategorii niemal każdy (typowy) częściowy porządek na $\N$ jest izomorficzny właśnie z generycznym posetem $\ang{\PP, \mlr}$.
+\end{enumerate}
+
+% ======================================================================
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+    \bibitem{Kubis2023}
+    W. Kubiś, \emph{Struktury generyczne --- notatki z wykładów 2023/2024 (Wykłady 1--12)}, Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych UKSW w Warszawie, \url{https://users.math.cas.cz/kubis/courses/generics/}.
+
+    \bibitem{Kubis2024}
+    W. Kubiś, \emph{Struktury generyczne --- notatki z wykładów 2024/2025 (Wykłady 1--14)}, Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych UKSW w Warszawie, \url{https://users.math.cas.cz/kubis/courses/generics/}.
+
+    \bibitem{Fraisse}
+    R. Fraïssé, \emph{Sur l'extension aux relations de quelques propriétés des ordres}, Annales Scientifiques de l'École Normale Supérieure \textbf{71} (1954), 363--388.
+
+    \bibitem{Schmerl}
+    J. H. Schmerl, \emph{Countable homogeneous partially ordered sets}, Algebra Universalis \textbf{9} (1979), nr 3, 317--321.
+
+    \bibitem{Hodges}
+    W. Hodges, \emph{Model Theory}, Encyclopedia of Mathematics and its Applications, vol. 42, Cambridge University Press, Cambridge 1993.
+\end{thebibliography}
+
+\end{document}

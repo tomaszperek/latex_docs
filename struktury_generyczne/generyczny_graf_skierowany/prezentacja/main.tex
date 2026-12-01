@@ -1,0 +1,348 @@
+\documentclass[aspectratio=169,11pt,t,professionalfonts]{beamer}
+\usepackage[main=polish,shorthands=off]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\setbeamertemplate{footline}[frame number]
+
+\makeatletter
+\def\input@path{{styles/}}
+\makeatother
+
+\usepackage[autostyle]{csquotes}
+\usepackage[
+  backend=bibtex,
+  style=numeric,
+  maxbibnames=3,
+  giveninits=true,
+  doi=false,
+  isbn=false,
+  url=false,
+]{biblatex}
+\addbibresource{refs.bib}
+\renewcommand*{\bibfont}{\footnotesize}
+
+\input{macros}
+
+\title[Generyczny graf skierowany $\ang{\DD, \to}$]{Generyczny graf skierowany $\ang{\DD, \to}$}
+\subtitle{Klasa Fraïsségo $\Dfin$, wolna amalgamacja, jawne modele i klasyfikacja Cherlina}
+\author{Tomasz Perek}
+\institute{Matematyka zaoczna III rok, UKSW\\ Prowadzący: prof. dr hab. Wiesław Kubiś}
+\date{2026}
+
+\begin{document}
+
+% ======================================================================
+% SLAJD 1/10: TYTUŁOWY
+% ======================================================================
+\begin{frame}[plain,t]
+  \titlepage
+\end{frame}
+
+% ======================================================================
+% SLAJD 2/10: PODSTAWY TEORETYCZNE
+% ======================================================================
+\begin{frame}{Podstawy teoretyczne: klasa Fraïsségo i ciąg generyczny}
+  \begin{mydef}[Klasa Fraïsségo \cite{kubis2024}]
+    \small Klasa $\F$ skończonych struktur relacyjnych jest \textbf{klasą Fraïsségo}, gdy spełnia:
+    \textbf{(H)} dziedziczność, \textbf{(D)} skierowanie, \textbf{(C)} przeliczalnie wiele typów izomorficznych oraz \textbf{(AP)} własność amalgamacji ($f' \circ f = g' \circ g$).
+  \end{mydef}
+
+  \pause
+  \begin{mythm}[Fraïssé \cite{fraisse,kubis2024}]
+    \small Dla każdej klasy Fraïsségo $\F$ istnieje jedyna (z dokładnością do $\approx$) przeliczalna struktura \textbf{injektywna} $U = \FLim(\F)$ o wieku $\Age(U) = \F$. Ponadto $U$ jest:
+    \begin{itemize}
+      \item \textbf{uniwersalna:} każda przeliczalna $X$ z $\Age(X) \subs \F$ zanurza się w $U$;
+      \item \textbf{jednorodna:} $\forall\, A \in \F\; \forall\, \emb{e_0, e_1}{A}{U}\; \exists\, h \in \Aut(U)\; (e_1 = h \circ e_0)$.
+    \end{itemize}
+  \end{mythm}
+
+  \pause
+  \begin{block}{Ujęcie kategoryjne (wykłady 2023/2024 \cite{kubis2023})}
+    \small Z Lematu Rasiowej--Sikorskiego istnieje \textbf{ciąg generyczny} $\vec{u}\colon \N \to \K$ spełniający \textbf{(U)} uniwersalność i \textbf{(A)} własność absorpcji, a jego \textbf{kogranica} $\varinjlim \vec{u} = \bigcup_{n \in \N} U_n$ jest granicą Fraïsségo.
+  \end{block}
+\end{frame}
+
+% ======================================================================
+% SLAJD 3/10: KLASA D_FIN A POSETY P_FIN
+% ======================================================================
+\begin{frame}{Klasa $\Dfin$ grafów skierowanych (digrafów) a posety $\Pfin$}
+  \begin{mydef}[Graf skierowany i zanurzenie]
+    \small
+    \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+    \textbf{Graf skierowany} (digraf prosty) to struktura $\ang{X, \to}$ z relacją \textbf{przeciwzwrotną} ($\neg(x \to x)$) i \textbf{asymetryczną} ($x \to y \implies \neg(y \to x)$), \textbf{bez przechodniości}. Dla $x \neq y$ są 3 stany: $x \to y$, $y \to x$ lub $x \incomp y$ (brak łuku). Odwzorowanie $\fun{f}{X}{Y}$ jest \textbf{zanurzeniem} ($\emb{f}{X}{Y}$), gdy jest różnowartościowe oraz
+    \begin{equation*}
+      \forall\, x_0, x_1 \in X:\quad x_0 \to_X x_1 \iff f(x_0) \to_Y f(x_1).
+    \end{equation*}
+  \end{mydef}
+
+  \pause
+  {\small Dla klasy $\Dfin$ wszystkich skończonych digrafów (wraz z $\emptyset$):
+  \begin{itemize}
+    \item \textbf{(H)} i \textbf{(C)}: podstruktura indukowana jest digrafem; co najwyżej $3^{\binom{n}{2}}$ digrafów na $n$ wierzchołkach;
+    \item \textbf{(D)}: dla $B_0, B_1 \in \Dfin$ wystarczy rozłączna suma $B_0 \sqcup B_1$ bez łuków pomiędzy nimi.
+  \end{itemize}}
+
+  \pause
+  \begin{alertblock}{Jeden usunięty aksjomat, wielka różnica!}
+    \small Ostry poset = przeciwzwrotność + asymetria + \textbf{przechodniość}. Usunięcie przechodniości dopuszcza m.in. cykle skierowane ($x \to y \to z \to x$) i całkowicie upraszcza amalgamację!
+  \end{alertblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 4/10: WOLNA SILNA AMALGAMACJA W D_FIN
+% ======================================================================
+\begin{frame}{Wolna silna amalgamacja (AP) dla $\Dfin$}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \begin{mythm}[Wolna silna amalgamacja w $\Dfin$]
+        {\footnotesize
+        \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+        Dla zanurzeń kanonicznych $A \subs B_0$, $A \subs B_1$ z $B_0 \cap B_1 = A$ (Fakt 6 \cite{kubis2024}) digraf $D = \ang{B_0 \cup B_1, \to_D}$ o zbiorze łuków
+        \begin{equation*}
+          {\to_D} := {\to_{B_0}} \cup {\to_{B_1}}
+        \end{equation*}
+        należy do $\Dfin$ i czyni inkluzje $B_i \hookrightarrow D$ zanurzeniami.}
+      \end{mythm}
+      \vspace{2pt}
+      {\footnotesize \textbf{Dowód (natychmiastowy):}
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item brak nowych łuków między $B_0 \setminus A$ a $B_1 \setminus A$ ($x \incomp_D y$);
+        \item przeciwzwrotność i asymetria zachowują się, bo na $A = B_0 \cap B_1$ obie relacje są zgodne;
+        \item \textbf{brak przechodniości} = nic nie wymusza łuku $x \to_D y$!
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \onslide<2->{
+      \begin{center}
+      \begin{tikzpicture}[
+          scale=0.82, transform shape,
+          node/.style={circle, draw, fill=white, inner sep=2pt, font=\scriptsize},
+          anod/.style={circle, draw=blue!70!black, fill=blue!12, inner sep=2pt, font=\scriptsize},
+          edge/.style={-latex, thick},
+          noedge/.style={thick, dashed, orange!80!black}]
+        % Górny rząd: B0 i B1
+        \node[node] (x1) at (0,2.15) {$x$};
+        \node[anod] (a1) at (0,3.15) {$a$};
+        \draw[edge] (x1) -- (a1);
+        \node[font=\scriptsize] at (0,1.7) {$B_0$ ($x \to_{B_0} a$)};
+
+        \node[anod] (a2) at (2.8,2.15) {$a$};
+        \node[node] (y2) at (2.8,3.15) {$y$};
+        \draw[edge] (a2) -- (y2);
+        \node[font=\scriptsize] at (2.8,1.7) {$B_1$ ($a \to_{B_1} y$)};
+
+        \node[font=\normalsize] at (1.4,1.25) {$\Downarrow$};
+
+        % Dolny rząd: Amalgamat D
+        \node[node] (x3) at (0.15,0) {$x$};
+        \node[anod] (a3) at (1.4,0.5) {$a$};
+        \node[node] (y3) at (2.65,1.0) {$y$};
+        \draw[edge] (x3) -- (a3);
+        \draw[edge] (a3) -- (y3);
+        \draw[noedge] (x3) to[bend right=24] node[below right, font=\scriptsize, orange!80!black] {$x \incomp_D y$ (brak łuku!)} (y3);
+        \node[font=\scriptsize] at (1.4,-0.55) {Wolny amalgamat $D = B_0 \cup B_1$};
+      \end{tikzpicture}
+      \end{center}
+      {\footnotesize \textbf{Wniosek:} $\Dfin$ jest klasą Fraïsségo $\implies$ istnieje jedyna granica $\ang{\DD, \to} := \FLim(\Dfin)$.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 5/10: WARUNEK ROZSZERZANIA (E1^dig)
+% ======================================================================
+\begin{frame}{Jednopunktowy warunek rozszerzania $(E_1^{\mathrm{dig}})$}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{mydef}[Warunek $(E_1^{\mathrm{dig}})$]
+        {\footnotesize Digraf $\ang{D, \to}$ spełnia \textbf{$(E_1^{\mathrm{dig}})$}, jeśli dla każdego skończonego $F \subs D$ oraz \textbf{dowolnego} rozbicia $F = A \sqcup B \sqcup C$ na trzy parami rozłączne podzbiory istnieje wierzchołek $p \in D \setminus F$ taki, że:
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item $\forall\, a \in A:\; a \to p$,
+          \item $\forall\, b \in B:\; p \to b$,
+          \item $\forall\, c \in C:\; p \incomp c$.
+        \end{itemize}}
+      \end{mydef}
+      \onslide<2->{
+      \begin{mythm}[Charakteryzacja $\ang{\DD, \to}$]
+        {\footnotesize Dla przeliczalnego digrafu $D$:
+        $D$ spełnia $(E_1^{\mathrm{dig}}) \iff D$ injektywny (warunek $(E)$) $\iff D \approx \ang{\DD, \to}$.\\
+        (Zero warunków zgodności na $A, B, C$ --- inaczej niż w $\PP$!)}
+      \end{mythm}
+      }
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \onslide<2->{
+      \vspace{0.1cm}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.84, transform shape]
+        % Zbiór B (góra - z p do B)
+        \draw[rounded corners=6pt, fill=blue!8, draw=blue!70!black] (-1.25, 2.2) rectangle (1.25, 3.05);
+        \node[font=\footnotesize, blue!70!black] at (0, 2.62) {$B$ ($p \to B$)};
+        % Zbiór A (dół - z A do p)
+        \draw[rounded corners=6pt, fill=green!8, draw=green!50!black] (-1.25, -0.35) rectangle (1.25, 0.5);
+        \node[font=\footnotesize, green!50!black] at (0, 0.08) {$A$ ($A \to p$)};
+        % Punkt p (środek)
+        \node[circle, draw=red!75!black, fill=red!12, thick, inner sep=2.5pt, font=\footnotesize] (P) at (0, 1.35) {$p$};
+        % Zbiór C (bok)
+        \draw[rounded corners=6pt, fill=orange!10, draw=orange!80!black] (1.65, 0.8) rectangle (3.05, 1.9);
+        \node[font=\footnotesize, orange!80!black, align=center] at (2.35, 1.35) {$C$\\ ($p \incomp C$)};
+        % Strzałki
+        \draw[-latex, thick, green!50!black] (-0.5, 0.5) -- (P);
+        \draw[-latex, thick, green!50!black] (0.5, 0.5) -- (P);
+        \draw[-latex, thick, blue!70!black] (P) -- (-0.5, 2.2);
+        \draw[-latex, thick, blue!70!black] (P) -- (0.5, 2.2);
+        \draw[dashed, thick, orange!80!black] (P) -- node[above, font=\scriptsize] {$\incomp$} (1.65, 1.35);
+      \end{tikzpicture}
+      \end{center}
+      {\scriptsize \centering Zbiory $A, B, C$ mogą mieć dowolne łuki --- np. $b \to a$ tworzy z $p$ cykl $a \to p \to b \to a$!\par}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 6/10: MODEL ACKERMANNA W BAZIE 3
+% ======================================================================
+\begin{frame}{Jawny model arytmetyczny: konstrukcja Ackermanna w bazie 3}
+  \begin{mydef}[Trójkowy digraf Ackermanna $\ang{\N, \to_{\mathrm{Ack}}}$]
+    {\footnotesize
+    \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+    Niech $d_k(n) \in \{0, 1, 2\}$ oznacza cyfrę przy $3^k$ w zapisie trójkowym liczby $n \in \N$. Dla $x < y$ kładziemy:
+    \begin{equation*}
+      x \to_{\mathrm{Ack}} y \iff d_x(y) = 1, \qquad
+      y \to_{\mathrm{Ack}} x \iff d_x(y) = 2, \qquad
+      x \incomp y \iff d_x(y) = 0.
+    \end{equation*}}
+  \end{mydef}
+
+  \pause
+  \begin{mythm}[Izomorfizm z generycznym digrafem]
+    {\footnotesize
+    \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+    $\ang{\N, \to_{\mathrm{Ack}}} \approx \ang{\DD, \to}$. \textbf{Dowód ($(E_1^{\mathrm{dig}})$):} dla skończonego rozbicia $F = A \sqcup B \sqcup C \subs \N$ niech $M := \max F + 1$ (lub $0$ dla $F = \emptyset$). Zdefiniujmy:
+    \begin{equation*}
+      p := 3^M + \sum_{a \in A} 3^a + \sum_{b \in B} 2 \cdot 3^b.
+    \end{equation*}
+    Ponieważ $p \wlr 3^M > M > \max F$, mamy $p \notin F$ i $x < p$ dla $x \in F$. Z jednoznaczności zapisu w bazie $3$: $d_a(p) = 1$ ($a \to p$), $d_b(p) = 2$ ($p \to b$) oraz $d_c(p) = 0$ ($p \incomp c$).}
+  \end{mythm}
+
+  \pause
+  \begin{exampleblock}{Przykład liczbowy}
+    {\footnotesize Dla $F = \{0, 1, 2, 3\}$ z $A = \{0, 2\}$, $B = \{1\}$, $C = \{3\}$ ($M = 4$) otrzymujemy $p = 3^4 + 3^0 + 2 \cdot 3^1 + 3^2 = 97 = (10121)_3$, więc $0, 2 \to_{\mathrm{Ack}} 97$, $97 \to_{\mathrm{Ack}} 1$ oraz $97 \incomp 3$.}
+  \end{exampleblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 7/10: MODEL PROBABILISTYCZNY I KATEGORIA BAIRE'A
+% ======================================================================
+\begin{frame}{Losowy digraf Erdősa--Rényiego i kategoria Baire'a}
+  \begin{mythm}[Model probabilistyczny]
+    {\footnotesize
+    \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+    Niech $p_+, p_-, p_0 > 0$ spełniają $p_+ + p_- + p_0 = 1$. Dla każdej pary $\{x, y\} \subs \N$ ($x < y$) losujmy niezależnie: $x \to y$ z prawdopodobieństwem $p_+$, $y \to x$ z $p_-$ oraz $x \incomp y$ z $p_0$. Wówczas losowy digraf $G_{\mathrm{los}}$ spełnia
+    \begin{equation*}
+      \Prob\bigl(G_{\mathrm{los}} \approx \ang{\DD, \to}\bigr) = 1.
+    \end{equation*}}
+  \end{mythm}
+
+  \pause
+  \begin{block}{Dowód (niezależność + przeliczalna podaddytywność)}
+    {\footnotesize Ustalmy skończone $F = A \sqcup B \sqcup C \subs \N$ i połóżmy $M := \max F$. Dla każdego $p > M$ zdarzenie $W_p := \{A \to p \to B,\; p \incomp C\}$ ma prawdopodobieństwo $q = p_+^{|A|} p_-^{|B|} p_0^{|C|} > 0$, a dla różnych $p > M$ zdarzenia $W_p$ są \textbf{niezależne}. Szansa, że żaden z pierwszych $N$ kandydatów $p > M$ nie pasuje, wynosi $(1 - q)^N \to 0$. Przeliczalna suma zdarzeń miary $0$ (po wszystkich trójkach $(A, B, C)$) ma miarę $0$.}
+  \end{block}
+
+  \pause
+  \begin{alertblock}{Kategoria Baire'a i kontrast z posetem $\ang{\PP, \mlr}$}
+    {\footnotesize Zbiór modeli $\ang{\DD, \to}$ jest również \textbf{rezydualny} w przestrzeni polskiej digrafów na $\N$. Dla posetu $\PP$ losowanie niezależne i wzory arytmetyczne \textbf{załamują się} przez przechodniość!}
+  \end{alertblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 8/10: WŁASNOŚCI STRUKTURALNE I NIEPODZIELNOŚĆ
+% ======================================================================
+\begin{frame}{Własności strukturalne $\ang{\DD, \to}$: symetrie i niepodzielność}
+  \begin{myfakt}[Konsekwencje teorii Fraïsségo i warunku $(E_1^{\mathrm{dig}})$]
+    \footnotesize
+    \begin{enumerate}
+      \setlength{\itemsep}{1pt}
+      \item \textbf{Uniwersalność:} w $\ang{\DD, \to}$ zanurza się każdy przeliczalny digraf --- m.in. $\ang{\Q, <}$, generyczny poset $\ang{\PP, <}$, generyczny turniej $\TT$ i wszystkie cykle skierowane.
+      \item \textbf{Samodualność:} odwrócenie łuków daje digraf izomorficzny: $\ang{\DD, \leftarrow} \approx \ang{\DD, \to}$ (symetria $(E_1^{\mathrm{dig}})$ przy zamianie $A \leftrightarrow B$).
+      \item \textbf{Fraktalne samopodobieństwo:} dla każdego $a \in \DD$ poddigrafy $a^+ = \{x : a \to x\}$, $a^- = \{x : x \to a\}$ oraz $a^\incomp = \{x : x \incomp a\}$ są izomorficzne z całym $\DD$.
+    \end{enumerate}
+  \end{myfakt}
+
+  \pause
+  \begin{block}{Niepodzielność (własność Ramseya dla kolorowań wierzchołków)}
+    {\footnotesize \textbf{Twierdzenie:} Dla dowolnego podziału $\DD = X_0 \sqcup X_1$ co najmniej jeden z poddigrafów $X_0, X_1$ jest izomorficzny z $\DD$ (w szczególności zawiera kopię $\DD$).\\
+    \textbf{Dowód (nie wprost):} Gdyby ani $X_0$, ani $X_1$ nie spełniały $(E_1^{\mathrm{dig}})$, istniałyby świadki porażki $(A_0, B_0, C_0)$ w $X_0$ oraz $(A_1, B_1, C_1)$ w $X_1$. Stosując $(E_1^{\mathrm{dig}})$ w $\DD$ do $(A_0 \cup A_1, B_0 \cup B_1, C_0 \cup C_1)$, dostajemy $p \in \DD$: jeśli $p \in X_0$, przeczy porażce w $X_0$; jeśli $p \in X_1$, przeczy porażce w $X_1$!}
+  \end{block}
+\end{frame}
+
+% ======================================================================
+% SLAJD 9/10: KLASYFIKACJA CHERLINA VS SCHMERLA
+% ======================================================================
+\begin{frame}{Klasyfikacja Cherlina (1998) i porównanie z posetem $\ang{\PP, \mlr}$}
+  \begin{mythm}[Cherlin, 1998 \cite{cherlin}]
+    {\footnotesize Istnieje dokładnie $2^{\aleph_0}$ (continuum!) nieizomorficznych przeliczalnych \textbf{jednorodnych digrafów} (m.in. rodziny Hensona unikające antyłańcuchów skończonych turniejów). Dla posetów Schmerl \cite{schmerl} udowodnił, że jest ich tylko $\aleph_0$!}
+  \end{mythm}
+  \vspace{-6pt}
+  {\scriptsize
+  \renewcommand{\arraystretch}{1.06}
+  \begin{center}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.45cm} >{\raggedright\arraybackslash}p{5.0cm}}
+    \toprule
+    \textbf{Cecha} & \textbf{Generyczny poset $\ang{\PP, \mlr}$} & \textbf{Generyczny digraf $\ang{\DD, \to}$} \\
+    \midrule
+    Aksjomaty relacji & zwrotność, antysymetria, \textbf{przech.} & przeciwzwrotność, asymetria (\textbf{bez przech.}) \\
+    Amalgamacja (AP) & silna (domknięcie przechodnie) & \textbf{wolna} silna (${\to_D} = {\to_{B_0}} \cup {\to_{B_1}}$) \\
+    Warunek $(E_1)$ & $L$ domkn. w dół, $U$ w górę, $L < U$ & \textbf{dowolne} rozbicie $F = A \sqcup B \sqcup C$ \\
+    Jawny model na $\N$ & brak prostego wzoru cyfrowego & \textbf{Ackermann w bazie $3$} ($p = 3^M + \dots$) \\
+    Model losowy & brak niezależnego losowania & \textbf{Erdős--Rényi} z $p_+, p_-, p_0 > 0$ (p.n.) \\
+    Niepodzielność & tak (głębszy argument) & tak (\textbf{6-linijkowy dowód} z $(E_1^{\mathrm{dig}})$) \\
+    Jednorodne struktury & $\aleph_0$ (4 rodziny, Schmerl 1979) & \textbf{$2^{\aleph_0}$} (monografia Cherlina, 1998) \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  }
+
+  \pause
+  \vspace{-4pt}
+  {\scriptsize \centering \textbf{Paradoks złożoności:} usunięcie przechodniości maksymalnie upraszcza obiekt uniwersalny $\DD$, ale eksplozywnie komplikuje klasyfikację całej rodziny struktur jednorodnych!\par}
+\end{frame}
+
+% ======================================================================
+% SLAJD 10/10: PODSUMOWANIE I LITERATURA
+% ======================================================================
+\begin{frame}{Podsumowanie i literatura}
+  \begin{block}{Najważniejsze wnioski}
+    \scriptsize
+    \begin{itemize}
+      \setlength{\itemsep}{1pt}
+      \item $\Dfin$ ma \textbf{wolną silną amalgamację} bez wymuszonych łuków; granicę $\ang{\DD, \to} = \FLim(\Dfin)$ charakteryzuje bezwarunkowy aksjomat $(E_1^{\mathrm{dig}})$.
+      \item Brak przechodniości daje elementarne modele (Ackermann w bazie $3$, losowy digraf Erdősa--Rényiego) i krótkie dowody samodualności, samopodobieństwa oraz niepodzielności.
+      \item Porównanie z $\ang{\PP, \mlr}$ pokazuje asymetrię: $\DD$ jest \emph{lokalnie prostszy} od $\PP$, lecz klasyfikacja jednorodnych digrafów (Cherlin: $2^{\aleph_0}$) jest nieporównywalnie bogatsza niż posetów (Schmerl: $\aleph_0$).
+    \end{itemize}
+  \end{block}
+
+  \pause
+  \vspace{1pt}
+  {\scriptsize \textbf{Literatura:}}
+  \only<1>{\nocite{*}}
+  {\renewcommand*{\bibfont}{\fontsize{6.5}{7.5}\selectfont}
+  \setlength{\bibitemsep}{0.5pt}
+  \printbibliography[heading=none]}
+\end{frame}
+
+\end{document}

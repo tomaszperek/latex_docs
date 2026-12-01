@@ -1,0 +1,337 @@
+\documentclass[aspectratio=169,11pt,t,professionalfonts]{beamer}
+\usepackage[main=polish,shorthands=off]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\setbeamertemplate{footline}[frame number]
+
+\makeatletter
+\def\input@path{{styles/}}
+\makeatother
+
+\usepackage[autostyle]{csquotes}
+\usepackage[
+  backend=bibtex,
+  style=numeric,
+  maxbibnames=3,
+  giveninits=true,
+  doi=false,
+  isbn=false,
+  url=false,
+]{biblatex}
+\addbibresource{refs.bib}
+\renewcommand*{\bibfont}{\footnotesize}
+
+\input{macros}
+
+\title[Generyczny częściowy porządek $\ang{\PP, \mlr}$]{Generyczny częściowy porządek $\ang{\PP, \mlr}$}
+\subtitle{Klasa Fraïsségo $\Pfin$, silna amalgamacja i własności strukturalne}
+\author{Tomasz Perek}
+\institute{Matematyka zaoczna III rok, UKSW\\ Prowadzący: prof. dr hab. Wiesław Kubiś}
+\date{2026}
+
+\begin{document}
+
+% ======================================================================
+% SLAJD 1/10: TYTUŁOWY
+% ======================================================================
+\begin{frame}[plain,t]
+  \titlepage
+\end{frame}
+
+% ======================================================================
+% SLAJD 2/10: PODSTAWY TEORETYCZNE
+% ======================================================================
+\begin{frame}{Podstawy teoretyczne: klasa Fraïsségo i ciąg generyczny}
+  \begin{mydef}[Klasa Fraïsségo \cite{kubis2024}]
+    \small Klasa $\F$ skończonych struktur relacyjnych jest \textbf{klasą Fraïsségo}, gdy spełnia:
+    \textbf{(H)} dziedziczność, \textbf{(D)} skierowanie, \textbf{(C)} przeliczalnie wiele typów izomorficznych oraz \textbf{(AP)} własność amalgamacji ($f' \circ f = g' \circ g$).
+  \end{mydef}
+
+  \pause
+  \begin{mythm}[Fraïssé \cite{fraisse,kubis2024}]
+    \small Dla każdej klasy Fraïsségo $\F$ istnieje jedyna (z dokładnością do $\approx$) przeliczalna struktura \textbf{injektywna} $U = \FLim(\F)$ o wieku $\Age(U) = \F$. Ponadto $U$ jest:
+    \begin{itemize}
+      \item \textbf{uniwersalna:} każda przeliczalna $X$ z $\Age(X) \subs \F$ zanurza się w $U$;
+      \item \textbf{jednorodna:} $\forall\, A \in \F\; \forall\, \emb{e_0, e_1}{A}{U}\; \exists\, h \in \Aut(U)\; (e_1 = h \circ e_0)$.
+    \end{itemize}
+  \end{mythm}
+
+  \pause
+  \begin{block}{Ujęcie kategoryjne (wykłady 2023/2024 \cite{kubis2023})}
+    \small Z Lematu Rasiowej--Sikorskiego istnieje \textbf{ciąg generyczny} $\vec{u}\colon \N \to \K$ spełniający \textbf{(U)} uniwersalność i \textbf{(A)} własność absorpcji, a jego \textbf{kogranica} $\varinjlim \vec{u} = \bigcup_{n \in \N} U_n$ jest granicą Fraïsségo.
+  \end{block}
+\end{frame}
+
+% ======================================================================
+% SLAJD 3/10: KLASA P_FIN I PROBLEM PRZECHODNIOŚCI
+% ======================================================================
+\begin{frame}{Klasa $\Pfin$ skończonych posetów}
+  \begin{mydef}[Poset i zanurzenie porządkowe]
+    \small
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+    \textbf{Poset} to struktura $\ang{X, \mlr}$ z relacją zwrotną, przechodnią i antysymetryczną ($x \incomp y$: nieporównywalność). Odwzorowanie $\fun{f}{X}{Y}$ jest \textbf{zanurzeniem} ($\emb{f}{X}{Y}$), gdy
+    \begin{equation*}
+      \forall\, x_0, x_1 \in X:\quad x_0 \mlr_X x_1 \iff f(x_0) \mlr_Y f(x_1).
+    \end{equation*}
+  \end{mydef}
+  {\footnotesize \textbf{Uwaga:} sama monotoniczność (funktor kowariantny \cite{kubis2023}) nie zachowuje nieporównywalności!\par}
+
+  \pause
+  \vspace{2pt}
+  {\small Dla klasy $\Pfin$ wszystkich skończonych posetów (wraz z $\emptyset$):
+  \begin{itemize}
+    \item \textbf{(H)} i \textbf{(C)}: podzbiór posetu jest posetem; co najwyżej $2^{n^2}$ relacji na zbiorze $n$-elementowym;
+    \item \textbf{(D)} wynika z \textbf{(AP)} i obiektu słabo początkowego $\emptyset$ (Fakt 7 \cite{kubis2024}), lub z sumy rozłącznej $B_0 \sqcup B_1$.
+  \end{itemize}}
+
+  \pause
+  \begin{alertblock}{Dlaczego amalgamacja w $\Pfin$ jest ciekawsza niż w grafach?}
+    \small W grafach prostych wystarczy nie dokładać krawędzi między $B_0 \setminus A$ a $B_1 \setminus A$ \cite{kubis2024}. W posetach to \textbf{psuje przechodniość}: gdy $x \mlr_{B_0} a \mlr_{B_1} y$ ($a \in A$), relacja $x \mlr_D y$ jest \emph{wymuszona}!
+  \end{alertblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 4/10: KONSTRUKCJA SILNEJ AMALGAMACJI
+% ======================================================================
+\begin{frame}{Silna własność amalgamacji (AP) dla $\Pfin$}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{mythm}[Silna amalgamacja w $\Pfin$]
+        {\small Dla zanurzeń kanonicznych $A \subs B_0$, $A \subs B_1$ z $B_0 \cap B_1 = A$ (Fakt 6 \cite{kubis2024}) istnieje poset $D = \ang{B_0 \cup B_1, \mlr_D} \in \Pfin$ rozszerzający $\mlr_{B_0}$ i $\mlr_{B_1}$.}
+      \end{mythm}
+      \vspace{2pt}
+      {\small \textbf{Jawna definicja domknięcia przechodniego} $\mlr_D$ na $D := B_0 \cup B_1$: piszemy $x \mlr_D y \iff$
+      \begin{enumerate}
+        \item $x, y \in B_0$ i $x \mlr_{B_0} y$;
+        \item $x, y \in B_1$ i $x \mlr_{B_1} y$;
+        \item $x \in B_0 \setminus A$, $y \in B_1 \setminus A$, $\exists\, a \in A:\; x \mlr_{B_0} a \mlr_{B_1} y$;
+        \item $x \in B_1 \setminus A$, $y \in B_0 \setminus A$, $\exists\, a \in A:\; x \mlr_{B_1} a \mlr_{B_0} y$.
+      \end{enumerate}}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \onslide<2->{
+      \vspace{0.25cm}
+      \begin{center}
+      \begin{tikzpicture}[
+          scale=0.9, transform shape,
+          node/.style={circle, draw, fill=white, inner sep=2pt, font=\scriptsize},
+          anod/.style={circle, draw=blue!70!black, fill=blue!12, inner sep=2pt, font=\scriptsize},
+          edge/.style={-latex, thick},
+          newedge/.style={-latex, thick, dashed, red!75!black}]
+        % Górny rząd: B0 i B1
+        \node[node] (x1) at (0,2.3) {$x$};
+        \node[anod] (a1) at (0,3.4) {$a$};
+        \draw[edge] (x1) -- (a1);
+        \node[font=\scriptsize] at (0,1.85) {$B_0$ ($x \mlr_{B_0} a$)};
+
+        \node[anod] (a2) at (2.8,2.3) {$a$};
+        \node[node] (y2) at (2.8,3.4) {$y$};
+        \draw[edge] (a2) -- (y2);
+        \node[font=\scriptsize] at (2.8,1.85) {$B_1$ ($a \mlr_{B_1} y$)};
+
+        \node[font=\large] at (1.4,1.35) {$\Downarrow$};
+
+        % Dolny rząd: Amalgamat D
+        \node[node] (x3) at (0.2,0) {$x$};
+        \node[anod] (a3) at (1.4,0.55) {$a$};
+        \node[node] (y3) at (2.6,1.1) {$y$};
+        \draw[edge] (x3) -- (a3);
+        \draw[edge] (a3) -- (y3);
+        \draw[newedge] (x3) to[bend right=25] node[below right, font=\scriptsize, red!75!black] {$x \mlr_D y$} (y3);
+        \node[font=\scriptsize] at (1.4,-0.55) {Amalgamat $D = B_0 \cup B_1$};
+      \end{tikzpicture}
+      \end{center}
+      {\footnotesize \textbf{Wniosek:} $\Pfin$ jest klasą Fraïsségo $\implies$ istnieje jedyna granica $\ang{\PP, \mlr} := \FLim(\Pfin)$.}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 5/10: DOWÓD POPRAWNOŚCI AMALGAMACJI
+% ======================================================================
+\begin{frame}{Dowód poprawności amalgamacji: przechodniość i antysymetria}
+  \begin{block}{1. Zachowanie porządków i zwrotność}
+    {\small Dla $x, y \in B_0$ przypadki (3)--(4) nie zachodzą, a (2) dotyczy wyłącznie $x, y \in B_0 \cap B_1 = A$, gdzie $\mlr_{B_0} = \mlr_{B_1}$. Stąd $\mlr_D|_{B_i} = \mlr_{B_i}$ (inkluzje $B_i \hookrightarrow D$ są zanurzeniami).}
+  \end{block}
+
+  \pause
+  \vspace{2pt}
+  \begin{block}{2. Przechodniość --- kluczowy przypadek „tam i z powrotem”}
+    {\small Niech $x \in B_0 \setminus A$, $y \in B_1 \setminus A$, $z \in B_0$ oraz $x \mlr_D y$ i $y \mlr_D z$. Wówczas istnieją $a_1, a_2 \in A$ takie, że
+    \begin{equation*}
+      x \mlr_{B_0} a_1 \mlr_{B_1} y \quad \text{oraz} \quad y \mlr_{B_1} a_2 \mlr_{B_0} z.
+    \end{equation*}
+    Z przechodniości $\mlr_{B_1}$ mamy $a_1 \mlr_{B_1} a_2$, więc wobec $a_1, a_2 \in A$ zachodzi $a_1 \mlr_{B_0} a_2$. Przechodniość $\mlr_{B_0}$ daje $x \mlr_{B_0} a_1 \mlr_{B_0} a_2 \mlr_{B_0} z$, czyli $x \mlr_D z$.}
+  \end{block}
+
+  \pause
+  \vspace{2pt}
+  \begin{block}{3. Antysymetria (brak cykli między $B_0 \setminus A$ i $B_1 \setminus A$)}
+    {\small Gdyby $x \in B_0 \setminus A$, $y \in B_1 \setminus A$ spełniały $x \mlr_D y$ i $y \mlr_D x$, to dla pewnych $a_1, a_2 \in A$:
+    $x \mlr_{B_0} a_1 \mlr_{B_1} y \mlr_{B_1} a_2 \mlr_{B_0} x \implies a_1 \mlr_{B_0} a_2 \text{ i } a_2 \mlr_{B_0} a_1 \implies a_1 = a_2 \implies x = a_1 \in A$, sprzeczność!}
+  \end{block}
+\end{frame}
+
+% ======================================================================
+% SLAJD 6/10: WARUNEK ROZSZERZANIA (E1)
+% ======================================================================
+\begin{frame}{Jednopunktowy warunek rozszerzania $(E_1)$}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \begin{mydef}[Warunek $(E_1)$]
+        {\small Poset $\ang{P, \mlr}$ spełnia \textbf{$(E_1)$}, jeśli dla każdego skończonego $F \subs P$ i rozbicia $F = L \sqcup U \sqcup I$ spełniającego:
+        \begin{enumerate}
+          \item[(a)] $L$ domknięty w dół w $F$;
+          \item[(b)] $U$ domknięty w górę w $F$;
+          \item[(c)] $\forall\, l \in L\; \forall\, u \in U:\; l < u$,
+        \end{enumerate}
+        istnieje $p \in P \setminus F$ taki, że $L < p < U$ oraz $p \incomp I$.}
+      \end{mydef}
+      \onslide<2->{
+      \vspace{2pt}
+      \begin{mythm}[Charakteryzacja $\ang{\PP, \mlr}$]
+        {\small Dla przeliczalnego posetu $P$:
+        $P$ spełnia $(E_1) \iff P$ injektywny (warunek $(E)$) $\iff P \approx \ang{\PP, \mlr}$.\\
+        {\footnotesize (Indukcja po $|B \setminus A|$ oraz metoda „tam i z powrotem” \cite{kubis2024}.)}}
+      \end{mythm}
+      }
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \onslide<2->{
+      \vspace{0.35cm}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.92, transform shape]
+        % Zbiór U (góra)
+        \draw[rounded corners=6pt, fill=blue!8, draw=blue!70!black] (-1.3, 2.3) rectangle (1.3, 3.2);
+        \node[font=\footnotesize, blue!70!black] at (0, 2.75) {$U$ (domkn. w górę)};
+        % Zbiór L (dół)
+        \draw[rounded corners=6pt, fill=green!8, draw=green!50!black] (-1.3, -0.4) rectangle (1.3, 0.5);
+        \node[font=\footnotesize, green!50!black] at (0, 0.05) {$L$ (domkn. w dół)};
+        % Punkt p (środek)
+        \node[circle, draw=red!75!black, fill=red!12, thick, inner sep=2.5pt, font=\footnotesize] (P) at (0, 1.4) {$p$};
+        % Zbiór I (bok)
+        \draw[rounded corners=6pt, fill=orange!10, draw=orange!80!black] (1.75, 0.85) rectangle (3.15, 1.95);
+        \node[font=\footnotesize, orange!80!black, align=center] at (2.45, 1.4) {$I$\\ ($p \incomp I$)};
+        % Strzałki
+        \draw[-latex, thick, green!50!black] (-0.5, 0.5) -- (P);
+        \draw[-latex, thick, green!50!black] (0.5, 0.5) -- (P);
+        \draw[-latex, thick, blue!70!black] (P) -- (-0.5, 2.3);
+        \draw[-latex, thick, blue!70!black] (P) -- (0.5, 2.3);
+        \draw[dashed, thick, orange!80!black] (P) -- node[above, font=\scriptsize] {$\incomp$} (1.75, 1.4);
+      \end{tikzpicture}
+      \end{center}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 7/10: WŁASNOŚCI STRUKTURALNE I BRAK KRESÓW
+% ======================================================================
+\begin{frame}{Własności $\ang{\PP, \mlr}$: uniwersalność, gęstość i brak kresów}
+  \begin{myfakt}[Podstawowe własności z teorii Fraïsségo i warunku $(E_1)$]
+    \begin{enumerate}
+      \item \textbf{Uniwersalność:} każdy przeliczalny poset ($\ang{\Q, \mlr}$, nieskończone antyłańcuchy, pełne drzewo binarne) zanurza się porządkowo w $\PP$.
+      \item \textbf{Jednorodność:} każdy izomorfizm między skończonymi podzbiorami $\PP$ przedłuża się do $h \in \Aut(\PP)$.
+      \item \textbf{Gęstość i brak końców:} brak elementów min./maks.; między dowolnymi $a < b$ leży nieskończenie wiele elementów $c$ z $a < c < b$.
+    \end{enumerate}
+  \end{myfakt}
+
+  \pause
+  \vspace{2pt}
+  \begin{alertblock}{Zaskakująca własność: $\PP$ NIE jest kratą ani nawet półkratą!}
+    {\small Każde dwa elementy $a, b \in \PP$ mają nieskończenie wiele wspólnych ograniczeń górnych, ale \textbf{żadna para nieporównywalna $a \incomp b$ nie ma kresu $\sup\{a, b\}$ ani $\inf\{a, b\}$}.\\
+    \textbf{Dowód (2 linijki):} Gdyby $u = \sup\{a, b\}$, to $a < u$ i $b < u$. Biorąc w $(E_1)$ zbiór $F = \{a, b, u\}$ z $L = \{a, b\}$, $U = \{u\}$, $I = \emptyset$, dostajemy $p \in \PP$ takie, że $a < p$, $b < p$ oraz $p < u$ --- sprzeczność!\\
+    \emph{Kategoryjnie \cite{kubis2023}:} $\ang{\PP, \mlr}$ nie ma produktów ani koproduktów dla par $a \incomp b$.}
+  \end{alertblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 8/10: SAMODUALNOŚĆ I SAMOPODOBIEŃSTWO
+% ======================================================================
+\begin{frame}{Samodualność i samopodobieństwo generycznego posetu}
+  \begin{myfakt}[Symetrie globalne i lokalne $\ang{\PP, \mlr}$]
+    \small
+    \begin{enumerate}
+      \item \textbf{Samodualność:} Kategoria odwrócona $\PP^{\mathrm{op}} = \ang{\PP, \wlr}$ \cite{kubis2023} spełnia $\ang{\PP, \wlr} \approx \ang{\PP, \mlr}$ (warunek $(E_1)$ jest symetryczny względem zamiany $L \leftrightarrow U$).
+      \item \textbf{Fraktalne samopodobieństwo:} Dla dowolnych $a < b$ w $\PP$ wszystkie poniższe podposety są izomorficzne z całym $\PP$:
+      \begin{itemize}
+        \item przedział otwarty $(a, b) = \{x \in \PP : a < x < b\}$,
+        \item stożki $a^\uparrow = \{x \in \PP : x > a\}$ oraz $a^\downarrow = \{x \in \PP : x < a\}$,
+        \item zbiór elementów nieporównywalnych $a^\incomp = \{x \in \PP : x \incomp a\}$.
+      \end{itemize}
+    \end{enumerate}
+  \end{myfakt}
+
+  \pause
+  \vspace{2pt}
+  \begin{block}{Dowód $a^\incomp \approx \PP$ (bezpośrednio z $(E_1)$)}
+    \small Niech $F \subs a^\incomp$ będzie skończony, a $F = L \sqcup U \sqcup I$ spełnia (a)--(c). Ponieważ $a \incomp x$ dla każdego $x \in F$, powiększone rozbicie $F' = F \cup \{a\}$ na $L' = L$, $U' = U$ i $I' = I \cup \{a\}$ nadal spełnia (a)--(c) w $\PP$. Z warunku $(E_1)$ istnieje $p \in \PP \setminus F'$ z $L < p < U$ i $p \incomp I \cup \{a\}$, więc $p \in a^\incomp$. Stąd $a^\incomp$ spełnia $(E_1)$, czyli $a^\incomp \approx \PP$.
+  \end{block}
+\end{frame}
+
+% ======================================================================
+% SLAJD 9/10: KLASYFIKACJA SCHMERLA I KATEGORIA BAIRE'A
+% ======================================================================
+\begin{frame}{Klasyfikacja Schmerla (1979) i generyczność Baire'a}
+  \begin{mythm}[Schmerl, 1979 \cite{schmerl}]
+    \small Każdy przeliczalny \textbf{jednorodny} poset jest izomorficzny z dokładnie jedną strukturą czterech rodzin ($1 \mlr n \mlr \omega$):
+  \end{mythm}
+  \vspace{-6pt}
+  {\scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{center}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}p{3.35cm} >{\raggedright\arraybackslash}p{7.4cm}}
+    \toprule
+    \textbf{Symbol} & \textbf{Nazwa} & \textbf{Opis struktury} \\
+    \midrule
+    $A_n$ & Antyłańcuch & Zbiór mocy $n$ bez porównywalnych par różnych elementów \\
+    $B_n$ & Antyłańcuch łańcuchów & Suma rozłączna $n$ kopii $\ang{\Q, \mlr}$ ($B_1 \approx \ang{\Q, \mlr}$) \\
+    $C_n$ & Łańcuch antyłańcuchów & $n \times \Q$ z porządkiem $\ang{i, q} < \ang{j, r} \iff q < r$ \\
+    $\ang{\PP, \mlr}$ & \textbf{Generyczny poset} & \textbf{Jedyny uniwersalny przeliczalny poset jednorodny} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  }
+
+  \pause
+  \vspace{-2pt}
+  \begin{block}{Generyczność w sensie kategorii Baire'a a graf Rado}
+    \small W przeciwieństwie do grafu Rado \cite{kubis2024}, przechodniość uniemożliwia niezależne losowanie par w $\mlr$. Natomiast w przestrzeni polskiej $\mathrm{Pos}(\N) \subs \{0,1\}^{\N \times \N}$ zbiór posetów spełniających $(E_1)$ jest przekrojem przeliczalnie wielu zbiorów otwartych i gęstych (gęstość z (AP)), a więc \textbf{rezydualny} --- typowy poset na $\N$ w sensie Baire'a to $\ang{\PP, \mlr}$!
+  \end{block}
+\end{frame}
+
+% ======================================================================
+% SLAJD 10/10: PODSUMOWANIE I LITERATURA
+% ======================================================================
+\begin{frame}{Podsumowanie i literatura}
+  \begin{block}{Najważniejsze wnioski}
+    \footnotesize
+    \begin{itemize}
+      \item $\Pfin$ jest klasą Fraïsségo dzięki nietrywialnej \textbf{silnej amalgamacji} przez domknięcie przechodnie bez cykli.
+      \item $\ang{\PP, \mlr} = \FLim(\Pfin)$ (kogranica ciągu generycznego) charakteryzuje warunek $(E_1)$: jest uniwersalny, jednorodny, samodualny, samopodobny i bez kresów dla par $a \incomp b$.
+      \item W klasyfikacji Schmerla $\ang{\PP, \mlr}$ jest jedynym uniwersalnym posetem jednorodnym i typowym posetem na $\N$ w sensie kategorii Baire'a.
+    \end{itemize}
+  \end{block}
+
+  \pause
+  \vspace{2pt}
+  {\footnotesize \textbf{Literatura:}}
+  \only<1>{\nocite{*}}
+  {\renewcommand*{\bibfont}{\scriptsize}
+  \setlength{\bibitemsep}{1pt}
+  \printbibliography[heading=none]}
+\end{frame}
+
+\end{document}
