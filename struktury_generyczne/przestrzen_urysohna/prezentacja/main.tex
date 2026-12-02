@@ -1,0 +1,385 @@
+\documentclass[aspectratio=169,11pt,t,professionalfonts]{beamer}
+\usepackage[main=polish,shorthands=off]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\setbeamertemplate{footline}[frame number]
+
+\makeatletter
+\def\input@path{{styles/}}
+\makeatother
+
+\usepackage[autostyle]{csquotes}
+\usepackage[
+  backend=bibtex,
+  style=numeric,
+  maxbibnames=3,
+  giveninits=true,
+  doi=false,
+  isbn=false,
+  url=false,
+]{biblatex}
+\addbibresource{refs.bib}
+\renewcommand*{\bibfont}{\footnotesize}
+
+\input{macros}
+
+\title[Przestrzeń Urysohna: dwa oblicza generyczności]{Przestrzeń Urysohna: dwa oblicza generyczności}
+\subtitle{Od metrycznej amalgamacji (Fraïssé) do gry Banacha--Mazura (Oxtoby)}
+\author{Tomasz Perek}
+\institute{Matematyka zaoczna III rok, UKSW\\ Prowadzący: prof. dr hab. Wiesław Kubiś}
+\date{2026}
+
+\begin{document}
+
+% ======================================================================
+% SLAJD 1/10: TYTUŁOWY
+% ======================================================================
+\begin{frame}[plain,t]
+  \titlepage
+\end{frame}
+
+% ======================================================================
+% SLAJD 2/10: WSTĘP — OD GRAFU RADO DO CIĄGŁEJ GEOMETRII
+% ======================================================================
+\begin{frame}{Wstęp: od dyskretnych grafów do ciągłej geometrii}
+  \begin{block}{Inspiracja z wykładów: graf Rado \cite{kubis2026}}
+    {\small W grafie prostym relacja między punktami przyjmuje tylko 2 wartości: \textbf{$1$ (krawędź)} lub \textbf{$0$ (brak)}. Graf Rado jest jedynym przeliczalnym grafem prostym, który jest jednocześnie:
+    \begin{itemize}
+      \setlength{\itemsep}{1pt}
+      \item \textbf{uniwersalny:} zawiera izomorficzną kopię każdego przeliczalnego grafu;
+      \item \textbf{ultrajednorodny:} każdy skończony izomorfizm przedłuża się do automorfizmu całości.
+    \end{itemize}}
+  \end{block}
+
+  \pause
+  \begin{block}{Przejście do świata ciągłego: przestrzenie metryczne}
+    {\small Zastępujemy relację $\{0, 1\}$ ciągłymi \textbf{odległościami} $d(x, y) \in [0, \infty)$ spełniającymi aksjomaty metryki (w szczególności \textbf{nierówność trójkąta}: $d(x, z) \mlr d(x, y) + d(y, z)$).}
+  \end{block}
+
+  \pause
+  \begin{alertblock}{Cel wystąpienia: dwie skrajnie różne drogi do Przestrzeni Urysohna $\UU$ (i $\Uone$)}
+    {\small \textbf{(1) Droga algebraiczna:} budowa „od dołu” przez sklejanie skończonych metryk (amalgamacja Fraïsségo).\\
+    \textbf{(2) Droga topologiczno-teoriogrowa:} budowa „od góry” przez Twierdzenie Baire'a i \textbf{grę Banacha--Mazura}!}
+  \end{alertblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 3/10: PODEJŚCIE ALGEBRAICZNE — METRYCZNA AMALGAMACJA (AP)
+% ======================================================================
+\begin{frame}{Podejście algebraiczne: klasa $\MQ$ i metryczna amalgamacja (AP)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      {\footnotesize \textbf{Dlaczego odległości wymierne ($\MQ$)?} Dla rzeczywistych metryk już 2-punktowych typów jest $2^{\aleph_0}$ (psuje warunek (C)). Klasa $\MQ$ skończonych metryk o odległościach w $\Q$ spełnia (H), (C), (D) i (AP)!}
+      \vspace{1pt}
+      \begin{mythm}[Metryczna amalgamacja]
+        {\footnotesize
+        \setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}%
+        Dla $B_1, B_2 \in \MQ$ ze wspólną bazą $A = B_1 \cap B_2 \neq \emptyset$ wzór na \textbf{najkrótszą ścieżkę przez bazę}:
+        \begin{equation*}
+          d_C(x, y) := \min_{a \in A}\bigl(d_1(x, a) + d_2(a, y)\bigr)
+        \end{equation*}
+        definiuje poprawną metrykę na $C = B_1 \cup B_2 \in \MQ$!\\
+        {\scriptsize (Dla metryk $\mlr 1$: $\widetilde{d}_C = \min(1, d_C)$; dla $A = \emptyset$: stała $R$.)}}
+      \end{mythm}
+      {\scriptsize \textbf{Intuicja:} rozkładamy dwa trójkąty ze wspólnym bokiem $A$ „na maksymalną dozwoloną szerokość” bez łamania nierówności trójkąta!}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \onslide<2->{
+      \begin{center}
+      \begin{tikzpicture}[
+          scale=0.75, transform shape,
+          v/.style={circle, draw=black, fill=white, inner sep=1.9pt},
+          va/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.9pt},
+          e/.style={thick},
+          ebase/.style={very thick, blue!70!black},
+          enew/.style={thick, dashed, red!75!black}]
+
+        % Górny rząd: dwa trójkąty osobno
+        \node[va, label=right:{\scriptsize $a_1$}] (a1l) at (1.0, 4.15) {};
+        \node[va, label=right:{\scriptsize $a_2$}] (a2l) at (1.0, 2.55) {};
+        \node[v, label=left:{\scriptsize $x$}] (xl) at (-0.3, 3.35) {};
+        \draw[ebase] (a1l) -- node[right, font=\scriptsize, blue!70!black] {$4$} (a2l);
+        \draw[e] (xl) -- node[above left, font=\scriptsize] {$3$} (a1l);
+        \draw[e] (xl) -- node[below left, font=\scriptsize] {$5$} (a2l);
+        \node[font=\scriptsize] at (0.35, 2.2) {$B_1$};
+
+        \node[va, label=left:{\scriptsize $a_1$}] (a1r) at (2.8, 4.15) {};
+        \node[va, label=left:{\scriptsize $a_2$}] (a2r) at (2.8, 2.55) {};
+        \node[v, label=right:{\scriptsize $y$}] (yr) at (4.1, 3.35) {};
+        \draw[ebase] (a1r) -- node[left, font=\scriptsize, blue!70!black] {$4$} (a2r);
+        \draw[e] (yr) -- node[above right, font=\scriptsize] {$6$} (a1r);
+        \draw[e] (yr) -- node[below right, font=\scriptsize] {$2$} (a2r);
+        \node[font=\scriptsize] at (3.45, 2.2) {$B_2$};
+
+        \node[font=\normalsize] at (1.9, 1.85) {$\Downarrow$};
+
+        % Dolny rząd: amalgamat C
+        \node[va, label=above:{\scriptsize $a_1$}] (a1c) at (1.9, 1.35) {};
+        \node[va, label=below:{\scriptsize $a_2$}] (a2c) at (1.9, -0.45) {};
+        \node[v, label=left:{\scriptsize $x$}] (xc) at (-0.1, 0.45) {};
+        \node[v, label=right:{\scriptsize $y$}] (yc) at (3.9, 0.45) {};
+        \draw[ebase] (a1c) -- node[right, font=\scriptsize, blue!70!black, pos=0.78] {$4$} (a2c);
+        \draw[e] (xc) -- node[above left, font=\scriptsize] {$3$} (a1c);
+        \draw[e] (xc) -- node[below left, font=\scriptsize] {$5$} (a2c);
+        \draw[e] (yc) -- node[above right, font=\scriptsize] {$6$} (a1c);
+        \draw[e] (yc) -- node[below right, font=\scriptsize] {$2$} (a2c);
+        \draw[enew] (xc) -- node[above, font=\scriptsize, red!75!black, fill=white, inner sep=1pt] {$\min(3+6,\, 5+2) = 7$} (yc);
+        \node[font=\scriptsize] at (1.9, -1.0) {Amalgamat $C = B_1 \cup B_2$};
+      \end{tikzpicture}
+      \end{center}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 4/10: UZUPEŁNIENIE I WŁASNOŚCI PRZESTRZENI URYSOHNA
+% ======================================================================
+\begin{frame}{Uzupełnienie $\UQ \to \UU$ i własności Przestrzeni Urysohna}
+  \vspace{-2pt}
+  \begin{block}{Od racjonalnej granicy Fraïsségo do pełnej Przestrzeni Urysohna \cite{urysohn,fraisse}}
+    {\footnotesize Z Twierdzenia Fraïsségo istnieje jedyna przeliczalna \textbf{racjonalna przestrzeń Urysohna} $\UQ = \FLim(\MQ)$ (niezupełna, bo brak np. odległości $\sqrt{2}$). Jej topologiczne \textbf{uzupełnienie} (ciągi Cauchy'ego) daje \textbf{Przestrzeń Urysohna $\UU := \overline{\UQ}$} (a dla $\MQone$ --- \textbf{sferę Urysohna $\Uone$} średnicy $1$).}
+  \end{block}
+
+  \pause
+  \vspace{-2pt}
+  \begin{mythm}[Własność rozszerzania $(E_\R)$ i jednoznaczność (Urysohn, 1925 \cite{urysohn})]
+    {\footnotesize $\UU$ jest jedyną (z dokładnością do izometrii) zupełną, ośrodkową przestrzenią metryczną o własności: dla skończonego $E \subs \UU$ i dopuszczalnych odległości $g \colon E \to [0, \infty)$ ($|g(u) - g(v)| \mlr d(u, v) \mlr g(u) + g(v)$) istnieje $x \in \UU$ z $d(x, e) = g(e)$ dla $e \in E$.}
+  \end{mythm}
+
+  \pause
+  \vspace{-2pt}
+  \begin{myfakt}[Dwie zdumiewające własności $\UU$]
+    {\footnotesize
+    \begin{enumerate}
+      \setlength{\itemsep}{1pt}
+      \item \textbf{Uniwersalność:} Każda ośrodkowa przestrzeń metryczna zanurza się izometrycznie w $\UU$ --- w tym $\R^n$, sfery $S^n$, $C([0,1])$ i przestrzeń Hilberta $\ell_2$! (W $\Uone$: każda ośrodkowa średnicy $\mlr 1$.)
+      \item \textbf{Ultrajednorodność:} Każda izometria skończonych podprzestrzeni $A_0, A_1 \subs \UU$ przedłuża się do globalnej izometrii $\Phi \in \Iso(\UU)$ (dowód: metoda „tam i z powrotem” + ciągłość).
+    \end{enumerate}}
+  \end{myfakt}
+\end{frame}
+
+% ======================================================================
+% SLAJD 5/10: PODEJŚCIE TOPOLOGICZNE — PRZESTRZEŃ METRYK I TWIERDZENIE BAIRE'A
+% ======================================================================
+\begin{frame}{Podejście topologiczne: przestrzeń metryk i Twierdzenie Baire'a}
+  \vspace{-2pt}
+  \begin{mydef}[Polska przestrzeń pseudometryk $\PMone(\N)$]
+    {\footnotesize Zbiór $\PMone(\N) \subs [0, 1]^{\N \times \N}$ pseudometryk na $\N$ o średnicy $\mlr 1$ z topologią zbieżności punktowej ($\rho(d_1, d_2) = \sum_{m=0}^\infty 2^{-m}|d_1(e_m) - d_2(e_m)|$) jest \textbf{zwartą, zupełną przestrzenią metryczną} (przestrzenią Baire'a \cite{kubis2026}). Zbiór właściwych metryk $\Mone(\N) = \bigcap_{i \neq j}\{d : d(i, j) > 0\}$ jest w niej rezydualny ($G_\delta$).}
+  \end{mydef}
+
+  \pause
+  \vspace{-2pt}
+  \begin{block}{Zbiory otwarte i gęste $G_{F, f, \varepsilon}$ ($F \subs \N$ skończony, wymierne $f \colon F \to (0,1]$, $\varepsilon > 0$)}
+    {\footnotesize $G_{F, f, \varepsilon} := \bigl\{d \in \PMone(\N) : f \text{ łamie nier. trójkąta na } (F, d) \;\text{ lub }\; \exists\, k \notin F\; \forall\, u \in F\; |d(k, u) - f(u)| < \varepsilon\bigr\}$.
+    \begin{itemize}
+      \setlength{\itemsep}{0pt}
+      \item \textbf{Otwartość:} wyłącznie ostre nierówności na skończenie wielu parach odległości.
+      \item \textbf{Gęstość:} w zbiorze bazowym $U(d_0; K, \delta)$ bierzemy nowy punkt $k \notin K$ i używamy \textbf{metrycznej amalgamacji}, by zrealizować $f$ bez ruszania odległości na $K$!
+    \end{itemize}}
+  \end{block}
+
+  \pause
+  \vspace{-2pt}
+  \begin{mythm}[Generyczność w sensie Baire'a]
+    {\footnotesize Z \textbf{Twierdzenia Baire'a} \cite{kubis2026} przekrój $\Mone(\N) \cap \bigcap_{F, f, \varepsilon} G_{F, f, \varepsilon}$ jest \textbf{rezydualny} (\emph{comeagre}) i każda jego metryka uzupełnia się do $\Uone$! Prawie każda metryka daje przestrzeń Urysohna (analogicznie w $\PM(\N)$ dla $\UU$).}
+  \end{mythm}
+\end{frame}
+
+% ======================================================================
+% SLAJD 6/10: GRA BANACHA-MAZURA I TWIERDZENIE OXTOBY'EGO
+% ======================================================================
+\begin{frame}{Gra Banacha--Mazura $\BM(X, S)$ i Twierdzenie Oxtoby'ego}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.57\textwidth}
+      \begin{mydef}[Topologiczna gra Banacha--Mazura $\BM(X, S)$]
+        {\footnotesize
+        \setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}%
+        W zupełnej przestrzeni metrycznej $X$ ze zbiorem docelowym $S \subs X$ grają \textbf{Ewa (Gracz I, Niszczyciel)} i \textbf{Adam (Gracz II, Konstruktor)}, wybierając na przemian niepuste zbiory otwarte:
+        \begin{equation*}
+          U_0 \supseteq V_0 \supseteq U_1 \supseteq V_1 \supseteq U_2 \supseteq V_2 \supseteq \dots
+        \end{equation*}
+        \textbf{Adam wygrywa}, jeśli $\emptyset \neq \bigcap_{n=0}^{\infty} V_n \subs S$.}
+      \end{mydef}
+      \onslide<2->{
+      \vspace{-2pt}
+      \begin{mythm}[Oxtoby, 1957 \cite{oxtoby,kechris}]
+        {\footnotesize Adam (Gracz II) ma \textbf{strategię wygrywającą} w $\BM(X, S)$ $\iff$ $S$ jest zbiorem \textbf{rezydualnym} w $X$!\\
+        {\scriptsize \textbf{Dowód ($\Leftarrow$):} Dla $S \supseteq \bigcap_n G_n$ Adam w rundzie $n$ wybiera kulę $V_n$ z $\overline{V_n} \subs U_n \cap G_n$ i $\diam(V_n) \mlr 2^{-n}$; Tw. Cantora daje jedyny punkt $x_\infty \in \bigcap_n G_n \subs S$!}}
+      \end{mythm}
+      }
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \onslide<2->{
+      \begin{center}
+      \begin{tikzpicture}[scale=0.80, transform shape]
+        \draw[rounded corners=10pt, fill=red!6, draw=red!70!black, thick] (0, 0) rectangle (5.2, 2.95);
+        \node[font=\scriptsize\bfseries, red!70!black, anchor=north west] at (0.1, 2.88) {$U_0$ (Ewa)};
+        \draw[rounded corners=8pt, fill=blue!8, draw=blue!70!black, thick] (0.5, 0.3) rectangle (4.7, 2.4);
+        \node[font=\scriptsize\bfseries, blue!70!black, anchor=north west] at (0.6, 2.33) {$V_0$ (Adam)};
+        \draw[rounded corners=6pt, fill=red!8, draw=red!70!black, thick] (1.1, 0.55) rectangle (4.2, 1.9);
+        \node[font=\scriptsize, red!70!black, anchor=north west] at (1.2, 1.83) {$U_1$ (Ewa)};
+        \draw[rounded corners=5pt, fill=blue!12, draw=blue!70!black, thick] (1.8, 0.78) rectangle (3.7, 1.5);
+        \node[font=\scriptsize, blue!70!black, anchor=north west] at (1.9, 1.43) {$V_1$};
+        \fill[green!45!black] (2.8, 1.08) circle (2.5pt);
+        \node[font=\scriptsize\bfseries, green!40!black, right] at (2.9, 1.08) {$x_\infty \in S$};
+      \end{tikzpicture}
+      \end{center}
+      \begin{exampleblock}{\scriptsize Rozgrzewka na $X = [0, 1]$}
+        {\scriptsize Dla $S = [0, 1] \setminus \Q$ wygrywa \textbf{Adam} (w rundzie $n$ odcina połówkę bez $q_n$). Dla $S = \Q \cap [0, 1]$ wygrywa \textbf{Ewa}!}
+      \end{exampleblock}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 7/10: GRA BANACHA-MAZURA NA METRYKACH I WARIANT Z WYKŁADU
+% ======================================================================
+\begin{frame}{Gra Banacha--Mazura na przestrzeni metryk $\PMone(\N)$}
+  \begin{block}{Zasady gry na przestrzeni metryk $\BM\bigl(\PMone(\N),\, \mathcal{U}_1\bigr)$}
+    {\footnotesize
+    \begin{itemize}
+      \setlength{\itemsep}{1pt}
+      \item Zamiast abstrakcyjnych zbiorów otwartych gracze podają \textbf{zbiory bazowe} $U(d_n; K_n, \delta_n)$: skończony zbiór punktów $K_n \subs \N$, przybliżone odległości $d_n(i, j)$ na $K_n$ oraz tolerancję błędu $\delta_n > 0$.
+      \item \textbf{Ewa (Niszczyciel)} wybiera dowolną „niewygodną” konfigurację na skończonym zbiorze punktów i zawęża tolerancje. \textbf{Adam (Konstruktor)} odpowiada, dokładając punkty i dalej zawężając tolerancje.
+      \item W granicy wyłania się \textbf{jedyna metryka $d_\infty$ na $\N$}. Adam wygrywa $\iff \overline{\ang{\N, d_\infty}} \cong \Uone$!
+    \end{itemize}}
+  \end{block}
+
+  \pause
+  \begin{alertblock}{Wniosek z Twierdzenia Oxtoby'ego + związek z wykładem prof. Kubisia (14.11 \cite{kubis2026})}
+    {\footnotesize Ponieważ $\mathcal{U}_1$ jest zbiorem rezydualnym, \textbf{Adam ma strategię wygrywającą} w $\BM(\PMone(\N), \mathcal{U}_1)$!\\
+    \textbf{Wariant strukturalny z wykładu ($\BM(\MQ, \UQ)$):} Ewa i Adam na przemian dokładają skończone przestrzenie wymierne $A_0 \subs A_1 \subs A_2 \subs \dots$ (dokładne odległości!); Adam wygrywa, gdy $\bigcup_n A_n \cong \UQ$. Z \textbf{Faktu 1} (gra dwóch strategii przeciwko sobie) obiekt $\MQ$-generyczny jest jedyny, a z \textbf{Faktu 4} własność $(E_\Q)$ daje strategię Adama!}
+  \end{alertblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 8/10: JAWNA STRATEGIA WYGRYWAJĄCA KONSTRUKTORA
+% ======================================================================
+\begin{frame}{Jak dokładnie wygrywa Gracz II (Konstruktor)? Jawna strategia}
+  \vspace{-4pt}
+  \begin{block}{Przepis Adama krok po kroku}
+    {\footnotesize
+    \begin{enumerate}
+      \setlength{\itemsep}{0.5pt}
+      \item \textbf{Kolejka zadań przed grą:} Adam numeruje przeliczalną listę wymagań $Z_0, Z_1, \dots$: rozdzielenie każdej pary $i \neq j$ ($d(i, j) > 0$) oraz każdą wymierną trójkę $(F_n, f_n, \varepsilon_n)$.
+      \item \textbf{Runda $n$ po ruchu Ewy $U_n = U(d_n; K_n, \delta_n)$:} Kładziemy $\widetilde{K}_n := K_n \cup F_n \cup \{0, \dots, n\}$. Dla $Z_n = (F_n, f_n, \varepsilon_n)$:
+      \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \item \emph{Gdy $f_n$ łamie nierówność trójkąta na $(F_n, d_n)$:} Adam zawęża $\delta'_n$ na $K'_n := \widetilde{K}_n$, utrwalając to naruszenie --- zadanie spada z listy!
+        \item \emph{Gdy $f_n$ jest zgodne z $(F_n, d_n)$:} Adam bierze \textbf{nowy indeks $k \notin \widetilde{K}_n$} i przez \textbf{amalgamację} $(\widetilde{K}_n, d_n)$ z $(F_n \cup \{k\}, f_n)$ dostaje metrykę $d'_n$ na $K'_n := \widetilde{K}_n \cup \{k\}$!
+      \end{itemize}
+      \item \textbf{Zablokowanie wyniku:} Adam gra $V_n = U(d'_n; K'_n, \delta'_n)$ z $\delta'_n < \min(\delta_n/2,\, \varepsilon_n/2,\, 2^{-n})$ ($\overline{V_n} \subs U_n \cap G_{F_n, f_n, \varepsilon_n}$ i $\diam_\rho(V_n) \to 0$, bo $K'_n \supseteq \{0, \dots, n\}$). Ewa nie zepsuje już punktu $k$!
+    \end{enumerate}}
+  \end{block}
+
+  \pause
+  \vspace{-3pt}
+  \begin{exampleblock}{Dlaczego to działa przeciwko KAŻDEJ strategii Ewy?}
+    {\footnotesize Ewa kontroluje naraz tylko \textbf{skończenie wiele punktów} $K_n$, więc Adam zawsze ma nieskończenie wiele wolnych indeksów $k \in \N \setminus \widetilde{K}_n$, na których realizuje kolejne zadania!}
+  \end{exampleblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 9/10: SYMULACJA NA ŻYWO (INTERAKCJA Z SALĄ!)
+% ======================================================================
+\begin{frame}{Symulacja na żywo: runda gry Ewa (sala) vs Adam (Konstruktor)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      {\footnotesize \textbf{Runda 0 (ćwiczenie z publicznością):}
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item \textcolor{red!75!black}{\textbf{Ewa (sala):}} próbuje „spłaszczyć” przestrzeń do odcinka --- zadaje $K_0 = \{0, 1, 2\}$ z $d_0(0,1) = 0{,}3$, $d_0(1,2) = 0{,}4$, $d_0(0,2) = 0{,}7$ i tolerancją $\delta_0 = 0{,}05$.
+        \item \textcolor{blue!70!black}{\textbf{Cel Adama ($Z_0$):}} dla $F_0 = \{0, 2\}$ wymusić punkt z $f_0(0) = 0{,}5$, $f_0(2) = 0{,}5$ ($\varepsilon_0 = 0{,}02$).
+        \item \textbf{Ruch Adama:} wybiera punkt \textbf{$k = 3$}, wylicza brakującą odległość z \textbf{amalgamacji}:
+        $d'_0(3, 1) = \min(0{,}5 + 0{,}3,\; 0{,}5 + 0{,}4) = \mathbf{0{,}8}$
+        i zawęża tolerancję do \textbf{$\delta'_0 = 0{,}01$}!
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \onslide<2->{
+      \begin{center}
+      \begin{tikzpicture}[
+          scale=0.80, transform shape,
+          v/.style={circle, draw=black, fill=white, inner sep=2pt},
+          vadam/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=2pt},
+          e/.style={thick},
+          eadam/.style={thick, blue!70!black},
+          eamalg/.style={thick, dashed, orange!85!black}]
+
+        % Góra: ruch Ewy
+        \node[font=\scriptsize\bfseries, red!75!black] at (2.1, 4.55) {Atak Ewy $U_0$ ($\delta_0 = 0{,}05$)};
+        \node[v, label=below:{\scriptsize $0$}] (p0) at (0, 3.85) {};
+        \node[v, label=below:{\scriptsize $1$}] (p1) at (1.8, 3.85) {};
+        \node[v, label=below:{\scriptsize $2$}] (p2) at (4.2, 3.85) {};
+        \draw[e, red!75!black] (p0) -- node[above, font=\scriptsize] {$0{,}3$} (p1);
+        \draw[e, red!75!black] (p1) -- node[above, font=\scriptsize] {$0{,}4$} (p2);
+        \draw[e, red!75!black, bend right=20] (p0) to node[below, font=\scriptsize] {$0{,}7$} (p2);
+
+        \node[font=\normalsize, blue!70!black] at (2.1, 2.85) {$\Downarrow$ \scriptsize odpowiedź Adama};
+
+        % Dół: ruch Adama
+        \node[v, label=below:{\scriptsize $0$}] (q0) at (0, 0.55) {};
+        \node[v, label=below:{\scriptsize $1$}] (q1) at (1.8, 0.55) {};
+        \node[v, label=below:{\scriptsize $2$}] (q2) at (4.2, 0.55) {};
+        \node[vadam, label=above:{\scriptsize $3$ (nowy)}] (q3) at (2.1, 1.85) {};
+
+        \draw[e] (q0) -- node[below, font=\scriptsize] {$0{,}3$} (q1);
+        \draw[e] (q1) -- node[below, font=\scriptsize] {$0{,}4$} (q2);
+        \draw[e, bend right=20] (q0) to node[below, font=\scriptsize] {$0{,}7$} (q2);
+        \draw[eadam] (q3) -- node[above left, font=\scriptsize, blue!70!black] {$0{,}5$} (q0);
+        \draw[eadam] (q3) -- node[above right, font=\scriptsize, blue!70!black] {$0{,}5$} (q2);
+        \draw[eamalg] (q3) -- node[right, font=\scriptsize, orange!85!black] {$0{,}8$} (q1);
+
+        \node[font=\scriptsize, blue!70!black] at (2.1, -0.45) {Ruch $V_0$ ($\delta'_0 = 0{,}01$): liniowość złamana na zawsze!};
+      \end{tikzpicture}
+      \end{center}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 10/10: PODSUMOWANIE I LITERATURA
+% ======================================================================
+\begin{frame}{Podsumowanie: dwa oblicza tej samej generyczności}
+  \vspace{-3pt}
+  {\scriptsize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{center}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{4.55cm} >{\raggedright\arraybackslash}p{4.95cm}}
+    \toprule
+    \textbf{Perspektywa} & \textbf{Podejście algebraiczne (Fraïssé)} & \textbf{Topologia + Gra Banacha--Mazura} \\
+    \midrule
+    Konstrukcja & Sklejanie skończonych metryk $\MQ$ „od dołu” & Zbiór rezydualny w $\PMone(\N)$ „od góry” \\
+    Silnik dowodu & Metryczna amalgamacja ($d(x,y) = \min_a(d(x,a)+d(a,y))$) & Amalgamacja $\implies$ gęstość $G_{F,f,\varepsilon}$ i ruchy Adama \\
+    Sens generyczności & \textbf{Własność przedłużania} $(E_\Q)$ / $(E_\R)$ & \textbf{Strategia wygrywająca} Adama (Tw. Oxtoby'ego) \\
+    Wynik końcowy & $\UU = \overline{\UQ}$ (lub $\Uone$): uniwersalna i ultrajednorodna & Uzupełnienie granicy gry $\overline{\ang{\N, d_\infty}} \cong \Uone$ (lub $\UU$) \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  }
+  \vspace{-3pt}
+  {\scriptsize \centering \textbf{Wniosek:} „własność przedłużania” Fraïsségo i „strategia realizowania gęstych zbiorów otwartych” w grze Banacha--Mazura to dwie strony tego samego medalu!\par}
+
+  \pause
+  \vspace{3pt}
+  {\scriptsize \textbf{Literatura:}}
+  \only<1>{\nocite{*}}
+  {\renewcommand*{\bibfont}{\fontsize{6.5}{7.5}\selectfont}
+  \setlength{\bibitemsep}{0.5pt}
+  \printbibliography[heading=none]}
+\end{frame}
+
+\end{document}

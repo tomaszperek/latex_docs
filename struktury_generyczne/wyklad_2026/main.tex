@@ -1,0 +1,784 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,babel}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[colorlinks,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+\nonfrenchspacing
+
+% Nagłówki i stopki
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Struktury generyczne (2026)}}
+\fancyhead[R]{\small\textit{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+% Środowiska matematyczne numerowane w ramach sekcji (jak na wykładach)
+\theoremstyle{definition}
+\newtheorem{defi}{Definicja}[section]
+\newtheorem{przyklad}[defi]{Przykład}
+\newtheorem{zadanie}[defi]{Zadanie}
+
+\theoremstyle{plain}
+\newtheorem{lem}[defi]{Lemat}
+\newtheorem{tw}[defi]{Twierdzenie}
+\newtheorem{fakt}[defi]{Fakt}
+\newtheorem{wniosek}[defi]{Wniosek}
+
+\theoremstyle{remark}
+\newtheorem*{uwaga}{Uwaga}
+
+\renewcommand{\proofname}{Dowód}
+
+% Makra pomocnicze
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\ang}[1]{\langle #1 \rangle}
+\newcommand{\subs}{\subseteq}
+\newcommand{\mlr}{\leqslant}
+\newcommand{\wlr}{\geqslant}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\rng}{rng}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\BM}{BM}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\Prob}{P}
+
+\title{\textbf{Struktury generyczne}\\[0.25em]
+\large Notatki z wykładów (wersja \LaTeX)}
+\author{Prowadzący: prof. dr hab. Wiesław Kubiś\\
+{\small WMP SNŚ UKSW w Warszawie --- opracowanie na podstawie notatek z wykładów 2026}}
+\date{2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small
+Strona kursu: \url{https://users.math.cas.cz/kubis/courses/generics/}\\
+Zaliczenie: praca pisemna (esej na wybrany temat) oraz prezentacja (ok. 10 slajdów) na zajęciach.
+\end{center}
+
+\vspace{0.2cm}
+\tableofcontents
+\vspace{0.3cm}
+\hrule
+\vspace{0.3cm}
+
+% ======================================================================
+\section[Wykład 1 (11.10): Rasiowa--Sikorski, Baire i porządki]{Wykład 1 (11.10): Lemat Rasiowej--Sikorskiego, twierdzenia Baire'a i rozszerzenia liniowe}
+% ======================================================================
+
+\subsection{Zbiory częściowo uporządkowane i Lemat Rasiowej--Sikorskiego}
+
+\begin{defi}[Częściowy porządek, porządek liniowy, łańcuch, zbiór współkońcowy]
+    \textbf{Częściowym porządkiem} na zbiorze $P$ nazywamy relację dwuargumentową $\mlr$ spełniającą następujące warunki:
+    \begin{enumerate}[label=(\Alph*),leftmargin=2.5em,itemsep=1pt,topsep=2pt]
+        \item[(Z)] $\forall\, x \in P\quad x \mlr x$ \quad (\emph{zwrotność}, ang. \emph{reflexivity}),
+        \item[(P)] $\forall\, x, y, z \in P\quad (x \mlr y \land y \mlr z) \implies x \mlr z$ \quad (\emph{przechodniość}, ang. \emph{transitivity}),
+        \item[(A)] $\forall\, x, y \in P\quad (x \mlr y \land y \mlr x) \iff x = y$ \quad (\emph{antysymetria}, ang. \emph{antisymmetry}).
+    \end{enumerate}
+    Mówimy wtedy, że $\ang{P, \mlr}$ jest \textbf{zbiorem uporządkowanym} (częściowo uporządkowanym).
+
+    Mając dany częściowy porządek $\mlr$, definiujemy porządek ostry:
+    \begin{equation*}
+        x < y \;:\iff\; x \mlr y \land x \neq y.
+    \end{equation*}
+    Częściowy porządek $\mlr$ na zbiorze $P$ nazywamy \textbf{liniowym}, jeśli spełnia warunek:
+    \begin{equation*}
+        \text{(L)} \qquad \forall\, x, y \in P\quad (x \mlr y \;\text{ lub }\; y \mlr x).
+    \end{equation*}
+    Mówimy wtedy, że $\ang{P, \mlr}$ jest \textbf{zbiorem liniowo uporządkowanym}.
+
+    \textbf{Łańcuchem} w zbiorze uporządkowanym $\ang{P, \mlr}$ nazywamy każdy podzbiór $C \subs P$ taki, że $\ang{C, \mlr|_{C}}$ jest porządkiem liniowym.
+
+    Podzbiór $D \subs P$ nazywamy \textbf{współkońcowym} w $\ang{P, \mlr}$, jeśli spełnia warunek:
+    \begin{equation*}
+        \text{(W)} \qquad \forall\, x \in P\quad \exists\, d \in D\quad (x \mlr d).
+    \end{equation*}
+\end{defi}
+
+\begin{defi}[Odwzorowanie rosnące i ciąg rosnący]
+    Niech $\ang{P, \mlr}$ oraz $\ang{P', \mlr'}$ będą zbiorami uporządkowanymi. Odwzorowanie $f \colon P \to P'$ nazywamy \textbf{rosnącym}, jeśli
+    \begin{equation*}
+        \forall\, x, y \in P\quad \bigl(x \mlr y \implies f(x) \mlr' f(y)\bigr).
+    \end{equation*}
+    Piszemy wtedy $f \colon \ang{P, \mlr} \to \ang{P', \mlr'}$.
+
+    Ciąg $\{p_n\}_{n \in \N} \subs P$ nazywamy \textbf{rosnącym}, jeśli $\forall\, m \mlr n\quad p_m \mlr p_n$ (równoważnie: $\forall\, n \in \N\quad p_n \mlr p_{n+1}$). Innymi słowy, ciąg $\{p_n\}_{n \in \N}$ jest rosnący wtedy i tylko wtedy, gdy odwzorowanie $\vec{p} \colon \ang{\N, \mlr} \to \ang{P, \mlr}$ dane wzorem $\vec{p}(n) = p_n$ jest rosnące.
+\end{defi}
+
+\begin{lem}[Rasiowa--Sikorski]\label{lem:rs}
+    Niech $\ang{P, \mlr}$ będzie niepustym zbiorem uporządkowanym i niech $\{D_n\}_{n \in \N}$ będzie ciągiem zbiorów współkońcowych w $\ang{P, \mlr}$. Wówczas istnieje ciąg rosnący $\{p_n\}_{n \in \N}$ taki, że
+    \begin{equation*}
+        \forall\, n \in \N\quad p_n \in D_n.
+    \end{equation*}
+\end{lem}
+
+\begin{proof}
+    Skoro $P \neq \emptyset$ i $D_0$ jest współkońcowy, to istnieje $p_0 \in D_0$. Mając dane $p_0 \mlr \dots \mlr p_n$ takie, że $p_i \in D_i$ dla $i \mlr n$, znajdujemy $p_{n+1} \in D_{n+1}$ takie, że $p_n \mlr p_{n+1}$, korzystając ze współkońcowości zbioru $D_{n+1}$.
+\end{proof}
+
+\subsection{Twierdzenia Baire'a}
+
+\begin{tw}[Baire'a --- przestrzenie zwarte Hausdorffa]\label{tw:baire_zwarta}
+    Niech $\ang{X, \tau}$ będzie przestrzenią topologiczną zwartą Hausdorffa. Wówczas część wspólna dowolnego ciągu zbiorów otwartych i gęstych w $X$ jest zbiorem gęstym.
+\end{tw}
+
+\begin{proof}
+    Możemy założyć, że $X \neq \emptyset$. Rozważmy relację $\mlr$ na zbiorze $\tau^+ := \tau \setminus \{\emptyset\}$ określoną przez:
+    \begin{equation*}
+        U \mlr V \;:\iff\; (\cl V \subs U \;\lor\; V = U).
+    \end{equation*}
+    Zauważmy, że $\mlr$ jest relacją częściowego porządku na $\tau^+$.
+
+    Ustalmy ciąg $\{G_n\}_{n \in \N}$ złożony ze zbiorów otwartych i gęstych w $\ang{X, \tau}$. Zdefiniujmy dla każdego $n \in \N$:
+    \begin{equation*}
+        D_n := \{U \in \tau^+ : U \subs G_n\}.
+    \end{equation*}
+    Ustalmy $n \in \N$ oraz $U \in \tau^+$. Dla $U \in \tau^+$ istnieje $x \in U \cap G_n \neq \emptyset$ (gdyż $G_n$ jest gęsty). Z regularności przestrzeni zwartej Hausdorffa $\ang{X, \tau}$ istnieje otoczenie otwarte $V \in \tau^+$ punktu $x$ takie, że $\cl V \subs U \cap G_n$. Stąd $U \mlr V$ oraz $V \subs G_n$, zatem $V \in D_n$.
+
+    Tak więc każdy zbiór $D_n$ jest współkońcowy w $\ang{\tau^+, \mlr}$. Lemat Rasiowej--Sikorskiego (Lemat \ref{lem:rs}) daje nam ciąg rosnący
+    \begin{equation*}
+        U_0 \mlr U_1 \mlr \dots \mlr U_n \mlr U_{n+1} \mlr \dots
+    \end{equation*}
+    taki, że $U_n \in D_n$ dla każdego $n \in \N$. Rozważmy zbiór $W := \bigcap_{n \in \N} U_n$. Wówczas $\forall\, n \in \N\; (W \subs U_n \subs G_n)$, skąd $W \subs \bigcap_{n \in \N} G_n$.
+
+    Jeśli ciąg $\{U_n\}_{n \in \N}$ jest od pewnego miejsca stały, to $W = U_k$ dla dostatecznie dużego $k \in \N$, zatem $W \neq \emptyset$. W przeciwnym razie (przykładowo: $U_0 = U_1 = U_2 \supseteq \cl U_3 \supseteq U_3 = U_4 \supseteq \cl U_5 \supseteq \dots$) zachodzi
+    \begin{equation*}
+        W = \bigcap_{n \in \N} \cl U_n.
+    \end{equation*}
+    Istotnie, inkluzja $W = \bigcap_{n \in \N} U_n \subs \bigcap_{n \in \N} \cl U_n$ jest oczywista; z drugiej strony dla każdego $n \in \N$ istnieje $m > n$ takie, że $U_n < U_m$, a zatem $\cl U_m \subs U_n$, co daje $\bigcap_{m \in \N} \cl U_m \subs \bigcap_{n \in \N} U_n$. Ze zwartości przestrzeni $X$ zbiór $W = \bigcap_{n \in \N} \cl U_n$ jest niepusty jako część wspólna zstępującego łańcucha niepustych zbiorów domkniętych.
+
+    Pokazaliśmy więc, że $G_{\infty} := \bigcap_{n \in \N} G_n \neq \emptyset$. Aby pokazać, że $G_{\infty}$ jest gęsty, ustalmy dowolny zbiór otwarty niepusty $V \in \tau^+$ i wybierzmy $U \in \tau^+$ z $V < U$, tzn. $\cl U \subs V$ (ponownie z regularności). Zastępując przestrzeń $\ang{X, \tau}$ podprzestrzenią zwartą $\ang{\cl U, \tilde{\tau}}$ oraz zbiory $G_n$ zbiorami $G_n \cap \cl U$ (otwartymi i gęstymi w $\cl U$), otrzymujemy
+    \begin{equation*}
+        \emptyset \neq \bigcap_{n \in \N} (G_n \cap \cl U) = G_{\infty} \cap \cl U \subs G_{\infty} \cap V,
+    \end{equation*}
+    co kończy dowód gęstości $G_{\infty}$.
+\end{proof}
+
+\begin{tw}[Baire'a --- przestrzenie metryczne zupełne]\label{tw:baire_metr}
+    Niech $\ang{X, \varrho}$ będzie przestrzenią metryczną zupełną i niech $\{G_n\}_{n \in \N}$ będzie ciągiem zbiorów otwartych i gęstych w $\ang{X, \varrho}$. Wówczas zbiór $G_{\infty} := \bigcap_{n \in \N} G_n$ jest gęsty w $\ang{X, \varrho}$.
+\end{tw}
+
+\begin{proof}
+    Możemy założyć, że $X \neq \emptyset$. Ustalmy niepustą kulę domkniętą $B \subs X$. Mamy pokazać, że $B \cap G_{\infty} \neq \emptyset$. Zdefiniujmy rodzinę
+    \begin{equation*}
+        \mathcal{P} := \bigl\{\bar{K}(x, r) \subs B : x \in B,\; r > 0\bigr\},
+    \end{equation*}
+    gdzie $\bar{K}(x, r) := \{y \in X : \varrho(x, y) \mlr r\}$ (a $K(x, r) := \{y \in X : \varrho(x, y) < r\}$), z porządkiem odwrotnej inkluzji:
+    \begin{equation*}
+        K_0 \mlr K_1 \;:\iff\; K_1 \subs K_0 \qquad \text{dla } K_0, K_1 \in \mathcal{P}.
+    \end{equation*}
+    Dla każdego $n \in \N$ zdefiniujmy (przyjmując $1/0 := +\infty$ lub startując od $n \wlr 1$):
+    \begin{equation*}
+        D_n := \Bigl\{K \in \mathcal{P} : K \subs G_n \;\land\; \diam K \mlr \frac{1}{n}\Bigr\},
+    \end{equation*}
+    gdzie $\diam K$ oznacza średnicę zbioru $K$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85, transform shape]
+        \draw[thick, gray!65!black] (0,0) circle (1.55cm);
+        \node[font=\footnotesize, gray!55!black] at (1.55, 1.35) {$K(x, r)$};
+        \draw[thick, blue!65!black, dashed] (1.05, 0.35) .. controls (1.9, 1.6) and (3.2, 1.0) .. (2.9, -0.4) .. controls (2.5, -1.6) and (0.4, -1.4) .. (0.05, -0.3) .. controls (-0.2, 0.3) and (0.4, 0.9) .. (1.05, 0.35);
+        \node[font=\footnotesize, blue!65!black] at (2.8, 0.85) {$G_n$};
+        \fill[red!75!black] (0.65, -0.15) circle (1.5pt) node[above right, font=\scriptsize] {$y$};
+        \draw[thick, red!75!black, fill=red!10, fill opacity=0.45] (0.65, -0.15) circle (0.38cm);
+        \node[font=\scriptsize, red!75!black] at (0.65, -0.78) {$\bar{K}(y, s) \subs K(x, r) \cap G_n$};
+    \end{tikzpicture}
+    \end{center}
+
+    Ustalmy $n \wlr 1$ i sprawdźmy, że $D_n$ jest współkońcowy w $\ang{\mathcal{P}, \mlr}$. Dla dowolnej kuli $K = \bar{K}(x, r) \in \mathcal{P}$ z gęstości $G_n$ zachodzi $K(x, r) \cap G_n \neq \emptyset$. Wybieramy $y \in K(x, r) \cap G_n$ oraz $s > 0$ takie, że $\bar{K}(y, s) \subs K(x, r) \cap G_n$; zmniejszając $s$, możemy założyć, że $2s \mlr \frac{1}{n}$ (w szczególności $s \mlr \frac{1}{2n}$). Wówczas $\bar{K}(y, s) \subs G_n$, $\bar{K}(y, s) \subs K$ oraz $\diam \bar{K}(y, s) \mlr 2s \mlr \frac{1}{n}$. Zatem $\bar{K}(y, s) \in D_n$ oraz $K \mlr \bar{K}(y, s)$.
+
+    Lemat Rasiowej--Sikorskiego daje ciąg $K_0 \mlr K_1 \mlr \dots$ taki, że $K_n \in D_n$ dla $n \in \N$. Niech $K_{\infty} := \bigcap_{n \in \N} K_n$. Zauważmy, że $\lim_{n \to \infty} \diam K_n = 0$, zatem z twierdzenia Cantora (zupełność przestrzeni $\ang{X, \varrho}$) przekrój $K_{\infty}$ jest jednoelementowy: $K_{\infty} = \{p\}$. Wówczas $p \in G_n$ dla każdego $n \in \N$, a ponadto $p \in B$. Stąd $G_{\infty} \cap B \neq \emptyset$.
+\end{proof}
+
+\subsection{Zanurzenia, izomorfizmy i rozszerzenia liniowe porządków}
+
+\begin{przyklad}
+    Ustalmy zbiór $S$. Przez $\PP(S)$ oznaczamy zbiór potęgowy zbioru $S$. Wówczas $\ang{\PP(S), \subs}$ jest zbiorem uporządkowanym. Zauważmy, że jeśli $\mlr$ jest relacją częściowego porządku na $P$, to relacja odwrotna $\wlr$ też jest częściowym porządkiem na $P$; tak więc $\ang{P, \wlr}$ również jest zbiorem uporządkowanym. W szczególności $\ang{\PP(S), \supseteq}$ też jest zbiorem uporządkowanym.
+\end{przyklad}
+
+\begin{defi}[Zanurzenie i izomorfizm zbiorów uporządkowanych]
+    Odwzorowanie rosnące $f \colon \ang{P, \mlr} \to \ang{P', \mlr'}$ nazywamy \textbf{zanurzeniem}, jeśli
+    \begin{equation*}
+        \forall\, x, y \in P\quad \bigl(x \mlr y \iff f(x) \mlr' f(y)\bigr).
+    \end{equation*}
+    Zauważmy, że każde zanurzenie jest różnowartościowe (jeśli $f(x) = f(y)$, to $f(x) \mlr' f(y)$ i $f(y) \mlr' f(x)$, skąd $x \mlr y$ i $y \mlr x$, czyli $x = y$).
+
+    Odwzorowanie rosnące $f \colon \ang{P, \mlr} \to \ang{P', \mlr'}$ nazywamy \textbf{izomorfizmem}, jeśli $f$ jest bijekcją oraz $f^{-1}$ jest rosnące (równoważnie: $f$ jest zanurzeniem oraz $f[P] = P'$). Zatem \emph{zanurzenie to izomorfizm na obraz odwzorowania}.
+\end{defi}
+
+\begin{fakt}\label{fakt:zanurzenie_P}
+    Niech $\ang{S, \mlr}$ będzie zbiorem uporządkowanym. Wówczas istnieje zanurzenie $\delta \colon \ang{S, \mlr} \to \ang{\PP(S), \subs}$.
+\end{fakt}
+
+\begin{proof}
+    Zdefiniujmy $\delta(s) := \{x \in S : x \mlr s\} \in \PP(S)$. Ustalmy $s, t \in S$. Jeśli $s \mlr t$, to dla każdego $x \in S$ mamy $x \in \delta(s) \iff x \mlr s \implies x \mlr t \iff x \in \delta(t)$, zatem $\delta(s) \subs \delta(t)$. Odwrotnie, załóżmy, że $\delta(s) \subs \delta(t)$. Zauważmy, że $s \in \delta(s)$, skąd $s \in \delta(t)$, a więc $s \mlr t$. To pokazuje, że $s \mlr t \iff \delta(s) \subs \delta(t)$.
+\end{proof}
+
+\begin{przyklad}
+    Niech $S$ będzie dowolnym zbiorem. Wówczas $\ang{S, =}$ jest zbiorem uporządkowanym (tzw. porządkiem dyskretnym).
+\end{przyklad}
+
+\begin{defi}[Zagęszczenie porządku, ufundowanie i dobry porządek]
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+        \item Niech $\ang{P, \mlr}$ będzie zbiorem uporządkowanym. \textbf{Zagęszczeniem} (lub \textbf{rozszerzeniem}) porządku $\mlr$ nazywamy dowolną bijekcję rosnącą $f \colon \ang{P, \mlr} \to \ang{Q, \preceq}$. Zagęszczenie $f$ nazywamy \textbf{liniowym}, jeśli porządek $\preceq$ jest liniowy.
+        \item Zbiór uporządkowany $\ang{P, \mlr}$ nazywamy \textbf{dobrze ufundowanym}, jeśli każdy niepusty podzbiór zbioru $P$ ma element minimalny. Element $a_0 \in A \subs P$ jest \textbf{minimalny} w $A$, jeśli $\forall\, a \in A\; (a \mlr a_0 \implies a = a_0)$. Zbiór wszystkich elementów minimalnych zbioru $A$ oznaczamy przez $\min A$.
+        \item Porządek $\mlr$ nazywamy \textbf{dobrym porządkiem}, jeśli jest liniowy i dobrze ufundowany. W tym przypadku $\min A$ dla $A \neq \emptyset$ oznacza jedyny element minimalny zbioru $A$.
+    \end{enumerate}
+\end{defi}
+
+\begin{uwaga}
+    Przypominamy, że aksjomat wyboru (który akceptujemy) jest równoważny z twierdzeniem mówiącym, że na każdym zbiorze istnieje relacja dobrego porządku (Twierdzenie Zermelo).
+\end{uwaga}
+
+\begin{fakt}[Rozszerzenie liniowe porządku --- Twierdzenie Szpilrajna]\label{fakt:szpilrajn}
+    Każdy częściowy porządek ma rozszerzenie liniowe.
+\end{fakt}
+
+\begin{proof}
+    Na mocy Faktu \ref{fakt:zanurzenie_P} wystarczy pokazać, że każdy zbiór uporządkowany postaci $\ang{\PP(S), \subs}$ ma rozszerzenie liniowe (wówczas obcięcie tego porządku liniowego do obrazu $\delta[S]$ daje szukane rozszerzenie liniowe porządku na $S$).
+
+    Ustalmy dobry porządek $\mlr$ na zbiorze $S$. Zdefiniujmy relację $\mlr^{\mathrm{lex}}$ na $\PP(S)$ formułą:
+    \begin{equation*}
+        A \mlr^{\mathrm{lex}} B \;:\iff\; A = B \;\lor\; \bigl(A \neq B \;\land\; \min(A \triangle B) \in B\bigr),
+    \end{equation*}
+    gdzie $A \triangle B := (A \setminus B) \cup (B \setminus A)$ jest różnicą symetryczną zbiorów $A$ i $B$.
+
+    Sprawdźmy, że $\mlr^{\mathrm{lex}}$ jest porządkiem liniowym na $\PP(S)$:
+    \begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=2pt]
+        \item[(Z)] $A \mlr^{\mathrm{lex}} A$ --- oczywiste.
+        \item[(P)] Załóżmy, że $A \mlr^{\mathrm{lex}} B$ oraz $B \mlr^{\mathrm{lex}} C$. Jeśli $A = B$ lub $B = C$, to $A \mlr^{\mathrm{lex}} C$. Załóżmy więc $A \neq B$ i $B \neq C$, oraz oznaczmy $s := \min(A \triangle B)$ i $t := \min(B \triangle C)$. Wiemy, że $s \in B \setminus A$ oraz $t \in C \setminus B$. Niech $r := \min(A \triangle C)$ (zauważmy, że $A \neq C$, bo gdyby $A = C$, to $A \triangle B = B \triangle C$, czyli $s = t$, skąd $s \in B$ oraz $s = t \notin B$ --- sprzeczność).
+
+        \begin{center}
+        \begin{tikzpicture}[scale=0.82, transform shape]
+            \draw[thick] (0,0) -- (0,1.0) -- (-0.9,1.8) -- (-1.3,2.5);
+            \draw[thick] (-0.9,1.8) -- (-0.4,2.5);
+            \draw[thick] (0,1.0) -- (0.9,1.8) -- (0.4,2.5);
+            \draw[thick] (0.9,1.8) -- (1.4,2.5);
+            \node[font=\footnotesize] at (-1.3, 2.75) {$A$};
+            \node[font=\footnotesize] at (0.4, 2.75) {$B$};
+            \node[font=\footnotesize] at (1.4, 2.75) {$C$};
+            \node[font=\scriptsize, gray!60!black] at (0, -0.3) {intuicja drzewowa porządku $\mlr^{\mathrm{lex}}$};
+        \end{tikzpicture}
+        \end{center}
+
+        Nie może być $s = t$, gdyż $s \in B \setminus A$, a $t \in C \setminus B$. Rozważmy przypadek $t < s$. Wówczas $t \in C$. Gdyby $t \in A$, to wobec $t \notin B$ mielibyśmy $t \in A \setminus B \subs A \triangle B$ oraz $t < s = \min(A \triangle B)$ --- sprzeczność. Stąd $t \in C \setminus A$, więc $r \mlr t$. Przypuśćmy dla dowodu nie wprost, że $r \in A \setminus C$. Wówczas $r \in B$ (w przeciwnym razie $r \in A \triangle B$ oraz $r \mlr t < s = \min(A \triangle B)$, sprzeczność); z drugiej strony $r \notin C$, zatem $r \in B \triangle C$ oraz $r < t = \min(B \triangle C)$ (bo $t \in C$, a $r \notin C$, więc $r \neq t$), co daje sprzeczność. Stąd $r = t \in C$, a więc $A \mlr^{\mathrm{lex}} C$. Przypadek $s < t$ jest w pełni analogiczny (otrzymujemy $r = s \in C$).
+        \item[(A)] Antysymetria jest oczywista: jeśli $A \neq B$, to $\min(A \triangle B)$ należy dokładnie do jednego ze zbiorów $A, B$.
+        \item[(L)] Liniowość też jest oczywista: dla $A \neq B$ mamy $\min(A \triangle B) \in B$ albo $\min(A \triangle B) \in A$.
+    \end{itemize}
+    Ponadto, jeśli $A \subs B$ i $A \neq B$, to $A \triangle B = B \setminus A \subs B$, więc $\min(A \triangle B) \in B$, czyli $A \mlr^{\mathrm{lex}} B$. Zatem $\mlr^{\mathrm{lex}}$ rozszerza relację inkluzji $\subs$.
+\end{proof}
+
+% ======================================================================
+\section[Wykład 2 (18.10): Relacje, grafy proste i graf losowy]{Wykład 2 (18.10): Relacje, funkcje, grafy proste i graf losowy}
+% ======================================================================
+
+\subsection{Relacje i odwzorowania}
+
+\begin{defi}[Relacja binarna, dziedzina i obraz]
+    \textbf{Relacją 2-argumentową} (zwaną też \textbf{binarną}) nazywamy dowolny zbiór $R$, którego wszystkie elementy są parami uporządkowanymi (gdzie $\ang{a, b} := \{\{a\}, \{a, b\}\}$). Innymi słowy:
+    \begin{equation*}
+        \forall\, x \in R\quad \exists\, y, z\quad (x = \ang{y, z}).
+    \end{equation*}
+    \textbf{Dziedziną} oraz \textbf{obrazem} relacji $R$ nazywamy odpowiednio zbiory:
+    \begin{equation*}
+        \dom R := \{y : \exists\, z\; (\ang{y, z} \in R)\}, \qquad \rng R := \{z : \exists\, y\; (\ang{y, z} \in R)\}.
+    \end{equation*}
+\end{defi}
+
+\begin{uwaga}
+    Jeśli $A \supseteq \dom R$ oraz $B \supseteq \rng R$, to $R \subs A \times B$. Ponadto zbiór pusty $\emptyset$ jest relacją binarną.
+\end{uwaga}
+
+\begin{defi}[Złożenie relacji]
+    Niech $R, S$ będą relacjami binarnymi. \textbf{Złożeniem} relacji $R, S$ nazywamy relację
+    \begin{equation*}
+        R \circ S := \bigl\{\ang{x, z} : \exists\, y\; (\ang{x, y} \in S \;\land\; \ang{y, z} \in R)\bigr\}.
+    \end{equation*}
+\end{defi}
+
+\begin{fakt}\label{fakt:rel_lacz}
+    Składanie relacji binarnych jest łączne, tzn. $(R \circ S) \circ T = R \circ (S \circ T)$ dla każdych relacji $R, S, T$.
+\end{fakt}
+
+\begin{proof}
+    Pokażmy, że $(R \circ S) \circ T \subs R \circ (S \circ T)$. Ustalmy $\ang{x, z} \in (R \circ S) \circ T$. Oznacza to, że $\exists\, y\; (\ang{x, y} \in T \land \ang{y, z} \in R \circ S)$. Z kolei $\ang{y, z} \in R \circ S \iff \exists\, u\; (\ang{y, u} \in S \land \ang{u, z} \in R)$. Mamy zatem $\ang{x, y} \in T$ oraz $\ang{y, u} \in S$, a więc $\ang{x, u} \in S \circ T$. Ponadto $\ang{u, z} \in R$, skąd $\ang{x, z} \in R \circ (S \circ T)$. Podobnie pokazujemy inkluzję $R \circ (S \circ T) \subs (R \circ S) \circ T$.
+\end{proof}
+
+\begin{defi}[Relacja odwrotna i identyczność]
+    \textbf{Relacją odwrotną} do relacji binarnej $R$ nazywamy relację
+    \begin{equation*}
+        R^{-1} := \bigl\{\ang{x, y} : \ang{y, x} \in R\bigr\}.
+    \end{equation*}
+    Dla każdego zbioru $X$ mamy relację $=_X$, oznaczaną także $\id_X$, zwaną \textbf{identycznością}: formalnie $\ang{x, y} \in \id_X \iff x = y$ dla $x, y \in X$.
+\end{defi}
+
+\begin{fakt}\label{fakt:rel_odwr}
+    Dla każdych relacji binarnych $R, S$ zachodzi $(R \circ S)^{-1} = S^{-1} \circ R^{-1}$.
+\end{fakt}
+
+\begin{proof}
+    Dla dowolnych $x, z$ mamy równoważności:
+    \begin{align*}
+        \ang{x, z} \in S^{-1} \circ R^{-1}
+        &\iff \exists\, y\; \bigl(\ang{x, y} \in R^{-1} \land \ang{y, z} \in S^{-1}\bigr) \\
+        &\iff \exists\, y\; \bigl(\ang{y, x} \in R \land \ang{z, y} \in S\bigr)
+        \iff \ang{z, x} \in R \circ S \iff \ang{x, z} \in (R \circ S)^{-1}. \qedhere
+    \end{align*}
+\end{proof}
+
+\begin{defi}[Funkcja, odwzorowanie i złożenie odwzorowań]
+    \textbf{Funkcją} nazywamy każdą relację binarną $F$ spełniającą warunek jednoznaczności:
+    \begin{equation*}
+        \forall\, x, y_0, y_1\quad \bigl(\ang{x, y_0} \in F \land \ang{x, y_1} \in F \implies y_0 = y_1\bigr).
+    \end{equation*}
+    Dla relacji binarnej $R$ często stosujemy notację infiksową $x R y$ zamiast $\ang{x, y} \in R$; dla funkcji $F$ piszemy $y = F(x)$ (lub $y = Fx$), gdzie $x \in \dom F$.
+
+    \textbf{Odwzorowaniem} zbioru $X$ w zbiór $Y$ nazywamy parę uporządkowaną $f = \ang{F, Y}$, gdzie $F$ jest funkcją, $\dom F = X$ oraz $\rng F \subs Y$. Piszemy wtedy $f \colon X \to Y$. Zbiór $Y$ nazywamy \textbf{przeciwdziedziną} odwzorowania $f$, a obraz $\rng f$ nazywamy też \textbf{zbiorem wartości}.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.78, transform shape]
+        \draw[thick] (0,0) ellipse (0.85cm and 1.05cm);
+        \node[font=\footnotesize] at (0, 1.25) {$X$};
+        \draw[thick] (4.0,0) ellipse (1.15cm and 1.15cm);
+        \node[font=\footnotesize] at (4.0, 1.35) {$Y$};
+        \draw[thick, blue!65!black, fill=blue!6] (4.05, -0.1) ellipse (0.65cm and 0.65cm);
+        \node[font=\scriptsize, blue!65!black] at (4.05, -0.1) {$\rng f$};
+        \draw[-latex, thick] (1.0, 0.25) -- node[above, font=\footnotesize] {$f$} (2.7, 0.25);
+    \end{tikzpicture}
+    \end{center}
+
+    Dla odwzorowań $f \colon X \to Y$ oraz $g \colon Y \to Z$ ich \textbf{złożeniem} nazywamy odwzorowanie $g \circ f \colon X \to Z$, gdzie $g \circ f$ jest złożeniem funkcji (relacji) zdefiniowanym powyżej. Definicja jest poprawna, ponieważ $\dom(g \circ f) = \dom f = X$ (istotnie, $\dom(g \circ f) \subs \dom f$, a jeśli $x \in \dom f$, to istnieje $y = f(x) \in Y = \dom g$, skąd istnieje $z = g(y)$, czyli $\ang{x, z} \in g \circ f$) oraz $\rng(g \circ f) \subs \rng g \subs Z$.
+\end{defi}
+
+\begin{fakt}
+    Składanie odwzorowań jest łączne.
+\end{fakt}
+
+\begin{defi}[Iniekcja, surjekcja, bijekcja, permutacja]
+    Funkcję (odwzorowanie) $f \colon X \to Y$ nazywamy:
+    \begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+        \item \textbf{1-1} (\textbf{różnowartościową}), jeśli $\forall\, x_0, x_1 \in X\; (f(x_0) = f(x_1) \implies x_0 = x_1)$;
+        \item \textbf{surjekcją} (lub \textbf{„na”}), jeśli $\forall\, y \in Y\; \exists\, x \in X\; (y = f(x))$, czyli $\rng f = Y$;
+        \item \textbf{bijekcją}, jeśli jest jednocześnie 1-1 oraz „na”.
+    \end{itemize}
+    Bijekcję typu $f \colon X \to X$ nazywamy \textbf{permutacją}, a odwzorowanie $\id_X \colon X \to X$ nazywamy \textbf{identycznościowym} (lub \textbf{tożsamościowym}).
+\end{defi}
+
+\begin{fakt}
+    Niech $f \colon X \to Y$ będzie bijekcją. Wówczas $f^{-1} \colon Y \to X$ jest odwzorowaniem (bijekcją) oraz $f^{-1} \circ f = \id_X$ i $f \circ f^{-1} = \id_Y$.
+\end{fakt}
+
+\subsection{Grafy proste i graf losowy}
+
+\begin{defi}[Graf prosty]
+    \textbf{Grafem prostym} (lub po prostu \textbf{grafem}) nazywamy strukturę $V = \ang{V, \sim}$, gdzie $\sim$ jest relacją binarną symetryczną i antyzwrotną (przeciwzwrotną) na zbiorze $V$, tzn. $\dom(\sim) \subs V$, $\rng(\sim) \subs V$, $\forall\, x \in V\; \neg(x \sim x)$ oraz $\forall\, x, y \in V\; (x \sim y \implies y \sim x)$. Elementy zbioru $V$ nazywamy \textbf{wierzchołkami}, a elementy relacji $\sim$ (pary) nazywamy \textbf{krawędziami} grafu $V$. Mówimy też, że $x \in V$ jest \textbf{połączony} z $y \in V$, jeśli $x \sim y$.
+\end{defi}
+
+\begin{defi}[Homomorfizm, izomorfizm i zanurzenie grafów]
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+        \item \textbf{Homomorfizmem} grafu $V = \ang{V, \sim}$ w graf $V' = \ang{V', \sim'}$ nazywamy każde odwzorowanie $f \colon V \to V'$ spełniające $\forall\, x, y \in V\; (x \sim y \implies f(x) \sim' f(y))$.
+        \item Homomorfizm grafów $f \colon V \to V'$ nazywamy \textbf{izomorfizmem}, jeśli $f$ jest bijekcją oraz $f^{-1} \colon V' \to V$ jest homomorfizmem; innymi słowy $f$ jest bijekcją spełniającą $\forall\, x_0, x_1 \in V\; (x_0 \sim x_1 \iff f(x_0) \sim' f(x_1))$.
+        \item Homomorfizm grafów $f \colon V \to V'$ nazywamy \textbf{zanurzeniem}, jeśli $f$ jest 1-1 oraz $\forall\, x_0, x_1 \in V\; (x_0 \sim x_1 \iff f(x_0) \sim' f(x_1))$. Każdy izomorfizm grafów jest zanurzeniem.
+    \end{enumerate}
+\end{defi}
+
+\begin{defi}[Podgraf i podgraf indukowany]
+    Niech $V = \ang{V, \sim}$ będzie grafem. \textbf{Podgrafem} grafu $V$ nazywamy każdy graf $W = \ang{W, \approx}$ taki, że (1) $W \subs V$ oraz (2) ${\approx} \subs {\sim}$. \textbf{Podgrafem indukowanym} w grafie $V$ nazywamy każdy jego podgraf $W = \ang{W, \approx}$ spełniający ponadto
+    \begin{equation*}
+        \text{(2I)} \qquad \forall\, x_0, x_1 \in W\quad (x_0 \approx x_1 \iff x_0 \sim x_1).
+    \end{equation*}
+\end{defi}
+
+\begin{fakt}\label{fakt:podgraf_id}
+    Niech $V = \ang{V, \sim}$ oraz $W = \ang{W, \approx}$ będą grafami takimi, że $W \subs V$. Wówczas odwzorowanie $\id_W \colon W \to V$:
+    \begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item jest homomorfizmem grafów $\iff W$ jest podgrafem grafu $V$;
+        \item jest zanurzeniem grafów $\iff W$ jest podgrafem indukowanym w grafie $V$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{przyklad}[Ścieżki]
+    \textbf{Ścieżką całkowitą} nazywamy graf $\ang{\Z, \sim}$, gdzie $x \sim y \iff |x - y| = 1$. Podgraf indukowany na zbiorze $n = \{0, 1, \dots, n - 1\}$ nazywamy \textbf{ścieżką standardową} długości $n$ (o $n$ wierzchołkach). W dowolnym grafie \textbf{ścieżką} nazywamy każdy podgraf izomorficzny ze ścieżką standardową.
+\end{przyklad}
+
+\begin{defi}[Graf spójny i graf pełny]
+    Graf $V = \ang{V, \sim}$ nazywamy \textbf{spójnym}, jeśli dla każdych $x, y \in V$ istnieje ścieżka w $V$ zawierająca $x$ i $y$.
+
+    Graf $V$ nazywamy \textbf{pełnym} (lub \textbf{kliką}), jeśli $\forall\, x, y \in V\; (x \sim y \iff x \neq y)$. Graf pełny na zbiorze $n$-elementowym oznaczamy przez $K_n$.
+\end{defi}
+
+\begin{defi}[Graf losowy --- warunek $(R)$]\label{def:graf_losowy}
+    \textbf{Grafem losowym} nazywamy graf $V = \ang{V, \sim}$ spełniający warunek rozszerzania:
+    \begin{equation*}
+        \text{(R)} \qquad \forall\, A, B \subs V \text{ skończone, rozłączne}\quad \exists\, v \in V \setminus (A \cup B)\; \bigl(\forall\, a \in A\; (a \sim v) \;\land\; \forall\, b \in B\; (b \not\sim v)\bigr).
+    \end{equation*}
+\end{defi}
+
+\begin{fakt}
+    Każdy graf losowy jest nieskończony.
+\end{fakt}
+
+\begin{tw}[Rado]\label{tw:rado}
+    Istnieje przeliczalny graf losowy.
+\end{tw}
+
+\begin{proof}
+    Zdefiniujmy relację $\sim$ na zbiorze $\N$ poprzez warunek dla $k \mlr n$:
+    \begin{equation*}
+        k \sim n \;:\iff\; n = \sum_{i=0}^{m} \varepsilon_i 2^i \quad (\varepsilon_i \in \{0, 1\}) \quad \text{oraz} \quad \varepsilon_k = 1.
+    \end{equation*}
+    Oczywiście definiujemy też $n \sim k \iff k \sim n$, aby mieć symetrię. Dzięki temu, że $\forall\, n \in \N\; (n < 2^n)$, relacja $\sim$ jest antyzwrotna. Graf $\ang{\N, \sim}$ nazywamy \textbf{grafem Rado} (pochodzi z pracy R. Rado z lat 60. XX wieku).
+
+    Pozostaje sprawdzić, że graf Rado spełnia warunek $(R)$. Ustalmy skończone, rozłączne zbiory $A, B \subs \N$. Powiększając ewentualnie zbiór $A$ o liczbę większą niż $\max B$ (np. dodając $\max(A \cup B) + 1$ do $A$), możemy założyć, że $\max A > \max B$ (w szczególności $A \neq \emptyset$). Przyjmujemy:
+    \begin{equation*}
+        v := \sum_{i \in A} 2^i.
+    \end{equation*}
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9, transform shape]
+        \draw[-latex, thick] (0,0) -- (7.6,0);
+        \foreach \x in {0.4, 1.0, 1.6, 2.2, 2.8, 3.4, 4.0, 4.6, 5.2, 5.8, 6.4}
+            \fill[gray!50] (\x,0) circle (1.5pt);
+        \foreach \x in {1.0, 2.2, 4.6}
+            \fill[green!55!black] (\x,0) circle (2.6pt);
+        \foreach \x in {1.6, 3.4}
+            \fill[red!75!black] (\x,0) circle (2.6pt);
+        \node[font=\footnotesize, green!50!black] at (2.8, 0.45) {$A$ (bity $= 1$)};
+        \node[font=\footnotesize, red!75!black] at (2.5, -0.42) {$B$ (bity $= 0$)};
+        \fill[blue!75!black] (6.4,0) circle (3pt) node[above=3pt, font=\footnotesize] {$v = \sum_{i \in A} 2^i$};
+    \end{tikzpicture}
+    \end{center}
+
+    Wówczas $\forall\, a \in A\; (a < v)$ oraz $\varepsilon_a(v) = 1$, zatem $a \sim v$ dla każdego $a \in A$. Z założenia $\max A > \max B$ mamy też $\forall\, b \in B\; (b < v)$, a ponieważ $A \cap B = \emptyset$, cyfra $\varepsilon_b(v)$ wynosi $0$, skąd $b \not\sim v$ dla każdego $b \in B$.
+\end{proof}
+
+\begin{defi}[Proces losowy Erdősa--Rényiego]
+    Rozważmy proces stochastyczny budujący graf na $\N$: dla każdego $n > 0$ i każdego $k < n$ przyjmujemy niezależnie $k \sim n$ z prawdopodobieństwem $\frac{1}{2}$. Dokładniej, mając dany graf na $\{0, \dots, n - 1\}$, dla każdego $k < n$ „rzucamy monetą”, ustalając krawędzie między $n$ a liczbami mniejszymi od $n$. (Jest to proces Markowa, gdyż krok $n$ zależy tylko od $n$ i poprzedniego stanu.)
+\end{defi}
+
+\begin{tw}[Erdős--Rényi]\label{tw:er}
+    W powyższym procesie z prawdopodobieństwem $1$ dostajemy graf losowy.
+\end{tw}
+
+\begin{proof}
+    Ustalmy skończone, rozłączne zbiory $A, B \subs \N$ oraz $n_0 \in \N$ takie, że $A \cup B \subs n_0 = \{0, \dots, n_0 - 1\}$. Możemy założyć, że $A \cup B = n_0$, powiększając jeden (lub oba) z tych zbiorów. Oszacujmy prawdopodobieństwo zdarzenia, że nie istnieje $n \wlr n_0$ takie, że $\forall\, a \in A\; (a \sim n)$ oraz $\forall\, b \in B\; (b \not\sim n)$.
+
+    Ustalmy $n \wlr n_0$. Wszystkich możliwych zbiorów sąsiadów wierzchołka $n$ wśród $\{0, \dots, n - 1\}$ jest $2^n$ (tyle jest podzbiorów zbioru $n$). Zbiór zdarzeń sprzyjających --- tzn. sytuacji, gdy $n \sim a$ dla $a \in A$ i $n \not\sim b$ dla $b \in B$ --- odpowiada rodzinie $\PP(n \setminus n_0)$, ma zatem moc $2^{n - n_0}$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.82, transform shape]
+        \draw[thick] (0,0) ellipse (2.6cm and 0.72cm);
+        \draw[thick, green!55!black] (-1.55,0) ellipse (0.65cm and 0.42cm);
+        \node[font=\footnotesize, green!50!black] at (-1.55,0) {$A$};
+        \draw[thick, red!75!black] (-0.15,0) ellipse (0.65cm and 0.42cm);
+        \node[font=\footnotesize, red!75!black] at (-0.15,0) {$B$};
+        \node[font=\footnotesize] at (1.55,0) {$n \setminus n_0$};
+        \draw[dashed, gray!60!black] (0.6, -0.75) -- (0.6, 0.75);
+        \node[font=\scriptsize] at (-0.85, -1.0) {$n_0 = A \cup B$};
+        \node[font=\scriptsize] at (0, 1.0) {$n = \{0, \dots, n-1\}$};
+    \end{tikzpicture}
+    \end{center}
+
+    Z niezależności kroków prawdopodobieństwo, że żadne $n \wlr n_0$ nie realizuje połączeń z parą $\ang{A, B}$, wynosi:
+    \begin{equation*}
+        \prod_{n \wlr n_0} \frac{2^n - 2^{n - n_0}}{2^n} = \prod_{n \wlr n_0} \bigl(1 - 2^{-n_0}\bigr) := \lim_{m \to \infty} \prod_{n = n_0}^{m} \bigl(1 - 2^{-n_0}\bigr) = 0.
+    \end{equation*}
+    Ponieważ par skończonych $\ang{A, B}$ jest przeliczalnie wiele, suma przeliczalnie wielu zdarzeń prawdopodobieństwa $0$ ma miarę $0$. Zatem z prawdopodobieństwem $1$ otrzymany graf spełnia $(R)$, czyli jest grafem losowym.
+\end{proof}
+
+\begin{zadanie}
+    Pokaż, że każdy graf losowy jest spójny. (Uzasadnienie podano na początku Wykładu 3: między każdymi dwoma wierzchołkami istnieje ścieżka długości $2$.)
+\end{zadanie}
+
+\begin{zadanie}
+    Pokaż, że każdy graf skończony zanurza się w graf losowy.
+\end{zadanie}
+
+% ======================================================================
+\section[Wykład 3 (14.11): Gra Banacha--Mazura i struktury generyczne]{Wykład 3 (14.11): Gra Banacha--Mazura i struktury generyczne}
+% ======================================================================
+
+\subsection{Klasyczna i strukturalna gra Banacha--Mazura}
+
+Na wstępie odnotowano rozwiązanie Zadania 1 z poprzedniego wykładu: spójność oznacza, że między dowolnymi wierzchołkami istnieje ścieżka; w grafie losowym z warunku $(R)$ dla dowolnych $x, y$ (kładąc $A = \{x, y\}$, $B = \emptyset$) istnieje wierzchołek $v$ połączony z obydwoma, więc między każdymi dwoma wierzchołkami istnieje ścieżka długości $2$.
+
+\begin{uwaga}[Klasyczna gra Banacha--Mazura]
+    Klasyczna gra Banacha--Mazura „dzieje się” w przestrzeni topologicznej $X$: dwoje graczy, \textbf{Ewa} i \textbf{Adam}, na przemian wybiera coraz mniejsze niepuste zbiory otwarte, budując zstępujący łańcuch $U_0 \supseteq U_1 \supseteq U_2 \supseteq \dots$ (Ewa zaczyna od $U_0 \neq \emptyset$, Adam odpowiada $U_1 \subs U_0$, $U_1 \neq \emptyset$, itd.). Adam wygrywa, jeśli $\bigcap_{n \in \N} U_n \neq \emptyset$; w przeciwnym razie wygrywa Ewa. (W przestrzeni zwartej Hausdorffa strategia Adama może polegać na wybieraniu zbiorów takich, że $\cl U_i \subs U_{i-1}$.)
+\end{uwaga}
+
+\begin{defi}[Klasa $\sigma\FF$]
+    Niech $\FF$ będzie klasą struktur matematycznych ustalonego typu (np. grafów, zbiorów uporządkowanych, grup, półgrup, przestrzeni wektorowych itp.), zamkniętą na izomorfizmy, tzn. jeśli $F \in \FF$ i $F \approx F'$, to $F' \in \FF$. Definiujemy
+    \begin{equation*}
+        \sigma\FF := \Bigl\{\bigcup_{n \in \N} F_n : \{F_n\}_{n \in \N} \subs \FF \text{ jest łańcuchem oraz } \forall\, n \in \N,\; F_n \subs F_{n+1} \text{ jest zanurzeniem}\Bigr\}.
+    \end{equation*}
+    (Przypominamy, że zanurzenie to izomorfizm na obraz.)
+\end{defi}
+
+\begin{defi}[Gra Banacha--Mazura $\BM(\FF, W)$, strategia i struktura $\FF$-generyczna]\label{def:bm_ogolna}
+    Niech $\FF$ będzie jak powyżej. \textbf{Grą Banacha--Mazura} na $\FF$ nazywamy grę nieskończoną $\BM(\FF)$, w której gracze \textbf{Ewa} i \textbf{Adam} na przemian wybierają coraz większe struktury z klasy $\FF$. Dokładniej: Ewa zaczyna, wybierając $A_0 \in \FF$, Adam odpowiada, wybierając $A_1 \in \FF$ takie, że $A_0 \subs A_1$ jest zanurzeniem; ogólnie gracz zawsze odpowiada strukturą rozszerzającą ostatnią strukturę oponenta. Wynikiem konkretnej gry jest struktura
+    \begin{equation*}
+        A_{\infty} := \bigcup_{n \in \N} A_n \in \sigma\FF.
+    \end{equation*}
+    Ustalmy teraz $W \in \sigma\FF$. Definiujemy grę $\BM(\FF, W)$ jak poprzednio, deklarując, że \textbf{Adam wygrywa} wtedy i tylko wtedy, gdy $A_{\infty} \approx W$; w przeciwnym razie wygrywa Ewa.
+
+    \textbf{Strategią Adama} nazywamy funkcję $\Sigma$ na ciągach $A_0 \subs \dots \subs A_{n-1}$, gdzie $n$ jest nieparzyste, przypisującą ciągowi $A_0 \subs \dots \subs A_{n-1}$ strukturę $A_n \in \FF$ taką, że $A_{n-1} \subs A_n$ jest zanurzeniem ($A_n = \Sigma(\{A_i\}_{i < n})$). Analogicznie definiujemy \textbf{strategię Ewy}. Strategię $\Sigma$ nazywamy \textbf{wygrywającą}, jeśli gracz zawsze wygrywa, używając strategii $\Sigma$.
+
+    Strukturę $W \in \sigma\FF$ nazywamy \textbf{$\FF$-generyczną} (lub \textbf{generyczną nad $\FF$}), jeśli Adam ma strategię wygrywającą w grze $\BM(\FF, W)$.
+\end{defi}
+
+\begin{fakt}[Jedyność struktury $\FF$-generycznej]\label{fakt:w3_f1}
+    Przy przyjętych założeniach struktura $\FF$-generyczna (o ile istnieje) jest wyznaczona jednoznacznie z dokładnością do izomorfizmu.
+\end{fakt}
+
+\begin{proof}
+    Reguły gry są takie same dla obojga graczy. Załóżmy, że $W_0, W_1$ są $\FF$-generyczne, i niech $\Sigma_0, \Sigma_1$ będą strategiami wygrywającymi Adama odpowiednio dla $W_0$ i $W_1$. Rozważmy grę $\BM(\FF)$, w której Adam używa strategii $\Sigma_1$, zaś Ewa --- ignorując swój ruch $A_0$ --- używa strategii $\Sigma_0$, tzn.:
+    \begin{align*}
+        A_n &:= \Sigma_1\bigl(\{A_i\}_{i < n}\bigr) \qquad \text{dla } n \text{ nieparzystego}, \\
+        A_n &:= \Sigma_0\bigl(\{A_i\}_{0 < i < n}\bigr) \qquad \text{dla } n \wlr 2 \text{ parzystego}.
+    \end{align*}
+    Skoro obie strategie były wygrywające (dla Adama), to $A_{\infty} \approx W_i$ dla $i = 0, 1$, skąd $W_0 \approx W_1$.
+\end{proof}
+
+\begin{przyklad}
+    Niech $\FF$ będzie klasą wszystkich zbiorów skończonych. Wówczas $\sigma\FF$ to klasa wszystkich zbiorów przeliczalnych. Zbiór przeliczalny nieskończony jest $\FF$-generyczny. Strategia wygrywająca Adama jest bardzo prosta: w każdym ruchu powiększa zbiór, dodając jeden nowy element.
+\end{przyklad}
+
+\begin{przyklad}[Zbiory liniowo uporządkowane i Twierdzenie Cantora]
+    Niech $\FF$ będzie klasą wszystkich zbiorów skończonych liniowo uporządkowanych. Wówczas $\sigma\FF$ to klasa wszystkich zbiorów przeliczalnych liniowo uporządkowanych. Zauważmy, że zbiór przeliczalny liniowo uporządkowany $\ang{W, <}$ jest $\FF$-generyczny wtedy i tylko wtedy, gdy porządek $<$ jest gęsty oraz nie ma elementów maksimum ani minimum.
+
+    Ustalmy $W = \ang{W, <}$ jak powyżej oraz ponumerujmy $W = \{w_n\}_{n \in \N}$. Strategia Adama wygląda następująco: mając dany $A_0 \in \FF$ (pierwszy ruch Ewy), Adam wybiera zanurzenie $e_0 \colon A_0 \hookrightarrow W$ i odpowiada zbiorem $A_1 \supseteq A_0$ wraz z zanurzeniem $e_1 \colon A_1 \hookrightarrow W$ przedłużającym $e_0$ takim, że $\{w_0, w_1\} \subs e_1[A_1]$. W $n$-tym kroku ($n$ nieparzyste) Adam ma w pamięci $e_{n-2} \colon A_{n-2} \hookrightarrow W$, które przedłuża do zanurzenia $e_{n-1} \colon A_{n-1} \hookrightarrow W$ (korzystając z gęstości i braku końców), a następnie odpowiada zbiorem $A_n \supseteq A_{n-1}$ wraz z zanurzeniem $e_n \colon A_n \hookrightarrow W$ przedłużającym $e_{n-1}$ i takim, że $w_{n-1}, w_n \in e_n[A_n]$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.82, transform shape]
+        \draw[thick] (0,0) -- (0,2.4);
+        \draw[thick] (3.2,0) -- (3.2,2.4);
+        \node[font=\footnotesize] at (0,-0.32) {$A_{n-2} \subs A_{n-1}$};
+        \node[font=\footnotesize] at (3.2,-0.32) {$W$};
+        \foreach \y in {0.4, 1.2, 2.0} {
+            \fill[blue!70!black] (0,\y) circle (2.2pt);
+            \fill[blue!70!black] (3.2,\y) circle (2.2pt);
+            \draw[-latex, blue!70!black] (0.12,\y) -- (3.08,\y);
+        }
+        \foreach \y in {0.8, 1.6} {
+            \fill[red!75!black] (0,\y) circle (2.2pt);
+            \fill[red!75!black] (3.2,\y) circle (2.2pt);
+            \draw[-latex, dashed, red!75!black] (0.12,\y) -- (3.08,\y);
+        }
+        \node[font=\scriptsize, blue!70!black] at (1.6, 2.25) {$e_{n-2}$};
+        \node[font=\scriptsize, red!75!black] at (1.6, 1.8) {przedłużenie $e_{n-1}$};
+    \end{tikzpicture}
+    \end{center}
+
+    W wyniku gry otrzymujemy zanurzenie $e_{\infty} \colon A_{\infty} \hookrightarrow W$ takie, że $e_{\infty}|_{A_n} = e_n$ dla $n \in \N$. W szczególności $W = \{w_n\}_{n \in \N} \subs e_{\infty}[A_{\infty}]$, a więc $e_{\infty}$ jest izomorfizmem. Jako wniosek (z Faktu \ref{fakt:w3_f1}) otrzymujemy \textbf{twierdzenie Cantora} mówiące, że każdy przeliczalny gęsty porządek liniowy bez końców $\ang{W, <}$ jest izomorficzny ze zbiorem liczb wymiernych $\ang{\Q, <}$.
+\end{przyklad}
+
+\begin{fakt}\label{fakt:w3_f2}
+    Niech $W$ będzie strukturą $\FF$-generyczną. Wówczas dla każdego $F \in \FF$ struktura $F$ zanurza się w $W$.
+\end{fakt}
+
+\begin{proof}
+    Ewa może rozpocząć grę dowolną strukturą $A_0 := F \in \FF$. Wówczas $F = A_0 \subs A_{\infty} \approx W$.
+\end{proof}
+
+\begin{przyklad}[Ciała skończone]
+    Niech $\FF$ będzie klasą wszystkich ciał skończonych. Wówczas nie istnieje struktura $\FF$-generyczna, gdyż pierwszy ruch Ewy w grze $\BM(\FF)$ wyznacza charakterystykę ciała (a ciało nie może zawierać podciał o różnych charakterystykach). Okazuje się natomiast, że klasa $\FF_p$ złożona ze wszystkich ciał skończonych ustalonej charakterystyki $p$ ma strukturę generyczną: jest nią domknięcie algebraiczne ciała $\mathbb{Z}_p$.
+\end{przyklad}
+
+\begin{fakt}\label{fakt:w3_f3}
+    Przeliczalny graf losowy jest generyczny nad klasą wszystkich grafów skończonych.
+\end{fakt}
+
+\begin{proof}
+    Niech $R$ będzie przeliczalnym grafem losowym, $R = \{v_n\}_{n \in \N}$. Zauważmy, że $R$ ma następującą własność przedłużania:
+    \begin{quote}
+        (E) Dla każdego zanurzenia $G \subs G'$ grafów skończonych każde zanurzenie $e \colon G \hookrightarrow R$ przedłuża się do zanurzenia $e' \colon G' \hookrightarrow R$.
+    \end{quote}
+    Wystarczy wykazać $(E)$ w przypadku, gdy $G' = G \cup \{v\}$. Niech $A := \{x \in G : x \sim v\}$ oraz $B := G \setminus A$. Z losowości grafu $R$ (warunek $(R)$) wynika, że istnieje $w \in R \setminus e[G]$ taki, że $e(x) \sim w$ dla $x \in A$ oraz $e(y) \not\sim w$ dla $y \in B$. Wówczas $e' := e \cup \{\ang{v, w}\} \colon G' \hookrightarrow R$ jest zanurzeniem przedłużającym $e$.
+
+    Strategia Adama jest analogiczna jak w przypadku zbiorów liniowo uporządkowanych: w $n$-tym ruchu Adam najpierw przedłuża zanurzenie $e_{n-2} \colon A_{n-2} \hookrightarrow R$ do zanurzenia $e_{n-1} \colon A_{n-1} \hookrightarrow R$ (dzięki własności $(E)$), a następnie odpowiada grafem $A_n \supseteq A_{n-1}$ oraz zanurzeniem $e_n \colon A_n \hookrightarrow R$ takim, że $e_n \supseteq e_{n-1}$ oraz $v_{n-1}, v_n \in e_n[A_n]$. W ten sposób otrzymujemy izomorfizm $e_{\infty} \colon A_{\infty} \xrightarrow{\approx} R$.
+\end{proof}
+
+Z powyższego faktu oraz Faktu \ref{fakt:w3_f1} wynika, że \emph{przeliczalny graf losowy jest wyznaczony jednoznacznie z dokładnością do izomorfizmu}. Powyższy dowód pokazuje o wiele ogólniejszy fakt:
+
+\begin{fakt}[Własność przedłużania $(E)$ a generyczność]\label{fakt:w3_f4}
+    Niech $\FF$ będzie jak wyżej i załóżmy, że $W \in \sigma\FF$ ma \textbf{własność przedłużania dla $\FF$}:
+    \begin{quote}
+        (E) Dla każdego zanurzenia $A \subs B$, gdzie $A, B \in \FF$, każde zanurzenie $e \colon A \hookrightarrow W$ przedłuża się do zanurzenia $f \colon B \hookrightarrow W$. Ponadto $\forall\, A \in \FF$ istnieje zanurzenie $e \colon A \hookrightarrow W$.
+    \end{quote}
+    Jeśli $\FF$ składa się ze struktur skończonych, to $W$ jest $\FF$-generyczna.
+\end{fakt}
+
+\begin{uwaga}
+    Tak naprawdę wystarczy założyć, że $\FF$ składa się ze struktur skończenie generowanych. W dowodzie wystarczy wówczas ponumerować wszystkie elementy ustalonego zbioru generatorów struktury $W$.
+\end{uwaga}
+
+\begin{przyklad}[Grafy acykliczne --- generyczność bez własności przedłużania]
+    Niech $\GG_{\mathrm{ac}}$ będzie klasą wszystkich grafów skończonych acyklicznych (niezawierających cykli). Wówczas $\sigma\GG_{\mathrm{ac}}$ to klasa wszystkich grafów przeliczalnych acyklicznych. Niech $T \in \sigma\GG_{\mathrm{ac}}$ będzie grafem spójnym (drzewem) takim, że stopień każdego wierzchołka jest nieskończony. Konkretny przykład to zbiór $\omega^{<\omega}$ złożony ze wszystkich skończonych ciągów liczb naturalnych, gdzie krawędzie łączą ciąg z jego przedłużeniem o jeden element. Wówczas $T$ jest $\GG_{\mathrm{ac}}$-generyczny.
+
+    Strategia Adama wygląda następująco: mając dany graf $A_{n-1} \in \GG_{\mathrm{ac}}$, Adam najpierw dodaje jeden nowy wierzchołek łączący wszystkie składowe spójne grafu $A_{n-1}$ (bez tworzenia cykli), otrzymując spójny graf acykliczny $A'_{n-1} \supseteq A_{n-1}$. Następnie odpowiada grafem $A_n \supseteq A'_{n-1}$, powiększając stopień każdego wierzchołka grafu $A'_{n-1}$ o jeden (doklejając nowe liście).
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.82, transform shape,
+        v/.style={circle, draw=black, fill=white, inner sep=1.4pt},
+        vnew/.style={circle, draw=green!50!black, fill=green!20, inner sep=1.6pt}]
+        % 3 składowe
+        \node[v] (a1) at (-2.2, 1.2) {};
+        \node[v] (a2) at (-2.6, 1.8) {};
+        \node[v] (a3) at (-1.8, 1.8) {};
+        \draw[thick] (a1)--(a2) (a1)--(a3);
+        \node[v] (b1) at (0, 1.2) {};
+        \node[v] (b2) at (0, 1.9) {};
+        \draw[thick] (b1)--(b2);
+        \node[v] (c1) at (2.2, 1.2) {};
+        \node[v] (c2) at (2.5, 1.8) {};
+        \draw[thick] (c1)--(c2);
+        % Nowy wierzchołek łączący składowe
+        \node[vnew] (hub) at (0, 0) {};
+        \draw[thick, green!55!black] (hub)--(a1) (hub)--(b1) (hub)--(c1);
+        % Czerwone nowe liście
+        \foreach \pt/\dx/\dy in {a1/-0.4/-0.3, a2/-0.35/0.35, a3/0.35/0.35, b1/0.4/-0.25, b2/0.35/0.35, c1/0.45/-0.25, c2/0.35/0.35, hub/0/-0.45} {
+            \draw[thick, red!75!black] (\pt) -- ++(\dx,\dy);
+        }
+        \node[font=\scriptsize, green!50!black, right] at (0.35, -0.18) {nowy wierzchołek łączący składowe};
+        \node[font=\scriptsize, red!75!black, left] at (-0.35, -0.18) {nowe liście (stopień $+1$)};
+    \end{tikzpicture}
+    \end{center}
+
+    Przy tej strategii graf $A_{\infty} = \bigcup_{n \in \N} A_n$ jest spójny i każdy jego wierzchołek ma nieskończony stopień (stąd $A_{\infty} \approx T$). Zauważmy jednak, że graf $T$ \textbf{nie ma własności przedłużania} dla $\GG_{\mathrm{ac}}$ (dwóch wierzchołków leżących w $T$ w odległości większej niż $2$ nie da się połączyć wspólnym nowym sąsiadem bez zamknięcia cyklu!).
+\end{przyklad}
+
+\subsection{Uniwersalność w klasie struktur}
+
+\begin{defi}[Struktura uniwersalna w klasie $\KK$]
+    Niech $\KK$ będzie klasą struktur ustalonego typu. Mówimy, że $W \in \KK$ jest \textbf{uniwersalna w $\KK$}, jeśli dla każdego $X \in \KK$ istnieje zanurzenie $e \colon X \hookrightarrow W$.
+\end{defi}
+
+\begin{fakt}\label{fakt:w3_f5}
+    Niech $\FF$ będzie klasą jak powyżej i załóżmy, że $W \in \sigma\FF$ ma własność przedłużania $(E)$ z Faktu \ref{fakt:w3_f4}. Wówczas $W$ jest uniwersalna w $\sigma\FF$.
+\end{fakt}
+
+\begin{proof}
+    Ustalmy $X = \bigcup_{n \in \N} X_n \in \sigma\FF$, gdzie $X_0 \subs X_1 \subs \dots$ jest łańcuchem zanurzeń z $\FF$. Z drugiej części $(E)$ istnieje zanurzenie $e_0 \colon X_0 \hookrightarrow W$. Mając dane zanurzenie $e_n \colon X_n \hookrightarrow W$, stosując pierwszą część $(E)$, znajdujemy zanurzenie $e_{n+1} \colon X_{n+1} \hookrightarrow W$ przedłużające $e_n$ (tzn. $e_{n+1} \supseteq e_n$). Na mocy zasady indukcji istnieje zanurzenie $e_{\infty} := \bigcup_{n \in \N} e_n \colon X \hookrightarrow W$ takie, że $e_{\infty}|_{X_n} = e_n$ dla każdego $n \in \N$.
+\end{proof}
+
+\begin{wniosek}
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item Każdy przeliczalny zbiór liniowo uporządkowany zanurza się w $\ang{\Q, <}$.
+        \item Każdy graf przeliczalny zanurza się w graf losowy.
+    \end{enumerate}
+\end{wniosek}
+
+\begin{wniosek}
+    Każdy graf przeliczalny acykliczny zanurza się w $\omega^{<\omega}$.
+\end{wniosek}
+
+\begin{proof}
+    Rozważmy klasę $\GG_{\mathrm{acs}}$ złożoną ze wszystkich grafów skończonych acyklicznych \emph{spójnych} (skończonych drzew). Zauważmy, że każdy graf z klasy $\sigma\GG_{\mathrm{ac}}$ można „uspójnić”, nie dodając cykli (łącząc jego składowe spójne), zatem zanurza się on w graf z klasy $\sigma\GG_{\mathrm{acs}}$. Graf $\omega^{<\omega}$ ma własność przedłużania $(E)$ dla klasy $\GG_{\mathrm{acs}}$, więc z Faktu \ref{fakt:w3_f5} jest uniwersalny w $\sigma\GG_{\mathrm{acs}}$, a stąd również w $\sigma\GG_{\mathrm{ac}}$.
+\end{proof}
+
+\subsection{Grafy o ograniczonym stopniu wierzchołkowym}
+
+\begin{defi}[Stopień grafu, graf $k$-regularny, klasa $\GG_k$]
+    Niech $k \in \N \setminus \{0, 1\}$. Mówimy, że graf $G$ ma \textbf{stopień $\mlr k$}, jeśli każdy jego wierzchołek ma stopień $\mlr k$, tzn.
+    \begin{equation*}
+        \forall\, v \in G\quad \st_G(v) := |\{x \in G : x \sim v\}| \mlr k.
+    \end{equation*}
+    Graf $G$ nazywamy \textbf{$k$-regularnym}, jeśli $\forall\, v \in G\; \st_G(v) = k$. Oznaczamy przez $\GG_k$ klasę wszystkich grafów skończonych stopnia $\mlr k$.
+\end{defi}
+
+\begin{fakt}\label{fakt:w3_f6}
+    Każdy spójny graf w klasie $\GG_k$ zanurza się w graf skończony spójny i $k$-regularny.
+\end{fakt}
+
+\begin{proof}
+    Niech $G \in \GG_k$ będzie spójny. Jeśli $G$ jest $k$-regularny, to $G$ zanurza się w siebie. Niech $K \subs G$ będzie zbiorem wszystkich wierzchołków stopnia $< k$ i załóżmy, że $K \neq \emptyset$. Połóżmy $m := \min\{\st_G(v) : v \in K\}$.
+
+    Niech $G_1$ będzie grafem złożonym z dwóch rozłącznych kopii grafu $G$ z nowymi krawędziami łączącymi odpowiadające sobie wierzchołki zbioru $K$. Formalnie: $G_1 := G \times \{0, 1\}$, gdzie
+    \begin{equation*}
+        \ang{x, i} \sim \ang{y, j} \;:\iff\; (i = j \;\land\; x \sim y) \;\lor\; (x = y \in K \;\land\; i \neq j).
+    \end{equation*}
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.82, transform shape]
+        \draw[thick] (0,0) circle (0.95cm);
+        \draw[thick, blue!65!black] (0,0) circle (0.45cm);
+        \node[font=\footnotesize] at (0, 1.18) {$G \times \{0\}$};
+        \node[font=\scriptsize, blue!65!black] at (0, 0.22) {$K$};
+
+        \draw[thick] (3.4,0) circle (0.95cm);
+        \draw[thick, blue!65!black] (3.4,0) circle (0.45cm);
+        \node[font=\footnotesize] at (3.4, 1.18) {$G \times \{1\}$};
+        \node[font=\scriptsize, blue!65!black] at (3.4, 0.22) {$K$};
+
+        \fill[red!75!black] (0.15, -0.15) circle (1.8pt);
+        \fill[red!75!black] (3.25, -0.15) circle (1.8pt);
+        \draw[thick, red!75!black] (0.15, -0.15) -- (3.25, -0.15);
+
+        \fill[red!75!black] (-0.15, -0.28) circle (1.8pt);
+        \fill[red!75!black] (3.55, -0.28) circle (1.8pt);
+        \draw[thick, red!75!black] (-0.15, -0.28) to[bend right=12] (3.55, -0.28);
+    \end{tikzpicture}
+    \end{center}
+
+    Zauważmy, że $G_1 \in \GG_k$ jest grafem spójnym, mamy naturalne zanurzenie $G \hookrightarrow G_1$ ($x \mapsto \ang{x, 0}$), a minimalny stopień wierzchołka w $G_1$ wynosi $\wlr m + 1$. Powtarzając tę konstrukcję skończenie wiele razy (co najwyżej $k - m$ razy), otrzymujemy graf skończony spójny i $k$-regularny zawierający kopię $G$.
+\end{proof}
+
+\begin{defi}[Suma prosta grafów]
+    Niech $\{G_i\}_{i \in I}$ będzie rodziną grafów. \textbf{Sumą prostą} tej rodziny nazywamy graf $G = \bigcup_{i \in I} G_i \times \{i\}$ (suma rozłączna), w którym
+    \begin{equation*}
+        \ang{x, i} \sim \ang{y, j} \;:\iff\; i = j \;\land\; x \sim_{G_i} y.
+    \end{equation*}
+\end{defi}
+
+\begin{fakt}\label{fakt:w3_f7}
+    Dla każdego $k \in \N \setminus \{0, 1\}$ istnieje graf $\GG_k$-generyczny. Jest to graf przeliczalny $W_k$ o następujących własnościach:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item każda składowa spójna (maksymalny podgraf spójny) jest skończonym grafem $k$-regularnym;
+        \item każdy spójny skończony graf $k$-regularny jest izomorficzny z nieskończenie wieloma składowymi grafu $W_k$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{proof}
+    Niech $\mathcal{A}_k = \{D_n\}_{n \in \N}$ będzie rodziną wszystkich skończonych spójnych grafów $k$-regularnych, przy czym każdy skończony spójny graf $k$-regularny $G$ powtarza się nieskończenie wiele razy, tzn. zbiór $\{n \in \N : G \approx D_n\}$ jest nieskończony. Niech $W_k$ będzie sumą prostą rodziny $\mathcal{A}_k$.
+
+    Strategia Adama w grze $\BM(\GG_k, W_k)$ wygląda następująco: mając dany graf $A_{n-1} \in \GG_k$, Adam najpierw rozszerza każdą jego składową spójną do skończonego spójnego grafu $k$-regularnego (na mocy Faktu \ref{fakt:w3_f6}), otrzymując graf $A'_{n-1}$ będący sumą prostą skończonej rodziny $\{D_{i_0}, \dots, D_{i_s}\} \subs \mathcal{A}_k$ (gdzie $i_0 < \dots < i_s$). Następnie Adam odpowiada grafem $A_n$ będącym sumą prostą rodziny $\{D_i\}_{i \mlr m}$, gdzie $m \wlr i_s$ oraz $m \wlr n$. W wyniku gry otrzymujemy sumę prostą całej rodziny $\mathcal{A}_k$, czyli graf izomorficzny z $W_k$.
+\end{proof}
+
+\begin{wniosek}
+    Graf $W_2$ ($\GG_2$-generyczny) to suma prosta cykli skończonych, przy czym każdy cykl występuje nieskończenie wiele razy. Graf $W_2$ \textbf{nie jest} $\sigma\GG_2$-uniwersalny (nie zawiera ścieżki całkowitej $\ang{\Z, \sim}$). Natomiast suma prosta $W_2$ oraz nieskończenie wielu kopii ścieżki całkowitej $\ang{\Z, \sim}$ jest grafem $\sigma\GG_2$-uniwersalnym.
+\end{wniosek}
+
+\begin{zadanie}
+    Jak wygląda graf $W_3$?
+\end{zadanie}
+
+\begin{zadanie}
+    Pokaż, że dla $k > 2$ klasa $\sigma\GG_k$ nie ma grafu uniwersalnego.
+\end{zadanie}
+
+\end{document}

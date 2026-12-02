@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,babel}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage[colorlinks,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+\nonfrenchspacing
+
+% Nagłówki i stopki
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Struktury generyczne (2026)}}
+\fancyhead[R]{\small\textit{Rozwiązania zadań 3.20 i 3.21}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+% Środowiska matematyczne
+\theoremstyle{definition}
+\newtheorem{zadanie}{Zadanie}
+\newtheorem*{przypomnienie}{Przypomnienie z Wykładu 3}
+\newtheorem*{konstrukcja}{Konstrukcja}
+
+\theoremstyle{plain}
+\newtheorem{lem}{Lemat}
+\newtheorem{fakt}[lem]{Fakt}
+\newtheorem{tw}{Twierdzenie}
+
+\theoremstyle{remark}
+\newtheorem*{uwaga}{Uwaga}
+
+\renewcommand{\proofname}{Dowód}
+
+% Makra pomocnicze (zgodne z notatkami wyklad_2026/main.tex)
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\ang}[1]{\langle #1 \rangle}
+\newcommand{\subs}{\subseteq}
+\newcommand{\mlr}{\leqslant}
+\newcommand{\wlr}{\geqslant}
+\DeclareMathOperator{\BM}{BM}
+\DeclareMathOperator{\st}{st}
+
+% Paleta kolorów do ilustracji
+\definecolor{colBlue}{RGB}{28,92,168}
+\definecolor{colRed}{RGB}{185,38,38}
+\definecolor{colGreen}{RGB}{28,132,76}
+\definecolor{colOrange}{RGB}{204,110,16}
+\definecolor{colBgBlue}{RGB}{236,244,254}
+\definecolor{colBgGreen}{RGB}{235,248,240}
+\definecolor{colBgGray}{RGB}{247,248,250}
+
+\title{\vspace{-0.8cm}\textbf{Struktury generyczne --- Zadania 3.20 i 3.21}\\[0.2em]
+\large Graf $\GG_3$-generyczny $W_3$ oraz brak grafu uniwersalnego w $\sigma\GG_k$ dla $k > 2$}
+\author{Opracowanie do Wykładu 3 (prof. dr hab. Wiesław Kubiś, UKSW)}
+\date{2026}
+
+\begin{document}
+
+\maketitle
+\vspace{-0.55cm}
+
+\begin{przypomnienie}
+Dla ustalonego $k \in \N \setminus \{0, 1\}$ oznaczamy przez $\GG_k$ klasę wszystkich grafów skończonych (prostych, nieskierowanych) stopnia $\mlr k$, czyli spełniających $\forall\, v \in G\;\; \st_G(v) \mlr k$. Klasa $\sigma\GG_k$ składa się ze wszystkich sum wstępujących łańcuchów zanurzeń grafów z $\GG_k$. Graf $G$ nazywamy \textbf{$k$-regularnym}, jeśli każdy jego wierzchołek ma stopień dokładnie $k$. Na Wykładzie 3 wykazano (numeracja z notatek):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+    \item \textbf{Fakt 3.16:} Każdy skończony graf spójny $G \in \GG_k$ zanurza się w skończony graf spójny i $k$-regularny (przez iterowane podwajanie $G \mapsto G \times \{0, 1\}$ z krawędziami łączącymi kopie wierzchołków stopnia $< k$).
+    \item \textbf{Fakt 3.18:} Dla każdego $k \in \N \setminus \{0, 1\}$ istnieje jedyny (z dokładnością do izomorfizmu) graf $\GG_k$-generyczny $W_k$. Jest to suma prosta (rozłączna) rodziny skończonych spójnych grafów $k$-regularnych, w której każdy typ izomorfizmu występuje przeliczalnie nieskończenie wiele razy.
+    \item \textbf{Wniosek 3.19:} Dla $k = 2$ graf $W_2$ jest sumą prostą cykli $C_3, C_4, C_5, \dots$ (każdy $\aleph_0$ razy). Nie jest on uniwersalny w $\sigma\GG_2$, ale suma prosta $W_2$ oraz $\aleph_0$ kopii ścieżki całkowitej $\ang{\Z, \sim}$ już \textbf{jest} uniwersalna w $\sigma\GG_2$.
+\end{itemize}
+\end{przypomnienie}
+
+\vspace{0.1cm}
+\hrule
+\vspace{0.2cm}
+
+% ======================================================================
+\section{\texorpdfstring{Zadanie 3.20: Struktura grafu $\GG_3$-generycznego $W_3$}{Zadanie 3.20: Struktura grafu G3-generycznego W3}}
+% ======================================================================
+
+\begin{zadanie}[Zadanie 3.20 z Wykładu 3]
+Jak wygląda graf $W_3$?
+\end{zadanie}
+
+\subsection*{Opis grafu $W_3$}
+
+Na mocy Faktu 3.18 (dla $k = 3$) graf $\GG_3$-generyczny $W_3$ jest wyznaczony jednoznacznie z dokładnością do izomorfizmu i ma następującą postać:
+\begin{quote}
+\textbf{$W_3$ jest sumą prostą (rozłączną) wszystkich skończonych spójnych grafów $3$-regularnych (zwanych też \emph{grafami kubicznymi}), przy czym każdy typ izomorfizmu takiego grafu występuje jako składowa spójna dokładnie $\aleph_0$ razy.}
+\end{quote}
+Formalnie, jeżeli $\mathcal{C}_3 = \{C_0, C_1, C_2, \dots\}$ jest listą wszystkich (z dokładnością do izomorfizmu) skończonych spójnych grafów $3$-regularnych, to
+\begin{equation*}
+    W_3 \;\approx\; \bigoplus_{n \in \N} \bigoplus_{m \in \N} C_n,
+\end{equation*}
+gdzie krawędzie występują wyłącznie wewnątrz poszczególnych kopii $C_n$ (między różnymi składowymi spójnymi nie ma żadnych krawędzi).
+
+\subsection*{Najważniejsze własności geometryczne i kombinatoryczne grafu $W_3$}
+
+W odróżnieniu od $W_2$, gdzie na każdą liczbę wierzchołków $n \wlr 3$ przypada dokładnie jeden skończony spójny graf $2$-regularny (cykl $C_n$), rodzina skończonych spójnych grafów kubicznych jest niezwykle bogata:
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt,topsep=2pt]
+    \item \textbf{Parzysta liczba wierzchołków w każdej składowej:} Dla każdego skończonego grafu $3$-regularnego $G$ z lematu o uściskach dłoni wynika $\sum_{v \in V(G)} \st_G(v) = 3 |V(G)| = 2 |E(G)|$, więc $|V(G)|$ musi być liczbą parzystą. Ponieważ w grafie prostym wierzchołek stopnia $3$ wymaga co najmniej $3$ innych wierzchołków, każda składowa spójna grafu $W_3$ ma parzystą liczbę wierzchołków $|V(G)| = 2m \wlr 4$ oraz $3m$ krawędzi.
+
+    \item \textbf{Gwałtowny wzrost liczby typów składowych:} Liczba nieizomorficznych skończonych spójnych grafów kubicznych na $2m$ wierzchołkach rośnie bardzo szybko (i każdy typ pojawia się w $W_3$ dokładnie $\aleph_0$ razy):
+    \begin{center}
+    \footnotesize
+    \setlength{\tabcolsep}{5.5pt}
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        Liczba wierzchołków $|V|$ & $4$ & $6$ & $8$ & $10$ & $12$ & $\dots$ \\
+        \midrule
+        Liczba typów składowych & $1$ & $2$ & $5$ & $19$ & $85$ & $\dots$ \\
+        Przykłady & $K_4$ & $K_{3,3}$, $K_3 \square K_2$ & $Q_3$, drabina $M_8$ & graf Petersena, z mostem & $85$ typów & $\dots$ \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \item \textbf{Własności globalne $W_3$:} Graf $W_3$ jest przeliczalny, $3$-regularny, niespójny (ma $\aleph_0$ skończonych składowych spójnych), a każdy skończony graf $F \in \GG_3$ zanurza się w $W_3$ (Fakt 3.6). Jednocześnie $W_3$ \textbf{nie jest uniwersalny} w $\sigma\GG_3$: skoro każda jego składowa spójna jest skończona, nie zanurza się w niego żaden graf z nieskończoną składową spójną (np. ścieżka $\ang{\Z, \sim}$ ani nieskończone drzewo $3$-regularne $T_3$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.92, transform shape,
+    every node/.style={font=\footnotesize},
+    v/.style={circle, draw=colBlue!85!black, fill=white, thick, inner sep=1.7pt},
+    vA/.style={circle, draw=colBlue!85!black, fill=colBlue!20, thick, inner sep=1.7pt},
+    vB/.style={circle, draw=colOrange!85!black, fill=colOrange!25, thick, inner sep=1.7pt},
+    e/.style={thick, black!80},
+    box/.style={draw=black!25, rounded corners=4pt, fill=colBgGray, inner sep=0pt}
+]
+    % --- Wiersz 1: K_4, K_{3,3}, K_3 \square K_2 ---
+    \begin{scope}[shift={(0,0)}]
+        \draw[box] (-2.35,-1.52) rectangle (2.35,1.52);
+        \node[font=\footnotesize\bfseries] at (0,1.22) {$K_4$ (czworościan)};
+        \node[font=\scriptsize, text=black!65] at (0,-1.24) {$|V|=4$, jedyny typ $\;\cdot\; \times \aleph_0$};
+        \node[v] (a) at (0, 0.72) {};
+        \node[v] (b) at (-0.75, -0.50) {};
+        \node[v] (c) at (0.75, -0.50) {};
+        \node[v] (d) at (0, -0.05) {};
+        \draw[e] (a)--(b)--(c)--(a) (a)--(d) (b)--(d) (c)--(d);
+    \end{scope}
+
+    \begin{scope}[shift={(5.1,0)}]
+        \draw[box] (-2.35,-1.52) rectangle (2.35,1.52);
+        \node[font=\footnotesize\bfseries] at (0,1.22) {$K_{3,3}$ (dwudzielny)};
+        \node[font=\scriptsize, text=black!65] at (0,-1.24) {$|V|=6$, bez trójkątów $\;\cdot\; \times \aleph_0$};
+        \foreach \i in {0,2,4} {
+            \node[vA] (p\i) at ({90 + 60*\i}:0.76) {};
+        }
+        \foreach \i in {1,3,5} {
+            \node[vB] (p\i) at ({90 + 60*\i}:0.76) {};
+        }
+        \draw[e] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p0);
+        \draw[e] (p0)--(p3) (p1)--(p4) (p2)--(p5);
+    \end{scope}
+
+    \begin{scope}[shift={(10.2,0)}]
+        \draw[box] (-2.35,-1.52) rectangle (2.35,1.52);
+        \node[font=\footnotesize\bfseries] at (0,1.22) {Graniastosłup $K_3 \square K_2$};
+        \node[font=\scriptsize, text=black!65] at (0,-1.24) {$|V|=6$, dwa trójkąty $\;\cdot\; \times \aleph_0$};
+        \foreach \i in {0,1,2} {
+            \node[v] (o\i) at ({90 + 120*\i}:0.80) {};
+            \node[v] (in\i) at ({90 + 120*\i}:0.35) {};
+        }
+        \draw[e] (o0)--(o1)--(o2)--(o0) (in0)--(in1)--(in2)--(in0);
+        \draw[e] (o0)--(in0) (o1)--(in1) (o2)--(in2);
+    \end{scope}
+
+    % --- Wiersz 2: Q_3, Graf Petersena, Najmniejszy kubiczny z mostem ---
+    \begin{scope}[shift={(0,-3.42)}]
+        \draw[box] (-2.35,-1.52) rectangle (2.35,1.52);
+        \node[font=\footnotesize\bfseries] at (0,1.22) {Sześcian $Q_3$};
+        \node[font=\scriptsize, text=black!65] at (0,-1.24) {$|V|=8$, planarny $\;\cdot\; \times \aleph_0$};
+        \foreach \i in {0,1,2,3} {
+            \node[v] (qo\i) at ({45 + 90*\i}:0.80) {};
+            \node[v] (qi\i) at ({45 + 90*\i}:0.37) {};
+        }
+        \draw[e] (qo0)--(qo1)--(qo2)--(qo3)--(qo0);
+        \draw[e] (qi0)--(qi1)--(qi2)--(qi3)--(qi0);
+        \draw[e] (qo0)--(qi0) (qo1)--(qi1) (qo2)--(qi2) (qo3)--(qi3);
+    \end{scope}
+
+    \begin{scope}[shift={(5.1,-3.42)}]
+        \draw[box] (-2.35,-1.52) rectangle (2.35,1.52);
+        \node[font=\footnotesize\bfseries] at (0,1.22) {Graf Petersena};
+        \node[font=\scriptsize, text=black!65] at (0,-1.24) {$|V|=10$, obwód $5$ $\;\cdot\; \times \aleph_0$};
+        \foreach \i in {0,1,2,3,4} {
+            \node[v] (po\i) at ({90 + 72*\i}:0.80) {};
+            \node[v] (pi\i) at ({90 + 72*\i}:0.39) {};
+        }
+        \draw[e] (po0)--(po1)--(po2)--(po3)--(po4)--(po0);
+        \draw[e] (pi0)--(pi2)--(pi4)--(pi1)--(pi3)--(pi0);
+        \foreach \i in {0,1,2,3,4} {
+            \draw[e] (po\i)--(pi\i);
+        }
+    \end{scope}
+
+    \begin{scope}[shift={(10.2,-3.42)}]
+        \draw[box] (-2.35,-1.52) rectangle (2.35,1.52);
+        \node[font=\footnotesize\bfseries] at (0,1.22) {Graf kubiczny z mostem};
+        \node[font=\scriptsize, text=black!65] at (0,-1.24) {$|V|=10$, dwie kopie $H_5$ $\;\cdot\; \times \aleph_0$};
+        \node[v] (lp) at (-1.75, 0.44) {};
+        \node[v] (lq) at (-1.75, -0.44) {};
+        \node[v] (la) at (-1.10, 0.44) {};
+        \node[v] (lb) at (-1.10, -0.44) {};
+        \node[v] (lu) at (-0.48, 0.0) {};
+        \draw[e] (lp)--(lq) (lp)--(la) (lp)--(lb) (lq)--(la) (lq)--(lb) (la)--(lu) (lb)--(lu);
+        \node[v] (rp) at (1.75, 0.44) {};
+        \node[v] (rq) at (1.75, -0.44) {};
+        \node[v] (ra) at (1.10, 0.44) {};
+        \node[v] (rb) at (1.10, -0.44) {};
+        \node[v] (ru) at (0.48, 0.0) {};
+        \draw[e] (rp)--(rq) (rp)--(ra) (rp)--(rb) (rq)--(ra) (rq)--(rb) (ra)--(ru) (rb)--(ru);
+        \draw[very thick, colRed] (lu)--(ru) node[midway, above=2pt, font=\scriptsize, text=colRed] {most};
+    \end{scope}
+
+    \node[font=\small\bfseries, text=black!65] at (5.1, -5.32) {$\oplus \;\cdots\; \text{(wszystkie skończone spójne grafy } 3\text{-regularne, każdy } \aleph_0 \text{ razy)}$};
+\end{tikzpicture}
+\caption{Poglądowa „galeria” składowych spójnych grafu $\GG_3$-generycznego $W_3$. Każdy wierzchołek w każdej składowej ma stopień $3$, a pomiędzy różnymi składowymi nie ma krawędzi.}
+\label{fig:W3_gallery}
+\end{figure}
+
+\subsection*{Jak gra Banacha--Mazura $\BM(\GG_3, W_3)$ buduje składowe grafu $W_3$?}
+
+W grze $\BM(\GG_3, W_3)$ Adam w każdym swoim ruchu wykonuje dwa kroki (dowód Faktu 3.18):
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+    \item Domyka każdą niedomkniętą składową spójną bieżącego grafu Ewy do skończonego grafu spójnego i $3$-regularnego (metodą podwajania z Faktu 3.16), dzięki czemu Ewa nie może już później dokleić żadnych krawędzi do tej składowej.
+    \item Dorysowuje rozłącznie kolejne brakujące kopie grafów z listy $\mathcal{C}_3$, zapewniając, że w granicy każdy skończony spójny graf kubiczny wystąpi $\aleph_0$ razy.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.92, transform shape,
+    v/.style={circle, draw=colBlue!85!black, fill=white, thick, inner sep=2pt},
+    vK/.style={circle, draw=colOrange!85!black, fill=colOrange!25, thick, inner sep=2pt},
+    e/.style={thick, black!80},
+    enew/.style={very thick, colRed}
+]
+    \begin{scope}[shift={(0,0)}]
+        \node[vK] (a0) at (0, 0.62) {};
+        \node[vK] (b0) at (0, -0.62) {};
+        \draw[e] (a0)--(b0);
+        \node[font=\footnotesize\bfseries] at (0, -1.18) {$G = P_2$};
+        \node[font=\scriptsize, text=black!65] at (0, -1.52) {stopnie $= 1 < 3$};
+    \end{scope}
+
+    \draw[-{Stealth[length=6pt]}, thick, colGreen] (0.95, 0) -- (2.55, 0)
+        node[midway, above=2pt, font=\scriptsize, text=colGreen] {$G \mapsto G \times \{0,1\}$};
+
+    \begin{scope}[shift={(4.1,0)}]
+        \node[vK] (a1) at (-0.62, 0.62) {};
+        \node[vK] (b1) at (-0.62, -0.62) {};
+        \node[vK] (a2) at (0.62, 0.62) {};
+        \node[vK] (b2) at (0.62, -0.62) {};
+        \draw[e] (a1)--(b1) (a2)--(b2);
+        \draw[enew] (a1)--(a2) (b1)--(b2);
+        \node[font=\footnotesize\bfseries] at (0, -1.18) {$G_1 = C_4$};
+        \node[font=\scriptsize, text=black!65] at (0, -1.52) {stopnie $= 2 < 3$};
+    \end{scope}
+
+    \draw[-{Stealth[length=6pt]}, thick, colGreen] (5.65, 0) -- (7.25, 0)
+        node[midway, above=2pt, font=\scriptsize, text=colGreen] {$G_1 \mapsto G_1 \times \{0,1\}$};
+
+    \begin{scope}[shift={(9.3,0)}]
+        \node[v] (o1) at (-0.82, 0.82) {};
+        \node[v] (o2) at (0.82, 0.82) {};
+        \node[v] (o3) at (0.82, -0.82) {};
+        \node[v] (o4) at (-0.82, -0.82) {};
+        \node[v] (i1) at (-0.36, 0.36) {};
+        \node[v] (i2) at (0.36, 0.36) {};
+        \node[v] (i3) at (0.36, -0.36) {};
+        \node[v] (i4) at (-0.36, -0.36) {};
+        \draw[e] (o1)--(o2)--(o3)--(o4)--(o1);
+        \draw[e] (i1)--(i2)--(i3)--(i4)--(i1);
+        \draw[enew] (o1)--(i1) (o2)--(i2) (o3)--(i3) (o4)--(i4);
+        \node[font=\footnotesize\bfseries] at (0, -1.18) {$G_2 = Q_3$};
+        \node[font=\scriptsize, text=colBlue] at (0, -1.52) {stopnie $= 3$ (domknięta!)};
+    \end{scope}
+\end{tikzpicture}
+\caption{Domykanie grafu $P_2 \in \GG_3$ do spójnego grafu $3$-regularnego $Q_3$ metodą podwajania z Faktu 3.16. Pomarańczowe wierzchołki tworzą zbiór $K$ wierzchołków stopnia $< 3$, a czerwone krawędzie łączą odpowiadające sobie kopie elementów zbioru $K$.}
+\label{fig:doubling}
+\end{figure}
+
+\clearpage
+
+% ======================================================================
+\section{\texorpdfstring{Zadanie 3.21: Brak grafu uniwersalnego w $\sigma\GG_k$ dla $k > 2$}{Zadanie 3.21: Brak grafu uniwersalnego w sigma-Gk dla k > 2}}
+% ======================================================================
+
+\begin{zadanie}[Zadanie 3.21 z Wykładu 3]
+Pokaż, że dla $k > 2$ klasa $\sigma\GG_k$ nie ma grafu uniwersalnego.
+\end{zadanie}
+
+\subsection*{Zarys idei dowodu}
+
+Dla $k = 2$ (Wniosek 3.19) udało się zbudować graf uniwersalny w $\sigma\GG_2$, ponieważ istnieje tylko przeliczalnie wiele spójnych grafów $2$-regularnych: cykle skończone $C_n$ oraz jedna nieskończona ścieżka $\ang{\Z, \sim}$. Dla $k \wlr 3$ sytuacja zmienia się radykalnie:
+\begin{enumerate}[label=\textbf{Krok \arabic*.},leftmargin=4.2em,itemsep=1pt,topsep=2pt]
+    \item Pokazujemy, że każdy spójny graf $k$-regularny $H \in \sigma\GG_k$, zanurzony w graf $U \in \sigma\GG_k$, musi zająć \textbf{całą składową spójną} grafu $U$ (Lemat \ref{lem:sztywnosc}).
+    \item Ponieważ graf $U \in \sigma\GG_k$ jest przeliczalny, ma co najwyżej przeliczalnie wiele ($\mlr \aleph_0$) składowych spójnych.
+    \item Konstruujemy \textbf{nieprzeliczalnie wiele} ($2^{\aleph_0}$) parami nieizomorficznych, przeliczalnych, spójnych grafów $k$-regularnych $G_s$ (kodujących ciągi binarne $s \in \{0, 1\}^{\Z}$ jako łańcuchy skończonych „klocków” połączonych mostami), co wyklucza istnienie grafu uniwersalnego $U \in \sigma\GG_k$.
+\end{enumerate}
+
+\subsection*{Krok 1: Charakterystyka $\sigma\GG_k$ i sztywność zanurzeń grafów $k$-regularnych}
+
+Zauważmy najpierw, że klasa $\sigma\GG_k$ pokrywa się z klasą wszystkich przeliczalnych grafów stopnia $\mlr k$: jeśli $G = \bigcup_{n \in \N} F_n$ jest sumą wstępującego łańcucha zanurzeń $F_n \in \GG_k$, to $G$ jest przeliczalny, a żaden jego wierzchołek nie może mieć $k + 1$ sąsiadów (gdyż w przeciwnym razie wraz z nimi należałby do pewnego $F_N$, wbrew $F_N \in \GG_k$); odwrotnie, każdy przeliczalny graf $G = \{v_n\}_{n \in \N}$ stopnia $\mlr k$ jest sumą podgrafów indukowanych $F_n := G[\{v_0, \dots, v_n\}] \in \GG_k$.
+
+\begin{lem}[Sztywność zanurzeń grafów $k$-regularnych]\label{lem:sztywnosc}
+Niech $k \wlr 2$, niech $H \in \sigma\GG_k$ będzie grafem spójnym i $k$-regularnym, zaś $U \in \sigma\GG_k$ dowolnym grafem z tej klasy. Jeśli $e \colon H \hookrightarrow U$ jest zanurzeniem, to obraz $e[H]$ jest \textbf{całą składową spójną} grafu $U$.
+\end{lem}
+
+\begin{proof}
+Ponieważ $e$ jest zanurzeniem (izomorfizmem na obraz) i graf $H$ jest spójny, podgraf indukowany $e[H]$ jest spójny w $U$, więc zawiera się w pewnej składowej spójnej $S$ grafu $U$.
+
+Przypuśćmy nie wprost, że $e[H] \subsetneq S$. Ponieważ $S$ jest spójna, a zbiory $e[H]$ oraz $S \setminus e[H]$ tworzą nietrywialny podział $S$, musi istnieć w $U$ krawędź łącząca pewien wierzchołek $e(v) \in e[H]$ (dla pewnego $v \in H$) z pewnym wierzchołkiem $u \in S \setminus e[H]$.
+
+Z $k$-regularności grafu $H$ wierzchołek $v$ ma w $H$ dokładnie $k$ parami różnych sąsiadów $w_1, \dots, w_k \in H$. Ponieważ $e$ jest zanurzeniem, wierzchołki $e(w_1), \dots, e(w_k) \in e[H]$ są $k$ parami różnymi sąsiadami wierzchołka $e(v)$ w $U$. Ponieważ $u \notin e[H]$, wierzchołek $u$ jest różny od wszystkich $e(w_1), \dots, e(w_k)$ i stanowi dodatkowego, $(k+1)$-szego sąsiada wierzchołka $e(v)$ w $U$. Otrzymujemy $\st_U(e(v)) \wlr k + 1$, co przeczy temu, że $U \in \sigma\GG_k$. Zatem $e[H] = S$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.92, transform shape,
+    v/.style={circle, draw=colBlue!85!black, fill=colBlue!18, thick, inner sep=2pt},
+    vout/.style={circle, draw=colRed!85!black, fill=colRed!18, thick, inner sep=2pt}
+]
+    \draw[thick, black!45, fill=colBgGray] (0,0) ellipse (4.7cm and 1.55cm);
+    \node[font=\small\bfseries, text=black!75] at (3.7, 1.18) {$U \in \sigma\GG_k$};
+
+    \draw[thick, colBlue, fill=colBgBlue] (-1.35, 0) ellipse (2.45cm and 1.10cm);
+    \node[font=\footnotesize\bfseries, text=colBlue] at (-2.9, 0.80) {$e[H]$};
+    \node[font=\scriptsize, text=colBlue] at (-2.75, -0.78) {($k$-regularny)};
+
+    \node[v, label=below:{\footnotesize $e(v)$}] (ev) at (-0.25, 0) {};
+    \node[v, label=left:{\scriptsize $e(w_1)$}] (w1) at (-1.85, 0.58) {};
+    \node[v, label=left:{\scriptsize $e(w_2)$}] (w2) at (-1.85, 0.12) {};
+    \node[v, label=left:{\scriptsize $e(w_k)$}] (wk) at (-1.85, -0.54) {};
+    \node[font=\footnotesize, text=colBlue] at (-1.85, -0.17) {$\vdots$};
+
+    \draw[thick, colBlue] (ev)--(w1) (ev)--(w2) (ev)--(wk);
+    \node[font=\scriptsize, text=colBlue] at (-1.1, 0.68) {$k$ sąsiadów};
+
+    \node[vout, label=right:{\footnotesize $u \in U \setminus e[H]$}] (u) at (2.25, 0) {};
+    \draw[very thick, dashed, colRed] (ev)--(u);
+    \draw[very thick, colRed] (0.95, 0.17) -- (1.25, -0.17) (0.95, -0.17) -- (1.25, 0.17);
+    \node[font=\scriptsize, text=colRed, align=center] at (1.85, -0.75) {niemożliwe:\\ $\st_U(e(v)) \wlr k + 1$};
+\end{tikzpicture}
+\caption{Ilustracja dowodu Lematu \ref{lem:sztywnosc}: wszystkie $k$ „miejsc na krawędzie” przy każdym wierzchołku $e(v) \in e[H]$ są już zajęte wewnątrz $e[H]$, więc żadna krawędź w $U$ nie może opuścić $e[H]$.}
+\label{fig:sztywnosc}
+\end{figure}
+
+\subsection*{Krok 2: Budowa dwóch nieizomorficznych klocków bez mostów}
+
+Przypomnijmy, że krawędź $ab$ grafu spójnego $G$ nazywamy \textbf{mostem}, jeśli graf $G - ab$ (powstały po usunięciu samej krawędzi $ab$) jest niespójny. Własność bycia mostem jest czysto grafowa, więc każdy izomorfizm grafów przeprowadza mosty na mosty.
+
+Ustalmy dowolną liczbę całkowitą $k \wlr 3$. Zdefiniujmy dwa skończone grafy z wyróżnioną parą wierzchołków $\ang{u, v}$, które posłużą nam jako „klocki” kodujące bity $1$ oraz $0$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+    \item \textbf{Klocek typu $1$:} $B^{(1)} := K_{k+1} - uv$ (graf pełny o $k + 1$ wierzchołkach, z którego usunięto jedną krawędź $uv$).
+    \item \textbf{Klocek typu $0$:} $B^{(0)} := K_{k,k} - uv$ (graf pełny dwudzielny z częściami $X, Y$ mocy $|X| = |Y| = k$, z którego usunięto jedną krawędź $uv$ o końcach $u \in X$, $v \in Y$).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.94, transform shape,
+    v/.style={circle, draw=colBlue!85!black, fill=colBlue!18, thick, inner sep=2pt},
+    vG/.style={circle, draw=colGreen!85!black, fill=colGreen!18, thick, inner sep=2pt},
+    vs/.style={circle, draw=colOrange!85!black, fill=colOrange!28, thick, inner sep=2.2pt},
+    e/.style={thick, black!80},
+    edel/.style={dashed, gray!75, thick}
+]
+    % Lewa strona: B^{(1)} = K_4 - uv
+    \begin{scope}[shift={(0,0)}]
+        \draw[draw=colBlue!35, fill=colBgBlue!60, rounded corners=6pt] (-2.55,-1.86) rectangle (2.55,1.76);
+        \node[font=\small\bfseries, text=colBlue] at (0, 1.44) {Klocek $B^{(1)} = K_4 - uv$ ($k = 3$)};
+
+        \node[vs, label=left:{\footnotesize $u$}] (u1) at (-1.45, 0.12) {};
+        \node[vs, label=right:{\footnotesize $v$}] (v1) at (1.45, 0.12) {};
+        \node[v, label=above:{\scriptsize $w_1$}] (w1) at (0, 0.72) {};
+        \node[v, label=below:{\scriptsize $w_2$}] (w2) at (0, -0.34) {};
+
+        \draw[e] (u1)--(w1)--(v1)--(w2)--(u1) (w1)--(w2);
+        \draw[edel] (u1) .. controls (-0.85, -1.25) and (0.85, -1.25) .. (v1)
+            node[midway, below=1pt, font=\scriptsize, text=gray!80!black] {usunięta $uv$};
+
+        \node[font=\scriptsize, text=black!75] at (0, -1.62) {$|V| = k + 1 = 4$, bez mostów};
+    \end{scope}
+
+    % Prawa strona: B^{(0)} = K_{3,3} - uv
+    \begin{scope}[shift={(6.95,0)}]
+        \draw[draw=colGreen!40, fill=colBgGreen!60, rounded corners=6pt] (-3.55,-1.86) rectangle (3.55,1.76);
+        \node[font=\small\bfseries, text=colGreen!85!black] at (0, 1.44) {Klocek $B^{(0)} = K_{3,3} - uv$ ($k = 3$)};
+
+        \node[vs, label=left:{\footnotesize $u \in X$}] (u0) at (-2.15, 0.12) {};
+        \node[vG, label=above:{\scriptsize $y_1 \in Y$}] (y1) at (-0.78, 0.66) {};
+        \node[vG, label=below:{\scriptsize $y_2 \in Y$}] (y2) at (-0.78, -0.30) {};
+        \node[vG, label=above:{\scriptsize $x_1 \in X$}] (x1) at (0.78, 0.66) {};
+        \node[vG, label=below:{\scriptsize $x_2 \in X$}] (x2) at (0.78, -0.30) {};
+        \node[vs, label=right:{\footnotesize $v \in Y$}] (v0) at (2.15, 0.12) {};
+
+        \draw[e] (u0)--(y1) (u0)--(y2);
+        \draw[e] (y1)--(x1) (y1)--(x2) (y2)--(x1) (y2)--(x2);
+        \draw[e] (x1)--(v0) (x2)--(v0);
+        \draw[edel] (u0) .. controls (-1.55, -1.28) and (1.55, -1.28) .. (v0)
+            node[midway, below=1pt, font=\scriptsize, text=gray!80!black] {usunięta $uv$};
+
+        \node[font=\scriptsize, text=black!75] at (0, -1.62) {$|V| = 2k = 6$, bez mostów (dwudzielny)};
+    \end{scope}
+\end{tikzpicture}
+\caption{Klocki $B^{(1)}$ oraz $B^{(0)}$ zilustrowane dla $k = 3$. Wierzchołki pomarańczowe ($u$ i $v$) mają stopień $k - 1 = 2$ (służą jako „gniazda” do przyłączania mostów), a wszystkie pozostałe wierzchołki mają stopień $k = 3$.}
+\label{fig:klocki}
+\end{figure}
+
+\begin{lem}[Własności klocków dla $k \wlr 3$]\label{lem:klocki}
+Dla każdego $k \wlr 3$ klocki $B^{(1)}$ oraz $B^{(0)}$ spełniają:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=1pt,topsep=2pt]
+    \item Oba klocki są spójne, mają $\st(u) = \st(v) = k - 1$, a wszystkie ich pozostałe wierzchołki mają stopień $k$.
+    \item $|V(B^{(1)})| = k + 1 < 2k = |V(B^{(0)})|$, w szczególności $B^{(1)} \not\approx B^{(0)}$.
+    \item Żaden z klocków $B^{(1)}, B^{(0)}$ nie zawiera mostu (tzn. po usunięciu dowolnej krawędzi klocek pozostaje spójny).
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Własność (1) wynika bezpośrednio z $k$-regularności grafów $K_{k+1}$ oraz $K_{k,k}$ po usunięciu pojedynczej krawędzi $uv$ (spójność wynika z (3)). Własność (2) zachodzi, ponieważ dla $k \wlr 3$ mamy $2k - (k + 1) = k - 1 \wlr 2 > 0$.
+
+Wykażemy (3), sprawdzając dla dowolnej krawędzi $ab$ w klocku, że istnieje w tym klocku ścieżka łącząca $a$ z $b$ omijająca krawędź $ab$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+    \item \emph{Dla $B^{(1)} = K_{k+1} - uv$:} Niech $W := V(B^{(1)}) \setminus \{u, v\}$. Mamy $|W| = k - 1 \wlr 2$, a wierzchołki $u$ i $v$ są połączone ze wszystkimi elementami zbioru $W$, który sam tworzy klikę. Jeśli $a, b \in W$, to ścieżka $a - u - b$ omija $ab$. Jeśli zaś jeden z końców (np. $a$) należy do $\{u, v\}$, a drugi $b \in W$, to ponieważ $|W| \wlr 2$, istnieje $w \in W \setminus \{b\}$ i ścieżka $a - w - b$ omija $ab$. (Para $uv$ nie jest krawędzią $B^{(1)}$.)
+    \item \emph{Dla $B^{(0)} = K_{k,k} - uv$:} Niech $a \in X$ oraz $b \in Y$ będą końcami krawędzi $ab \in E(B^{(0)})$. Ponieważ $|X| = |Y| = k \wlr 3$, zbiory $X \setminus \{a, u\}$ oraz $Y \setminus \{b, v\}$ mają moc co najmniej $k - 2 \wlr 1$. Wybierzmy $x' \in X \setminus \{a, u\}$ oraz $y' \in Y \setminus \{b, v\}$. Wówczas żadna z krawędzi $ay', y'x', x'b$ nie jest ani usuniętą krawędzią $uv$ (bo $x' \neq u$ i $y' \neq v$), ani krawędzią $ab$ (bo $x' \neq a$ i $y' \neq b$). Stąd ścieżka $a - y' - x' - b$ leży w $B^{(0)} - ab$.
+\end{itemize}
+W obu klockach usunięcie dowolnej krawędzi $ab$ nie przerywa połączenia między $a$ i $b$, a więc nie rozspójnia klocka.
+\end{proof}
+
+\subsection*{Krok 3: Łańcuchy $G_s$ kodujące ciągi binarne $s \in \{0, 1\}^{\Z}$}
+
+\begin{konstrukcja}
+Dla ustalonego $k \wlr 3$ oraz dowolnego dwustronnego ciągu binarnego $s = (s_n)_{n \in \Z} \in \{0, 1\}^{\Z}$ definiujemy graf $G_s$ w następujący sposób:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+    \item Dla każdego $n \in \Z$ bierzemy rozłączną kopię $D_n(s)$ klocka $B^{(s_n)}$, oznaczając jej dwa wyróżnione wierzchołki stopnia $k - 1$ przez $u_n$ (lewe gniazdo) oraz $v_n$ (prawe gniazdo).
+    \item Dla każdego $n \in \Z$ dodajemy pojedynczą krawędź (most) $e_n := \{v_n, u_{n+1}\}$, łączącą klocek $D_n(s)$ z klockiem $D_{n+1}(s)$.
+\end{enumerate}
+\end{konstrukcja}
+
+Graf $G_s$ jest sumą przeliczalnie wielu skończonych spójnych klocków połączonych w łańcuch, więc jest \textbf{przeliczalny i spójny}. Ponadto każdy wierzchołek wewnętrzny klocka $D_n(s)$ ma stopień $k$, zaś gniazda $u_n$ oraz $v_n$ zyskują po jednej dodatkowej krawędzi ($e_{n-1}$ oraz $e_n$), więc również mają stopień $(k - 1) + 1 = k$. Zatem $G_s \in \sigma\GG_k$ jest \textbf{spójnym grafem $k$-regularnym}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.88, transform shape,
+    vB/.style={circle, draw=colBlue!85!black, fill=colBlue!20, thick, inner sep=1.6pt},
+    vG/.style={circle, draw=colGreen!85!black, fill=colGreen!20, thick, inner sep=1.6pt},
+    vs/.style={circle, draw=colOrange!85!black, fill=colOrange!30, thick, inner sep=1.7pt},
+    e/.style={thick, black!80},
+    br/.style={very thick, colRed}
+]
+    % D_{-1} = B^{(1)} (s_{-1} = 1)
+    \begin{scope}[shift={(-4.85, 0)}]
+        \draw[draw=colBlue!40, fill=colBgBlue!55, rounded corners=4pt] (-1.22,-0.84) rectangle (1.22,0.84);
+        \node[vs] (um1) at (-0.95, 0) {};
+        \node[vs] (vm1) at (0.95, 0) {};
+        \node[vB] (w1) at (0, 0.54) {};
+        \node[vB] (w2) at (0, -0.54) {};
+        \draw[e] (um1)--(w1)--(vm1)--(w2)--(um1) (w1)--(w2);
+        \node[font=\scriptsize\bfseries, text=colBlue] at (0, -1.14) {$D_{-1} \approx B^{(1)}$};
+        \node[font=\scriptsize, text=black!65] at (0, -1.46) {$s_{-1} = 1$ ($4$ w.)};
+    \end{scope}
+
+    % D_0 = B^{(0)} (s_0 = 0)
+    \begin{scope}[shift={(-1.35, 0)}]
+        \draw[draw=colGreen!45, fill=colBgGreen!55, rounded corners=4pt] (-1.72,-0.84) rectangle (1.72,0.84);
+        \node[vs] (u0) at (-1.45, 0) {};
+        \node[vG] (y1) at (-0.52, 0.50) {};
+        \node[vG] (y2) at (-0.52, -0.50) {};
+        \node[vG] (x1) at (0.52, 0.50) {};
+        \node[vG] (x2) at (0.52, -0.50) {};
+        \node[vs] (v0) at (1.45, 0) {};
+        \draw[e] (u0)--(y1) (u0)--(y2) (y1)--(x1) (y1)--(x2) (y2)--(x1) (y2)--(x2) (x1)--(v0) (x2)--(v0);
+        \node[font=\scriptsize\bfseries, text=colGreen!85!black] at (0, -1.14) {$D_{0} \approx B^{(0)}$};
+        \node[font=\scriptsize, text=black!65] at (0, -1.46) {$s_{0} = 0$ ($6$ w.)};
+    \end{scope}
+
+    % D_1 = B^{(1)} (s_1 = 1)
+    \begin{scope}[shift={(2.15, 0)}]
+        \draw[draw=colBlue!40, fill=colBgBlue!55, rounded corners=4pt] (-1.22,-0.84) rectangle (1.22,0.84);
+        \node[vs] (u1) at (-0.95, 0) {};
+        \node[vs] (v1) at (0.95, 0) {};
+        \node[vB] (w1) at (0, 0.54) {};
+        \node[vB] (w2) at (0, -0.54) {};
+        \draw[e] (u1)--(w1)--(v1)--(w2)--(u1) (w1)--(w2);
+        \node[font=\scriptsize\bfseries, text=colBlue] at (0, -1.14) {$D_{1} \approx B^{(1)}$};
+        \node[font=\scriptsize, text=black!65] at (0, -1.46) {$s_{1} = 1$ ($4$ w.)};
+    \end{scope}
+
+    % D_2 = B^{(0)} (s_2 = 0)
+    \begin{scope}[shift={(5.65, 0)}]
+        \draw[draw=colGreen!45, fill=colBgGreen!55, rounded corners=4pt] (-1.72,-0.84) rectangle (1.72,0.84);
+        \node[vs] (u2) at (-1.45, 0) {};
+        \node[vG] (y1) at (-0.52, 0.50) {};
+        \node[vG] (y2) at (-0.52, -0.50) {};
+        \node[vG] (x1) at (0.52, 0.50) {};
+        \node[vG] (x2) at (0.52, -0.50) {};
+        \node[vs] (v2) at (1.45, 0) {};
+        \draw[e] (u2)--(y1) (u2)--(y2) (y1)--(x1) (y1)--(x2) (y2)--(x1) (y2)--(x2) (x1)--(v2) (x2)--(v2);
+        \node[font=\scriptsize\bfseries, text=colGreen!85!black] at (0, -1.14) {$D_{2} \approx B^{(0)}$};
+        \node[font=\scriptsize, text=black!65] at (0, -1.46) {$s_{2} = 0$ ($6$ w.)};
+    \end{scope}
+
+    % Mosty łączące dokładnie gniazda u_n i v_n
+    \node[font=\large\bfseries, text=black!65] at (-7.05, 0) {$\cdots$};
+    \draw[br] (-6.60, 0) -- (um1) node[midway, above=2pt, font=\scriptsize, text=colRed] {$e_{-2}$};
+    \draw[br] (vm1) -- (u0) node[midway, above=2pt, font=\scriptsize, text=colRed] {$e_{-1}$};
+    \draw[br] (v0) -- (u1) node[midway, above=2pt, font=\scriptsize, text=colRed] {$e_{0}$};
+    \draw[br] (v1) -- (u2) node[midway, above=2pt, font=\scriptsize, text=colRed] {$e_{1}$};
+    \draw[br] (v2) -- (7.90, 0) node[midway, above=2pt, font=\scriptsize, text=colRed] {$e_{2}$};
+    \node[font=\large\bfseries, text=black!65] at (8.35, 0) {$\cdots$};
+\end{tikzpicture}
+\caption{Fragment spójnego grafu $3$-regularnego $G_s$ dla ciągu $s = (\dots, 1, 0, 1, 0, \dots)$. Każdy wierzchołek ma stopień dokładnie $3$. Czerwone krawędzie $e_n$ stanowią dokładnie zbiór wszystkich mostów grafu $G_s$.}
+\label{fig:lancuch}
+\end{figure}
+
+\begin{lem}[Rozpoznawanie ciągu $s$ z dokładnością do przesunięcia i odbicia]\label{lem:izo}
+Niech $k \wlr 3$ oraz $s, t \in \{0, 1\}^{\Z}$. Jeśli $G_s \approx G_t$, to istnieją $c \in \Z$ oraz $\varepsilon \in \{-1, +1\}$ takie, że
+\begin{equation*}
+    \forall\, m \in \Z \qquad t_m = s_{\varepsilon(m - c)}.
+\end{equation*}
+W szczególności dla ustalonego $s \in \{0, 1\}^{\Z}$ zbiór $\{t \in \{0, 1\}^{\Z} : G_t \approx G_s\}$ jest co najwyżej przeliczalny.
+\end{lem}
+
+\begin{proof}
+Pokażemy najpierw, że zbiór wszystkich mostów grafu $G_s$ jest równy dokładnie $\{e_n : n \in \Z\}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+    \item Każda krawędź $e_n = \{v_n, u_{n+1}\}$ jest mostem: jej usunięcie rozdziela zbiór wierzchołków $G_s$ na dwie niepuste, rozłączne części $\bigcup_{m \mlr n} V(D_m(s))$ oraz $\bigcup_{m > n} V(D_m(s))$, pomiędzy którymi nie ma żadnej innej krawędzi.
+    \item Żadna krawędź $ab$ leżąca wewnątrz klocka $D_n(s)$ nie jest mostem: na mocy Lematu \ref{lem:klocki}(3) istnieje ścieżka $P$ łącząca $a$ z $b$ w $D_n(s) - ab$. W dowolnej ścieżce w $G_s$ przechodzącej przez krawędź $ab$ można ją zastąpić ścieżką $P$, więc graf $G_s - ab$ pozostaje spójny.
+\end{itemize}
+
+Niech teraz $\varphi \colon G_s \xrightarrow{\approx} G_t$ będzie izomorfizmem. Ponieważ izomorfizm zachowuje własność bycia mostem, $\varphi$ przeprowadza zbiór mostów $G_s$ na zbiór mostów $G_t$. Usunięcie wszystkich mostów z $G_s$ pozostawia rodzinę składowych spójnych $\{D_n(s) : n \in \Z\}$ (a w $G_t$ odpowiednio $\{D_m(t) : m \in \Z\}$). Zatem $\varphi$ indukuje bijekcję $\pi \colon \Z \to \Z$ taką, że $\varphi[D_n(s)] = D_{\pi(n)}(t)$ dla każdego $n \in \Z$.
+
+Ponieważ klocki $D_n(s)$ i $D_{n'}(s)$ są połączone mostem w $G_s$ wtedy i tylko wtedy, gdy $|n - n'| = 1$, zachowywanie mostów przez $\varphi$ daje $\forall\, n \in \Z\;\; |\pi(n + 1) - \pi(n)| = 1$. Połóżmy $c := \pi(0)$ oraz $\varepsilon := \pi(1) - \pi(0) \in \{-1, +1\}$. Dla każdego $n \wlr 1$ mamy $\pi(n + 1) \in \{\pi(n) - 1, \pi(n) + 1\}$. Z założenia indukcyjnego $\pi(n) = c + \varepsilon n$ oraz $\pi(n - 1) = c + \varepsilon(n - 1)$; z różnowartościowości $\pi(n + 1) \neq \pi(n - 1)$, więc $\pi(n + 1) = c + \varepsilon(n + 1)$. Analogicznie (idąc w dół od $0$) dostajemy $\pi(n) = c + \varepsilon n$ dla wszystkich $n \mlr 0$.
+
+Skoro obcięcie $\varphi|_{D_n(s)} \colon D_n(s) \xrightarrow{\approx} D_{\pi(n)}(t)$ jest izomorfizmem, to $|V(D_n(s))| = |V(D_{\pi(n)}(t))|$. Z Lematu \ref{lem:klocki}(2) ($|V(B^{(1)})| \neq |V(B^{(0)})|$) wynika stąd $s_n = t_{\pi(n)} = t_{c + \varepsilon n}$ dla każdego $n \in \Z$. Podstawiając $m := c + \varepsilon n$ (czyli $n = \varepsilon(m - c)$, gdyż $\varepsilon^2 = 1$), otrzymujemy $t_m = s_{\varepsilon(m - c)}$ dla każdego $m \in \Z$. Ponieważ zbiór par $\Z \times \{-1, +1\}$ jest przeliczalny, istnieje co najwyżej przeliczalnie wiele ciągów $t \in \{0, 1\}^{\Z}$ spełniających $G_t \approx G_s$.
+\end{proof}
+
+\subsection*{Zakończenie dowodu}
+
+\begin{tw}[Rozwiązanie Zadania 3.21]
+Dla każdego $k > 2$ klasa $\sigma\GG_k$ nie ma grafu uniwersalnego.
+\end{tw}
+
+\begin{proof}
+Przypuśćmy nie wprost, że istnieje graf $U \in \sigma\GG_k$ uniwersalny w klasie $\sigma\GG_k$. Niech $\mathcal{S}(U)$ oznacza zbiór wszystkich składowych spójnych grafu $U$. Ponieważ $U$ jest przeliczalny, a różne składowe spójne są niepuste i parami rozłączne, rodzina $\mathcal{S}(U)$ jest co najwyżej przeliczalna.
+
+Dla każdego ciągu $s \in \{0, 1\}^{\Z}$ graf $G_s \in \sigma\GG_k$ jest spójny i $k$-regularny. Z uniwersalności grafu $U$ istnieje zanurzenie $e_s \colon G_s \hookrightarrow U$. Na mocy Lematu \ref{lem:sztywnosc} obraz $e_s[G_s]$ jest całą składową spójną $F(s) \in \mathcal{S}(U)$, izomorficzną z $G_s$. Definiuje to odwzorowanie $F \colon \{0, 1\}^{\Z} \to \mathcal{S}(U)$.
+
+Dla każdej składowej $S \in \mathcal{S}(U)$ przeciwobraz $F^{-1}[\{S\}]$ jest co najwyżej przeliczalny: jeśli $F^{-1}[\{S\}] \neq \emptyset$, to wybierając dowolny element $s_0 \in F^{-1}[\{S\}]$, dla każdego $t \in F^{-1}[\{S\}]$ mamy $G_t \approx S \approx G_{s_0}$, skąd na mocy Lematu \ref{lem:izo} zbiór $F^{-1}[\{S\}]$ jest co najwyżej przeliczalny.
+
+Otrzymujemy zatem rozkład $\{0, 1\}^{\Z} = \bigcup_{S \in \mathcal{S}(U)} F^{-1}[\{S\}]$ na przeliczalną sumę zbiorów co najwyżej przeliczalnych. Wynika stąd, że zbiór $\{0, 1\}^{\Z}$ jest przeliczalny --- sprzeczność z faktem, że $|\{0, 1\}^{\Z}| = 2^{\aleph_0} > \aleph_0$. Zatem klasa $\sigma\GG_k$ nie ma grafu uniwersalnego.
+\end{proof}
+
+\begin{uwaga}[Dlaczego granica przebiega dokładnie między $k = 2$ a $k = 3$?]
+Dla $k = 2$ nasze klocki $B^{(1)} = K_3 - uv$ (ścieżka na $3$ wierzchołkach) oraz $B^{(0)} = K_{2,2} - uv$ (ścieżka na $4$ wierzchołkach) zawierają już mosty (każda ich krawędź jest mostem). Po sklejeniu w łańcuch granice między klockami całkowicie się zacierają i dla \emph{każdego} ciągu $s \in \{0, 1\}^{\Z}$ otrzymujemy tę samą ścieżkę całkowitą $\ang{\Z, \sim}$. Istotnie, dla $k = 2$ istnieje tylko przeliczalnie wiele spójnych grafów $2$-regularnych, dzięki czemu graf uniwersalny w $\sigma\GG_2$ istnieje (Wniosek 3.19).
+\end{uwaga}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.92, transform shape,
+    v/.style={circle, draw=colBlue!85!black, fill=colBlue!20, thick, inner sep=1.6pt},
+    vG/.style={circle, draw=colGreen!85!black, fill=colGreen!20, thick, inner sep=1.6pt},
+    vs/.style={circle, draw=colOrange!85!black, fill=colOrange!30, thick, inner sep=1.7pt},
+    e/.style={thick, black!80},
+    br/.style={very thick, colRed}
+]
+    \node[font=\footnotesize\bfseries, text=black!75, anchor=west] at (-6.8, 0.72) {Przypadek $k = 2$: klocki $K_3 - uv$ oraz $K_{2,2} - uv$ to zwykłe ścieżki};
+
+    % K_3 - uv
+    \draw[draw=colBlue!35, fill=colBgBlue!50, rounded corners=3pt] (-5.2,-0.34) rectangle (-3.2,0.34);
+    \node[vs] (a1) at (-4.95, 0) {};
+    \node[v] (a2) at (-4.20, 0) {};
+    \node[vs] (a3) at (-3.45, 0) {};
+    \draw[e] (a1)--(a2)--(a3);
+    \node[font=\scriptsize, text=colBlue] at (-4.20, -0.58) {$K_3 - uv$};
+
+    % K_{2,2} - uv
+    \draw[draw=colGreen!40, fill=colBgGreen!50, rounded corners=3pt] (-2.45,-0.34) rectangle (0.30,0.34);
+    \node[vs] (b1) at (-2.20, 0) {};
+    \node[vG] (b2) at (-1.45, 0) {};
+    \node[vG] (b3) at (-0.70, 0) {};
+    \node[vs] (b4) at (0.05, 0) {};
+    \draw[e] (b1)--(b2)--(b3)--(b4);
+    \node[font=\scriptsize, text=colGreen!85!black] at (-1.08, -0.58) {$K_{2,2} - uv$};
+
+    % Mosty dokładnie do gniazd
+    \node[font=\large\bfseries, text=black!60] at (-6.4, 0) {$\cdots$};
+    \draw[br] (-5.9, 0) -- (a1);
+    \draw[br] (a3) -- (b1);
+    \draw[br] (b4) -- (1.05, 0);
+    \node[font=\large\bfseries, text=black!60] at (1.55, 0) {$\cdots$};
+
+    \draw[-{Stealth[length=6pt]}, thick, black!65] (2.15, 0) -- (3.15, 0);
+    \node[font=\footnotesize, align=left, anchor=west] at (3.3, 0) {zawsze $\approx \ang{\Z, \sim}$\\[-1pt] {\scriptsize (każda krawędź jest mostem!)}};
+\end{tikzpicture}
+\caption{Dla $k = 2$ nie da się odróżnić krawędzi wewnętrznych klocka od mostów łączących klocki, dlatego cała konstrukcja skleja się zawsze w jedną i tę samą nieskończoną ścieżkę $\ang{\Z, \sim}$.}
+\label{fig:k2_fail}
+\end{figure}
+
+\end{document}

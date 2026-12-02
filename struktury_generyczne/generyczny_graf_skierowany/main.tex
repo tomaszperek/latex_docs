@@ -1,5 +1,7 @@
-\documentclass[a4paper]{wmpart}
+\documentclass{wmpart}
 
+\usepackage[a4paper,top=1.85cm,bottom=1.85cm,left=2.0cm,right=2.0cm]{geometry}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \usepackage{tgtermes}
 \usepackage[T1]{fontenc}
 \usepackage{polski}
@@ -10,11 +12,9 @@
 \usepackage[colorlinks,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
 \usepackage{tikz}
 \usepackage{microtype}
-\usepackage{booktabs}
-\usepackage{array}
 \usepackage{enumitem}
 \usepackage[font=small,labelfont=bf]{caption}
-\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,babel}
+\usetikzlibrary{arrows.meta,calc,positioning,babel}
 \nonfrenchspacing
 
 \input{macros}
@@ -24,1015 +24,340 @@
 \author{Tomasz Perek}
 \nralbumu{128883}
 \promotor{prof. dr hab. Wiesław Kubiś}
-\title{Generyczny graf skierowany jako struktura generyczna}
+\title{Generyczny graf skierowany w ujęciu gry Banacha--Mazura}
 \kierunek{matematyka zaoczna}
 \date{2026}
-\keywords{struktury generyczne, graf skierowany, digraf, klasa Fraïsségo, swobodna amalgamacja, struktura injektywna, jednorodność, teoria kategorii, Lemat Rasiowej--Sikorskiego, ciąg generyczny, twierdzenie Cherlina}
+\keywords{struktury generyczne, graf skierowany, digraf, gra Banacha--Mazura, własność przedłużania, warunek rozszerzania, graf losowy, uniwersalność, jednorodność}
 
 \begin{document}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
 
 \maketitle
+\vspace{-0.45cm}
 
 \begin{abstract}
-    Praca stanowi szczegółowe, samowystarczalne i bogato ilustrowane opracowanie generycznego grafu skierowanego (digrafu zorientowanego) $\ang{\DD, \arc}$ jako granicy Fraïsségo klasy $\Dfin$ wszystkich skończonych grafów skierowanych bez pętli i krawędzi dwukierunkowych, oparte na wykładach prof. Wiesława Kubisia ze struktur generycznych (roczniki 2023/2024 oraz 2024/2025). Wprowadzamy od podstaw pojęcia relacyjnej teorii Fraïsségo (zanurzenia, poddigrafy indukowane, zanurzenia kanoniczne, wiek struktury, aksjomaty klasy Fraïsségo, injektywność, jednorodność i metodę „tam i z powrotem”) oraz pojęcia teorii kategorii wraz z Lematem Rasiowej--Sikorskiego i kategoryjną konstrukcją ciągu generycznego. Następnie wykazujemy swobodną silną własność amalgamacji w $\Dfin$, charakteryzujemy $\ang{\DD, \arc}$ przez jednopunktowy warunek rozszerzania $(E_1^{\mathrm{dig}})$ i prezentujemy dwie jawne konstrukcje tego obiektu: arytmetyczny model trójkowy typu Ackermanna oraz konstrukcję probabilistyczną (losowy digraf). Dowodzimy głównych własności $\ang{\DD, \arc}$ (uniwersalności, jednorodności, silnej spójności o średnicy $2$, samodualności, samopodobieństwa, niezniszczalności i niepodzielności) oraz porównujemy złożoność teorii generycznego digrafu z teorią generycznego częściowego porządku (klasyfikacje Cherlina i Schmerla).
+    W pracy konstruujemy i badamy \textbf{generyczny graf skierowany} (digraf) $\ang{\DD, \arc}$ wyłącznie za pomocą pojęć i twierdzeń z wykładów prof. Wiesława Kubisia z 2026 roku \cite{Kubis2026}: relacji binarnych, zanurzeń, warunku rozszerzania, własności przedłużania $(E)$ oraz strukturalnej gry Banacha--Mazura $\BM(\mathcal{F}, W)$. Przywołujemy ogólne fakty wykładowe o strukturach $\mathcal{F}$-generycznych i stosujemy je do klasy skończonych digrafów $\Dfin$, wyprowadzając jedyność $\ang{\DD, \arc}$, jego istnienie (przez arytmetyczny model trójkowy typu Rado oraz losowy digraf Erdősa--Rényiego), a także uniwersalność, jednorodność i główne własności kombinatoryczne.
 \end{abstract}
-
-\tableofcontents
+\vspace{-0.3cm}
 
 % ======================================================================
-\section{Grafy skierowane, zanurzenia, wiek i klasy Fraïsségo}
+\section{Grafy skierowane proste, homomorfizmy, zanurzenia i graf losowy}
 % ======================================================================
 
-Teoria struktur generycznych (zapoczątkowana przez R. Fraïsségo w pracy \cite{Fraisse}) bada, kiedy z rodziny skończonych struktur matematycznych można „posklejać” jedną, wyjątkowo symetryczną strukturę przeliczalną, zawierającą wszystkie obiekty tej rodziny. W całej pracy przyjmujemy konwencję, że \textbf{$0 \in \N$} (tzn. $\N = \{0, 1, 2, \dots\}$). Przypomnijmy, że \textbf{strukturą relacyjną} nazywamy zbiór (zwany \emph{nośnikiem}) wyposażony w ustaloną rodzinę relacji --- w naszym przypadku będzie to jedna relacja binarna.
+Przyjmujemy konwencję $0 \in \N = \{0, 1, 2, \dots\}$. Dla dowolnej relacji binarnej $R \subs X \times X$ jej \textbf{relacją odwrotną} nazywamy (za wykładem \cite{Kubis2026}) relację $R^{-1} := \{\ang{x, y} : \ang{y, x} \in R\}$. Przypomnijmy z wykładu o grafach prostych \cite{Kubis2026}, że \textbf{grafem prostym} nazywamy strukturę $G = \ang{V, E}$ z relacją binarną $E \subs V \times V$ przeciwzwrotną i symetryczną, a \textbf{grafem losowym} (grafem Rado) --- graf prosty spełniający warunek rozszerzania:
+\begin{equation*}
+    (R) \qquad \forall\, A, B \subs V \text{ skończone, rozłączne}\quad \exists\, v \in V \setminus (A \cup B)\; \bigl(\forall\, a \in A:\; a E v \;\wedge\; \forall\, b \in B:\; \neg(b E v)\bigr).
+\end{equation*}
+Zastępując symetrię relacji jej \emph{asymetrią}, otrzymujemy grafy skierowane proste.
 
-\subsection{Grafy skierowane proste, zanurzenia i zanurzenia kanoniczne}
-
-\begin{defi}[Graf skierowany prosty (digraf zorientowany)]
-    \textbf{Grafem skierowanym prostym} (w skrócie \textbf{digrafem}) nazywamy strukturę relacyjną $G = \ang{V, \arc}$, gdzie $V$ jest zbiorem \textbf{wierzchołków} (dopuszczamy zbiór pusty $V = \emptyset$), a $\arc \subs V \times V$ jest relacją binarną (zbiorem \textbf{łuków} lub \textbf{krawędzi skierowanych}) spełniającą dwa aksjomaty dla wszystkich $u, v \in V$:
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item \emph{przeciwzwrotność} (brak pętli): $\neg(u \arc u)$;
-        \item \emph{asymetria} (brak krawędzi dwukierunkowych): jeśli $u \arc v$, to $\neg(v \arc u)$.
+\begin{defi}[Graf skierowany prosty (digraf)]
+    \textbf{Grafem skierowanym prostym} (krótko: \textbf{digrafem}) nazywamy parę $G = \ang{V, \arc}$, gdzie $V$ jest zbiorem \textbf{wierzchołków} (dopuszczamy $V = \emptyset$), a $\arc \subs V \times V$ jest relacją binarną (zbiorem \textbf{łuków}) spełniającą dla wszystkich $u, v \in V$:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item \emph{asymetria} (brak łuków dwukierunkowych): jeśli $u \arc v$, to $\neg(v \arc u)$;
+        \item \emph{przeciwzwrotność} (brak pętli): $\neg(u \arc u)$ (wynika z asymetrii dla $u = v$, lecz wypisujemy ją jawnie).
     \end{enumerate}
-    Zatem dla każdej pary różnych wierzchołków $u \neq v$ zachodzi \textbf{dokładnie jedna z trzech} możliwości: albo $u \arc v$, albo $v \arc u$, albo między $u$ i $v$ nie ma żadnego łuku --- tę trzecią sytuację oznaczamy przez $u \incomp v$ (brak połączenia).
+    Dla każdych $u \neq v$ zachodzi więc dokładnie jedna z trzech możliwości: $u \arc v$, $v \arc u$, albo brak łuku w obie strony --- tę trzecią sytuację oznaczamy przez $u \incomp v$.
 \end{defi}
 
-Warto od razu nazwać kilka podstawowych rodzin skończonych digrafów o $n \in \N$ wierzchołkach (dla $n = 0$ wszystkie oznaczają digraf pusty $\emptyset$):
-\begin{itemize}[leftmargin=2em]
-    \item \textbf{antyklika $I_n$}: digraf o $n$ wierzchołkach bez żadnych łuków ($u \incomp v$ dla wszystkich $u \neq v$);
-    \item \textbf{ścieżka skierowana $\vec{P}_n$}: wierzchołki $v_1, \dots, v_n$ z jedynymi łukami $v_1 \arc v_2 \arc \dots \arc v_n$ (brak łuków „na skróty”);
-    \item \textbf{cykl skierowany $\vec{C}_n$} ($n \wlr 3$): wierzchołki $v_1, \dots, v_n$ z jedynymi łukami $v_1 \arc v_2 \arc \dots \arc v_n \arc v_1$;
-    \item \textbf{turniej}: digraf, w którym między każdymi dwoma różnymi wierzchołkami istnieje łuk (brak par $u \incomp v$); turniej nazywamy \textbf{przechodnim} (oznaczamy $T_n$), gdy jego relacja $\arc$ jest przechodnia ($u \arc v$ i $v \arc w \implies u \arc w$, czyli wierzchołki tworzą ostry porządek liniowy $v_1 < v_2 < \dots < v_n$);
-    \item \textbf{gwiazda wychodząca $K_{1,m}^+$}: jeden wierzchołek centralny i $m$ liści z łukami wychodzącymi wyłącznie ze środka do każdego z $m$ liści (indeks $1, m$ wskazuje podział na $1$ wierzchołek centralny i $m$ liści, a znak $+$ kierunek łuków wychodzących ze środka).
-\end{itemize}
-Kilka przykładowych skończonych digrafów zebrano na Rysunku \ref{fig:digrafy}. W opisach konkretnych małych digrafów będziemy niekiedy stosować skrótowy zapis typu $\vec{P}_3 = \{a \arc b \arc c\}$, rozumiejąc przez to parę $\ang{\{a, b, c\}, \{(a, b), (b, c)\}}$ (wypisujemy wierzchołki i wszystkie występujące łuki).
+Dla czytelności będziemy często utożsamiać digraf $G$ z jego zbiorem wierzchołków $V_G$ (pisząc np. $x \in G$), a przez $e[A] := \{e(a) : a \in V_A\}$ oznaczać obraz zbioru przez funkcję $e$.
 
-\begin{uwaga}[Związek z posetami oraz wariant z krawędziami dwukierunkowymi]\label{uw:warianty}
-    Przypomnijmy, że \textbf{zbiorem częściowo uporządkowanym} --- w skrócie \textbf{posetem} (od ang. \emph{partially ordered set}) --- nazywamy strukturę $\ang{X, \mlr}$ z relacją zwrotną, przechodnią i antysymetryczną, lub równoważnie jej wersję ostrą $\ang{X, <}$ z relacją przeciwzwrotną, asymetryczną i \textbf{przechodnią}. Zauważmy dwie kluczowe zależności:
-    \begin{itemize}[leftmargin=2em]
-        \item Każdy ostry poset $\ang{X, <}$ jest digrafem spełniającym dodatkowo \textbf{przechodniość}. Jak zobaczymy dalej, właśnie \emph{brak wymogu przechodniości} radykalnie upraszcza konstrukcję generycznego digrafu w porównaniu z generycznym posetem, a zarazem dopuszcza istnienie cykli skierowanych (np. $\vec{C}_3$).
-        \item W literaturze (por. \cite{Kubis2023}, Wykład 1, Przykład 2) rozważa się także ogólne grafy skierowane bez pętli, w których dopuszcza się pary łuków przeciwnych $u \leftrightarrow v$ (wówczas dla $u \neq v$ mamy $4$ stany zamiast $3$). Przyjęta w niniejszej pracy definicja (bez pętli i bez łuków podwójnych, zwana też \emph{grafami zorientowanymi}) jest standardem w klasyfikacji Cherlina \cite{Cherlin} i stanowi dokładny odpowiednik posetów pozbawionych przechodniości. Wszystkie konstrukcje tej pracy przenoszą się niemal bez zmian na wariant z łukami dwukierunkowymi (w modelu arytmetycznym z Rozdziału 4 wystarczy zamienić system trójkowy na czwórkowy).
-    \end{itemize}
-\end{uwaga}
+Podstawowe przykłady skończonych digrafów (Rysunek \ref{fig:digrafy}): \emph{ścieżka skierowana} $\vec{P}_3 = \{a \arc b \arc c\}$ (gdzie $a \incomp c$), \emph{cykl skierowany} $\vec{C}_3 = \{x \arc y \arc z \arc x\}$, \emph{turniej} --- czyli digraf, w którym między każdymi dwoma różnymi wierzchołkami istnieje łuk (brak par $u \incomp v$), w szczególności \emph{turniej przechodni} $T_3$ ($u \arc v$, $v \arc w$, $u \arc w$) --- oraz \emph{antyklika} $I_3$ (trzy wierzchołki bez żadnych łuków). Zauważmy, że każdy zbiór częściowo uporządkowany $\ang{X, <}$ w wersji ostrej jest digrafem, który dodatkowo spełnia przechodniość; brak tego wymogu dopuszcza cykle takie jak $\vec{C}_3$.
 
 \begin{figure}[ht]
     \centering
     \begin{tikzpicture}[
-        v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
+        v/.style={circle, draw=black, fill=white, inner sep=1.5pt, font=\scriptsize},
         e/.style={-latex, thick},
-        lbl/.style={font=\footnotesize, align=center}]
+        lbl/.style={font=\footnotesize}]
 
-        % 1. Ścieżka skierowana P_3
         \begin{scope}[xshift=0cm]
-            \node[v] (p1) at (0,0) {};
-            \node[v] (p2) at (0,0.8) {};
-            \node[v] (p3) at (0,1.6) {};
+            \node[v, label=left:{\scriptsize $a$}] (p1) at (0,0) {};
+            \node[v, label=left:{\scriptsize $b$}] (p2) at (0,0.55) {};
+            \node[v, label=left:{\scriptsize $c$}] (p3) at (0,1.10) {};
             \draw[e] (p1) -- (p2);
             \draw[e] (p2) -- (p3);
-            \node[lbl] at (0,-0.55) {ścieżka $\vec{P}_3$};
+            \node[lbl] at (0,-0.38) {ścieżka $\vec{P}_3$};
         \end{scope}
 
-        % 2. 3-cykl skierowany C_3
-        \begin{scope}[xshift=2.5cm]
-            \node[v] (c1) at (0,1.5) {};
-            \node[v] (c2) at (-0.65,0.2) {};
-            \node[v] (c3) at (0.65,0.2) {};
+        \begin{scope}[xshift=2.8cm]
+            \node[v, label=above:{\scriptsize $x$}] (c1) at (0,1.10) {};
+            \node[v, label=left:{\scriptsize $y$}] (c2) at (-0.55,0.08) {};
+            \node[v, label=right:{\scriptsize $z$}] (c3) at (0.55,0.08) {};
             \draw[e] (c1) -- (c2);
             \draw[e] (c2) -- (c3);
             \draw[e] (c3) -- (c1);
-            \node[lbl] at (0,-0.55) {cykl $\vec{C}_3$};
+            \node[lbl] at (0,-0.38) {cykl $\vec{C}_3$};
         \end{scope}
 
-        % 3. Turniej przechodni T_3
-        \begin{scope}[xshift=5.2cm]
-            \node[v] (t1) at (0,1.5) {};
-            \node[v] (t2) at (-0.65,0.2) {};
-            \node[v] (t3) at (0.65,0.2) {};
+        \begin{scope}[xshift=5.9cm]
+            \node[v, label=above:{\scriptsize $w$}] (t1) at (0,1.10) {};
+            \node[v, label=left:{\scriptsize $u$}] (t2) at (-0.55,0.08) {};
+            \node[v, label=right:{\scriptsize $v$}] (t3) at (0.55,0.08) {};
             \draw[e] (t2) -- (t1);
             \draw[e] (t3) -- (t1);
             \draw[e] (t2) -- (t3);
-            \node[lbl] at (0,-0.55) {turniej $T_3$};
+            \node[lbl] at (0,-0.38) {turniej $T_3$};
         \end{scope}
 
-        % 4. Antyklika I_3
-        \begin{scope}[xshift=7.8cm]
-            \node[v] (i1) at (-0.55,0.85) {};
-            \node[v] (i2) at (0,0.85) {};
-            \node[v] (i3) at (0.55,0.85) {};
-            \node[lbl] at (0,-0.55) {antyklika $I_3$};
-        \end{scope}
-
-        % 5. Gwiazda wychodząca K_{1,3}^+
-        \begin{scope}[xshift=10.6cm]
-            \node[v] (g0) at (0,0.25) {};
-            \node[v] (g1) at (-0.75,1.4) {};
-            \node[v] (g2) at (0,1.5) {};
-            \node[v] (g3) at (0.75,1.4) {};
-            \draw[e] (g0) -- (g1);
-            \draw[e] (g0) -- (g2);
-            \draw[e] (g0) -- (g3);
-            \node[lbl] at (0,-0.55) {gwiazda $K_{1,3}^+$};
+        \begin{scope}[xshift=8.9cm]
+            \node[v] (i1) at (-0.5,0.55) {};
+            \node[v] (i2) at (0,0.55) {};
+            \node[v] (i3) at (0.5,0.55) {};
+            \node[lbl] at (0,-0.38) {antyklika $I_3$};
         \end{scope}
     \end{tikzpicture}
-    \caption{Przykłady skończonych digrafów: ścieżka $\vec{P}_3$ (uwaga: brak łuku z dołu do góry, w przeciwieństwie do trzyelementowego łańcucha w posetach!), skierowany 3-cykl $\vec{C}_3$, przechodni turniej $T_3$, antyklika $I_3$ oraz gwiazda wychodząca $K_{1,3}^+$.}
+    \vspace{-4pt}
+    \caption{Małe skończone digrafy: $\vec{P}_3$ ($a \incomp c$), 3-cykl $\vec{C}_3$, turniej przechodni $T_3$ ($u \arc v \arc w$ i $u \arc w$) oraz antyklika $I_3$.}
     \label{fig:digrafy}
 \end{figure}
 
-W digrafach, podobnie jak w grafach prostych i posetach, kluczowe jest odróżnienie zwykłego homomorfizmu od zanurzenia \cite{Kubis2024}.
+Przenosimy z wykładu \cite{Kubis2026} (gdzie zostały wprowadzone dla grafów prostych) pojęcia homomorfizmu, zanurzenia, izomorfizmu oraz poddigrafu indukowanego:
 
-\begin{defi}[Poddigraf indukowany, homomorfizm, zanurzenie i zanurzenie kanoniczne \cite{Kubis2024}]
-    Niech $A = \ang{V_A, \arc_A}$ oraz $B = \ang{V_B, \arc_B}$ będą digrafami.
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item Jeśli $V_A \subs V_B$ oraz $\arc_A = \arc_B \cap (V_A \times V_A)$ (tzn. na podzbiorze wierzchołków $V_A$ zachowujemy \emph{wszystkie i wyłącznie} te łuki z $B$, które łączą elementy $V_A$), to $A$ nazywamy \textbf{poddigrafem indukowanym} (lub \textbf{podstrukturą}) digrafu $B$. Odwzorowanie inkluzji $\emb{\iota}{A}{B}$ dane wzorem $\iota(v) = v$ nazywamy wówczas \textbf{zanurzeniem kanonicznym}.
-        \item Odwzorowanie $\fun{f}{V_A}{V_B}$ nazywamy \textbf{homomorfizmem} digrafów, jeśli zachowuje łuki:
-        \begin{equation*}
-            \forall\, u, v \in V_A:\quad u \arc_A v \implies f(u) \arc_B f(v).
-        \end{equation*}
-        \item Odwzorowanie różnowartościowe $\fun{e}{V_A}{V_B}$ nazywamy \textbf{zanurzeniem} (piszemy $\emb{e}{A}{B}$), jeśli zachowuje relację $\arc$ w obie strony:
-        \begin{equation*}
-            \forall\, u, v \in V_A:\quad u \arc_A v \iff e(u) \arc_B e(v).
-        \end{equation*}
-        Równoważnie: $e$ zachowuje wszystkie trzy możliwe stany między różnymi wierzchołkami ($u \arc_A v$, $v \arc_A u$ oraz brak połączenia $u \incomp_A v$), czyli jest izomorfizmem z $A$ na poddigraf indukowany $e[A] := \ang{e(V_A), \arc_B|_{e(V_A)}}$ w $B$.
-        \item Zanurzenie będące bijekcją nazywamy \textbf{izomorfizmem} (piszemy $A \approx B$). Izomorfizm $h \colon A \to A$ nazywamy \textbf{automorfizmem}; grupę wszystkich automorfizmów (ze składaniem) oznaczamy przez $\Aut(A)$.
+\begin{defi}[Homomorfizm, zanurzenie, izomorfizm i poddigraf indukowany \cite{Kubis2026}]
+    Niech $A = \ang{V_A, \arc_A}$ i $B = \ang{V_B, \arc_B}$ będą digrafami.
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item Odwzorowanie $\fun{f}{V_A}{V_B}$ nazywamy \textbf{homomorfizmem}, jeśli $\forall\, u, v \in V_A$: $u \arc_A v \implies f(u) \arc_B f(v)$.
+        \item Różnowartościowy homomorfizm $\fun{e}{V_A}{V_B}$ nazywamy \textbf{zanurzeniem} (piszemy $\emb{e}{A}{B}$), jeśli $\forall\, u, v \in V_A$: $u \arc_A v \iff e(u) \arc_B e(v)$ (zachowuje więc zarówno łuki, jak i ich brak $u \incomp_A v$). Zanurzenie będące bijekcją nazywamy \textbf{izomorfizmem} ($A \approx B$), a izomorfizm $h \colon A \to A$ --- \textbf{automorfizmem}.
+        \item Jeśli $V_A \subs V_B$ i $\arc_A \subs \arc_B$, to $A$ nazywamy \textbf{poddigrafem} w $B$ (równoważnie: inkluzja $\id_{V_A} \colon A \to B$ jest homomorfizmem). Jeśli ponadto $\arc_A = \arc_B \cap (V_A \times V_A)$ (równoważnie: $\id_{V_A} \colon A \hookrightarrow B$ jest zanurzeniem --- por. Fakt 5 z wykładu o grafach \cite{Kubis2026}), to $A$ nazywamy \textbf{poddigrafem indukowanym} w $B$ i piszemy krótko $A \subs B$.
     \end{enumerate}
 \end{defi}
 
-\begin{przyklad}[Zanurzenie, kontrprzykład homomorfizmu i zanurzenie kanoniczne]\label{przyk:dig_zanurzenie}
-    Rozważmy ścieżkę skierowaną $\vec{P}_3 = \{a \arc b \arc c\}$ (gdzie $a \incomp c$), cykl $\vec{C}_3 = \{x \arc y \arc z \arc x\}$ oraz turniej przechodni $T_3 = \{u \arc v,\; v \arc w,\; u \arc w\}$ (Rysunek \ref{fig:dig_zanurzenie}):
-    \begin{enumerate}[label=(\alph*),leftmargin=2.2em]
-        \item \emph{Zanurzenie (niekanoniczne):} Odwzorowanie $\fun{e}{\vec{P}_2}{\vec{C}_3}$ ze ścieżki dwuwierzchołkowej $\vec{P}_2 = \{a \arc b\}$ zadane przez $e(a) = x$, $e(b) = y$ jest zanurzeniem, bo $a \arc b \iff x \arc y$ (oraz $b \not\arc a \iff y \not\arc x$).
-        \item \emph{Różnowartościowy homomorfizm niebędący zanurzeniem:} Odwzorowanie $\fun{f}{\vec{P}_3}{T_3}$ dane przez $f(a) = u$, $f(b) = v$, $f(c) = w$ jest różnowartościowe i zachowuje oba łuki $\vec{P}_3$ ($u \arc v$ oraz $v \arc w$). Jednak $f$ \textbf{nie jest zanurzeniem}, ponieważ w $T_3$ istnieje dodatkowy łuk $u \arc w$, podczas gdy w $\vec{P}_3$ wierzchołki $a$ i $c$ nie są połączone ($a \incomp c$). Z analogicznego powodu (naruszenia braku połączenia $a \incomp c$) ścieżka $\vec{P}_3$ nie zanurza się również w cykl $\vec{C}_3$: tam między końcami $x$ i $z$ istnieje łuk w przeciwną stronę ($z \arc x$), więc $e(c) \arc e(a)$, mimo że $c \not\arc a$.
-        \item \emph{Zanurzenie kanoniczne:} Poddigraf indukowany na zbiorze $\{x, y\} \subs \vec{C}_3$ składa się z wierzchołków $x, y$ i łuku $x \arc y$; inkluzja $\iota(x) = x$, $\iota(y) = y$ jest \textbf{zanurzeniem kanonicznym} $\{x, y\} \hookrightarrow \vec{C}_3$.
-    \end{enumerate}
+\begin{przyklad}[Homomorfizm to za mało!]
+    Odwzorowanie $f \colon \vec{P}_3 \to T_3$ dane przez $f(a)=u$, $f(b)=v$, $f(c)=w$ jest różnowartościowym homomorfizmem ($a \arc b \implies u \arc v$, $b \arc c \implies v \arc w$), ale \textbf{nie jest zanurzeniem}, bo w $T_3$ istnieje dodatkowy łuk $u \arc w$, mimo że $a \incomp c$. Natomiast inkluzja $\{x, y\} \subs \vec{C}_3$ z łukiem $x \arc y$ jest zanurzeniem (poddigrafem indukowanym).
 \end{przyklad}
 
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-        v/.style={circle, draw=black, fill=white, inner sep=1.6pt, font=\scriptsize},
-        vh/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.6pt, font=\scriptsize},
-        vr/.style={circle, draw=red!75!black, fill=red!12, inner sep=1.6pt, font=\scriptsize},
-        e/.style={-latex, thick},
-        er/.style={-latex, thick, red!75!black},
-        mp/.style={-latex, dashed, blue!70!black, thick},
-        mpr/.style={-latex, dashed, red!75!black, thick}]
+% ======================================================================
+\section{Gra Banacha--Mazura, własność przedłużania i charakteryzacja generyczności}
+% ======================================================================
 
-        % Panel (a): Zanurzenie P_2 -> C_3
-        \begin{scope}[xshift=0cm]
-            \node[font=\footnotesize\bfseries] at (1.55,2.35) {(a) Zanurzenie $\emb{e}{\vec{P}_2}{\vec{C}_3}$};
-            \node[v, label=left:{\scriptsize $a$}] (a) at (0,0.45) {};
-            \node[v, label=left:{\scriptsize $b$}] (b) at (0,1.45) {};
-            \draw[e] (a) -- (b);
+Przywołujemy teraz dokładnie ogólne ramy z wykładu o grze Banacha--Mazura \cite{Kubis2026}, a następnie zastosujemy je do klasy skończonych digrafów.
 
-            \node[vh, label=left:{\scriptsize $x$}] (x) at (2.0,0.45) {};
-            \node[vh, label=above:{\scriptsize $y$}] (y) at (2.55,1.55) {};
-            \node[v, label=right:{\scriptsize $z$}] (z) at (3.1,0.45) {};
-            \draw[e] (x) -- (y);
-            \draw[e] (y) -- (z);
-            \draw[e] (z) -- (x);
-
-            \draw[mp] (a) -- node[below, font=\scriptsize] {$e$} (x);
-            \draw[mp] (b) -- node[above, font=\scriptsize] {$e$} (y);
-            \node[font=\scriptsize, blue!70!black] at (1.55,-0.25) {indukowany poddigraf $\{x \arc y\}$};
-        \end{scope}
-
-        % Panel (b): Homomorfizm niebędący zanurzeniem P_3 -> T_3
-        \begin{scope}[xshift=5.15cm]
-            \node[font=\footnotesize\bfseries] at (1.55,2.35) {(b) Nie-zanurzenie $\fun{f}{\vec{P}_3}{T_3}$};
-            \node[v, label=left:{\scriptsize $a$}] (a2) at (0,0.2) {};
-            \node[v, label=left:{\scriptsize $b$}] (b2) at (0,0.95) {};
-            \node[v, label=left:{\scriptsize $c$}] (c2) at (0,1.7) {};
-            \draw[e] (a2) -- (b2);
-            \draw[e] (b2) -- (c2);
-
-            \node[vr, label=right:{\scriptsize $u$}] (u) at (2.3,0.2) {};
-            \node[vr, label=right:{\scriptsize $v$}] (v) at (2.3,0.95) {};
-            \node[vr, label=right:{\scriptsize $w$}] (w) at (2.3,1.7) {};
-            \draw[e] (u) -- (v);
-            \draw[e] (v) -- (w);
-            \draw[er] (u) to[bend right=45] (w);
-
-            \draw[mpr] (a2) -- (u);
-            \draw[mpr] (b2) -- node[above, font=\scriptsize] {$f$} (v);
-            \draw[mpr] (c2) -- (w);
-            \node[font=\scriptsize, red!75!black] at (1.45,-0.25) {błąd: $u \arc w$, lecz $a \incomp c$};
-        \end{scope}
-
-        % Panel (c): Zanurzenie kanoniczne
-        \begin{scope}[xshift=10.35cm]
-            \node[font=\footnotesize\bfseries] at (1.15,2.35) {(c) Zanurzenie kanoniczne};
-            \draw[rounded corners=6pt, draw=blue!70!black, fill=blue!6, dashed] (0.15,0.2) rectangle (1.6,1.8);
-            \node[vh, label=below:{\scriptsize $x$}] (xk) at (0.55,0.5) {};
-            \node[vh, label=above:{\scriptsize $y$}] (yk) at (1.2,1.5) {};
-            \node[v, label=right:{\scriptsize $z$}] (zk) at (2.05,0.5) {};
-            \draw[e] (xk) -- (yk);
-            \draw[e] (yk) -- (zk);
-            \draw[e] (zk) -- (xk);
-            \node[font=\scriptsize, blue!70!black] at (1.15,-0.25) {inkluzja $\{x, y\} \subs \vec{C}_3$};
-        \end{scope}
-    \end{tikzpicture}
-    \caption{Ilustracja Przykładu \ref{przyk:dig_zanurzenie}: (a) zanurzenie $\vec{P}_2 \hookrightarrow \vec{C}_3$; (b) różnowartościowy homomorfizm $\vec{P}_3 \to T_3$ niebędący zanurzeniem (dodaje łuk $u \arc w$); (c) zanurzenie kanoniczne $\{x, y\} \subs \vec{C}_3$.}
-    \label{fig:dig_zanurzenie}
-\end{figure}
-
-\subsection{Wiek struktury, klasa Fraïsségo i metoda „tam i z powrotem”}
-
-W teorii mnogości i teorii kategorii używamy słowa \textbf{klasa} dla kolekcji obiektów, które mogą być „zbyt duże”, aby tworzyć zbiór w sensie aksjomatyki ZFC (np. kolekcja \emph{wszystkich} skończonych digrafów, gdyż ich wierzchołkami mogą być dowolne zbiory). Nawiasy $\{A : \dots\}$ stosujemy w definicjach klas w standardowym sensie nieformalnym (klasy wszystkich obiektów spełniających warunek). Przez \textbf{typ izomorficzny} struktury rozumiemy klasę abstrakcji relacji izomorfizmu $\approx$ (czyli wszystkie struktury izomorficzne ze sobą traktujemy jako jeden „kształt”). Ponieważ na zbiorze $\{0, \dots, n-1\}$ każdą z $\binom{n}{2}$ par można skierować na $3$ sposoby, dla każdego $n \in \N$ istnieje co najwyżej $3^{\binom{n}{2}}$ typów izomorficznych digrafów $n$-wierzchołkowych --- łącznie w całej klasie $\Dfin$ wszystkich skończonych digrafów jest ich więc przeliczalnie wiele.
-
-\begin{defi}[Wiek digrafu]
-    \textbf{Wiekiem} digrafu $G$ nazywamy klasę wszystkich skończonych digrafów, które zanurzają się w $G$:
+\begin{defi}[Klasa $\sigma\mathcal{F}$, gra $\BM(\mathcal{F}, W)$ i struktura $\mathcal{F}$-generyczna \cite{Kubis2026}]\label{def:bm}
+    Niech $\mathcal{F}$ będzie klasą struktur skończonych ustalonego typu (np. grafów prostych, zbiorów uporządkowanych lub digrafów), zamkniętą na izomorfizmy (tzn. $F \in \mathcal{F}$ i $F \approx F' \implies F' \in \mathcal{F}$). Definiujemy klasę
     \begin{equation*}
-        \Age(G) := \{A \text{ skończony digraf} : \exists\, \emb{e}{A}{G}\}.
+        \sigma\mathcal{F} \;:=\; \Bigl\{ \bigcup_{n \in \N} F_n : \{F_n\}_{n \in \N} \subs \mathcal{F},\; \forall\, n \in \N,\; F_n \subs F_{n+1} \text{ jest zanurzeniem} \Bigr\},
     \end{equation*}
+    gdzie suma $\bigcup_{n \in \N} F_n$ jest określona po współrzędnych (zbiór wierzchołków to $\bigcup_n V_{F_n}$, a relacja to $\bigcup_n R_{F_n}$).
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item W \textbf{grze Banacha--Mazura} $\BM(\mathcal{F})$ dwoje graczy --- \textbf{Ewa} (Gracz I) i \textbf{Adam} (Gracz II) --- wybiera na przemian coraz większe struktury z $\mathcal{F}$:
+        \begin{equation*}
+            A_0 \subs A_1 \subs A_2 \subs A_3 \subs \dots
+        \end{equation*}
+        gdzie Ewa wybiera $A_0, A_2, A_4, \dots$, Adam odpowiada przez $A_1, A_3, A_5, \dots$, a w każdym kroku $A_k \subs A_{k+1}$ jest zanurzeniem. Wynikiem nieskończonej partii jest struktura $A_{\infty} := \bigcup_{k \in \N} A_k \in \sigma\mathcal{F}$.
+        \item Dla ustalonego $W \in \sigma\mathcal{F}$ w grze $\BM(\mathcal{F}, W)$ \textbf{Adam wygrywa}, gdy $A_{\infty} \approx W$; w przeciwnym razie wygrywa Ewa.
+        \item \textbf{Strategią Adama} nazywamy funkcję $\Sigma$, która każdemu legalnemu ciągowi dotychczasowych ruchów $(A_0, \dots, A_{2n})$ (łańcuchowi zanurzeń w $\mathcal{F}$) przyporządkowuje ruch $A_{2n+1} \in \mathcal{F}$ z zanurzeniem $A_{2n} \subs A_{2n+1}$ (analogicznie definiuje się strategię Ewy). Strategia jest \textbf{wygrywająca}, jeśli dany gracz wygrywa każdą partię rozegraną według $\Sigma$.
+        \item Strukturę $W \in \sigma\mathcal{F}$ nazywamy \textbf{$\mathcal{F}$-generyczną} (lub \textbf{generyczną nad $\mathcal{F}$}), gdy Adam ma strategię wygrywającą w grze $\BM(\mathcal{F}, W)$.
+    \end{enumerate}
 \end{defi}
 
-\begin{przyklad}[Wieki konkretnych digrafów]\label{przyk:dig_wiek}
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item \emph{Porządek liniowy $\ang{\Q, <}$ jako digraf:} Między każdymi dwoma różnymi punktami $p < q$ jest łuk $p \arc q$, a z przechodniości każdy skończony poddigraf indukowany jest turniejem przechodnim $T_n$ (dla $n = 0$ jest to $T_0 = \emptyset$). Stąd $\Age(\ang{\Q, <}) = \{T_n : n \in \N\}$ (taki sam wiek mają $\ang{\N, <}$ i $\ang{\Z, <}$, choć nie są izomorficzne z $\ang{\Q, <}$).
-        \item \emph{Dwustronnie nieskończona ścieżka skierowana $\vec{P}_\Z$:} Na zbiorze $\Z$ przyjmujemy $k \arc m \iff m = k + 1$. Każdy skończony poddigraf indukowany $\vec{P}_\Z$ jest sumą rozłączną skończonych ścieżek skierowanych $\vec{P}_{k_1} \sqcup \dots \sqcup \vec{P}_{k_r}$. W szczególności żaden cykl $\vec{C}_n$ ani gwiazda $K_{1,2}^+$ nie należy do $\Age(\vec{P}_\Z)$.
-        \item \emph{Suma rozłączna wszystkich skończonych digrafów:} Wybierzmy po jednym reprezentancie $D_n$ ($n \in \N$) z każdego typu izomorficznego w klasie $\Dfin$ wszystkich skończonych digrafów (ponieważ typów jest przeliczalnie wiele, lista $\{D_n\}_{n \in \N}$ jest przeliczalna). Wówczas ich suma rozłączna $G_{\sqcup} := \bigsqcup_{n \in \N} D_n$ (bez łuków między różnymi składnikami) jest przeliczalnym digrafem o wieku $\Age(G_{\sqcup}) = \Dfin$. Jak zauważymy za chwilę, $G_{\sqcup}$ jest jednak bardzo „niesymetryczny” (nie jest jednorodny).
+W szczególności, jak pokazano na wykładzie \cite{Kubis2026} (Fakt 3), gdy $\mathcal{F}$ jest klasą wszystkich grafów prostych skończonych, jedyną strukturą $\mathcal{F}$-generyczną --- nazywaną \textbf{grafem generycznym} --- jest przeliczalny graf losowy (graf Rado) spełniający warunek $(R)$. W tej pracy bierzemy za $\mathcal{F}$ klasę $\Dfin$ wszystkich skończonych digrafów (wraz z digrafem pustym $\emptyset$; jest ona zamknięta na izomorfizmy). Dla wstępującego łańcucha $F_0 \subs F_1 \subs \dots$ w $\Dfin$ relacja między $u, v \in V_{F_k}$ w sumie $\bigcup_{n \in \N} F_n$ zgadza się z relacją w $F_k$, więc suma zachowuje asymetrię i przeciwzwrotność, a każde $F_k$ jest w niej poddigrafem indukowanym. Ponadto $\sigma\Dfin$ to dokładnie klasa wszystkich \textbf{przeliczalnych} (skończonych lub przeliczalnie nieskończonych) digrafów: suma przeliczalnie wielu zbiorów skończonych jest przeliczalna, a odwrotnie --- każdy przeliczalny digraf $X$ jest sumą łańcucha skończonych poddigrafów indukowanych ($F_n := X$ dla skończonego $X$, a $F_n := \{x_0, \dots, x_n\}$ dla $X = \{x_0, x_1, \dots\}$). Digraf $\Dfin$-generyczny nazywamy krótko \textbf{generycznym grafem skierowanym}.
+
+Przywołajmy dwa pierwsze ogólne twierdzenia z wykładu o grze Banacha--Mazura \cite{Kubis2026} (Fakty 1 i 2) wraz z ich krótkim, eleganckim dowodem:
+
+\begin{tw}[Fakty 1 i 2 z wykładu \cite{Kubis2026}: jedyność i zanurzanie struktur z $\mathcal{F}$]\label{tw:jedynosc}
+    Niech $\mathcal{F}$ będzie jak w Definicji \ref{def:bm}. Wówczas:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item (\emph{Fakt 1}) Jeśli $W_0, W_1 \in \sigma\mathcal{F}$ są $\mathcal{F}$-generyczne, to $W_0 \approx W_1$ (struktura $\mathcal{F}$-generyczna, o ile istnieje, jest wyznaczona jednoznacznie z dokładnością do izomorfizmu).
+        \item (\emph{Fakt 2}) Jeśli $W \in \sigma\mathcal{F}$ jest $\mathcal{F}$-generyczna, to dla każdego $F \in \mathcal{F}$ istnieje zanurzenie $F \hookrightarrow W$.
     \end{enumerate}
-\end{przyklad}
-
-Przypomnijmy aksjomaty klasy Fraïsségo z wykładów \cite{Kubis2024} (zilustrowane na Rysunku \ref{fig:dig_d_ap}): niepustą klasę $\F$ skończonych struktur relacyjnych nazywamy \textbf{klasą Fraïsségo}, gdy spełnia cztery warunki:
-\begin{itemize}[leftmargin=2.8em]
-    \item[\textbf{(H)}] \emph{dziedziczność}: jeśli $A \in \F$ oraz $\emb{e}{X}{A}$, to $X \in \F$;
-    \item[\textbf{(D)}] \emph{skierowanie}: dla każdych $A_1, A_2 \in \F$ istnieją $B \in \F$ oraz zanurzenia $\emb{e_1}{A_1}{B}$, $\emb{e_2}{A_2}{B}$;
-    \item[\textbf{(C)}] \emph{przeliczalność}: $\F$ ma co najwyżej przeliczalnie wiele typów izomorficznych;
-    \item[\textbf{(AP)}] \emph{własność amalgamacji}: dla każdych $A, B_0, B_1 \in \F$ oraz zanurzeń $\emb{f}{A}{B_0}$, $\emb{g}{A}{B_1}$ istnieją $D \in \F$ i zanurzenia $\emb{f'}{B_0}{D}$, $\emb{g'}{B_1}{D}$ takie, że $f' \circ f = g' \circ g$.
-\end{itemize}
-
-Warto od razu rozróżnić trzy stopnie siły własności amalgamacji:
-\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
-    \item \textbf{Zwykła amalgamacja (AP)} wymaga jedynie równości $f' \circ f = g' \circ g$ (tzn. obrazy $A$ z $B_0$ i $B_1$ muszą się na siebie nałożyć w $D$), ale \emph{dopuszcza}, że pewne punkty spoza $A$ (z $B_0 \setminus f[A]$ i z $B_1 \setminus g[A]$) mogą przypadkowo zostać utożsamione w $D$.
-    \item \textbf{Silna własność amalgamacji (SAP)} żąda dodatkowo, aby obrazy $f'[B_0]$ i $g'[B_1]$ przecinały się \emph{dokładnie} na obrazie $A$, czyli $f'[B_0] \cap g'[B_1] = (f' \circ f)[A]$ (dokładnie tę sytuację przedstawia Rysunek \ref{fig:dig_d_ap}(c)!). W wersji dla zanurzeń kanonicznych ($A = B_0 \cap B_1$) oznacza to, że nośnikiem amalgamatu może być po prostu suma $D = B_0 \cup B_1$.
-    \item \textbf{Swobodna silna amalgamacja} to silna amalgamacja, w której dodatkowo na zbiorze $B_0 \cup B_1$ \emph{nie dokładamy żadnych nowych relacji} między elementami z $B_0 \setminus A$ a elementami z $B_1 \setminus A$.
-\end{enumerate}
-
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-        obj/.style={font=\normalsize},
-        ar/.style={-latex, thick},
-        ar2/.style={-latex, thick, blue!70!black}]
-
-        % (D)
-        \begin{scope}[xshift=0cm]
-            \node[font=\footnotesize\bfseries] at (1.3,2.3) {(a) Skierowanie (D)};
-            \node[obj] (A1) at (0,1.55) {$A_1$};
-            \node[obj] (A2) at (0,0.2) {$A_2$};
-            \node[obj, blue!70!black] (B) at (2.4,0.88) {$B$};
-            \draw[ar2] (A1) -- node[above, font=\scriptsize] {$e_1$} (B);
-            \draw[ar2] (A2) -- node[below, font=\scriptsize] {$e_2$} (B);
-        \end{scope}
-
-        % (AP)
-        \begin{scope}[xshift=4.6cm]
-            \node[font=\footnotesize\bfseries] at (1.35,2.3) {(b) Kwadrat amalgamacji (AP)};
-            \node[obj] (A) at (0,1.6) {$A$};
-            \node[obj] (B0) at (2.5,1.6) {$B_0$};
-            \node[obj] (B1) at (0,0.15) {$B_1$};
-            \node[obj, blue!70!black] (D) at (2.5,0.15) {$D$};
-            \draw[ar] (A) -- node[above, font=\scriptsize] {$f$} (B0);
-            \draw[ar] (A) -- node[left, font=\scriptsize] {$g$} (B1);
-            \draw[ar2] (B0) -- node[right, font=\scriptsize] {$f'$} (D);
-            \draw[ar2] (B1) -- node[below, font=\scriptsize] {$g'$} (D);
-            \node[font=\scriptsize, blue!70!black] at (1.25,0.88) {$f' \circ f = g' \circ g$};
-        \end{scope}
-
-        % Intuicja silnego sklejania
-        \begin{scope}[xshift=9.6cm]
-            \node[font=\footnotesize\bfseries] at (1.6,2.3) {(c) Silne sklejanie $B_0$ i $B_1$ nad $A$};
-            \draw[rounded corners=12pt, fill=gray!8, draw=gray!70, thick] (-0.25,-0.15) rectangle (3.45,1.9);
-            \node[font=\scriptsize, gray!50!black] at (3.15,1.62) {$D$};
-            \draw[fill=green!10, draw=green!55!black, thick, fill opacity=0.75] (1.05,0.88) ellipse (1.05cm and 0.65cm);
-            \draw[fill=orange!12, draw=orange!75!black, thick, fill opacity=0.65] (2.15,0.88) ellipse (1.05cm and 0.65cm);
-            \node[font=\scriptsize, green!45!black] at (0.55,0.88) {$B_0$};
-            \node[font=\scriptsize, orange!70!black] at (2.65,0.88) {$B_1$};
-            \node[font=\scriptsize\bfseries, blue!70!black] at (1.6,0.88) {$A$};
-        \end{scope}
-    \end{tikzpicture}
-    \caption{Schemat warunków (D) i (AP) klasy Fraïsségo; panel (c) ilustruje przypadek silnej amalgamacji ($f'[B_0] \cap g'[B_1] = A$).}
-    \label{fig:dig_d_ap}
-\end{figure}
-
-Sprawdźmy na konkretnych klasach digrafów, kiedy poszczególne aksjomaty zawodzą.
-
-\begin{przyklad}[Przykłady i kontrprzykłady dla aksjomatów (H), (D), (C) i (AP) w digrafach]\label{przyk:dig_aksjomaty}
-    Poniżej zestawiamy po jednym przykładzie i kontrprzykładzie dla każdego aksjomatu:
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item \emph{Dziedziczność \textbf{(H)}:} Klasa $\Dfin$ oraz klasa skończonych turniejów spełniają \textbf{(H)}. Natomiast klasa skończonych digrafów \textbf{silnie spójnych} (gdzie między każdą parą wierzchołków istnieje skierowana droga w obie strony) \textbf{nie spełnia (H)}: 3-cykl $\vec{C}_3$ jest silnie spójny, lecz jego poddigraf indukowany $\{x, y\} \approx \vec{P}_2$ już silnie spójny nie jest (brak drogi powrotnej z $y$ do $x$).
-        \item \emph{Skierowanie \textbf{(D)}:} W $\Dfin$ skierowanie jest oczywiste (suma rozłączna $A_1 \sqcup A_2$). Natomiast klasa złożona wyłącznie ze skończonych turniejów oraz skończonych antyklik $I_n$ (bez innych digrafów) spełnia \textbf{(H)} i \textbf{(C)}, ale \textbf{nie spełnia (D)}: turniej $T_2 = \{a \arc b\}$ i antyklika $I_2 = \{u, v\}$ nie mają wspólnego rozszerzenia w tej klasie.
-        \item \emph{Przeliczalność \textbf{(C)}:} Każda podklasa $\Dfin$ automatycznie spełnia \textbf{(C)}. Natomiast gdybyśmy ważyli łuki dowolnymi liczbami rzeczywistymi $w(u, v) \in (0, \infty)$ (sieci z wagami rzeczywistymi), klasa miałaby continuum typów izomorficznych już dla digrafów dwuwierzchołkowych i straciłaby własność \textbf{(C)}.
-        \item \emph{Własność amalgamacji \textbf{(AP)}:} Klasa $\mathcal{D}_{\deg^+ \mlr 1}$ wszystkich skończonych digrafów, w których z każdego wierzchołka wychodzi \textbf{co najwyżej jeden łuk} (stopień wyjściowy $\deg^+(v) \mlr 1$), spełnia \textbf{(H)}, \textbf{(D)} i \textbf{(C)}, ale \textbf{nie spełnia nawet zwykłej (AP)}! Istotnie, weźmy $A = \{a, b\}$ z $a \incomp b$ oraz dwa rozszerzenia kanoniczne należące do $\mathcal{D}_{\deg^+ \mlr 1}$: $B_0 = \{a \arc x,\; b \arc x\}$ i $B_1 = \{a \arc y,\; y \arc b\}$ (Rysunek \ref{fig:dig_brak_ap}). W dowolnym amalgamacie $D$ wierzchołki $f'(x)$ i $g'(y)$ \emph{nie mogą} zostać utożsamione: gdyby $f'(x) = g'(y)$, to w $D$ istniałyby jednocześnie oba łuki $f'(b) \arc f'(x)$ (z $B_0$) oraz $g'(y) \arc g'(b) = f'(b)$ (z $B_1$), co przeczy asymetrii! Zatem $f'(x) \neq g'(y)$, wobec czego z wierzchołka $f'(a) = g'(a)$ wychodzą co najmniej dwa różne łuki ($\deg^+ \wlr 2$), czyli $D \notin \mathcal{D}_{\deg^+ \mlr 1}$.
-    \end{enumerate}
-\end{przyklad}
-
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-        v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
-        va/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.7pt, font=\scriptsize},
-        e/.style={-latex, thick},
-        er/.style={-latex, thick, red!75!black}]
-
-        % B0
-        \begin{scope}[xshift=0cm]
-            \node[va] (a0) at (0,0.2) {$a$};
-            \node[va] (b0) at (1.5,0.2) {$b$};
-            \node[v] (x0) at (0.75,1.35) {$x$};
-            \draw[e] (a0) -- (x0);
-            \draw[e] (b0) -- (x0);
-            \node[font=\footnotesize] at (0.75,-0.45) {$B_0$ ($\deg^+ \mlr 1$)};
-        \end{scope}
-
-        % B1
-        \begin{scope}[xshift=3.4cm]
-            \node[va] (a1) at (0,0.2) {$a$};
-            \node[va] (b1) at (1.5,0.2) {$b$};
-            \node[v] (y1) at (0.75,1.35) {$y$};
-            \draw[e] (a1) -- (y1);
-            \draw[e] (y1) -- (b1);
-            \node[font=\footnotesize] at (0.75,-0.45) {$B_1$ ($\deg^+ \mlr 1$)};
-        \end{scope}
-
-        \node[font=\large] at (6.05,0.8) {$\Longrightarrow$};
-
-        % D (załamanie deg^+ <= 1)
-        \begin{scope}[xshift=7.4cm]
-            \node[va] (ad) at (0.9,0.15) {$a$};
-            \node[va] (bd) at (2.8,0.15) {$b$};
-            \node[v] (xd) at (0.4,1.35) {$x$};
-            \node[v] (yd) at (2.1,1.35) {$y$};
-            \draw[er] (ad) -- (xd);
-            \draw[er] (ad) -- (yd);
-            \draw[e] (bd) to[bend right=15] (xd);
-            \draw[e] (yd) -- (bd);
-            \node[font=\footnotesize, red!75!black] at (1.7,-0.45) {$x \neq y \implies \deg^+(a) \wlr 2$};
-        \end{scope}
-    \end{tikzpicture}
-    \caption{Kontrprzykład dla (AP) w klasie $\mathcal{D}_{\deg^+ \mlr 1}$: w $B_0$ mamy $b \arc x$, a w $B_1$ mamy $y \arc b$, więc asymetria uniemożliwia utożsamienie $x$ i $y$; stąd z wierzchołka $a$ muszą wyjść dwa różne łuki.}
-    \label{fig:dig_brak_ap}
-\end{figure}
-
-Strukturę $U$ o wieku $\F = \Age(U)$ nazywamy:
-\begin{itemize}[leftmargin=2em]
-    \item \textbf{injektywną} (względem $\F$), gdy spełnia warunek rozszerzania:
-    \begin{equation*}
-        \text{\textbf{(E)}} \quad \forall\, A, B \in \F\; \Big(A \text{ poddigraf indukowany } B \implies \forall\, \emb{e}{A}{U}\; \exists\, \emb{f}{B}{U},\; f|_A = e\Big).
-    \end{equation*}
-    Nazwa \emph{injektywność} pochodzi z algebry i teorii kategorii (por. obiekty/moduły injektywne): oznacza ona dokładnie, że każde zanurzenie małej struktury $A$ w $U$ daje się „przedłużyć” na większą strukturę $B \supseteq A$, w której $A$ siedzi.
-    \item \textbf{uniwersalną} dla $\F$, gdy każda co najwyżej przeliczalna struktura $X$ o wieku $\Age(X) \subs \F$ zanurza się w $U$;
-    \item \textbf{jednorodną}, gdy każdy izomorfizm $h_0 \colon A_0 \to A_1$ między skończonymi poddigrafami indukowanymi $A_0, A_1 \subs U$ przedłuża się do automorfizmu $h \in \Aut(U)$ całej struktury $U$.
-\end{itemize}
-
-\begin{przyklad}[Przykłady i kontrprzykłady jednorodności]\label{przyk:dig_jednor}
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item \emph{Struktury jednorodne:} Przeliczalna antyklika $I_\omega = \ang{\N, \emptyset}$ jest jednorodna, bo każda bijekcja między skończonymi podzbiorami $\N$ przedłuża się do permutacji całego $\N$. Jednorodny jest też porządek wymierny $\ang{\Q, <}$ (traktowany jako digraf): każdy izomorfizm $a_1 < \dots < a_k \mapsto b_1 < \dots < b_k$ przedłuża się do przedziałami liniowego automorfizmu $\Q$.
-        \item \emph{Brak jednorodności w $G_\sqcup$ z Przykładu \ref{przyk:dig_wiek}(3):} W sumie rozłącznej $G_\sqcup = \bigsqcup_{n \in \N} D_n$ wierzchołek ze składnika $I_1$ (izolowany, bez sąsiadów) oraz wierzchołek ze składnika $\vec{C}_3$ (ma łuk wchodzący i wychodzący) tworzą izomorficzne poddigrafy jednoelementowe, lecz żaden automorfizm $G_\sqcup$ nie może zamienić wierzchołka izolowanego na wierzchołek mający sąsiadów.
-        \item \emph{Brak jednorodności w ścieżce $\vec{P}_\Z$:} W ścieżce $\vec{P}_\Z = \ang{\Z, \arc}$ ($k \arc k + 1$) grupa automorfizmów składa się wyłącznie z przesunięć $h_c(k) = k + c$ ($c \in \Z$). Poddigrafy indukowane $A_0 = \{0, 2\}$ i $A_1 = \{0, 3\}$ są oba antyklikami dwuwierzchołkowymi ($\approx I_2$), więc $h_0(0) = 0$, $h_0(2) = 3$ jest izomorfizmem $A_0 \to A_1$. Nie przedłuża się on jednak do żadnego automorfizmu $\vec{P}_\Z$, gdyż każde przesunięcie zachowuje odległość wzdłuż ścieżki ($|h_c(2) - h_c(0)| = 2 \neq 3$).
-    \end{enumerate}
-\end{przyklad}
-
-\begin{tw}[Twierdzenie Fraïsségo \cite{Fraisse,Kubis2024}]\label{tw:dig_fraisse}
-    Dla każdej klasy Fraïsségo $\F$ istnieje jedyna (z dokładnością do izomorfizmu) co najwyżej przeliczalna struktura injektywna $U = \FLim(\F)$ o wieku $\Age(U) = \F$, zwana \textbf{granicą Fraïsségo} klasy $\F$. Ponadto $U$ jest uniwersalna dla $\F$ oraz jednorodna.
 \end{tw}
 
-\begin{uwaga}[Jak działa metoda „tam i z powrotem” (ang. \emph{back-and-forth})?]\label{uw:back_and_forth}
-    Kluczem do dowodu jednoznaczności i jednorodności w Twierdzeniu \ref{tw:dig_fraisse} (do której odwołamy się także w Rozdziale 4) jest bardzo elegancka \textbf{metoda „tam i z powrotem”}. Załóżmy, że $U = \{u_0, u_1, u_2, \dots\}$ oraz $W = \{w_0, w_1, w_2, \dots\}$ są dwiema przeliczalnie nieskończonymi strukturami injektywnymi tego samego wieku $\F$ (dla struktur skończonych poniższa konstrukcja kończy się po skończenie wielu krokach). Budujemy rosnący ciąg izomorfizmów częściowych $h_0 \subs h_1 \subs h_2 \subs \dots$ między skończonymi podstrukturami $U$ i $W$, startując od $h_0 = \emptyset$ (lub od zadanego izomorfizmu skończonego $h_0 \colon A_0 \to A_1$, jeśli dowodzimy jednorodności dla $U = W$):
-    \begin{itemize}[leftmargin=2em]
-        \item \emph{Krok parzysty („tam”):} Wybieramy pierwszy element $u_k \in U$ nienależący jeszcze do dziedziny $D_n = \dom(h_n)$. Ponieważ $W$ jest injektywna (spełnia \textbf{(E)}), zanurzenie $h_n \colon D_n \hookrightarrow W$ przedłuża się na większą skończoną podstrukturę $D_n \cup \{u_k\}$, co daje $h_{n+1} \supseteq h_n$ z $u_k \in \dom(h_{n+1})$.
-        \item \emph{Krok nieparzysty („z powrotem”):} Wybieramy pierwszy element $w_m \in W$ nienależący jeszcze do obrazu $R_n = \mathrm{im}(h_n)$. Stosując injektywność struktury $U$ do odwrotności $h_n^{-1} \colon R_n \hookrightarrow U$, przedłużamy $h_n^{-1}$ na $R_n \cup \{w_m\}$ i odwracamy wynik, dostając $h_{n+1} \supseteq h_n$ z $w_m \in \mathrm{im}(h_{n+1})$.
-    \end{itemize}
-    Dzięki naprzemiennemu rozszerzaniu dziedziny i obrazu suma $h := \bigcup_{n \in \N} h_n$ jest określona na całym $U$, jest „na” całe $W$ i zachowuje relację w obie strony --- stanowi więc szukany izomorfizm $U \approx W$!
-\end{uwaga}
-
-% ======================================================================
-\section{Wprowadzenie do teorii kategorii, Lemat Rasiowej--Sikorskiego i ciągi generyczne}
-% ======================================================================
-
-W wykładach prof. Wiesława Kubisia z roku akademickiego 2023/2024 \cite{Kubis2023} konstrukcja granicy Fraïsségo została ujęta w języku \textbf{teorii kategorii} jako kogranica tzw. \emph{ciągu generycznego}, otrzymywanego z Lematu Rasiowej--Sikorskiego. Poniżej wprowadzamy powoli i od podstaw wszystkie potrzebne pojęcia kategoryjne, łącząc je bezpośrednio z klasą $\Dfin$.
-
-\subsection{Kategorie, podkategorie, kategoria odwrócona i funktory}
-
-\begin{defi}[Kategoria \cite{Kubis2023}]
-    \textbf{Kategorią} nazywamy strukturę $\K = \ang{V, A, \dom, \cod, \circ}$ (litery $V$ i $A$ nawiązują do grafów skierowanych: ang. \emph{vertices} i \emph{arrows}), gdzie:
-    \begin{enumerate}[label=\textbf{(K\arabic*)},start=0,leftmargin=2.8em]
-        \item $V = \Ob(\K)$ jest klasą \textbf{obiektów}, $A$ jest klasą \textbf{strzałek} (morfizmów), a $\dom, \cod \colon A \to V$ przypisują każdej strzałce dziedzinę i przeciwdziedzinę ($\fun{f}{u}{v}$ oznacza $\dom(f) = u$, $\cod(f) = v$; klasę strzałek z $u$ do $v$ oznaczamy przez $\K(u, v)$);
-        \item $\circ$ jest częściowym składaniem strzałek: $f \circ g$ jest określone $\iff \dom(f) = \cod(g)$, przy czym $\dom(f \circ g) = \dom(g)$ i $\cod(f \circ g) = \cod(f)$;
-        \item \emph{łączność}: $(f \circ g) \circ h = f \circ (g \circ h)$, o ile złożenia $f \circ g$ i $g \circ h$ są określone;
-        \item \emph{identyczności}: dla każdego obiektu $v \in \Ob(\K)$ istnieje strzałka $\fun{\id_v}{v}{v}$ spełniająca $f \circ \id_v = f$ oraz $\id_v \circ g = g$ dla wszystkich odpowiednich $f, g$ (jak w grupach i monoidach, jest ona wyznaczona jednoznacznie: jeśli $1_v$ też spełnia (K3), to $1_v = 1_v \circ \id_v = \id_v$).
-    \end{enumerate}
-\end{defi}
-
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-        pt/.style={circle, fill=black, inner sep=1.4pt},
-        ar/.style={-latex, thick},
-        ar2/.style={-latex, thick, blue!70!black},
-        ar3/.style={-latex, thick, green!50!black},
-        ar4/.style={-latex, thick, red!75!black}]
-
-        % Łączność (K2)
-        \begin{scope}[xshift=0cm]
-            \node[font=\footnotesize\bfseries] at (2.4,2.25) {(a) Łączność składania (K2)};
-            \node[pt, label=left:{\scriptsize $u$}] (u) at (0,0.9) {};
-            \node[pt, label=above:{\scriptsize $v$}] (v) at (1.5,1.65) {};
-            \node[pt, label=above:{\scriptsize $w$}] (w) at (3.3,1.65) {};
-            \node[pt, label=right:{\scriptsize $z$}] (z) at (4.6,0.5) {};
-
-            \draw[ar] (u) -- node[above left, font=\scriptsize] {$h$} (v);
-            \draw[ar] (v) -- node[above, font=\scriptsize] {$g$} (w);
-            \draw[ar] (w) -- node[above right, font=\scriptsize] {$f$} (z);
-            \draw[ar2] (u) -- node[above, font=\scriptsize] {$g \circ h$} (w);
-            \draw[ar3] (v) -- node[below left, font=\scriptsize] {$f \circ g$} (z);
-            \draw[ar4] (u) to[bend right=22] node[below, font=\scriptsize] {$(f \circ g) \circ h = f \circ (g \circ h)$} (z);
-        \end{scope}
-
-        % Identyczność (K3)
-        \begin{scope}[xshift=7.6cm]
-            \node[font=\footnotesize\bfseries] at (2.0,2.25) {(b) Identyczność $\id_v$ (K3)};
-            \node[pt, label=left:{\scriptsize $u$}] (u2) at (0,1.4) {};
-            \node[pt, label=above:{\scriptsize $v$}] (v2) at (2.0,0.85) {};
-            \node[pt, label=right:{\scriptsize $w$}] (w2) at (4.0,1.4) {};
-
-            \draw[ar] (u2) -- node[above, font=\scriptsize] {$g = \id_v \circ g$} (v2);
-            \draw[ar] (v2) -- node[above, font=\scriptsize] {$f = f \circ \id_v$} (w2);
-            \draw[ar3] (v2) to[out=-135, in=-45, looseness=11] node[below, font=\scriptsize] {$\id_v$} (v2);
-        \end{scope}
-    \end{tikzpicture}
-    \caption{Graficzna ilustracja aksjomatów kategorii (K2) oraz (K3) według wykładów \cite{Kubis2023}.}
-    \label{fig:dig_kat}
-\end{figure}
-
-Wprowadźmy kilka zwięzłych pojęć towarzyszących kategoriom \cite{Kubis2023}:
-\begin{itemize}[leftmargin=2em]
-    \item \textbf{Podkategorią} kategorii $\LL$ nazywamy kategorię $\K$ złożoną z podklasy obiektów i strzałek $\LL$ z tym samym składaniem i tymi samymi identycznościami. Nazywamy ją \textbf{pełną podkategorią}, gdy pomiędzy każdymi dwoma obiektami $u, v \in \Ob(\K)$ zachowujemy \emph{wszystkie} strzałki z $\LL$, tzn. $\K(u, v) = \LL(u, v)$.
-    \item Obiekt $a \in \Ob(\K)$ nazywamy \textbf{początkowym}, jeśli do każdego obiektu $x \in \Ob(\K)$ prowadzi \emph{dokładnie jedna} strzałka ($|\K(a, x)| = 1$), oraz \textbf{słabo początkowym}, jeśli istnieje \emph{co najmniej jedna} taka strzałka ($\K(a, x) \neq \emptyset$).
-    \item \textbf{Kategorią odwróconą} $\K^{\mathrm{op}}$ nazywamy kategorię o tych samych obiektach i strzałkach co $\K$, lecz o odwróconych kierunkach strzałek ($\dom_{\K^{\mathrm{op}}} = \cod_{\K}$, $\cod_{\K^{\mathrm{op}}} = \dom_{\K}$) i odwróconym składaniu ($f \circ_{\K^{\mathrm{op}}} g = g \circ_{\K} f$).
-\end{itemize}
-
-\begin{przyklad}[Trzy kluczowe przykłady kategorii \cite{Kubis2023}]\label{przyk:dig_kategorie}
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item \emph{Kategoria $\Dfin$ wewnątrz kategorii $\LL$:} Niech $\LL$ będzie kategorią wszystkich co najwyżej przeliczalnych digrafów ze wszystkimi zanurzeniami jako strzałkami. Wówczas $\Dfin$ (wszystkie skończone digrafy ze wszystkimi zanurzeniami) jest jej \textbf{pełną podkategorią}, a digraf pusty $\emptyset$ jest jej obiektem początkowym (a tym samym słabo początkowym), gdyż do każdego $X$ prowadzi dokładnie jedno zanurzenie puste $\emptyset \hookrightarrow X$.
-        \item \emph{Poset $\ang{X, \mlr}$ jako kategoria:} Każdy poset $\ang{X, \mlr}$ można traktować jako kategorię, przyjmując $\Ob(X) := X$ oraz uznając, że z $x$ do $y$ prowadzi dokładnie jedna strzałka (para $\ang{x, y}$), gdy $x \mlr y$, i zero strzałek, gdy $x \not\mlr y$. Zwrotność daje identyczności $\id_x = \ang{x, x}$, a przechodniość daje składanie $\ang{y, z} \circ \ang{x, y} := \ang{x, z}$. W szczególności kategorią jest zbiór liczb naturalnych $\ang{\N, \mlr}$!
-        \item \emph{Kategoria ścieżek $\mathcal{S}(G)$ w digrafie $G$:} W odróżnieniu od posetów sam digraf $G = \ang{V, \arc}$ nie jest kategorią (brak pętli i przechodniości). Można go jednak rozszerzyć do \textbf{kategorii ścieżek} $\mathcal{S}(G)$ (\cite{Kubis2023}, Wykład 3, Przykład 9): obiektami są wierzchołki $V$, strzałkami z $u$ do $v$ są wszystkie skończone ścieżki skierowane $u = v_0 \arc v_1 \arc \dots \arc v_k = v$ ($k \wlr 0$, przy czym ścieżka długości $0$ jest identycznością $\id_u$), a składaniem jest sklejanie ścieżek. Jeśli zdefiniujemy \textbf{digraf odwrócony} $G^{\mathrm{op}} := \ang{V, \leftarrow}$ (gdzie $u \leftarrow v \iff v \arc u$, czyli odwracamy kierunek wszystkich łuków), to jego kategoria ścieżek $\mathcal{S}(G^{\mathrm{op}})$ pokrywa się z kategorią odwróconą $\mathcal{S}(G)^{\mathrm{op}}$ (jest z nią izomorficzna jako kategoria, tzn. istnieje bijektywny funktor z odwrotnością pomiędzy nimi).
-    \end{enumerate}
-\end{przyklad}
-
-\begin{defi}[Funktor kowariantny, ciąg w kategorii i kogranica \cite{Kubis2023}]
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item \textbf{Funktorem kowariantnym} $\fun{F}{\CC}{\K}$ między kategoriami nazywamy przyporządkowanie obiektom $C \in \Ob(\CC)$ obiektów $F(C) \in \Ob(\K)$ i strzałkom $\fun{f}{C_1}{C_2}$ strzałek $\fun{F(f)}{F(C_1)}{F(C_2)}$ (zachowujące kierunek strzałek --- w odróżnieniu od funktora \emph{kontrawariantnego}, który kierunek strzałek odwraca), spełniające $F(\id_C) = \id_{F(C)}$ oraz $F(f \circ g) = F(f) \circ F(g)$.
-        \item Traktując poset liczb naturalnych $\ang{\N, \mlr}$ jako kategorię (Przykład \ref{przyk:dig_kategorie}(2)), nazywamy \textbf{ciągiem w kategorii $\K$} dowolny funktor $\fun{\vec{u}}{\ang{\N, \mlr}}{\K}$. Pisząc $U_n := \vec{u}(n)$ oraz $u_n^m := \vec{u}(n, m)$ dla $n \mlr m$, zauważamy, że cały ciąg jest jednoznacznie wyznaczony przez same obiekty $U_n$ i sąsiednie strzałki przejścia $u_n^{n+1} \colon U_n \to U_{n+1}$, ponieważ z aksjomatów funktora $u_n^n = \id_{U_n}$ oraz $u_n^m = u_{m-1}^m \circ \dots \circ u_{n+1}^{n+2} \circ u_n^{n+1}$ dla $n < m$:
-        \begin{equation*}
-            U_0 \xrightarrow{u_0^1} U_1 \xrightarrow{u_1^2} U_2 \xrightarrow{u_2^3} \dots
-        \end{equation*}
-        \item Niech $\K$ będzie podkategorią większej kategorii $\LL$ (w naszym przypadku $\K = \Dfin \subs \LL$, gdzie $\LL$ zawiera także digrafy przeliczalnie nieskończone!). Dla ciągu $\vec{u} \colon \N \to \K$ \textbf{kostożkiem} nad $\vec{u}$ w $\LL$ nazywamy parę $(Y, (f_n)_{n \in \N})$, gdzie $Y \in \Ob(\LL)$ i $\fun{f_n}{U_n}{Y}$ w $\LL$ spełniają warunek zgodności $f_m \circ u_n^m = f_n$ dla wszystkich $n \mlr m$. \textbf{Kogranicą} ciągu $\vec{u}$ w kategorii $\LL$ nazywamy kostożek $(\varinjlim \vec{u}, (\varphi_n)_{n \in \N})$ o własności uniwersalnej: dla każdego kostożka $(Y, (f_n)_{n \in \N})$ istnieje \emph{dokładnie jedna} strzałka $\fun{h}{\varinjlim \vec{u}}{Y}$ w $\LL$ spełniająca $h \circ \varphi_n = f_n$ dla każdego $n \in \N$ (Rysunek \ref{fig:dig_kogranica}).
-    \end{enumerate}
-\end{defi}
-
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-        obj/.style={font=\normalsize},
-        ar/.style={-latex, thick},
-        arb/.style={-latex, thick, blue!70!black},
-        aru/.style={-latex, thick, dashed, red!75!black}]
-
-        \node[obj] (U0) at (0,0) {$U_0$};
-        \node[obj] (U1) at (2.0,0) {$U_1$};
-        \node[obj] (U2) at (4.0,0) {$U_2$};
-        \node[obj] (dots) at (5.6,0) {$\cdots$};
-        \node[obj] (Un) at (7.2,0) {$U_n$};
-        \node[obj] (dots2) at (8.8,0) {$\cdots$};
-
-        \node[obj, blue!70!black] (L) at (4.4,1.6) {$\varinjlim \vec{u}$};
-        \node[obj] (Y) at (4.4,2.9) {$Y$};
-
-        \draw[ar] (U0) -- node[below, font=\scriptsize] {$u_0^1$} (U1);
-        \draw[ar] (U1) -- node[below, font=\scriptsize] {$u_1^2$} (U2);
-        \draw[ar] (U2) -- (dots);
-        \draw[ar] (dots) -- (Un);
-        \draw[ar] (Un) -- (dots2);
-
-        \draw[arb] (U0) -- node[above left, font=\scriptsize] {$\varphi_0$} (L);
-        \draw[arb] (U1) -- node[left, font=\scriptsize] {$\varphi_1$} (L);
-        \draw[arb] (U2) -- node[right, font=\scriptsize] {$\varphi_2$} (L);
-        \draw[arb] (Un) -- node[above right, font=\scriptsize] {$\varphi_n$} (L);
-
-        \draw[ar] (U0) to[bend left=25] node[left, font=\scriptsize] {$f_0$} (Y);
-        \draw[ar] (Un) to[bend right=25] node[right, font=\scriptsize] {$f_n$} (Y);
-        \draw[aru] (L) -- node[right, font=\scriptsize] {$\exists!\, h$} (Y);
-    \end{tikzpicture}
-    \caption{Uniwersalna własność kogranicy $\varinjlim \vec{u} \in \Ob(\LL)$ ciągu $\vec{u} \colon \N \to \K \subs \LL$: każdy zgodny układ zanurzeń $f_n \colon U_n \hookrightarrow Y$ skleja się jednoznacznie w jedno zanurzenie $h \colon \varinjlim \vec{u} \hookrightarrow Y$.}
-    \label{fig:dig_kogranica}
-\end{figure}
-
-\begin{fakt}[Kogranica w kategorii digrafów $\LL$ \cite{Kubis2023}]\label{fakt:dig_kogr}
-    Dla wstępującego łańcucha digrafów $U_0 \subs U_1 \subs U_2 \subs \dots$ z zanurzeniami kanonicznymi $u_n^m(x) = x$, jego kogranicą w $\LL$ jest suma mnogościowa $U := \bigcup_{n \in \N} U_n$ (z sumą relacji $\bigcup_{n \in \N} \arc_{U_n}$ oraz inkluzjami $\varphi_n \colon U_n \hookrightarrow U$).
-\end{fakt}
-
 \begin{dow}
-    Niech $(Y, (f_n)_{n \in \N})$ będzie dowolnym kostożkiem nad $\vec{u}$ w $\LL$. Ponieważ $u_n^m$ jest inkluzją, warunek zgodności $f_m \circ u_n^m = f_n$ oznacza po prostu, że $f_m|_{U_n} = f_n$ dla $n \mlr m$. Funkcje $f_n$ zgadzają się więc na wspólnych dziedzinach, zatem ich suma $h := \bigcup_{n \in \N} f_n \colon U \to Y$ jest poprawnie określoną funkcją (i zanurzeniem, bo każda para punktów $x, y \in U$ leży w pewnym wspólnym $U_N$, gdzie $h|_{U_N} = f_N$ jest zanurzeniem). Równość $h \circ \varphi_n = h|_{U_n} = f_n$ wymusza ponadto jednoznaczność $h$.
+    \emph{Ad (2):} Ewa może rozpocząć grę $\BM(\mathcal{F}, W)$ od $A_0 := F$. Gdy Adam gra swoją strategią wygrywającą, otrzymujemy zanurzenie $F = A_0 \subs A_{\infty} \approx W$, więc $F$ zanurza się w $W$.
+
+    \emph{Ad (1):} Niech $\Sigma_0, \Sigma_1$ będą strategiami wygrywającymi Adama odpowiednio w $\BM(\mathcal{F}, W_0)$ i $\BM(\mathcal{F}, W_1)$. Rozegrajmy je przeciwko sobie z przesunięciem o jeden krok: wybieramy dowolne $A_0 \in \mathcal{F}$ (dla $\Dfin$ np. $A_0 := \emptyset$) i definiujemy rekurencyjnie dla każdego $n \in \N$:
+    \begin{equation*}
+        A_{2n+1} := \Sigma_1(A_0, A_1, \dots, A_{2n}), \qquad A_{2n+2} := \Sigma_0(A_1, A_2, \dots, A_{2n+1}).
+    \end{equation*}
+    Ciąg $A_0 \subs A_1 \subs A_2 \subs \dots$ jest legalną partią dla $\Sigma_1$, więc $A_{\infty} := \bigcup_{k \wlr 0} A_k \approx W_1$. Ten sam ciąg bez wyrazu $A_0$, czyli $A_1 \subs A_2 \subs A_3 \subs \dots$, jest legalną partią dla $\Sigma_0$, więc $\bigcup_{k \wlr 1} A_k \approx W_0$. Ponieważ $A_0 \subs A_1$, obie sumy są identyczną strukturą $A_{\infty}$, skąd $W_0 \approx A_{\infty} \approx W_1$.
 \end{dow}
 
-\begin{uwaga}[Co gdy strzałki $u_n^m$ nie są inkluzjami?]
-    Jeżeli w ciągu $\vec{u} \colon \N \to \Dfin$ zanurzenia $u_n^{n+1} \colon U_n \hookrightarrow U_{n+1}$ nie są kanoniczne, to kogranicę konstruuje się przez sklejenie sumy rozłącznej $\bigsqcup_{n \in \N} U_n$ względem relacji równoważności utożsamiającej $x \in U_n$ z $u_n^m(x) \in U_m$ (równoważnie: rekurencyjnie zastępujemy każdy kolejny $U_{n+1}$ jego izomorficzną kopią $\widetilde{U}_{n+1} \supseteq \widetilde{U}_n$ tak, by strzałki stały się inkluzjami, a wtedy $\varinjlim \vec{u} \approx \bigcup_{n \in \N} \widetilde{U}_n$).
-\end{uwaga}
+Aby rozpoznawać struktury $\mathcal{F}$-generyczne w praktyce, wykład \cite{Kubis2026} wprowadza kluczowe pojęcie \textbf{własności przedłużania}:
 
-\subsection{Zbiory współkońcowe, Lemat Rasiowej--Sikorskiego i ciąg generyczny}
-
-Aby zbudować ciąg skończonych digrafów, którego kogranica będzie generycznym digrafem, formułujemy najpierw porządkową wersję Lematu Rasiowej--Sikorskiego z wykładów \cite{Kubis2023}.
-
-\begin{defi}[Zbiór współkońcowy]
-    Podzbiór $D$ posetu $\ang{P, \mlr}$ nazywamy \textbf{współkońcowym}, jeżeli dla każdego $p \in P$ istnieje $d \in D$ spełniające $p \mlr d$. (Przykładowo, w $\ang{\N, \mlr}$ współkońcowy jest zbiór liczb parzystych, a w zbiorze skończonych słów z porządkiem prefiksowym współkońcowy jest zbiór słów zawierających ustalone podsłowo).
+\begin{defi}[Własność przedłużania $(E)$ dla klasy $\mathcal{F}$ \cite{Kubis2026}]\label{def:E}
+    Niech $\mathcal{F}$ będzie jak w Definicji \ref{def:bm}. Mówimy, że struktura $W \in \sigma\mathcal{F}$ ma \textbf{własność przedłużania $(E)$ dla $\mathcal{F}$}, jeśli:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item dla każdego zanurzenia $F_1 \subs F_2$, gdzie $F_1, F_2 \in \mathcal{F}$, każde zanurzenie $e \colon F_1 \hookrightarrow W$ przedłuża się do zanurzenia $f \colon F_2 \hookrightarrow W$ (tzn. $f|_{F_1} = e$);
+        \item dla każdego $F \in \mathcal{F}$ istnieje zanurzenie $e \colon F \hookrightarrow W$.
+    \end{enumerate}
+    (Gdy $\emptyset \in \mathcal{F}$ --- jak w klasie $\Dfin$ --- warunek (2) wynika z (1) dla $F_1 = \emptyset$ i pustego zanurzenia $\emptyset \hookrightarrow W$.)
 \end{defi}
 
-\begin{lem}[Lemat Rasiowej--Sikorskiego \cite{Kubis2023}]\label{lem:dig_rs}
-    Niech $\ang{P, \mlr}$ będzie niepustym posetem, a $\{D_n\}_{n \in \N}$ przeliczalną rodziną zbiorów współkońcowych w $P$. Wówczas istnieje niemalejący ciąg $p_0 \mlr p_1 \mlr p_2 \mlr \dots$ elementów zbioru $P$ taki, że $p_n \in D_n$ dla każdego $n \in \N$.
+Własność przedłużania natychmiast dostarcza jawnej strategii wygrywającej dla Adama (ogólny Fakt 4 z wykładu \cite{Kubis2026}):
+
+\begin{tw}[Fakt 4 z wykładu \cite{Kubis2026}: strategia wygrywająca Adama z własności $(E)$]\label{tw:strategia}
+    Niech $\mathcal{F}$ będzie klasą struktur skończonych (zamkniętą na izomorfizmy) i załóżmy, że $W \in \sigma\mathcal{F}$ ma własność przedłużania $(E)$ dla $\mathcal{F}$. Wówczas $W$ jest $\mathcal{F}$-generyczna.
+\end{tw}
+
+\begin{dow}
+    Struktura $W \in \sigma\mathcal{F}$ jest przeliczalna (jako suma przeliczalnie wielu struktur skończonych), możemy więc zapisać jej elementy jako ciąg $W = \{w_0, w_1, w_2, \dots\}$ (dla skończonego $W$ ciąg może się powtarzać). W grze $\BM(\mathcal{F}, W)$ Adam utrzymuje równolegle do partii $A_0 \subs A_1 \subs \dots$ rosnący ciąg zanurzeń $e_k \colon A_k \hookrightarrow W$ ($e_{k+1}|_{A_k} = e_k$):
+    \begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+        \item W rundzie $n \in \N$ po ruchu Ewy $A_{2n} \in \mathcal{F}$ Adam uzyskuje zanurzenie $e_{2n} \colon A_{2n} \hookrightarrow W$: dla $n = 0$ wybiera dowolne zanurzenie $e_0 \colon A_0 \hookrightarrow W$ z części (2) definicji $(E)$, a dla $n \wlr 1$ przedłuża $e_{2n-1} \colon A_{2n-1} \hookrightarrow W$ do $e_{2n} \colon A_{2n} \hookrightarrow W$ z części (1) definicji $(E)$.
+        \item Następnie Adam pokrywa element $w_n \in W$: jeśli $w_n \in e_{2n}[A_{2n}]$, to kładzie $A_{2n+1} := A_{2n}$ oraz $e_{2n+1} := e_{2n}$; w przeciwnym razie wybiera nowy element $v_n \notin A_{2n}$, tworzy strukturę $A_{2n+1} \in \mathcal{F}$ na zbiorze $A_{2n} \cup \{v_n\}$ tak, aby rozszerzenie $e_{2n+1} := e_{2n} \cup \{\ang{v_n, w_n}\} \colon A_{2n+1} \hookrightarrow W$ było zanurzeniem (dla digrafów kopiuje łuki z $W$: dla $a \in A_{2n}$ kładzie $a \arc_{A_{2n+1}} v_n \iff e_{2n}(a) \arc_W w_n$ oraz $v_n \arc_{A_{2n+1}} a \iff w_n \arc_W e_{2n}(a)$).
+    \end{itemize}
+    (Wybierając w każdym kroku $e_{2n}$ i $v_n$ w ustalony deterministyczny sposób na podstawie historii $(A_0, \dots, A_{2n})$, dostajemy formalną strategię $\Sigma$ z Definicji \ref{def:bm}.) W granicy suma $e_{\infty} := \bigcup_{k=0}^{\infty} e_k \colon A_{\infty} \to W$ jest zanurzeniem i surjekcją (bo $w_n \in e_{2n+1}[A_{2n+1}] \subs e_{\infty}[A_{\infty}]$ dla każdego $n \in \N$). Zatem $A_{\infty} \approx W$, więc Adam zawsze wygrywa!
+\end{dow}
+
+Dla digrafów własność przedłużania $(E)$ ma prosty, czysto kombinatoryczny odpowiednik --- skierowaną wersję warunku $(R)$ z definicji grafu losowego:
+
+\begin{defi}[Warunek rozszerzania $(R_{\mathrm{dig}})$]\label{def:rdig}
+    Digraf $G = \ang{V, \arc}$ spełnia \textbf{warunek rozszerzania $(R_{\mathrm{dig}})$}, jeśli dla każdych trzech parami rozłącznych skończonych podzbiorów $A, B, C \subs V$ (dowolny może być pusty, a łuki wewnątrz i między $A, B, C$ są zupełnie dowolne) istnieje wierzchołek $p \in V \setminus (A \cup B \cup C)$ spełniający $A \arc p \arc B$ oraz $p \incomp C$, tzn. $(\forall\, a \in A:\; a \arc p)$, $(\forall\, b \in B:\; p \arc b)$ oraz $(\forall\, c \in C:\; p \incomp c)$ (Rysunek \ref{fig:rdig}).
+\end{defi}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=0.84, transform shape]
+        \draw[rounded corners=7pt, fill=green!8, draw=green!50!black, thick] (-3.5, 0.5) rectangle (-1.45, 1.45);
+        \node[font=\footnotesize, green!45!black] at (-2.47, 0.97) {$A$ ($a \arc p$)};
+
+        \node[circle, draw=red!75!black, fill=red!12, thick, inner sep=2.6pt, font=\footnotesize\bfseries] (P) at (0, 0.97) {$p$};
+
+        \draw[rounded corners=7pt, fill=blue!8, draw=blue!70!black, thick] (1.45, 0.5) rectangle (3.5, 1.45);
+        \node[font=\footnotesize, blue!70!black] at (2.47, 0.97) {$B$ ($p \arc b$)};
+
+        \draw[rounded corners=7pt, fill=orange!10, draw=orange!80!black, thick] (-1.35, -0.7) rectangle (1.35, -0.05);
+        \node[font=\footnotesize, orange!75!black] at (0, -0.37) {$C$ ($p \incomp c$)};
+
+        \draw[-latex, thick, green!50!black] (-1.45, 1.18) -- (P);
+        \draw[-latex, thick, green!50!black] (-1.45, 0.78) -- (P);
+        \draw[-latex, thick, blue!70!black] (P) -- (1.45, 1.18);
+        \draw[-latex, thick, blue!70!black] (P) -- (1.45, 0.78);
+        \draw[dashed, thick, orange!80!black] (P) -- node[right, font=\scriptsize] {$\incomp$} (0, -0.05);
+    \end{tikzpicture}
+    \vspace{-4pt}
+    \caption{Warunek $(R_{\mathrm{dig}})$: dla dowolnych rozłącznych skończonych $A, B, C \subs V$ (niezależnie od łuków między nimi!) istnieje wierzchołek $p \notin A \cup B \cup C$ taki, że $A \arc p \arc B$ oraz $p \incomp C$.}
+    \label{fig:rdig}
+\end{figure}
+
+Każdy digraf spełniający $(R_{\mathrm{dig}})$ jest nieskończony (dla skończonego $C \subs V$ i $A = B = \emptyset$ daje nowy punkt $p \notin C$; por. Fakt 6 z wykładu o grafie losowym \cite{Kubis2026}).
+
+\begin{lem}[Równoważność $(R_{\mathrm{dig}})$ i $(E)$ dla $\Dfin$]\label{lem:rdig_e}
+    Digraf $G = \ang{V, \arc}$ spełnia $(R_{\mathrm{dig}})$ wtedy i tylko wtedy, gdy ma własność przedłużania $(E)$ dla klasy $\Dfin$. W szczególności każdy przeliczalny digraf spełniający $(R_{\mathrm{dig}})$ jest $\Dfin$-generyczny, a wszystkie takie przeliczalne digrafy są parami izomorficzne.
 \end{lem}
 
 \begin{dow}
-    Ciąg budujemy rekurencyjnie (korzystając z przeliczalnego aksjomatu wyboru zależnego). Ponieważ $P \neq \emptyset$, wybieramy dowolny $q \in P$; ze współkońcowości $D_0$ istnieje $p_0 \in D_0$ takie, że $q \mlr p_0$. Mając już $p_0 \mlr \dots \mlr p_{n-1}$ z $p_i \in D_i$ ($i < n$), ze współkońcowości $D_n$ dobieramy $p_n \in D_n$ spełniające $p_{n-1} \mlr p_n$.
-\end{dow}
+    Drugie zdanie wynika natychmiast z Twierdzeń \ref{tw:strategia} i \ref{tw:jedynosc}. Dla równoważności:
 
-\begin{defi}[Podkategoria dominująca, ciąg generyczny \cite{Kubis2023}]
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item Podkategorię $\CC \subs \K$ nazywamy \textbf{dominującą} w $\K$, jeśli: (D1) z każdego obiektu $X \in \Ob(\K)$ istnieje strzałka do pewnego $C \in \Ob(\CC)$, oraz (D2) dla każdej strzałki $f \colon C \to Y$ (gdzie $C \in \Ob(\CC)$, $Y \in \Ob(\K)$) istnieje strzałka $g \colon Y \to C'$ do pewnego $C' \in \Ob(\CC)$ taka, że $g \circ f \in \CC$. Kategorię $\K$ określamy jako \textbf{przeliczalnie dominowaną}, jeśli posiada przeliczalną podkategorię dominującą (dla $\K = \Dfin$ wystarczy wziąć pełną podkategorię $\CC$ skończonych digrafów o wierzchołkach w skończonych podzbiorach $\N$ --- obiektów i zanurzeń jest w niej przeliczalnie wiele!).
-        \item Ciąg $\fun{\vec{u}}{\ang{\N, \mlr}}{\K}$ nazywamy \textbf{ciągiem generycznym} w $\K$, jeśli spełnia:
-        \begin{itemize}[leftmargin=2.4em]
-            \item[\textbf{(U)}] \emph{uniwersalność:} dla każdego $X \in \Ob(\K)$ istnieje $n \in \N$ takie, że $\K(X, U_n) \neq \emptyset$;
-            \item[\textbf{(A)}] \emph{własność absorpcji:} dla każdego $n \in \N$, każdego $Y \in \Ob(\K)$ i każdej strzałki $\fun{f}{U_n}{Y}$ w $\K$ istnieją $m \wlr n$ oraz $\fun{g}{Y}{U_m}$ takie, że $g \circ f = u_n^m$ (Rysunek \ref{fig:dig_ciag_gen}).
-        \end{itemize}
-    \end{enumerate}
-\end{defi}
+    $(\Leftarrow)$ Niech $A, B, C \subs V$ będą skończone i parami rozłączne. Niech $F_1 \in \Dfin$ będzie poddigrafem indukowanym na $A \cup B \cup C$, a $F_2 := F_1 \cup \{v\} \in \Dfin$ (dla nowego $v \notin F_1$) powstaje przez dodanie łuków $a \arc v$ ($a \in A$) i $v \arc b$ ($b \in B$). Wtedy $F_1 \subs F_2$ jest zanurzeniem; część (1) własności $(E)$ zastosowana do $\id_{F_1} \colon F_1 \hookrightarrow G$ daje przedłużenie $f \colon F_2 \hookrightarrow G$, dla którego $p := f(v)$ spełnia $p \notin A \cup B \cup C$, $A \arc p \arc B$ i $p \incomp C$.
 
-W konkretnym przypadku digrafów ($\K = \Dfin$) własność absorpcji \textbf{(A)} ma niezwykle przejrzysty sens: jeżeli na $n$-tym etapie budowy mamy skończony digraf $U_n$ i wymyślimy \emph{jakiekolwiek} jego skończone rozszerzenie $f \colon U_n \hookrightarrow Y$, to na pewnym późniejszym etapie $m \wlr n$ to rozszerzenie $Y$ zostanie „wchłonięte” w $U_m$ (pojawi się jego wierna kopia $g[Y] \subs U_m$ rozpięta dokładnie nad obrazem $U_n$ w $U_m$).
-
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-        obj/.style={font=\normalsize},
-        ar/.style={-latex, thick},
-        arr/.style={-latex, thick, red!75!black},
-        arg/.style={-latex, thick, dashed, green!50!black}]
-
-        \node[obj] (U0) at (0,1.35) {$U_0$};
-        \node[obj] (U1) at (1.8,1.35) {$U_1$};
-        \node[obj] (d1) at (3.2,1.35) {$\cdots$};
-        \node[obj] (Un) at (4.6,1.35) {$U_n$};
-        \node[obj] (Um) at (8.4,1.35) {$U_m$};
-        \node[obj] (d2) at (10.1,1.35) {$\cdots$};
-
-        \node[obj, green!45!black] (X) at (1.5,0) {$X$};
-        \node[obj, red!75!black] (Y) at (6.5,0) {$Y$};
-
-        \draw[ar] (U0) -- node[above, font=\scriptsize] {$u_0^1$} (U1);
-        \draw[ar] (U1) -- (d1);
-        \draw[ar] (d1) -- (Un);
-        \draw[ar] (Un) -- node[above, font=\scriptsize] {$u_n^m$} (Um);
-        \draw[ar] (Um) -- (d2);
-
-        \draw[arg] (X) -- node[above left, font=\scriptsize] {(U)} (Un);
-        \draw[arr] (Un) -- node[below left, font=\scriptsize] {$f$} (Y);
-        \draw[arg] (Y) -- node[below right, font=\scriptsize] {$g$ \ (A): $g \circ f = u_n^m$} (Um);
-    \end{tikzpicture}
-    \caption{Ciąg generyczny $\vec{u} \colon \N \to \K$: uniwersalność (U) i własność absorpcji (A).}
-    \label{fig:dig_ciag_gen}
-\end{figure}
-
-\begin{tw}[Konstrukcja kategoryjna granicy Fraïsségo \cite{Kubis2023}]\label{tw:dig_ciag_gen}
-    Niech $\K$ będzie kategorią skierowaną, z własnością amalgamacji (AP) oraz przeliczalnie dominowaną (w szczególności: $\K = \Dfin \subs \LL$). Wówczas istnieje ciąg generyczny $\vec{u} \colon \N \to \K$, a jego kogranica $U = \varinjlim \vec{u} \in \Ob(\LL)$ jest injektywna (a więc w przypadku klas Fraïsségo pokrywa się z jedyną granicą Fraïsségo $\FLim(\K)$).
-\end{tw}
-
-\begin{proof}[\textbf{Dowód (szkic konstrukcji przez Lemat Rasiowej--Sikorskiego \cite{Kubis2023})}]
-    Niech $\CC \subs \K$ będzie przeliczalną podkategorią dominującą, która sama jest skierowana i ma własność amalgamacji (dla $\K = \Dfin$ wystarczy wziąć wszystkie skończone digrafy na skończonych podzbiorach $\N$). Rozważamy poset $\ang{P_{\CC}, \mlr}$, którego elementami są \emph{skończone ciągi} w $\CC$, tzn. funktory $\vec{x} \colon \{0, 1, \dots, k - 1\} \to \CC$ ($k \wlr 1$), uporządkowane przez przedłużanie: $\vec{x} \mlr \vec{y}$, gdy ciąg $\vec{y}$ jest dłuższy lub równy $\vec{x}$ i pokrywa się z $\vec{x}$ na początkowych wyrazach. W posecie $P_{\CC}$ definiujemy dwie przeliczalne rodziny podzbiorów:
+    $(\Rightarrow)$ Ponieważ $\emptyset \in \Dfin$, wystarczy pokazać część (1) Definicji \ref{def:E}. Ustalmy $F_1 \subs F_2$ w $\Dfin$ oraz zanurzenie $e \colon F_1 \hookrightarrow G$. Stosujemy indukcję po $k = |V_{F_2} \setminus V_{F_1}|$. Dla $k = 0$ kładziemy $f := e$. Dla $k \wlr 1$ wybieramy $v \in V_{F_2} \setminus V_{F_1}$ i oznaczamy $F' := F_2 \setminus \{v\}$. Z założenia indukcyjnego $e$ przedłuża się do zanurzenia $f' \colon F' \hookrightarrow G$. Rozbijamy zbiór $f'[F'] \subs V$ na trzy podzbiory:
     \begin{align*}
-        \mathcal{E}_C &:= \{\vec{x} \in P_{\CC} : \exists\, i < |\vec{x}|,\; \CC(C, X_i) \neq \emptyset\} \qquad (C \in \Ob(\CC)), \\
-        \mathcal{D}_{n, f} &:= \bigl\{\vec{x} \in P_{\CC} : n < |\vec{x}| \text{ oraz } (X_n = C \implies \exists\, m \in [n, |\vec{x}|)\; \exists\, \fun{g}{C'}{X_m},\; g \circ f = x_n^m)\bigr\}
+        A &:= \{f'(x) : x \in F',\; x \arc_{F_2} v\}, &
+        B &:= \{f'(x) : x \in F',\; v \arc_{F_2} x\}, &
+        C &:= \{f'(x) : x \in F',\; x \incomp_{F_2} v\}.
     \end{align*}
-    dla każdego $n \in \N$ i każdej strzałki $f \colon C \to C'$ w $\CC$ (gdzie $|\vec{x}| = k$ oznacza długość skończonego ciągu $\vec{x}$).
-    \begin{itemize}[leftmargin=2em]
-        \item Każdy zbiór $\mathcal{E}_C$ jest \textbf{współkońcowy} w $P_{\CC}$ dzięki \textbf{skierowaniu (D)}: mając skończony ciąg kończący się na $X_{k-1}$, znajdujemy wspólne rozszerzenie $X_k$ dla $X_{k-1}$ oraz $C$ i dopisujemy je na końcu ciągu.
-        \item Każdy zbiór $\mathcal{D}_{n, f}$ jest \textbf{współkońcowy} w $P_{\CC}$ dzięki \textbf{amalgamacji (AP)}: jeśli dany skończony ciąg $\vec{x}$ ma długość $k \mlr n$, najpierw przedłużamy go identycznościami na ostatnim obiekcie do długości $m > n$; jeśli teraz $X_n \neq C$, to przedłużony ciąg już należy do $\mathcal{D}_{n, f}$. Jeśli zaś $X_n = C$, amalgamujemy dwie strzałki wychodzące z $X_n$: $x_n^{m-1} \colon X_n \to X_{m-1}$ oraz $f \colon X_n \to C'$, otrzymując obiekt $X_m$ i strzałki $x_{m-1}^m \colon X_{m-1} \to X_m$ oraz $g \colon C' \to X_m$ z $g \circ f = x_{m-1}^m \circ x_n^{m-1} = x_n^m$; dopisując $X_m$ na końcu ciągu, trafiamy do $\mathcal{D}_{n, f}$.
-    \end{itemize}
-    Ponieważ rodzina $\{\mathcal{E}_C\} \cup \{\mathcal{D}_{n, f}\}$ jest przeliczalna, \textbf{Lemat Rasiowej--Sikorskiego} (Lemat \ref{lem:dig_rs}) daje niemalejący ciąg skończonych ciągów $\vec{x}_0 \mlr \vec{x}_1 \mlr \dots$ przecinający wszystkie te zbiory. Ich suma $\vec{u} := \bigcup_{r \in \N} \vec{x}_r \colon \N \to \CC$ spełnia warunki \textbf{(U)} i \textbf{(A)} dla obiektów i strzałek w $\CC$. Ponieważ $\CC$ jest podkategorią dominującą w $\K$, warunki (D1) i (D2) automatycznie przenoszą uniwersalność \textbf{(U)} oraz absorpcję \textbf{(A)} z $\CC$ na całą kategorię $\K$, więc $\vec{u}$ jest ciągiem generycznym w $\K$! Jak pokazuje Wykład 12 w \cite{Kubis2023}, własność absorpcji \textbf{(A)} przenosi się bezpośrednio na injektywność \textbf{(E)} kogranicy $U = \varinjlim \vec{u}$.
-\end{proof}
-
-% ======================================================================
-\section{Klasa $\Dfin$ skończonych digrafów i swobodna silna amalgamacja}
-% ======================================================================
-
-Przejdźmy teraz do weryfikacji, że klasa $\Dfin$ wszystkich skończonych digrafów (wraz z digrafem pustym $\emptyset$) jest klasą Fraïsségo. W tym punkcie ujawnia się pierwsza wielka różnica w złożoności w stosunku do posetów: brak wymogu przechodniości sprawia, że w $\Dfin$ działa najprostsza możliwa \textbf{swobodna silna amalgamacja}.
-
-\begin{tw}[Klasa Fraïsségo $\Dfin$ i swobodna silna amalgamacja]\label{tw:dig_sap}
-    Klasa $\Dfin$ jest klasą Fraïsségo. Co więcej, posiada \textbf{swobodną silną własność amalgamacji}: dla dowolnych zanurzeń kanonicznych $A \subs B_0$ oraz $A \subs B_1$ w $\Dfin$ spełniających $B_0 \cap B_1 = A$, digraf $D = \ang{B_0 \cup B_1, \arc_D}$ o zbiorze łuków
-    \begin{equation*}
-        \arc_D \; :=\; \arc_{B_0} \cup \arc_{B_1}
-    \end{equation*}
-    (czyli bez żadnych łuków między $B_0 \setminus A$ a $B_1 \setminus A$) należy do $\Dfin$ i rozszerza kanonicznie $B_0$ oraz $B_1$.
-\end{tw}
-
-\begin{dow}
-    Sprawdzamy kolejno wszystkie cztery aksjomaty klasy Fraïsségo:
-    \begin{itemize}[leftmargin=2em]
-        \item \textbf{(H)} Każdy poddigraf indukowany digrafu bez pętli i łuków dwukierunkowych nadal nie ma pętli ani łuków dwukierunkowych, więc należy do $\Dfin$.
-        \item \textbf{(C)} Na zbiorze $n$-elementowym istnieje co najwyżej $3^{\binom{n}{2}}$ digrafów, więc typów izomorficznych w $\Dfin$ jest przeliczalnie wiele.
-        \item \textbf{(D)} Dla dowolnych $A_1, A_2 \in \Dfin$ wspólnym rozszerzeniem jest wprost ich suma rozłączna $A_1 \sqcup A_2$ (bez łuków między $A_1$ i $A_2$). Równoważnie, (D) wynika automatycznie z (AP) i obiektu słabo początkowego $\emptyset \in \Dfin$ (Fakt 7 w \cite{Kubis2024}): stosując (AP) do $A = \emptyset$ i pustych zanurzeń $\emptyset \hookrightarrow A_1$, $\emptyset \hookrightarrow A_2$, natychmiast dostajemy obiekt $D$ z zanurzeniami $A_1 \hookrightarrow D$ i $A_2 \hookrightarrow D$.
-        \item \textbf{(AP)} Wyjaśnijmy najpierw (Fakt 6 w \cite{Kubis2024}), dlaczego dla dowolnych zanurzeń $\emb{f}{A}{B_0}$ i $\emb{g}{A}{B_1}$ wystarczy rozważyć przypadek kanoniczny $A \subs B_0$, $A \subs B_1$ z $B_0 \cap B_1 = A$: zawsze możemy zastąpić $B_0$ jego izomorficzną kopią $\widetilde{B}_0$ (podmieniając obrazy $f(a)$ z powrotem na $a \in A$, a punkty spoza $f[A]$ przenumerowując na nowe etykiety) oraz analogicznie zastąpić $B_1$ kopią $\widetilde{B}_1$ tak, aby $\widetilde{B}_0 \cap \widetilde{B}_1 = A$, po czym złożenie izomorfizmów z inkluzjami w amalgamat daje szukane $f'$ i $g'$.
-
-        Przyjmijmy zatem $B_0 \cap B_1 = A$ (skąd $\arc_{B_0}|_A = \arc_{B_1}|_A = \arc_A$) i na zbiorze $D := B_0 \cup B_1$ połóżmy $\arc_D := \arc_{B_0} \cup \arc_{B_1}$. Sprawdzamy:
-        \begin{enumerate}[label=(\arabic*),leftmargin=2em]
-            \item \emph{Przeciwzwrotność:} Jeśli $u \arc_D u$, to $u \arc_{B_0} u$ lub $u \arc_{B_1} u$, co jest niemożliwe.
-            \item \emph{Asymetria:} Przypuśćmy, że $u \arc_D v$ oraz $v \arc_D u$. Ponieważ w $\arc_D$ nie ma łuków łączących $B_0 \setminus A$ z $B_1 \setminus A$, oba wierzchołki $u, v$ muszą leżeć jednocześnie w $B_0$ albo jednocześnie w $B_1$. Jeśli $u, v \in B_0$, to zarówno $u \arc_D v$, jak i $v \arc_D u$ muszą pochodzić z $\arc_{B_0}$ (gdyż na $B_0 \cap B_1 = A$ relacje $\arc_{B_0}$ i $\arc_{B_1}$ są identyczne), co przeczy asymetrii w $B_0$. Analogicznie dla $u, v \in B_1$.
-            \item \emph{Zachowanie poddigrafów:} Dla $u, v \in B_0$ mamy $u \arc_D v \iff u \arc_{B_0} v$ (bo para z $B_0 \times B_0$ może należeć do $\arc_{B_1}$ tylko wtedy, gdy $u, v \in A$, gdzie $\arc_{B_1}|_A = \arc_{B_0}|_A$). Podobnie $\arc_D|_{B_1} = \arc_{B_1}$.
-        \end{enumerate}
-    \end{itemize}
-    Zatem $D = \ang{B_0 \cup B_1, \arc_D} \in \Dfin$ jest swobodnym silnym amalgamatem $B_0$ i $B_1$ nad $A$.
+    Ponieważ w $F_2$ dla każdego $x \in F'$ zachodzi dokładnie jedna z trzech relacji z $v$, a $f'$ jest różnowartościowe, zbiory $A, B, C$ są parami rozłączne i $A \cup B \cup C = f'[F']$. Z $(R_{\mathrm{dig}})$ istnieje $p \in V \setminus f'[F']$ spełniające $A \arc p \arc B$ i $p \incomp C$. Kładąc $f|_{V_{F'}} := f'$ oraz $f(v) := p$, dostajemy różnowartościowe zanurzenie $f \colon F_2 \hookrightarrow G$ przedłużające $e$.
 \end{dow}
 
-\begin{przyklad}[Swobodna amalgamacja w $\Dfin$ a brak wymuszonych łuków]\label{przyk:dig_sap}
-    Niech $A = \{a_1 \arc a_2\}$. Rozważmy dwa rozszerzenia czterowierzchołkowe: $B_0 = \{x, a_1, a_2, z\}$ z łukami $x \arc a_1$, $a_1 \arc a_2$, $a_2 \arc z$ (ścieżka długości $3$) oraz $B_1 = \{w, a_1, a_2, y\}$ z łukami $a_1 \arc a_2$, $a_2 \arc y$, $y \arc a_1$ (3-cykl!) oraz $w \arc a_1$ (Rysunek \ref{fig:dig_sap}). W swobodnym amalgamacie $D = B_0 \cup B_1$ po prostu nakładamy oba rysunki na wspólnym łuku $a_1 \arc a_2$ i \textbf{nie dodajemy żadnego łuku} między $\{x, z\}$ a $\{w, y\}$! Mimo obecności skierowanych dróg $x \arc a_1 \arc a_2 \arc y$ oraz $w \arc a_1 \arc a_2 \arc z$, w digrafie $D$ wierzchołki $x$ i $y$ oraz $w$ i $z$ pozostają niepołączone ($x \incomp y$, $w \incomp z$). W klasie posetów taka konstrukcja byłaby niemożliwa (przechodniość wymuszałaby nowe relacje, a 3-cykl $a_1 \arc a_2 \arc y \arc a_1$ w ogóle nie mógłby istnieć!).
-\end{przyklad}
-
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-        v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
-        va/.style={circle, draw=blue!70!black, fill=blue!15, inner sep=1.7pt, font=\scriptsize},
-        e/.style={-latex, thick},
-        ea/.style={-latex, thick, blue!70!black}]
-
-        % B0
-        \begin{scope}[xshift=0cm]
-            \node[v] (x0) at (0,0) {$x$};
-            \node[va] (a10) at (0,0.95) {$a_1$};
-            \node[va] (a20) at (1.3,0.95) {$a_2$};
-            \node[v] (z0) at (1.3,1.9) {$z$};
-            \draw[e] (x0) -- (a10);
-            \draw[ea] (a10) -- (a20);
-            \draw[e] (a20) -- (z0);
-            \node[font=\footnotesize] at (0.65,-0.55) {$B_0$};
-        \end{scope}
-
-        % B1
-        \begin{scope}[xshift=3.4cm]
-            \node[v] (w1) at (0,0) {$w$};
-            \node[va] (a11) at (0,0.95) {$a_1$};
-            \node[va] (a21) at (1.3,0.95) {$a_2$};
-            \node[v] (y1) at (0.65,1.9) {$y$};
-            \draw[e] (w1) -- (a11);
-            \draw[ea] (a11) -- (a21);
-            \draw[e] (a21) -- (y1);
-            \draw[e] (y1) -- (a11);
-            \node[font=\footnotesize] at (0.65,-0.55) {$B_1$ (zawiera 3-cykl)};
-        \end{scope}
-
-        \node[font=\large] at (6.0,0.95) {$\Longrightarrow$};
-
-        % D
-        \begin{scope}[xshift=7.8cm]
-            \node[v] (xd) at (0.1,0) {$x$};
-            \node[v] (wd) at (1.4,0) {$w$};
-            \node[va] (a1d) at (0.75,0.95) {$a_1$};
-            \node[va] (a2d) at (2.45,0.95) {$a_2$};
-            \node[v] (yd) at (1.6,1.95) {$y$};
-            \node[v] (zd) at (3.1,1.95) {$z$};
-
-            \draw[e] (xd) -- (a1d);
-            \draw[e] (wd) -- (a1d);
-            \draw[ea] (a1d) -- (a2d);
-            \draw[e] (a2d) -- (yd);
-            \draw[e] (yd) -- (a1d);
-            \draw[e] (a2d) -- (zd);
-            \node[font=\footnotesize] at (1.6,-0.55) {Swobodny amalgamat $D = B_0 \cup B_1$ (brak nowych łuków!)};
-        \end{scope}
-    \end{tikzpicture}
-    \caption{Ilustracja Przykładu \ref{przyk:dig_sap}: swobodna silna amalgamacja w $\Dfin$ nad wspólnym łukiem $A = \{a_1 \arc a_2\}$ nie wymaga dopisywania żadnych dodatkowych krawędzi.}
-    \label{fig:dig_sap}
-\end{figure}
-
-\begin{defi}[Generyczny graf skierowany]
-    \textbf{Generycznym grafem skierowanym} (nazywanym też \textbf{skierowanym grafem Rado} --- przez analogię do słynnego nieskierowanego \emph{grafu Rado}, będącego granicą Fraïsségo wszystkich skończonych grafów prostych nieskierowanych \cite{Kubis2024}) nazywamy jedyną z dokładnością do izomorfizmu granicę Fraïsségo klasy $\Dfin$:
-    \begin{equation*}
-        \ang{\DD, \arc} := \FLim(\Dfin).
-    \end{equation*}
-    W ujęciu kategoryjnym (Twierdzenie \ref{tw:dig_ciag_gen} i Fakt \ref{fakt:dig_kogr}) jest to kogranica $\varinjlim \vec{u}$ dowolnego ciągu generycznego w kategorii $\Dfin$ (dla ciągu zanurzeń kanonicznych: suma $\bigcup_{n \in \N} U_n$).
-\end{defi}
-
 % ======================================================================
-\section{Warunek rozszerzania $(E_1^{\mathrm{dig}})$ oraz dwa jawne modele $\ang{\DD, \arc}$}
+\section{Istnienie generycznego grafu skierowanego: dwie konstrukcje}
 % ======================================================================
 
-\subsection{Jednopunktowy warunek rozszerzania $(E_1^{\mathrm{dig}})$}
+Na wykładzie o grafie losowym \cite{Kubis2026} istnienie przeliczalnego grafu spełniającego warunek $(R)$ udowodniono na dwa sposoby: przez jawny \emph{binarny model Rado} (Twierdzenie 1: na $\N$ dla $k < n$ łączymy $k$ z $n$, gdy $k$-ty bit liczby $n$ wynosi $1$) oraz przez \emph{proces losowy Erdősa--Rényiego} (Twierdzenie 2: każdą krawędź losujemy niezależnie z prawdopodobieństwem $\frac{1}{2}$). Ponieważ w digrafach para $m < n$ ma \textbf{trzy} możliwe stany ($m \arc n$, $n \arc m$, $m \incomp n$), naturalnie uogólniamy obie konstrukcje z dwójki na trójkę!
 
-Brak przechodniości powoduje, że jednopunktowy warunek rozszerzania dla generycznego digrafu jest niezwykle prosty: żądane połączenia nowego wierzchołka $p$ ze skończonym zbiorem wierzchołków mogą być zadane \emph{całkowicie dowolnie}, bez żadnych ograniczeń zgodności (inaczej niż w posetach, gdzie przechodniość wymusza m.in., by każdy element mniejszy od $p$ był też mniejszy od każdego elementu większego od $p$).
-
-\begin{defi}[Warunek rozszerzania $(E_1^{\mathrm{dig}})$]
-    Mówimy, że digraf $G = \ang{V, \arc}$ spełnia \textbf{warunek $(E_1^{\mathrm{dig}})$}, jeżeli dla każdych trzech parami rozłącznych skończonych podzbiorów $A, B, C \subs V$ (dowolny z nich może być pusty) istnieje wierzchołek $p \in V \setminus (A \cup B \cup C)$ taki, że:
-    \begin{equation*}
-        (\forall\, a \in A:\; a \arc p), \qquad (\forall\, b \in B:\; p \arc b), \qquad (\forall\, c \in C:\; p \incomp c).
-    \end{equation*}
-    Krótko zapisujemy to jako $A \arc p \arc B$ oraz $p \incomp C$ (Rysunek \ref{fig:dig_e1}).
-\end{defi}
-
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[scale=0.98, transform shape]
-        % Zbiór A (lewo — wchodzące do p)
-        \draw[rounded corners=7pt, fill=green!8, draw=green!50!black, thick] (-3.5, 0.7) rectangle (-1.35, 1.9);
-        \node[font=\footnotesize, green!45!black, align=center] at (-2.42, 1.3) {$A$\\ ($a \arc p$)};
-
-        % Punkt p (środek)
-        \node[circle, draw=red!75!black, fill=red!12, thick, inner sep=3.2pt, font=\footnotesize\bfseries] (P) at (0, 1.3) {$p$};
-
-        % Zbiór B (prawo — wychodzące z p)
-        \draw[rounded corners=7pt, fill=blue!8, draw=blue!70!black, thick] (1.35, 0.7) rectangle (3.5, 1.9);
-        \node[font=\footnotesize, blue!70!black, align=center] at (2.42, 1.3) {$B$\\ ($p \arc b$)};
-
-        % Zbiór C (dół — brak połączeń)
-        \draw[rounded corners=7pt, fill=orange!10, draw=orange!80!black, thick] (-1.3, -1.15) rectangle (1.3, -0.15);
-        \node[font=\footnotesize, orange!75!black, align=center] at (0, -0.65) {$C$ \ ($p \incomp c$)};
-
-        % Strzałki
-        \draw[-latex, thick, green!50!black] (-1.35, 1.55) -- (P);
-        \draw[-latex, thick, green!50!black] (-1.35, 1.05) -- (P);
-        \draw[-latex, thick, blue!70!black] (P) -- (1.35, 1.55);
-        \draw[-latex, thick, blue!70!black] (P) -- (1.35, 1.05);
-        \draw[dashed, thick, orange!80!black] (P) -- node[right, font=\scriptsize] {$\incomp$} (0, -0.15);
-    \end{tikzpicture}
-    \caption{Schemat warunku $(E_1^{\mathrm{dig}})$: dla \textbf{dowolnych} trzech rozłącznych skończonych zbiorów $A, B, C$ (bez żadnych warunków na łuki między nimi!) istnieje wierzchołek $p$ z łukami $A \arc p \arc B$ i brakiem połączeń z $C$.}
-    \label{fig:dig_e1}
-\end{figure}
-
-\begin{tw}[Charakteryzacja generycznego grafu skierowanego]\label{tw:dig_char}
-    Dla przeliczalnego digrafu $G = \ang{V, \arc}$ następujące warunki są równoważne:
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item $G$ spełnia warunek $(E_1^{\mathrm{dig}})$;
-        \item $G$ jest injektywny względem klasy $\Dfin$ (tzn. spełnia warunek \textbf{(E)} dla wszystkich $A, B \in \Dfin$);
-        \item $G \approx \ang{\DD, \arc}$.
-    \end{enumerate}
-\end{tw}
-
-\begin{dow}
-    $(1) \iff (2)$: Ponieważ dołączenie nowego wierzchołka $p$ do dowolnego skończonego poddigrafu $F = A \sqcup B \sqcup C$ z relacjami $A \arc p \arc B$ i $p \incomp C$ \emph{zawsze} daje poprawny digraf z $\Dfin$ (niezależnie od łuków wewnątrz $F$), implikacja $(2) \implies (1)$ wynika wprost z \textbf{(E)} zastosowanego do inkluzji $F \hookrightarrow G$ i rozszerzenia $F \subs F \cup \{p\}$.
-
-    Aby wykazać $(1) \implies (2)$, ustalmy skończone digrafy $A, B \in \Dfin$ z $A$ będącym poddigrafem indukowanym $B$ oraz zanurzenie $\emb{e}{A}{G}$. Stosujemy indukcję po liczbie dokładanych wierzchołków $k = |V_B \setminus V_A|$. Dla $k = 0$ mamy $B = A$ i wystarczy wziąć $f = e$. Jeśli $k \wlr 1$, wybieramy dowolny wierzchołek $v \in V_B \setminus V_A$ i oznaczamy przez $B' := B \setminus \{v\}$ poddigraf indukowany bez wierzchołka $v$. Ponieważ $|V_{B'} \setminus V_A| = k - 1$, z założenia indukcyjnego istnieje zanurzenie $\emb{f'}{B'}{G}$ rozszerzające $e$. Rozbijamy skończony obraz $f'[B'] \subs V$ na trzy parami rozłączne zbiory odpowiadające relacji z wierzchołkiem $v$ w digrafie $B$:
-    \begin{align*}
-        A_0 &:= \{f'(x) : x \in V_{B'},\; x \arc_B v\}, \\
-        B_0 &:= \{f'(x) : x \in V_{B'},\; v \arc_B x\}, \\
-        C_0 &:= \{f'(x) : x \in V_{B'},\; x \incomp_B v\}.
-    \end{align*}
-    Ponieważ $B$ jest digrafem, a $f'$ jest różnowartościowe, zbiory $A_0, B_0, C_0$ są parami rozłączne. Z warunku $(E_1^{\mathrm{dig}})$ istnieje wierzchołek $p \in V \setminus (A_0 \cup B_0 \cup C_0)$ taki, że $A_0 \arc p \arc B_0$ oraz $p \incomp C_0$. Kładąc $f|_{V_{B'}} := f'$ oraz $f(v) := p$, otrzymujemy zanurzenie $\emb{f}{B}{G}$ rozszerzające $e$.
-
-    $(2) \iff (3)$: Zauważmy, że z warunku (2) natychmiast wynika $\Age(G) = \Dfin$: dla dowolnego $B \in \Dfin$ wystarczy zastosować \textbf{(E)} do $A = \emptyset$ i pustego zanurzenia $\emptyset \hookrightarrow G$, dostając zanurzenie $B \hookrightarrow G$. Równoważność $(2) \iff (3)$ wynika zatem wprost z Twierdzenia Fraïsségo (Twierdzenie \ref{tw:dig_fraisse}) i metody „tam i z powrotem” z Uwagi \ref{uw:back_and_forth}.
-\end{dow}
-
-\subsection{Jawny model arytmetyczny: konstrukcja trójkowa typu Ackermanna}
-
-W przypadku generycznego posetu $\ang{\PP, \mlr}$ nie znamy żadnego prostego, jawnego wzoru arytmetycznego definiującego relację na $\N$. Zupełnie inaczej jest dla generycznego grafu skierowanego --- analogicznie do słynnego binarnego modelu Ackermanna dla nieskierowanego grafu Rado \cite{Kubis2024}, tutaj wystarcza zapis liczb naturalnych w \textbf{systemie trójkowym}!
-
-\begin{tw}[Trójkowy model Ackermanna dla $\ang{\DD, \arc}$]\label{tw:ackermann}
-    Dla każdej liczby naturalnej $n \in \N$ niech
-    \begin{equation*}
-        n = \sum_{k=0}^{\infty} d_k(n) \cdot 3^k, \qquad d_k(n) \in \{0, 1, 2\},
-    \end{equation*}
-    będzie jej jednoznacznym zapisem w systemie trójkowym (gdzie $d_k(n) = 0$ dla dostatecznie dużych $k$). Określmy na zbiorze $\N$ relację $\arc_3$ następująco: dla dowolnych $m, n \in \N$ z $m < n$ przyjmujemy:
+\begin{tw}[Trójkowy model Rado]\label{tw:rado3}
+    Niech $n = \sum_{k=0}^{\infty} d_k(n) \cdot 3^k$ ($d_k(n) \in \{0, 1, 2\}$) będzie jednoznacznym zapisem liczby $n \in \N$ w systemie trójkowym. Określmy na $\N$ relację $\arc_3$, kładąc dla każdych $m < n$:
     \begin{equation*}
         m \arc_3 n \iff d_m(n) = 1, \qquad n \arc_3 m \iff d_m(n) = 2, \qquad m \incomp_3 n \iff d_m(n) = 0.
     \end{equation*}
-    Wówczas struktura $\ang{\N, \arc_3}$ jest izomorficzna z generycznym grafem skierowanym $\ang{\DD, \arc}$.
+    Wówczas $\ang{\N, \arc_3}$ spełnia $(R_{\mathrm{dig}})$, a więc jest generycznym grafem skierowanym.
 \end{tw}
 
 \begin{dow}
-    Z definicji relacja $\arc_3$ jest przeciwzwrotna (nie dopuszcza $m = n$) i asymetryczna (ponieważ $m$-ta cyfra trójkowa $d_m(n)$ ma dokładnie jedną z wartości $0, 1, 2$). Na mocy Twierdzenia \ref{tw:dig_char} wystarczy sprawdzić warunek $(E_1^{\mathrm{dig}})$.
-
-    Ustalmy dowolne trzy parami rozłączne skończone zbiory $A, B, C \subs \N$. Niech $M := \max(A \cup B \cup C) + 1$ (jeśli $A \cup B \cup C = \emptyset$, przyjmujemy $M := 0$). Zdefiniujmy liczbę naturalną
+    Relacja $\arc_3$ jest z definicji asymetryczna i przeciwzwrotna (cyfra $d_m(n)$ ma jedną wartość z $\{0, 1, 2\}$). Dla parami rozłącznych skończonych zbiorów $A, B, C \subs \N$ połóżmy $M := \max(A \cup B \cup C) + 1$ (gdy $A \cup B \cup C = \emptyset$, przyjmujemy $M := 0$) i zdefiniujmy liczbę
     \begin{equation*}
-        p \; :=\; 3^M + \sum_{a \in A} 1 \cdot 3^a + \sum_{b \in B} 2 \cdot 3^b.
+        p \;:=\; 3^M + \sum_{a \in A} 1 \cdot 3^a + \sum_{b \in B} 2 \cdot 3^b.
     \end{equation*}
-    Ponieważ zbiory $A, B, C$ są parami rozłączne, przy każdej potędze $3^k$ stoi dokładnie jeden współczynnik ze zbioru $\{0, 1, 2\}$, więc powyższy wzór jest wprost zapisem liczby $p$ w systemie trójkowym (nie ma żadnych przeniesień!). Ponadto $p \wlr 3^M > M > x$ dla wszystkich $x \in A \cup B \cup C$, skąd $p \notin A \cup B \cup C$ oraz $x < p$. Odczytujemy cyfry trójkowe liczby $p$:
-    \begin{itemize}[leftmargin=2em]
-        \item dla każdego $a \in A$: $d_a(p) = 1$ (oraz $a < p$), czyli $a \arc_3 p$;
-        \item dla każdego $b \in B$: $d_b(p) = 2$ (oraz $b < p$), czyli $p \arc_3 b$;
-        \item dla każdego $c \in C$: $d_c(p) = 0$ (oraz $c < p$), czyli $p \incomp_3 c$.
-    \end{itemize}
-    Zatem $\ang{\N, \arc_3}$ spełnia $(E_1^{\mathrm{dig}})$, czyli $\ang{\N, \arc_3} \approx \ang{\DD, \arc}$.
+    Ponieważ $A, B, C$ są parami rozłączne i $a, b < M$, wzór ten jest wprost zapisem trójkowym liczby $p$ (bez przeniesień). Składnik $3^M$ gwarantuje, że $p \wlr 3^M > M > x$ dla każdego $x \in A \cup B \cup C$ (gdyż $3^M > M$ dla $M \in \N$), więc $p \notin A \cup B \cup C$ i $x < p$. Odczytujemy cyfry: $d_a(p) = 1$ ($a \arc_3 p$), $d_b(p) = 2$ ($p \arc_3 b$) oraz $d_c(p) = 0$ ($p \incomp_3 c$). Zatem $\ang{\N, \arc_3}$ spełnia $(R_{\mathrm{dig}})$ i z Lematu \ref{lem:rdig_e} jest $\Dfin$-generyczny.
 \end{dow}
 
-\begin{przyklad}[Jawne wyznaczenie świadka $p$ w modelu trójkowym]\label{przyk:trojkowy}
-    W modelu $\ang{\N, \arc_3}$ wyznaczmy wierzchołek $p$, do którego wchodzą łuki ze zbioru $A = \{0, 2\}$, wychodzi łuk do $B = \{1\}$, a z wierzchołkiem $C = \{3\}$ nie ma połączenia. Mamy $M = \max\{0, 1, 2, 3\} + 1 = 4$, więc:
-    \begin{equation*}
-        p = 3^4 + 1 \cdot 3^0 + 2 \cdot 3^1 + 1 \cdot 3^2 = 81 + 1 + 6 + 9 = 97 = (10121)_3.
-    \end{equation*}
-    Sprawdzenie cyfr (od pozycji $0$ w lewo): $d_0(97) = 1$ ($0 \arc_3 97$), $d_1(97) = 2$ ($97 \arc_3 1$), $d_2(97) = 1$ ($2 \arc_3 97$), $d_3(97) = 0$ ($97 \incomp_3 3$). Wszystko zgadza się co do joty!
+\begin{przyklad}[Świadek w modelu trójkowym]
+    Dla $A = \{0, 2\}$, $B = \{1\}$ i $C = \{3\}$ mamy $M = 4$, skąd $p = 3^4 + 1\cdot 3^0 + 2\cdot 3^1 + 1\cdot 3^2 = 97 = (10121)_3$. Cyfry $d_0=1, d_1=2, d_2=1, d_3=0$ dają $0 \arc_3 97$, $97 \arc_3 1$, $2 \arc_3 97$ i $97 \incomp_3 3$.
 \end{przyklad}
 
-\subsection{Model probabilistyczny: losowy digraf Erdősa--Rényiego}
-
-W przeciwieństwie do generycznego posetu (gdzie przechodniość uniemożliwia niezależne losowanie par), generyczny digraf powstaje \textbf{prawie na pewno} przez niezależne losowanie kierunku każdej krawędzi!
-
-\begin{tw}[Konstrukcja probabilistyczna generycznego digrafu]\label{tw:dig_prob}
-    Ustalmy dowolne trzy dodatnie prawdopodobieństwa $p_+, p_-, p_0 > 0$ spełniające $p_+ + p_- + p_0 = 1$ (np. $p_+ = p_- = p_0 = 1/3$). Zbudujmy losowy digraf $G_{\mathrm{los}}$ na zbiorze wierzchołków $\N$ w przeliczalnej przestrzeni produktowej $\Omega = \{+, -, 0\}^{\binom{\N}{2}}$ (z miarą produktową), losując niezależnie dla każdej dwuelementowej pary $\{m, n\}$ ($m < n$):
-    \begin{equation*}
-        \Prob(m \arc n) = p_+, \qquad \Prob(n \arc m) = p_-, \qquad \Prob(m \incomp n) = p_0.
-    \end{equation*}
-    Wówczas z prawdopodobieństwem równym $1$ losowy digraf $G_{\mathrm{los}}$ jest izomorficzny z $\ang{\DD, \arc}$.
+\begin{tw}[Losowy digraf Erdősa--Rényiego]\label{tw:losowy}
+    Zbudujmy losowy digraf $G_{\mathrm{los}}$ na $\N$: dla każdego $n > 0$ i każdego $k < n$ niezależnie losujemy (rzutem trójścienną kostką) jedną z możliwości $k \arc n$, $n \arc k$ albo $k \incomp n$, każdą z prawdopodobieństwem $\frac{1}{3}$. Wówczas z prawdopodobieństwem $1$ digraf $G_{\mathrm{los}}$ spełnia $(R_{\mathrm{dig}})$, czyli jest generycznym grafem skierowanym.
 \end{tw}
 
 \begin{dow}
-    Na mocy Twierdzenia \ref{tw:dig_char} zdarzenie $\{G_{\mathrm{los}} \approx \ang{\DD, \arc}\}$ pokrywa się ze zdarzeniem, że digraf $G_{\mathrm{los}}$ spełnia warunek $(E_1^{\mathrm{dig}})$ (jest ono mierzalne jako przeliczalny przekrój przeliczalnych sum zdarzeń cylindrycznych, czyli zależnych od skończenie wielu par krawędzi). Wystarczy zatem pokazać, że jego dopełnienie --- czyli zdarzenie $\bigcup_{A,B,C} \widetilde{Z}_{A,B,C}$, gdzie $\widetilde{Z}_{A,B,C}$ oznacza brak świadka $p \in \N \setminus (A \cup B \cup C)$ dla ustalonej trójki rozłącznych skończonych zbiorów $A, B, C \subs \N$ --- ma prawdopodobieństwo $0$.
-
-    Ustalmy taką trójkę $A, B, C \subs \N$ o mocach $|A| = \alpha$, $|B| = \beta$, $|C| = \gamma$, oraz połóżmy $M := \max(A \cup B \cup C)$ (gdy $A \cup B \cup C = \emptyset$, przyjmujemy $M := -1$). Rozważmy większe zdarzenie $Z_{A,B,C} \supseteq \widetilde{Z}_{A,B,C}$ mówiące, że żaden wierzchołek $p > M$ nie spełnia $A \arc p \arc B$ i $p \incomp C$. Ograniczamy się do $p > M$ po to, aby dla każdego $x \in A \cup B \cup C$ zachodziła jednolita nierówność $x < p$: dzięki temu dla każdego $a \in A$ zdarzenie $a \arc p$ ma prawdopodobieństwo $p_+$, dla każdego $b \in B$ zdarzenie $p \arc b$ ma prawdopodobieństwo $p_-$, a dla każdego $c \in C$ zdarzenie $p \incomp c$ ma prawdopodobieństwo $p_0$. Ze względu na niezależność par zdarzenie $W_p := \{A \arc p,\; p \arc B,\; p \incomp C\}$ ma więc jednakowe prawdopodobieństwo dla wszystkich $p > M$:
+    Ustalmy parami rozłączne skończone $A, B, C \subs \N$ o łącznej mocy $s := |A \cup B \cup C|$ oraz liczbę $n_0 \wlr 1$ taką, że $A \cup B \cup C \subs \{0, \dots, n_0 - 1\}$. Dla ustalonego $n \wlr n_0$ wszystkie $x \in A \cup B \cup C$ spełniają $x < n$, więc zdarzenie $W_n$, że $A \arc n \arc B$ oraz $n \incomp C$, wymaga ustalonego wyniku na $s$ niezależnych parach $\{x, n\}$ i ma prawdopodobieństwo $\Prob(W_n) = 3^{-s}$. Zdarzenia $W_n$ dla różnych $n \wlr n_0$ dotyczą rozłącznych par wierzchołków, więc są niezależne. Zdarzenie $Z_{A, B, C} := \bigcap_{n \wlr n_0} W_n^c$, że żaden wierzchołek $n \wlr n_0$ nie jest świadkiem dla $(A, B, C)$, ma z ciągłości prawdopodobieństwa miarę:
     \begin{equation*}
-        q := \Prob(W_p) = p_+^{\alpha} \cdot p_-^{\beta} \cdot p_0^{\gamma} > 0.
+        \Prob(Z_{A, B, C}) = \lim_{m \to \infty} \Prob\Bigl(\bigcap_{n = n_0}^{m} W_n^c\Bigr) = \lim_{m \to \infty} \bigl(1 - 3^{-s}\bigr)^{m - n_0 + 1} = 0 \qquad (0 \mlr 1 - 3^{-s} < 1).
     \end{equation*}
-    Co więcej, dla różnych $p_1, p_2, \dots, p_N > M$ zdarzenia $W_{p_1}, \dots, W_{p_N}$ dotyczą rozłącznych zbiorów par krawędzi, są więc \textbf{wzajemnie niezależne}! Oznaczając przez $W_p^c := \Omega \setminus W_p$ dopełnienie zdarzenia $W_p$, dostajemy dla każdego $N \wlr 1$:
-    \begin{equation*}
-        \Prob(\widetilde{Z}_{A,B,C}) \mlr \Prob(Z_{A,B,C}) \mlr \Prob\Big(\bigcap_{k=1}^{N} W_{M+k}^c\Big) = (1 - q)^N.
-    \end{equation*}
-    Ponieważ $q > 0$, mamy $0 \mlr 1 - q < 1$, więc $(1 - q)^N \to 0$ przy $N \to \infty$. Stąd $\Prob(\widetilde{Z}_{A,B,C}) = 0$. Trójek $(A, B, C)$ skończonych podzbiorów $\N$ jest przeliczalnie wiele, więc z przeliczalnej podaddytywności prawdopodobieństwa:
-    \begin{equation*}
-        \Prob\Big(\bigcup_{A, B, C} \widetilde{Z}_{A, B, C}\Big) \mlr \sum_{A, B, C} \Prob(\widetilde{Z}_{A, B, C}) = 0.
-    \end{equation*}
-    Oznacza to, że $\Prob(G_{\mathrm{los}} \approx \ang{\DD, \arc}) = 1$.
+    Brak jakiegokolwiek świadka $p \in \N \setminus (A \cup B \cup C)$ jest podzbiorem $Z_{A, B, C}$, ma więc prawdopodobieństwo $0$. Ponieważ skończonych podzbiorów $\N$ (a stąd trójek $(A, B, C)$) jest przeliczalnie wiele, suma przeliczalnie wielu zdarzeń zerowych ma prawdopodobieństwo $0$. Zatem z prawdopodobieństwem $1$ zachodzi $(R_{\mathrm{dig}})$.
 \end{dow}
 
 % ======================================================================
-\section{Własności strukturalne generycznego grafu skierowanego $\ang{\DD, \arc}$}
+\section{Własności generycznego grafu skierowanego \texorpdfstring{$\ang{\DD, \arc}$}{D}}
 % ======================================================================
 
-Warunek $(E_1^{\mathrm{dig}})$ pozwala natychmiast wyprowadzić cały wachlarz efektownych własności $\ang{\DD, \arc}$, z których część mocno odróżnia go od generycznego posetu.
+Oznaczmy przez $\ang{\DD, \arc}$ jedyny (z dokładnością do izomorfizmu) generyczny graf skierowany. Na mocy Twierdzenia \ref{tw:rado3} oraz jedyności (Twierdzenie \ref{tw:jedynosc}) mamy $\DD \approx \ang{\N, \arc_3}$, więc $\DD$ dziedziczy równoważne warunki $(R_{\mathrm{dig}})$ i $(E)$. Przywołajmy najpierw definicje uniwersalności (z wykładu \cite{Kubis2026}) oraz jednorodności:
 
-\begin{fakt}[Własności strukturalne $\ang{\DD, \arc}$]\label{fakt:dig_wlasnosci}
-    Generyczny graf skierowany $\ang{\DD, \arc}$ spełnia następujące własności:
-    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-        \item \textbf{Uniwersalność i jednorodność:} Każdy przeliczalny digraf --- w tym każdy przeliczalny poset w wersji ostrej $\ang{X, <}$ (w szczególności generyczny poset $\ang{\PP, <}$), każdy przeliczalny turniej, nieskończone ścieżki oraz cykle skierowane $\vec{C}_n$ wszystkich długości $n \wlr 3$ --- zanurza się w $\DD$, a każdy izomorfizm skończonych poddigrafów indukowanych przedłuża się do $h \in \Aut(\DD)$.
-        \item \textbf{Silna spójność i średnica skierowana równa dokładnie $2$:} Dla każdych dwóch różnych wierzchołków $x, y \in \DD$ istnieje skierowana ścieżka długości co najwyżej $2$ z $x$ do $y$ (oraz z $y$ do $x$), przy czym istnieją pary niemające bezpośredniego łuku $x \arc y$. Co więcej, każdy łuk $x \arc y$ leży w nieskończenie wielu skierowanych 3-cyklach $\vec{C}_3$.
-        \item \textbf{Samodualność:} Odwrócenie wszystkich łuków daje digraf izomorficzny z wyjściowym: $\DD^{\mathrm{op}} = \ang{\DD, \leftarrow} \approx \ang{\DD, \arc}$.
-        \item \textbf{Fraktalne samopodobieństwo:} Dla dowolnego wierzchołka $a \in \DD$ każde z trzech sąsiedztw:
-        \begin{equation*}
-            a^+ := \{x \in \DD : a \arc x\}, \qquad a^- := \{x \in \DD : x \arc a\}, \qquad a^\incomp := \{x \in \DD : x \incomp a\}
-        \end{equation*}
-        (jako poddigraf indukowany) jest izomorficzne z całym $\ang{\DD, \arc}$ (Rysunek \ref{fig:dig_samopod}).
-        \item \textbf{Niezniszczalność (odporność na usuwanie wierzchołków):} Dla dowolnego skończonego zbioru $F \subs \DD$ poddigraf $\DD \setminus F$ jest izomorficzny z $\DD$.
-        \item \textbf{Niepodzielność:} Dla każdego podziału zbioru wierzchołków $\DD = X \sqcup Y$ na dwie rozłączne części, co najmniej jeden z poddigrafów indukowanych $X$ albo $Y$ sam spełnia warunek $(E_1^{\mathrm{dig}})$, a więc jest izomorficzny z całym $\ang{\DD, \arc}$ ($X \approx \DD$ lub $Y \approx \DD$).
+\begin{defi}[Uniwersalność w klasie $\mathcal{K}$ i jednorodność \cite{Kubis2026}]\label{def:uniw_jedn}
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item Niech $\mathcal{K}$ będzie klasą struktur ustalonego typu. Strukturę $W \in \mathcal{K}$ nazywamy \textbf{uniwersalną w $\mathcal{K}$}, jeśli dla każdego $X \in \mathcal{K}$ istnieje zanurzenie $e \colon X \hookrightarrow W$.
+        \item Digraf $W$ nazywamy \textbf{jednorodnym}, jeśli każdy izomorfizm $h_0 \colon F_0 \to F_1$ między jego skończonymi poddigrafami indukowanymi $F_0, F_1 \subs W$ przedłuża się do automorfizmu $h \colon W \to W$.
+    \end{enumerate}
+\end{defi}
+
+Przywołany poniżej Fakt 5 z wykładu \cite{Kubis2026} oraz własność przedłużania $(E)$ dają natychmiast oba te atrybuty dla $\ang{\DD, \arc}$:
+
+\begin{tw}[Uniwersalność (Fakt 5 z \cite{Kubis2026}) i jednorodność $\ang{\DD, \arc}$]\label{tw:uniw_jedn}
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item (\emph{Fakt 5}) Jeśli $W \in \sigma\mathcal{F}$ ma własność przedłużania $(E)$ dla $\mathcal{F}$, to $W$ jest uniwersalna w $\sigma\mathcal{F}$. W szczególności $\ang{\DD, \arc}$ jest uniwersalny w $\sigma\Dfin$: każdy przeliczalny digraf zanurza się w $\DD$ (w tym każdy przeliczalny porządek częściowy $\ang{X, <}$, turniej i cykl $\vec{C}_n$ dla $n \wlr 3$).
+        \item Generyczny graf skierowany $\ang{\DD, \arc}$ jest jednorodny.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    \emph{Ad (1):} Ustalmy $X = \bigcup_{n \in \N} X_n \in \sigma\mathcal{F}$, gdzie $X_0 \subs X_1 \subs \dots$ jest łańcuchem zanurzeń z $\mathcal{F}$. Z części (2) własności $(E)$ istnieje zanurzenie $e_0 \colon X_0 \hookrightarrow W$, a stosując indukcyjnie część (1) do $X_n \subs X_{n+1}$, dostajemy ciąg zanurzeń $e_n \colon X_n \hookrightarrow W$ z $e_{n+1}|_{X_n} = e_n$. Suma $e_{\infty} := \bigcup_{n \in \N} e_n \colon X \hookrightarrow W$ jest szukanym zanurzeniem. Dla $\mathcal{F} = \Dfin$ i $W = \DD$ dostajemy uniwersalność $\DD$ w $\sigma\Dfin$.
+
+    \emph{Ad (2):} Niech $h_0 \colon F_0 \to F_1$ będzie izomorfizmem skończonych poddigrafów indukowanych w $\DD$. Ponumerujmy $\DD = \{w_0, w_1, \dots\}$. Rozgrywamy naprzeciwko siebie dwie kopie strategii Adama z dowodu Twierdzenia \ref{tw:strategia}, startując z $A_0 := F_0$ oraz dwóch zanurzeń $e_0 := \id_{F_0} \colon A_0 \hookrightarrow \DD$ i $f_0 := h_0 \colon A_0 \hookrightarrow \DD$:
+    \begin{itemize}[leftmargin=2em,itemsep=0pt,topsep=1pt]
+        \item w kroku $2n \to 2n+1$ rozszerzamy $A_{2n}$ do $A_{2n+1}$ (i $e_{2n}$ do $e_{2n+1}$) tak, by $w_n \in e_{2n+1}[A_{2n+1}]$, po czym przez $(E)$ przedłużamy $f_{2n}$ do $f_{2n+1} \colon A_{2n+1} \hookrightarrow \DD$;
+        \item w kroku $2n+1 \to 2n+2$ rozszerzamy $A_{2n+1}$ do $A_{2n+2}$ (i $f_{2n+1}$ do $f_{2n+2}$) tak, by $w_n \in f_{2n+2}[A_{2n+2}]$, po czym przez $(E)$ przedłużamy $e_{2n+1}$ do $e_{2n+2} \colon A_{2n+2} \hookrightarrow \DD$.
+    \end{itemize}
+    W granicy $e_{\infty} := \bigcup_k e_k$ oraz $f_{\infty} := \bigcup_k f_k$ są izomorfizmami z $A_{\infty} = \bigcup_k A_k$ na $\DD$ (każdy $w_n$ trafia do obrazu obu). Zatem $h := f_{\infty} \circ e_{\infty}^{-1} \colon \DD \to \DD$ jest automorfizmem $\DD$, a dla każdego $x \in F_0$ zachodzi $h(x) = f_{\infty}(e_{\infty}^{-1}(x)) = f_0(x) = h_0(x)$.
+\end{dow}
+
+Analogicznie do definicji ścieżki i spójności z wykładu o grafach \cite{Kubis2026}, \textbf{ścieżką skierowaną} długości $k$ od $x$ do $y$ nazywamy ciąg $x = v_0 \arc v_1 \arc \dots \arc v_k = y$. Digraf nazywamy \textbf{silnie spójnym}, jeśli między każdymi $x \neq y$ istnieje ścieżka skierowana od $x$ do $y$, a jego \textbf{średnicą skierowaną} nazywamy maksimum długości najkrótszej ścieżki skierowanej po wszystkich parach $x \neq y$.
+
+\begin{fakt}[Własności kombinatoryczne $\ang{\DD, \arc}$]\label{fakt:wlasnosci}
+    Generyczny graf skierowany $\ang{\DD, \arc}$ ma następujące własności:
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item \textbf{Silna spójność i średnica skierowana $2$:} Między każdymi różnymi $x, y \in \DD$ istnieje ścieżka skierowana długości $2$ ($x \arc p \arc y$), średnica skierowana $\DD$ wynosi dokładnie $2$, a każdy łuk $x \arc y$ leży w nieskończenie wielu 3-cyklach $\vec{C}_3$.
+        \item \textbf{Samodualność:} Odwrócenie wszystkich łuków (relacja odwrotna $\leftarrow \, := (\arc)^{-1}$) daje digraf izomorficzny: $\DD^{-1} := \ang{\DD, \leftarrow} \approx \ang{\DD, \arc}$.
+        \item \textbf{Samopodobieństwo:} Dla każdego $a \in \DD$ poddigrafy indukowane $a^+ := \{x \in \DD : a \arc x\}$, $a^- := \{x \in \DD : x \arc a\}$ oraz $a^{\incomp} := \{x \in \DD \setminus \{a\} : x \incomp a\}$ są izomorficzne z $\DD$.
+        \item \textbf{Niezniszczalność:} Dla dowolnego skończonego zbioru $F \subs \DD$ zachodzi $\DD \setminus F \approx \DD$.
+        \item \textbf{Niepodzielność:} Dla każdego rozbicia $\DD = X \sqcup Y$ na dwie rozłączne części przynajmniej jeden z poddigrafów indukowanych $X$ albo $Y$ jest izomorficzny z $\DD$.
     \end{enumerate}
 \end{fakt}
 
 \begin{dow}
-    \emph{Ad (1):} Wynika bezpośrednio z Twierdzenia \ref{tw:dig_fraisse} (uniwersalność i jednorodność granicy Fraïsségo).
+    \emph{Ad (1):} Dla $x \neq y$ warunek $(R_{\mathrm{dig}})$ dla $A=\{x\}, B=\{y\}, C=\emptyset$ daje ścieżkę $x \arc p \arc y$ (więc $\DD$ jest silnie spójny i ma średnicę skierowaną $\mlr 2$). Ponieważ dla każdego łuku $x \arc y$ z asymetrii brak bezpośredniego łuku $y \arc x$, odległość skierowana od $y$ do $x$ wynosi dokładnie $2$, czyli średnica skierowana wynosi $2$. Stosując $(R_{\mathrm{dig}})$ do $A=\{y\}, B=\{x\}$ i dopisując kolejno znalezionych świadków $p_1, \dots, p_k$ do zbioru $C$, zamykamy łuk $x \arc y$ w nieskończenie wiele 3-cykli $x \arc y \arc p_{k+1} \arc x$ (por. Zadanie 1 z wykładu o grafie losowym \cite{Kubis2026}).
 
-    \emph{Ad (2):} Niech $x \neq y$ w $\DD$. Stosując $(E_1^{\mathrm{dig}})$ dla $A = \{x\}$, $B = \{y\}$, $C = \emptyset$, dostajemy $p \in \DD \setminus \{x, y\}$ takie, że $x \arc p \arc y$ (skierowana ścieżka długości $2$ z $x$ do $y$). Ponieważ w $\DD$ istnieją pary bez bezpośredniego łuku $x \arc y$ (np. $I_2 \hookrightarrow \DD$), średnica skierowana wynosi dokładnie $2$ (nie $1$). Gdy z kolei mamy dany łuk $x \arc y$, stosujemy $(E_1^{\mathrm{dig}})$ do $A = \{y\}$, $B = \{x\}$, $C = \emptyset$, uzyskując wierzchołek $p$ z $y \arc p \arc x$, co zamyka 3-cykl $x \arc y \arc p \arc x$ (Rysunek \ref{fig:dig_samopod}(a)). Powtarzając ten krok i dopisując każdy już znaleziony wierzchołek $p_1, \dots, p_k$ do zbioru $C$ (dzięki czemu warunek $p \notin A \cup B \cup C$ wymusza znalezienie \emph{nowego} świadka różnego od $p_1, \dots, p_k$), dostajemy nieskończenie wiele takich 3-cykli!
+    \emph{Ad (2):} Relacja odwrotna $\leftarrow$ zachowuje asymetrię i przeciwzwrotność, więc $\DD^{-1} \in \sigma\Dfin$, a w $(R_{\mathrm{dig}})$ zamienia jedynie role $A$ i $B$; zatem $\DD^{-1}$ spełnia $(R_{\mathrm{dig}})$, skąd $\DD^{-1} \approx \DD$ z Lematu \ref{lem:rdig_e}.
 
-    \emph{Ad (3):} Odwrócenie łuków w $(E_1^{\mathrm{dig}})$ zamienia jedynie role zbiorów $A$ i $B$, więc $\DD^{\mathrm{op}}$ nadal spełnia $(E_1^{\mathrm{dig}})$, skąd $\DD^{\mathrm{op}} \approx \DD$ z Twierdzenia \ref{tw:dig_char}.
+    \emph{Ad (3):} Dla parami rozłącznych skończonych $A, B, C \subs a^+$ mamy $a \notin A \cup B \cup C$; stosując $(R_{\mathrm{dig}})$ w $\DD$ do $(A \cup \{a\}, B, C)$, dostajemy $p \in a^+$ realizujące $(R_{\mathrm{dig}})$ w $a^+$, skąd $a^+ \approx \DD$. Dla $a^-$ dołączamy $a$ do $B$, a dla $a^{\incomp}$ (gdzie $a \notin a^{\incomp}$) do $C$.
 
-    \emph{Ad (4):} Aby wykazać $a^+ \approx \DD$, ustalmy trzy rozłączne skończone podzbiory $A, B, C \subs a^+$. Ponieważ $a \notin A \cup B \cup C$, stosujemy $(E_1^{\mathrm{dig}})$ w $\DD$ do trójki $A' := A \cup \{a\}$, $B' := B$, $C' := C$. Otrzymany świadek $p \in \DD$ spełnia $a \arc p$ (czyli $p \in a^+$) oraz $A \arc p \arc B$ i $p \incomp C$. Stąd $a^+$ spełnia $(E_1^{\mathrm{dig}})$, czyli $a^+ \approx \DD$. Dla $a^-$ dołączamy $a$ do $B'$, a dla $a^\incomp$ do $C'$.
+    \emph{Ad (4):} Dla rozłącznych skończonych $A, B, C \subs \DD \setminus F$ stosujemy $(R_{\mathrm{dig}})$ w $\DD$ do $(A, B, C \cup F)$; świadek $p$ omija $F$, więc leży w $\DD \setminus F$, skąd $\DD \setminus F$ spełnia $(R_{\mathrm{dig}})$ i $\DD \setminus F \approx \DD$.
 
-    \emph{Ad (5):} Dla dowolnych rozłącznych skończonych $A, B, C \subs \DD \setminus F$ wystarczy zastosować $(E_1^{\mathrm{dig}})$ w $\DD$ do trójki $A, B, C \cup F$; otrzymany punkt $p$ nie leży w $F$ (jest w $\DD \setminus F$) i realizuje warunek $(E_1^{\mathrm{dig}})$ w $\DD \setminus F$.
-
-    \emph{Ad (6):} Przypuśćmy nie wprost, że ani $X$, ani $Y$ nie spełnia warunku $(E_1^{\mathrm{dig}})$. Zatem:
-    \begin{itemize}[leftmargin=2em]
-        \item istnieją rozłączne skończone $A_1, B_1, C_1 \subs X$, dla których żaden punkt z $X$ nie realizuje $A_1 \arc p \arc B_1$, $p \incomp C_1$;
-        \item istnieją rozłączne skończone $A_2, B_2, C_2 \subs Y$, dla których żaden punkt z $Y$ nie realizuje $A_2 \arc p \arc B_2$, $p \incomp C_2$.
-    \end{itemize}
-    Ponieważ $X \cap Y = \emptyset$, zbiory $A := A_1 \cup A_2$, $B := B_1 \cup B_2$ oraz $C := C_1 \cup C_2$ są \textbf{parami rozłączne}! Stosując $(E_1^{\mathrm{dig}})$ w całym $\DD$ do trójki $(A, B, C)$, dostajemy punkt $p \in \DD \setminus (A \cup B \cup C)$ spełniający jednocześnie $A_1 \arc p \arc B_1, p \incomp C_1$ ORAZ $A_2 \arc p \arc B_2, p \incomp C_2$. Ponieważ $\DD = X \sqcup Y$, punkt $p$ musi należeć albo do $X$ (sprzeczność z wyborem $A_1, B_1, C_1$), albo do $Y$ (sprzeczność z wyborem $A_2, B_2, C_2$)! Zatem przynajmniej jeden ze zbiorów $X, Y$ spełnia $(E_1^{\mathrm{dig}})$, a więc z Twierdzenia \ref{tw:dig_char} jest izomorficzny z $\DD$.
+    \emph{Ad (5):} Gdyby ani $X$, ani $Y$ nie spełniało $(R_{\mathrm{dig}})$, istniałyby rozłączne skończone $A_1, B_1, C_1 \subs X$ bez świadka w $X$ oraz rozłączne skończone $A_2, B_2, C_2 \subs Y$ bez świadka w $Y$. Wobec $X \cap Y = \emptyset$ zbiory $A := A_1 \cup A_2$, $B := B_1 \cup B_2$, $C := C_1 \cup C_2$ są parami rozłączne. Świadek $p \in \DD \setminus (A \cup B \cup C)$ z $(R_{\mathrm{dig}})$ dla $(A, B, C)$ należy do $X$ albo do $Y$ --- w obu przypadkach sprzeczność! Zatem $X$ lub $Y$ spełnia $(R_{\mathrm{dig}})$, czyli jest izomorficzne z $\DD$.
 \end{dow}
 
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-        v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
-        vp/.style={circle, draw=red!75!black, fill=red!14, inner sep=1.8pt, font=\scriptsize}]
-
-        % Panel (a): Średnica 2 i 3-cykl
-        \begin{scope}[xshift=0cm]
-            \node[font=\footnotesize\bfseries] at (1.55,2.55) {(a) Średnica $2$ i 3-cykl na łuku $x \arc y$};
-            \node[v] (x) at (0.3,0.4) {$x$};
-            \node[v] (y) at (2.8,0.4) {$y$};
-            \node[vp] (p) at (1.55,1.85) {$p$};
-
-            \draw[-latex, thick, blue!70!black] (x) -- node[below, font=\scriptsize] {$x \arc y$} (y);
-            \draw[-latex, thick, dashed, red!75!black] (y) -- node[right, font=\scriptsize] {$y \arc p$} (p);
-            \draw[-latex, thick, dashed, red!75!black] (p) -- node[left, font=\scriptsize] {$p \arc x$} (x);
-            \node[font=\scriptsize, align=center] at (1.55,-0.25) {$A = \{y\},\; B = \{x\},\; C = \emptyset$\\ $\implies$ ścieżka $y \arc p \arc x$ zamyka 3-cykl};
-        \end{scope}
-
-        % Panel (b): Rozkład D \ {a} na trzy kopie D
-        \begin{scope}[xshift=6.8cm]
-            \node[font=\footnotesize\bfseries] at (2.6,2.55) {(b) Samopodobieństwo $\DD \setminus \{a\} = a^- \sqcup a^+ \sqcup a^\incomp$};
-            \draw[rounded corners=7pt, fill=green!9, draw=green!50!black, thick] (-0.2,0.8) rectangle (1.45,1.9);
-            \node[font=\scriptsize, green!45!black, align=center] at (0.62,1.35) {$a^- \approx \DD$\\ ($x \arc a$)};
-
-            \node[circle, draw=red!75!black, fill=red!14, thick, inner sep=2.5pt, font=\scriptsize\bfseries] (a) at (2.6,1.35) {$a$};
-
-            \draw[rounded corners=7pt, fill=blue!9, draw=blue!70!black, thick] (3.75,0.8) rectangle (5.4,1.9);
-            \node[font=\scriptsize, blue!70!black, align=center] at (4.58,1.35) {$a^+ \approx \DD$\\ ($a \arc x$)};
-
-            \draw[rounded corners=7pt, fill=orange!10, draw=orange!80!black, dashed, thick] (1.65,-0.35) rectangle (3.55,0.45);
-            \node[font=\scriptsize, orange!75!black] at (2.6,0.05) {$a^\incomp \approx \DD$};
-
-            \draw[-latex, thick, green!50!black] (1.45,1.35) -- (a);
-            \draw[-latex, thick, blue!70!black] (a) -- (3.75,1.35);
-            \draw[dashed, thick, orange!80!black] (a) -- node[right, font=\scriptsize] {$\incomp$} (2.6,0.45);
-        \end{scope}
-    \end{tikzpicture}
-    \caption{Ilustracja Faktu \ref{fakt:dig_wlasnosci}: (a) każdy łuk $x \arc y$ zamyka się w skierowany 3-cykl poprzez świadka $p$ z $(E_1^{\mathrm{dig}})$; (b) każdy z trzech zbiorów $a^-, a^+, a^\incomp$ jest wierną kopią całego $\DD$.}
-    \label{fig:dig_samopod}
-\end{figure}
-
-% ======================================================================
-\section{Klasyfikacja Cherlina (1998) oraz porównanie złożoności z generycznym posetem}
-% ======================================================================
-
-\subsection{Twierdzenie Cherlina: nieprzeliczalnie wiele jednorodnych digrafów}
-
-W przypadku posetów J. H. Schmerl (1979) \cite{Schmerl} udowodnił, że istnieje zaledwie \emph{przeliczalnie wiele} przeliczalnych posetów jednorodnych: obok generycznego posetu $\ang{\PP, \mlr}$ są to jedynie trzy proste rodziny ($1 \mlr n \mlr \omega$): antyłańcuchy $A_n$, sumy rozłączne $n$ kopii $\ang{\Q, \mlr}$ (oznaczone $B_n$) oraz łańcuchy $n$-elementowych antyłańcuchów indeksowane przez $\Q$ (oznaczone $C_n$). Dla digrafów sytuacja jest nieporównywalnie bogatsza!
-
-W monumentalnej monografii z 1998 roku G. Cherlin \cite{Cherlin} podał pełną klasyfikację wszystkich przeliczalnych jednorodnych digrafów. Głównym źródłem jej ogromnego bogactwa jest konstrukcja C. W. Hensona (1972):
-\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
-    \item Henson skonstruował jawną \emph{nieskończoną} rodzinę $\mathcal{H} = \{H_1, H_2, \dots\}$ skończonych turniejów, z których żaden nie zanurza się w żaden inny ($H_i \not\hookrightarrow H_j$ dla $i \neq j$; nie jest to oczywiste, lecz wynika z precyzyjnego doboru cykli w turniejach).
-    \item Dla każdego podzbioru $\mathcal{T} \subs \mathcal{H}$ klasa $\mathrm{Forb}(\mathcal{T})$ wszystkich skończonych digrafów niezawierających żadnego turnieju z $\mathcal{T}$ ma \textbf{swobodną silną amalgamację}: ponieważ w swobodnym amalgamacie między $B_0 \setminus A$ a $B_1 \setminus A$ nie ma żadnych łuków, każdy turniej (w którym każde dwa wierzchołki są połączone!) musi w całości leżeć albo w $B_0$, albo w $B_1$ --- nie może więc powstać żaden zakazany turniej! Stąd każda klasa $\mathrm{Forb}(\mathcal{T})$ jest klasą Fraïsségo i ma granicę $D_{\mathcal{T}} := \FLim(\mathrm{Forb}(\mathcal{T}))$.
-    \item Jeśli $\mathcal{T}_1 \neq \mathcal{T}_2$, to (bez straty ogólności) pewien turniej $H \in \mathcal{T}_1 \setminus \mathcal{T}_2$. Ponieważ elementy $\mathcal{H}$ nie zanurzają się w siebie, $H$ nie zawiera żadnego turnieju z $\mathcal{T}_2$, więc $H \in \mathrm{Forb}(\mathcal{T}_2) = \Age(D_{\mathcal{T}_2})$, natomiast $H \notin \mathrm{Forb}(\mathcal{T}_1) = \Age(D_{\mathcal{T}_1})$. Skoro $D_{\mathcal{T}_1}$ i $D_{\mathcal{T}_2}$ mają różne wieki, nie mogą być izomorficzne! Ponieważ podzbiorów nieskończonego zbioru $\mathcal{H}$ jest $2^{\aleph_0}$ (continuum), daje to aż continuum nieizomorficznych jednorodnych digrafów.
-\end{enumerate}
-
-\begin{tw}[Cherlin, 1998 \cite{Cherlin}]\label{tw:cherlin}
-    Istnieje dokładnie $2^{\aleph_0}$ (continuum) parami nieizomorficznych przeliczalnych jednorodnych digrafów. Wśród nich szczególne miejsce zajmują:
-    \begin{itemize}[leftmargin=2em]
-        \item dokładnie trzy przeliczalne jednorodne turnieje: porządek wymierny $\ang{\Q, <}$, \textbf{lokalny porządek $S(2)$} (gęsty przeliczalny podzbiór okręgu jednostkowego niezawierający par punktów antypodycznych, w którym $x \arc y \iff$ łuk od $x$ do $y$ przeciwnie do ruchu wskazówek zegara ma długość mniejszą niż $\pi$) oraz \textbf{generyczny turniej $\TT$} (granica Fraïsségo klasy wszystkich skończonych turniejów);
-        \item jednorodne posety z klasyfikacji Schmerla (w tym generyczny poset $\ang{\PP, <}$);
-        \item $2^{\aleph_0}$ generycznych digrafów Hensona $\FLim(\mathrm{Forb}(\mathcal{T}))$ omijających zadane rodziny skończonych turniejów;
-        \item \textbf{generyczny graf skierowany $\ang{\DD, \arc} = \FLim(\Dfin)$} --- jedyny przeliczalny jednorodny digraf uniwersalny dla wszystkich przeliczalnych digrafów.
-    \end{itemize}
-\end{tw}
-
-\subsection{Porównanie złożoności: generyczny graf skierowany a generyczny poset}
-
-Aby w pełni docenić różnicę między obiema teoriami, przypomnijmy krótko dwa pojęcia występujące przy opisie generycznego posetu $\ang{\PP, \mlr}$:
-\begin{itemize}[leftmargin=2em]
-    \item \emph{Generyczność w sensie kategorii Baire'a:} zbiór wszystkich posetów na $\N$ tworzy domknięty podzbiór przestrzeni Cantora $\{0, 1\}^{\N \times \N}$ (czyli zupełną metryzowalną przestrzeń ośrodkową, tzw. przestrzeń polską), a zbiór posetów izomorficznych z $\ang{\PP, \mlr}$ jest w niej \textbf{zbiorem rezydualnym} (przekrojem przeliczalnej rodziny zbiorów otwartych i gęstych), czyli „typowym” posetem w sensie topologicznym. Analogiczna własność zachodzi także dla $\DD$ w przestrzeni digrafów, lecz dla $\DD$ mamy dodatkowo naturalny model probabilistyczny (Twierdzenie \ref{tw:dig_prob}).
-    \item \emph{Kresy a produkty/koprodukty oraz stożki w $\PP$:} w posecie $\ang{\PP, \mlr}$ traktowanym jako kategoria (Przykład \ref{przyk:dig_kategorie}(2)) kres dolny $\inf\{a, b\}$ odpowiada kategoryjnemu produktowi, a kres górny $\sup\{a, b\}$ koproduktowi; dla żadnej pary nieporównywalnej $a \incomp b$ w $\PP$ takie kresy nie istnieją. Ponadto stożki $a^\uparrow = \{x : x > a\}$, $a^\downarrow = \{x : x < a\}$, zbiór $a^\incomp = \{x : x \incomp a\}$ oraz przedział otwarty $(a, b) = \{x : a < x < b\}$ są w $\PP$ izomorficzne z całym $\PP$.
-\end{itemize}
-
-Zestawmy teraz oba obiekty w Tabeli \ref{tab:porownanie}, aby wyraźnie zobaczyć, jak jeden dodatkowy aksjomat --- \textbf{przechodniość} --- zmienia stopień trudności niemal każdego etapu teorii.
-
-\begin{table}[ht]
-    \centering
-    \small
-    \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.6cm}}
-        \toprule
-        \textbf{Aspekt porównania} & \textbf{Generyczny digraf $\ang{\DD, \arc}$} & \textbf{Generyczny poset $\ang{\PP, \mlr}$} \\
-        \midrule
-        Aksjomaty relacji & Przeciwzwrotność + asymetria (bez przechodniości) & Zwrotność + antysymetria + \textbf{przechodniość} (ostro: jak digraf + przechodniość) \\
-        \addlinespace[3pt]
-        Własność amalgamacji (AP) & \textbf{Swobodna} silna amalgamacja ($\arc_D = \arc_{B_0} \cup \arc_{B_1}$); dowód elementarny (kilka linijek) & Nietrywialna silna amalgamacja przez \textbf{domknięcie przechodnie}; wymaga dowodu przechodniości i braku cykli \\
-        \addlinespace[3pt]
-        Warunek rozszerzania $(E_1)$ & \textbf{Bez ograniczeń}: dowolne rozłączne $A, B, C$ & \textbf{Z warunkami zgodności}: $L$ domknięty w dół, $U$ w górę, $L < U$ \\
-        \addlinespace[3pt]
-        Jawny model arytmetyczny & \textbf{Istnieje} i jest elementarny: model trójkowy Ackermanna na $\N$ & Brak prostego modelu cyfrowego (przechodniość sprzęga wszystkie pary) \\
-        \addlinespace[3pt]
-        Konstrukcja losowa / topologiczna & Losowy digraf ($p_+, p_-, p_0 > 0$) daje $\DD$ z prawd. $1$ \emph{oraz} zbiór rezydualny Baire'a & Niezależne losowanie psuje przechodniość; generyczność tylko w sensie kategorii Baire'a \\
-        \addlinespace[3pt]
-        Cykle i kresy & Silnie spójny, średnica $2$, zawiera $\vec{C}_n$ dla każdego $n \wlr 3$ & Acykliczny; brak kresów $\sup/\inf$ (produktów/koproduktów) dla $a \incomp b$ \\
-        \addlinespace[3pt]
-        Symetrie i podział & Samodualny, samopodobny, niezniszczalny i niepodzielny (dowód w 6 linijkach) & Samodualny, samopodobny ($a^\uparrow, a^\downarrow, a^\incomp, (a,b) \approx \PP$) i niezniszczalny; niepodzielność też zachodzi, ale ma znacznie trudniejszy dowód \\
-        \addlinespace[3pt]
-        Klasyfikacja jednorodnych & \textbf{Cherlin (1998)}: aż $2^{\aleph_0}$ (continuum) struktur --- bardzo złożona & \textbf{Schmerl (1979)}: zaledwie $\aleph_0$ struktur ($4$ proste rodziny) \\
-        \bottomrule
-    \end{tabular}
-    \caption{Porównanie złożoności teorii generycznego grafu skierowanego $\ang{\DD, \arc}$ oraz generycznego częściowego porządku $\ang{\PP, \mlr}$.}
-    \label{tab:porownanie}
-\end{table}
-
-\begin{uwaga}[Podsumowanie porównania złożoności]
-    Widać wyraźną, piękną dychotomię:
-    \begin{itemize}[leftmargin=2em]
-        \item \textbf{Konstrukcja i dowody lokalne są znacznie prostsze dla generycznego digrafu $\ang{\DD, \arc}$:} swobodna amalgamacja, brak ograniczeń w $(E_1^{\mathrm{dig}})$, 5-linijkowy model trójkowy Ackermanna, naturalny model probabilistyczny oraz elementarny dowód niepodzielności.
-        \item \textbf{Natomiast w badaniu klas pokrewnych (klasyfikacja wszystkich struktur jednorodnych) to digrafy są nieporównywalnie bardziej złożone:} brak przechodniości otwiera drogę do continuum ($2^{\aleph_0}$) jednorodnych digrafów Hensona--Cherlina, podczas gdy rygor przechodniości redukuje wszystkie przeliczalne jednorodne posety do zaledwie czterech prostych rodzin Schmerla.
-    \end{itemize}
-\end{uwaga}
-
-% ======================================================================
+\vspace{-0.4cm}
+{\small
 \begin{thebibliography}{9}
-\small
-\setlength{\itemsep}{2pt}
-    \bibitem{Kubis2023}
-    W. Kubiś, \emph{Struktury generyczne --- notatki z wykładów 2023/2024 (Wykłady 1--12)}, Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych UKSW w Warszawie, \url{https://users.math.cas.cz/kubis/courses/generics/}.
-
-    \bibitem{Kubis2024}
-    W. Kubiś, \emph{Struktury generyczne --- notatki z wykładów 2024/2025 (Wykłady 1--14)}, Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych UKSW w Warszawie, \url{https://users.math.cas.cz/kubis/courses/generics/}.
-
-    \bibitem{Fraisse}
-    R. Fraïssé, \emph{Sur l'extension aux relations de quelques propriétés des ordres}, Annales Scientifiques de l'École Normale Supérieure \textbf{71} (1954), 363--388.
-
-    \bibitem{Cherlin}
-    G. L. Cherlin, \emph{The Classification of Countable Homogeneous Directed Graphs and Countable Homogeneous $n$-Tournaments}, Memoirs of the American Mathematical Society \textbf{131} (1998), nr 621.
-
-    \bibitem{Schmerl}
-    J. H. Schmerl, \emph{Countable homogeneous partially ordered sets}, Algebra Universalis \textbf{9} (1979), nr 3, 317--321.
-
-    \bibitem{Hodges}
-    W. Hodges, \emph{Model Theory}, Encyclopedia of Mathematics and its Applications, vol. 42, Cambridge University Press, Cambridge 1993.
+    \setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \bibitem{Kubis2026}
+    W. Kubiś, \emph{Struktury generyczne --- notatki z wykładów 2026 (relacje i graf losowy, gra Banacha--Mazura)}, Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych UKSW w Warszawie, 2026.
+    \bibitem{Rado}
+    R. Rado, \emph{Universal graphs and universal functions}, Acta Arithmetica \textbf{9} (1964), 331--340.
+    \bibitem{ErdosRenyi}
+    P. Erdős, A. Rényi, \emph{Asymmetric graphs}, Acta Mathematica Academiae Scientiarum Hungaricae \textbf{14} (1963), 295--315.
 \end{thebibliography}
+}
 
 \end{document}
