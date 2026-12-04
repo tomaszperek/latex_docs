@@ -87,7 +87,7 @@
 \newcommand{\subjclassname}{Klasyfikacja tematyczna}
 \newcommand{\fieldname}{Kierunek studiów}
 \newcommand{\semestername}{semestr}
-\newcommand{\workname}{Praca seminaryjna}
+\newcommand{\workname}{Prezentacja na przedmiot Struktury generyczne}
 \newcommand{\levelname}{studia\ \@stopien\ stopnia}
 \newcommand{\datename}{}
 
@@ -103,7 +103,7 @@
 \def\@setsemester{%
   {\small\itshape\semestername}\enspace \@semestr}
 \def\@setwork{%
-  {\bfseries\small\itshape\workname,\ \semestername\ \@semestr}}
+  {\bfseries\small\itshape\workname}}
 \def\@setfield{%
   {\bfseries\small\itshape\fieldname:\enspace \@kierunek,\ \levelname}}
 \def\@setlevel{%
@@ -122,8 +122,8 @@
   {\@setalbumnumber\vskip.3truecm}%
   {\centering\begin{tabular}{c}
           \@setwork\\
-          \@setfield\\
-     \ifx\@empty\@promotor\else\@setpromotor\fi%
+          \@setfield%
+     \ifx\@empty\@promotor\else\\\@setpromotor\fi%
         \end{tabular}\par\vskip.4truecm}%
   {\@setdate\vskip.8truecm}}%
   \thispagestyle{empty}\@thanks

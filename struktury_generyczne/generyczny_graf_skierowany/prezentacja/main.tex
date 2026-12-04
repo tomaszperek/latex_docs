@@ -37,22 +37,22 @@
 \title[Generyczny graf skierowany w ujęciu gry Banacha--Mazura]{Generyczny graf skierowany w ujęciu gry Banacha--Mazura}
 \subtitle{Od ogólnej gry $\BM(\FF, W)$ i własności $(E)$ do modelu Rado i własności $\ang{\DD, \to}$}
 \author{Tomasz Perek}
-\institute{Matematyka zaoczna III rok, UKSW\\ Prowadzący: prof. dr hab. Wiesław Kubiś}
+\institute{Matematyka zaoczna III rok, UKSW\\ Przedmiot: Struktury generyczne}
 \date{2026}
 
 \begin{document}
 
 % ======================================================================
-% SLAJD 1/10: TYTUŁOWY
+% SLAJD 1/13: TYTUŁOWY
 % ======================================================================
 \begin{frame}[plain,t]
   \titlepage
 \end{frame}
 
 % ======================================================================
-% SLAJD 2/10: DIGRAFY, HOMOMORFIZMY, ZANURZENIA I PODDIGRAFY
+% SLAJD 2/13: DIGRAFY, HOMOMORFIZMY, ZANURZENIA I PODDIGRAFY
 % ======================================================================
-\begin{frame}{Digrafy proste, homomorfizmy, zanurzenia i poddigrafy \cite{kubis2026}}
+\begin{frame}{Digrafy proste, homomorfizmy, zanurzenia i poddigrafy}
   \vspace{-4pt}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.55\textwidth}
@@ -126,11 +126,11 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 3/10: GRA BANACHA-MAZURA BM(F, W) I STRUKTURA F-GENERYCZNA
+% SLAJD 3/13: GRA BANACHA-MAZURA BM(F, W) I STRUKTURA F-GENERYCZNA
 % ======================================================================
-\begin{frame}{Gra Banacha--Mazura $\BM(\FF, W)$ i struktura $\FF$-generyczna \cite{kubis2026}}
+\begin{frame}{Gra Banacha--Mazura $\BM(\FF, W)$ i struktura $\FF$-generyczna}
   \vspace{-4pt}
-  \begin{mydef}[Klasa $\sigma\FF$, gra $\BM(\FF, W)$ i struktura $\FF$-generyczna (wykład)]
+  \begin{mydef}[Klasa $\sigma\FF$, gra $\BM(\FF, W)$ i struktura $\FF$-generyczna]
     {\footnotesize Niech $\FF$ będzie klasą struktur skończonych zamkniętą na izomorfizmy, a $\sigma\FF := \{\bigcup_{n \in \N} F_n : F_n \in \FF,\; F_n \subs F_{n+1} \text{ zanurzenie}\}$. Dla ustalonego $W \in \sigma\FF$ w grze $\BM(\FF, W)$ \textbf{Ewa} i \textbf{Adam} na przemian wybierają rozszerzenia (zanurzenia) z $\FF$:}
     \vspace{-3pt}
     \begin{center}
@@ -154,22 +154,22 @@
 
   \pause
   \vspace{-4pt}
-  \begin{exampleblock}{Wzorzec z wykładu (Fakt 3): graf generyczny, a nasz cel: $\FF = \Dfin$}
-    {\footnotesize \textbf{Graf prosty} $V = \ang{V, \sim}$ jest \textbf{grafem losowym}, gdy spełnia $(R)$: dla skończonych rozłącznych $A, B \subs V$ istnieje $v \notin A \cup B$ z $A \sim v$ i $B \not\sim v$. Z \textbf{Faktu 3} przeliczalny graf losowy (graf Rado) jest jedynym \textbf{grafem generycznym} (nad grafami skończonymi). My badamy klasę $\Dfin$ wszystkich skończonych digrafów (z $\emptyset$); wtedy $\sigma\Dfin$ to wszystkie \textbf{przeliczalne digrafy}!}
+  \begin{exampleblock}{Wzorzec klasyczny: graf generyczny, a nasz cel: $\FF = \Dfin$}
+    {\footnotesize \textbf{Graf prosty} $V = \ang{V, \sim}$ jest \textbf{grafem losowym}, gdy spełnia $(R)$: dla skończonych rozłącznych $A, B \subs V$ istnieje $v \notin A \cup B$ z $A \sim v$ i $B \not\sim v$. Przeliczalny graf losowy (graf Rado \cite{rado}) jest jedynym \textbf{grafem generycznym} (nad grafami skończonymi). My badamy klasę $\Dfin$ wszystkich skończonych digrafów (z $\emptyset$); wtedy $\sigma\Dfin$ to wszystkie \textbf{przeliczalne digrafy}!}
   \end{exampleblock}
 \end{frame}
 
 % ======================================================================
-% SLAJD 4/10: JEDYNOŚĆ I ZANURZANIE — FAKTY 1 I 2 Z WYKŁADU
+% SLAJD 4/13: JEDYNOŚĆ I ZANURZANIE
 % ======================================================================
-\begin{frame}{Jedyność i zanurzanie struktur z $\FF$ --- Fakty 1 i 2 z wykładu \cite{kubis2026}}
+\begin{frame}{Jedyność i zanurzanie struktur z $\FF$}
   \vspace{-4pt}
-  \begin{mythm}[Fakty 1 i 2 z wykładu (dla dowolnej klasy struktur skończonych $\FF$)]
+  \begin{mythm}[Jedyność i zanurzanie (dla dowolnej klasy struktur skończonych $\FF$)]
     {\footnotesize
     \begin{enumerate}
       \setlength{\itemsep}{1pt}
-      \item (\emph{Fakt 1}) Jeśli $W_0, W_1 \in \sigma\FF$ są $\FF$-generyczne, to \textbf{$W_0 \approx W_1$} (jedyność z dokładnością do izomorfizmu).
-      \item (\emph{Fakt 2}) Jeśli $W \in \sigma\FF$ jest $\FF$-generyczna, to dla każdego $F \in \FF$ istnieje zanurzenie $F \hookrightarrow W$.
+      \item Jeśli $W_0, W_1 \in \sigma\FF$ są $\FF$-generyczne, to \textbf{$W_0 \approx W_1$} (jedyność z dokładnością do izomorfizmu).
+      \item Jeśli $W \in \sigma\FF$ jest $\FF$-generyczna, to dla każdego $F \in \FF$ istnieje zanurzenie $F \hookrightarrow W$.
     \end{enumerate}}
   \end{mythm}
 
@@ -202,33 +202,120 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 5/10: WŁASNOŚĆ PRZEDŁUŻANIA (E) I WARUNEK (R_dig)
+% SLAJD 5/13: WŁASNOŚĆ PRZEDŁUŻANIA (E) — JAK PRZEDŁUŻAMY DIGRAFY?
 % ======================================================================
-\begin{frame}{Własność przedłużania $(E)$ i warunek rozszerzania $(R_{\mathrm{dig}})$}
-  \vspace{-4pt}
+\begin{frame}{Własność przedłużania $(E)$ --- jak przedłużamy kolejne digrafy?}
+  \vspace{-6pt}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.53\textwidth}
-      \begin{mydef}[Własność przedłużania $(E)$ \cite{kubis2026}]
-        {\footnotesize Struktura $W \in \sigma\FF$ ma \textbf{własność przedłużania $(E)$ dla $\FF$}, gdy:
+    \begin{column}{0.48\textwidth}
+      \begin{mydef}[Własność przedłużania $(E)$]
+        {\scriptsize Struktura $W \in \sigma\FF$ ma \textbf{własność przedłużania $(E)$ dla $\FF$}, gdy:
         \begin{enumerate}
           \setlength{\itemsep}{0pt}
-          \item dla każdego zanurzenia $F_1 \subs F_2$ ($F_1, F_2 \in \FF$) każde zanurzenie $e \colon F_1 \hookrightarrow W$ przedłuża się do $f \colon F_2 \hookrightarrow W$;
+          \item dla każdego zanurzenia $F_1 \subs F_2$ ($F_1, F_2 \in \FF$) każde zanurzenie $e \colon F_1 \hookrightarrow W$ przedłuża się do $f \colon F_2 \hookrightarrow W$ ($f|_{F_1} = e$);
           \item $\forall\, F \in \FF$ istnieje zanurzenie $e \colon F \hookrightarrow W$.
         \end{enumerate}
-        {\scriptsize (Gdy $\emptyset \in \FF$, jak w $\Dfin$, punkt (2) wynika z (1) dla $F_1 = \emptyset$.)}}
+        (Gdy $\emptyset \in \FF$, jak w $\Dfin$, punkt (2) wynika z (1) dla $F_1 = \emptyset$.)}
       \end{mydef}
 
       \pause
-      \vspace{-5pt}
-      \begin{mydef}[Warunek rozszerzania $(R_{\mathrm{dig}})$]
-        {\footnotesize Digraf $G = \ang{V, \to}$ spełnia \textbf{$(R_{\mathrm{dig}})$}, gdy dla każdych parami rozłącznych skończonych $A, B, C \subs V$ istnieje $p \in V \setminus (A \cup B \cup C)$ takie, że $A \to p \to B$ oraz $p \incomp C$ (łuki w $A \cup B \cup C$ dowolne!).}
-      \end{mydef}
+      \vspace{-7pt}
+      \begin{block}{Jak przedłużamy krok po kroku?}
+        {\scriptsize Mamy skończony digraf $F_1$ zanurzony w $W$ ($e \colon F_1 \hookrightarrow W$) oraz większy digraf $F_2 \supseteq F_1$.
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item Nowe wierzchołki $V_{F_2} \setminus V_{F_1}$ dokładamy \textbf{po jednym}: $F_1 = H_0 \subs H_1 \subs \dots \subs H_k = F_2$.
+          \item Dla nowego wierzchołka $v$ znajdujemy w $W$ punkt $p = f(v)$ poza obrazem, który ma \textbf{identyczne relacje} z obrazami wcześniejszych wierzchołków!
+        \end{itemize}}
+      \end{block}
     \end{column}
-    \begin{column}{0.45\textwidth}
-      \onslide<2->{
+    \begin{column}{0.50\textwidth}
+      \onslide<1->{
       \begin{center}
       \vspace{-2pt}
-      \begin{tikzpicture}[scale=0.74, transform shape]
+      \begin{tikzpicture}[scale=0.82, transform shape]
+        \node[font=\scriptsize\bfseries] at (1.55, 1.80) {(a) Diagram przemienny własności $(E)$};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=4pt] (F1) at (0, 1.10) {$F_1$};
+        \node[draw=red!75!black, fill=red!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=4pt] (F2) at (3.1, 1.10) {$F_2$};
+        \node[draw=green!50!black, fill=green!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=4pt] (W) at (1.55, -0.30) {$W$};
+        \draw[-latex, thick] (F1) -- node[above, font=\scriptsize] {zanurzenie $\subs$} (F2);
+        \draw[-latex, thick, blue!70!black] (F1) -- node[below left, font=\scriptsize] {$e$ (dane)} (W);
+        \draw[-latex, thick, dashed, red!75!black] (F2) -- node[below right, font=\scriptsize] {$\exists\, f$ ($f|_{F_1}=e$)} (W);
+      \end{tikzpicture}
+      \end{center}
+      }
+
+      \onslide<2->{
+      \vspace{-8pt}
+      \begin{center}
+      \begin{tikzpicture}[
+          scale=0.79, transform shape,
+          v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
+          vn/.style={circle, draw=red!75!black, fill=red!14, thick, inner sep=1.8pt, font=\scriptsize}]
+        \node[font=\scriptsize\bfseries] at (3.35, 2.25) {(b) Krok przedłużenia $F_1 \to F_2 = F_1 \cup \{v\}$ w $W$};
+
+        % Lewa strona: F1 wewnątrz F2
+        \draw[rounded corners=6pt, draw=gray!70, fill=gray!6, dashed] (-0.35, -0.25) rectangle (2.15, 1.92);
+        \node[font=\scriptsize, gray!70!black] at (1.75, 1.70) {$F_2$};
+        \draw[rounded corners=5pt, draw=blue!60!black, fill=blue!6] (-0.18, 0.80) rectangle (1.92, 1.54);
+        \node[font=\scriptsize, blue!70!black] at (0.05, 1.38) {$F_1$};
+        \node[v] (x) at (0.35, 1.05) {$x$};
+        \node[v] (y) at (1.55, 1.05) {$y$};
+        \draw[-latex, thick] (x) -- (y);
+        \node[vn] (v) at (0.95, 0.05) {$v$};
+        \draw[-latex, thick, green!50!black] (x) -- (v);
+        \draw[dashed, thick, orange!80!black] (v) -- node[right, font=\tiny] {$\incomp$} (y);
+
+        % Strzałka między F2 a W
+        \draw[-latex, very thick, blue!70!black] (2.30, 1.15) -- node[above, font=\scriptsize] {$e$} (3.55, 1.15);
+        \draw[-latex, very thick, dashed, red!75!black] (2.30, 0.35) -- node[below, font=\scriptsize] {$f(v):=p$} (3.55, 0.35);
+
+        % Prawa strona: struktura W
+        \draw[rounded corners=10pt, draw=green!50!black, fill=green!5, thick] (3.70, -0.35) rectangle (6.95, 1.92);
+        \node[font=\scriptsize\bfseries, green!45!black] at (6.62, 1.70) {$W$};
+        \node[v, draw=blue!70!black] (ex) at (4.45, 1.15) {\tiny $e(x)$};
+        \node[v, draw=blue!70!black] (ey) at (6.10, 1.15) {\tiny $e(y)$};
+        \draw[-latex, thick, blue!70!black] (ex) -- (ey);
+        \node[vn] (p) at (5.25, 0.08) {$p$};
+        \draw[-latex, thick, green!50!black] (ex) -- (p);
+        \draw[dashed, thick, orange!80!black] (p) -- node[right, font=\tiny] {$\incomp$} (ey);
+        % Inne punkty tła W
+        \fill[gray!45] (4.05, 0.25) circle (1.3pt);
+        \fill[gray!45] (6.45, 0.35) circle (1.3pt);
+        \fill[gray!45] (5.25, 1.66) circle (1.3pt);
+      \end{tikzpicture}
+      \end{center}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 6/13: WARUNEK ROZSZERZANIA (R_dig) I RÓWNOWAŻNOŚĆ (R_dig) <=> (E)
+% ======================================================================
+\begin{frame}{Warunek rozszerzania $(R_{\mathrm{dig}})$ i równoważność $(R_{\mathrm{dig}}) \iff (E)$}
+  \vspace{-4pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      \begin{mydef}[Warunek rozszerzania $(R_{\mathrm{dig}})$]
+        {\footnotesize Digraf $G = \ang{V, \to}$ spełnia \textbf{$(R_{\mathrm{dig}})$}, gdy dla każdych parami rozłącznych skończonych $A, B, C \subs V$ (łuki w $A \cup B \cup C$ dowolne!) istnieje wierzchołek $p \in V \setminus (A \cup B \cup C)$ taki, że $A \to p \to B$ oraz $p \incomp C$.}
+      \end{mydef}
+
+      \pause
+      \vspace{-4pt}
+      \begin{mylem}[$(R_{\mathrm{dig}}) \iff (E)$ dla $\Dfin$]
+        {\scriptsize Digraf $G$ spełnia $(R_{\mathrm{dig}}) \iff G$ ma własność $(E)$ dla $\Dfin$ (w szczególności $G$ jest nieskończony).
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item \textbf{($\Leftarrow$):} Dla $A, B, C$ kładziemy $F_1 = A \cup B \cup C$ i dokładamy $v$ z $A \to v \to B$, $v \incomp C$; przedłużenie $\id_{F_1}$ daje $p := f(v)$.
+          \item \textbf{($\Rightarrow$):} Indukcja po $|V_{F_2} \setminus V_{F_1}|$: dokładając po jednym wierzchołku $v$, rozbijamy obraz $f'[F']$ na zbiory $A, B, C$ według relacji z $v$ i z $(R_{\mathrm{dig}})$ bierzemy $f(v) := p$!
+        \end{itemize}}
+      \end{mylem}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{center}
+      \vspace{0pt}
+      \begin{tikzpicture}[scale=0.79, transform shape]
         \draw[rounded corners=7pt, fill=green!8, draw=green!50!black, thick] (-3.25, 0.7) rectangle (-1.35, 1.80);
         \node[font=\footnotesize, green!45!black, align=center] at (-2.30, 1.25) {$A$\\ ($a \to p$)};
 
@@ -247,85 +334,280 @@
         \draw[dashed, thick, orange!80!black] (P) -- node[right, font=\scriptsize] {$\incomp$} (0, -0.10);
       \end{tikzpicture}
       \end{center}
-      \vspace{-6pt}
-      \begin{mylem}[$(R_{\mathrm{dig}}) \iff (E)$ dla $\Dfin$]
-        {\scriptsize Digraf $G$ spełnia $(R_{\mathrm{dig}}) \iff G$ ma własność $(E)$ dla $\Dfin$ (w szczególności $G$ jest nieskończony).\\
-        \textbf{Dowód ($\Rightarrow$):} indukcja po $|V_{F_2} \setminus V_{F_1}|$; dokładając wierzchołek $v$, rozbijamy obraz $f'[F']$ na $A, B, C$ według relacji z $v$ i kładziemy $f(v) := p$ z $(R_{\mathrm{dig}})$.}
-      \end{mylem}
+
+      \onslide<2->{
+      \vspace{-2pt}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.75, transform shape]
+        \node[font=\scriptsize\bfseries] at (3.25, 0.85) {Indukcyjne przedłużanie $e \colon F_1 \hookrightarrow G$ do $f \colon F_2 \hookrightarrow G$};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3pt] (h0) at (0, 0) {$F_1$};
+        \node[draw=blue!60!black, fill=blue!5, rounded corners=4pt, font=\scriptsize, inner sep=3pt] (h1) at (2.25, 0) {$F_1 \cup \{v_1\}$};
+        \node[font=\footnotesize] (hd) at (4.35, 0) {$\cdots$};
+        \node[draw=red!75!black, fill=red!8, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3pt] (hk) at (6.30, 0) {$F_2$};
+        \draw[-latex, thick, green!50!black] (h0) -- node[above, font=\tiny] {$(R_{\mathrm{dig}})$} node[below, font=\tiny] {$+v_1 \mapsto p_1$} (h1);
+        \draw[-latex, thick, green!50!black] (h1) -- node[above, font=\tiny] {$(R_{\mathrm{dig}})$} (hd);
+        \draw[-latex, thick, green!50!black] (hd) -- node[above, font=\tiny] {$(R_{\mathrm{dig}})$} node[below, font=\tiny] {$+v_k \mapsto p_k$} (hk);
+      \end{tikzpicture}
+      \end{center}
       }
     \end{column}
   \end{columns}
 \end{frame}
 
 % ======================================================================
-% SLAJD 6/10: STRATEGIA WYGRYWAJĄCA ADAMA — FAKT 4 Z WYKŁADU
+% SLAJD 7/13: STRATEGIA WYGRYWAJĄCA ADAMA — ILUSTRACJA DOWODU
 % ======================================================================
-\begin{frame}{Strategia wygrywająca Adama --- Fakt 4 z wykładu \cite{kubis2026}}
-  \vspace{-4pt}
-  \begin{mythm}[Fakt 4 z wykładu: własność $(E)$ daje generyczność]
-    {\footnotesize Jeśli klasa struktur skończonych $\FF$ jest zamknięta na izomorfizmy, a $W \in \sigma\FF$ ma \textbf{własność przedłużania $(E)$ dla $\FF$}, to $W$ jest \textbf{$\FF$-generyczna}! W szczególności każdy przeliczalny digraf z $(R_{\mathrm{dig}})$ jest $\Dfin$-generyczny.}
+\begin{frame}{Strategia wygrywająca Adama z własności $(E)$}
+  \vspace{-5pt}
+  \begin{mythm}[Własność $(E)$ daje generyczność]
+    {\scriptsize Jeśli klasa struktur skończonych $\FF$ jest zamknięta na izomorfizmy, a $W \in \sigma\FF$ ma \textbf{własność przedłużania $(E)$ dla $\FF$}, to $W$ jest \textbf{$\FF$-generyczna}! W szczególności każdy przeliczalny digraf z $(R_{\mathrm{dig}})$ jest $\Dfin$-generyczny.}
   \end{mythm}
 
   \pause
+  \vspace{-5pt}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.81, transform shape]
+    % Górny rząd: gra BM(F, W)
+    \node[font=\scriptsize\bfseries, anchor=east] at (-0.65, 1.75) {Gra $\BM(\FF,W)$:};
+    \node[draw=red!70!black, fill=red!8, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3.5pt] (a0) at (0.35, 1.75) {$A_0$ (Ewa)};
+    \node[draw=blue!70!black, fill=blue!10, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3.5pt] (a1) at (3.05, 1.75) {$A_1$ ($+v_0$)};
+    \node[draw=red!70!black, fill=red!8, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3.5pt] (a2) at (5.85, 1.75) {$A_2$ (Ewa)};
+    \node[draw=blue!70!black, fill=blue!10, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3.5pt] (a3) at (8.55, 1.75) {$A_3$ ($+v_1$)};
+    \node[font=\footnotesize] (ad) at (10.25, 1.75) {$\cdots$};
+    \node[draw=green!50!black, fill=green!10, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3.5pt] (ainf) at (12.05, 1.75) {$A_\infty = \bigcup_k A_k$};
+
+    \draw[-latex, thick] (a0) -- node[above, font=\tiny] {$\subs$} (a1);
+    \draw[-latex, thick] (a1) -- node[above, font=\tiny] {$\subs$} (a2);
+    \draw[-latex, thick] (a2) -- node[above, font=\tiny] {$\subs$} (a3);
+    \draw[-latex, thick] (a3) -- (ad);
+    \draw[-latex, thick, green!50!black] (ad) -- (ainf);
+
+    % Dolny rząd: cel W = {w_0, w_1, w_2, ...}
+    \draw[rounded corners=7pt, draw=green!50!black, fill=green!6, thick] (-0.45, -0.35) rectangle (13.35, 0.35);
+    \node[font=\scriptsize\bfseries, green!45!black, anchor=east] at (-0.65, 0.0) {Cel $W$:};
+    \node[font=\scriptsize, green!45!black] at (0.35, 0.0) {$e_0[A_0]$};
+    \node[circle, draw=blue!75!black, fill=blue!15, thick, inner sep=1.8pt, font=\scriptsize\bfseries] (w0) at (3.05, 0.0) {$w_0$};
+    \node[font=\scriptsize, green!45!black] at (5.85, 0.0) {$e_2[A_2]$};
+    \node[circle, draw=blue!75!black, fill=blue!15, thick, inner sep=1.8pt, font=\scriptsize\bfseries] (w1) at (8.55, 0.0) {$w_1$};
+    \node[font=\scriptsize, green!45!black] at (10.25, 0.0) {$\cdots$};
+    \node[font=\scriptsize\bfseries, green!45!black] (wlab) at (12.05, 0.0) {$W = \{w_0, w_1, \dots\}$};
+
+    % Pionowe strzałki (tam i z powrotem)
+    \draw[-latex, thick, green!50!black] (a0) -- node[right, font=\tiny, align=left] {$e_0$\\z $(E)$(2)} (0.35, 0.35);
+    \draw[-latex, thick, dashed, blue!70!black] (w0) -- node[right, font=\tiny, align=left] {pokryj $w_0$\\$e_1(v_0):=w_0$} (a1);
+    \draw[-latex, thick, green!50!black] (a2) -- node[right, font=\tiny, align=left] {$e_2$\\przedłuż z $(E)$(1)} (5.85, 0.35);
+    \draw[-latex, thick, dashed, blue!70!black] (w1) -- node[right, font=\tiny, align=left] {pokryj $w_1$\\$e_3(v_1):=w_1$} (a3);
+    \draw[-latex, very thick, green!45!black] (ainf) -- node[right, font=\scriptsize\bfseries] {$e_\infty \colon \approx$} (12.05, 0.35);
+  \end{tikzpicture}
+  \end{center}
+
+  \pause
   \vspace{-6pt}
-  \begin{block}{Dowód: jawna strategia Adama w $\BM(\FF, W)$ (ilustracja na digrafach $\Dfin$)}
-    {\footnotesize Ponumerujmy $W = \{w_0, w_1, w_2, \dots\}$. Równolegle do partii $A_0 \subs A_1 \subs A_2 \subs \dots$ Adam utrzymuje (deterministycznie) rosnący ciąg zanurzeń $e_k \colon A_k \hookrightarrow W$:
+  \begin{block}{Dowód (strategia „tam i z powrotem” dla ponumerowanego $W = \{w_0, w_1, \dots\}$)}
+    {\scriptsize Równolegle do partii $A_0 \subs A_1 \subs \dots$ Adam utrzymuje (deterministycznie) rosnący ciąg zanurzeń $e_k \colon A_k \hookrightarrow W$:
     \begin{enumerate}
-      \setlength{\itemsep}{1pt}
-      \item \textbf{Ruch Ewy $A_{2n}$ ($n \in \N$):} Dla $n = 0$ bierzemy $e_0 \colon A_0 \hookrightarrow W$ z części (2) w $(E)$, a dla $n \wlr 1$ przedłużamy $e_{2n-1}$ do $e_{2n} \colon A_{2n} \hookrightarrow W$ z części (1) w $(E)$.
-      \item \textbf{Pokrycie celu $w_n \in W$:}
-      \begin{itemize}
-        \setlength{\itemsep}{0pt}
-        \item Jeśli $w_n \in e_{2n}[A_{2n}]$, Adam kładzie $A_{2n+1} := A_{2n}$ oraz $e_{2n+1} := e_{2n}$.
-        \item Jeśli $w_n \notin e_{2n}[A_{2n}]$, Adam dokłada $v_n \notin A_{2n}$ z relacjami skopiowanymi z $W$ i kładzie $e_{2n+1}(v_n) := w_n$!
-      \end{itemize}
-      \item \textbf{Wynik:} $e_\infty := \bigcup_{k=0}^{\infty} e_k \colon A_\infty \to W$ jest zanurzeniem i surjekcją (bo $w_n \in e_{2n+1}[A_{2n+1}]$), czyli \textbf{$A_\infty \approx W$}!
+      \setlength{\itemsep}{0pt}
+      \item \textbf{\textcolor{green!45!black}{Po ruchu Ewy $A_{2n}$:}} przedłuża zanurzenie do $e_{2n} \colon A_{2n} \hookrightarrow W$ z własności $(E)$ (dla $n=0$ część (2), dla $n \wlr 1$ część (1)).
+      \item \textbf{\textcolor{blue!70!black}{Ruch Adama $A_{2n+1}$ (pokrycie $w_n$):}} jeśli $w_n \in e_{2n}[A_{2n}]$, kładzie $A_{2n+1}:=A_{2n}$; inaczej dokłada nowy wierzchołek $v_n \notin A_{2n}$ z łukami skopiowanymi z $W$ i ustawia $e_{2n+1}(v_n) := w_n$.
+      \item \textbf{Wynik:} $e_\infty := \bigcup_{k=0}^{\infty} e_k \colon A_\infty \to W$ jest zanurzeniem i surjekcją (każdy $w_n$ trafia do obrazu) $\implies \mathbf{A_\infty \approx W}$!
     \end{enumerate}}
   \end{block}
 \end{frame}
 
 % ======================================================================
-% SLAJD 7/10: ISTNIENIE I — JAWNY TRÓJKOWY MODEL RADO
+% SLAJD 8/13: PRZYPOMNIENIE — KLASYCZNY BINARNY GRAF RADO
 % ======================================================================
-\begin{frame}{Istnienie I: jawny trójkowy model Rado \cite{kubis2026,rado}}
-  \vspace{-4pt}
-  {\scriptsize \textit{Wykład (Tw. 1):} binarny graf Rado ($k \sim n \iff k$-ty bit $n$ to $1$) uogólniamy na bazę $3$!}
-  \vspace{-4pt}
+\begin{frame}{Przypomnienie: klasyczny binarny graf Rado $\ang{\N, \sim_2}$ \cite{rado}}
+  \vspace{-6pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{mydef}[Binarny model grafu Rado]
+        {\scriptsize Zapisujemy $n \in \N$ \textbf{dwójkowo}: $n = \sum_{k=0}^\infty b_k(n) \cdot 2^k$ ($b_k(n) \in \{0, 1\}$). Dla $m < n$ łączymy wierzchołki krawędzią, gdy $m$-ty bit liczby $n$ (od prawej, od pozycji $0$) to $1$: $\mathbf{m \sim_2 n \iff b_m(n) = 1}$.}
+      \end{mydef}
+
+      \pause
+      \vspace{-7pt}
+      \begin{block}{Dlaczego zachodzi warunek $(R)$?}
+        {\scriptsize Dla skończonych rozłącznych $A, B \subs \N$ kładziemy $M := \max(A \cup B) + 1$ oraz $p := \textcolor{red!75!black}{2^M} + \sum_{a \in A} \textcolor{green!45!black}{1} \cdot 2^a$. Wtedy $p > x$, bit $b_a(p) = 1$ ($a \sim_2 p$ dla $a \in A$) i $b_b(p) = 0$ ($b \not\sim_2 p$ dla $b \in B$)!}
+      \end{block}
+
+      \pause
+      \vspace{-7pt}
+      \begin{alertblock}{Przejście do digrafów: baza $2 \longrightarrow$ baza $3$!}
+        {\scriptsize Graf prosty: \textbf{2 stany} pary ($0$: brak, $1$: krawędź) $\implies$ baza \textbf{$2$}.\\
+        Digraf: \textbf{3 stany} pary ($0$: $\incomp$, $1$: $m \to n$, $2$: $n \to m$) $\implies$ baza \textbf{$3$}!}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      {\scriptsize
+      \begin{center}
+      \textbf{Bity liczb $0, \dots, 5$ i krawędzie w $\ang{\N, \sim_2}$:}\\[2pt]
+      \begin{tabular}{@{}c@{\;\;}c@{\;\;}l@{}}
+        \toprule
+        $n$ & zapis $(b_2 b_1 b_0)_2$ & krawędzie do $m < n$ \\
+        \midrule
+        $0$ & $(0\,0\,0)_2$ & brak \\
+        $1$ & $(0\,0\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 1$ \\
+        $2$ & $(0\,\textcolor{green!45!black}{\mathbf{1}}\,0)_2$ & $1 \sim 2$ \\
+        $3$ & $(0\,\textcolor{green!45!black}{\mathbf{1}}\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 3,\; 1 \sim 3$ \\
+        $4$ & $(\textcolor{green!45!black}{\mathbf{1}}\,0\,0)_2$ & $2 \sim 4$ \\
+        $5$ & $(\textcolor{green!45!black}{\mathbf{1}}\,0\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 5,\; 2 \sim 5$ \\
+        \bottomrule
+      \end{tabular}
+      \end{center}}
+
+      \vspace{-4pt}
+      \begin{center}
+      \begin{tikzpicture}[
+          scale=0.80, transform shape,
+          v/.style={circle, draw=blue!70!black, fill=blue!8, thick, inner sep=2.0pt, font=\scriptsize\bfseries}]
+        \node[v] (n0) at (0, 1.30) {$0$};
+        \node[v] (n1) at (2.1, 1.30) {$1$};
+        \node[v] (n2) at (4.2, 1.30) {$2$};
+        \node[v] (n3) at (1.05, 0.0) {$3$};
+        \node[v] (n5) at (2.75, 0.0) {$5$};
+        \node[v] (n4) at (4.55, 0.0) {$4$};
+        \draw[thick] (n0) -- (n1);
+        \draw[thick] (n1) -- (n2);
+        \draw[thick] (n0) -- (n3);
+        \draw[thick] (n1) -- (n3);
+        \draw[thick] (n2) -- (n4);
+        \draw[thick] (n0) -- (n5);
+        \draw[thick] (n2) -- (n5);
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 9/13: ISTNIENIE I — JAWNY TRÓJKOWY MODEL RADO
+% ======================================================================
+\begin{frame}{Istnienie I: trójkowy model Rado $\ang{\N, \to_3}$ \cite{rado}}
+  \vspace{-6pt}
   \begin{mythm}[Trójkowy model generycznego digrafu $\ang{\N, \to_3}$]
-    {\footnotesize Niech $n = \sum_{k=0}^{\infty} d_k(n) \cdot 3^k$ ($d_k(n) \in \{0, 1, 2\}$) będzie zapisem $n \in \N$ w \textbf{systemie trójkowym}. Dla $m < n$ kładziemy:
-    \vspace{-5pt}
+    {\footnotesize Niech $n = \sum_{k=0}^{\infty} d_k(n) \cdot 3^k$ ($d_k(n) \in \{0, 1, 2\}$) będzie jednoznacznym zapisem liczby $n \in \N$ w \textbf{systemie trójkowym}. Dla każdych $m < n$ kładziemy:
+    \vspace{-6pt}
     \begin{equation*}
-      m \to_3 n \iff d_m(n) = 1, \qquad n \to_3 m \iff d_m(n) = 2, \qquad m \incomp_3 n \iff d_m(n) = 0.
+      m \to_3 n \iff \textcolor{green!45!black}{d_m(n) = 1}, \qquad n \to_3 m \iff \textcolor{blue!70!black}{d_m(n) = 2}, \qquad m \incomp_3 n \iff \textcolor{orange!80!black}{d_m(n) = 0}.
     \end{equation*}
     \vspace{-12pt}\\
-    Wówczas $\ang{\N, \to_3}$ spełnia $(R_{\mathrm{dig}})$, czyli jest jedynym generycznym grafem skierowanym $\ang{\DD, \to}$!}
+    Wówczas $\ang{\N, \to_3}$ spełnia warunek rozszerzania $(R_{\mathrm{dig}})$, czyli jest jedynym generycznym grafem skierowanym $\ang{\DD, \to}$!}
   \end{mythm}
 
   \pause
   \vspace{-7pt}
-  \begin{block}{Dowód $(R_{\mathrm{dig}})$: wzór na świadka bez przeniesień!}
-    {\footnotesize Dla rozłącznych skończonych $A, B, C \subs \N$ kładziemy $M := \max(A \cup B \cup C) + 1$ (lub $M := 0$) i:
-    \vspace{-3pt}
+  \begin{block}{Dowód $(R_{\mathrm{dig}})$: wzór na świadka $p$ bez przeniesień}
+    {\scriptsize Dla parami rozłącznych skończonych $A, B, C \subs \N$ kładziemy $M := \max(A \cup B \cup C) + 1$ (gdy suma pusta, $M := 0$) i definiujemy liczbę:
+    \vspace{-5pt}
     \begin{equation*}
       p \; := \; \textcolor{red!75!black}{3^M} + \sum_{a \in A} \textcolor{green!45!black}{1} \cdot 3^a + \sum_{b \in B} \textcolor{blue!70!black}{2} \cdot 3^b.
     \end{equation*}
-    \vspace{-9pt}\\
-    Składnik $\textcolor{red!75!black}{3^M}$ gwarantuje $p \wlr 3^M > M > x$ dla $x \in A \cup B \cup C$, a cyfry dają $d_a(p) = 1$ ($a \to_3 p$), $d_b(p) = 2$ ($p \to_3 b$) i $d_c(p) = 0$ ($p \incomp_3 c$)!}
+    \vspace{-11pt}
+    \begin{enumerate}
+      \setlength{\itemsep}{0pt}
+      \item \textbf{Brak przeniesień:} zbiory $A, B, C$ są rozłączne i $a, b < M$, więc każda potęga $3^k$ pojawia się co najwyżej raz --- wzór jest wprost zapisem trójkowym $p$!
+      \item \textbf{Gwarancja $x < p$:} składnik $\textcolor{red!75!black}{3^M}$ daje $p \wlr 3^M > M > x$ dla każdego $x \in A \cup B \cup C$, więc $p \notin A \cup B \cup C$ i możemy odczytywać relację z cyfr $p$.
+      \item \textbf{Odczyt cyfr:} $d_a(p) = \textcolor{green!45!black}{1}$ ($a \to_3 p$), $d_b(p) = \textcolor{blue!70!black}{2}$ ($p \to_3 b$), $d_c(p) = \textcolor{orange!80!black}{0}$ ($p \incomp_3 c$).
+    \end{enumerate}}
   \end{block}
-
-  \pause
-  \vspace{-7pt}
-  \begin{exampleblock}{Konkretny przykład: $A = \{0, 2\}$, $B = \{1\}$, $C = \{3\}$ ($M = 4$)}
-    {\footnotesize $p = \textcolor{red!75!black}{1}\cdot 3^4 + \textcolor{orange!80!black}{0}\cdot 3^3 + \textcolor{green!45!black}{1}\cdot 3^2 + \textcolor{blue!70!black}{2}\cdot 3^1 + \textcolor{green!45!black}{1}\cdot 3^0 = \mathbf{97} = (\textcolor{red!75!black}{1}\textcolor{orange!80!black}{0}\textcolor{green!45!black}{1}\textcolor{blue!70!black}{2}\textcolor{green!45!black}{1})_3$ $\implies 0 \to_3 97,\; 97 \to_3 1,\; 2 \to_3 97,\; 97 \incomp_3 3$!}
-  \end{exampleblock}
 \end{frame}
 
 % ======================================================================
-% SLAJD 8/10: ISTNIENIE II — LOSOWY DIGRAF ERDŐSA-RÉNYIEGO
+% SLAJD 10/13: KONKRETNY PRZYKŁAD KROK PO KROKU — ŚWIADEK p = 97
 % ======================================================================
-\begin{frame}{Istnienie II: losowy digraf Erdősa--Rényiego \cite{kubis2026,erdosrenyi}}
+\begin{frame}{Przykład krok po kroku: jak kodujemy świadka $p$ w modelu trójkowym?}
+  \vspace{-6pt}
+  \begin{exampleblock}{Cel: świadek $p > 3$ dla $A = \{0, 2\}$, $B = \{1\}$, $C = \{3\}$ ($M = \max\{0,1,2,3\}+1 = 4$)}
+    {\scriptsize Chcemy w $\ang{\N, \to_3}$ uzyskać dokładnie: $\textcolor{green!45!black}{0 \to_3 p}$, $\textcolor{green!45!black}{2 \to_3 p}$ (zbiór $A$), $\textcolor{blue!70!black}{p \to_3 1}$ (zbiór $B$) oraz $\textcolor{orange!80!black}{p \incomp_3 3}$ (zbiór $C$).}
+  \end{exampleblock}
+
+  \pause
+  \vspace{-5pt}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.84, transform shape]
+    % Etykiety wierszy po lewej
+    \node[font=\scriptsize\bfseries, anchor=east] at (-0.25, 1.55) {Pozycja $k$ (wierzchołek):};
+    \node[font=\scriptsize\bfseries, anchor=east] at (-0.25, 1.05) {Zbiór / rola:};
+    \node[font=\scriptsize\bfseries, anchor=east] at (-0.25, 0.55) {Żądana relacja z $p$:};
+    \node[font=\scriptsize\bfseries, anchor=east] at (-0.25, -0.05) {Cyfra $d_k(p)$ w bazie $3$:};
+    \node[font=\scriptsize\bfseries, anchor=east] at (-0.25, -0.62) {Wkład $d_k(p)\cdot 3^k$:};
+
+    % Kolumna k = 4 (M)
+    \node[font=\scriptsize\bfseries, text=red!75!black] at (1.1, 1.55) {$k = 4$ ($M$)};
+    \node[font=\scriptsize, text=red!75!black] at (1.1, 1.05) {zabezpieczenie};
+    \node[font=\scriptsize, text=red!75!black] at (1.1, 0.55) {$p > 3$};
+    \node[draw=red!75!black, fill=red!12, rounded corners=3pt, thick, minimum width=1.4cm, minimum height=0.48cm, font=\small\bfseries, text=red!75!black] at (1.1, -0.05) {$1$};
+    \node[font=\scriptsize, text=red!75!black] at (1.1, -0.62) {$1 \cdot 3^4 = 81$};
+
+    % Kolumna k = 3 (C)
+    \node[font=\scriptsize\bfseries, text=orange!80!black] at (3.25, 1.55) {$k = 3$};
+    \node[font=\scriptsize, text=orange!80!black] at (3.25, 1.05) {$3 \in C$};
+    \node[font=\scriptsize, text=orange!80!black] at (3.25, 0.55) {$p \incomp_3 3$};
+    \node[draw=orange!80!black, fill=orange!12, rounded corners=3pt, thick, minimum width=1.4cm, minimum height=0.48cm, font=\small\bfseries, text=orange!80!black] at (3.25, -0.05) {$0$};
+    \node[font=\scriptsize, text=orange!80!black] at (3.25, -0.62) {$0 \cdot 3^3 = 0$};
+
+    % Kolumna k = 2 (A)
+    \node[font=\scriptsize\bfseries, text=green!45!black] at (5.40, 1.55) {$k = 2$};
+    \node[font=\scriptsize, text=green!45!black] at (5.40, 1.05) {$2 \in A$};
+    \node[font=\scriptsize, text=green!45!black] at (5.40, 0.55) {$2 \to_3 p$};
+    \node[draw=green!50!black, fill=green!12, rounded corners=3pt, thick, minimum width=1.4cm, minimum height=0.48cm, font=\small\bfseries, text=green!45!black] at (5.40, -0.05) {$1$};
+    \node[font=\scriptsize, text=green!45!black] at (5.40, -0.62) {$1 \cdot 3^2 = 9$};
+
+    % Kolumna k = 1 (B)
+    \node[font=\scriptsize\bfseries, text=blue!70!black] at (7.55, 1.55) {$k = 1$};
+    \node[font=\scriptsize, text=blue!70!black] at (7.55, 1.05) {$1 \in B$};
+    \node[font=\scriptsize, text=blue!70!black] at (7.55, 0.55) {$p \to_3 1$};
+    \node[draw=blue!70!black, fill=blue!12, rounded corners=3pt, thick, minimum width=1.4cm, minimum height=0.48cm, font=\small\bfseries, text=blue!70!black] at (7.55, -0.05) {$2$};
+    \node[font=\scriptsize, text=blue!70!black] at (7.55, -0.62) {$2 \cdot 3^1 = 6$};
+
+    % Kolumna k = 0 (A)
+    \node[font=\scriptsize\bfseries, text=green!45!black] at (9.70, 1.55) {$k = 0$};
+    \node[font=\scriptsize, text=green!45!black] at (9.70, 1.05) {$0 \in A$};
+    \node[font=\scriptsize, text=green!45!black] at (9.70, 0.55) {$0 \to_3 p$};
+    \node[draw=green!50!black, fill=green!12, rounded corners=3pt, thick, minimum width=1.4cm, minimum height=0.48cm, font=\small\bfseries, text=green!45!black] at (9.70, -0.05) {$1$};
+    \node[font=\scriptsize, text=green!45!black] at (9.70, -0.62) {$1 \cdot 3^0 = 1$};
+  \end{tikzpicture}
+  \end{center}
+
+  \pause
+  \vspace{-7pt}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Wynik: $p = 81 + 0 + 9 + 6 + 1 = \mathbf{97} = (\textcolor{red!75!black}{1}\textcolor{orange!80!black}{0}\textcolor{green!45!black}{1}\textcolor{blue!70!black}{2}\textcolor{green!45!black}{1})_3$}
+        {\scriptsize Zapis trójkowy liczby $97$ to dokładnie ciąg wybranych cyfr: każda cyfra $d_k(97)$ na pozycji $k \in \{0,1,2,3\}$ działa jak niezależny \textbf{„przełącznik”} ustalający relację między wierzchołkiem $k$ a wierzchołkiem $97$!}
+      \end{block}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{center}
+      \begin{tikzpicture}[
+          scale=0.80, transform shape,
+          va/.style={circle, draw=green!50!black, fill=green!10, thick, inner sep=2.2pt, font=\scriptsize\bfseries},
+          vb/.style={circle, draw=blue!70!black, fill=blue!10, thick, inner sep=2.2pt, font=\scriptsize\bfseries},
+          vc/.style={circle, draw=orange!80!black, fill=orange!12, thick, inner sep=2.2pt, font=\scriptsize\bfseries},
+          vp/.style={circle, draw=red!75!black, fill=red!14, thick, inner sep=2.6pt, font=\footnotesize\bfseries}]
+        \node[va] (v0) at (0.0, 1.10) {$0$};
+        \node[va] (v2) at (0.0, -0.05) {$2$};
+        \node[vp] (p) at (2.45, 0.52) {$97$};
+        \node[vb] (v1) at (4.75, 1.10) {$1$};
+        \node[vc] (v3) at (4.75, -0.05) {$3$};
+
+        \draw[-latex, thick, green!50!black] (v0) -- node[above, font=\tiny] {$d_0=1$} (p);
+        \draw[-latex, thick, green!50!black] (v2) -- node[below, font=\tiny] {$d_2=1$} (p);
+        \draw[-latex, thick, blue!70!black] (p) -- node[above, font=\tiny] {$d_1=2$} (v1);
+        \draw[dashed, thick, orange!80!black] (p) -- node[below, font=\tiny] {$d_3=0\; (\incomp)$} (v3);
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 11/13: ISTNIENIE II — LOSOWY DIGRAF ERDŐSA-RÉNYIEGO
+% ======================================================================
+\begin{frame}{Istnienie II: losowy digraf Erdősa--Rényiego \cite{erdosrenyi}}
   \vspace{-4pt}
-  {\scriptsize \textit{Wykład (Tw. 2):} losowy graf na $\N$ (moneta $\frac{1}{2}$) uogólniamy na trójścienną kostkę ($\frac{1}{3}$)!}
+  {\scriptsize Klasyczny losowy graf na $\N$ (moneta $\frac{1}{2}$) uogólniamy na trójścienną kostkę ($\frac{1}{3}$)!}
   \vspace{-4pt}
   \begin{mythm}[Losowy digraf Erdősa--Rényiego $G_{\mathrm{los}}$]
     {\footnotesize Dla każdego $n > 0$ i każdego $k < n$ niezależnie rzucamy \textbf{trójścienną kostką}, wybierając $k \to n$, $n \to k$ albo $k \incomp n$ z prawdopodobieństwem $\frac{1}{3}$ każda. Wówczas \textbf{z prawdopodobieństwem $1$} digraf $G_{\mathrm{los}}$ spełnia $(R_{\mathrm{dig}})$, czyli $G_{\mathrm{los}} \approx \ang{\DD, \to}$!}
@@ -350,9 +632,9 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 9/10: UNIWERSALNOŚĆ (FAKT 5), JEDNORODNOŚĆ I GEOMETRIA D
+% SLAJD 12/13: UNIWERSALNOŚĆ, JEDNORODNOŚĆ I GEOMETRIA D
 % ======================================================================
-\begin{frame}{Uniwersalność (Fakt 5), jednorodność i geometria $\ang{\DD, \to}$ \cite{kubis2026}}
+\begin{frame}{Uniwersalność, jednorodność i geometria $\ang{\DD, \to}$}
   \vspace{-4pt}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.54\textwidth}
@@ -363,11 +645,11 @@
 
       \pause
       \vspace{-5pt}
-      \begin{mythm}[Fakt 5 z wykładu i jednorodność $\DD$]
+      \begin{mythm}[Uniwersalność i jednorodność $\DD$]
         {\footnotesize
         \begin{enumerate}
           \setlength{\itemsep}{1pt}
-          \item (\emph{Fakt 5}) Jeśli $W \in \sigma\FF$ ma $(E)$, to $W$ jest uniwersalna w $\sigma\FF$ (indukcja po $X = \bigcup_n X_n$). Stąd $\DD$ jest \textbf{uniwersalny w $\sigma\Dfin$} (zawiera każdy przeliczalny poset, turniej, cykl $\vec{C}_n$).
+          \item Jeśli $W \in \sigma\FF$ ma $(E)$, to $W$ jest uniwersalna w $\sigma\FF$ (indukcja po $X = \bigcup_n X_n$). Stąd $\DD$ jest \textbf{uniwersalny w $\sigma\Dfin$} (zawiera każdy przeliczalny poset, turniej, cykl $\vec{C}_n$).
           \item $\DD$ jest \textbf{jednorodny} (gra dwóch kopii strategii Adama startujących z $A_0 = F_0$).
         \end{enumerate}}
       \end{mythm}
@@ -412,7 +694,7 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 10/10: POZOSTAŁE WŁASNOŚCI, PODSUMOWANIE I LITERATURA
+% SLAJD 13/13: POZOSTAŁE WŁASNOŚCI, PODSUMOWANIE I LITERATURA
 % ======================================================================
 \begin{frame}{Pozostałe własności $\ang{\DD, \to}$, podsumowanie i literatura}
   \vspace{-4pt}
@@ -428,8 +710,8 @@
 
   \pause
   \vspace{-4pt}
-  \begin{alertblock}{Podsumowanie: cała teoria wyłącznie z gry Banacha--Mazura (wykłady 2026)}
-    {\footnotesize $\BM(\FF, W) \implies$ jedyność (Fakt 1) $\implies$ $(R_{\mathrm{dig}}) \iff (E)$ daje strategię Adama (Fakt 4) $\implies$ dwa modele (trójkowy Rado + losowy) $\implies$ uniwersalność (Fakt 5), jednorodność i symetrie $\ang{\DD, \to}$!}
+  \begin{alertblock}{Podsumowanie: cała teoria z gry Banacha--Mazura}
+    {\footnotesize $\BM(\FF, W) \implies$ jedyność $\implies$ $(R_{\mathrm{dig}}) \iff (E)$ daje strategię Adama $\implies$ dwa modele (trójkowy Rado + losowy) $\implies$ uniwersalność, jednorodność i symetrie $\ang{\DD, \to}$!}
   \end{alertblock}
 
   \pause
