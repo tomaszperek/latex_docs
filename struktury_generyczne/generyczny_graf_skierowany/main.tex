@@ -26,7 +26,7 @@
 \title{Generyczny graf skierowany w ujęciu gry Banacha--Mazura}
 \kierunek{matematyka zaoczna}
 \date{2026}
-\keywords{struktury generyczne, graf skierowany, digraf, gra Banacha--Mazura, własność przedłużania, warunek rozszerzania, graf losowy, uniwersalność, jednorodność}
+\keywords{struktury generyczne, graf skierowany, digraf, gra Banacha--Mazura, własność przedłużania, własność amalgamacji, warunek rozszerzania, graf losowy, uniwersalność, jednorodność}
 
 \begin{document}
 \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
@@ -36,7 +36,7 @@
 \vspace{-0.45cm}
 
 \begin{abstract}
-    W opracowaniu konstruujemy i badamy \textbf{generyczny graf skierowany} (digraf) $\ang{\DD, \arc}$ za pomocą elementarnego aparatu relacji binarnych, zanurzeń, warunku rozszerzania, własności przedłużania $(E)$ oraz strukturalnej gry Banacha--Mazura $\BM(\mathcal{F}, W)$. Przedstawiamy ogólne własności struktur $\mathcal{F}$-generycznych i stosujemy je do klasy skończonych digrafów $\Dfin$, wyprowadzając jedyność $\ang{\DD, \arc}$, jego istnienie (przez arytmetyczny model trójkowy typu Rado oraz losowy digraf Erdősa--Rényiego), a także uniwersalność, jednorodność i główne własności kombinatoryczne.
+    W opracowaniu konstruujemy i badamy \textbf{generyczny graf skierowany} (digraf) $\ang{\DD, \arc}$ za pomocą elementarnego aparatu relacji binarnych, zanurzeń, warunku rozszerzania, własności przedłużania $(E)$ oraz strukturalnej gry Banacha--Mazura $\BM(\mathcal{F}, W)$. Przedstawiamy ogólne własności struktur $\mathcal{F}$-generycznych i stosujemy je do klasy skończonych digrafów $\Dfin$, wyprowadzając jedyność $\ang{\DD, \arc}$, jego istnienie (przez arytmetyczny model trójkowy typu Rado oraz losowy digraf Erdősa--Rényiego), a także uniwersalność, $\Dfin$-jednorodność, własność amalgamacji \textup{(AP)} klasy $\Dfin$ oraz główne własności kombinatoryczne.
 \end{abstract}
 \vspace{-0.3cm}
 
@@ -44,7 +44,7 @@
 \section{Grafy skierowane proste, homomorfizmy, zanurzenia i graf losowy}
 % ======================================================================
 
-Przyjmujemy konwencję $0 \in \N = \{0, 1, 2, \dots\}$. Dla dowolnej relacji binarnej $R \subs X \times X$ jej \textbf{relacją odwrotną} nazywamy relację $R^{-1} := \{\ang{x, y} : \ang{y, x} \in R\}$. Przypomnijmy, że \textbf{grafem prostym} nazywamy strukturę $G = \ang{V, E}$ z relacją binarną $E \subs V \times V$ przeciwzwrotną i symetryczną, a \textbf{grafem losowym} (grafem Rado \cite{Rado}) --- graf prosty spełniający warunek rozszerzania:
+Dla dowolnej relacji binarnej $R \subs X \times X$ jej \textbf{relacją odwrotną} nazywamy relację $R^{-1} := \{\ang{x, y} : \ang{y, x} \in R\}$. Przypomnijmy, że \textbf{grafem prostym} nazywamy strukturę $G = \ang{V, E}$ z relacją binarną $E \subs V \times V$ przeciwzwrotną i symetryczną, a \textbf{grafem losowym} (grafem Rado \cite{Rado}) --- graf prosty spełniający warunek rozszerzania:
 \begin{equation*}
     (R) \qquad \forall\, A, B \subs V \text{ skończone, rozłączne}\quad \exists\, v \in V \setminus (A \cup B)\; \bigl(\forall\, a \in A:\; a E v \;\wedge\; \forall\, b \in B:\; \neg(b E v)\bigr).
 \end{equation*}
@@ -67,47 +67,79 @@ Podstawowe przykłady skończonych digrafów (Rysunek \ref{fig:digrafy}): \emph{
     \centering
     \begin{tikzpicture}[
         v/.style={circle, draw=black, fill=white, inner sep=1.5pt, font=\scriptsize},
+        vg/.style={circle, draw=green!50!black, fill=green!14, thick, inner sep=1.5pt, font=\scriptsize},
         e/.style={-latex, thick},
+        eg/.style={-latex, thick, green!50!black},
         lbl/.style={font=\footnotesize}]
 
+        % T_3
         \begin{scope}[xshift=0cm]
-            \node[v, label=left:{\scriptsize $a$}] (p1) at (0,0) {};
-            \node[v, label=left:{\scriptsize $b$}] (p2) at (0,0.55) {};
-            \node[v, label=left:{\scriptsize $c$}] (p3) at (0,1.10) {};
-            \draw[e] (p1) -- (p2);
-            \draw[e] (p2) -- (p3);
-            \node[lbl] at (0,-0.38) {ścieżka $\vec{P}_3$};
+            \node[v, label=above:{\scriptsize $w$}] (t1) at (0,1.15) {};
+            \node[v, label=left:{\scriptsize $u$}] (t2) at (-0.55,0.05) {};
+            \node[v, label=right:{\scriptsize $v$}] (t3) at (0.55,0.05) {};
+            \draw[e, red!75!black, very thick] (t2) -- (t1);
+            \draw[e] (t3) -- (t1);
+            \draw[e] (t2) -- (t3);
+            \node[lbl] at (0,-0.40) {turniej $T_3$};
         \end{scope}
 
-        \begin{scope}[xshift=2.8cm]
-            \node[v, label=above:{\scriptsize $x$}] (c1) at (0,1.10) {};
-            \node[v, label=left:{\scriptsize $y$}] (c2) at (-0.55,0.08) {};
-            \node[v, label=right:{\scriptsize $z$}] (c3) at (0.55,0.08) {};
+        % Strzałka f: P_3 -> T_3 (nie zanurzenie)
+        \draw[-latex, thick, red!75!black] (1.92, 0.62) -- node[above, font=\scriptsize, inner sep=1.5pt] {$f$} node[below, font=\tiny, inner sep=1.5pt] {nie zan.} (0.68, 0.62);
+
+        % P_3
+        \begin{scope}[xshift=2.40cm]
+            \node[v, label=left:{\scriptsize $a$}] (p1) at (0,0.05) {};
+            \node[v, label=left:{\scriptsize $b$}] (p2) at (0,0.60) {};
+            \node[v, label=left:{\scriptsize $c$}] (p3) at (0,1.15) {};
+            \draw[e] (p1) -- (p2);
+            \draw[e] (p2) -- (p3);
+            \draw[dashed, orange!80!black, thick] (p1) to[bend right=38] node[right, font=\tiny, inner sep=1pt] {$\incomp$} (p3);
+            \node[lbl] at (0,-0.40) {ścieżka $\vec{P}_3$};
+        \end{scope}
+
+        % Strzałka e: P_3 -> H (zanurzenie)
+        \draw[{Hooks[right]}-latex, thick, green!50!black] (3.00, 0.62) -- node[above, font=\scriptsize, inner sep=1.5pt] {$e$} node[below, font=\tiny, inner sep=1.5pt] {zanurzenie} (4.35, 0.62);
+
+        % H (zanurzenie P_3)
+        \begin{scope}[xshift=5.20cm]
+            \fill[green!8, rounded corners=7pt] (-0.76,-0.14) -- (0.76,-0.14) -- (0.25,1.33) -- (-0.25,1.33) -- cycle;
+            \draw[green!50!black, dashed, thin, rounded corners=7pt] (-0.76,-0.14) -- (0.76,-0.14) -- (0.25,1.33) -- (-0.25,1.33) -- cycle;
+            \node[vg, label={[yshift=2pt]above:{\scriptsize $w'$}}] (h1) at (0,1.15) {};
+            \node[vg, label={[xshift=-2pt]left:{\scriptsize $u'$}}] (h2) at (-0.55,0.05) {};
+            \node[vg, label={[xshift=2pt]right:{\scriptsize $v'$}}] (h3) at (0.55,0.05) {};
+            \node[v, label=right:{\scriptsize $d$}] (h4) at (1.14,0.78) {};
+            \draw[eg] (h2) -- (h3);
+            \draw[eg] (h3) -- (h1);
+            \draw[dashed, thick, orange!80!black] (h2) -- node[right, font=\tiny, inner sep=1.5pt] {$\incomp$} (h1);
+            \draw[e, gray!75!black] (h1) -- (h4);
+            \draw[e, gray!75!black] (h4) -- (h3);
+            \node[lbl] at (0.18,-0.40) {digraf $H$};
+        \end{scope}
+
+        % Subtelny separator
+        \draw[gray!45, dashed] (7.10, -0.45) -- (7.10, 1.45);
+
+        % C_3
+        \begin{scope}[xshift=8.45cm]
+            \node[v, label=above:{\scriptsize $x$}] (c1) at (0,1.15) {};
+            \node[v, label=left:{\scriptsize $y$}] (c2) at (-0.55,0.05) {};
+            \node[v, label=right:{\scriptsize $z$}] (c3) at (0.55,0.05) {};
             \draw[e] (c1) -- (c2);
             \draw[e] (c2) -- (c3);
             \draw[e] (c3) -- (c1);
-            \node[lbl] at (0,-0.38) {cykl $\vec{C}_3$};
+            \node[lbl] at (0,-0.40) {cykl $\vec{C}_3$};
         \end{scope}
 
-        \begin{scope}[xshift=5.9cm]
-            \node[v, label=above:{\scriptsize $w$}] (t1) at (0,1.10) {};
-            \node[v, label=left:{\scriptsize $u$}] (t2) at (-0.55,0.08) {};
-            \node[v, label=right:{\scriptsize $v$}] (t3) at (0.55,0.08) {};
-            \draw[e, red!75!black] (t2) -- (t1);
-            \draw[e] (t3) -- (t1);
-            \draw[e] (t2) -- (t3);
-            \node[lbl] at (0,-0.38) {turniej $T_3$};
-        \end{scope}
-
-        \begin{scope}[xshift=8.9cm]
-            \node[v] (i1) at (-0.5,0.55) {};
-            \node[v] (i2) at (0,0.55) {};
-            \node[v] (i3) at (0.5,0.55) {};
-            \node[lbl] at (0,-0.38) {antyklika $I_3$};
+        % I_3
+        \begin{scope}[xshift=10.75cm]
+            \node[v] (i1) at (-0.5,0.58) {};
+            \node[v] (i2) at (0,0.58) {};
+            \node[v] (i3) at (0.5,0.58) {};
+            \node[lbl] at (0,-0.40) {antyklika $I_3$};
         \end{scope}
     \end{tikzpicture}
     \vspace{-4pt}
-    \caption{Małe skończone digrafy: $\vec{P}_3$ ($a \incomp c$), 3-cykl $\vec{C}_3$, turniej przechodni $T_3$ ($u \arc v \arc w$ oraz zaznaczony na czerwono łuk $u \arc w$) i antyklika $I_3$.}
+    \caption{Małe skończone digrafy oraz porównanie homomorfizmu i zanurzenia (Przykład~\ref{przyk:hom_zan}): $f \colon \vec{P}_3 \to T_3$ nie jest zanurzeniem z powodu zaznaczonego na czerwono łuku $u \arc w$ (mimo $a \incomp c$), natomiast $e \colon \vec{P}_3 \hookrightarrow H$ jest zanurzeniem --- w zielonym poddigrafie indukowanym $\{u', v', w'\}$ zachowany jest brak łuku $u' \incomp w'$, a dodatkowy wierzchołek $d$ poza obrazem nie zaburza zanurzenia. Po prawej: 3-cykl $\vec{C}_3$ i antyklika $I_3$.}
     \label{fig:digrafy}
 \end{figure}
 
@@ -117,13 +149,13 @@ Analogicznie jak dla grafów prostych wprowadzamy pojęcia homomorfizmu, zanurze
     Niech $A = \ang{V_A, \arc_A}$ i $B = \ang{V_B, \arc_B}$ będą digrafami.
     \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
         \item Odwzorowanie $\fun{f}{V_A}{V_B}$ nazywamy \textbf{homomorfizmem}, jeśli $\forall\, u, v \in V_A$: $u \arc_A v \implies f(u) \arc_B f(v)$.
-        \item Różnowartościowy homomorfizm $\fun{e}{V_A}{V_B}$ nazywamy \textbf{zanurzeniem} (piszemy $\emb{e}{A}{B}$), jeśli $\forall\, u, v \in V_A$: $u \arc_A v \iff e(u) \arc_B e(v)$ (zachowuje więc zarówno łuki, jak i ich brak $u \incomp_A v$). Zanurzenie będące bijekcją nazywamy \textbf{izomorfizmem} ($A \approx B$), a izomorfizm $h \colon A \to A$ --- \textbf{automorfizmem}.
+        \item Różnowartościowy homomorfizm $\fun{e}{V_A}{V_B}$ nazywamy \textbf{zanurzeniem} (piszemy $\emb{e}{A}{B}$), jeśli $\forall\, u, v \in V_A$: $u \arc_A v \iff e(u) \arc_B e(v)$ (zachowuje więc zarówno łuki, jak i ich brak $u \incomp_A v$). Zanurzenie będące bijekcją nazywamy \textbf{izomorfizmem} ($A \approx B$), a izomorfizm $h \colon A \to A$ --- \textbf{automorfizmem} (zbiór wszystkich automorfizmów struktury $A$ oznaczamy przez $\Aut A$).
         \item Jeśli $V_A \subs V_B$ i $\arc_A \subs \arc_B$, to $A$ nazywamy \textbf{poddigrafem} w $B$ (równoważnie: inkluzja $\id_{V_A} \colon A \to B$ jest homomorfizmem). Jeśli ponadto $\arc_A = \arc_B \cap (V_A \times V_A)$ (równoważnie: $\id_{V_A} \colon A \hookrightarrow B$ jest zanurzeniem), to $A$ nazywamy \textbf{poddigrafem indukowanym} w $B$ i piszemy krótko $A \subs B$.
     \end{enumerate}
 \end{defi}
 
-\begin{przyklad}[Homomorfizm to za mało!]
-    Porównajmy ścieżkę $\vec{P}_3$ i turniej $T_3$ przedstawione na Rysunku \ref{fig:digrafy}. Odwzorowanie $f \colon \vec{P}_3 \to T_3$ dane przez $f(a)=u$, $f(b)=v$, $f(c)=w$ jest różnowartościowym homomorfizmem ($a \arc b \implies u \arc v$ oraz $b \arc c \implies v \arc w$), ale \textbf{nie jest zanurzeniem}: w $T_3$ między obrazami $f(a)=u$ i $f(c)=w$ występuje dodatkowy, zaznaczony na czerwono na Rysunku \ref{fig:digrafy} łuk $u \arc w$, mimo że w $\vec{P}_3$ zachodzi $a \incomp c$. Natomiast inkluzja $\{x, y\} \subs \vec{C}_3$ z łukiem $x \arc y$ zachowuje pełną strukturę relacji między $x$ i $y$, więc jest zanurzeniem (poddigrafem indukowanym).
+\begin{przyklad}[Homomorfizm to za mało --- porównanie z zanurzeniem]\label{przyk:hom_zan}
+    Porównajmy ścieżkę $\vec{P}_3$, turniej $T_3$ oraz czterowierzchołkowy digraf $H$ przedstawione na Rysunku \ref{fig:digrafy}. Odwzorowanie $f \colon \vec{P}_3 \to T_3$ dane przez $f(a)=u$, $f(b)=v$, $f(c)=w$ jest różnowartościowym homomorfizmem ($a \arc b \implies u \arc v$ oraz $b \arc c \implies v \arc w$), ale \textbf{nie jest zanurzeniem}: w $T_3$ między obrazami $f(a)=u$ i $f(c)=w$ występuje dodatkowy, zaznaczony na czerwono na Rysunku \ref{fig:digrafy} łuk $u \arc w$, mimo że w $\vec{P}_3$ zachodzi $a \incomp c$. Natomiast odwzorowanie $e \colon \vec{P}_3 \hookrightarrow H$ dane przez $e(a)=u'$, $e(b)=v'$, $e(c)=w'$ jest \textbf{zanurzeniem}: w zielonym poddigrafie indukowanym na obrazie $\{u', v', w'\}$ występują dokładnie łuki $u' \arc v'$ oraz $v' \arc w'$ i zachowany jest brak łuku $u' \incomp w'$, podczas gdy obecność dodatkowego wierzchołka $d \notin e[\vec{P}_3]$ wraz z jego łukami ($w' \arc d$, $d \arc v'$) nie narusza warunku zanurzenia. Podobnie inkluzja $\{x, y\} \subs \vec{C}_3$ z łukiem $x \arc y$ jest zanurzeniem (poddigrafem indukowanym).
 \end{przyklad}
 
 % ======================================================================
@@ -331,34 +363,142 @@ Istnienie przeliczalnego grafu prostego spełniającego warunek $(R)$ można wyk
 \section{Własności generycznego grafu skierowanego \texorpdfstring{$\ang{\DD, \arc}$}{D}}
 % ======================================================================
 
-Oznaczmy przez $\ang{\DD, \arc}$ jedyny (z dokładnością do izomorfizmu) generyczny graf skierowany. Na mocy Twierdzenia \ref{tw:rado3} oraz jedyności (Twierdzenie \ref{tw:jedynosc}) mamy $\DD \approx \ang{\N, \arc_3}$, więc $\DD$ dziedziczy równoważne warunki $(R_{\mathrm{dig}})$ i $(E)$. Przypomnijmy najpierw definicje uniwersalności oraz jednorodności:
+Oznaczmy przez $\ang{\DD, \arc}$ jedyny (z dokładnością do izomorfizmu) generyczny graf skierowany. Na mocy Twierdzenia \ref{tw:rado3} oraz jedyności (Twierdzenie \ref{tw:jedynosc}) mamy $\DD \approx \ang{\N, \arc_3}$, więc $\DD$ dziedziczy równoważne warunki $(R_{\mathrm{dig}})$ i $(E)$. Przypomnijmy najpierw definicje uniwersalności oraz $\mathcal{F}$-jednorodności:
 
-\begin{defi}[Uniwersalność w klasie $\mathcal{K}$ i jednorodność]\label{def:uniw_jedn}
+\begin{defi}[Uniwersalność w klasie $\mathcal{K}$ i $\mathcal{F}$-jednorodność]\label{def:uniw_jedn}
     \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
         \item Niech $\mathcal{K}$ będzie klasą struktur ustalonego typu. Strukturę $W \in \mathcal{K}$ nazywamy \textbf{uniwersalną w $\mathcal{K}$}, jeśli dla każdego $X \in \mathcal{K}$ istnieje zanurzenie $e \colon X \hookrightarrow W$.
-        \item Digraf $W$ nazywamy \textbf{jednorodnym}, jeśli każdy izomorfizm $h_0 \colon F_0 \to F_1$ między jego skończonymi poddigrafami indukowanymi $F_0, F_1 \subs W$ przedłuża się do automorfizmu $h \colon W \to W$.
+        \item Niech $\mathcal{F}$ będzie jak w Definicji \ref{def:bm}. Strukturę $W \in \sigma\mathcal{F}$ nazywamy \textbf{$\mathcal{F}$-jednorodną}, jeśli spełnia warunki:
+        \begin{itemize}[leftmargin=2.4em,itemsep=0pt,topsep=1pt]
+            \item[\textup{(H0)}] dla każdego $F \in \mathcal{F}$ istnieje zanurzenie $F \hookrightarrow W$;
+            \item[\textup{(H1)}] dla każdego $F \in \mathcal{F}$ oraz każdych dwóch zanurzeń $e_0, e_1 \colon F \hookrightarrow W$ istnieje automorfizm $h \in \Aut W$ taki, że $h \circ e_0 = e_1$.
+        \end{itemize}
     \end{enumerate}
 \end{defi}
 
-Własność przedłużania $(E)$ natychmiast pociąga za sobą obie te własności dla $\ang{\DD, \arc}$:
+\begin{uwaga}[Równoważna charakteryzacja warunku \textup{(H1)}]
+    Przy założeniu \textup{(H0)} warunek \textup{(H1)} zachodzi wtedy i tylko wtedy, gdy dla każdej podstruktury $F \subs W$ z $F \in \mathcal{F}$ każde zanurzenie $e \colon F \hookrightarrow W$ przedłuża się do automorfizmu $h \in \Aut W$ (równoważnie: każdy izomorfizm między podstrukturami $F_0, F_1 \subs W$ należącymi do $\mathcal{F}$ przedłuża się do automorfizmu $W$). Istotnie, dla inkluzji $e_0 := {\subseteq}_{F}^{W}$ i $e_1 := e$ warunek \textup{(H1)} daje $h|_F = e$; odwrotnie, dla $e_0, e_1 \colon F \hookrightarrow W$ przedłużenie zanurzenia $e := e_1 \circ e_0^{-1} \colon e_0[F] \hookrightarrow W$ do $h \in \Aut W$ daje $h \circ e_0 = e_1$.
+\end{uwaga}
 
-\begin{tw}[Uniwersalność i jednorodność $\ang{\DD, \arc}$]\label{tw:uniw_jedn}
+Własność przedłużania $(E)$ pociąga za sobą obie powyższe własności w pełnej ogólności, a w szczególności dla $\ang{\DD, \arc}$:
+
+\begin{tw}[Uniwersalność i $\mathcal{F}$-jednorodność]\label{tw:uniw_jedn}
+    Niech $\mathcal{F}$ będzie jak w Definicji \ref{def:bm} i załóżmy, że $W \in \sigma\mathcal{F}$ ma własność przedłużania $(E)$ dla $\mathcal{F}$. Wówczas:
     \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
-        \item Jeśli $W \in \sigma\mathcal{F}$ ma własność przedłużania $(E)$ dla $\mathcal{F}$, to $W$ jest uniwersalna w $\sigma\mathcal{F}$. W szczególności $\ang{\DD, \arc}$ jest uniwersalny w $\sigma\Dfin$: każdy przeliczalny digraf zanurza się w $\DD$ (w tym każdy przeliczalny porządek częściowy $\ang{X, <}$, turniej i cykl $\vec{C}_n$ dla $n \wlr 3$).
-        \item Generyczny graf skierowany $\ang{\DD, \arc}$ jest jednorodny.
+        \item $W$ jest uniwersalna w $\sigma\mathcal{F}$. W szczególności $\ang{\DD, \arc}$ jest uniwersalny w $\sigma\Dfin$: każdy przeliczalny digraf zanurza się w $\DD$ (w tym każdy przeliczalny porządek częściowy $\ang{X, <}$, turniej i cykl $\vec{C}_n$ dla $n \wlr 3$).
+        \item $W$ jest $\mathcal{F}$-jednorodna. W szczególności generyczny graf skierowany $\ang{\DD, \arc}$ jest $\Dfin$-jednorodny.
     \end{enumerate}
 \end{tw}
 
 \begin{dow}
     \emph{Ad (1):} Ustalmy $X = \bigcup_{n \in \N} X_n \in \sigma\mathcal{F}$, gdzie $X_0 \subs X_1 \subs \dots$ jest łańcuchem zanurzeń z $\mathcal{F}$. Z części (2) własności $(E)$ istnieje zanurzenie $e_0 \colon X_0 \hookrightarrow W$, a stosując indukcyjnie część (1) do $X_n \subs X_{n+1}$, dostajemy ciąg zanurzeń $e_n \colon X_n \hookrightarrow W$ z $e_{n+1}|_{X_n} = e_n$. Suma $e_{\infty} := \bigcup_{n \in \N} e_n \colon X \hookrightarrow W$ jest szukanym zanurzeniem. Dla $\mathcal{F} = \Dfin$ i $W = \DD$ dostajemy uniwersalność $\DD$ w $\sigma\Dfin$.
 
-    \emph{Ad (2):} Niech $h_0 \colon F_0 \to F_1$ będzie izomorfizmem skończonych poddigrafów indukowanych w $\DD$. Ponumerujmy $\DD = \{w_0, w_1, \dots\}$. Rozgrywamy naprzeciwko siebie dwie kopie strategii Adama z dowodu Twierdzenia \ref{tw:strategia}, startując z $A_0 := F_0$ oraz dwóch zanurzeń $e_0 := \id_{F_0} \colon A_0 \hookrightarrow \DD$ i $f_0 := h_0 \colon A_0 \hookrightarrow \DD$:
+    \emph{Ad (2):} Warunek \textup{(H0)} jest wprost częścią (2) własności przedłużania $(E)$. Aby wykazać \textup{(H1)}, ustalmy $F \in \mathcal{F}$ oraz dwa zanurzenia $e_0, e_1 \colon F \hookrightarrow W$. Ponieważ $W \in \sigma\mathcal{F}$, zapiszmy $W = \bigcup_{n \in \N} W_n$ dla pewnego łańcucha zanurzeń $W_0 \subs W_1 \subs \dots$ w $\mathcal{F}$. Rozgrywamy naprzeciwko siebie dwie kopie strategii Adama, budując rekurencyjnie łańcuch $A_0 \subs A_1 \subs \dots$ w $\mathcal{F}$ wraz z dwoma ciągami zanurzeń $u_k, v_k \colon A_k \hookrightarrow W$, startując od $A_0 := F$, $u_0 := e_0$ oraz $v_0 := e_1$:
     \begin{itemize}[leftmargin=2em,itemsep=0pt,topsep=1pt]
-        \item w kroku $2n \to 2n+1$ rozszerzamy $A_{2n}$ do $A_{2n+1}$ (i $e_{2n}$ do $e_{2n+1}$) tak, by $w_n \in e_{2n+1}[A_{2n+1}]$, po czym przez $(E)$ przedłużamy $f_{2n}$ do $f_{2n+1} \colon A_{2n+1} \hookrightarrow \DD$;
-        \item w kroku $2n+1 \to 2n+2$ rozszerzamy $A_{2n+1}$ do $A_{2n+2}$ (i $f_{2n+1}$ do $f_{2n+2}$) tak, by $w_n \in f_{2n+2}[A_{2n+2}]$, po czym przez $(E)$ przedłużamy $e_{2n+1}$ do $e_{2n+2} \colon A_{2n+2} \hookrightarrow \DD$.
+        \item w kroku $2n \to 2n+1$ wybieramy $r \wlr n$ takie, że $u_{2n}[A_{2n}] \cup W_n \subs W_r$ (istnieje ze skończoności $A_{2n}$), rozszerzamy $A_{2n}$ do izomorficznej kopii $A_{2n+1} \in \mathcal{F}$ struktury $W_r$ wraz z zanurzeniem $u_{2n+1} \colon A_{2n+1} \hookrightarrow W$ o obrazie $W_r$ (skąd $W_n \subs u_{2n+1}[A_{2n+1}]$), po czym z części (1) własności $(E)$ przedłużamy $v_{2n}$ do $v_{2n+1} \colon A_{2n+1} \hookrightarrow W$;
+        \item w kroku $2n+1 \to 2n+2$ symetrycznie wybieramy $s \wlr n$ takie, że $v_{2n+1}[A_{2n+1}] \cup W_n \subs W_s$, rozszerzamy $A_{2n+1}$ do $A_{2n+2} \in \mathcal{F}$ z zanurzeniem $v_{2n+2} \colon A_{2n+2} \hookrightarrow W$ o obrazie $W_s$ (skąd $W_n \subs v_{2n+2}[A_{2n+2}]$), po czym z $(E)$ przedłużamy $u_{2n+1}$ do $u_{2n+2} \colon A_{2n+2} \hookrightarrow W$.
     \end{itemize}
-    W granicy $e_{\infty} := \bigcup_k e_k$ oraz $f_{\infty} := \bigcup_k f_k$ są izomorfizmami z $A_{\infty} = \bigcup_k A_k$ na $\DD$ (każdy $w_n$ trafia do obrazu obu). Zatem $h := f_{\infty} \circ e_{\infty}^{-1} \colon \DD \to \DD$ jest automorfizmem $\DD$, a dla każdego $x \in F_0$ zachodzi $h(x) = f_{\infty}(e_{\infty}^{-1}(x)) = f_0(x) = h_0(x)$.
+    W granicy $u_{\infty} := \bigcup_k u_k$ oraz $v_{\infty} := \bigcup_k v_k$ są izomorfizmami z $A_{\infty} = \bigcup_k A_k$ na $W$ (każde $W_n$ trafia do obrazu obu). Zatem $h := v_{\infty} \circ u_{\infty}^{-1} \in \Aut W$, a dla każdego $x \in F = A_0$ zachodzi $h(e_0(x)) = v_{\infty}(u_{\infty}^{-1}(u_0(x))) = v_{\infty}(x) = v_0(x) = e_1(x)$, czyli $h \circ e_0 = e_1$. Dla $\mathcal{F} = \Dfin$ i $W = \DD$ (gdzie rolę $W_n$ może pełnić pokrycie kolejnego wierzchołka $w_n$) dostajemy $\Dfin$-jednorodność $\ang{\DD, \arc}$.
 \end{dow}
+
+Istnienie struktury z własnością przedłużania $(E)$ pociąga za sobą także kluczową własność samej klasy $\mathcal{F}$ --- \textbf{własność amalgamacji} (zgodnego sklejania par rozszerzeń nad wspólną podstrukturą):
+
+\begin{defi}[Własność amalgamacji \textup{(AP)}]\label{def:ap}
+    Niech $\mathcal{F}$ będzie jak w Definicji \ref{def:bm}. Mówimy, że klasa $\mathcal{F}$ ma \textbf{własność amalgamacji} \textup{(AP)} (ang. \emph{amalgamation property}), jeśli (Rysunek \ref{fig:amalgamacja}(a))
+    \begin{equation*}
+        \forall\, A, B, C \in \mathcal{F}\;\forall\, f \colon A \hookrightarrow B\;\forall\, g \colon A \hookrightarrow C\;\exists\, D \in \mathcal{F}\;\exists\, f' \colon B \hookrightarrow D\;\exists\, g' \colon C \hookrightarrow D\quad f' \circ f = g' \circ g.
+    \end{equation*}
+\end{defi}
+
+\begin{tw}[Własność amalgamacji \textup{(AP)} z własności przedłużania]\label{tw:ap}
+    Niech $\mathcal{F}$ będzie jak w Definicji \ref{def:bm}. Jeśli istnieje struktura $W \in \sigma\mathcal{F}$ mająca własność przedłużania $(E)$ dla $\mathcal{F}$, to klasa $\mathcal{F}$ ma własność amalgamacji \textup{(AP)}. W szczególności klasa skończonych digrafów $\Dfin$ ma własność amalgamacji \textup{(AP)}.
+\end{tw}
+
+\begin{dow}
+    Ustalmy $A, B, C \in \mathcal{F}$ oraz zanurzenia $f \colon A \hookrightarrow B$ i $g \colon A \hookrightarrow C$. Ponieważ $W \in \sigma\mathcal{F}$, zapiszmy $W = \bigcup_{n \in \N} W_n$ dla pewnego łańcucha zanurzeń $W_0 \subs W_1 \subs \dots$ w $\mathcal{F}$. Z części (2) własności $(E)$ istnieje zanurzenie $e \colon A \hookrightarrow W$. Rozważając zanurzenie $e \circ f^{-1} \colon f[A] \hookrightarrow W$ na podstrukturze $f[A] \subs B$ oraz analogicznie $e \circ g^{-1} \colon g[A] \hookrightarrow W$ na $g[A] \subs C$, na mocy części (1) własności $(E)$ przedłużamy je do zanurzeń $f' \colon B \hookrightarrow W$ oraz $g' \colon C \hookrightarrow W$, które spełniają $f' \circ f = e = g' \circ g$. Ponieważ $B$ i $C$ są skończone, skończony podzbiór $f'[B] \cup g'[C] \subs W = \bigcup_{n \in \N} W_n$ mieści się w pewnym wyrazie $W_n$. Kładąc $D := W_n \in \mathcal{F}$ i traktując $f', g'$ jako zanurzenia w $D$, otrzymujemy $f' \circ f = e = g' \circ g$. Dla $\mathcal{F} = \Dfin$ rolę świadka $W$ pełni generyczny digraf $\ang{\DD, \arc}$ z Twierdzenia \ref{tw:rado3}.
+\end{dow}
+
+\begin{przyklad}[Jak wygląda amalgamacja w przypadku $\Dfin$ i $\ang{\DD, \arc}$?]\label{przyk:amalg_d}
+    Choć Twierdzenie \ref{tw:ap} gwarantuje \textup{(AP)} dla $\Dfin$ abstrakcyjnie z istnienia $\DD$, amalgamację w klasie skończonych digrafów można opisać bardzo konkretnie (Rysunek \ref{fig:amalgamacja}(b)):
+    \begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+        \item \textbf{Bezpośrednia konstrukcja (amalgamacja swobodna i $3$-stanowa swoboda):} Ponieważ $\Dfin$ jest zamknięta na izomorfizmy, mając $f \colon A \hookrightarrow B$ i $g \colon A \hookrightarrow C$, możemy bez straty ogólności założyć, że $f, g$ są inkluzjami ($A \subs B$, $A \subs C$) oraz $V_B \cap V_C = V_A$ (tzn. części $B \setminus A$ i $C \setminus A$ są rozłączne). Ponieważ $A$ jest poddigrafem indukowanym w $B$ i w $C$, relacje $\arc_B$ oraz $\arc_C$ są zgodne na $V_A \times V_A$. Najprostszą amalgamację (\textbf{amalgamację swobodną}) daje digraf $D = \ang{V_B \cup V_C, \arc_B \cup \arc_C} \in \Dfin$ z inkluzjami $B \subs D$, $C \subs D$ --- nie dokładamy wówczas żadnych nowych łuków między $B \setminus A$ a $C \setminus A$ (wszystkie takie pary spełniają $b \incomp_D c$). Co więcej, w odróżnieniu od skończonych turniejów (gdzie między każdą parą $(b, c) \in (B \setminus A) \times (C \setminus A)$ trzeba dopisać łuk $b \arc c$ lub $c \arc b$) oraz od grafów acyklicznych (które w ogóle nie mają \textup{(AP)}), w $\Dfin$ dla każdej pary $(b, c)$ można niezależnie wybrać dowolny z \textbf{trzech} stanów ($b \incomp c$, $b \arc c$ albo $c \arc b$), zachowując asymetrię i przeciwzwrotność.
+        \item \textbf{Realizacja wewnątrz $\ang{\DD, \arc}$:} Z punktu widzenia samego $\DD$, zanurzając $A$ przez $e \colon A \hookrightarrow \DD$ i przedłużając $e$ przez warunek $(R_{\mathrm{dig}})$ do $f' \colon B \hookrightarrow \DD$ oraz $g' \colon C \hookrightarrow \DD$, otrzymujemy amalgamację już jako skończony poddigraf indukowany $D := \DD[f'[B] \cup g'[C]] \in \Dfin$. Co więcej, przedłużając najpierw $e$ do $f' \colon B \hookrightarrow \DD$, a następnie (ponownie z $(E)$) przedłużając $f'$ do wybranego z góry digrafu $D$ na $V_B \cup V_C$, możemy zrealizować wewnątrz $\DD$ \emph{każdy} wariant amalgamacji --- w szczególności amalgamację swobodną (wystarczy przy kolejnych krokach $(R_{\mathrm{dig}})$ dla wierzchołków z $C \setminus A$ dopisywać zbiór $f'[B \setminus A]$ do zbioru niepołączonych wierzchołków).
+    \end{enumerate}
+\end{przyklad}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.92, transform shape,
+        v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
+        va/.style={circle, draw=black, fill=gray!16, thick, inner sep=1.7pt, font=\scriptsize},
+        vb/.style={circle, draw=blue!70!black, fill=blue!12, thick, inner sep=1.7pt, font=\scriptsize},
+        vc/.style={circle, draw=green!50!black, fill=green!12, thick, inner sep=1.7pt, font=\scriptsize}]
+
+        % Lewy panel (a): diagram przemienny (AP)
+        \begin{scope}[xshift=0cm]
+            \node[font=\footnotesize\bfseries] at (1.35, 2.35) {(a) Diagram własności \textup{(AP)}};
+            \node[draw=gray!75!black, fill=gray!10, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=4pt] (A) at (0.15, 1.65) {$A$};
+            \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=4pt] (B) at (2.55, 1.65) {$B$};
+            \node[draw=green!50!black, fill=green!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=4pt] (C) at (0.15, 0.05) {$C$};
+            \node[draw=red!75!black, fill=red!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=4pt] (D) at (2.55, 0.05) {$D$};
+            \draw[{Hooks[right]}-latex, thick] (A) -- node[above, font=\scriptsize] {$f$} (B);
+            \draw[{Hooks[right]}-latex, thick] (A) -- node[left, font=\scriptsize] {$g$} (C);
+            \draw[{Hooks[right]}-latex, thick, dashed, red!75!black] (B) -- node[right, font=\scriptsize] {$\exists\, f'$} (D);
+            \draw[{Hooks[right]}-latex, thick, dashed, red!75!black] (C) -- node[below, font=\scriptsize] {$\exists\, g'$} (D);
+            \node[font=\scriptsize, red!75!black] at (1.35, 0.85) {$f' \circ f = g' \circ g$};
+        \end{scope}
+
+        % Separator
+        \draw[gray!45, dashed] (3.95, -0.35) -- (3.95, 2.45);
+
+        % Prawy panel (b): konkretne sklejanie w D_fin
+        \begin{scope}[xshift=4.65cm]
+            \node[font=\footnotesize\bfseries] at (4.15, 2.35) {(b) Sklejanie $B$ i $C$ wzdłuż $A = \{x \arc y\}$ w $\Dfin$};
+
+            % B (góra lewo)
+            \draw[rounded corners=6pt, draw=blue!65!black, fill=blue!5] (-0.25, 1.05) rectangle (2.65, 2.02);
+            \node[font=\scriptsize\bfseries, blue!70!black] at (0.02, 1.84) {$B$};
+            \node[va] (bx) at (0.35, 1.42) {$x$};
+            \node[va] (by) at (1.30, 1.42) {$y$};
+            \node[vb] (bb) at (2.25, 1.42) {$b$};
+            \draw[-latex, thick] (bx) -- (by);
+            \draw[-latex, thick, blue!70!black] (by) -- (bb);
+
+            % C (dół lewo)
+            \draw[rounded corners=6pt, draw=green!50!black, fill=green!5] (-0.25, -0.22) rectangle (2.65, 0.75);
+            \node[font=\scriptsize\bfseries, green!45!black] at (0.02, 0.57) {$C$};
+            \node[vc] (cc) at (0.35, 0.15) {$c$};
+            \node[va] (cx) at (1.30, 0.15) {$x$};
+            \node[va] (cy) at (2.25, 0.15) {$y$};
+            \draw[-latex, thick, green!50!black] (cc) -- (cx);
+            \draw[-latex, thick] (cx) -- (cy);
+
+            % Strzałki sklejania
+            \draw[-latex, thick, blue!70!black] (2.82, 1.45) -- node[above, font=\scriptsize] {$f'$} (3.95, 1.18);
+            \draw[-latex, thick, green!50!black] (2.82, 0.35) -- node[below, font=\scriptsize] {$g'$} (3.95, 0.62);
+
+            % D = B u C (prawo)
+            \draw[rounded corners=8pt, draw=red!70!black, fill=red!4, thick] (4.15, -0.36) rectangle (8.75, 2.10);
+            \node[font=\scriptsize\bfseries, red!75!black, anchor=north west] at (4.24, 2.04) {$D \in \Dfin$};
+            \draw[rounded corners=5pt, draw=gray!70, fill=gray!10, dashed] (5.55, 1.05) rectangle (7.45, 1.94);
+            \node[font=\tiny, gray!70!black] at (6.50, 1.80) {wspólne $A$};
+
+            \node[va] (dx) at (5.90, 1.35) {$x$};
+            \node[va] (dy) at (7.10, 1.35) {$y$};
+            \node[vb] (db) at (8.10, 0.24) {$b$};
+            \node[vc] (dc) at (4.90, 0.24) {$c$};
+
+            \draw[-latex, thick] (dx) -- (dy);
+            \draw[-latex, thick, blue!70!black] (dy) -- (db);
+            \draw[-latex, thick, green!50!black] (dc) -- (dx);
+            \draw[dashed, thick, orange!80!black] (dc) -- node[above, font=\scriptsize, inner sep=1.5pt] {$b \incomp c$} node[below, font=\tiny, inner sep=2pt] {swobodna (lub $b \arc c$ / $c \arc b$)} (db);
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{-4pt}
+    \caption{Własność amalgamacji \textup{(AP)} dla klasy $\Dfin$: (a) ogólny diagram przemienny; (b) konkretne sklejenie rozszerzeń $B = A \cup \{b\}$ i $C = A \cup \{c\}$ wzdłuż wspólnego poddigrafu $A = \{x \arc y\}$ --- w amalgamacji swobodnej kładziemy $b \incomp c$ (brak nowych łuków między $B \setminus A$ i $C \setminus A$), lecz w $\Dfin$ równie poprawny jest wybór $b \arc c$ albo $c \arc b$, a każdy wariant realizuje się jako skończony poddigraf $\ang{\DD, \arc}$.}
+    \label{fig:amalgamacja}
+\end{figure}
 
 Analogicznie jak w przypadku grafów prostych, \textbf{ścieżką skierowaną} długości $k$ od $x$ do $y$ nazywamy ciąg $x = v_0 \arc v_1 \arc \dots \arc v_k = y$. Digraf nazywamy \textbf{silnie spójnym}, jeśli między każdymi $x \neq y$ istnieje ścieżka skierowana od $x$ do $y$, a jego \textbf{średnicą skierowaną} nazywamy maksimum długości najkrótszej ścieżki skierowanej po wszystkich parach $x \neq y$.
 

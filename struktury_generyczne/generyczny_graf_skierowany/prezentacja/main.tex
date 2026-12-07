@@ -43,82 +43,110 @@
 \begin{document}
 
 % ======================================================================
-% SLAJD 1/13: TYTUŁOWY
+% SLAJD 1/18: TYTUŁOWY
 % ======================================================================
 \begin{frame}[plain,t]
   \titlepage
 \end{frame}
 
 % ======================================================================
-% SLAJD 2/13: DIGRAFY, HOMOMORFIZMY, ZANURZENIA I PODDIGRAFY
+% SLAJD 2/18: DIGRAFY, HOMOMORFIZMY, ZANURZENIA I PODDIGRAFY
 % ======================================================================
 \begin{frame}{Digrafy proste, homomorfizmy, zanurzenia i poddigrafy}
   \vspace{-4pt}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.55\textwidth}
+    \begin{column}{0.54\textwidth}
       \begin{mydef}[Digraf prosty i relacja odwrotna]
-        {\scriptsize \textbf{Digraf} to $G = \ang{V, \to}$ z relacją $\to \, \subs V \times V$ \textbf{asymetryczną} ($u \to v \implies \neg(v \to u)$) i \textbf{przeciwzwrotną} ($\neg(u \to u)$) --- w odróżnieniu od symetrycznego grafu prostego. Dla $u \neq v$ są \textbf{3 stany}: $u \to v$, $v \to u$ lub brak łuku $u \incomp v$. Relacja odwrotna: $R^{-1} := \{\ang{x, y} : \ang{y, x} \in R\}$.}
+        {\scriptsize \textbf{Digraf} to $G = \ang{V, \to}$ z relacją $\to \, \subs V \times V$ \textbf{asymetryczną} ($u \to v \implies \neg(v \to u)$) i \textbf{przeciwzwrotną} ($\neg(u \to u)$) --- w odróżnieniu od symetrycznego grafu prostego. Dla $u \neq v$ są \textbf{3 stany}: $u \to v$, $v \to u$ lub brak łuku $u \incomp v$. Relacja odwrotna: $R^{-1} := \{\ang{x, y} : \ang{y, x} \in R\}$.\par}
       \end{mydef}
 
-      \pause
+      \onslide<2->{
       \vspace{-5pt}
       \begin{mydef}[Homomorfizm, zanurzenie, poddigraf]
         {\scriptsize Dla $A = \ang{V_A, \to_A}$, $B = \ang{V_B, \to_B}$ funkcja $f \colon V_A \to V_B$ jest:
         \begin{itemize}
           \setlength{\itemsep}{0pt}
           \item \textbf{homomorfizmem}, gdy $u \to_A v \implies f(u) \to_B f(v)$;
-          \item \textbf{zanurzeniem} ($A \hookrightarrow B$), gdy jest 1-1 i $u \to_A v \iff f(u) \to_B f(v)$; bijekcja-zanurzenie to \textbf{izomorfizm} ($A \approx B$; $A = B$: \textbf{automorfizm}).
+          \item \textbf{zanurzeniem} ($A \hookrightarrow B$), gdy jest 1-1 i $u \to_A v \iff f(u) \to_B f(v)$; bijekcja-zanurzenie to \textbf{izomorfizm} ($A \approx B$; $A = B$: \textbf{automorfizm}, zbiór $\Aut A$).
         \end{itemize}
-        Gdy $V_A \subs V_B$ i $\id_{V_A}$ jest zanurzeniem, $A$ jest \textbf{poddigrafem indukowanym} w $B$ ($A \subs B$).}
+        Gdy $V_A \subs V_B$ i $\id_{V_A}$ jest zanurzeniem, $A$ jest \textbf{poddigrafem indukowanym} w $B$ ($A \subs B$).\par}
       \end{mydef}
+      }
     \end{column}
-    \begin{column}{0.43\textwidth}
+    \begin{column}{0.45\textwidth}
       \onslide<1->{
       \begin{center}
+      \vspace{-2pt}
       \begin{tikzpicture}[
-          scale=0.80, transform shape,
+          scale=0.73, transform shape,
           v/.style={circle, draw=black, fill=white, inner sep=1.7pt},
-          e/.style={-latex, thick}]
-        % P_3
-        \begin{scope}[xshift=0cm, yshift=2.2cm]
-          \node[v, label=left:{\scriptsize $a$}] (p1) at (0,0) {};
-          \node[v, label=left:{\scriptsize $b$}] (p2) at (0,0.75) {};
-          \node[v, label=left:{\scriptsize $c$}] (p3) at (0,1.5) {};
-          \draw[e] (p1) -- (p2); \draw[e] (p2) -- (p3);
-          \node[font=\scriptsize] at (0,-0.45) {ścieżka $\vec{P}_3$};
-        \end{scope}
-        % T_3
-        \begin{scope}[xshift=2.75cm, yshift=2.2cm]
-          \node[v, label=above:{\scriptsize $w$}] (t1) at (0,1.5) {};
-          \node[v, label=left:{\scriptsize $u$}] (t2) at (-0.65,0.1) {};
-          \node[v, label=right:{\scriptsize $v$}] (t3) at (0.65,0.1) {};
-          \draw[e, red!75!black] (t2) -- (t1);
-          \draw[e] (t3) -- (t1);
+          vg/.style={circle, draw=green!50!black, fill=green!14, thick, inner sep=1.7pt},
+          e/.style={-latex, thick},
+          eg/.style={-latex, thick, green!50!black}]
+        % T_3 (lewo góra)
+        \begin{scope}[xshift=0cm, yshift=2.10cm]
+          \node[v, label=above:{\scriptsize $w$}] (t1) at (0,1.25) {};
+          \node[v, label=left:{\scriptsize $u$}] (t2) at (-0.58,0.05) {};
+          \node[v, label=right:{\scriptsize $v$}] (t3) at (0.58,0.05) {};
           \draw[e] (t2) -- (t3);
-          \node[font=\scriptsize] at (0,-0.45) {turniej $T_3$};
+          \draw[e] (t3) -- (t1);
+          \draw[e] (t2) -- (t1);
+          \onslide<2->{\draw[e, red!75!black, very thick] (t2) -- (t1);}
+          \node[font=\scriptsize] at (0,-0.40) {turniej $T_3$};
         \end{scope}
-        % C_3
-        \begin{scope}[xshift=0.3cm, yshift=-0.2cm]
-          \node[v, label=above:{\scriptsize $x$}] (c1) at (0,1.35) {};
-          \node[v, label=left:{\scriptsize $y$}] (c2) at (-0.65,0.1) {};
-          \node[v, label=right:{\scriptsize $z$}] (c3) at (0.65,0.1) {};
+        % P_3 (środek góra)
+        \begin{scope}[xshift=2.30cm, yshift=2.10cm]
+          \node[v, label=left:{\scriptsize $a$}] (p1) at (0,0.05) {};
+          \node[v, label=left:{\scriptsize $b$}] (p2) at (0,0.65) {};
+          \node[v, label=left:{\scriptsize $c$}] (p3) at (0,1.25) {};
+          \draw[e] (p1) -- (p2); \draw[e] (p2) -- (p3);
+          \onslide<2->{\draw[dashed, orange!80!black, thick] (p1) to[bend right=38] node[right, font=\tiny, inner sep=1pt] {$\incomp$} (p3);}
+          \node[font=\scriptsize] at (0,-0.40) {ścieżka $\vec{P}_3$};
+        \end{scope}
+        % Strzałki f (nie zan.) oraz e (zanurzenie) + digraf H (prawo góra)
+        \onslide<2->{
+          \draw[-latex, thick, red!75!black] (1.82, 2.75) -- node[above, font=\scriptsize, inner sep=1.5pt] {$f$} node[below, font=\tiny, inner sep=1.5pt] {nie zan.} (0.68, 2.75);
+          \draw[{Hooks[right]}-latex, thick, green!50!black] (2.88, 2.75) -- node[above, font=\scriptsize, inner sep=1.5pt] {$e$} node[below, font=\tiny, inner sep=1.5pt] {zanurzenie} (4.18, 2.75);
+          \begin{scope}[xshift=5.05cm, yshift=2.10cm]
+            % Delikatne zielone tło obrazu e[P_3]
+            \fill[green!8, rounded corners=7pt] (-0.80,-0.14) -- (0.78,-0.14) -- (0.26,1.43) -- (-0.26,1.43) -- cycle;
+            \draw[green!50!black, dashed, thin, rounded corners=7pt] (-0.80,-0.14) -- (0.78,-0.14) -- (0.26,1.43) -- (-0.26,1.43) -- cycle;
+            \node[vg, label={[yshift=2pt]above:{\scriptsize $w'$}}] (h1) at (0,1.25) {};
+            \node[vg, label={[xshift=-2pt]left:{\scriptsize $u'$}}] (h2) at (-0.56,0.05) {};
+            \node[vg, label={[xshift=2pt]right:{\scriptsize $v'$}}] (h3) at (0.56,0.05) {};
+            \node[v, label=right:{\scriptsize $d$}] (h4) at (1.16,0.85) {};
+            \draw[eg] (h2) -- (h3);
+            \draw[eg] (h3) -- (h1);
+            \draw[dashed, thick, orange!80!black] (h2) -- node[right, font=\tiny, inner sep=1.5pt] {$\incomp$} (h1);
+            \draw[e, gray!75!black] (h1) -- (h4);
+            \draw[e, gray!75!black] (h4) -- (h3);
+            \node[font=\scriptsize] at (0.18,-0.40) {digraf $H$};
+          \end{scope}
+        }
+        % C_3 (lewo dół)
+        \begin{scope}[xshift=1.15cm, yshift=-0.10cm]
+          \node[v, label=above:{\scriptsize $x$}] (c1) at (0,1.15) {};
+          \node[v, label=left:{\scriptsize $y$}] (c2) at (-0.58,0.05) {};
+          \node[v, label=right:{\scriptsize $z$}] (c3) at (0.58,0.05) {};
           \draw[e] (c1) -- (c2); \draw[e] (c2) -- (c3); \draw[e] (c3) -- (c1);
-          \node[font=\scriptsize] at (0,-0.4) {cykl $\vec{C}_3$};
+          \node[font=\scriptsize] at (0,-0.40) {cykl $\vec{C}_3$};
         \end{scope}
-        % I_3
-        \begin{scope}[xshift=2.85cm, yshift=-0.2cm]
-          \node[v] at (-0.55,0.7) {};
-          \node[v] at (0,0.7) {};
-          \node[v] at (0.55,0.7) {};
-          \node[font=\scriptsize] at (0,-0.4) {antyklika $I_3$};
+        % I_3 (prawo dół)
+        \begin{scope}[xshift=4.20cm, yshift=-0.10cm]
+          \node[v] at (-0.55,0.58) {};
+          \node[v] at (0,0.58) {};
+          \node[v] at (0.55,0.58) {};
+          \node[font=\scriptsize] at (0,-0.40) {antyklika $I_3$};
         \end{scope}
       \end{tikzpicture}
       \end{center}
       }
       \onslide<2->{
-      \vspace{-6pt}
-      \begin{alertblock}{\scriptsize Homomorfizm to za mało!}
-        {\scriptsize $f(a)=u, f(b)=v, f(c)=w$ z $\vec{P}_3$ w $T_3$ jest różnowartościowym homomorfizmem, ale \textbf{nie jest zanurzeniem}: w $T_3$ jest dodatkowy łuk \textcolor{red!75!black}{$u \to w$}, choć $a \incomp c$!}
+      \vspace{-9pt}
+      \begin{alertblock}{\scriptsize Homomorfizm a zanurzenie}
+        {\scriptsize
+        \textcolor{red!75!black}{\textbf{Nie zanurzenie}} ($f \colon \vec{P}_3 \to T_3$, $a{\mapsto}u, b{\mapsto}v, c{\mapsto}w$): homomorfizm 1-1, ale w $T_3$ jest dodatkowy łuk \textcolor{red!75!black}{$u \to w$}, choć $a \incomp c$.\\[2pt]
+        \textcolor{green!45!black}{\textbf{Zanurzenie}} ($e \colon \vec{P}_3 \hookrightarrow H$, $a{\mapsto}u', b{\mapsto}v', c{\mapsto}w'$): na obrazie $\{u',v',w'\}$ zachowane są łuki i brak łuku (\textcolor{orange!80!black}{$u' \incomp w'$}); wierzchołek $d \notin e[\vec{P}_3]$ i jego łuki niczego nie psują!\par}
       \end{alertblock}
       }
     \end{column}
@@ -126,7 +154,7 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 3/13: GRA BANACHA-MAZURA BM(F, W) I STRUKTURA F-GENERYCZNA
+% SLAJD 3/18: GRA BANACHA-MAZURA BM(F, W) I STRUKTURA F-GENERYCZNA
 % ======================================================================
 \begin{frame}{Gra Banacha--Mazura $\BM(\FF, W)$ i struktura $\FF$-generyczna}
   \vspace{-4pt}
@@ -160,7 +188,7 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 4/13: JEDYNOŚĆ I ZANURZANIE
+% SLAJD 4/18: JEDYNOŚĆ I ZANURZANIE
 % ======================================================================
 \begin{frame}{Jedyność i zanurzanie struktur z $\FF$}
   \vspace{-4pt}
@@ -202,7 +230,7 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 5/13: WŁASNOŚĆ PRZEDŁUŻANIA (E) — JAK PRZEDŁUŻAMY DIGRAFY?
+% SLAJD 5/18: WŁASNOŚĆ PRZEDŁUŻANIA (E) — JAK PRZEDŁUŻAMY DIGRAFY?
 % ======================================================================
 \begin{frame}{Własność przedłużania $(E)$ --- jak przedłużamy kolejne digrafy?}
   \vspace{-6pt}
@@ -291,62 +319,63 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 6/13: WARUNEK ROZSZERZANIA (R_dig) I RÓWNOWAŻNOŚĆ (R_dig) <=> (E)
+% SLAJD 6/18: WARUNEK ROZSZERZANIA (R_dig) I LEMAT (R_dig) <=> (E)
 % ======================================================================
 \begin{frame}{Warunek rozszerzania $(R_{\mathrm{dig}})$ i równoważność $(R_{\mathrm{dig}}) \iff (E)$}
   \vspace{-4pt}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.51\textwidth}
+    \begin{column}{0.52\textwidth}
       \begin{mydef}[Warunek rozszerzania $(R_{\mathrm{dig}})$]
-        {\footnotesize Digraf $G = \ang{V, \to}$ spełnia \textbf{$(R_{\mathrm{dig}})$}, gdy dla każdych parami rozłącznych skończonych $A, B, C \subs V$ (łuki w $A \cup B \cup C$ dowolne!) istnieje wierzchołek $p \in V \setminus (A \cup B \cup C)$ taki, że $A \to p \to B$ oraz $p \incomp C$.}
+        {\footnotesize Digraf $G = \ang{V, \to}$ spełnia \textbf{$(R_{\mathrm{dig}})$}, gdy dla każdych parami rozłącznych skończonych $A, B, C \subs V$ (dowolny może być pusty; łuki w $A \cup B \cup C$ dowolne!) istnieje wierzchołek $p \in V \setminus (A \cup B \cup C)$ taki, że $A \to p \to B$ oraz $p \incomp C$.\par}
       \end{mydef}
-
-      \pause
-      \vspace{-4pt}
-      \begin{mylem}[$(R_{\mathrm{dig}}) \iff (E)$ dla $\Dfin$]
-        {\scriptsize Digraf $G$ spełnia $(R_{\mathrm{dig}}) \iff G$ ma własność $(E)$ dla $\Dfin$ (w szczególności $G$ jest nieskończony).
-        \begin{itemize}
-          \setlength{\itemsep}{1pt}
-          \item \textbf{($\Leftarrow$):} Dla $A, B, C$ kładziemy $F_1 = A \cup B \cup C$ i dokładamy $v$ z $A \to v \to B$, $v \incomp C$; przedłużenie $\id_{F_1}$ daje $p := f(v)$.
-          \item \textbf{($\Rightarrow$):} Indukcja po $|V_{F_2} \setminus V_{F_1}|$: dokładając po jednym wierzchołku $v$, rozbijamy obraz $f'[F']$ na zbiory $A, B, C$ według relacji z $v$ i z $(R_{\mathrm{dig}})$ bierzemy $f(v) := p$!
-        \end{itemize}}
-      \end{mylem}
-    \end{column}
-    \begin{column}{0.47\textwidth}
-      \begin{center}
-      \vspace{0pt}
-      \begin{tikzpicture}[scale=0.79, transform shape]
-        \draw[rounded corners=7pt, fill=green!8, draw=green!50!black, thick] (-3.25, 0.7) rectangle (-1.35, 1.80);
-        \node[font=\footnotesize, green!45!black, align=center] at (-2.30, 1.25) {$A$\\ ($a \to p$)};
-
-        \node[circle, draw=red!75!black, fill=red!12, thick, inner sep=3.0pt, font=\footnotesize\bfseries] (P) at (0, 1.25) {$p$};
-
-        \draw[rounded corners=7pt, fill=blue!8, draw=blue!70!black, thick] (1.35, 0.7) rectangle (3.25, 1.80);
-        \node[font=\footnotesize, blue!70!black, align=center] at (2.30, 1.25) {$B$\\ ($p \to b$)};
-
-        \draw[rounded corners=7pt, fill=orange!10, draw=orange!80!black, thick] (-1.35, -0.95) rectangle (1.35, -0.10);
-        \node[font=\footnotesize, orange!75!black] at (0, -0.52) {$C$ ($p \incomp c$)};
-
-        \draw[-latex, thick, green!50!black] (-1.35, 1.50) -- (P);
-        \draw[-latex, thick, green!50!black] (-1.35, 1.00) -- (P);
-        \draw[-latex, thick, blue!70!black] (P) -- (1.35, 1.50);
-        \draw[-latex, thick, blue!70!black] (P) -- (1.35, 1.00);
-        \draw[dashed, thick, orange!80!black] (P) -- node[right, font=\scriptsize] {$\incomp$} (0, -0.10);
-      \end{tikzpicture}
-      \end{center}
 
       \onslide<2->{
       \vspace{-2pt}
+      \begin{mylem}[$(R_{\mathrm{dig}}) \iff (E)$ dla $\Dfin$]
+        {\footnotesize Digraf $G$ spełnia warunek rozszerzania $(R_{\mathrm{dig}})$ \textbf{wtedy i tylko wtedy}, gdy $G$ ma własność przedłużania $(E)$ dla $\Dfin$. W szczególności:
+        \begin{itemize}
+          \setlength{\itemsep}{2pt}
+          \item każdy digraf spełniający $(R_{\mathrm{dig}})$ jest \textbf{nieskończony} (dla skończonego $C \subs V$ i $A=B=\emptyset$ dostajemy nowy $p \notin C$);
+          \item każdy przeliczalny digraf z $(R_{\mathrm{dig}})$ jest $\Dfin$-generyczny.\par
+        \end{itemize}}
+      \end{mylem}
+      }
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \onslide<1->{
       \begin{center}
-      \begin{tikzpicture}[scale=0.75, transform shape]
-        \node[font=\scriptsize\bfseries] at (3.25, 0.85) {Indukcyjne przedłużanie $e \colon F_1 \hookrightarrow G$ do $f \colon F_2 \hookrightarrow G$};
-        \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3pt] (h0) at (0, 0) {$F_1$};
-        \node[draw=blue!60!black, fill=blue!5, rounded corners=4pt, font=\scriptsize, inner sep=3pt] (h1) at (2.25, 0) {$F_1 \cup \{v_1\}$};
-        \node[font=\footnotesize] (hd) at (4.35, 0) {$\cdots$};
-        \node[draw=red!75!black, fill=red!8, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=3pt] (hk) at (6.30, 0) {$F_2$};
-        \draw[-latex, thick, green!50!black] (h0) -- node[above, font=\tiny] {$(R_{\mathrm{dig}})$} node[below, font=\tiny] {$+v_1 \mapsto p_1$} (h1);
-        \draw[-latex, thick, green!50!black] (h1) -- node[above, font=\tiny] {$(R_{\mathrm{dig}})$} (hd);
-        \draw[-latex, thick, green!50!black] (hd) -- node[above, font=\tiny] {$(R_{\mathrm{dig}})$} node[below, font=\tiny] {$+v_k \mapsto p_k$} (hk);
+      \vspace{2pt}
+      \begin{tikzpicture}[scale=0.80, transform shape]
+        \node[font=\scriptsize\bfseries] at (0, 2.15) {Warunek $(R_{\mathrm{dig}})$ dla rozłącznych $A, B, C \subs V$};
+        \draw[rounded corners=7pt, fill=green!8, draw=green!50!black, thick] (-3.25, 0.70) rectangle (-1.35, 1.72);
+        \node[font=\footnotesize, green!45!black, align=center] at (-2.30, 1.21) {$A$\\ ($a \to p$)};
+
+        \node[circle, draw=red!75!black, fill=red!12, thick, inner sep=3.0pt, font=\footnotesize\bfseries] (P) at (0, 1.21) {$p$};
+
+        \draw[rounded corners=7pt, fill=blue!8, draw=blue!70!black, thick] (1.35, 0.70) rectangle (3.25, 1.72);
+        \node[font=\footnotesize, blue!70!black, align=center] at (2.30, 1.21) {$B$\\ ($p \to b$)};
+
+        \draw[rounded corners=7pt, fill=orange!10, draw=orange!80!black, thick] (-1.35, -0.85) rectangle (1.35, -0.08);
+        \node[font=\footnotesize, orange!75!black] at (0, -0.46) {$C$ ($p \incomp c$)};
+
+        \draw[-latex, thick, green!50!black] (-1.35, 1.45) -- (P);
+        \draw[-latex, thick, green!50!black] (-1.35, 0.96) -- (P);
+        \draw[-latex, thick, blue!70!black] (P) -- (1.35, 1.45);
+        \draw[-latex, thick, blue!70!black] (P) -- (1.35, 0.96);
+        \draw[dashed, thick, orange!80!black] (P) -- node[right, font=\scriptsize] {$\incomp$} (0, -0.08);
+      \end{tikzpicture}
+      \end{center}
+      }
+
+      \onslide<2->{
+      \vspace{2pt}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.80, transform shape]
+        \node[font=\scriptsize\bfseries] at (0, 1.62) {Idea dowodu (szczegóły na kolejnych 2 slajdach)};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=5pt, font=\scriptsize\bfseries, inner sep=5pt, align=center] (Ebox) at (-2.15, 0) {Własność $(E)$\\{\tiny dowolne $F_1 \subs F_2$}};
+        \node[draw=red!75!black, fill=red!8, rounded corners=5pt, font=\scriptsize\bfseries, inner sep=5pt, align=center] (Rbox) at (2.15, 0) {Warunek $(R_{\mathrm{dig}})$\\{\tiny 1 nowy punkt $p$}};
+        \draw[-latex, thick, green!50!black] (Ebox.north east) to[bend left=18] node[above, font=\tiny, align=center] {$(\Leftarrow)$ przypadek szczególny\\$F_2 = F_1 \cup \{v\}$} (Rbox.north west);
+        \draw[-latex, thick, blue!70!black] (Rbox.south west) to[bend left=18] node[below, font=\tiny, align=center] {$(\Rightarrow)$ indukcja po $|V_{F_2} \setminus V_{F_1}|$\\(dokładamy po 1 wierzchołku)} (Ebox.south east);
       \end{tikzpicture}
       \end{center}
       }
@@ -355,7 +384,204 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 7/13: STRATEGIA WYGRYWAJĄCA ADAMA — ILUSTRACJA DOWODU
+% SLAJD 7/18: DOWÓD LEMATU (<=): (E) => (R_dig) KROK PO KROKU
+% ======================================================================
+\begin{frame}{Dowód lematu ($\Leftarrow$): własność $(E) \implies$ warunek $(R_{\mathrm{dig}})$}
+  \vspace{-6pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{\scriptsize Cel dowodu ($\Leftarrow$)}
+        {\scriptsize $G = \ang{V, \to}$ ma własność $(E)$. Dla rozłącznych skończonych $A, B, C \subs V$ szukamy $p \in V \setminus (A \cup B \cup C)$ z $A \to p \to B$ i $p \incomp C$.\par}
+      \end{block}
+
+      \vspace{-5pt}
+      {\scriptsize
+      \begin{enumerate}
+        \setlength{\itemsep}{2pt}
+        \item \textbf{Poddigraf $F_1$ w $G$:} Bierzemy poddigraf indukowany $F_1 := G[A \cup B \cup C] \in \Dfin$. Wtedy inkluzja $\id_{F_1} \colon F_1 \hookrightarrow G$ jest zanurzeniem.
+        \item \textbf{Szablon $F_2 = F_1 \cup \{v\}$:} Dokładamy nowy wierzchołek $\textcolor{red!75!black}{v} \notin F_1$ i zadajemy żądane relacje: $\textcolor{green!45!black}{A \to v}$, $\textcolor{blue!70!black}{v \to B}$ oraz $\textcolor{orange!75!black}{v \incomp C}$ (łuki w $F_1$ bez zmian $\implies F_1 \subs F_2$ jest zanurzeniem w $\Dfin$).
+        \onslide<2->{
+        \item \textbf{Zastosowanie $(E)$:} Z części (1) własności $(E)$ zanurzenie $\id_{F_1} \colon F_1 \hookrightarrow G$ przedłuża się do $f \colon F_2 \hookrightarrow G$ ($f(x) = x$ dla $x \in A \cup B \cup C$).
+        \item \textbf{Świadek $p$:} Kładziemy $\textcolor{red!75!black}{p := f(v) \in V}$. Z różnowartościowości $p \notin f[F_1] = A \cup B \cup C$, a jako zanurzenie $f$ przenosi relacje z $v$: $A \to p \to B$ i $p \incomp C$. \hfill $\square$
+        }
+      \end{enumerate}\par}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+      \vspace{-4pt}
+      \begin{tikzpicture}[scale=0.73, transform shape]
+        % GÓRNY PANEL: Krok 1-2 — szablon F_2 = F_1 u {v}
+        \onslide<1->{
+          \node[font=\scriptsize\bfseries] at (0, 3.62) {Kroki 1--2: budujemy skończony szablon $F_2 = F_1 \cup \{v\}$};
+          \draw[rounded corners=8pt, draw=gray!75, fill=gray!5, dashed, thick] (-3.05, 1.35) rectangle (3.05, 3.40);
+          \node[font=\scriptsize\bfseries, gray!70!black] at (2.72, 3.16) {$F_2$};
+
+          % Nowy wierzchołek v na górze
+          \node[circle, draw=red!75!black, fill=red!14, thick, inner sep=2.2pt, font=\scriptsize\bfseries] (v) at (0, 2.98) {$v$};
+
+          % Poddigraf F_1
+          \draw[rounded corners=6pt, draw=blue!65!black, fill=blue!4, thick] (-2.80, 1.50) rectangle (2.80, 2.20);
+          \node[font=\tiny\bfseries, blue!70!black] at (-2.48, 2.06) {$F_1$};
+
+          \node[draw=green!50!black, fill=green!10, rounded corners=4pt, font=\scriptsize\bfseries, text=green!45!black, minimum width=1.10cm, inner sep=2.3pt] (A1) at (-1.70, 1.82) {$A$};
+          \node[draw=orange!80!black, fill=orange!12, rounded corners=4pt, font=\scriptsize\bfseries, text=orange!75!black, minimum width=1.10cm, inner sep=2.3pt] (C1) at (0, 1.82) {$C$};
+          \node[draw=blue!70!black, fill=blue!10, rounded corners=4pt, font=\scriptsize\bfseries, text=blue!70!black, minimum width=1.10cm, inner sep=2.3pt] (B1) at (1.70, 1.82) {$B$};
+
+          \draw[-latex, thick, green!50!black] (A1.north) -- node[above left, font=\tiny, inner sep=1pt] {$a \to v$} (v);
+          \draw[dashed, thick, orange!80!black] (C1.north) -- node[right, font=\tiny, inner sep=1pt] {$\incomp$} (v);
+          \draw[-latex, thick, blue!70!black] (v) -- node[above right, font=\tiny, inner sep=1pt] {$v \to b$} (B1.north);
+        }
+
+        % STRZAŁKI ZANURZENIA + DOLNY PANEL: Krok 3-4 — obraz w G
+        \onslide<2->{
+          \draw[-latex, very thick, blue!70!black] (-0.85, 1.35) -- node[left, font=\scriptsize, align=right] {$\id_{F_1}$\\{\tiny (dane)}} (-0.85, 0.35);
+          \draw[-latex, very thick, dashed, red!75!black] (0.85, 1.35) -- node[right, font=\scriptsize, align=left] {$\exists\, f$ z $(E)$\\{\tiny przedłuża $\id_{F_1}$}} (0.85, 0.35);
+
+          % Dolny panel: Digraf G
+          \draw[rounded corners=9pt, draw=green!50!black, fill=green!5, thick] (-3.05, -2.02) rectangle (3.05, 0.35);
+          \node[font=\scriptsize\bfseries, green!45!black, anchor=north west] at (-2.96, 0.30) {Digraf $G$};
+
+          % Zbiory A, C, B w G (f(x) = x)
+          \node[draw=green!50!black, fill=green!10, rounded corners=4pt, font=\scriptsize\bfseries, text=green!45!black, minimum width=1.10cm, inner sep=2.3pt] (A2) at (-1.70, -0.40) {$A$};
+          \node[draw=orange!80!black, fill=orange!12, rounded corners=4pt, font=\scriptsize\bfseries, text=orange!75!black, minimum width=1.10cm, inner sep=2.3pt] (C2) at (0, -0.40) {$C$};
+          \node[draw=blue!70!black, fill=blue!10, rounded corners=4pt, font=\scriptsize\bfseries, text=blue!70!black, minimum width=1.10cm, inner sep=2.3pt] (B2) at (1.70, -0.40) {$B$};
+
+          % Świadek p = f(v) w G
+          \node[circle, draw=red!75!black, fill=red!14, thick, inner sep=2.2pt, font=\scriptsize\bfseries] (p) at (0, -1.55) {$p$};
+          \node[font=\tiny, red!75!black, anchor=west] at (0.35, -1.80) {$p := f(v) \notin A \cup B \cup C$};
+
+          \draw[-latex, thick, green!50!black] (A2.south) -- node[below left, font=\tiny, inner sep=1pt] {$a \to p$} (p);
+          \draw[dashed, thick, orange!80!black] (C2.south) -- node[right, font=\tiny, inner sep=1pt] {$\incomp$} (p);
+          \draw[-latex, thick, blue!70!black] (p) -- node[below right, font=\tiny, inner sep=1pt] {$p \to b$} (B2.south);
+
+          % Czysta ścieżka po prawej krawędzi pokazująca v |-> p
+          \draw[-latex, thick, dashed, red!75!black, rounded corners=12pt] (v.east) -- (3.32, 2.98) -- node[right, font=\tiny, inner sep=2pt, align=left] {$f(v)$\\$:= p$} (3.32, -1.55) -- (p.east);
+
+          % Tło G
+          \fill[gray!45] (-2.55, -1.42) circle (1.3pt);
+          \fill[gray!45] (2.55, -1.12) circle (1.3pt);
+          \node[font=\scriptsize\bfseries, green!45!black] at (0, -2.32) {Kroki 3--4: $(E)$ daje $p := f(v)$ świadczący o $(R_{\mathrm{dig}})$!};
+        }
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 8/18: DOWÓD LEMATU (=>): (R_dig) => (E) KROK PO KROKU
+% ======================================================================
+\begin{frame}{Dowód lematu ($\Rightarrow$): warunek $(R_{\mathrm{dig}}) \implies$ własność $(E)$}
+  \vspace{-6pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{\scriptsize Cel dowodu ($\Rightarrow$)}
+        {\scriptsize $G$ spełnia $(R_{\mathrm{dig}})$. Przedłużamy $e \colon F_1 \hookrightarrow G$ do $f \colon F_2 \hookrightarrow G$ ($F_1 \subs F_2$ w $\Dfin$). {\tiny(Część (2) własności $(E)$ wynika z (1) dla $F_1 = \emptyset \in \Dfin$.)}\par}
+      \end{block}
+
+      \vspace{-5pt}
+      {\scriptsize
+      \begin{enumerate}
+        \setlength{\itemsep}{2pt}
+        \item \textbf{Indukcja po $k = |V_{F_2} \setminus V_{F_1}|$:} Dla $k = 0$ kładziemy $f := e$. Dla $k \wlr 1$ bierzemy $v \in V_{F_2} \setminus V_{F_1}$ i $F' := F_2 \setminus \{v\}$. Z założenia indukcyjnego mamy już zanurzenie $f' \colon F' \hookrightarrow G$ przedłużające $e$.
+        \item \textbf{Podział obrazu $f'[F']$ na $A, B, C$:} Każdy $x \in F'$ ma z $v$ jedną z 3 relacji, a $f'$ jest 1-1, więc w $G$ dostajemy rozłączne skończone zbiory:
+        $\textcolor{green!45!black}{A := \{f'(x) : x \to_{F_2} v\}}$, $\textcolor{blue!70!black}{B := \{f'(x) : v \to_{F_2} x\}}$, $\textcolor{orange!75!black}{C := \{f'(x) : x \incomp_{F_2} v\}}$.
+        \onslide<2->{
+        \item \textbf{Zastosowanie $(R_{\mathrm{dig}})$:} Dla tych $A, B, C$ warunek $(R_{\mathrm{dig}})$ daje $\textcolor{red!75!black}{p \in V \setminus f'[F']}$ z $A \to p \to B$ i $p \incomp C$.
+        \item \textbf{Domknięcie zanurzenia:} Kładziemy $f|_{F'} := f'$ oraz $\textcolor{red!75!black}{f(v) := p}$. Skoro $p \notin f'[F']$, funkcja $f$ jest 1-1 i zachowuje wszystkie relacje między $v$ a $F'$ $\implies f \colon F_2 \hookrightarrow G$. \hfill $\square$
+        }
+      \end{enumerate}\par}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      % GÓRNY PASEK: łańcuch indukcyjny (Krok 1)
+      \onslide<1->{
+      \begin{center}
+      \vspace{-4pt}
+      \begin{tikzpicture}[scale=0.69, transform shape]
+        \node[font=\scriptsize\bfseries] at (3.25, 0.70) {(a) Krok 1: dokładamy wierzchołki po jednym};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=2.5pt] (h0) at (0, 0) {$F_1$};
+        \node[draw=blue!60!black, fill=blue!5, rounded corners=4pt, font=\scriptsize, inner sep=2.5pt] (h1) at (1.90, 0) {$F_1 {\cup} \{v_1\}$};
+        \node[font=\footnotesize] (hd) at (3.55, 0) {$\cdots$};
+        \node[draw=blue!70!black, fill=blue!12, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=2.5pt] (hp) at (4.70, 0) {$F'$};
+        \node[draw=red!75!black, fill=red!10, rounded corners=4pt, font=\scriptsize\bfseries, inner sep=2.5pt] (hk) at (6.60, 0) {$F_2 = F' {\cup} \{v\}$};
+        \draw[-latex, thick, gray!70!black] (h0) -- node[above, font=\tiny] {$+v_1$} (h1);
+        \draw[-latex, thick, gray!70!black] (h1) -- (hd);
+        \draw[-latex, thick, gray!70!black] (hd) -- (hp);
+        \draw[-latex, very thick, red!75!black] (hp) -- node[above, font=\tiny] {$+v$} (hk);
+      \end{tikzpicture}
+      \end{center}
+      }
+
+      % GŁÓWNY DIAGRAM: krok indukcyjny F' -> F_2 = F' u {v} (Kroki 2-4)
+      \begin{center}
+      \vspace{-9pt}
+      \begin{tikzpicture}[
+          scale=0.71, transform shape,
+          vn/.style={circle, draw=red!75!black, fill=red!14, thick, inner sep=2.0pt, font=\scriptsize\bfseries}]
+        \onslide<1->{
+          \node[font=\scriptsize\bfseries] at (0, 3.55) {(b) Kroki 2--4: pojedynczy krok $F' \to F_2 = F' \cup \{v\}$};
+
+          % Górne pudełko: F_2 = F' u {v}
+          \draw[rounded corners=8pt, draw=gray!75, fill=gray!5, dashed, thick] (-3.05, 1.38) rectangle (3.05, 3.32);
+          \node[font=\scriptsize\bfseries, gray!70!black] at (2.72, 3.10) {$F_2$};
+
+          % Nowy wierzchołek v na górze
+          \node[vn] (v) at (0, 2.92) {$v$};
+
+          % Poddigraf F' z przykładowymi wierzchołkami pokolorowanymi wg relacji z v
+          \draw[rounded corners=6pt, draw=blue!65!black, fill=blue!4, thick] (-2.80, 1.54) rectangle (2.80, 2.22);
+          \node[font=\tiny\bfseries, blue!70!black] at (-2.48, 2.08) {$F'$};
+
+          \node[circle, draw=green!50!black, fill=green!14, thick, inner sep=1.4pt, font=\scriptsize] (x1) at (-1.70, 1.86) {$x_1$};
+          \node[circle, draw=orange!80!black, fill=orange!15, thick, inner sep=1.4pt, font=\scriptsize] (x3) at (0, 1.86) {$x_3$};
+          \node[circle, draw=blue!70!black, fill=blue!14, thick, inner sep=1.4pt, font=\scriptsize] (x2) at (1.70, 1.86) {$x_2$};
+
+          % Przykładowy łuk wewnętrzny w F'
+          \draw[-latex, thin, gray!70] (x1) -- (x3);
+
+          % Relacje z v w F_2
+          \draw[-latex, thick, green!50!black] (x1) -- node[above left, font=\tiny, inner sep=1pt] {$x_1 \to v$} (v);
+          \draw[dashed, thick, orange!80!black] (x3) -- node[right, font=\tiny, inner sep=1pt] {$\incomp$} (v);
+          \draw[-latex, thick, blue!70!black] (v) -- node[above right, font=\tiny, inner sep=1pt] {$v \to x_2$} (x2);
+
+          % Dolne pudełko: Digraf G i podział f'[F'] na A, C, B (Krok 2)
+          \draw[rounded corners=9pt, draw=green!50!black, fill=green!5, thick] (-3.05, -1.98) rectangle (3.05, 0.44);
+          \node[font=\scriptsize\bfseries, green!45!black, anchor=south west] at (-2.94, -1.92) {Digraf $G$};
+
+          \node[draw=green!50!black, fill=green!10, rounded corners=4pt, font=\scriptsize\bfseries, text=green!45!black, align=center, inner sep=2.3pt] (Ag) at (-1.70, -0.32) {$A$\\[-1pt]{\tiny $\ni f'(x_1)$}};
+          \node[draw=orange!80!black, fill=orange!12, rounded corners=4pt, font=\scriptsize\bfseries, text=orange!75!black, align=center, inner sep=2.3pt] (Cg) at (0, -0.32) {$C$\\[-1pt]{\tiny $\ni f'(x_3)$}};
+          \node[draw=blue!70!black, fill=blue!10, rounded corners=4pt, font=\scriptsize\bfseries, text=blue!70!black, align=center, inner sep=2.3pt] (Bg) at (1.70, -0.32) {$B$\\[-1pt]{\tiny $\ni f'(x_2)$}};
+
+          % Strzałki f' sortujące wierzchołki F' do A, C, B
+          \draw[-latex, thick, green!50!black] (x1.south) -- node[left, font=\scriptsize] {$f'$} (Ag.north);
+          \draw[-latex, thick, orange!80!black] (x3.south) -- node[right, font=\scriptsize] {$f'$} (Cg.north);
+          \draw[-latex, thick, blue!70!black] (x2.south) -- node[right, font=\scriptsize] {$f'$} (Bg.north);
+        }
+
+        % KROK 3-4: (R_dig) daje punkt p oraz f(v) := p
+        \onslide<2->{
+          \node[vn] (p) at (0, -1.55) {$p$};
+          \node[font=\tiny, red!75!black, anchor=west] at (0.34, -1.76) {$p \notin f'[F']$ z $(R_{\mathrm{dig}})$};
+
+          \draw[-latex, thick, green!50!black] (Ag.south) -- node[below left, font=\tiny, inner sep=1pt] {$A \to p$} (p);
+          \draw[dashed, thick, orange!80!black] (Cg.south) -- node[right, font=\tiny, inner sep=1pt] {$\incomp$} (p);
+          \draw[-latex, thick, blue!70!black] (p) -- node[below right, font=\tiny, inner sep=1pt] {$p \to B$} (Bg.south);
+
+          % Czysta ścieżka po prawej krawędzi pokazująca f(v) := p
+          \draw[-latex, thick, dashed, red!75!black, rounded corners=12pt] (v.east) -- (3.32, 2.92) -- node[right, font=\tiny, inner sep=2pt, align=left] {$f(v)$\\$:= p$} (3.32, -1.55) -- (p.east);
+
+          % Tło G
+          \fill[gray!45] (-2.58, -1.38) circle (1.3pt);
+          \fill[gray!45] (2.58, -1.08) circle (1.3pt);
+        }
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 9/18: STRATEGIA WYGRYWAJĄCA ADAMA — ILUSTRACJA DOWODU
 % ======================================================================
 \begin{frame}{Strategia wygrywająca Adama z własności $(E)$}
   \vspace{-5pt}
@@ -415,58 +641,66 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 8/13: PRZYPOMNIENIE — KLASYCZNY BINARNY GRAF RADO
+% SLAJD 10/18: PRZYPOMNIENIE — KLASYCZNY BINARNY GRAF RADO
 % ======================================================================
 \begin{frame}{Przypomnienie: klasyczny binarny graf Rado $\ang{\N, \sim_2}$ \cite{rado}}
   \vspace{-6pt}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.53\textwidth}
+    \begin{column}{0.52\textwidth}
       \begin{mydef}[Binarny model grafu Rado]
-        {\scriptsize Zapisujemy $n \in \N$ \textbf{dwójkowo}: $n = \sum_{k=0}^\infty b_k(n) \cdot 2^k$ ($b_k(n) \in \{0, 1\}$). Dla $m < n$ łączymy wierzchołki krawędzią, gdy $m$-ty bit liczby $n$ (od prawej, od pozycji $0$) to $1$: $\mathbf{m \sim_2 n \iff b_m(n) = 1}$.}
+        {\scriptsize Zapisujemy $n \in \N$ \textbf{dwójkowo}: $n = \sum_{k=0}^\infty b_k(n) \cdot 2^k$ ($b_k(n) \in \{0, 1\}$). Dla $m < n$ łączymy wierzchołki krawędzią, gdy $m$-ty bit liczby $n$ (od prawej, od pozycji $0$) to $1$: $\mathbf{m \sim_2 n \iff b_m(n) = 1}$.\par}
       \end{mydef}
 
-      \pause
-      \vspace{-7pt}
+      \onslide<2->{
+      \vspace{-5pt}
       \begin{block}{Dlaczego zachodzi warunek $(R)$?}
-        {\scriptsize Dla skończonych rozłącznych $A, B \subs \N$ kładziemy $M := \max(A \cup B) + 1$ oraz $p := \textcolor{red!75!black}{2^M} + \sum_{a \in A} \textcolor{green!45!black}{1} \cdot 2^a$. Wtedy $p > x$, bit $b_a(p) = 1$ ($a \sim_2 p$ dla $a \in A$) i $b_b(p) = 0$ ($b \not\sim_2 p$ dla $b \in B$)!}
+        {\scriptsize Dla skończonych rozłącznych $A, B \subs \N$ kładziemy $M := \max(A \cup B) + 1$ (lub $M := 0$, gdy $A \cup B = \emptyset$) oraz
+        $p := \textcolor{red!75!black}{2^M} + \sum_{a \in A} \textcolor{green!45!black}{1} \cdot 2^a$.
+        Wtedy dla każdego $\mathbf{x \in A \cup B}$ zachodzi $p \wlr 2^M > M > x$ (więc $p \notin A \cup B$ i możemy odczytywać bity $p$):
+        $b_a(p) = \textcolor{green!45!black}{1}$ ($a \sim_2 p$ dla $a \in A$) oraz $b_b(p) = \textcolor{orange!80!black}{0}$ ($b \not\sim_2 p$ dla $b \in B$)!\par}
       \end{block}
+      }
 
-      \pause
-      \vspace{-7pt}
+      \onslide<3->{
+      \vspace{-5pt}
       \begin{alertblock}{Przejście do digrafów: baza $2 \longrightarrow$ baza $3$!}
-        {\scriptsize Graf prosty: \textbf{2 stany} pary ($0$: brak, $1$: krawędź) $\implies$ baza \textbf{$2$}.\\
-        Digraf: \textbf{3 stany} pary ($0$: $\incomp$, $1$: $m \to n$, $2$: $n \to m$) $\implies$ baza \textbf{$3$}!}
+        {\scriptsize Graf prosty: \textbf{2 stany} pary ($0$: brak, $1$: krawędź) $\implies$ baza \textbf{$2$}.\\[1pt]
+        Digraf: \textbf{3 stany} pary ($0$: $\incomp$, $1$: $m \to n$, $2$: $n \to m$) $\implies$ baza \textbf{$3$}!\par}
       \end{alertblock}
+      }
     \end{column}
-    \begin{column}{0.45\textwidth}
+    \begin{column}{0.46\textwidth}
+      \onslide<1->{
       {\scriptsize
       \begin{center}
-      \textbf{Bity liczb $0, \dots, 5$ i krawędzie w $\ang{\N, \sim_2}$:}\\[2pt]
+      \vspace{-5pt}
+      \textbf{Bity liczb $0, \dots, 5$ i krawędzie w $\ang{\N, \sim_2}$:}\\[1pt]
+      \renewcommand{\arraystretch}{0.92}
       \begin{tabular}{@{}c@{\;\;}c@{\;\;}l@{}}
         \toprule
-        $n$ & zapis $(b_2 b_1 b_0)_2$ & krawędzie do $m < n$ \\
+        $n$ & zapis $(b_3 b_2 b_1 b_0)_2$ & krawędzie do $m < n$ \\
         \midrule
-        $0$ & $(0\,0\,0)_2$ & brak \\
-        $1$ & $(0\,0\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 1$ \\
-        $2$ & $(0\,\textcolor{green!45!black}{\mathbf{1}}\,0)_2$ & $1 \sim 2$ \\
-        $3$ & $(0\,\textcolor{green!45!black}{\mathbf{1}}\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 3,\; 1 \sim 3$ \\
-        $4$ & $(\textcolor{green!45!black}{\mathbf{1}}\,0\,0)_2$ & $2 \sim 4$ \\
-        $5$ & $(\textcolor{green!45!black}{\mathbf{1}}\,0\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 5,\; 2 \sim 5$ \\
+        $0$ & $(0\,0\,0\,0)_2$ & brak \\
+        $1$ & $(0\,0\,0\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 1$ \\
+        $2$ & $(0\,0\,\textcolor{green!45!black}{\mathbf{1}}\,0)_2$ & $1 \sim 2$ \\
+        $3$ & $(0\,0\,\textcolor{green!45!black}{\mathbf{1}}\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 3,\; 1 \sim 3$ \\
+        $4$ & $(0\,\textcolor{green!45!black}{\mathbf{1}}\,0\,0)_2$ & $2 \sim 4$ \\
+        $5$ & $(0\,\textcolor{green!45!black}{\mathbf{1}}\,0\,\textcolor{green!45!black}{\mathbf{1}})_2$ & $0 \sim 5,\; 2 \sim 5$ \\
         \bottomrule
       \end{tabular}
       \end{center}}
 
-      \vspace{-4pt}
+      \vspace{-11pt}
       \begin{center}
       \begin{tikzpicture}[
-          scale=0.80, transform shape,
-          v/.style={circle, draw=blue!70!black, fill=blue!8, thick, inner sep=2.0pt, font=\scriptsize\bfseries}]
-        \node[v] (n0) at (0, 1.30) {$0$};
-        \node[v] (n1) at (2.1, 1.30) {$1$};
-        \node[v] (n2) at (4.2, 1.30) {$2$};
-        \node[v] (n3) at (1.05, 0.0) {$3$};
-        \node[v] (n5) at (2.75, 0.0) {$5$};
-        \node[v] (n4) at (4.55, 0.0) {$4$};
+          scale=0.65, transform shape,
+          v/.style={circle, draw=blue!70!black, fill=blue!8, thick, inner sep=1.7pt, font=\scriptsize\bfseries}]
+        \node[v] (n0) at (0, 0.90) {$0$};
+        \node[v] (n1) at (2.0, 0.90) {$1$};
+        \node[v] (n2) at (4.0, 0.90) {$2$};
+        \node[v] (n3) at (1.0, 0.0) {$3$};
+        \node[v] (n5) at (2.65, 0.0) {$5$};
+        \node[v] (n4) at (4.35, 0.0) {$4$};
         \draw[thick] (n0) -- (n1);
         \draw[thick] (n1) -- (n2);
         \draw[thick] (n0) -- (n3);
@@ -476,12 +710,54 @@
         \draw[thick] (n2) -- (n5);
       \end{tikzpicture}
       \end{center}
+      }
+
+      \onslide<2->{
+      \vspace{-11pt}
+      \begin{center}
+      \begin{tikzpicture}[
+          scale=0.69, transform shape,
+          va/.style={circle, draw=green!50!black, fill=green!12, thick, inner sep=1.7pt, font=\scriptsize\bfseries},
+          vb/.style={circle, draw=orange!80!black, fill=orange!12, thick, inner sep=1.7pt, font=\scriptsize\bfseries},
+          vp/.style={circle, draw=red!75!black, fill=red!14, thick, inner sep=2.0pt, font=\scriptsize\bfseries}]
+        % Ramka ilustracji warunku (R)
+        \draw[rounded corners=6pt, draw=gray!55, fill=gray!4] (-3.95, -2.02) rectangle (3.95, 1.38);
+        \node[font=\scriptsize\bfseries] at (0, 1.13) {Ilustracja $(R)$: $A=\{0,2\},\; B=\{1\} \implies M=3,\; p=\mathbf{13}$};
+
+        % 4 pudełka bitowe p = 2^3 + 2^2 + 2^0 = (1101)_2
+        \node[font=\tiny\bfseries, text=red!75!black] at (-2.55, 0.74) {$k{=}3$ ($M$)};
+        \node[draw=red!75!black, fill=red!12, rounded corners=2.5pt, thick, minimum width=0.95cm, minimum height=0.38cm, font=\scriptsize\bfseries, text=red!75!black] at (-2.55, 0.36) {$1$};
+        \node[font=\tiny, text=red!75!black] at (-2.55, -0.07) {$2^3{=}8$ ($p{>}x$)};
+
+        \node[font=\tiny\bfseries, text=green!45!black] at (-0.85, 0.74) {$k{=}2 \in A$};
+        \node[draw=green!50!black, fill=green!12, rounded corners=2.5pt, thick, minimum width=0.95cm, minimum height=0.38cm, font=\scriptsize\bfseries, text=green!45!black] at (-0.85, 0.36) {$1$};
+        \node[font=\tiny, text=green!45!black] at (-0.85, -0.07) {$2^2{=}4$ ($2{\sim}p$)};
+
+        \node[font=\tiny\bfseries, text=orange!80!black] at (0.85, 0.74) {$k{=}1 \in B$};
+        \node[draw=orange!80!black, fill=orange!12, rounded corners=2.5pt, thick, minimum width=0.95cm, minimum height=0.38cm, font=\scriptsize\bfseries, text=orange!80!black] at (0.85, 0.36) {$0$};
+        \node[font=\tiny, text=orange!80!black] at (0.85, -0.07) {$0$ ($1{\not\sim}p$)};
+
+        \node[font=\tiny\bfseries, text=green!45!black] at (2.55, 0.74) {$k{=}0 \in A$};
+        \node[draw=green!50!black, fill=green!12, rounded corners=2.5pt, thick, minimum width=0.95cm, minimum height=0.38cm, font=\scriptsize\bfseries, text=green!45!black] at (2.55, 0.36) {$1$};
+        \node[font=\tiny, text=green!45!black] at (2.55, -0.07) {$2^0{=}1$ ($0{\sim}p$)};
+
+        % Mini-graf świadka p = 13
+        \node[va] (a0) at (-2.35, -0.85) {$0$};
+        \node[va] (a2) at (-2.35, -1.62) {$2$};
+        \node[vp] (p13) at (0.0, -1.24) {$13$};
+        \node[vb] (b1) at (2.35, -1.24) {$1$};
+        \draw[thick, green!50!black] (a0) -- node[above, font=\tiny] {$b_0{=}1$} (p13);
+        \draw[thick, green!50!black] (a2) -- node[below, font=\tiny] {$b_2{=}1$} (p13);
+        \draw[dashed, thick, orange!80!black] (p13) -- node[above, font=\tiny] {$b_1{=}0\; (\not\sim)$} (b1);
+      \end{tikzpicture}
+      \end{center}
+      }
     \end{column}
   \end{columns}
 \end{frame}
 
 % ======================================================================
-% SLAJD 9/13: ISTNIENIE I — JAWNY TRÓJKOWY MODEL RADO
+% SLAJD 11/18: ISTNIENIE I — JAWNY TRÓJKOWY MODEL RADO
 % ======================================================================
 \begin{frame}{Istnienie I: trójkowy model Rado $\ang{\N, \to_3}$ \cite{rado}}
   \vspace{-6pt}
@@ -514,7 +790,7 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 10/13: KONKRETNY PRZYKŁAD KROK PO KROKU — ŚWIADEK p = 97
+% SLAJD 12/18: KONKRETNY PRZYKŁAD KROK PO KROKU — ŚWIADEK p = 97
 % ======================================================================
 \begin{frame}{Przykład krok po kroku: jak kodujemy świadka $p$ w modelu trójkowym?}
   \vspace{-6pt}
@@ -603,7 +879,7 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 11/13: ISTNIENIE II — LOSOWY DIGRAF ERDŐSA-RÉNYIEGO
+% SLAJD 13/18: ISTNIENIE II — LOSOWY DIGRAF ERDŐSA-RÉNYIEGO
 % ======================================================================
 \begin{frame}{Istnienie II: losowy digraf Erdősa--Rényiego \cite{erdosrenyi}}
   \vspace{-4pt}
@@ -632,60 +908,85 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 12/13: UNIWERSALNOŚĆ, JEDNORODNOŚĆ I GEOMETRIA D
+% SLAJD 14/18: UNIWERSALNOŚĆ I JEDNORODNOŚĆ D (BEZ DOWODÓW — Z WYKŁADU)
 % ======================================================================
-\begin{frame}{Uniwersalność, jednorodność i geometria $\ang{\DD, \to}$}
-  \vspace{-4pt}
+\begin{frame}{Uniwersalność i $\FF$-jednorodność $\ang{\DD, \to}$}
+  \vspace{-7pt}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.54\textwidth}
-      \begin{mydef}[Uniwersalność w $\KK$ i jednorodność]
-        {\footnotesize \textbf{(1)} Struktura $W \in \KK$ jest \textbf{uniwersalna w $\KK$}, jeśli $\forall\, X \in \KK$ istnieje zanurzenie $e \colon X \hookrightarrow W$.\\
-        \textbf{(2)} Digraf $W$ jest \textbf{jednorodny}, jeśli każdy izomorfizm skończonych $F_0, F_1 \subs W$ przedłuża się do automorfizmu $W$.}
+    \begin{column}{0.49\textwidth}
+      \begin{mydef}[Uniwersalność i $\FF$-jednorodność]
+        {\scriptsize
+        \textbf{(1)} $W \in \KK$ jest \textbf{uniwersalna w $\KK$}, jeśli $\forall\, X \in \KK$ istnieje zanurzenie $e \colon X \hookrightarrow W$.\\[2pt]
+        \textbf{(2)} $W \in \sigma\FF$ jest \textbf{$\FF$-jednorodna}, gdy:
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item[\textbf{(H0)}] $\forall\, F \in \FF$ istnieje zanurzenie $F \hookrightarrow W$;
+          \item[\textbf{(H1)}] $\forall\, F \in \FF\;\forall\, e_0, e_1 \colon F \hookrightarrow W\;\exists\, h \in \Aut W$ takie, że $h \circ e_0 = e_1$ {\tiny (przy (H0) równoważnie: każdy izomorfizm między podstrukturami $F_0, F_1 \subs W$ z $\FF$ przedłuża się do $h \in \Aut W$)}.
+        \end{itemize}\par}
       \end{mydef}
 
-      \pause
+      \onslide<2->{
       \vspace{-5pt}
-      \begin{mythm}[Uniwersalność i jednorodność $\DD$]
-        {\footnotesize
+      \begin{mythm}[Z wykładu: własność $(E)$]
+        {\scriptsize Jeśli $W \in \sigma\FF$ ma własność przedłużania $(E)$ dla $\FF$, to:
         \begin{enumerate}
           \setlength{\itemsep}{1pt}
-          \item Jeśli $W \in \sigma\FF$ ma $(E)$, to $W$ jest uniwersalna w $\sigma\FF$ (indukcja po $X = \bigcup_n X_n$). Stąd $\DD$ jest \textbf{uniwersalny w $\sigma\Dfin$} (zawiera każdy przeliczalny poset, turniej, cykl $\vec{C}_n$).
-          \item $\DD$ jest \textbf{jednorodny} (gra dwóch kopii strategii Adama startujących z $A_0 = F_0$).
-        \end{enumerate}}
+          \item $W$ jest \textbf{uniwersalna w $\sigma\FF$};
+          \item $W$ jest \textbf{$\FF$-jednorodna}.
+        \end{enumerate}
+        \emph{(Dowody obu punktów były na wykładzie --- pomijamy je w prezentacji.)}\par}
       \end{mythm}
+      }
     \end{column}
-    \begin{column}{0.44\textwidth}
+    \begin{column}{0.49\textwidth}
       \onslide<2->{
-      \begin{myfakt}[Średnica $2$, 3-cykle i samopodobieństwo]
-        {\scriptsize Dla każdych $x \neq y$ istnieje ścieżka $x \to p \to y$ (\textbf{silna spójność} o \textbf{średnicy skierowanej $2$}), każdy łuk leży w nieskończenie wielu 3-cyklach, a $a^-, a^+, a^\incomp \approx \DD$!}
-      \end{myfakt}
-      \vspace{-6pt}
+      \begin{exampleblock}{\scriptsize Co to daje dla generycznego digrafu $\ang{\DD, \to}$?}
+        {\scriptsize
+        \begin{itemize}
+          \setlength{\itemsep}{1.5pt}
+          \item \textbf{Uniwersalność w $\sigma\Dfin$:} każdy przeliczalny digraf zanurza się w $\DD$ --- m.in. każdy przeliczalny poset (np. $\ang{\Q, <}$), turniej czy cykl $\vec{C}_n$ ($n \wlr 3$).
+          \item \textbf{$\Dfin$-jednorodność:} każde dwa izomorficzne skończone poddigrafy indukowane $F_0, F_1 \subs \DD$ można na siebie przenieść automorfizmem $h \in \Aut\DD$ (w szczególności $\Aut\DD$ działa przechodnio na wierzchołkach, łukach i parach $u \incomp v$).\par
+        \end{itemize}}
+      \end{exampleblock}
+
+      \vspace{-9pt}
       \begin{center}
       \begin{tikzpicture}[
-          scale=0.73, transform shape,
-          v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
-          vp/.style={circle, draw=red!75!black, fill=red!14, inner sep=1.8pt, font=\scriptsize}]
-        % Góra: 3-cykl
-        \node[font=\scriptsize\bfseries] at (2.1, 4.35) {(a) Średnica $2$ i 3-cykl na łuku $x \to y$};
-        \node[v] (x) at (0.75, 2.75) {$x$};
-        \node[v] (y) at (3.45, 2.75) {$y$};
-        \node[vp] (p) at (2.1, 3.85) {$p$};
-        \draw[-latex, thick, blue!70!black] (x) -- node[below, font=\scriptsize] {$x \to y$} (y);
-        \draw[-latex, thick, dashed, red!75!black] (y) -- node[above right, pos=0.45, font=\scriptsize] {$y \to p$} (p);
-        \draw[-latex, thick, dashed, red!75!black] (p) -- node[above left, pos=0.55, font=\scriptsize] {$p \to x$} (x);
+          scale=0.63, transform shape,
+          v/.style={circle, draw=black, fill=white, inner sep=1.5pt, font=\tiny}]
+        % Górny panel: Uniwersalność
+        \node[font=\scriptsize\bfseries] at (0, 2.22) {(a) Uniwersalność $\DD$ w $\sigma\Dfin$};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\scriptsize, inner sep=2.5pt] (q) at (-2.45, 1.65) {$\ang{\Q, <}$};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\scriptsize, inner sep=2.5pt] (t) at (-2.45, 1.04) {turnieje};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\scriptsize, inner sep=2.5pt] (c) at (-2.45, 0.43) {cykle $\vec{C}_n$};
 
-        % Dół: samopodobieństwo
-        \node[font=\scriptsize\bfseries] at (2.1, 1.85) {(b) Samopodobieństwo $\DD \setminus \{a\} = a^- \sqcup a^+ \sqcup a^\incomp$};
-        \draw[rounded corners=6pt, fill=green!9, draw=green!50!black, thick] (-0.3, 0.55) rectangle (1.15, 1.40);
-        \node[font=\scriptsize, green!45!black, align=center] at (0.42, 0.98) {$a^- \approx \DD$};
-        \node[circle, draw=red!75!black, fill=red!14, thick, inner sep=2.2pt, font=\scriptsize\bfseries] (a) at (2.1, 0.98) {$a$};
-        \draw[rounded corners=6pt, fill=blue!9, draw=blue!70!black, thick] (3.05, 0.55) rectangle (4.5, 1.40);
-        \node[font=\scriptsize, blue!70!black, align=center] at (3.78, 0.98) {$a^+ \approx \DD$};
-        \draw[rounded corners=6pt, fill=orange!10, draw=orange!80!black, dashed, thick] (1.2, -0.50) rectangle (3.0, 0.15);
-        \node[font=\scriptsize, orange!75!black] at (2.1, -0.17) {$a^\incomp \approx \DD$};
-        \draw[-latex, thick, green!50!black] (1.15, 0.98) -- (a);
-        \draw[-latex, thick, blue!70!black] (a) -- (3.05, 0.98);
-        \draw[dashed, thick, orange!80!black] (a) -- node[right, font=\scriptsize] {$\incomp$} (2.1, 0.15);
+        \draw[rounded corners=9pt, draw=green!50!black, fill=green!6, thick] (-0.35, 0.24) rectangle (3.15, 1.90);
+        \node[font=\footnotesize\bfseries, green!45!black] at (1.40, 1.18) {$\ang{\DD, \to}$};
+        \node[font=\tiny, green!45!black] at (1.40, 0.62) {zawiera każdy $X \in \sigma\Dfin$};
+
+        \draw[{Hooks[right]}-latex, thick, blue!70!black] (q.east) -- (-0.35, 1.60);
+        \draw[{Hooks[right]}-latex, thick, blue!70!black] (t.east) -- (-0.35, 1.06);
+        \draw[{Hooks[right]}-latex, thick, blue!70!black] (c.east) -- (-0.35, 0.52);
+
+        % Dolny panel: D_fin-jednorodność
+        \node[font=\scriptsize\bfseries] at (0, -0.18) {(b) $\Dfin$-jednorodność: rozszerzanie izomorfizmu do $\Aut\DD$};
+        \draw[rounded corners=10pt, draw=green!50!black, fill=green!5, thick] (-3.15, -2.35) rectangle (3.15, -0.45);
+        \node[font=\scriptsize\bfseries, green!45!black, anchor=north west] at (-3.02, -0.52) {$\DD$};
+
+        \draw[rounded corners=5pt, draw=blue!70!black, fill=blue!8, thick] (-2.45, -2.10) rectangle (-0.75, -1.32);
+        \node[font=\tiny\bfseries, blue!70!black] at (-1.60, -1.48) {$F_0 \in \Dfin$};
+        \node[v] (u0) at (-2.12, -1.85) {};
+        \node[v] (v0) at (-1.08, -1.85) {};
+        \draw[-latex, thick] (u0) -- (v0);
+
+        \draw[rounded corners=5pt, draw=red!75!black, fill=red!8, thick] (0.75, -2.10) rectangle (2.45, -1.32);
+        \node[font=\tiny\bfseries, red!75!black] at (1.60, -1.48) {$F_1 \approx F_0$};
+        \node[v] (u1) at (1.08, -1.85) {};
+        \node[v] (v1) at (2.12, -1.85) {};
+        \draw[-latex, thick] (u1) -- (v1);
+
+        \draw[-latex, thick] (-0.75, -1.72) -- node[below, font=\tiny] {$e$ ($\approx$)} (0.75, -1.72);
+        \draw[-latex, very thick, green!45!black] (-1.45, -1.25) to[bend left=18] node[above, font=\scriptsize\bfseries, inner sep=1.5pt] {$\exists\, h \in \Aut\DD$} (1.45, -1.25);
       \end{tikzpicture}
       \end{center}
       }
@@ -694,32 +995,296 @@
 \end{frame}
 
 % ======================================================================
-% SLAJD 13/13: POZOSTAŁE WŁASNOŚCI, PODSUMOWANIE I LITERATURA
+% SLAJD 15/18: WŁASNOŚĆ AMALGAMACJI (AP) KLASY D_fin I W D
 % ======================================================================
-\begin{frame}{Pozostałe własności $\ang{\DD, \to}$, podsumowanie i literatura}
-  \vspace{-4pt}
-  \begin{myfakt}[Trzy zdumiewające symetrie wprost z $(R_{\mathrm{dig}})$]
-    {\footnotesize
-    \begin{itemize}
-      \setlength{\itemsep}{1pt}
-      \item \textbf{Samodualność:} Odwrócenie wszystkich łuków ($\leftarrow \, := (\to)^{-1}$) daje $\DD^{-1} := \ang{\DD, \leftarrow} \approx \DD$ (zamienia role $A$ i $B$).
-      \item \textbf{Niezniszczalność:} Usunięcie skończonego zbioru $F \subs \DD$ nic nie zmienia: $\DD \setminus F \approx \DD$ (dopisujemy $F$ do $C$).
-      \item \textbf{Niepodzielność:} Dla każdego rozbicia $\DD = X \sqcup Y$ zachodzi $X \approx \DD$ lub $Y \approx \DD$ (dowód nie wprost: łączymy kontrprzykłady $A_1 \cup A_2$, $B_1 \cup B_2$, $C_1 \cup C_2$).
-    \end{itemize}}
-  \end{myfakt}
+\begin{frame}{Własność amalgamacji \textup{(AP)} klasy $\Dfin$ i w $\ang{\DD, \to}$}
+  \vspace{-8pt}
+  % GÓRNY RZĄD: definicja + twierdzenie (lewo) | diagram przemienny (prawo)
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.63\textwidth}
+      \begin{mydef}[Własność amalgamacji \textup{(AP)}]
+        {\scriptsize Klasa $\FF$ ma \textbf{\textup{(AP)}}, jeśli $\forall\, A, B, C \in \FF$ i $f \colon A \hookrightarrow B$, $g \colon A \hookrightarrow C$ istnieją $D \in \FF$ oraz $f' \colon B \hookrightarrow D$, $g' \colon C \hookrightarrow D$ z $\mathbf{f' \circ f = g' \circ g}$.\par}
+      \end{mydef}
 
-  \pause
+      \onslide<2->{
+      \vspace{-7pt}
+      \begin{mythm}[Z wykładu: $(E) \implies$ \textup{(AP)}]
+        {\scriptsize Jeśli istnieje $W \in \sigma\FF$ z własnością $(E)$ dla $\FF$, to $\FF$ ma \textup{(AP)} \emph{(dowód na wykładzie)}. \textbf{Wniosek:} $\ang{\DD, \to}$ ma $(E)$, więc $\Dfin$ ma \textup{(AP)}!\par}
+      \end{mythm}
+      }
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \onslide<1->{
+      \begin{center}
+      \vspace{0pt}
+      \begin{tikzpicture}[scale=0.68, transform shape]
+        \node[font=\scriptsize\bfseries] at (1.50, 1.92) {(a) Diagram przemienny \textup{(AP)}};
+        \node[draw=gray!75!black, fill=gray!10, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=3.2pt] (A) at (0, 1.32) {$A$};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=3.2pt] (B) at (3.0, 1.32) {$B$};
+        \node[draw=green!50!black, fill=green!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=3.2pt] (C) at (0, 0.0) {$C$};
+        \node[draw=red!75!black, fill=red!8, rounded corners=4pt, font=\footnotesize\bfseries, inner sep=3.2pt] (D) at (3.0, 0.0) {$D$};
+        \draw[{Hooks[right]}-latex, thick] (A) -- node[above, font=\scriptsize] {$f$} (B);
+        \draw[{Hooks[right]}-latex, thick] (A) -- node[left, font=\scriptsize] {$g$} (C);
+        \draw[{Hooks[right]}-latex, thick, dashed, red!75!black] (B) -- node[right, font=\scriptsize] {$\exists\, f'$} (D);
+        \draw[{Hooks[right]}-latex, thick, dashed, red!75!black] (C) -- node[below, font=\scriptsize] {$\exists\, g'$} (D);
+        \node[font=\scriptsize, red!75!black] at (1.50, 0.66) {$f' \circ f = g' \circ g$};
+      \end{tikzpicture}
+      \end{center}
+      }
+    \end{column}
+  \end{columns}
+
+  % DOLNY RZĄD: opis konstrukcji dla D_fin / D (lewo) | rysunek sklejania (prawo)
+  \onslide<3->{
+  \vspace{-1pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{\scriptsize Jak wygląda amalgamacja dla $\Dfin$ i w $\ang{\DD, \to}$?}
+        {\scriptsize
+        \begin{itemize}
+          \setlength{\itemsep}{1.5pt}
+          \item \textbf{Amalgamacja swobodna w $\Dfin$} (b.s.o. $A \subs B, C$, $V_B \cap V_C = V_A$): $V_D := V_B \cup V_C$, $\to_D := \to_B \cup \to_C$ ($b \incomp c$ między $B \setminus A$ i $C \setminus A$; zgodne na $A$).
+          \item \textbf{3-stanowa swoboda:} dla każdej pary $(b, c) \in (B \setminus A) \times (C \setminus A)$ pasuje dowolny z 3 stanów ($b \incomp c$, $b \to c$, $c \to b$) --- inaczej niż w turniejach (wymagają łuku) i grafach acyklicznych (brak \textup{(AP)}).
+          \item \textbf{Obraz w $\ang{\DD, \to}$:} przedłużając $e \colon A \hookrightarrow \DD$ z $(R_{\mathrm{dig}})$ do $f' \colon B \hookrightarrow \DD$, $g' \colon C \hookrightarrow \DD$, mamy $D := \DD[f'[B] \cup g'[C]] \subs \DD$ (każdy wariant zanurza się w $\DD$ przez $(E)$).\par
+        \end{itemize}}
+      \end{block}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{center}
+      \vspace{1pt}
+      \begin{tikzpicture}[
+          scale=0.62, transform shape,
+          va/.style={circle, draw=black, fill=gray!16, thick, inner sep=1.7pt, font=\scriptsize},
+          vb/.style={circle, draw=blue!70!black, fill=blue!12, thick, inner sep=1.7pt, font=\scriptsize},
+          vc/.style={circle, draw=green!50!black, fill=green!12, thick, inner sep=1.7pt, font=\scriptsize}]
+        \node[font=\scriptsize\bfseries] at (0, 2.48) {(b) Sklejanie w $\Dfin$: $A = \{x \to y\}$, $B = A {\cup} \{b\}$, $C = A {\cup} \{c\}$};
+
+        % B (góra lewo)
+        \draw[rounded corners=5pt, draw=blue!65!black, fill=blue!5] (-3.55, 1.32) rectangle (-0.45, 2.18);
+        \node[font=\scriptsize\bfseries, blue!70!black] at (-3.28, 1.98) {$B$};
+        \node[va] (bx) at (-2.95, 1.62) {$x$};
+        \node[va] (by) at (-1.95, 1.62) {$y$};
+        \node[vb] (bb) at (-0.95, 1.62) {$b$};
+        \draw[-latex, thick] (bx) -- (by);
+        \draw[-latex, thick, blue!70!black] (by) -- (bb);
+
+        % C (góra prawo)
+        \draw[rounded corners=5pt, draw=green!50!black, fill=green!5] (0.45, 1.32) rectangle (3.55, 2.18);
+        \node[font=\scriptsize\bfseries, green!45!black] at (3.28, 1.98) {$C$};
+        \node[vc] (cc) at (0.95, 1.62) {$c$};
+        \node[va] (cx) at (1.95, 1.62) {$x$};
+        \node[va] (cy) at (2.95, 1.62) {$y$};
+        \draw[-latex, thick, green!50!black] (cc) -- (cx);
+        \draw[-latex, thick] (cx) -- (cy);
+
+        % Strzałki w dół do D
+        \draw[{Hooks[right]}-latex, thick, blue!70!black] (-1.85, 1.26) -- node[left, font=\scriptsize] {$f'$} (-1.15, 0.58);
+        \draw[{Hooks[right]}-latex, thick, green!50!black] (1.85, 1.26) -- node[right, font=\scriptsize] {$g'$} (1.15, 0.58);
+
+        % D = B u C (dół)
+        \draw[rounded corners=8pt, draw=red!70!black, fill=red!4, thick] (-3.25, -1.92) rectangle (3.25, 0.52);
+        \node[font=\scriptsize\bfseries, red!75!black, anchor=north west] at (-3.12, 0.44) {$D \in \Dfin$};
+        \node[font=\tiny, red!75!black, anchor=north east] at (3.12, 0.44) {zanurzalny w $\DD$};
+
+        \draw[rounded corners=5pt, draw=gray!70, fill=gray!10, dashed] (-1.10, -0.58) rectangle (1.10, 0.34);
+        \node[font=\tiny, gray!70!black] at (0, 0.18) {wspólne $A$};
+
+        \node[va] (dx) at (-0.65, -0.22) {$x$};
+        \node[va] (dy) at (0.65, -0.22) {$y$};
+        \node[vc] (dc) at (-2.25, -1.35) {$c$};
+        \node[vb] (db) at (2.25, -1.35) {$b$};
+
+        \draw[-latex, thick] (dx) -- (dy);
+        \draw[-latex, thick, green!50!black] (dc) -- (dx);
+        \draw[-latex, thick, blue!70!black] (dy) -- (db);
+        \draw[dashed, thick, orange!80!black] (dc) -- node[above, font=\scriptsize, inner sep=1.5pt] {$b \incomp c$} node[below, font=\tiny, inner sep=2pt] {swobodna (lub $b \to c$ albo $c \to b$)} (db);
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+  }
+\end{frame}
+
+% ======================================================================
+% SLAJD 16/18: GEOMETRIA D — ŚREDNICA 2, 3-CYKLE I SAMOPODOBIEŃSTWO
+% ======================================================================
+\begin{frame}{Geometria $\ang{\DD, \to}$: średnica $2$, 3-cykle i samopodobieństwo}
+  \vspace{-6pt}
+  {\scriptsize \textcolor{red!75!black}{\textbf{Klucz}} (z Lematu $(R_{\mathrm{dig}}) \iff (E)$ i jedyności): przeliczalny digraf $H$ spełnia $(R_{\mathrm{dig}}) \implies H \approx \DD$!\par}
+
+  \vspace{-5pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \begin{myfakt}[Silna spójność, średnica $2$ i 3-cykle]
+        {\scriptsize
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item \textbf{Średnica $\mlr 2$:} Dla $x \neq y$ warunek $(R_{\mathrm{dig}})$ dla $A{=}\{x\}, B{=}\{y\}, C{=}\emptyset$ daje $p$ z $x \to p \to y$ (silna spójność!).
+          \item \textbf{Średnica $= 2$:} Gdy $x \to y$, z asymetrii $\neg(y \to x)$, więc najkrótsza droga z $y$ do $x$ ma długość dokładnie $2$.
+          \item \textbf{Nieskończenie wiele 3-cykli na łuku $x \to y$:} Bierzemy $A{=}\{y\}, B{=}\{x\}$ i dopisujemy kolejno znalezionych świadków $p_1, \dots, p_k$ do $C$ --- każdy nowy $p_{k+1}$ daje kolejny 3-cykl $x \to y \to p_{k+1} \to x$.\par
+        \end{itemize}}
+      \end{myfakt}
+
+      \onslide<2->{
+      \vspace{-7pt}
+      \begin{myfakt}[Samopodobieństwo: $a^-, a^+, a^\incomp \approx \DD$]
+        {\scriptsize Dla $a \in \DD$ dzielimy $\DD \setminus \{a\}$ na $a^+ := \{x : a \to x\}$, $a^- := \{x : x \to a\}$ oraz $a^\incomp := \{x \neq a : x \incomp a\}$.
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item \textbf{Dla $a^+$:} dla $A, B, C \subs a^+$ stosujemy $(R_{\mathrm{dig}})$ w $\DD$ do $(\textcolor{green!45!black}{A \cup \{a\}}, B, C)$ $\implies$ świadek $p$ spełnia $a \to p$, czyli $p \in a^+$ $\implies a^+$ spełnia $(R_{\mathrm{dig}}) \implies a^+ \approx \DD$.
+          \item \textbf{Analogicznie:} dla $a^-$ bierzemy $(A, \textcolor{blue!70!black}{B \cup \{a\}}, C)$, a dla $a^\incomp$ bierzemy $(A, B, \textcolor{orange!75!black}{C \cup \{a\}})$ $\implies a^-, a^\incomp \approx \DD$.\par
+        \end{itemize}}
+      \end{myfakt}
+      }
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{center}
+      \vspace{2pt}
+      \begin{tikzpicture}[
+          scale=0.73, transform shape,
+          v/.style={circle, draw=black, fill=white, inner sep=1.7pt, font=\scriptsize},
+          vp/.style={circle, draw=red!75!black, fill=red!14, thick, inner sep=1.8pt, font=\scriptsize}]
+        % Góra: 3-cykl
+        \onslide<1->{
+          \node[font=\scriptsize\bfseries] at (2.1, 4.65) {(a) Średnica $2$ i 3-cykle na łuku $x \to y$};
+          \node[font=\tiny, gray!70!black] at (2.1, 4.30) {$(R_{\mathrm{dig}})$ dla $A=\{y\},\; B=\{x\},\; C=\{p_1,\dots,p_k\}$};
+          \node[v] (x) at (0.75, 2.75) {$x$};
+          \node[v] (y) at (3.45, 2.75) {$y$};
+          \node[vp] (p) at (2.1, 3.82) {$p$};
+          \draw[-latex, thick, blue!70!black] (x) -- node[below, font=\scriptsize] {$x \to y$ ($\neg(y \to x)$)} (y);
+          \draw[-latex, thick, dashed, red!75!black] (y) -- node[above right, pos=0.45, font=\scriptsize] {$y \to p$} (p);
+          \draw[-latex, thick, dashed, red!75!black] (p) -- node[above left, pos=0.55, font=\scriptsize] {$p \to x$} (x);
+        }
+
+        % Dół: samopodobieństwo
+        \onslide<2->{
+          \node[font=\scriptsize\bfseries] at (2.1, 1.88) {(b) Samopodobieństwo $\DD \setminus \{a\} = a^- \sqcup a^+ \sqcup a^\incomp$};
+          \draw[rounded corners=6pt, fill=green!9, draw=green!50!black, thick] (-0.45, 0.45) rectangle (1.18, 1.45);
+          \node[font=\scriptsize, green!45!black, align=center] at (0.36, 0.95) {$a^- \approx \DD$\\{\tiny $+a$ do $B$}};
+          \node[circle, draw=red!75!black, fill=red!14, thick, inner sep=2.2pt, font=\scriptsize\bfseries] (a) at (2.1, 0.95) {$a$};
+          \draw[rounded corners=6pt, fill=blue!9, draw=blue!70!black, thick] (3.02, 0.45) rectangle (4.65, 1.45);
+          \node[font=\scriptsize, blue!70!black, align=center] at (3.84, 0.95) {$a^+ \approx \DD$\\{\tiny $+a$ do $A$}};
+          \draw[rounded corners=6pt, fill=orange!10, draw=orange!80!black, dashed, thick] (1.05, -0.75) rectangle (3.15, 0.12);
+          \node[font=\scriptsize, orange!75!black, align=center] at (2.1, -0.32) {$a^\incomp \approx \DD$\\{\tiny $+a$ do $C$}};
+          \draw[-latex, thick, green!50!black] (1.18, 0.95) -- (a);
+          \draw[-latex, thick, blue!70!black] (a) -- (3.02, 0.95);
+          \draw[dashed, thick, orange!80!black] (a) -- node[right, font=\scriptsize] {$\incomp$} (2.1, 0.12);
+        }
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 17/18: TRZY SYMETRIE D — PEŁNE UZASADNIENIA Z (R_dig)
+% ======================================================================
+\begin{frame}{Trzy symetrie $\ang{\DD, \to}$: pełne uzasadnienia z $(R_{\mathrm{dig}})$}
+  \vspace{-6pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \begin{myfakt}[Trzy symetrie wprost z $(R_{\mathrm{dig}})$ i jedyności]
+        {\scriptsize Sprawdzamy $(R_{\mathrm{dig}}) \implies$ izomorfizm z $\DD$:
+        \begin{enumerate}
+          \setlength{\itemsep}{2pt}
+          \item \textbf{Samodualność ($\DD^{-1} := \ang{\DD, \leftarrow} \approx \DD$, $\leftarrow \, := (\to)^{-1}$):}
+          Relacja $\leftarrow$ jest asymetryczna i przeciwzwrotna ($\DD^{-1} \in \sigma\Dfin$). Dla $A, B, C \subs \DD$ bierzemy w $\DD$ świadka $p$ z $(R_{\mathrm{dig}})$ dla $(\textcolor{blue!70!black}{B}, \textcolor{green!45!black}{A}, C)$: daje $B \to p \to A$ i $p \incomp C$, czyli $A \leftarrow p \leftarrow B$ i $p \incomp C$ w $\DD^{-1}$ $\implies \DD^{-1} \approx \DD$.
+          \onslide<2->{
+          \item \textbf{Niezniszczalność ($\DD \setminus F \approx \DD$ dla skończonego $F \subs \DD$):}
+          Dla rozłącznych skończonych $A, B, C \subs \DD \setminus F$ stosujemy $(R_{\mathrm{dig}})$ w $\DD$ do $(A, B, \textcolor{orange!75!black}{C \cup F})$ (zbiory są rozłączne, bo $A, B, C$ omijają $F$). Świadek $p$ spełnia $p \notin A \cup B \cup C \cup F$, więc leży w $\DD \setminus F$ $\implies \DD \setminus F \approx \DD$.
+          }
+          \onslide<3->{
+          \item \textbf{Niepodzielność ($\DD = X \sqcup Y \implies X \approx \DD \text{ lub } Y \approx \DD$):}
+          \emph{Nie wprost:} gdyby ani $X$, ani $Y$ nie spełniało $(R_{\mathrm{dig}})$, istniałyby rozłączne skończone $A_1, B_1, C_1 \subs X$ bez świadka w $X$ oraz $A_2, B_2, C_2 \subs Y$ bez świadka w $Y$. Wobec $X \cap Y = \emptyset$ zbiory $A := A_1 \cup A_2$, $B := B_1 \cup B_2$, $C := C_1 \cup C_2$ są parami rozłączne! Świadek $p \in \DD \setminus (A \cup B \cup C)$ z $(R_{\mathrm{dig}})$ w $\DD$ trafia do $X$ albo $Y$ --- sprzeczność!
+          }
+        \end{enumerate}\par}
+      \end{myfakt}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \onslide<1->{
+      \begin{center}
+      \vspace{-2pt}
+      \begin{tikzpicture}[scale=0.69, transform shape]
+        \node[font=\scriptsize\bfseries] at (0, 1.05) {(1) Samodualność: zamiana $A \leftrightarrow B$};
+        \draw[rounded corners=6pt, draw=gray!55, fill=gray!4] (-3.55, -0.55) rectangle (3.55, 0.80);
+        \node[font=\scriptsize, text=green!45!black] (d1) at (-1.75, 0.35) {w $\DD$: $\;B \to p \to A$};
+        \node[font=\scriptsize, text=blue!70!black] (d2) at (1.75, 0.35) {w $\DD^{-1}$: $\;A \leftarrow p \leftarrow B$};
+        \draw[-latex, thick] (-0.35, 0.35) -- (0.35, 0.35);
+        \node[font=\tiny, gray!70!black] at (0, -0.22) {ten sam świadek $p$ z $(R_{\mathrm{dig}})$ dla $(B, A, C)$};
+      \end{tikzpicture}
+      \end{center}
+      }
+
+      \onslide<2->{
+      \vspace{-8pt}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.69, transform shape]
+        \node[font=\scriptsize\bfseries] at (0, 1.05) {(2) Niezniszczalność: $F$ dopisane do $C$};
+        \draw[rounded corners=6pt, draw=green!50!black, fill=green!5, thick] (-3.55, -0.62) rectangle (3.55, 0.80);
+        \draw[rounded corners=4pt, draw=red!70!black, fill=red!10, dashed] (1.65, -0.38) rectangle (3.35, 0.56);
+        \node[font=\scriptsize\bfseries, text=red!75!black, align=center] at (2.50, 0.09) {usunięte $F$\\{\tiny ($F \subs C \cup F$)}};
+        \node[font=\scriptsize, green!45!black] at (-1.55, 0.45) {$\DD \setminus F$: $A, B, C$};
+        \node[circle, draw=red!75!black, fill=red!14, thick, inner sep=1.8pt, font=\scriptsize\bfseries] (p2) at (-2.75, -0.20) {$p$};
+        \node[font=\tiny, red!75!black, anchor=west] at (-2.38, -0.20) {$p \notin C{\cup}F \implies p \in \DD{\setminus}F$};
+      \end{tikzpicture}
+      \end{center}
+      }
+
+      \onslide<3->{
+      \vspace{-8pt}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.69, transform shape]
+        \node[font=\scriptsize\bfseries] at (0, 1.55) {(3) Niepodzielność: dowód nie wprost ($\DD = X \sqcup Y$)};
+        \draw[rounded corners=6pt, draw=blue!70!black, fill=blue!6, thick] (-3.55, -0.95) rectangle (-0.15, 1.25);
+        \node[font=\scriptsize\bfseries, blue!70!black] at (-1.85, 1.00) {część $X$ (brak świadka)};
+        \node[font=\scriptsize] at (-1.85, 0.45) {$A_1,\; B_1,\; C_1$};
+
+        \draw[rounded corners=6pt, draw=orange!80!black, fill=orange!8, thick] (0.15, -0.95) rectangle (3.55, 1.25);
+        \node[font=\scriptsize\bfseries, orange!75!black] at (1.85, 1.00) {część $Y$ (brak świadka)};
+        \node[font=\scriptsize] at (1.85, 0.45) {$A_2,\; B_2,\; C_2$};
+
+        \node[circle, draw=red!75!black, fill=red!14, thick, inner sep=2.0pt, font=\scriptsize\bfseries] (px) at (-1.85, -0.45) {$p$};
+        \node[circle, draw=red!75!black, fill=red!14, thick, inner sep=2.0pt, font=\scriptsize\bfseries] (py) at (1.85, -0.45) {$p$};
+        \node[fill=white, draw=red!50!black, rounded corners=2pt, inner sep=1.8pt, font=\tiny\bfseries, text=red!75!black] at (0, -0.45) {albo};
+        \node[font=\tiny\bfseries, red!75!black] at (0, -1.25) {świadek $p$ dla $(A_1{\cup}A_2,\; B_1{\cup}B_2,\; C_1{\cup}C_2)$ daje sprzeczność!};
+      \end{tikzpicture}
+      \end{center}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 18/18: PODSUMOWANIE I LITERATURA
+% ======================================================================
+\begin{frame}{Podsumowanie i literatura}
   \vspace{-4pt}
-  \begin{alertblock}{Podsumowanie: cała teoria z gry Banacha--Mazura}
-    {\footnotesize $\BM(\FF, W) \implies$ jedyność $\implies$ $(R_{\mathrm{dig}}) \iff (E)$ daje strategię Adama $\implies$ dwa modele (trójkowy Rado + losowy) $\implies$ uniwersalność, jednorodność i symetrie $\ang{\DD, \to}$!}
+  \begin{alertblock}{Podsumowanie: cała teoria generycznego digrafu z gry Banacha--Mazura}
+    {\footnotesize Wszystko wynika z jednego pojęcia gry $\BM(\FF, W)$ i równoważności $(R_{\mathrm{dig}}) \iff (E)$:\par}
+    \vspace{2pt}
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=0.82, transform shape,
+        box/.style={rounded corners=5pt, thick, font=\scriptsize\bfseries, align=center, inner sep=4.5pt}]
+      \node[box, draw=blue!70!black, fill=blue!8] (b1) at (0, 0) {Gra $\BM(\FF, W)$\\{\tiny definicja generyczności}};
+      \node[box, draw=red!75!black, fill=red!8] (b2) at (3.45, 0) {Jedyność $W_0 \approx W_1$\\{\tiny gra strategii $\Sigma_1$ vs $\Sigma_0$}};
+      \node[box, draw=green!50!black, fill=green!10] (b3) at (7.05, 0) {$(R_{\mathrm{dig}}) \iff (E)$\\{\tiny strategia Adama}};
+      \node[box, draw=orange!80!black, fill=orange!10] (b4) at (10.55, 0) {Istnienie $\ang{\DD, \to}$\\{\tiny Rado (baza 3) + losowy}};
+      \node[box, draw=blue!70!black, fill=green!8, text width=11.6cm] (b5) at (5.28, -1.55) {Własności $\ang{\DD, \to}$ i $\Dfin$: uniwersalność, $\Dfin$-jednorodność, amalgamacja \textup{(AP)},\\ średnica $2$, 3-cykle, samopodobieństwo, samodualność, niezniszczalność, niepodzielność};
+      \draw[-latex, very thick, gray!75!black] (b1) -- (b2);
+      \draw[-latex, very thick, gray!75!black] (b2) -- (b3);
+      \draw[-latex, very thick, gray!75!black] (b3) -- (b4);
+      \draw[-latex, very thick, green!50!black] (b3.south) -- (b5.north -| b3.south);
+      \draw[-latex, very thick, orange!80!black] (b4.south) -- (b5.north -| b4.south);
+    \end{tikzpicture}
+    \end{center}
   \end{alertblock}
 
-  \pause
-  \vspace{1pt}
-  {\scriptsize \textbf{Literatura:}}
+  \vspace{4pt}
+  {\footnotesize \textbf{Literatura:}}
   \only<1>{\nocite{*}}
-  {\renewcommand*{\bibfont}{\fontsize{7.5}{8.5}\selectfont}
-  \setlength{\bibitemsep}{1pt}
+  {\renewcommand*{\bibfont}{\footnotesize}
+  \setlength{\bibitemsep}{3pt}
   \printbibliography[heading=none]}
 \end{frame}
 

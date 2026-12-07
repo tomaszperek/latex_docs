@@ -1,0 +1,670 @@
+================================================================================
+NOTATKI PRELEGENTA (LECTURER'S NOTES)
+Prezentacja: Generyczny graf skierowany w ujęciu gry Banacha--Mazura
+Autor: Tomasz Perek | UKSW, Struktury generyczne (2026)
+Łącznie: 18 slajdów (39 klatek z nakładkami) | Sugerowany czas: ok. 22--28 minut
+================================================================================
+
+Wskazówki ogólne:
+- Znaczniki [KLIK] odpowiadają dokładnie przejściom nakładek (\pause / \onslide)
+  w pliku main.pdf (39 stron).
+- Tekst w nawiasach kwadratowych [...] to wskazówki sceniczne (na co wskazać
+  na slajdzie), nie do czytania na głos.
+- Slajdy 14 i 15 celowo pomijają dowody twierdzeń ogólnych (uniwersalność,
+  jednorodność, (E) => (AP)), ponieważ były one na wykładzie -- warto to krótko
+  zaznaczyć i skupić się na interpretacji dla digrafu ⟨𝔻, →⟩ oraz klasy D_fin.
+
+
+================================================================================
+SLAJD 1/18 — SLAJD TYTUŁOWY                                   [czas: ~0:30]
+================================================================================
+
+Dzień dobry. Tematem dzisiejszej prezentacji jest generyczny graf skierowany
+w ujęciu strukturalnej gry Banacha--Mazura.
+
+Na wykładzie poznaliśmy już klasyczny graf losowy — czyli graf Rado — jako
+strukturę generyczną nad skończonymi grafami prostymi. Dzisiaj przejdziemy tę
+samą drogę dla grafów skierowanych prostych, czyli digrafów: zaczniemy od gry
+Banacha--Mazura i własności przedłużania (E), przetłumaczymy ją na prosty
+warunek kombinatoryczny (R_dig), zbudujemy jawnie generyczny digraf ⟨𝔻, →⟩ na
+dwa klasyczne sposoby — w systemie trójkowym oraz probabilistycznie — a na
+koniec omówimy jego główne własności: uniwersalność, jednorodność, własność
+amalgamacji (AP) klasy D_fin oraz zaskakująco regularną geometrię i symetrie 𝔻.
+
+
+================================================================================
+SLAJD 2/18 — DIGRAFY PROSTE, HOMOMORFIZMY, ZANURZENIA         [czas: ~1:30]
+================================================================================
+
+[Widok 1/2 — definicja digrafu + małe przykłady po prawej]
+
+Zacznijmy od precyzyjnego ustalenia pojęć. Graf prosty ma relację symetryczną
+i przeciwzwrotną. Kiedy zamienimy symetrię na asymetrię, dostajemy graf
+skierowany prosty — w skrócie: digraf G = ⟨V, →⟩.
+
+Asymetria mówi, że jeśli jest łuk u → v, to nie może być łuku powrotnego v → u.
+W szczególności nie ma pętli, bo dla u = v asymetria daje od razu ¬(u → u).
+Najważniejsza różnica względem zwykłych grafów jest taka: między dwoma różnymi
+wierzchołkami u ≠ v nie mamy już dwóch możliwości, tylko dokładnie trzy stany:
+albo u → v, albo v → u, albo brak łuku w obie strony — co będziemy zapisywać
+symbolem u ⊥ v. Przyda nam się też później relacja odwrotna R^{-1}, czyli
+odwrócenie wszystkich strzałek.
+
+[Wskazać po prawej na cztery przykłady]
+Po prawej stronie widać podstawowe skończone digrafy: turniej T_3 (w turnieju
+między każdą parą wierzchołków musi być łuk), ścieżkę skierowaną P_3, cykl
+skierowany C_3 oraz antyklikę I_3 bez żadnych łuków. Warto zauważyć, że ostry
+porządek częściowy to też digraf, tylko dodatkowo przechodni; u nas nie żądamy
+przechodniości, więc cykle takie jak C_3 są jak najbardziej dopuszczalne.
+
+[KLIK — Widok 2/2: definicja homomorfizmu/zanurzenia + porównanie f i e]
+
+Kluczowe dla całej teorii jest rozróżnienie między homomorfizmem a zanurzeniem.
+Homomorfizm zachowuje tylko obecność łuków: u → v pociąga f(u) → f(v).
+Natomiast zanurzenie — oznaczane strzałką z haczykiem ↪ — musi być funkcją
+różnowartościową i zachowywać relację w obie strony: u → v wtedy i tylko wtedy,
+gdy f(u) → f(v). Czyli musi pilnować również braku łuku!
+
+[Wskazać na czerwoną strzałkę f i zieloną strzałkę e na rysunku]
+Dobrze to widać na rysunku. Odwzorowanie f ze ścieżki P_3 w turniej T_3 jest
+różnowartościowym homomorfizmem, ale nie jest zanurzeniem, bo w T_3 pojawia się
+dodatkowy, zaznaczony na czerwono łuk u → w, mimo że w P_3 mamy a ⊥ c.
+Z kolei odwzorowanie e w czterowierzchołkowy digraf H już jest zanurzeniem: na
+zielonym poddigrafie indukowanym {u', v', w'} zachowane są oba łuki oraz brak
+łuku u' ⊥ w'. Dodatkowy wierzchołek d leżący poza obrazem i jego łuki niczego
+nie psują. Jeśli V_A ⊆ V_B i inkluzja jest zanurzeniem, mówimy o poddigrafie
+indukowanym i piszemy krótko A ⊆ B.
+
+
+================================================================================
+SLAJD 3/18 — GRA BANACHA--MAZURA BM(F, W)                     [czas: ~1:30]
+================================================================================
+
+[Widok 1/2 — definicja klasy σF, gry BM(F, W) i struktury F-generycznej]
+
+Przejdźmy do ogólnych ram gry Banacha--Mazura znanych z wykładu. Niech F będzie
+klasą struktur skończonych zamkniętą na izomorfizmy. Przez σF oznaczamy zbiór
+wszystkich granic (sum) wstępujących łańcuchów zanurzeń F_0 ⊆ F_1 ⊆ ... z F.
+
+Dla ustalonej struktury W ∈ σF rozgrywamy nieskończoną grę BM(F, W) między Ewą
+i Adamem.
+[Wskazać na łańcuch A_0 ⊆ A_1 ⊆ A_2 ⊆ ...]
+Ewa zaczyna od skończonej struktury A_0 ∈ F, Adam rozszerza ją do A_1 ∈ F,
+Ewa do A_2, Adam do A_3 i tak dalej — każdy krok musi być zanurzeniem. Na końcu
+powstaje struktura graniczna A_∞ = ⋃_k A_k. Adam wygrywa, jeśli A_∞ jest
+izomorficzna z W. Jeśli Adam ma strategię wygrywającą — czyli regułę, która
+gwarantuje mu wygraną niezależnie od tego, jakie złośliwe skończone rozszerzenia
+podrzuca Ewa — mówimy, że struktura W jest F-generyczna.
+
+[KLIK — Widok 2/2: graf losowy jako wzorzec i cel F = D_fin]
+
+Klasycznym wzorcem jest przeliczalny graf losowy, czyli graf Rado: jedyna
+struktura generyczna nad skończonymi grafami prostymi, scharakteryzowana przez
+warunek (R).
+
+Naszym głównym obiektem będzie klasa D_fin wszystkich skończonych digrafów
+(wraz z digrafem pustym ∅). Łatwo sprawdzić, że suma wstępującego łańcucha
+digrafów zachowuje asymetrię i przeciwzwrotność, a każdy przeliczalny digraf
+jest sumą rosnącego ciągu skończonych poddigrafów indukowanych. Zatem σD_fin
+to po prostu klasa wszystkich przeliczalnych digrafów. Digraf D_fin-generyczny
+nazywamy generycznym grafem skierowanym.
+
+
+================================================================================
+SLAJD 4/18 — JEDYNOŚĆ I ZANURZANIE STRUKTUR Z F               [czas: ~1:30]
+================================================================================
+
+[Widok 1/2 — treść twierdzenia]
+
+Z samej definicji gry Banacha--Mazura — bez żadnej dodatkowej wiedzy o tym,
+czym są struktury z F — wynikają natychmiast dwa fundamentalne fakty.
+Po pierwsze, struktura F-generyczna, o ile istnieje, jest jedyna z dokładnością
+do izomorfizmu: każde dwie struktury F-generyczne W_0 i W_1 są izomorficzne.
+Po drugie, każda struktura F ∈ F zanurza się w strukturze F-generycznej W.
+
+[KLIK — Widok 2/2: dowód przez grę dwóch strategii przeciwko sobie]
+
+Dowód jest bardzo elegancki. Punkt drugi jest natychmiastowy: wystarczy, że Ewa
+zagra jako swój pierwszy ruch A_0 := F, a Adam użyje strategii wygrywającej —
+wtedy F = A_0 zanurza się w A_∞ ≈ W.
+
+A skąd jedyność? Załóżmy, że Σ_0 jest strategią wygrywającą Adama dla W_0,
+a Σ_1 strategią wygrywającą dla W_1. Rozgrywamy je przeciwko sobie z
+przesunięciem o jeden krok!
+[Wskazać na niebieskie górne i czerwone dolne strzałki na schemacie]
+Zaczynamy od dowolnego A_0 ∈ F (dla D_fin może to być nawet zbiór pusty).
+Niebieskie łuki to odpowiedzi strategii Σ_1, a czerwone — odpowiedzi strategii
+Σ_0. Popatrzmy na ten sam ciąg A_0 ⊆ A_1 ⊆ A_2 ⊆ ... na dwa sposoby:
+- zaczynając od A_0, to jest legalna partia rozegrana zgodnie z Σ_1, więc suma
+  A_∞ musi być izomorficzna z W_1;
+- pomijając pierwszy wyraz A_0 i patrząc od A_1, to jest legalna partia
+  rozegrana zgodnie z Σ_0, więc suma od k ≥ 1 musi być izomorficzna z W_0.
+Ale skoro A_0 ⊆ A_1, obie sumy są tą samą strukturą A_∞! Stąd W_0 ≈ A_∞ ≈ W_1.
+
+
+================================================================================
+SLAJD 5/18 — WŁASNOŚĆ PRZEDŁUŻANIA (E)                        [czas: ~1:30]
+================================================================================
+
+[Widok 1/2 — definicja (E) + diagram przemienny (a)]
+
+Wiemy już, że struktura F-generyczna jest co najwyżej jedna. Jak jednak
+rozpoznać w praktyce, że konkretna struktura W jest F-generyczna, czyli że Adam
+ma w grze strategię wygrywającą? Narzędziem jest własność przedłużania (E).
+
+Struktura W ∈ σF ma własność przedłużania (E) dla klasy F, gdy spełnia dwa
+warunki:
+1. Dla każdego zanurzenia F_1 ⊆ F_2 w klasie F każde zanurzenie e : F_1 ↪ W
+   da się przedłużyć do zanurzenia f : F_2 ↪ W zgodnego z e na F_1.
+   [Wskazać na trójkątny diagram przemienny (a)]
+2. Każda struktura F ∈ F zanurza się w W.
+W naszym przypadku, czyli dla D_fin, zbiór pusty należy do klasy, więc punkt
+drugi wynika automatycznie z punktu pierwszego dla F_1 = ∅.
+
+[KLIK — Widok 2/2: blok "Jak przedłużamy krok po kroku?" + rysunek (b)]
+
+Jak wygląda takie przedłużanie w przypadku digrafów?
+[Wskazać na rysunek (b)]
+Mamy mniejszy digraf F_1 już zanurzony w W przez funkcję e oraz większy digraf
+F_2 ⊇ F_1. Nowe wierzchołki z F_2 \ F_1 możemy dokładać po jednym. W pojedynczym
+kroku dokładamy jeden wierzchołek v — tu na czerwono — który ma określone
+relacje z wierzchołkami z F_1, na przykład x → v oraz brak łuku v ⊥ y.
+Przedłużenie zanurzenia e sprowadza się więc do znalezienia w W punktu p = f(v)
+poza dotychczasowym obrazem, który odtwarza dokładnie te same relacje względem
+e(x) i e(y): e(x) → p i p ⊥ e(y).
+
+I to prowadzi nas wprost do czysto kombinatorycznego warunku rozszerzania!
+
+
+================================================================================
+SLAJD 6/18 — WARUNEK ROZSZERZANIA (R_dig) I LEMAT             [czas: ~1:30]
+================================================================================
+
+[Widok 1/2 — definicja (R_dig) + rysunek A, B, C i p]
+
+Dla zwykłych grafów mieliśmy w warunku (R) dwa zbiory: A sąsiadów i B
+niesąsiadów. Ponieważ w digrafach mamy trzy stany pary wierzchołków, naturalnie
+pojawiają się trzy skończone, parami rozłączne podzbiory A, B, C ⊆ V.
+
+Mówimy, że digraf G spełnia warunek rozszerzania (R_dig), jeśli dla dowolnych
+skończonych, parami rozłącznych A, B, C ⊆ V — przy czym którykolwiek z nich
+może być pusty, a łuki wewnątrz A ∪ B ∪ C są zupełnie dowolne — istnieje
+wierzchołek p spoza A ∪ B ∪ C taki, że:
+[Wskazać na rysunek]
+- ze wszystkich punktów z A wchodzą łuki do p (A → p),
+- z p wychodzą łuki do wszystkich punktów z B (p → B),
+- oraz p nie ma żadnych łuków z punktami ze zbioru C (p ⊥ C).
+
+[KLIK — Widok 2/2: Lemat (R_dig) <=> (E) + schemat idei dowodu]
+
+Kluczowy lemat łączy ten elementarny warunek z ogólną teorią: digraf G spełnia
+(R_dig) wtedy i tylko wtedy, gdy ma własność przedłużania (E) dla klasy D_fin.
+
+Od razu widać dwie konsekwencje: po pierwsze, każdy digraf spełniający (R_dig)
+jest nieskończony (bo dla skończonego C i pustych A, B dostajemy nowy punkt
+poza C); po drugie — o czym za chwilę się przekonamy — każdy przeliczalny
+digraf z (R_dig) jest D_fin-generyczny.
+
+Na dole po prawej widać ideę dowodu równoważności: w jedną stronę (R_dig) to
+przypadek szczególny (E) dla dołożenia jednego wierzchołka, a w drugą robimy
+indukcję po liczbie dokładanych wierzchołków. Prześledźmy teraz oba kierunki
+krok po kroku na dwóch kolejnych slajdach.
+
+
+================================================================================
+SLAJD 7/18 — DOWÓD LEMATU (⇐): (E) ⇒ (R_dig)                 [czas: ~1:15]
+================================================================================
+
+[Widok 1/2 — Kroki 1–2 + górny panel szablonu F_2]
+
+Najpierw implikacja (E) ⇒ (R_dig). Zakładamy, że digraf G ma własność (E),
+i bierzemy dowolne trzy skończone, parami rozłączne zbiory A, B, C ⊆ V.
+Szukamy świadka p spoza A ∪ B ∪ C.
+
+[Wskazać na górny panel rysunku]
+W kroku 1 bierzemy poddigraf indukowany F_1 na zbiorze A ∪ B ∪ C — to jest
+skończony digraf, a identyczność na F_1 jest zanurzeniem w G.
+W kroku 2 budujemy skończony „szablon” F_2 = F_1 ∪ {v}: dokładamy jeden nowy,
+abstrakcyjny wierzchołek v i ręcznie wpisujemy żądane relacje — łuki z A do v,
+z v do B oraz brak łuków z C. Łuków wewnątrz F_1 nie ruszamy, więc F_1 ⊆ F_2
+jest poprawnym zanurzeniem w D_fin.
+
+[KLIK — Widok 2/2: Kroki 3–4 + dolny panel obrazu w G]
+
+[Wskazać na pionowe strzałki i dolny panel]
+Teraz w kroku 3 uruchamiamy własność (E): zanurzenie id_{F_1} przedłuża się do
+zanurzenia f : F_2 ↪ G, które na elementach A ∪ B ∪ C jest identycznością.
+W kroku 4 kładziemy po prostu p := f(v). Ponieważ f jest różnowartościowe,
+p musi leżeć poza obrazem F_1, czyli poza A ∪ B ∪ C. A skoro f jest
+zanurzeniem, przenosi wszystkie zaprojektowane relacje wierzchołka v na p:
+dostajemy A → p → B oraz p ⊥ C. To kończy pierwszą implikację.
+
+
+================================================================================
+SLAJD 8/18 — DOWÓD LEMATU (⇒): (R_dig) ⇒ (E)                 [czas: ~1:30]
+================================================================================
+
+[Widok 1/2 — Kroki 1–2 + łańcuch (a) i górna część diagramu (b)]
+
+Teraz w drugą stronę: zakładamy (R_dig) i chcemy pokazać własność (E). Jak
+pamiętamy, skoro ∅ ∈ D_fin, wystarczy wykazać część pierwszą: mając F_1 ⊆ F_2
+w D_fin oraz zanurzenie e : F_1 ↪ G, chcemy przedłużyć e do f : F_2 ↪ G.
+
+Robimy indukcję po liczbie dokładanych wierzchołków k = |V_{F_2} \ V_{F_1}|.
+[Wskazać na górny pasek (a)]
+Dla k = 0 kładziemy f := e. Dla k ≥ 1 odkładamy na bok jeden nowy wierzchołek
+v i oznaczamy F' := F_2 \ {v}. Z założenia indukcyjnego mamy już zanurzenie
+f' : F' ↪ G przedłużające e.
+
+[Wskazać na rysunek (b) — sortowanie do A, C, B]
+W kroku 2 patrzymy na relacje wierzchołków z F' z tym jednym brakującym
+wierzchołkiem v w F_2 i dzielimy obraz f'[F'] w G na trzy zbiory:
+- do zielonego A trafiają obrazy tych x, dla których x → v,
+- do niebieskiego B obrazy tych, dla których v → x,
+- a do pomarańczowego C obrazy tych, dla których x ⊥ v.
+Ponieważ f' jest różnowartościowe, a każdy x ma z v dokładnie jedną z tych
+trzech relacji, zbiory A, B, C są skończone i parami rozłączne.
+
+[KLIK — Widok 2/2: Kroki 3–4 + punkt p i strzałka f(v) := p]
+
+[Wskazać na czerwony punkt p na dole diagramu]
+W kroku 3 stosujemy (R_dig) właśnie do tej trójki (A, B, C) — dostajemy punkt
+p ∈ V spoza f'[F'] spełniający A → p → B oraz p ⊥ C.
+W kroku 4 przedłużamy f' kładąc f(v) := p. Skoro p leży poza obrazem f'[F'],
+funkcja f pozostaje różnowartościowa i zachowuje dokładnie wszystkie relacje
+między v a F'. Tym samym f : F_2 ↪ G jest szukanym zanurzeniem.
+
+
+================================================================================
+SLAJD 9/18 — STRATEGIA WYGRYWAJĄCA ADAMA Z (E)                [czas: ~1:45]
+================================================================================
+
+[Widok 1/3 — treść twierdzenia]
+
+Teraz domykamy pomost między własnością przedłużania a grą Banacha--Mazura:
+jeśli W ∈ σF ma własność (E) dla F, to W jest F-generyczna! W szczególności
+każdy przeliczalny digraf spełniający (R_dig) jest D_fin-generyczny.
+
+[KLIK — Widok 2/3: diagram strategii "tam i z powrotem"]
+
+[Wskazać na górny i dolny rząd schematu]
+Jak Adam wygrywa partię w BM(F, W)? Ponieważ W ∈ σF jest przeliczalna, Adam
+z góry ustawia wszystkie jej elementy w ciąg w_0, w_1, w_2, ... (tu w zielonym
+pasku na dole). Podczas gry utrzymuje równolegle rosnący ciąg zanurzeń e_k z
+kolejnych ruchów A_k w strukturę docelową W.
+
+[KLIK — Widok 3/3: opis 3 kroków dowodu]
+
+W każdej rundzie dzieją się dwie rzeczy — klasyczna metoda „tam i z powrotem”:
+1. Najpierw Ewa wykonała swój ruch A_{2n}. Adam — korzystając z własności (E) —
+   przedłuża swoje dotychczasowe zanurzenie do e_{2n} : A_{2n} ↪ W (w zerowej
+   rundzie używa części (2), w kolejnych części (1)). To są zielone strzałki w
+   dół.
+2. Następnie przychodzi kolej na ruch Adama A_{2n+1}. Adam bierze kolejny
+   element w_n z listy W i pilnuje, by trafił do obrazu zanurzenia. Jeśli w_n
+   już leży w e_{2n}[A_{2n}], Adam nie musi nic dokładać. Jeśli nie — dokłada
+   jeden nowy wierzchołek v_n z relacjami skopiowanymi żywcem z W i ustawia
+   e_{2n+1}(v_n) := w_n. To są niebieskie strzałki w górę.
+
+W granicy suma zanurzeń e_∞ = ⋃ e_k jest zanurzeniem całej granicy A_∞ w W,
+a ponieważ każdy element w_n został pokryty najpóźniej w kroku 2n+1, jest też
+surjekcją — więc izomorfizmem! Adam wygrywa każdą partię.
+
+
+================================================================================
+SLAJD 10/18 — PRZYPOMNIENIE: BINARNY GRAF RADO                [czas: ~1:30]
+================================================================================
+
+[Widok 1/3 — definicja binarnego grafu Rado + tabelka i rysunek 0..5]
+
+Do tej pory wiemy jedno: jeśli istnieje przeliczalny digraf spełniający
+(R_dig), to jest on jedynym generycznym grafem skierowanym. Trzeba jeszcze
+pokazać, że taki digraf w ogóle istnieje!
+
+Zanim przejdziemy do digrafów, przypomnijmy sobie krótko genialny pomysł
+Richarda Rado z 1964 roku dla zwykłych grafów prostych. Bierzemy jako zbiór
+wierzchołków liczby naturalne ℕ i zapisujemy każdą liczbę n dwójkowo. Dla m < n
+łączymy m z n krawędzią wtedy i tylko wtedy, gdy m-ty bit liczby n (licząc od
+prawej, od pozycji 0) wynosi 1. Po prawej widzimy mały fragment tego grafu dla
+wierzchołków od 0 do 5: np. 5 = (0101)_2 ma jedynki na pozycjach 0 i 2, więc 5
+łączy się z 0 i z 2.
+
+[KLIK — Widok 2/3: dlaczego zachodzi (R) + ilustracja p = 13]
+
+Dlaczego ten graf spełnia warunek (R)? Dla rozłącznych skończonych A i B
+wystarczy zapisać żądane sąsiedztwa wprost jako bity jednej dużej liczby:
+p = 2^M + ∑_{a ∈ A} 2^a, gdzie M = max(A ∪ B) + 1.
+[Wskazać na ilustrację p = 13 na dole po prawej]
+Dla A = {0, 2}, B = {1} bierzemy M = 3 i p = 8 + 4 + 1 = 13 = (1101)_2. Najwyższy
+bit 2^3 gwarantuje, że p > 2, więc p jest nowym wierzchołkiem większym od
+wszystkich elementów A i B, a bity na pozycjach 0, 1, 2 wymuszają 0 ~ 13,
+2 ~ 13 oraz brak krawędzi z 1.
+
+[KLIK — Widok 3/3: czerwona ramka "baza 2 -> baza 3"]
+
+I tu mamy moment olśnienia! W zwykłym grafie para wierzchołków ma dwa stany,
+więc wystarczył zapis dwójkowy. W digrafie para wierzchołków m < n ma dokładnie
+trzy stany: brak łuku, łuk m → n albo łuk n → m. Wystarczy więc zamienić system
+dwójkowy na system trójkowy!
+
+
+================================================================================
+SLAJD 11/18 — ISTNIENIE I: TRÓJKOWY MODEL RADO                [czas: ~1:30]
+================================================================================
+
+[Widok 1/2 — treść twierdzenia o modelu ⟨ℕ, →_3⟩]
+
+Sformułujmy to ściśle jako pierwsze twierdzenie o istnieniu. Zapisujemy każdą
+liczbę naturalną n jednoznacznie w systemie trójkowym: n = ∑ d_k(n) · 3^k,
+gdzie cyfry d_k(n) należą do {0, 1, 2}. Dla każdych m < n ustalamy relację
+wyłącznie na podstawie m-tej cyfry trójkowej liczby n:
+- cyfra 1 oznacza łuk do przodu: m →_3 n,
+- cyfra 2 oznacza łuk wstecz: n →_3 m,
+- cyfra 0 oznacza brak łuku: m ⊥_3 n.
+
+Twierdzimy, że digraf ⟨ℕ, →_3⟩ spełnia (R_dig), a więc jest generycznym grafem
+skierowanym ⟨𝔻, →⟩.
+
+[KLIK — Widok 2/2: dowód wzorem na świadka p]
+
+Dowód jest natychmiastowy i zupełnie konstruktywny. Dla parami rozłącznych
+skończonych zbiorów A, B, C ⊆ ℕ kładziemy M := max(A ∪ B ∪ C) + 1 (albo 0, gdy
+zbiory są puste) i definiujemy świadka wzorem:
+p := 3^M + ∑_{a ∈ A} 1 · 3^a + ∑_{b ∈ B} 2 · 3^b.
+
+Sprawdźmy trzy krótkie punkty:
+1. Nie ma żadnych przeniesień! Zbiory A, B, C są parami rozłączne i wszystkie
+   ich elementy są mniejsze od M, więc każda potęga 3^k występuje co najwyżej
+   raz — ten wzór jest wprost zapisem trójkowym liczby p.
+2. Składnik 3^M gwarantuje, że p ≥ 3^M > M > x dla każdego x ∈ A ∪ B ∪ C
+   (łatwa nierówność 3^M > M zachodzi dla każdego M ∈ ℕ). Czyli p jest nowym
+   wierzchołkiem i jest większe od wszystkich elementów A, B, C, więc zgodnie z
+   definicją odczytujemy relację z cyfr liczby p.
+3. Odczytujemy cyfry: na pozycjach z A stoi 1 (czyli A →_3 p), na pozycjach z B
+   stoi 2 (czyli p →_3 B), a na pozycjach z C stoi 0 (czyli p ⊥_3 C).
+
+To daje jawną, w pełni obliczalną konstrukcję generycznego digrafu ⟨𝔻, →⟩!
+
+
+================================================================================
+SLAJD 12/18 — PRZYKŁAD KROK PO KROKU: ŚWIADEK p = 97          [czas: ~1:00]
+================================================================================
+
+[Widok 1/3 — cel dla A = {0, 2}, B = {1}, C = {3}]
+
+Zobaczmy ten wzór na konkretnym liczbowym przykładzie, żeby przekonać się, jak
+prosto to działa. Szukamy świadka p w ⟨ℕ, →_3⟩ dla A = {0, 2}, B = {1}, C = {3}.
+Największy element to 3, więc kładziemy M = 4.
+
+[KLIK — Widok 2/3: tabela pozycji k = 4, 3, 2, 1, 0]
+
+[Wskazać kolejno na kolumny tabeli od prawej lub od lewej]
+Ustawiamy cyfry trójkowe liczby p niezależnie na każdej pozycji, jak
+przełączniki:
+- na pozycji k = 4 stawiamy czerwoną 1 (wkład 3^4 = 81), żeby zabezpieczyć
+  warunek p > 3;
+- na pozycji k = 3 ∈ C stawiamy 0 (wkład 0), co koduje brak łuku;
+- na pozycji k = 2 ∈ A stawiamy 1 (wkład 9), co koduje 2 →_3 p;
+- na pozycji k = 1 ∈ B stawiamy 2 (wkład 2 · 3 = 6), co koduje p →_3 1;
+- na pozycji k = 0 ∈ A stawiamy 1 (wkład 1), co koduje 0 →_3 p.
+
+[KLIK — Widok 3/3: wynik p = 97 i mini-digraf po prawej]
+
+Sumujemy wkłady: 81 + 0 + 9 + 6 + 1 = 97, czyli w systemie trójkowym (10121)_3.
+[Wskazać na rysunek digrafu po prawej]
+Wierzchołek 97 ma dokładnie takie łuki z wierzchołkami 0, 1, 2, 3, jakich
+zażądaliśmy.
+
+
+================================================================================
+SLAJD 13/18 — ISTNIENIE II: LOSOWY DIGRAF ERDŐSA--RÉNYIEGO    [czas: ~1:30]
+================================================================================
+
+[Widok 1/2 — twierdzenie o digrafie losowym G_los]
+
+Drugi, klasyczny dowód istnienia jest probabilistyczny — w duchu Erdősa i
+Rényiego z 1963 roku. Dla zwykłych grafów rzucaliśmy monetą z prawdopodobieństwem
+1/2 na każdą krawędź. Dla digrafów rzucamy niezależnie trójścienną kostką: dla
+każdej pary k < n losujemy z prawdopodobieństwem 1/3 jedną z trzech opcji:
+k → n, n → k albo brak łuku k ⊥ n.
+
+Niesamowity fakt jest taki, że z prawdopodobieństwem 1 otrzymany losowy digraf
+spełnia warunek (R_dig) — a więc prawie na pewno jest izomorficzny z tym jednym,
+deterministycznym generycznym digrafem ⟨𝔻, →⟩!
+
+[KLIK — Widok 2/2: dowód w trzech linijkach]
+
+Dowód mieści się w trzech krokach:
+1. Ustalmy jedną trójkę skończonych, rozłącznych zbiorów A, B, C o łącznej mocy
+   s oraz próg n_0 taki, że wszystkie te wierzchołki są mniejsze od n_0. Dla
+   ustalonego n ≥ n_0 zdarzenie W_n, że n jest dobrym świadkiem, wymaga
+   wylosowania jednego konkretnego wyniku na s niezależnych parach {x, n}, więc
+   ma stałe, dodatnie prawdopodobieństwo 3^{-s}.
+2. Dla różnych n ≥ n_0 te zdarzenia dotyczą rozłącznych par wierzchołków, więc
+   są niezależne. Z ciągłości prawdopodobieństwa szansa, że żaden z nieskończenie
+   wielu kandydatów n ≥ n_0 nie okaże się świadkiem, to granica
+   (1 - 3^{-s})^{m - n_0 + 1} przy m → ∞, czyli dokładnie zero!
+3. Skończonych podzbiorów ℕ — a więc i trójek (A, B, C) — jest tylko
+   przeliczalnie wiele. Suma przeliczalnie wielu zdarzeń o prawdopodobieństwie
+   zero nadal ma prawdopodobieństwo zero. Zatem z prawdopodobieństwem 1 warunek
+   (R_dig) zachodzi jednocześnie dla wszystkich trójek!
+
+
+================================================================================
+SLAJD 14/18 — UNIWERSALNOŚĆ I F-JEDNORODNOŚĆ ⟨𝔻, →⟩           [czas: ~1:45]
+================================================================================
+
+[Widok 1/2 — definicje uniwersalności i F-jednorodności]
+
+Skoro wiemy już, że generyczny graf skierowany ⟨𝔻, →⟩ istnieje, jest jedyny i
+ma własność przedłużania (E), przyjrzyjmy się teraz jego własnościom!
+
+Przypomnijmy najpierw dwie definicje z wykładu.
+Po pierwsze, struktura W ∈ K jest uniwersalna w klasie K, gdy każda struktura
+X ∈ K zanurza się w W.
+Po drugie, struktura W ∈ σF jest F-jednorodna, gdy spełnia dwa warunki:
+- (H0): każda skończona struktura F ∈ F zanurza się w W,
+- (H1): dla każdego F ∈ F i każdych dwóch zanurzeń e_0, e_1 : F ↪ W istnieje
+  automorfizm h całej struktury W taki, że h ∘ e_0 = e_1. Przy założeniu (H0)
+  znaczy to równoważnie, że każdy izomorfizm między dwiema podstrukturami
+  F_0, F_1 ⊆ W z klasy F przedłuża się do globalnego automorfizmu W.
+
+[KLIK — Widok 2/2: twierdzenie z wykładu (bez dowodów) + konsekwencje i rysunki]
+
+Z wykładu znamy ogólne twierdzenie: każda struktura W ∈ σF z własnością
+przedłużania (E) jest jednocześnie uniwersalna w σF oraz F-jednorodna. Dowody
+obu punktów były szczegółowo omawiane na wykładzie, dlatego tutaj je pomijamy i
+skupimy się na tym, co dokładnie oznaczają one dla naszego digrafu ⟨𝔻, →⟩.
+
+[Wskazać na blok i rysunki (a) oraz (b) po prawej]
+- Uniwersalność w σD_fin oznacza, że ⟨𝔻, →⟩ jest „uniwersalną biblioteką”
+  przeliczalnych digrafów: zawiera jako poddigraf indukowany każdy przeliczalny
+  digraf — w tym każdy przeliczalny porządek częściowy (na przykład ⟨ℚ, <⟩),
+  każdy przeliczalny turniej oraz każdy cykl skierowany C_n.
+- Natomiast D_fin-jednorodność mówi o maksymalnej symetrii lokalnej: dowolny
+  izomorfizm między skończonymi poddigrafami indukowanymi F_0 i F_1 w 𝔻
+  przedłuża się do automorfizmu h ∈ Aut 𝔻. W szczególności grupa automorfizmów
+  Aut 𝔻 działa przechodnio na wierzchołkach (wszystkie wierzchołki są nie do
+  odróżnienia), przechodnio na łukach i przechodnio na parach niepołączonych!
+
+
+================================================================================
+SLAJD 15/18 — WŁASNOŚĆ AMALGAMACJI (AP) KLASY D_fin I W 𝔻     [czas: ~2:00]
+================================================================================
+
+[Widok 1/3 — definicja (AP) + diagram przemienny (a)]
+
+Istnienie generycznego digrafu z własnością (E) mówi też coś bardzo ważnego o
+samej klasie skończonych digrafów D_fin — mianowicie, że ma ona własność
+amalgamacji (AP).
+
+Przypomnijmy definicję: klasa F ma własność amalgamacji (AP), jeśli dla każdych
+A, B, C ∈ F oraz pary zanurzeń f : A ↪ B i g : A ↪ C istnieją struktura D ∈ F
+oraz zanurzenia f' : B ↪ D i g' : C ↪ D domykające diagram przemienny po prawej:
+f' ∘ f = g' ∘ g. Intuicyjnie: dwa różne rozszerzenia B i C wspólnej struktury A
+zawsze można ze sobą „skleić” w większej strukturze D z klasy F.
+
+[KLIK — Widok 2/3: twierdzenie z wykładu (E) => (AP) bez dowodu]
+
+Na wykładzie udowodniliśmy ogólny fakt: jeśli istnieje struktura W ∈ σF mająca
+własność przedłużania (E) dla F, to klasa F musi mieć własność amalgamacji
+(AP). Ponieważ dowód był na wykładzie, tutaj go nie powtarzamy — od razu
+wyciągamy wniosek: skoro nasz digraf ⟨𝔻, →⟩ ma własność (E), klasa skończonych
+digrafów D_fin ma własność amalgamacji (AP).
+
+[KLIK — Widok 3/3: jak wygląda amalgamacja dla D_fin i w 𝔻 + rysunek (b)]
+
+Zobaczmy jednak, jak taka amalgamacja wygląda konkretnie w przypadku D_fin oraz
+wewnątrz samego ⟨𝔻, →⟩!
+[Wskazać na dolny rysunek (b)]
+Ponieważ klasa D_fin jest zamknięta na izomorfizmy, możemy bez straty ogólności
+utożsamić f i g z inkluzjami A ⊆ B, A ⊆ C i założyć, że części nowe B \ A oraz
+C \ A są rozłączne, czyli V_B ∩ V_C = V_A. Skoro A jest poddigrafem indukowanym
+zarówno w B, jak i w C, łuki wewnątrz A w obu strukturach są identyczne.
+
+1. Najprostsza jest tzw. amalgamacja swobodna: bierzemy sumę zbiorów
+   wierzchołków V_D = V_B ∪ V_C i sumę zbiorów łuków →_D = →_B ∪ →_C, czyli nie
+   dodajemy żadnych nowych łuków między B \ A a C \ A (kładziemy b ⊥ c).
+   Na rysunku (b) sklejamy B = {x → y → b} oraz C = {c → x → y} wzdłuż wspólnego
+   łuku A = {x → y}; w amalgamacji swobodnej między c i b mamy przerywane b ⊥ c.
+   Asymetria i przeciwzwrotność są oczywiście zachowane.
+2. Co więcej, mamy pełną, trójstanową swobodę: dla każdej pary (b, c) z
+   (B \ A) × (C \ A) możemy niezależnie wybrać dowolny z trzech stanów — brak
+   łuku b ⊥ c, łuk b → c albo łuk c → b — i za każdym razem dostajemy poprawny
+   digraf! Tu widać ciekawą różnicę względem przykładów z wykładu: w turniejach
+   też zachodzi (AP), ale między b i c musimy dopisać jakiś łuk; natomiast w
+   grafach acyklicznych (AP) w ogóle nie zachodzi, bo sklejanie może zamknąć
+   cykl.
+3. A jak to wygląda bezpośrednio wewnątrz generycznego digrafu ⟨𝔻, →⟩? Jeśli
+   zanurzymy A w 𝔻 przez e : A ↪ 𝔻, a potem z warunku (R_dig) przedłużymy e do
+   f' : B ↪ 𝔻 i g' : C ↪ 𝔻, to poddigraf indukowany D = 𝔻[f'[B] ∪ g'[C]] od
+   razu realizuje amalgamację wewnątrz 𝔻. Co więcej, ponieważ każdy wariant
+   skończonego digrafu D na V_B ∪ V_C należy do D_fin, z własności (E) każdy z
+   nich — w tym amalgamacja swobodna — zanurza się bezpośrednio w 𝔻.
+
+
+================================================================================
+SLAJD 16/18 — GEOMETRIA ⟨𝔻, →⟩: ŚREDNICA 2 I SAMOPODOBIEŃSTWO [czas: ~1:45]
+================================================================================
+
+[Widok 1/2 — klucz + średnica 2 i 3-cykle + górny rysunek (a)]
+
+Na ostatnich dwóch slajdach merytorycznych zobaczymy, jak potężnym i szybkim
+narzędziem jest nasz kluczowy fakt: każdy przeliczalny digraf spełniający
+warunek (R_dig) jest izomorficzny z 𝔻.
+
+Zacznijmy od geometrii 𝔻.
+- Po pierwsze, średnica skierowana wynosi dokładnie 2! Dla dowolnych różnych
+  x, y ∈ 𝔻 stosujemy (R_dig) do A = {x}, B = {y}, C = ∅: dostajemy wierzchołek
+  p taki, że x → p → y. Czyli z każdego punktu do każdego innego można dojść
+  ścieżką skierowaną długości 2 (digraf jest silnie spójny, średnica ≤ 2).
+  Dlaczego dokładnie 2? Bo gdy x → y, to z asymetrii nie ma łuku powrotnego
+  y → x, więc powrót z y do x musi mieć długość co najmniej 2.
+- [Wskazać na rysunek (a)]
+  Stosując (R_dig) w drugą stronę — dla A = {y}, B = {x} — i dopisując kolejno
+  znalezionych świadków p_1, ..., p_k do zbioru C, zamykamy ustalony łuk x → y
+  w nieskończenie wiele różnych skierowanych 3-cykli x → y → p_{k+1} → x!
+
+[KLIK — Widok 2/2: samopodobieństwo + dolny rysunek (b)]
+
+Druga spektakularna własność to samopodobieństwo.
+[Wskazać na rysunek (b)]
+Ustalmy dowolny wierzchołek a ∈ 𝔻. Z punktu widzenia tego jednego punktu cały
+pozostały digraf 𝔻 \ {a} rozpada się na trzy rozłączne części:
+- a^- : poprzedników (wierzchołki z łukiem do a),
+- a^+ : następników (wierzchołki z łukiem od a),
+- oraz a^⊥ : wierzchołki niepołączone z a.
+
+Okazuje się, że każda z tych trzech części z osobna jest pełną, izomorficzną
+kopią całego 𝔻! Dowód ma jedną linijkę: na przykład dla a^+ bierzemy dowolne
+skończone, rozłączne A, B, C ⊆ a^+ i wywołujemy (R_dig) w całym 𝔻 dla trójki
+(A ∪ {a}, B, C). Otrzymany świadek p spełnia a → p, czyli sam wpada do a^+,
+a względem A, B, C ma żądane relacje. Zatem a^+ spełnia (R_dig), skąd a^+ ≈ 𝔻.
+Dla a^- dopisujemy a do zbioru B, a dla a^⊥ do zbioru C.
+
+
+================================================================================
+SLAJD 17/18 — TRZY SYMETRIE ⟨𝔻, →⟩                            [czas: ~1:45]
+================================================================================
+
+[Widok 1/3 — punkt (1) Samodualność + górny rysunek]
+
+Tym samym sposobem dostajemy trzy kolejne uderzające symetrie digrafu 𝔻:
+
+1. Samodualność: jeśli w 𝔻 odwrócimy wszystkie strzałki — czyli przejdziemy do
+   relacji odwrotnej ← — dostaniemy digraf 𝔻^{-1} izomorficzny z wyjściowym 𝔻.
+   Dlaczego? Odwrócenie łuków zachowuje asymetrię i przeciwzwrotność, a w
+   warunku (R_dig) po prostu zamienia rolami zbiory A i B: świadek p dla
+   (B, A, C) w 𝔻 jest natychmiast świadkiem dla (A, B, C) w 𝔻^{-1}.
+
+[KLIK — Widok 2/3: punkt (2) Niezniszczalność + środkowy rysunek]
+
+2. Niezniszczalność: usunięcie dowolnego skończonego zbioru wierzchołków F z 𝔻
+   nie zmienia jego typu izomorfizmu: 𝔻 \ F ≈ 𝔻.
+   [Wskazać na środkowy rysunek]
+   Wystarczy dla skończonych, rozłącznych A, B, C ⊆ 𝔻 \ F wywołać (R_dig) w 𝔻
+   dla trójki (A, B, C ∪ F) — zbiory pozostają rozłączne, a świadek p musi
+   ominąć cały zbiór F, więc ląduje w 𝔻 \ F.
+
+[KLIK — Widok 3/3: punkt (3) Niepodzielność + dolny rysunek]
+
+3. Niepodzielność (własność „pigeonhole”): jakkolwiek podzielimy zbiór
+   wierzchołków 𝔻 na dwie rozłączne części X i Y, przynajmniej jedna z nich
+   (jako poddigraf indukowany) będzie izomorficzna z całym 𝔻!
+   [Wskazać na dolny rysunek]
+   Dowód nie wprost jest uroczy: gdyby ani X, ani Y nie spełniało (R_dig), to
+   w X istniałaby „zła” trójka (A_1, B_1, C_1) bez świadka w X, a w Y zła
+   trójka (A_2, B_2, C_2) bez świadka w Y. Ponieważ X i Y są rozłączne, możemy
+   złożyć je w jedną trójkę (A_1 ∪ A_2, B_1 ∪ B_2, C_1 ∪ C_2) parami rozłącznych
+   zbiorów w 𝔻. Warunek (R_dig) w całym 𝔻 daje świadka p dla tej sumy — ale p
+   musi trafić albo do X, albo do Y, i w obu przypadkach daje sprzeczność!
+
+
+================================================================================
+SLAJD 18/18 — PODSUMOWANIE I LITERATURA                       [czas: ~0:45]
+================================================================================
+
+Podsumowując całą opowieść — widać, jak spójną strukturę tworzy ta teoria:
+[Wskazać kolejno na bloki schematu od lewej do prawej]
+Zaczęliśmy od jednej gry Banacha--Mazura BM(F, W), która od razu dała nam
+jedyność struktury generycznej przez rozegranie dwóch strategii przeciwko sobie.
+Dla digrafów własność przedłużania (E) okazała się równoważna prostemu
+warunkowi (R_dig) na trzy zbiory A, B, C, a strategia „tam i z powrotem”
+zapewniła, że (R_dig) daje generyczność. Istnienie ⟨𝔻, →⟩ wykazaliśmy na dwa
+sposoby — jawnie w bazie 3 (model Rado) oraz losowo (trójścienna kostka
+Erdősa--Rényiego). Na koniec z jednej własności (E) i jednego warunku (R_dig)
+posypały się wszystkie własności ⟨𝔻, →⟩ i klasy D_fin: uniwersalność,
+D_fin-jednorodność, własność amalgamacji (AP), średnica 2, 3-cykle,
+samopodobieństwo, samodualność, niezniszczalność i niepodzielność.
+
+Na dole podana jest podstawowa literatura źródłowa: klasyczne prace Erdősa i
+Rényiego (1963) oraz Rado (1964).
+
+Dziękuję bardzo za uwagę! Chętnie odpowiem na pytania.
+
+
+================================================================================
+KRÓTKIE ODPOWIEDZI NA EWENTUALNE PYTANIA Z SALI (Ściągawka)
+================================================================================
+
+1. "Dlaczego w warunku (R_dig) nie ma znaczenia, jakie łuki są wewnątrz A ∪ B ∪ C?"
+   -> Bo w dowodzie (R_dig) => (E) poddigraf F' jest już zanurzony w G przez f',
+   więc relacje wewnątrz f'[F'] już się zgadzają! Potrzebujemy jedynie nowego
+   wierzchołka p o zadanych relacjach z f'[F'].
+
+2. "Co gdybyśmy w modelu trójkowym Rado zamiast 3^M wstawili np. 2·3^M?"
+   -> Też zadziała! Dowolna niezerowa cyfra na pozycji ≥ M gwarantuje p > x dla
+   wszystkich x ∈ A ∪ B ∪ C, co nawet pokazuje od razu, że dla każdej trójki
+   (A, B, C) istnieje nieskończenie wiele świadków p.
+
+3. "Czy w losowym digrafie prawdopodobieństwa muszą wynosić dokładnie 1/3, 1/3, 1/3?"
+   -> Nie! Wystarczy dowolny rozkład (p_1, p_2, p_0) z p_1, p_2, p_0 > 0 oraz
+   p_1 + p_2 + p_0 = 1. Wtedy P(W_n) = p_1^{|A|} p_2^{|B|} p_0^{|C|} > 0, więc
+   (1 - P(W_n))^{m - n_0 + 1} nadal zbiega do 0 i z prawdopodobieństwem 1
+   dostajemy dokładnie ten sam generyczny digraf ⟨𝔻, →⟩!
+
+4. "Czym różni się generyczny digraf od generycznego turnieju albo posetu?"
+   -> W turniejach wykluczamy stan ⊥ (zostają 2 stany: x → y lub y → x, baza 2
+   wystarczy, w amalgamacji trzeba dopisywać strzałki). W posetach wymagamy
+   przechodniości (brak cykli, warunek rozszerzania wymaga zgodności A i B z
+   relacją porządku, czyli A < B).
