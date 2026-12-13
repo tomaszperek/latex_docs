@@ -274,20 +274,44 @@ pozwala wybrać z nieskończonego pokrycia podpokrycie SKOŃCZONE. A dla skończ
 liczby kostek umiemy już elementarnie porównać objętości. Z dowolności
 \varepsilon dostajemy pełną równość.
 
-Poniżej zestawiono cztery podstawowe własności \lambda^{*n}:
-1. Faktycznie spełnia ona aksjomaty miary zewnętrznej (w dowodzie
-   podaddytywności stosuje się klasyczny trik z podziałem błędu na \varepsilon
-   razy 2^{-j}).
-2. Każdy punkt ma miarę zero, a przez podaddytywność także każdy zbiór
-   przeliczalny ma miarę zero. Każdy zbiór ograniczony mieści się w dużej
-   kostce [-m, m]^n, więc ma miarę skończoną.
-3. Jest niezmiennicza na translacje i jednorodna ze względu na skalowanie —
-   przeskalowanie zbioru w skali s mnoży jego miarę zewnętrzną przez |s|^n,
-   bo dokładnie tak zachowują się objętości kostek w pokryciach.
-4. Wreszcie, własność bardzo użyteczna dalej: każdy — nawet niemierzalny! —
-   podzbiór Y można przykryć z góry zbiorem G typu G_\delta o dokładnie tej
-   samej mierze zewnętrznej. Wystarczy dla każdego k wziąć otwartą sumę kostek
-   o objętości poniżej \lambda^{*n}(Y) + 1/k i wziąć ich przekrój.
+Poniżej zestawiono cztery podstawowe własności \lambda^{*n} — spójrzmy krótko,
+jak się je dowodzi:
+1. \lambda^{*n} jest miarą zewnętrzną:
+   - \lambda^{*n}(\emptyset) = 0, bo zbiór pusty można przykryć kostkami
+     o dowolnie małych objętościach \varepsilon \cdot 2^{-j}, których suma
+     wynosi \varepsilon \to 0.
+   - Monotoniczność: jeśli A \subseteq B, to każde pokrycie zbioru B pokrywa
+     też A, więc infimum dla A bierzemy po szerszej rodzinie pokryć i musi
+     być nie większe: \lambda^{*n}(A) \leqslant \lambda^{*n}(B).
+   - Przeliczalna podaddytywność: przy \sum_j \lambda^{*n}(A_j) < +\infty
+     dla ustalonego \varepsilon > 0 pokrywamy każdy A_j kostkami o łącznej
+     objętości < \lambda^{*n}(A_j) + \varepsilon \cdot 2^{-j}. Wszystkie te
+     kostki razem dają przeliczalne pokrycie sumy \bigcup_j A_j o objętości
+     < \sum_j \lambda^{*n}(A_j) + \varepsilon; przy \varepsilon \to 0 dostajemy
+     żądaną nierówność.
+2. Zbiory przeliczalne i ograniczone: pojedynczy punkt {x} mieści się w kostce
+   o boku \delta i objętości \delta^n, więc przy \delta \to 0 dostajemy
+   \lambda^{*n}({x}) = 0. Z przeliczalnej podaddytywności każdy zbiór
+   przeliczalny ma miarę zero (suma samych zer). Zbiór ograniczony mieści się
+   w dużej kostce [-m, m]^n, więc z monotoniczności ma miarę \leqslant (2m)^n
+   < +\infty.
+3. Translacje i skalowanie: przesunięcie P \mapsto x_0 + P jest bijekcją na
+   rodzinie kostek domkniętych i nie zmienia długości krawędzi, czyli
+   V^n(x_0 + P) = V^n(P). Pokrycia zbioru A i zbioru x_0 + A mają więc dokładnie
+   te same sumy objętości, skąd \lambda^{*n}(x_0 + A) = \lambda^{*n}(A).
+   Analogicznie dla s \neq 0 przekształcenie P \mapsto sP jest bijekcją kostek
+   i mnoży każdą z n krawędzi przez |s|, czyli V^n(sP) = |s|^n V^n(P), więc
+   infimum mnoży się przez |s|^n (dla s = 0 zbiór 0 \cdot A jest pusty lub
+   równy {0}, więc ma miarę 0 przy konwencji 0 \cdot \infty = 0).
+4. Aproksymacja zbiorem typu G_\delta: dla \lambda^{*n}(Y) = +\infty bierzemy
+   po prostu G = R^n. Gdy \lambda^{*n}(Y) < +\infty, korzystamy z równoważności
+   pokryć kostkami otwartymi: dla każdego k \in N pokrywamy Y kostkami
+   otwartymi o sumie objętości < \lambda^{*n}(Y) + 1/k i definiujemy zbiór
+   otwarty G_k jako ich sumę. Wtedy G := \bigcap_{k=1}^\infty G_k jest typu
+   G_\delta, zawiera Y, a z monotoniczności i podaddytywności dla każdego k
+   mamy \lambda^{*n}(Y) \leqslant \lambda^{*n}(G) \leqslant \lambda^{*n}(G_k)
+   < \lambda^{*n}(Y) + 1/k. Przechodząc z k \to \infty, dostajemy równość
+   \lambda^{*n}(G) = \lambda^{*n}(Y).
 
 
 --------------------------------------------------------------------------------

@@ -1,0 +1,41 @@
+Analiza matematyczna I, II, III i IV 
+
+
+G. M. Fichtenholz „Rachunek różniczkowy i całkowy”, tom. I, II, PWN, Warszawa 2022 
+
+K. Kuratowski „Rachunek różniczkowy i całkowy”, PWN, Warszawa 2022 
+
+F. Leja „Rachunek różniczkowy i całkowy”, PWN, Warszawa 2022 
+
+A. Birkholc, „Analiza matematyczna. Funkcje wielu zmiennych”, PWN, Warszawa 2002. 
+
+W. Rudin, „Podstawy analizy matematycznej”, PWN, Warszawa 2009. 
+
+W. Rudin, „Analiza rzeczywista i zespolona”, PWN. 2009. 
+
+M. Spivak, „Analiza na rozmaitościach”, PWN, Warszawa 2006. 
+
+ 
+ Algebra liniowa i Geometria z algebrą liniową 
+
+A. I. Kostrikin, „Wstęp do algebry, Cz. I: Algebra liniowa”, PWN, Warszawa 2004. 
+
+A. Białynicki-Birula, „Algebra Liniowa z geometrią”, PWN, Warszawa 1979. 
+
+T. Koźniewski, „Wykłady z algebry liniowej I”, Wydawnictwo Uniwersytetu Warszawskiego. 
+
+T. Koźniewski, „Wykłady z algebry liniowej II”, Wydawnictwo Uniwersytetu Warszawskiego. 
+
+
+Elementy logiki i teorii mnogości 
+
+W. Guzicki, P. Zakrzewski, „Wykłady ze wstępu do matematyki” PWN. 
+
+H. Rasiowa, „Wstęp do matematyki współczesnej” PWN. 
+ 
+
+Matematyka dyskretna 
+
+K. A. Ross, C. R.B. Wright, „Matematyka Dyskretna”, Wydawnictwo Naukowe PWN, 2012. 
+
+R. L. Graham, D. E. Knuth, O. Patasnik, „Matematyka Konkretna”, Wydawnictwo Naukowe PWN, 2012. /

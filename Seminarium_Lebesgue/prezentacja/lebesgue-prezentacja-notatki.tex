@@ -1,0 +1,578 @@
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[main=polish,shorthands=off]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage[a4paper,landscape,left=8mm,right=8mm,top=6mm,bottom=6mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\columnsep}{6mm}
+\setlength{\columnseprule}{0.3pt}
+\def\columnseprulecolor{\color{rulegray}}
+
+% Kolory spójne z prezentacją
+\definecolor{navy}{RGB}{25,55,110}
+\definecolor{cuebg}{RGB}{238,244,252}
+\definecolor{cueborder}{RGB}{120,155,210}
+\definecolor{muted}{RGB}{100,105,115}
+\definecolor{rulegray}{RGB}{200,205,215}
+
+% Makra matematyczne (spójne z styles/macros.tex)
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rn}{\mathbb{R}^n}
+\newcommand{\mlr}{\leqslant}
+\newcommand{\wlr}{\geqslant}
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BorelRn}{\mathcal{B}(\Rn)}
+\newcommand{\LRn}{\mathcal{L}(\Rn)}
+\newcommand{\lzn}{\lambda^{*n}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+
+\newcommand{\TAK}{\textcolor{green!50!black}{\textbf{TAK}}}
+\newcommand{\NIE}{\textcolor{red!70!black}{\textbf{NIE}}}
+
+% Wskazówka prezenterska (wyraźnie odróżniona od tekstu mówionego)
+\newcommand{\cue}[1]{%
+  \par\vspace{1.5pt}%
+  \noindent\colorbox{cuebg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \footnotesize\color{navy}\textit{\textbf{Wskazówka:} #1}%
+    }%
+  }%
+  \par\vspace{2pt}%
+}
+
+% Układ pojedynczej strony (A4 landscape): slajd u góry + większa czcionka notatek w 2 kolumnach
+\newcommand{\slidenote}[4]{%
+  \clearpage
+  \noindent
+  {\small\textbf{\color{navy}#2}\hfill{\footnotesize\color{muted}#3}}%
+  \par\vspace{1.5pt}%
+  {\color{rulegray}\hrule height 0.5pt}%
+  \vspace{3pt}%
+  \begin{center}
+    \setlength{\fboxsep}{0pt}%
+    \setlength{\fboxrule}{0.6pt}%
+    \fcolorbox{gray!60}{white}{%
+      \includegraphics[page=#1,height=94mm]{lebesgue-prezentacja.pdf}%
+    }%
+  \end{center}
+  \vspace{-4pt}%
+  \noindent{\scriptsize\textbf{\color{muted}NOTATKI DO WYSTĄPIENIA}}\vspace{1pt}%
+  {\color{rulegray}\hrule height 0.4pt}%
+  \vspace{-3pt}%
+  {%
+    \fontsize{10pt}{12pt}\selectfont
+    \setlength{\parskip}{3.5pt}%
+    \setlength{\parindent}{0pt}%
+    \begin{multicols}{2}
+      \raggedcolumns
+      #4%
+    \end{multicols}%
+  }%
+}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=1.5pt,parsep=0.5pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=1.5pt,topsep=1.5pt,parsep=0.5pt}
+
+\begin{document}
+
+% ======================================================================
+% SLAJD TYTUŁOWY (PDF str. 1)
+% ======================================================================
+\slidenote{1}{Slajd tytułowy}{Konstrukcja miary Lebesgue'a w $\Rn$}{%
+Dzień dobry. Tematem mojego dzisiejszego wystąpienia jest konstrukcja miary Lebesgue'a w~przestrzeni euklidesowej $\Rn$, a~także charakteryzacja zbiorów mierzalnych i~najważniejsze własności tej miary.
+
+W~trakcie prezentacji po każdym głównym rozdziale pojawi się krótki quiz dla słuchaczy --- po trzy pytania typu „tak/nie”, które pozwolą od razu utrwalić najważniejsze intuicje.
+
+\textit{Uwaga:} Tekst ma charakter mówiony --- nie trzeba go czytać słowo w~słowo. Na ostatniej stronie (str.~33) znajduje się ściągawka z~odpowiedziami na potencjalne pytania z~sali (Q\&A).
+
+\columnbreak
+\noindent\colorbox{cuebg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \footnotesize\color{navy}%
+    \textbf{Orientacyjny harmonogram} (ok.\ 40--45 min z~pauzami na 5 quizów):
+    \begin{itemize}[leftmargin=1.2em,itemsep=0.8pt,topsep=2pt]
+      \item Slajd tytułowy + Wstęp (slajdy 1--2): ok.\ 3,5 min
+      \item Podstawowe pojęcia + Quiz 1 (slajdy 3--6): ok.\ 4,5 min
+      \item Zewnętrzna miara Lebesgue'a + Quiz 2 (slajdy 7--11): ok.\ 6,5 min
+      \item Konstrukcja Carathéodory'ego + Quiz 3 (slajdy 12--16): ok.\ 6,5 min
+      \item Charakteryzacja zbiorów mierzalnych + Quiz 4 (slajdy 17--23): ok.\ 10 min
+      \item Własności miary Lebesgue'a + Quiz 5 (slajdy 24--29): ok.\ 9 min
+      \item Podsumowanie i~Bibliografia (slajdy 30--31): ok.\ 2 min
+    \end{itemize}
+  }%
+}%
+}
+
+% ======================================================================
+% SEKCJA 1: WSTĘP
+% ======================================================================
+\slidenote{2}{Slajd 1/31 --- Problem miary}{Sekcja 1: Wstęp}{%
+Zacznijmy od pytania, które u~progu XX wieku postawił sobie Henri Lebesgue i~które legło u~podstaw współczesnej teorii miary. Chcemy w~sensowny sposób przypisać podzbiorom prostej $\R$ --- a~ogólniej przestrzeni $\Rn$ --- ich „wielkość”, czyli uogólnić pojęcie długości, pola i~objętości na możliwie najszerszą klasę zbiorów. Motywacją Lebesgue'a było rozszerzenie pojęcia całki na szerszą klasę funkcji niż pozwalała na to klasyczna całka Riemanna.
+
+Jakie cztery naturalne wymagania chcielibyśmy nałożyć na taką funkcję $\mu$?
+Po pierwsze, warunek (0): chcemy, żeby była to miara w~ścisłym sensie --- zbiór pusty ma mieć miarę zero, a~miara przeliczalnej sumy zbiorów parami rozłącznych ma być równa sumie ich miar. To jest właśnie przeliczalna addytywność, czyli $\sigma$-addytywność.
+Po drugie, warunek (1): w~idealnym świecie chcielibyśmy móc zmierzyć absolutnie każdy podzbiór prostej.
+Po trzecie, warunek (2): jeśli przesuniemy zbiór o~jakiś wektor $x$, jego wielkość nie powinna się zmienić --- żądamy niezmienniczości na przesunięcia.
+I~po czwarte, warunek (3): potrzebujemy skali odniesienia, więc przyjmujemy normalizację --- odcinek $[0,1]$ ma mieć miarę jeden.
+
+\cue{Chwila pauzy, wskazanie na blok z~odpowiedzią Vitalego.}
+
+Okazuje się jednak --- i~pokazał to Giuseppe Vitali w~1905 roku --- że przy założeniu aksjomatu wyboru tych czterech postulatów nie da się pogodzić jednocześnie. Taka funkcja po prostu nie istnieje.
+
+Trzeba więc z~czegoś zrezygnować. Miara Lebesgue'a zachowuje warunki (0), (2) i~(3), czyli przeliczalną addytywność, niezmienniczość na przesunięcia oraz normalizację, a~rezygnuje z~warunku (1). Zamiast mierzyć wszystko, wyznacza naturalną granicę między zbiorami mierzalnymi a~niemierzalnymi.
+}
+
+\slidenote{3}{Slajd 2/31 --- Plan konstrukcji}{Sekcja 1: Wstęp}{%
+Jak dokładnie przebiega ta konstrukcja? Cały pomysł mieści się w~czterech krokach widocznych na schemacie u~góry slajdu.
+
+\cue{Przesuwaj wzrok/wskaźnik po kolejnych blokach schematu.}
+
+Startujemy od czegoś zupełnie elementarnego --- od zwykłej objętości prostopadłościanów, czyli kostek $V^n(P)$. Następnie, przybliżając dowolne zbiory przeliczalnymi rodzinami kostek, rozszerzamy tę objętość na wszystkie podzbiory $\Rn$. Dostajemy tzw.\ miarę zewnętrzną $\lzn$. Ona mierzy wszystko, ale płaci za to cenę --- traci przeliczalną addytywność.
+
+W~trzecim kroku wkracza warunek Carathéodory'ego, który działa jak sito: odfiltrowuje te „porządne” zbiory, na których addytywność wraca. W~ten sposób dostajemy docelową miarę Lebesgue'a $\lambda^n$ określoną na rodzinie zbiorów mierzalnych $\LRn$.
+
+Poniżej widać plan całej prezentacji --- dokładnie odpowiadający rozdziałom pracy: zaczniemy od podstawowych pojęć, potem zbudujemy miarę zewnętrzną, przejdziemy przez konstrukcję Carathéodory'ego, scharakteryzujemy zbiory mierzalne wraz ze słynnymi przykładami Cantora i~Vitalego, a~na koniec omówimy najważniejsze własności miary Lebesgue'a.
+}
+
+% ======================================================================
+% SEKCJA 2: PODSTAWOWE POJĘCIA
+% ======================================================================
+\slidenote{4}{Slajd 3/31 --- Rodziny zbiorów}{Sekcja 2: Podstawowe pojęcia}{%
+Zanim przejdziemy do konstrukcji, ustalmy krótko język, którym będziemy się posługiwać.
+
+Dziedziną miary nie może być dowolna przypadkowa rodzina zbiorów --- potrzebujemy struktury zamkniętej na podstawowe operacje mnogościowe. Taką strukturą jest $\sigma$-algebra: rodzina podzbiorów przestrzeni $X$, która zawiera całą przestrzeń, jest zamknięta na branie dopełnień oraz --- co kluczowe --- na przeliczalne sumy. Jeśli zamienimy sumy przeliczalne na skończone, dostajemy słabsze pojęcie algebry zbiorów.
+
+W~przestrzeni euklidesowej $\Rn$ mamy naturalną topologię, czyli zbiory otwarte. Najmniejszą $\sigma$-algebrę zawierającą wszystkie zbiory otwarte nazywamy $\sigma$-algebrą zbiorów borelowskich i~oznaczamy przez $\BorelRn$. Wpadają do niej wszystkie zbiory, które zwykle spotykamy w~analizie: otwarte, domknięte, zwarte, kostki, kule i~wszystko, co da się z~nich zbudować przez przeliczalne sumy, przekroje i~dopełnienia.
+
+Szczególnie ważne w~naszej prezentacji będą dwie klasy zbiorów borelowskich:
+\begin{itemize}
+  \item klasa $G_\delta$, czyli przeliczalne przekroje zbiorów otwartych,
+  \item klasa $F_\sigma$, czyli przeliczalne sumy zbiorów domkniętych.
+\end{itemize}
+
+Dla przykładu: zbiór liczb wymiernych $\Q$ jest przeliczalną sumą zbiorów jednoelementowych, a~każdy singleton jest domknięty, więc $\Q$ jest typu $F_\sigma$. Jego dopełnienie --- zbiór liczb niewymiernych --- jest przez prawa De Morgana typu $G_\delta$. Warto też pamiętać, że w~$\Rn$ każdy zbiór domknięty jest typu $G_\delta$, a~każdy otwarty typu $F_\sigma$.
+}
+
+\slidenote{5}{Slajd 4/31 --- Kostki i ich objętość}{Sekcja 2: Podstawowe pojęcia}{%
+Drugim budulcem są kostki w~$\Rn$, czyli uogólnienie przedziałów na prostej i~prostokątów na płaszczyźnie. Formalnie kostka $P$ to iloczyn kartezjański $n$ przedziałów ograniczonych o~końcach $a_j < b_j$. Te przedziały mogą być otwarte, domknięte albo jednostronnie domknięte --- nie nakładamy tu na razie żadnego ograniczenia.
+
+Objętością elementarną $V^n(P)$ nazywamy po prostu iloczyn długości wszystkich krawędzi: $\prod_{j=1}^n (b_j - a_j)$. W~jednym wymiarze jest to długość odcinka, w~dwóch --- jak widać na rysunku po prawej --- zwykłe pole prostokąta, w~trzech objętość prostopadłościanu.
+
+Zauważmy od razu pewną istotną rzecz: we wzorze na $V^n(P)$ występują wyłącznie końce przedziałów $a_j$ i~$b_j$. Z~punktu widzenia objętości elementarnej zupełnie nie ma znaczenia, czy krawędzie lub ściany należą do kostki, czy nie.
+}
+
+\slidenote{6}{Slajd 5/31 --- Quiz: podstawowe pojęcia}{Sekcja 2: Podstawowe pojęcia}{%
+\cue{Zatrzymaj się na tym slajdzie, przeczytaj pytania i~daj słuchaczom kilka--kilkanaście sekund na odpowiedź.}
+
+Pierwszy krótki quiz na rozgrzewkę --- trzy szybkie pytania tak lub nie:
+\begin{enumerate}
+  \item Czy każda $\sigma$-algebra jest algebrą zbiorów?
+  \item Czy zbiór liczb wymiernych $\Q$ jest typu $G_\delta$?
+  \item Czy kostka otwarta $(0,1)^n$ i~kostka domknięta $[0,1]^n$ mają tę samą objętość elementarną?
+\end{enumerate}
+
+Jak Państwo sądzą? \textit{[Pauza na reakcję sali.]} Sprawdźmy odpowiedzi.
+}
+
+\slidenote{7}{Slajd 6/31 --- Quiz: podstawowe pojęcia (odpowiedzi)}{Sekcja 2: Podstawowe pojęcia}{%
+\begin{enumerate}
+  \item \TAK{} --- jeśli rodzina jest zamknięta na sumy przeliczalne, to w~szczególności jest zamknięta na sumy skończone (wystarczy od pewnego miejsca wstawiać zbiór pusty). W~drugą stronę to oczywiście nie zawsze zachodzi.
+  \item \NIE{} --- przed chwilą widzieliśmy, że $\Q$ jest typu $F_\sigma$. Dlaczego nie może być jednocześnie typu $G_\delta$? Korzystamy z~\textbf{twierdzenia Baire'a (o~kategoriach)}:
+
+  \noindent\colorbox{cuebg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \small\color{navy}%
+      „W~przestrzeni metrycznej zupełnej (w~szczególności w~$\R$) przekrój przeliczalnej rodziny zbiorów otwartych i~gęstych jest zbiorem gęstym (a~więc w~szczególności niepustym).”
+      \emph{[Równoważnie: przestrzeni metrycznej zupełnej nie da się zapisać jako przeliczalnej sumy zbiorów domkniętych o~pustym wnętrzu, czyli nigdziegęstych.]}%
+    }%
+  }\par\vspace{2pt}
+  Gdyby $\Q$ było typu $G_\delta$, czyli $\Q = \bigcap_{k=1}^\infty U_k$ dla otwartych $U_k$, to każdy zbiór $U_k$ zawierałby gęsty zbiór $\Q$, więc sam byłby otwarty i~gęsty. Z~drugiej strony $\R \setminus \Q = \bigcap_{q \in \Q} (\R \setminus \{q\})$ też jest przeliczalnym przekrojem zbiorów otwartych i~gęstych. Z~twierdzenia Baire'a przekrój obu tych przeliczalnych rodzin musiałby być gęsty w~$\R$ --- tymczasem $\Q \cap (\R \setminus \Q) = \emptyset$, sprzeczność.
+  \item \TAK{} --- tak jak wspomnieliśmy, $V^n$ zależy wyłącznie od długości boków $(b_j - a_j)$, więc dołożenie lub zabranie brzegu niczego nie zmienia.
+\end{enumerate}
+}
+
+% ======================================================================
+% SEKCJA 3: ZEWNĘTRZNA MIARA LEBESGUE'A
+% ======================================================================
+\slidenote{8}{Slajd 7/31 --- Miara zewnętrzna}{Sekcja 3: Zewnętrzna miara Lebesgue'a}{%
+Przechodzimy do pierwszego poważnego kroku konstrukcji --- miary zewnętrznej. W~abstrakcyjnym ujęciu Carathéodory'ego miarą zewnętrzną na zbiorze $X$ nazywamy funkcję $\phi \colon \Pow(X) \to [0, +\infty]$, określoną na wszystkich podzbiorach $X$, która spełnia trzy aksjomaty:
+\begin{enumerate}
+  \item zbiór pusty ma miarę zero,
+  \item jest monotoniczna --- mniejszy zbiór ma nie większą miarę,
+  \item jest przeliczalnie podaddytywna --- miara przeliczalnej sumy jest co najwyżej równa sumie miar. Zwróćmy uwagę: tu jest nierówność „$\mlr$”, a~nie równość, i~zbiory $A_j$ nie muszą być rozłączne.
+\end{enumerate}
+
+Jak budujemy zewnętrzną miarę Lebesgue'a $\lzn(A)$ dla dowolnego zbioru $A \subseteq \Rn$? Przykrywamy zbiór $A$ przeliczalną rodziną kostek domkniętych $P_j$, sumujemy ich objętości elementarne, a~następnie bierzemy infimum po wszystkich możliwych takich pokryciach.
+
+Kluczowe słowo w~tej definicji jest pogrubione na samym dole slajdu: pokrycia są \textbf{przeliczalne}, a~nie skończone. W~starszej mierze Jordana wolno było używać tylko skończenie wielu kostek, co prowadziło do poważnych ograniczeń --- zaraz zobaczymy przykład, gdzie to doskonale widać. Warto też dodać jako ciekawostkę techniczną, że wartość $\lzn(A)$ nie zmieni się, jeśli zamiast kostek domkniętych użyjemy otwartych albo ograniczymy średnice kostek z~góry przez dowolną stałą $\delta > 0$.
+}
+
+\slidenote{9}{Slajd 8/31 --- Idea: przybliżanie z zewnątrz}{Sekcja 3: Zewnętrzna miara Lebesgue'a}{%
+\cue{Omów rysunek od lewej do prawej.}
+
+Na tym rysunku świetnie widać geometryczną intuicję stojącą za definicją. Po lewej stronie mamy pewien nieregularny zbiór $A$, który przykryliśmy zgrubnie zaledwie czterema dużymi kostkami $P_1, P_2, P_3$ i~$P_4$. Zauważmy, że kostki mogą na siebie nachodzić i~mocno wystawać poza zbiór $A$. Suma ich objętości jest poprawnym oszacowaniem z~góry na $\lzn(A)$, ale daje bardzo duży nadmiar.
+
+Po prawej stronie pokrywamy ten sam zbiór znacznie drobniejszą siatką małych kostek, które dużo ściślej przylegają do brzegu zbioru $A$. Nadmiar objętości gwałtownie maleje. Biorąc infimum po wszystkich przeliczalnych pokryciach, dopasowujemy pokrycie dowolnie dokładnie do kształtu zbioru --- tak właśnie otrzymujemy $\lzn(A)$.
+}
+
+\slidenote{10}{Slajd 9/31 --- Zgodność z objętością i własności $\lzn$}{Sekcja 3: Zewnętrzna miara Lebesgue'a}{%
+Pierwszy test poprawności nowej definicji brzmi: czy nasza skomplikowana definicja przez infimum nie zepsuła najprostszych zbiorów? Innymi słowy, czy dla zwykłej kostki $P$ zachodzi $\lzn(P) = V^n(P)$?
+
+Twierdzenie na górze slajdu potwierdza, że tak jest. Co ciekawe, w~dowodzie jedna nierówność jest natychmiastowa, a~druga wymaga subtelnego narzędzia topologicznego.
+Nierówność „$\lzn(P) \mlr V^n(P)$” jest prawie trywialna: domknięcie kostki $P$ pokrywa samą kostkę $P$ (a~pozostałe kostki w~ciągu możemy wziąć dowolnie małe, o~sumie objętości poniżej $\eps$).
+Natomiast w~drugą stronę --- by pokazać, że żadne przeliczalne pokrycie nie zejdzie poniżej $V^n(P)$ --- bierzemy trochę mniejszą kostkę domkniętą $P_0 \subseteq P$ o~objętości większej niż $V^n(P) - \eps$ i~korzystamy z~pokrycia kostkami otwartymi. Ponieważ $P_0$ jest zwarta, twierdzenie Heinego--Borela pozwala wybrać z~nieskończonego pokrycia podpokrycie \textbf{skończone}. A~dla skończonej liczby kostek umiemy już elementarnie porównać objętości. Z~dowolności $\eps$ dostajemy pełną równość.
+
+Poniżej zestawiono cztery podstawowe własności $\lzn$ --- spójrzmy krótko, jak się je dowodzi:
+\begin{enumerate}
+  \item \textbf{$\lzn$ jest miarą zewnętrzną:}
+    $\lzn(\emptyset)=0$, bo $\emptyset$ pokrywamy kostkami o~objętościach $\eps 2^{-j}$ (suma $\eps \to 0$).
+    \emph{Monotoniczność:} dla $A \subseteq B$ każde pokrycie $B$ pokrywa też $A$, więc infimum dla $A$ jest nie większe.
+    \emph{Podaddytywność:} przy $\sum_j \lzn(A_j) < +\infty$ każdy $A_j$ pokrywamy kostkami o~łącznej objętości $< \lzn(A_j) + \eps 2^{-j}$; wszystkie te kostki razem pokrywają $\bigcup_j A_j$ z~sumą $< \sum_j \lzn(A_j) + \eps$, skąd przy $\eps \to 0$ teza.
+  \item \textbf{Zbiory przeliczalne i~ograniczone:} punkt $\{x\}$ leży w~kostce o~boku $\delta$ i~objętości $\delta^n \to 0$, więc $\lzn(\{x\})=0$; przez podaddytywność każdy zbiór przeliczalny ma miarę zero. Zbiór ograniczony mieści się w~$[-m, m]^n$, więc ma miarę $\mlr (2m)^n < +\infty$.
+  \item \textbf{Translacje i~skalowanie:} przesunięcie $P \mapsto x_0 + P$ jest bijekcją kostek domkniętych zachowującą $V^n$, więc pokrycia $A$ i~$x_0+A$ mają te same sumy objętości, skąd $\lzn(x_0+A) = \lzn(A)$. Dla $s \neq 0$ odwzorowanie $P \mapsto sP$ jest bijekcją kostek z~$V^n(sP) = |s|^n V^n(P)$, więc infimum mnoży się przez $|s|^n$ (dla $s=0$ zbiór $0\cdot A$ jest pusty lub równy $\{0\}$, czyli miary $0$).
+  \item \textbf{Aproksymacja przez $G_\delta$:} dla $\lzn(Y)=+\infty$ bierzemy $G=\Rn$. Dla $\lzn(Y)<+\infty$ z~równoważności pokryć otwartych dla każdego $k \in \N$ pokrywamy $Y$ kostkami otwartymi o~sumie objętości $< \lzn(Y) + 1/k$ i~kładziemy $G_k$ jako ich sumę (otwartą). Wtedy $G := \bigcap_{k=1}^\infty G_k$ jest typu $G_\delta$ oraz $\lzn(Y) \mlr \lzn(G) \mlr \lzn(G_k) < \lzn(Y) + 1/k$, co przy $k \to \infty$ daje $\lzn(G) = \lzn(Y)$.
+\end{enumerate}
+}
+
+\slidenote{11}{Slajd 10/31 --- Quiz: miara zewnętrzna}{Sekcja 3: Zewnętrzna miara Lebesgue'a}{%
+\cue{Przeczytaj pytania i~zrób krótką pauzę dla słuchaczy.}
+
+Czas na drugi quiz --- dotyczący miary zewnętrznej:
+\begin{enumerate}
+  \item Czy $\lzn$ jest przeliczalnie addytywna na wszystkich podzbiorach $\Rn$?
+  \item Czy jednowymiarowa miara zewnętrzna zbioru liczb wymiernych z~odcinka $[0,1]$ wynosi zero?
+  \item Czy w~definicji $\lzn$ możemy ograniczyć się wyłącznie do pokryć skończonych i~otrzymać tę samą funkcję?
+\end{enumerate}
+
+Co odpowiadamy? \textit{[Pauza.]} Sprawdźmy.
+}
+
+\slidenote{12}{Slajd 11/31 --- Quiz: miara zewnętrzna (odpowiedzi)}{Sekcja 3: Zewnętrzna miara Lebesgue'a}{%
+\begin{enumerate}
+  \item \NIE{} --- wiemy już ze wstępu, że na wszystkich podzbiorach $\Rn$ jest to niemożliwe (przy aksjomacie wyboru). Miara zewnętrzna jest tylko przeliczalnie \textbf{pod}addytywna, a~zbiór Vitalego pokaże wprost, że równość dla zbiorów rozłącznych może się zepsuć.
+  \item \TAK{} --- ustawiamy liczby wymierne z~$[0,1]$ w~ciąg $q_1, q_2, \ldots$ i~$j$-tą liczbę przykrywamy przedziałem długości $\eps \cdot 2^{-j}$. Suma szeregu geometrycznego daje dokładnie $\eps$, a~ponieważ $\eps > 0$ jest dowolne, miara zewnętrzna wynosi zero. To jest coś bardzo zaskakującego dla intuicji --- zbiór gęsty w~całym odcinku ma długość zero!
+  \item \NIE{} --- gdybyśmy dopuścili tylko pokrycia skończone, otrzymalibyśmy tzw.\ zewnętrzną miarę Jordana. Dla $\Q \cap [0,1]$ skończona suma przedziałów domkniętych jest zbiorem domkniętym; skoro zawiera zbiór gęsty w~$[0,1]$, musi zawierać cały odcinek $[0,1]$, więc suma długości zawsze będzie co najmniej $1$. Przejście do pokryć przeliczalnych jest tu absolutnie kluczowe.
+\end{enumerate}
+}
+
+% ======================================================================
+% SEKCJA 4: KONSTRUKCJA CARATHÉODORY'EGO
+% ======================================================================
+\slidenote{13}{Slajd 12/31 --- Warunek Carathéodory'ego}{Sekcja 4: Konstrukcja Carathéodory'ego}{%
+Mamy więc miarę zewnętrzną $\lzn$, która mierzy wszystko, zgadza się z~objętością kostek i~jest niezmiennicza na przesunięcia, ale brakuje jej addytywności. Powstaje pytanie: jak wybrać z~całej potęgowej rodziny $\Pow(\Rn)$ podrodzinę zbiorów „dobrych”, na której addytywność działa?
+
+Genialny w~swojej prostocie pomysł podał Constantin Carathéodory. Zbiór $A$ nazywamy $\phi$-mierzalnym, jeżeli dla \textbf{każdego} zbioru testowego $T$ --- nawet bardzo brzydkiego i~niemierzalnego --- zachodzi równość:
+\[
+  \phi(T) = \phi(T \cap A) + \phi(T \setminus A).
+\]
+
+Zauważmy od razu, że z~podaddytywności miary zewnętrznej lewa strona jest zawsze mniejsza lub równa prawej. Dlatego w~praktyce sprawdzamy wyłącznie nierówność „$\wlr$” (i~to tylko dla zbiorów $T$ o~skończonej mierze zewnętrznej).
+
+\cue{Wskaż na rysunek po prawej (elipsa $T$ przecięta kołem $A$).}
+
+Intuicja geometryczna jest bardzo ładna: zbiór $A$ działa jak idealnie ostre ostrze. Kiedy rozcina dowolny zbiór testowy $T$ na dwie części --- to, co wpadło do $A$, i~to, co zostało poza $A$ --- sumaryczna miara zewnętrzna nie ulega żadnemu sztucznemu „rozpuchnięciu” na granicy cięcia.
+}
+
+\slidenote{14}{Slajd 13/31 --- Twierdzenie Carathéodory'ego}{Sekcja 4: Konstrukcja Carathéodory'ego}{%
+Dlaczego ten abstrakcyjny warunek działa tak niesamowicie dobrze? Odpowiada na to twierdzenie Carathéodory'ego, które działa dla \textbf{dowolnej} miary zewnętrznej $\phi$ na dowolnym zbiorze $X$.
+
+Twierdzenie mówi trzy rzeczy:
+\begin{enumerate}
+  \item Rodzina $\mathcal{M}_\phi$ zbiorów spełniających warunek Carathéodory'ego jest zawsze $\sigma$-algebrą.
+  \item Obcięcie $\phi$ do tej $\sigma$-algebry jest już pełnoprawną, przeliczalnie addytywną miarą.
+  \item Co więcej, otrzymana miara jest automatycznie \textbf{zupełna} --- czyli każdy podzbiór zbioru miary zero sam jest mierzalny.
+\end{enumerate}
+
+Jak wygląda idea dowodu?
+\begin{itemize}
+  \item Po pierwsze, warunek jest całkowicie symetryczny przy zamianie $A$ na jego dopełnienie $X \setminus A$, więc zamkniętość na dopełnienia dostajemy za darmo.
+  \item Po drugie, dla dwóch zbiorów mierzalnych $A$ i~$B$ stosujemy warunek dla $A$ do $T$, a~potem warunek dla $B$ do części $T \setminus A$. Zbiór $T$ rozpada się na trzy kawałki, a~podaddytywność natychmiast daje mierzalność sumy $A \cup B$. To daje algebrę.
+  \item Po trzecie, dla przeliczalnej rodziny parami rozłącznych zbiorów $A_j$ przez indukcję dostajemy skończone rozbicie do $k$, a~potem przechodzimy z~$k \to \infty$. To jednocześnie dowodzi, że suma należy do $\mathcal{M}_\phi$ (a~każdą sumę w~algebrze można rozłączyć), oraz --- po podstawieniu za $T$ samej sumy $\bigcup_j A_j$ --- daje dokładnie przeliczalną addytywność!
+\end{itemize}
+}
+
+\slidenote{15}{Slajd 14/31 --- Zbiory borelowskie są mierzalne}{Sekcja 4: Konstrukcja Carathéodory'ego}{%
+Tu trzeba jednak zachować ostrożność. Twierdzenie Carathéodory'ego mówi, że $\mathcal{M}_\phi$ jest $\sigma$-algebrą, ale samo w~sobie nie gwarantuje, że ta $\sigma$-algebra jest bogata! W~patologicznym przypadku mogłyby w~niej być tylko zbiór pusty i~cała przestrzeń. Musimy się więc upewnić, że dla zewnętrznej miary Lebesgue'a wpadają tam wszystkie kostki, kule, zbiory otwarte i~domknięte --- słowem, cała $\sigma$-algebra borelowska $\BorelRn$.
+
+Kluczem jest pojęcie \textbf{metrycznej miary zewnętrznej}: takiej, która jest addytywna na zbiorach oddalonych od siebie na dodatnią odległość, czyli $\dist(A, B) > 0$.
+
+Twierdzenie na slajdzie rozbija problem na dwa etapy:
+\begin{enumerate}
+  \item Dla każdej metrycznej miary zewnętrznej wszystkie zbiory borelowskie są mierzalne (dowód polega na przybliżaniu zbioru otwartego $G$ od wewnątrz zbiorami punktów oddalonych od dopełnienia $G^c$ o~więcej niż $1/k$ i~podziale brzegu na „warstwy”).
+  \item Zewnętrzna miara Lebesgue'a $\lzn$ \textbf{jest} metryczna.
+\end{enumerate}
+
+Dowód tego drugiego faktu jest bardzo elegancki i~mieści się w~dwóch zdaniach: jeśli $A$ i~$B$ leżą w~odległości $\rho > 0$, to pokrywamy $A \cup B$ kostkami o~średnicy mniejszej niż $\rho/3$ (co, jak pamiętamy, nie zmienia wartości infimum). Wówczas żadna kostka nie jest dość duża, by dotknąć jednocześnie $A$ i~$B$! Pokrycie samo rozpada się więc na dwa rozłączne pokrycia: jedno dla $A$, drugie dla $B$, co daje $\lzn(A) + \lzn(B) \mlr \lzn(A \cup B) + \eps$.
+
+W~ten sposób domykamy konstrukcję z~naszego schematu! Definiujemy: $\LRn := \mathcal{M}_{\lzn}$, a~miarę Lebesgue'a $\lambda^n$ jako obcięcie $\lzn$ do $\LRn$. Wiemy już na pewno, że $\BorelRn \subseteq \LRn$.
+}
+
+\slidenote{16}{Slajd 15/31 --- Quiz: konstrukcja Carathéodory'ego}{Sekcja 4: Konstrukcja Carathéodory'ego}{%
+\cue{Przeczytaj pytania i~daj chwilę na zastanowienie.}
+
+Trzeci quiz --- sprawdzamy intuicję z~konstrukcji Carathéodory'ego:
+\begin{enumerate}
+  \item Czy zbiór $Z$ o~mierze zewnętrznej $\lzn(Z) = 0$ jest mierzalny w~sensie Lebesgue'a?
+  \item Czy do sprawdzenia warunku Carathéodory'ego wystarczy pokazać jedną nierówność: $\phi(T) \wlr \phi(T \cap A) + \phi(T \setminus A)$?
+  \item Czy każdy zbiór domknięty w~$\Rn$ jest mierzalny w~sensie Lebesgue'a?
+\end{enumerate}
+
+Jakie są Państwa typy? \textit{[Pauza.]} Zobaczmy odpowiedzi.
+}
+
+\slidenote{17}{Slajd 16/31 --- Quiz: konstrukcja Carathéodory'ego (odpowiedzi)}{Sekcja 4: Konstrukcja Carathéodory'ego}{%
+Tym razem wszystkie trzy odpowiedzi to \TAK{}!
+\begin{enumerate}
+  \item \TAK{} --- jeśli $\lzn(Z) = 0$, to przez monotoniczność $\lzn(T \cap Z)$ też wynosi zero, a~$\lzn(T \setminus Z) \mlr \lzn(T)$, więc warunek Carathéodory'ego zachodzi w~jednej linijce. Stąd właśnie bierze się zupełność miary.
+  \item \TAK{} --- przeciwna nierówność zawsze wynika z~podaddytywności miary zewnętrznej.
+  \item \TAK{} --- zbiór domknięty jest dopełnieniem zbioru otwartego, czyli należy do $\sigma$-algebry borelowskiej, a~przed chwilą pokazaliśmy, że każdy zbiór borelowski jest mierzalny w~sensie Lebesgue'a.
+\end{enumerate}
+}
+
+% ======================================================================
+% SEKCJA 5: CHARAKTERYZACJA ZBIORÓW MIERZALNYCH
+% ======================================================================
+\slidenote{18}{Slajd 17/31 --- Podstawowe własności $\LRn$}{Sekcja 5: Charakteryzacja zbiorów mierzalnych}{%
+Mamy już skonstruowaną miarę Lebesgue'a. Zanim przyjrzymy się jej bliżej, podsumujmy to, co wiemy o~samej rodzinie zbiorów mierzalnych $\LRn$: jest to $\sigma$-algebra, miara na niej jest zupełna, a~każdy zbiór co najwyżej przeliczalny (na przykład $\Q^n$) jest mierzalny i~ma miarę zero.
+
+Kluczowy obraz całego rozdziału to ten łańcuch dwóch ostrych inkluzji w~ramce poniżej:
+\[
+  \BorelRn \subsetneq \LRn \subsetneq \Pow(\Rn).
+\]
+
+To znaczy, że zbiorów mierzalnych w~sensie Lebesgue'a jest \textbf{istotnie więcej} niż zbiorów borelowskich --- i~zaraz zobaczymy to dzięki zbiorowi Cantora --- ale z~drugiej strony jest ich \textbf{istotnie mniej} niż wszystkich podzbiorów $\Rn$, co pokaże konstrukcja zbioru Vitalego.
+}
+
+\slidenote{19}{Slajd 18/31 --- Topologiczna charakteryzacja mierzalności}{Sekcja 5: Charakteryzacja zbiorów mierzalnych}{%
+Warunek Carathéodory'ego był wspaniały do dowodzenia ogólnych twierdzeń, ale jest dość niewygodny w~praktyce --- kazałby nam testować zbiór $A$ na absolutnie wszystkich podzbiorach $T$ przestrzeni $\Rn$. Okazuje się jednak, że mierzalność w~sensie Lebesgue'a ma niezwykle przejrzystą charakteryzację topologiczną.
+
+Dla dowolnego zbioru $A \subseteq \Rn$ pięć warunków na slajdzie jest parami równoważnych:
+\begin{itemize}
+  \item (1) $A$ jest mierzalny w~sensie Lebesgue'a,
+  \item (2) $A$ można przybliżyć z~zewnątrz zbiorem otwartym $G$ tak, by „naddatek” $G \setminus A$ miał miarę mniejszą od $\eps$,
+  \item (3) $A$ jest zbiorem typu $G_\delta$ po usunięciu pewnego zbioru $C$ miary zero,
+  \item (4) symetrycznie, $A$ można przybliżyć od wewnątrz zbiorem domkniętym $F$ tak, by brakująca część $A \setminus F$ miała miarę mniejszą od $\eps$ (to wynika z~(2) przez przejście do dopełnienia!),
+  \item (5) $A$ jest sumą zbioru typu $F_\sigma$ i~zbioru $C$ miary zero.
+\end{itemize}
+
+\cue{Wskaż na rysunek „kanapki” $F \subseteq A \subseteq G$ po prawej.}
+
+Patrząc na rysunek po prawej: zbiór mierzalny $A$ możemy zamknąć w~dowolnie ciasnej „kanapce” między zbiorem domkniętym $F$ w~środku a~zbiorem otwartym $G$ na zewnątrz, tak że miara pierścienia $G \setminus F$ jest mniejsza od $2\eps$. Jednym zdaniem: zbiór mierzalny to nic innego jak zbiór borelowski „z~dokładnością do zbioru miary zero”.
+}
+
+\slidenote{20}{Slajd 19/31 --- Regularność i uzupełnienie}{Sekcja 5: Charakteryzacja zbiorów mierzalnych}{%
+Z~tej topologicznej charakteryzacji płyną od razu dwa ważne wnioski.
+
+Po pierwsze, \textbf{regularność miary Lebesgue'a}: miarę dowolnego zbioru mierzalnego $A$ można odczytać zarówno jako infimum miar zbiorów otwartych go zawierających (to regularność zewnętrzna), jak i~jako supremum miar zbiorów \textbf{zwartych} zawartych w~$A$ (regularność wewnętrzna). Skąd biorą się zbiory zwarte, skoro na poprzednim slajdzie mieliśmy tylko domknięte $F$? Zbiór domknięty $F$ może być nieograniczony, ale wystarczy przeciąć go z~coraz większymi kulami domkniętymi $\overline{B}(0, m)$ --- dostajemy wstępujący ciąg zbiorów zwartych, których miary dążą do $\lambda^n(F)$ z~ciągłości miary z~dołu.
+
+Po drugie, wiemy teraz dokładnie, czym jest $\LRn$ względem $\BorelRn$: jest jego \textbf{uzupełnieniem}. Każdy zbiór mierzalny $A$ to suma zbioru borelowskiego $B$ i~pewnego zbioru $Z$ zawartego w~borelowskim zbiorze $N$ miary zero. Na mocy warunku (5) mamy $A = B \cup C$ z~$B$ typu $F_\sigma$ i~miarą $C$ równą zero, a~pamiętamy z~rozdziału 3, że zbiór $C$ mieści się w~zbiorze $N$ typu $G_\delta$ (czyli borelowskim) o~tej samej mierze zero.
+}
+
+\slidenote{21}{Slajd 20/31 --- Zbiór Cantora}{Sekcja 5: Charakteryzacja zbiorów mierzalnych}{%
+Skoro $\LRn$ powstaje z~$\BorelRn$ wyłącznie przez dorzucenie podzbiorów zbiorów miary zero, ktoś mógłby pomyśleć, że różnica między nimi jest niewielka. Nic bardziej mylnego --- pod względem mocy jest ona gigantyczna!
+
+Spójrzmy na klasyczny trójkowy zbiór Cantora $C$ na odcinku $[0,1]$.
+
+\cue{Wskaż na rysunek kolejnych etapów $C_0, C_1, C_2, C_3$.}
+
+Zaczynamy od odcinka $[0,1]$ długości $1$, wycinamy otwartą środkową trzecią część, zostaje $C_1$ o~mierze $2/3$. Z~każdego z~dwóch kawałków znowu wycinamy środek --- zostaje $C_2$ o~mierze $(2/3)^2$, po $k$ krokach $(2/3)^k$. Przekrój wszystkich $C_k$ to zbiór Cantora $C$.
+
+Jest on domknięty (a~więc borelowski) i~jego miara to granica $(2/3)^k$, czyli \textbf{zero}. A~jednocześnie okazuje się, że $C$ jest nieprzeliczalny --- ma moc continuum $\mathfrak{c}$ (tworzą go liczby, które mają zapis trójkowy złożony wyłącznie z~cyfr $0$ i~$2$, a~takich ciągów jest dokładnie $2^{\aleph_0} = \mathfrak{c}$).
+
+Teraz dzieje się magia zupełności: ponieważ $\lambda^1(C) = 0$, \textbf{każdy} podzbiór zbioru Cantora jest mierzalny w~sensie Lebesgue'a! W~wyższych wymiarach $n \wlr 2$ to samo robimy ze zbiorem $C \times [0,1]^{n-1}$, który też ma miarę zero i~moc continuum. Takich podzbiorów jest aż $2^{\mathfrak{c}}$. Tymczasem z~teorii mnogości wiadomo, że wszystkich zbiorów borelowskich jest tylko $\mathfrak{c}$. Ponieważ $\mathfrak{c} < 2^{\mathfrak{c}}$, istnieją (i~to w~ogromnej liczbie!) zbiory mierzalne, które nie są borelowskie.
+}
+
+\slidenote{22}{Slajd 21/31 --- Zbiór Vitalego}{Sekcja 5: Charakteryzacja zbiorów mierzalnych}{%
+A~teraz pora spłacić dług ze slajdu pierwszego i~pokazać, dlaczego nie wszystkie podzbiory są mierzalne --- czyli skonstruować słynny zbiór Vitalego. Omówię konstrukcję na prostej, dla $n=1$; w~$\Rn$ robi się ją dokładnie tak samo, zastępując $\Q$ przez $\Q^n$ i~odcinek $[0,1]$ przez kostkę $[0,1]^n$.
+
+Na prostej wprowadzamy relację równoważności: dwie liczby $x$ i~$y$ są w~relacji, jeśli ich różnica jest wymierna ($x - y \in \Q$). Relacja ta rozbija odcinek $[0,1]$ na rozłączne klasy abstrakcji. Teraz korzystamy z~\textbf{aksjomatu wyboru}: z~każdej klasy wybieramy dokładnie jednego reprezentanta i~wrzucamy go do zbioru $V \subseteq [0,1]$. To jest zbiór Vitalego.
+
+Następnie ustawiamy w~ciąg $r_1, r_2, \ldots$ wszystkie liczby wymierne z~przedziału $[-1, 1]$ i~przesuwamy zbiór $V$ o~te liczby, tworząc kopie $V_k = V + r_k$. Zauważmy dwie kluczowe własności rodziny $\{V_k\}$:
+
+Po pierwsze, zbiory $V_k$ są \textbf{parami rozłączne}. Dlaczego? Gdyby jakiś punkt należał do $V_j$ i~$V_k$ jednocześnie, to mielibyśmy $v_1 + r_j = v_2 + r_k$, czyli $v_1 - v_2 = r_k - r_j \in \Q$. Wtedy $v_1$ i~$v_2$ leżałyby w~tej samej klasie abstrakcji, ale z~$V$ wybraliśmy tylko jednego reprezentanta na klasę! Zatem $v_1 = v_2$, a~stąd $r_j = r_k$.
+
+Po drugie, zachodzi podwójne zawieranie: $[0,1] \subseteq \bigcup_k V_k \subseteq [-1, 2]$. Prawa inkluzja jest oczywista: skoro $V \subseteq [0,1]$, a~przesuwamy go co najwyżej o~$1$ w~lewo lub w~prawo, to nigdy nie wyjdziemy poza $[-1, 2]$. Lewa inkluzja: każdy $x \in [0,1]$ ma swojego reprezentanta $v \in V$, ich różnica $x - v$ jest liczbą wymierną między $-1$ a~$1$, czyli równą pewnemu $r_k$ --- zatem $x = v + r_k \in V_k$.
+
+I~teraz finał przez sprzeczność: przypuśćmy, że $V$ jest mierzalny. Ponieważ miara Lebesgue'a jest niezmiennicza na przesunięcia, każda kopia $V_k$ ma tę samą miarę $\lambda^1(V)$. Z~monotoniczności i~przeliczalnej addytywności dostajemy: $1 \mlr \sum_{k=1}^\infty \lambda^1(V) \mlr 3$.
+Ale nieskończona suma tej samej nieujemnej liczby ma tylko dwie możliwości! Jeśli $\lambda^1(V) = 0$, to suma wynosi $0$ --- nie może być $\wlr 1$. Jeśli $\lambda^1(V) > 0$, to suma wynosi $+\infty$ --- nie może być $\mlr 3$. W~obu przypadkach dostajemy sprzeczność. Zbiór $V$ musi być niemierzalny.
+}
+
+\slidenote{23}{Slajd 22/31 --- Quiz: charakteryzacja zbiorów mierzalnych}{Sekcja 5: Charakteryzacja zbiorów mierzalnych}{%
+\cue{Przeczytaj pytania i~zrób pauzę na odpowiedź.}
+
+Czwarty quiz --- sprawdzamy to, co właśnie omówiliśmy:
+\begin{enumerate}
+  \item Czy każdy zbiór mierzalny w~sensie Lebesgue'a jest borelowski?
+  \item Czy zbiór Cantora ma miarę zero, mimo że jest nieprzeliczalny?
+  \item Czy zbiór niemierzalny da się skonstruować bez aksjomatu wyboru, czyli w~samej teorii zbiorów ZF?
+\end{enumerate}
+
+Jak Państwo myślą? \textit{[Pauza.]} Przejdźmy do odpowiedzi.
+}
+
+\slidenote{24}{Slajd 23/31 --- Quiz: charakteryzacja zbiorów mierzalnych (odpowiedzi)}{Sekcja 5: Charakteryzacja zbiorów mierzalnych}{%
+\begin{enumerate}
+  \item \NIE{} --- widzieliśmy przed chwilą, że zbiorów mierzalnych jest $2^{\mathfrak{c}}$, podczas gdy borelowskich tylko $\mathfrak{c}$.
+  \item \TAK{} --- to jeden z~najbardziej pouczających przykładów w~analizie: miara zero nie oznacza wcale, że zbiór jest „mały” w~sensie mocy; może mieć moc continuum.
+  \item \NIE{} --- aksjomat wyboru w~konstrukcji Vitalego nie był tylko wygodnym ułatwieniem. W~1970 roku Robert Solovay wykazał, że istnienia zbioru niemierzalnego nie da się udowodnić z~samych aksjomatów ZF (istnieje model ZF, w~którym każdy podzbiór $\R$ jest mierzalny w~sensie Lebesgue'a).
+\end{enumerate}
+}
+
+% ======================================================================
+% SEKCJA 6: WŁASNOŚCI MIARY LEBESGUE'A
+% ======================================================================
+\slidenote{25}{Slajd 24/31 --- Jednoznaczność miary Lebesgue'a}{Sekcja 6: Własności miary Lebesgue'a}{%
+Wiemy już wszystko o~dziedzinie $\LRn$. W~ostatnim rozdziale przyjrzymy się samej mierze $\lambda^n$ i~zapytamy: na ile jest ona wyjątkowa? Czy inna konstrukcja mogłaby dać inną miarę o~tych samych naturalnych cechach?
+
+Odpowiedź brzmi: nie --- miara Lebesgue'a jest jedyna! Mamy tu dwa twierdzenia o~jednoznaczności.
+
+Pierwsze mówi, że jeśli jakaś miara $\mu$ na $\LRn$ zgadza się z~objętością elementarną $V^n$ na wszystkich kostkach domkniętych, to musi być identyczna z~$\lambda^n$ na wszystkich zbiorach mierzalnych. W~dowodzie od razu dostajemy $\mu(A) \mlr \lambda^n(A)$ przez pokrycia kostkami; dla zbioru ograniczonego zamykamy go w~dużej kostce $P$, stosujemy tę samą nierówność do dopełnienia $P \setminus A$ i~odejmujemy obustronnie objętość $P$, dostając równość. Zbiory nieograniczone tniemy potem na rozłączne warstwy.
+
+Drugie twierdzenie jest jeszcze bardziej uderzające: na zbiorach borelowskich nie trzeba w~ogóle zakładać wzoru na objętość kostek! Wystarczą dwa postulaty ze wstępu: niezmienniczość na przesunięcia oraz normalizacja na kostce półotwartej $\mu([0,1)^n) = 1$.
+
+Jak to działa? Dzielimy kostkę $[0,1)^n$ na $k^n$ rozłącznych, przystających kopii kostki $[0, 1/k)^n$ --- tu świetnie widać, po co kostka jest półotwarta: dzięki temu kopie nie nakładają się na ścianach! Z~niezmienniczości i~addytywności każda mała kostka musi mieć miarę $k^{-n}$. Składając takie małe kostki, dostajemy zgodność $\mu = \lambda^n$ na wszystkich kostkach o~końcach wymiernych. Ponieważ przekrój dwóch takich kostek jest znów taką kostką (tworzą one tzw.\ $\pi$-układ) i~generują one całą $\sigma$-algebrę borelowską, twierdzenie o~jednoznaczności na $\pi$-układach (wynikające z~lematu Dynkina) gwarantuje równość $\mu = \lambda^n$ na całym $\BorelRn$.
+}
+
+\slidenote{26}{Slajd 25/31 --- Własności geometryczne}{Sekcja 6: Własności miary Lebesgue'a}{%
+Przejdźmy do geometrii. Wiemy już z~definicji miary zewnętrznej, że translacje zachowują miarę, a~skalowanie mnoży ją przez $|s|^n$ --- i~łatwo sprawdzić, że obie te operacje zachowują warunek Carathéodory'ego, czyli zachowują mierzalność.
+
+Znacznie ogólniejsze twierdzenie dotyczy dowolnego przekształcenia liniowego $T \colon \Rn \to \Rn$: obraz zbioru mierzalnego $A$ nadal jest mierzalny, a~jego miara zmienia się dokładnie o~czynnik równy wartości bezwzględnej z~wyznacznika macierzy $T$:
+\[
+  \lambda^n(T(A)) = |\det T| \cdot \lambda^n(A).
+\]
+
+Natychmiastowym i~niezwykle ważnym wnioskiem jest niezmienniczość miary Lebesgue'a względem wszystkich \textbf{izometrii} przestrzeni euklidesowej. Każda izometria ma postać $\Phi(x) = Ox + x_0$, gdzie $O$ jest macierzą ortogonalną, a~zatem $\det O = \pm 1$. W~szczególności obroty oraz symetrie zwierciadlane nie zmieniają miary!
+
+\cue{Wskaż na cztery panele ilustracji po prawej stronie slajdu.}
+
+Na czterech panelach po prawej mamy wizualizację tych własności w~$\R^2$:
+\begin{enumerate}
+  \item Translacja przesuwa zbiór bez zmiany pola.
+  \item Skalowanie o~czynnik $s=2$ w~dwóch wymiarach zwiększa pole czterokrotnie (bo $2^2 = 4$).
+  \item Obrót o~$45^\circ$ --- izometria z~$|\det O| = 1$ --- zachowuje pole elipsy.
+  \item Ścinanie (z~$\det T = 1$) przekształca prostokąt w~równoległobok o~tej samej podstawie $a$ i~tej samej wysokości $h$, więc pole również się nie zmienia.
+\end{enumerate}
+}
+
+\slidenote{27}{Slajd 26/31 --- Skąd $|\det T|$? (dla $n = 2$)}{Sekcja 6: Własności miary Lebesgue'a}{%
+Na kolejnym slajdzie widzimy prostą intuicję geometryczną na płaszczyźnie, dlaczego we wzorze pojawia się właśnie $|\det T|$.
+
+\cue{Omów kolejno trzy schematy u~góry slajdu.}
+
+Z~algebry liniowej wiemy, że każdą odwracalną macierz $2 \times 2$ można zapisać jako złożenie trzech elementarnych typów przekształceń (analogicznie do operacji elementarnych na wierszach lub rozkładu SVD/QR):
+\begin{itemize}
+  \item \textbf{skalowania osi} $(x,y) \mapsto (ax, by)$, które zamienia kwadrat jednostkowy w~prostokąt o~polu $|ab| = |\det|$,
+  \item \textbf{obrotu} (ewentualnie z~symetrią), który przenosi figurę sztywno --- pole bez zmian i~$|\det| = 1$,
+  \item \textbf{ścinania} $(x,y) \mapsto (x + cy, y)$, które z~kwadratu robi równoległobok o~tej samej podstawie i~wysokości --- pole bez zmian i~$\det = 1$.
+\end{itemize}
+
+Ponieważ wyznacznik złożenia przekształceń jest iloczynem ich wyznaczników, a~pola przy składaniu tych przekształceń mnożą się dokładnie w~ten sam sposób, dla każdego prostokąta dostajemy czynnik $|\det T|$. A~skoro każdy zbiór mierzalny przybliżamy prostokątami, wzór przenosi się na dowolny zbiór $A$.
+Na koniec przypadek osobliwy: gdy $\det T = 0$, przekształcenie spłaszcza płaszczyznę do prostej albo pojedynczego punktu --- a~prosta w~$\R^2$ ma miarę dwuwymiarową zero, więc wzór nadal się zgadza.
+}
+
+\slidenote{28}{Slajd 27/31 --- Bezatomowość i własność Darboux}{Sekcja 6: Własności miary Lebesgue'a}{%
+Ostatnia rodzina własności dotyczy wewnętrznej struktury miary. W~teorii miary „atomem” nazywamy zbiór o~mierze dodatniej, którego nie da się podzielić na mniejsze mierzalne kawałki o~mierze dodatniej (przykładem miary z~atomem jest miara Diraca skupiona w~jednym punkcie --- tam singleton ma miarę $1$ i~nie ma żadnego właściwego niepustego podzbioru).
+
+Miara Lebesgue'a jest \textbf{bezatomowa}: każdy zbiór mierzalny $A$ o~mierze dodatniej można podzielić na mniejsze kawałki. Dowód jest niezwykle intuicyjny --- spójrzmy na rysunek po prawej.
+
+\cue{Wskaż rysunek ze zbiorem $A$ przeciętym czerwoną linią $x_1 = t$.}
+
+Najpierw, jeśli $A$ jest nieograniczony, przecinamy go z~dostatecznie dużą kostką $[-m, m]^n$, żeby dostać kawałek $A_m$ o~skończonej mierze dodatniej. Następnie przesuwamy z~lewa na prawo pionową hiperpłaszczyznę $x_1 = t$ i~mierzymy to, co znalazło się po jej lewej stronie: $f(t) = \lambda^n(A_m \cap \{x_1 \mlr t\})$.
+Funkcja $f$ startuje od $0$ dla $t < -m$, dochodzi do $\lambda^n(A_m)$ dla $t \wlr m$ i~--- co najważniejsze --- jest \textbf{ciągła} (przyrost na odcinku $[t_1, t_2]$ nie przekracza objętości paska $[t_1, t_2] \times [-m, m]^{n-1}$, więc funkcja jest wręcz lipschitzowska!). Z~klasycznej własności Darboux dla funkcji ciągłych $f$ przyjmuje w~pewnym $t_0$ wartość równą połowie miary --- a~ogólniej, dowolną wartość pośrednią $c$ między $0$ a~$\lambda^n(A)$. To właśnie własność Darboux miary Lebesgue'a.
+
+Na samym dole slajdu jeszcze jedna perełka polskiej szkoły matematycznej --- \textbf{twierdzenie Hugona Steinhausa} z~1920 roku: jeżeli zbiór mierzalny $A$ ma miarę dodatnią, to jego zbiór różnic $A - A$ musi zawierać całą otwartą kulę wokół zera. Daje to błyskawiczny, alternatywny dowód niemierzalności zbioru Vitalego: gdyby $V$ był mierzalny, musiałby mieć miarę dodatnią (bo jego przeliczalne kopie pokrywają $[0,1]$), więc z~twierdzenia Steinhausa $V - V$ zawierałoby otwarty przedział wokół zera, a~w~tym przedziale są niezerowe liczby wymierne. Tymczasem z~definicji zbioru Vitalego żadne dwa różne jego elementy nie różnią się o~liczbę wymierną, czyli $(V - V) \cap \Q = \{0\}$ --- sprzeczność!
+}
+
+\slidenote{29}{Slajd 28/31 --- Quiz: własności miary Lebesgue'a}{Sekcja 6: Własności miary Lebesgue'a}{%
+\cue{Przeczytaj pytania, daj chwilę sali.}
+
+Ostatni quiz --- sprawdzamy własności miary Lebesgue'a:
+\begin{enumerate}
+  \item Czy miara Lebesgue'a na płaszczyźnie jest niezmiennicza na obroty?
+  \item Czy $\lambda^n$ ma atomy, czyli zbiory miary dodatniej bez podzbiorów o~mniejszej dodatniej mierze?
+  \item Czy dla przekształcenia liniowego $T$ o~wyznaczniku $\det T = -2$ zachodzi wzór $\lambda^n(T(A)) = -2\,\lambda^n(A)$?
+\end{enumerate}
+
+Słucham Państwa propozycji! \textit{[Pauza.]} Sprawdźmy odpowiedzi.
+}
+
+\slidenote{30}{Slajd 29/31 --- Quiz: własności miary Lebesgue'a (odpowiedzi)}{Sekcja 6: Własności miary Lebesgue'a}{%
+\begin{enumerate}
+  \item \TAK{} --- obrót jest izometrią zadaną przez macierz ortogonalną $O$, a~dla takiej macierzy $|\det O| = 1$.
+  \item \NIE{} --- właśnie pokazaliśmy, że $\lambda^n$ jest bezatomowa: każdy zbiór o~mierze dodatniej można przyciąć do ograniczonego i~rozciąć hiperpłaszczyzną dokładnie na pół (lub w~dowolnej proporcji).
+  \item \NIE{} --- małe pytanie-pułapka! We wzorze stoi wartość bezwzględna $|\det T|$, więc poprawny wynik to $+2\,\lambda^n(A)$. Znak minus w~wyznaczniku oznacza tylko zmianę orientacji przestrzeni (na przykład odbicie lustrzane), natomiast miara z~definicji przyjmuje wyłącznie wartości nieujemne.
+\end{enumerate}
+}
+
+% ======================================================================
+% SEKCJA 7: PODSUMOWANIE I BIBLIOGRAFIA
+% ======================================================================
+\slidenote{31}{Slajd 30/31 --- Podsumowanie}{Sekcja 7: Podsumowanie}{%
+Podsumujmy krótko całą drogę, którą dziś przeszliśmy:
+\begin{itemize}
+  \item Zaczęliśmy od elementarnej objętości kostek $V^n$, przeszliśmy przez miarę zewnętrzną $\lzn$ i~warunek Carathéodory'ego, otrzymując zupełną przestrzeń z~miarą $(\Rn, \LRn, \lambda^n)$.
+  \item Kluczową zmianą w~stosunku do miary Jordana było dopuszczenie pokryć przeliczalnych --- dzięki temu zbiory przeliczalne mają miarę zero.
+  \item Przekonaliśmy się, że mierzalność ma prostą naturę topologiczną: każdy zbiór mierzalny to zbiór typu $G_\delta$ lub $F_\sigma$ z~dokładnością do zbioru miary zero, a~$\LRn$ jest uzupełnieniem $\BorelRn$.
+  \item Zobaczyliśmy granice teorii: przy aksjomacie wyboru zbiór Vitalego wyklucza zmierzenie wszystkich podzbiorów $\Rn$.
+  \item Poznaliśmy główne własności miary Lebesgue'a: jednoznaczność, niezmienniczość na izometrie, wzór z~$|\det T|$ i~bezatomowość.
+\end{itemize}
+
+Na koniec warto podkreślić, dlaczego ta konstrukcja jest tak fundamentalna dla całej matematyki. Po pierwsze, stanowi podstawę \textbf{całki Lebesgue'a} --- pozwala całkować znacznie szersze klasy funkcji (na przykład funkcję Dirichleta, czyli funkcję charakterystyczną liczb wymiernych, niecałkowalną w~sensie Riemanna, której całka Lebesgue'a wynosi po prostu zero) i~daje mocne twierdzenia o~przechodzeniu do granicy pod znakiem całki. Po drugie, w~1933 roku Andriej Kołmogorow oparł na teorii miary całą współczesną aksjomatykę \textbf{rachunku prawdopodobieństwa} --- miara Lebesgue'a na $[0,1]$ jest modelowym rozkładem jednostajnym.
+}
+
+\slidenote{32}{Slajd 31/31 --- Bibliografia}{Sekcja 7: Podsumowanie}{%
+Na ostatnim slajdzie zamieściłem główne pozycje literaturowe, z~których korzystałem --- zarówno klasyczne polskie podręczniki Hartmana i~Mikusińskiego oraz Muszyńskiego, jak i~współczesne wykłady profesorów Czyża oraz Plebanka.
+
+Dziękuję bardzo za uwagę i~za aktywny udział w~quizach. Chętnie odpowiem na pytania.
+}
+
+% ======================================================================
+% DODATEK: Q&A (PDF str. 33)
+% ======================================================================
+\clearpage
+\noindent
+{\large\textbf{\color{navy}Dodatek: Potencjalne pytania po wystąpieniu (ściągawka do Q\&A)}}%
+\par\vspace{3pt}%
+{\color{navy}\hrule height 0.8pt}%
+\vspace{6pt}
+
+{%
+  \fontsize{10.5pt}{13.2pt}\selectfont
+  \setlength{\parskip}{6pt}%
+  \setlength{\parindent}{0pt}%
+  \begin{multicols}{2}
+  \raggedcolumns
+
+  \textbf{\color{navy}1. Dlaczego w~definicji $\lzn$ można używać kostek otwartych zamiast domkniętych (albo kostek o~średnicy $< \delta$)?}\par\vspace{-3pt}
+  Każda kostka otwarta $Q$ ma tę samą objętość co jej domknięcie $\overline{Q}$. W~drugą stronę: każdą kostkę domkniętą $P_j$ można minimalnie powiększyć do kostki otwartej $Q_j$ tak, aby $V^n(Q_j) < V^n(P_j) + \eps \cdot 2^{-j}$, co zmienia sumę objętości co najwyżej o~dowolnie małe $\eps$. Natomiast ograniczenie średnicy $< \delta$ uzyskuje się, dzieląc każdą krawędź kostki $P_j$ na dostatecznie wiele ($m_j$) równych części --- dostajemy $m_j^n$ mniejszych kostek o~tej samej łącznej objętości i~średnicy $< \delta$.
+
+  \textbf{\color{navy}2. Dlaczego w~drugim twierdzeniu o~jednoznaczności (przez translacje) bierzemy kostkę półotwartą $[0,1)^n$, a~nie domkniętą $[0,1]^n$?}\par\vspace{-3pt}
+  Żeby podział na $k^n$ przesuniętych kopii $[0, 1/k)^n$ był ściśle \textbf{rozłączny} (gdyby kostki były domknięte, nakładałyby się na ścianach, a~na początku dowodu jeszcze nie wiemy, że ściana ma miarę $\mu$ równą zero!).
+
+  \textbf{\color{navy}3. Skąd właściwie wiadomo, że wszystkich zbiorów borelowskich jest tylko $\mathfrak{c}$ (continuum)?}\par\vspace{-3pt}
+  Rodzinę zbiorów otwartych w~$\Rn$ generuje przeliczalna baza (np.\ kule o~środkach wymiernych i~wymiernych promieniach), więc zbiorów otwartych jest dokładnie $\mathfrak{c}$. $\sigma$-algebrę $\BorelRn$ buduje się przez indukcję pozaskończoną długości $\omega_1$ (pierwszej nieprzeliczalnej liczby porządkowej), biorąc na każdym kroku dopełnienia i~przeliczalne sumy --- a~ponieważ $\mathfrak{c}^{\aleph_0} = \mathfrak{c}$ oraz $|\omega_1| \mlr \mathfrak{c}$, moc na żadnym etapie nie przekracza $\mathfrak{c}$.
+
+  \columnbreak
+
+  \textbf{\color{navy}4. Czy zbiór mierzalny nieborelowski można wskazać bez odwoływania się do porównywania mocy ($2^{\mathfrak{c}} > \mathfrak{c}$)?}\par\vspace{-3pt}
+  Tak. W~teorii opisowej zbiorów istnieją przykłady efektywne (tzw.\ zbiory analityczne nieborelowskie --- rzut pewnego zbioru borelowskiego w~$\R^2$ na oś $\R$, odkryty przez Suslina). Przy użyciu aksjomatu wyboru najprostsza konstrukcja wykorzystuje funkcję Cantora $f$ (diabelskie schody): homeomorfizm $h(x) = x + f(x)$ przeprowadza $[0,1]$ na $[0,2]$, a~obraz zbioru Cantora $h(C)$ ma miarę $1 > 0$, więc zawiera podzbiór niemierzalny $W$ (typu Vitalego). Wtedy $h^{-1}(W)$ jest podzbiorem zbioru Cantora (czyli jest mierzalny i~ma miarę zero), ale nie może być borelowski --- bo homeomorfizm $h$ przeprowadza zbiory borelowskie na borelowskie, a~$W$ nie jest nawet mierzalny w~sensie Lebesgue'a.
+
+  \textbf{\color{navy}5. Dlaczego w~dowodzie bezatomowości tniemy najpierw $A$ przez kostkę $[-m, m]^n$?}\par\vspace{-3pt}
+  Gdyby $\lambda^n(A) = +\infty$, funkcja $f(t) = \lambda^n(A \cap \{x_1 \mlr t\})$ mogłaby od razu przyjmować wartość $+\infty$ (np.\ dla półpłaszczyzny albo całego $\Rn$) i~nie byłaby skończoną funkcją ciągłą, do której można zastosować twierdzenie Darboux. Przecięcie z~$[-m, m]^n$ gwarantuje skończoną miarę dodatnią i~wręcz lipschitzowską ciągłość funkcji $f$.
+  \end{multicols}
+}
+
+\end{document}

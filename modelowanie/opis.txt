@@ -1,0 +1,14 @@
+Prezentacja powinna trwać co najmniej 15 minut (max 25) i zawierać:
+
+opis równania danego modelu (co oznaczają poszczególne wyrazy)
+zastosowanie (najlepiej z przykładem)
+opis rozwiązań (jeśli w zależności od parametrów są jakościowo różne rozwiązania, trzeba oddzielnie omówić wszystkie klasy rozwiązań, punkty krytyczne itp.)
+wykresy:
+zależność liczebności/stężenia od czasu
+portret fazowy (dla modeli z 1 zmienną na drugiej osi może być jej pochodna)
+Aby otrzymać 5, wykresy powinny być własne - można do ich wygenerowania skorzystać ze skryptów w Pythonie na Moodle, zmodyfikowanych przez siebie (albo rysować na tablicy).
+Oprócz tego mogą Państwo oczywiście dodawać inne istotne informacje. Prezentacje mogą być na pendrivie albo na laptopie, nie mogą być na mailu/w chmurze (nie gwarantuję Internetu podczas zajęć).
+
+
+Moj temat: konkurencja i symbioza
+

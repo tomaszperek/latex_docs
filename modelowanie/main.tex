@@ -1,0 +1,924 @@
+\documentclass[aspectratio=169,11pt,t,professionalfonts]{beamer}
+\usepackage[main=polish,shorthands=off]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% Zwarty, równy odstęp wokół wzorów (zamiast ujemnych \vspace po \[...\])
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+  \setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}
+}
+
+\makeatletter
+\def\input@path{{styles/}}
+\makeatother
+
+\usepackage[autostyle]{csquotes}
+\usepackage[
+  backend=bibtex,
+  style=numeric,
+  maxbibnames=3,
+  giveninits=true,
+  doi=false,
+  isbn=false,
+  url=false,
+]{biblatex}
+\addbibresource{refs.bib}
+\renewcommand*{\bibfont}{\footnotesize}
+
+\input{macros}
+
+\title[Konkurencja i symbioza]{Konkurencja i symbioza}
+\subtitle{Modele matematyczne oddziaływań międzygatunkowych}
+\author{Tomasz Perek \and Jakub Sałaciński}
+\institute{Matematyka zaoczna III rok, UKSW\\ Przedmiot: Modelowanie matematyczne w biologii i medycynie}
+\date{2026}
+
+\begin{document}
+
+% ======================================================================
+% SLAJD 1/21: TYTUŁOWY
+% ======================================================================
+\begin{frame}[plain,t]
+  \titlepage
+\end{frame}
+
+% ======================================================================
+% SLAJD 2/21: MAPA ODDZIAŁYWAŃ I PLAN PREZENTACJI
+% ======================================================================
+\begin{frame}{Oddziaływania międzygatunkowe i plan prezentacji}
+  \vspace{-8pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Klasyfikacja oddziaływań $(P_1, P_2)$}
+        \footnotesize
+        Znak oznacza wpływ obecności jednego gatunku na wzrost drugiego:
+        \vspace{2pt}
+        \begin{center}
+        \scriptsize
+        \setlength{\tabcolsep}{3.5pt}
+        \renewcommand{\arraystretch}{1.12}
+        \begin{tabular}{@{}lcl@{}}
+          \toprule
+          \textbf{Typ relacji} & \textbf{Wpływ} & \textbf{Przykład} \\
+          \midrule
+          \textbf{Konkurencja} & $(-,\,-)$ & walka o ten sam pokarm \\
+          \textbf{Mutualizm} & $(+,\,+)$ & zapylacze i rośliny \\
+          Komensalizm & $(+,\,0)$ & czaple przy bydle \\
+          Drapieżnictwo & $(+,\,-)$ & lis i zając / pasożyt \\
+          \bottomrule
+        \end{tabular}
+        \end{center}
+      \end{block}
+
+      \vspace{-5pt}
+      \begin{myuwaga}[Symbioza a mutualizm]
+        \footnotesize
+        W biologii \emph{symbioza} to bliskie współżycie gatunków. W modelowaniu populacyjnym symbiozą nazywamy relację $(+,+)$, czyli \textbf{mutualizm}.
+      \end{myuwaga}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Plan wystąpienia}
+        \footnotesize
+        \begin{enumerate}
+          \setlength{\itemsep}{2pt}
+          \item \textbf{Konkurencja (Lotka--Volterra)}
+            \begin{itemize}
+              \setlength{\itemsep}{0pt}
+              \item równania i ubezwymiarowienie,
+              \item izokliny, stabilność i 3 scenariusze,
+              \item zasada Gausego i przykłady.
+            \end{itemize}
+          \item \textbf{Symbioza (mutualizm)}
+            \begin{itemize}
+              \setlength{\itemsep}{0pt}
+              \item równania i typy mutualizmu,
+              \item wzrost ponad pojemność,
+              \item „wybuch” i naprawa (Holling II).
+            \end{itemize}
+          \item \textbf{Zastosowania i podsumowanie}
+            \begin{itemize}
+              \setlength{\itemsep}{0pt}
+              \item biologia, medycyna, ekonomia,
+              \item porównanie obu modeli.
+            \end{itemize}
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 3/21: MODEL KONKURENCJI — BUDOWA RÓWNAŃ
+% ======================================================================
+\begin{frame}{Model konkurencji Lotki--Volterry: budowa równań}
+  \vspace{-5pt}
+  {\footnotesize Dwa gatunki $P_1, P_2$ o liczebnościach $N_1(t), N_2(t)$ rywalizują o wspólne zasoby (pokarm, przestrzeń). Każdy z osobna rośnie logistycznie (konkurencja \textbf{wewnątrzgatunkowa}).\par}
+
+  \vspace{1pt}
+  \begin{block}{Układ równań konkurencji}
+    \[
+      \dot{N}_1 = r_1 N_1 \left(1 - \frac{N_1}{K_1} - a_{12}\,\frac{N_2}{K_2}\right),
+      \qquad
+      \dot{N}_2 = r_2 N_2 \left(1 - \frac{N_2}{K_2} - a_{21}\,\frac{N_1}{K_1}\right)
+    \]
+  \end{block}
+
+  \pause
+  \vspace{-3pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{mydef}[Znaczenie parametrów ($i \neq j$)]
+        \footnotesize
+        \begin{itemize}
+          \setlength{\itemsep}{2pt}
+          \item $r_i > 0$ --- tempo rozrodczości netto gatunku $P_i$,
+          \item $K_i > 0$ --- \textbf{pojemność środowiska} (maksymalna liczebność samotnego gatunku $P_i$),
+          \item $a_{ij} > 0$ --- współczynnik \textbf{konkurencji zewnętrznej}: siła hamowania gatunku $P_i$ przez $P_j$.
+        \end{itemize}
+      \end{mydef}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \vspace{-4pt}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.70, transform shape]
+        \node[circle, draw=kolor1, fill=kolor1!12, thick, minimum size=0.95cm, font=\small\bfseries] (p1) at (0,0) {$P_1$};
+        \node[circle, draw=kolor2, fill=kolor2!12, thick, minimum size=0.95cm, font=\small\bfseries] (p2) at (2.8,0) {$P_2$};
+        % Pętle konkurencji wewnątrzgatunkowej
+        \draw[-{Latex[length=2mm]}, thick, kolor1] (p1) to[out=135, in=225, looseness=4.0] node[left, font=\scriptsize, align=right] {$-N_1/K_1$\\[-2pt]wewn.} (p1);
+        \draw[-{Latex[length=2mm]}, thick, kolor2] (p2) to[out=45, in=-45, looseness=4.0] node[right, font=\scriptsize, align=left] {$-N_2/K_2$\\[-2pt]wewn.} (p2);
+        % Oddziaływania międzygatunkowe
+        \draw[-{Latex[length=2mm]}, thick, kolor1] (p2) to[bend right=22] node[above, font=\scriptsize] {$-a_{12}$ (hamuje $P_1$)} (p1);
+        \draw[-{Latex[length=2mm]}, thick, kolor2] (p1) to[bend right=22] node[below, font=\scriptsize] {$-a_{21}$ (hamuje $P_2$)} (p2);
+      \end{tikzpicture}
+      \end{center}
+      \vspace{-8pt}
+      \begin{alertblock}{Dlaczego iloczyn $N_1 N_2$?}
+        \scriptsize
+        Człon konkurencji to $-\frac{r_1 a_{12}}{K_2} N_1 N_2$: częstość spotkań dwóch populacji jest proporcjonalna do $N_1 N_2$. Gdy $N_j = 0$, wpływ znika.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 4/21: UBEZWYMIAROWIENIE I POPRAWNOŚĆ BIOLOGICZNA
+% ======================================================================
+\begin{frame}{Ubezwymiarowienie i poprawność biologiczna modelu}
+  \vspace{-4pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Po co zmieniamy zmienne?}
+        \footnotesize
+        Zamiast liczyć osobniki w sztukach czy tysiącach, mierzymy \textbf{ułamek pojemności środowiska}:
+        \[
+          x_1(t) = \frac{N_1(t)}{K_1}, \qquad x_2(t) = \frac{N_2(t)}{K_2}.
+        \]
+        Wtedy $x_i = 1$ to 100\% możliwości środowiska, a z równań znikają parametry $K_1, K_2$.
+      \end{block}
+
+      \pause
+      \vspace{-2pt}
+      \begin{exampleblock}{Postać ubezwymiarowiona}
+        \footnotesize
+        \[
+          \dot{x}_1 = r_1 x_1 (1 - x_1 - a_{12} x_2), \qquad
+          \dot{x}_2 = r_2 x_2 (1 - x_2 - a_{21} x_1).
+        \]
+        Parametry $a_{12}, a_{21}$ są \textbf{identyczne} jak wcześniej --- dzięki temu porównujemy je bezpośrednio z liczbą $1$.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \onslide<2->{
+      \begin{myfakt}[Poprawność biologiczna]
+        \footnotesize
+        Dla dowolnych warunków $x_1(0), x_2(0) \wlr 0$:
+        \begin{itemize}
+          \setlength{\itemsep}{3pt}
+          \item rozwiązanie \textbf{istnieje i jest jednoznaczne} dla wszystkich $t \wlr 0$,
+          \item \textbf{nieujemność:} $x_1(t), x_2(t) \wlr 0$ (liczebność nie spada poniżej zera),
+          \item \textbf{ograniczoność:} ponieważ $-a_{ij}x_j \mlr 0$, mamy $\dot{x}_i \mlr r_i x_i(1 - x_i)$, skąd
+            \[
+              x_i(t) \mlr \max\{x_i(0),\, 1\}.
+            \]
+        \end{itemize}
+        \textbf{Wniosek:} przy konkurencji populacje nigdy nie uciekają do nieskończoności.
+      \end{myfakt}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 5/21: INTUICJA GRAFICZNA — CO TO SĄ IZOKLINY I PUNKTY KRYTYCZNE?
+% ======================================================================
+\begin{frame}{Jak działają izokliny zerowe i punkty krytyczne?}
+  \vspace{-6pt}
+  {\footnotesize \textbf{Idea:} zamiast rozwiązywać trudne równania analitycznie, dzielimy płaszczyznę $(x_1, x_2)$ liniami, na których jedna z populacji \textbf{na chwilę stoi w miejscu} ($\dot{x}_1 = 0$ lub $\dot{x}_2 = 0$), i odczytujemy kierunek ruchu.\par}
+
+  \vspace{4pt}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.86, transform shape, >=Latex]
+    % --- PANEL 1: izoklina x1' = 0 ---
+    \begin{scope}[xshift=0cm]
+      \node[font=\footnotesize\bfseries, kolor1] at (1.95, 3.65) {1. Izoklina $\dot{x}_1 = 0$ (ruch w poziomie)};
+      \draw[->, thick] (0,0) -- (3.9,0) node[right, font=\scriptsize] {$x_1$};
+      \draw[->, thick] (0,0) -- (0,3.2) node[above, font=\scriptsize] {$x_2$};
+      \fill[kolor1!10] (0,0) -- (2.9,0) -- (0,2.7) -- cycle;
+      \draw[kolor1, very thick, dashed] (0,2.7) -- (2.9,0);
+      % Strzałki poziome
+      \foreach \x/\y in {0.5/0.5, 1.2/0.5, 0.5/1.3, 1.3/1.1} {
+        \draw[->, thick, kolor1] (\x,\y) -- ++(0.45,0);
+      }
+      \foreach \x/\y in {2.6/1.4, 3.2/2.1, 1.8/2.3, 3.1/0.9} {
+        \draw[->, thick, kolor1!70!black] (\x,\y) -- ++(-0.45,0);
+      }
+      \node[font=\scriptsize, kolor1, fill=white, inner sep=1pt] at (1.05,0.22) {$\dot{x}_1 > 0$ (rośnie)};
+      \node[font=\scriptsize, kolor1!70!black, fill=white, inner sep=1pt] at (2.7,2.65) {$\dot{x}_1 < 0$ (maleje)};
+      \node[font=\scriptsize, align=center] at (1.95,-0.55) {Na czerwonej linii $x_1$ nie zmienia się\\(strzałki są czysto pionowe)};
+    \end{scope}
+
+    % --- PANEL 2: izoklina x2' = 0 ---
+    \begin{scope}[xshift=5.1cm]
+      \node[font=\footnotesize\bfseries, kolor2] at (1.95, 3.65) {2. Izoklina $\dot{x}_2 = 0$ (ruch w pionie)};
+      \draw[->, thick] (0,0) -- (3.9,0) node[right, font=\scriptsize] {$x_1$};
+      \draw[->, thick] (0,0) -- (0,3.2) node[above, font=\scriptsize] {$x_2$};
+      \fill[kolor2!10] (0,0) -- (3.4,0) -- (0,1.9) -- cycle;
+      \draw[kolor2, very thick, dashed] (0,1.9) -- (3.4,0);
+      % Strzałki pionowe
+      \foreach \x/\y in {0.5/0.3, 1.3/0.3, 2.2/0.2, 0.7/1.0} {
+        \draw[->, thick, kolor2] (\x,\y) -- ++(0,0.42);
+      }
+      \foreach \x/\y in {0.8/2.6, 1.8/2.4, 2.8/2.1, 3.0/1.2} {
+        \draw[->, thick, kolor2!70!black] (\x,\y) -- ++(0,-0.42);
+      }
+      \node[font=\scriptsize, kolor2, fill=white, inner sep=1pt] at (1.35,0.18) {$\dot{x}_2 > 0$ (rośnie)};
+      \node[font=\scriptsize, kolor2!70!black, fill=white, inner sep=1pt] at (2.5,2.75) {$\dot{x}_2 < 0$ (maleje)};
+      \node[font=\scriptsize, align=center] at (1.95,-0.55) {Na niebieskiej linii $x_2$ nie zmienia się\\(strzałki są czysto poziome)};
+    \end{scope}
+
+    % --- PANEL 3: złożenie obu + punkt krytyczny ---
+    \begin{scope}[xshift=10.2cm]
+      \node[font=\footnotesize\bfseries, kolorok] at (1.95, 3.65) {3. Złożenie $\Rightarrow$ punkt równowagi};
+      \draw[->, thick] (0,0) -- (3.9,0) node[right, font=\scriptsize] {$x_1$};
+      \draw[->, thick] (0,0) -- (0,3.2) node[above, font=\scriptsize] {$x_2$};
+      \draw[kolor1, very thick, dashed] (0,2.7) -- (2.9,0);
+      \draw[kolor2, very thick, dashed] (0,1.9) -- (3.4,0);
+      % Punkt przecięcia: x = 1.65, y = 0.98 (przybliżone: 2.7 - 2.7/2.9*x = 1.9 - 1.9/3.4*x => 0.8 = 0.372x => x=2.15, y=0.70)
+      \coordinate (eq) at (2.15, 0.70);
+      \filldraw[fill=kolorok, draw=black, thick] (eq) circle (3.5pt);
+      \draw[<-, thick, black] ($(eq)+(0.14,0.14)$) -- (3.05, 1.85) node[above, font=\scriptsize\bfseries, align=center] {punkt krytyczny\\$(\bar{x}_1,\bar{x}_2)$};
+      % Strzałki wypadkowe w 4 sektorach
+      \draw[->, very thick, black!75] (0.55,0.55) -- ++(0.38,0.34); % prawo-góra
+      \draw[->, very thick, black!75] (1.85,2.65) -- ++(-0.38,-0.34); % lewo-dół
+      \draw[->, very thick, black!75] (0.28,2.05) -- ++(0.34,-0.26); % prawo-dół
+      \draw[->, very thick, black!75] (3.12,0.10) -- ++(-0.30,0.18); % lewo-góra
+      % Na izoklinach (wyraźnie rozdzielone)
+      \draw[->, thick, kolor1] (0.95,1.82) -- ++(0,-0.38);
+      \draw[->, thick, kolor2] (0.85,1.42) -- ++(0.42,0);
+      \node[font=\scriptsize, align=center] at (1.95,-0.55) {Przecięcie izoklin: $\dot{x}_1=0$ i $\dot{x}_2=0$\\(układ zatrzymuje się w równowadze)};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ======================================================================
+% SLAJD 6/21: IZOKLINY ZEROWE I PUNKTY KRYTYCZNE — WZORY (KONKURENCJA)
+% ======================================================================
+\begin{frame}{Konkurencja: równania izoklin i punkty krytyczne}
+  \vspace{-4pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Izokliny układu konkurencji}
+        \footnotesize
+        Przyrównujemy pochodne do zera:
+        \begin{itemize}
+          \setlength{\itemsep}{4pt}
+          \item $\dot{x}_1 = 0 \iff x_1 = 0 \;\text{ lub }\; \textcolor{kolor1}{x_2 = \dfrac{1 - x_1}{a_{12}}}$,
+          \item $\dot{x}_2 = 0 \iff x_2 = 0 \;\text{ lub }\; \textcolor{kolor2}{x_2 = 1 - a_{21} x_1}$.
+        \end{itemize}
+        \vspace{2pt}
+        Obie nietrywialne izokliny są prostymi \textbf{malejącymi}.
+      \end{block}
+
+      \pause
+      \vspace{-2pt}
+      \begin{myuwaga}[Punkty brzegowe na osiach]
+        \footnotesize
+        Zawsze istnieją \textbf{3 punkty brzegowe}:
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item $(0, 0)$ --- wymierają oba gatunki,
+          \item $(1, 0)$ --- przeżywa tylko $P_1$,
+          \item $(0, 1)$ --- przeżywa tylko $P_2$.
+        \end{itemize}
+      \end{myuwaga}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \onslide<2->{
+      \begin{exampleblock}{4. punkt krytyczny: przecięcie izoklin $(\bar{x}_1, \bar{x}_2)$}
+        \scriptsize
+        Rozwiązując układ liniowy $x_1 + a_{12}x_2 = 1$ oraz $a_{21}x_1 + x_2 = 1$, otrzymujemy:
+        \[
+          \bar{x}_1 = \frac{1 - a_{12}}{1 - a_{12}a_{21}}, \qquad
+          \bar{x}_2 = \frac{1 - a_{21}}{1 - a_{12}a_{21}}.
+        \]
+        Aby punkt leżał we wnętrzu pierwszej ćwiartki ($\bar{x}_1 > 0$ i $\bar{x}_2 > 0$), liczniki i mianownik muszą mieć \textbf{ten sam znak}:
+        \begin{itemize}
+          \setlength{\itemsep}{2pt}
+          \item \textbf{oba $a_{12}, a_{21} < 1$:} liczniki $1 - a_{ij} > 0$ i mianownik $1 - a_{12}a_{21} > 0$,
+          \item \textbf{oba $a_{12}, a_{21} > 1$:} liczniki $1 - a_{ij} < 0$ i mianownik $1 - a_{12}a_{21} < 0$, więc ułamki nadal są dodatnie!
+        \end{itemize}
+        Gdy jeden jest $< 1$, a drugi $> 1$, liczniki mają przeciwne znaki --- jedna współrzędna jest ujemna (brak przecięcia w $\Rplus^2$).
+      \end{exampleblock}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 7/21: MACIERZ JACOBIEGO I STABILNOŚĆ (KONKURENCJA)
+% ======================================================================
+\begin{frame}{Konkurencja: badanie stabilności (macierz Jacobiego)}
+  \vspace{-7pt}
+  {\footnotesize \textbf{Po co macierz Jacobiego $J(x_1, x_2)$?} Aby sprawdzić, jak układ zachowuje się tuż przy punkcie równowagi — decydują znaki wartości własnych $\lambda_1, \lambda_2$:\par}
+
+  \vspace{-5pt}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.62, transform shape, >=Latex]
+    % Węzeł stabilny
+    \begin{scope}[xshift=0cm]
+      \draw[->, thick, kolorok] (-0.9,0.55) -- (-0.18,0.12);
+      \draw[->, thick, kolorok] (0.9,0.55) -- (0.18,0.12);
+      \draw[->, thick, kolorok] (-0.9,-0.55) -- (-0.18,-0.12);
+      \draw[->, thick, kolorok] (0.9,-0.55) -- (0.18,-0.12);
+      \filldraw[fill=kolorok, draw=black, thick] (0,0) circle (3.2pt);
+      \node[font=\footnotesize\bfseries, kolorok, right] at (1.05,0.18) {Węzeł stabilny};
+      \node[font=\scriptsize, right] at (1.05,-0.22) {$\lambda_1 < 0,\; \lambda_2 < 0$ (przyciąga)};
+    \end{scope}
+    % Siodło
+    \begin{scope}[xshift=6.0cm]
+      \draw[->, thick, kolor2] (-0.9,0) -- (-0.18,0);
+      \draw[->, thick, kolor2] (0.9,0) -- (0.18,0);
+      \draw[->, thick, kolor1] (0,0.18) -- (0,0.68);
+      \draw[->, thick, kolor1] (0,-0.18) -- (0,-0.68);
+      \draw[->, thin, gray] (-0.7,0.22) .. controls (-0.15,0.18) .. (-0.15,0.62);
+      \draw[->, thin, gray] (0.7,-0.22) .. controls (0.15,-0.18) .. (0.15,-0.62);
+      \filldraw[fill=white, draw=black, thick] (0,0) circle (3.2pt);
+      \node[font=\footnotesize\bfseries, black, right] at (1.05,0.18) {Siodło};
+      \node[font=\scriptsize, right] at (1.05,-0.22) {$\lambda_1 < 0 < \lambda_2$ (niestabilne)};
+    \end{scope}
+    % Węzeł niestabilny
+    \begin{scope}[xshift=11.6cm]
+      \draw[->, thick, kolor1] (-0.18,0.12) -- (-0.9,0.55);
+      \draw[->, thick, kolor1] (0.18,0.12) -- (0.9,0.55);
+      \draw[->, thick, kolor1] (-0.18,-0.12) -- (-0.9,-0.55);
+      \draw[->, thick, kolor1] (0.18,-0.12) -- (0.9,-0.55);
+      \filldraw[fill=white, draw=black, thick] (0,0) circle (3.2pt);
+      \node[font=\footnotesize\bfseries, kolor1, right] at (1.05,0.18) {Węzeł niestabilny};
+      \node[font=\scriptsize, right] at (1.05,-0.22) {$\lambda_1 > 0,\; \lambda_2 > 0$ (odpycha)};
+    \end{scope}
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace{-6pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Macierz Jacobiego i wartości własne}
+        \scriptsize
+        Dla $\dot{x}_1 = r_1 x_1(1 - x_1 - a_{12}x_2)$,\; $\dot{x}_2 = r_2 x_2(1 - x_2 - a_{21}x_1)$:
+        \[
+          J(x_1, x_2) =
+          \begin{pmatrix}
+            r_1(1 - 2x_1 - a_{12}x_2) & -r_1 a_{12} x_1 \\
+            -r_2 a_{21} x_2 & r_2(1 - 2x_2 - a_{21}x_1)
+          \end{pmatrix}
+        \]
+        \begin{itemize}
+          \setlength{\itemsep}{0.5pt}
+          \item $(0,0)$: $\lambda_1=r_1>0,\;\lambda_2=r_2>0$ $\to$ \textbf{niestabilny},
+          \item $(1,0)$: $\lambda_1=-r_1<0,\;\lambda_2=r_2(1-a_{21})$,
+          \item $(0,1)$: $\lambda_1=r_1(1-a_{12}),\;\lambda_2=-r_2<0$,
+          \item $(\bar{x}_1,\bar{x}_2)$: $\operatorname{tr} < 0$, $\det \propto (1 - a_{12}a_{21})$, zawsze $\Delta > 0$ ($\lambda_i \in \R$):
+            $a_{12}a_{21} < 1 \Rightarrow$ \textbf{węzeł stabilny}; $a_{12}a_{21} > 1 \Rightarrow$ \textbf{siodło}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \pause
+      \begin{exampleblock}{Biologiczny sens $a_{ij} \gtrless 1$. 3~przypadki}
+        \scriptsize
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item $a_{12} < 1$: wpływ gatunku 2 na 1 \textbf{słabszy} niż konkurencja wewnątrz gatunku 1,
+          \item $a_{12} > 1$: gatunek 2 szkodzi gatunkowi 1 \textbf{mocniej} niż jego własny gatunek.
+        \end{itemize}
+        \vspace{2pt}
+        \textbf{Trzy główne przypadki:}
+        \begin{enumerate}
+          \setlength{\itemsep}{0pt}
+          \item $a_{21} < 1 < a_{12}$ --- \textbf{wykluczenie} (sym. $a_{12} < 1 < a_{21}$),
+          \item $a_{12}, a_{21} > 1$ --- \textbf{bistabilność} (decyduje start),
+          \item $a_{12}, a_{21} < 1$ --- \textbf{koegzystencja}.
+        \end{enumerate}
+        \vspace{1pt}
+        \emph{Przypadki brzegowe ($a_{ij}=1$) pomijamy: w naturze drobne wahania nie utrzymują idealnie $a_{ij}=1$.}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 8/21: KONKURENCJA — PRZYPADEK 1 (WYKLUCZENIE)
+% ======================================================================
+\begin{frame}{Konkurencja, przypadek 1: Wykluczenie ($a_{21} < 1 < a_{12}$)}
+  \vspace{-5pt}
+  {\footnotesize \textbf{Intuicja:} gatunek 2 silnie hamuje gatunek 1 ($a_{12}>1$), sam słabo odczuwając rywala ($a_{21}<1$). Izokliny nie przecinają się $\implies$ \textcolor{kolorok}{\textbf{$(0,1)$ jest globalnie stabilny}}, $(1,0)$ to siodło. \emph{(Dla $a_{12}<1<a_{21}$ symetrycznie wygrywa gatunek 1.)}\par}
+
+  \vspace{1pt}
+  \begin{center}
+    \includegraphics[height=0.47\textheight,keepaspectratio]{wykresy/konkurencja_1_wykluczenie.png}
+  \end{center}
+  \vspace{-5pt}
+  {\scriptsize \textbf{Jak czytać portret fazowy?} Na osiach \emph{nie ma czasu} --- pomarańczowa trajektoria startuje w \textbf{obszarze A} ($x_1$ rośnie), przekracza izoklinę do \textbf{B} ($x_1$ maleje do $0$); w \textbf{C} oba gatunki maleją.\par}
+  \vspace{2pt}
+  {\scriptsize \textcolor{kolor2}{\textbf{W przyrodzie:}} szara wiewiórka z Ameryki wydajniej wyjada żołędzie i zajmuje kryjówki niż wiewiórka ruda --- dlatego w Wielkiej Brytanii konsekwentnie wypiera ją z lasów, niezależnie od startu.\par}
+\end{frame}
+
+% ======================================================================
+% SLAJD 9/21: KONKURENCJA — PRZYPADEK 2 (BISTABILNOŚĆ)
+% ======================================================================
+\begin{frame}{Konkurencja, przypadek 2: Bistabilność ($a_{12} > 1,\; a_{21} > 1$)}
+  \vspace{-5pt}
+  {\footnotesize \textbf{Bistabilność} (\emph{bi-} = dwa): układ ma \textbf{dwa różne stany stabilne} (\textcolor{kolorok}{$(1,0)$} i \textcolor{kolorok}{$(0,1)$}), a $(\bar{x}_1,\bar{x}_2)$ jest \textbf{siodłem}. Oba gatunki szkodzą rywalowi mocniej niż sobie --- \textbf{separatrysa} rozdziela dwa obszary zwycięstwa i \textbf{wygrywa ten, kto miał przewagę na starcie}.\par}
+
+  \vspace{1pt}
+  \begin{center}
+    \includegraphics[height=0.48\textheight,keepaspectratio]{wykresy/konkurencja_2_bistabilnosc.png}
+  \end{center}
+  \vspace{-5pt}
+  {\scriptsize \textbf{Wniosek:} mimo identycznych parametrów start A (pomarańczowa gwiazdka poniżej separatrysy) daje zwycięstwo gatunku 1, a start B (morski kwadrat powyżej) --- zwycięstwo gatunku 2.\par}
+  \vspace{2pt}
+  {\scriptsize \textcolor{kolor2}{\textbf{W przyrodzie:}} dwa terytorialne gatunki mrówek (albo roślin wydzielających toksyny korzeniowe) zaciekle niszczą kolonie rywala --- las przejmuje ten gatunek, który pierwszy zdobył przewagę liczebną.\par}
+\end{frame}
+
+% ======================================================================
+% SLAJD 10/21: KONKURENCJA — PRZYPADEK 3 (KOEGZYSTENCJA)
+% ======================================================================
+\begin{frame}{Konkurencja, przypadek 3: Koegzystencja ($a_{12} < 1,\; a_{21} < 1$)}
+  \vspace{-5pt}
+  {\footnotesize \textbf{Intuicja:} dla obu gatunków konkurencja \textbf{wewnątrzgatunkowa} jest silniejsza niż międzygatunkowa ($a_{12}, a_{21} < 1$). Brzegi $(1,0)$ i $(0,1)$ są siodłami, a punkt \textcolor{kolorok}{\textbf{$(\bar{x}_1, \bar{x}_2)$ jest globalnie stabilnym węzłem}} --- gatunki trwale współistnieją.\par}
+
+  \vspace{1pt}
+  \begin{center}
+    \includegraphics[height=0.50\textheight,keepaspectratio]{wykresy/konkurencja_3_koegzystencja.png}
+  \end{center}
+  \vspace{-5pt}
+  {\scriptsize \textbf{Wniosek:} z dowolnego dodatniego startu populacje stabilizują się na dodatnich poziomach $\bar{x}_1, \bar{x}_2 < 1$ (każdy gatunek osiąga mniej niż samotna pojemność środowiska).\par}
+  \vspace{2pt}
+  {\scriptsize \textcolor{kolor2}{\textbf{W przyrodzie:}} zebry zjadają twarde, górne części traw, a antylopy gnu młodsze pędy niżej --- dzięki podziałowi pokarmu oba stada konkurują głównie we własnym gronie i zgodnie dzielą sawannę.\par}
+\end{frame}
+
+% ======================================================================
+% SLAJD 11/21: PODSUMOWANIE KONKURENCJI — ZASADA GAUSEGO I PRZYKŁADY
+% ======================================================================
+\begin{frame}{Zasada konkurencyjnego wykluczania Gausego i przykłady}
+  \vspace{-5pt}
+  \begin{center}
+  {\scriptsize
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    \textbf{Warunek parametrów} & \textbf{Punkt $(\bar{x}_1,\bar{x}_2)$} & \textbf{Stabilne stany} & \textbf{Wynik biologiczny} \\
+    \midrule
+    $a_{21} < 1 < a_{12}$ & brak w $\Rplus^2$ & $(0,1)$ & wygrywa zawsze gatunek 2 \\
+    $a_{12} < 1 < a_{21}$ & brak w $\Rplus^2$ & $(1,0)$ & wygrywa zawsze gatunek 1 \\
+    $a_{12} > 1,\; a_{21} > 1$ & siodło & $(1,0)$ i $(0,1)$ & wygrywa ten z lepszym startem \\
+    $a_{12} < 1,\; a_{21} < 1$ & \textcolor{kolorok}{\textbf{węzeł stabilny}} & $(\bar{x}_1,\bar{x}_2)$ & \textbf{trwała koegzystencja} \\
+    \bottomrule
+  \end{tabular}}
+  \end{center}
+
+  \pause
+  \vspace{-2pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.57\textwidth}
+      \begin{exampleblock}{Eksperymenty Gausego z pantofelkami}
+        \begin{columns}[c,onlytextwidth]
+          \begin{column}{0.56\textwidth}
+            \scriptsize
+            \emph{Źródło: G. F. Gause, „The Struggle for Existence” (1934) --- hodowle pierwotniaków \emph{Paramecium} w probówkach:}
+            \begin{itemize}
+              \setlength{\itemsep}{2pt}
+              \item \emph{P. aurelia} vs \emph{P. caudatum}: ta sama nisza pokarmowa $\implies$ \emph{P. aurelia} wypiera rywala (\textbf{wykluczenie}).
+              \item \emph{P. caudatum} vs \emph{P. bursaria}: góra vs dno probówki $\implies$ mniejsze $a_{ij}$ i \textbf{koegzystencja}.
+            \end{itemize}
+          \end{column}
+          \begin{column}{0.43\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.80, transform shape]
+              % Probówka 1: wykluczenie
+              \draw[thick, rounded corners=6pt] (0,0) rectangle (1.35,2.3);
+              \fill[kolor1!18] (0.04,0.04) rectangle (1.31,1.95);
+              \node[font=\scriptsize\bfseries, kolor1, align=center] at (0.675,1.10) {\emph{P. aurelia}\\wypiera\\rywala};
+              \node[font=\scriptsize\bfseries] at (0.675,-0.28) {Ta sama nisza};
+              % Probówka 2: podział niszy
+              \begin{scope}[xshift=1.95cm]
+                \draw[thick, rounded corners=6pt] (0,0) rectangle (1.35,2.3);
+                \fill[kolor2!18] (0.04,1.05) rectangle (1.31,1.95);
+                \fill[kolorok!20] (0.04,0.04) rectangle (1.31,1.05);
+                \draw[dashed, gray] (0.04,1.05) -- (1.31,1.05);
+                \node[font=\scriptsize\bfseries, kolor2] at (0.675,1.50) {\emph{P. caudatum}};
+                \node[font=\scriptsize\bfseries, kolorok] at (0.675,0.55) {\emph{P. bursaria}};
+                \node[font=\scriptsize\bfseries] at (0.675,-0.28) {Podział niszy};
+              \end{scope}
+            \end{tikzpicture}
+            \end{center}
+          \end{column}
+        \end{columns}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Zasada Gausego i ekonomia}
+        \scriptsize
+        \textbf{Zasada wykluczania:} dwa gatunki o zbyt podobnych niszach nie mogą trwale współistnieć --- musi zajść podział niszy lub jeden wyprze drugiego.
+
+        \vspace{4pt}
+        \textbf{Analogia rynkowa:} dwie firmy walczące o identyczny segment klientów bez specjalizacji kończą monopolem jednej z nich.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 12/21: MODELOWANIE SYMBIOZY — RÓWNANIA I TYPY MUTUALIZMU
+% ======================================================================
+\begin{frame}{Modelowanie symbiozy: układ równań i typy mutualizmu}
+  \vspace{-5pt}
+  {\footnotesize Przechodzimy do oddziaływania $(+,+)$: obecność partnera \textbf{pomaga} w rozwoju. Wracamy do zmiennych $N_1, N_2$, aby bezpośrednio porównywać liczebność z pojemnościami $K_1, K_2$.\par}
+
+  \vspace{1pt}
+  \begin{block}{Klasyczny model symbiozy (mutualizm fakultatywny)}
+    \footnotesize
+    \[
+      \dot{N}_1 = r_1 N_1 \left(1 - \frac{N_1}{K_1} \textcolor{kolorok}{+\, b_{12} N_2}\right),
+      \qquad
+      \dot{N}_2 = r_2 N_2 \left(1 - \frac{N_2}{K_2} \textcolor{kolorok}{+\, b_{21} N_1}\right),
+    \]
+    gdzie $r_i, K_i > 0$ jak poprzednio, a $b_{ij} > 0$ mierzy siłę \textbf{korzyści} gatunku $P_i$ ze spotkań z $P_j$.
+  \end{block}
+
+  \pause
+  \vspace{-3pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.30\textwidth}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.76, transform shape]
+        \node[circle, draw=kolor1, fill=kolor1!12, thick, minimum size=0.95cm, font=\small\bfseries] (p1) at (0,0) {$P_1$};
+        \node[circle, draw=kolor2, fill=kolor2!12, thick, minimum size=0.95cm, font=\small\bfseries] (p2) at (3.0,0) {$P_2$};
+        \draw[-{Latex[length=2mm]}, thick, kolorok] (p2) to[bend right=25] node[above, font=\scriptsize\bfseries] {$+b_{12}$ (pomaga)} (p1);
+        \draw[-{Latex[length=2mm]}, thick, kolorok] (p1) to[bend right=25] node[below, font=\scriptsize\bfseries] {$+b_{21}$ (pomaga)} (p2);
+      \end{tikzpicture}
+      \end{center}
+      \vspace{-6pt}
+      \centering{\scriptsize Dodatnie sprzężenie zwrotne $(+, +)$}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{exampleblock}{Mutualizm fakultatywny}
+        \scriptsize
+        Gatunki \textbf{mogą żyć osobno}, ale razem radzą sobie lepiej. Gdy $N_2 = 0$, zostaje równanie logistyczne $\dot{N}_1 = r_1 N_1(1 - N_1/K_1) \to K_1$.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \begin{alertblock}{Mutualizm obligatoryjny}
+        \scriptsize
+        Gatunki \textbf{nie przeżyją bez siebie} (np. figowce i osy, porosty):
+        \[
+          \dot{N}_i = r_i N_i\!\left(\textcolor{kolor1}{-1} - \frac{N_i}{K_i} + b_{ij} N_j\right).
+        \]
+        Gdy $N_j = 0$, zachodzi $\dot{N}_i < 0$ (wymieranie).
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 13/21: SYMBIOZA — IZOKLINY I WARUNEK RÓWNOWAGI (Z GEOMETRIĄ!)
+% ======================================================================
+\begin{frame}{Symbioza: geometria izoklin i warunek równowagi}
+  \vspace{-6pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Izokliny o dodatnim nachyleniu}
+        \footnotesize
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item $\dot{N}_1 = 0 \iff N_1 = 0$ lub $\textcolor{kolor1}{N_2 = \frac{1}{b_{12}}\!\left(\frac{N_1}{K_1} - 1\right)}$,
+          \item $\dot{N}_2 = 0 \iff N_2 = 0$ lub $\textcolor{kolor2}{N_2 = K_2(1 + b_{21} N_1)}$.
+        \end{itemize}
+      \end{block}
+
+      \vspace{-2pt}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.66, transform shape, >=Latex]
+        % Schemat A: przecinają się
+        \begin{scope}[xshift=0cm]
+          \node[font=\footnotesize\bfseries, kolorok] at (1.9,3.15) {$b_{12}b_{21}K_1K_2 < 1$};
+          \draw[->, thick] (0,0) -- (3.8,0) node[right, font=\scriptsize] {$N_1$};
+          \draw[->, thick] (0,0) -- (0,2.8) node[above, font=\scriptsize] {$N_2$};
+          \draw[kolor1, very thick, dashed] (1.0,0) -- (2.9,2.6);
+          \draw[kolor2, very thick, dashed] (0,0.9) -- (3.5,2.2);
+          \filldraw[fill=kolorok, draw=black, thick] (2.25,1.73) circle (3.5pt);
+          \node[font=\scriptsize, below] at (1.0,0) {$K_1$};
+          \node[font=\scriptsize, left] at (0,0.9) {$K_2$};
+          \node[font=\scriptsize\bfseries, kolorok, above left] at (2.22,1.82) {$(\bar{N}_1,\bar{N}_2)$};
+          \node[font=\scriptsize, align=center] at (1.9,-0.88) {Czerwona bardziej stroma\\$\Rightarrow$ \textbf{przecięcie w $\Rplus^2$}};
+        \end{scope}
+        % Schemat B: nie przecinają się
+        \begin{scope}[xshift=4.8cm]
+          \node[font=\footnotesize\bfseries, kolor1] at (1.9,3.15) {$b_{12}b_{21}K_1K_2 > 1$};
+          \draw[->, thick] (0,0) -- (3.8,0) node[right, font=\scriptsize] {$N_1$};
+          \draw[->, thick] (0,0) -- (0,2.8) node[above, font=\scriptsize] {$N_2$};
+          \draw[kolor1, very thick, dashed] (1.0,0) -- (3.6,1.15);
+          \draw[kolor2, very thick, dashed] (0,0.9) -- (2.1,2.65);
+          \draw[->, very thick, orange!90!black] (1.0,0.9) -- (3.1,2.45);
+          \node[font=\scriptsize, below] at (1.0,0) {$K_1$};
+          \node[font=\scriptsize, left] at (0,0.9) {$K_2$};
+          \node[font=\scriptsize, align=center] at (1.9,-0.88) {Proste rozbiegają się\\$\Rightarrow$ \textbf{brak równowagi!}};
+        \end{scope}
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \pause
+      \begin{exampleblock}{Dodatni punkt równowagi $(\bar{N}_1, \bar{N}_2)$}
+        \scriptsize
+        Proste przetną się w $\Rplus^2$, gdy nachylenie czerwonej przewyższa nachylenie niebieskiej:
+        \[
+          \frac{1}{b_{12}K_1} > b_{21}K_2 \iff \boldsymbol{b_{12} b_{21} K_1 K_2 < 1}.
+        \]
+        Wtedy istnieje dokładnie jeden dodatni stan stacjonarny:
+        \begin{align*}
+          \bar{N}_1 &= \frac{1 + b_{12} K_2}{1 - b_{12} b_{21} K_1 K_2}\,K_1,\\
+          \bar{N}_2 &= \frac{1 + b_{21} K_1}{1 - b_{12} b_{21} K_1 K_2}\,K_2.
+        \end{align*}
+        Licznik $> 1$ i mianownik $\in (0, 1)$, więc zawsze:
+        \[
+          {\color{kolorok}\bar{N}_1 > K_1 \qquad \text{oraz} \qquad \bar{N}_2 > K_2.}
+        \]
+        \textbf{Sens biologiczny:} współpraca podnosi liczebność obu gatunków \textbf{powyżej} ich samotnych pojemności!
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 14/21: SYMBIOZA — MACIERZ JACOBIEGO I STABILNOŚĆ
+% ======================================================================
+\begin{frame}{Symbioza: macierz Jacobiego i stabilność punktów krytycznych}
+  \vspace{-6pt}
+  \begin{block}{Macierz Jacobiego układu symbiozy}
+    \scriptsize
+    Dla $\dot{N}_1 = r_1 N_1(1 - N_1/K_1 + b_{12}N_2)$,\; $\dot{N}_2 = r_2 N_2(1 - N_2/K_2 + b_{21}N_1)$:
+    \[
+      J(N_1, N_2) =
+      \begin{pmatrix}
+        r_1\!\left(1 - \frac{2N_1}{K_1} + b_{12}N_2\right) & r_1 b_{12} N_1 \\[4pt]
+        r_2 b_{21} N_2 & r_2\!\left(1 - \frac{2N_2}{K_2} + b_{21}N_1\right)
+      \end{pmatrix}
+    \]
+  \end{block}
+
+  \pause
+  \vspace{-2pt}
+  \begin{center}
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Punkt krytyczny} & \textbf{Wartości własne} & \textbf{Typ punktu} \\
+    \midrule
+    $(0, 0)$ & $\lambda_1 = r_1 > 0,\; \lambda_2 = r_2 > 0$ & węzeł niestabilny \\
+    $(K_1, 0)$ & $\lambda_1 = -r_1 < 0,\; \lambda_2 = r_2(1 + b_{21}K_1) > 0$ & siodło \\
+    $(0, K_2)$ & $\lambda_1 = r_1(1 + b_{12}K_2) > 0,\; \lambda_2 = -r_2 < 0$ & siodło \\
+    $(\bar{N}_1, \bar{N}_2)$ (dla $b_{12}b_{21}K_1K_2 < 1$) & $\operatorname{tr} < 0,\; \det > 0,\; \Delta > 0 \implies \lambda_1, \lambda_2 < 0$ & \textcolor{kolorok}{\textbf{węzeł stabilny}} \\
+    \bottomrule
+  \end{tabular}}
+  \end{center}
+
+  \vspace{-2pt}
+  \begin{myuwaga}[Intuicja biologiczna i skąd $\lambda_1, \lambda_2 < 0$?]
+    \footnotesize
+    W $(\bar{N}_1, \bar{N}_2)$ na przekątnej zostaje $-r_i\bar{N}_i/K_i$, więc $\operatorname{tr} < 0$ i $\det = r_1 r_2 \frac{\bar{N}_1\bar{N}_2}{K_1 K_2}(1 - b_{12}b_{21}K_1K_2) > 0$. Stany $(K_1, 0)$ i $(0, K_2)$ są \textbf{zawsze siodłami}: pojawienie się nawet kilku osobników partnera kieruje układ w stronę współpracy!
+  \end{myuwaga}
+\end{frame}
+
+% ======================================================================
+% SLAJD 15/21: SYMBIOZA — PRZYPADEK 1 (KOEGZYSTENCJA)
+% ======================================================================
+\begin{frame}{Symbioza, przypadek 1: Stabilna koegzystencja ($b_{12}b_{21}K_1K_2 < 1$)}
+  \vspace{-5pt}
+  {\footnotesize \textbf{Intuicja:} korzyść ze współpracy jest umiarkowana (nie przeważa hamowania logistycznego). Na brzegach dużego prostokąta wokół równowagi wszystkie strzałki kierują się do środka (trajektorie nie uciekną) $\implies$ \textcolor{kolorok}{\textbf{każde dodatnie rozwiązanie zbiega do $(\bar{N}_1, \bar{N}_2)$ powyżej $K_1, K_2$}}.\par}
+
+  \vspace{1pt}
+  \begin{center}
+    \includegraphics[height=0.49\textheight,keepaspectratio]{wykresy/symbioza_1_koegzystencja.png}
+  \end{center}
+  \vspace{-5pt}
+  {\scriptsize \textbf{Wniosek:} samotnie każdy gatunek zatrzymałby się na poziomie $K_1 = K_2 = 2{,}0$, lecz dzięki symbiozie osiągają stabilnie $\bar{N}_1 = 3{,}75$ oraz $\bar{N}_2 = 3{,}50$.\par}
+  \vspace{2pt}
+  {\scriptsize \textcolor{kolorok}{\textbf{W przyrodzie:}} błazenek odgania drapieżniki od ukwiału, a parzydełka ukwiału dają mu bezpieczne schronienie --- oba gatunki są liczniejsze niż w pojedynkę, ale ogranicza je miejsce na rafie.\par}
+\end{frame}
+
+% ======================================================================
+% SLAJD 16/21: SYMBIOZA — PRZYPADEK 2 (MECHANIZM WYBUCHU)
+% ======================================================================
+\begin{frame}{Symbioza, przypadek 2: „Wybuch” populacji ($b_{12}b_{21}K_1K_2 > 1$)}
+  \vspace{-6pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Czym jest wybuch w skończonym czasie?}
+        \footnotesize
+        Wzrost wykładniczy ($e^t$) rośnie bez granic, ale w każdej skończonej chwili $t$ ma skończoną wartość.
+
+        \vspace{3pt}
+        Dla $b_{12}b_{21}K_1K_2 > 1$ izokliny \textbf{nie przecinają się} w $\Rplus^2$, a rozwiązanie ucieka do $+\infty$ już w \textbf{skończonym czasie} $t^*$ (\textbf{asymptota pionowa}).
+      \end{alertblock}
+
+      \vspace{-3pt}
+      \begin{myuwaga}[Co mówi nam ten wynik?]
+        \footnotesize
+        To znana wada prostego modelu (tzw. \emph{„orgia wzajemnej dobroczynności”} wg R. Maya): w naturze nieograniczony wzrost jest niemożliwy.
+
+        \vspace{2pt}
+        (Na granicy $b_{12}b_{21}K_1K_2 = 1$ izokliny są równoległe --- dla symetrycznego układu człony kwadratowe znoszą się i zostaje wzrost wykładniczy $e^{rt}$.)
+      \end{myuwaga}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \pause
+      \begin{block}{Dowód wybuchu (przypadek symetryczny)}
+        \footnotesize
+        Niech $r_1=r_2=r$, $K_1=K_2=K$, $b_{12}=b_{21}=b > \frac{1}{K}$ oraz $N_1(0)=N_2(0)=N_0 > 0$. Z symetrii $N_1(t)=N_2(t)=N(t)$:
+        \[
+          \dot{N} = rN\!\left(1 - \frac{N}{K} + bN\right) = rN + \underbrace{r\!\left(b - \frac{1}{K}\right)}_{\gamma > 0} N^2.
+        \]
+        Skoro $rN > 0$, to $\dot{N} > \gamma N^2$. Dla równania pomocniczego $\dot{y} = \gamma y^2$ z warunkiem $y(0) = N_0$ (rozdzielenie zmiennych):
+        \[
+          y(t) = \frac{N_0}{1 - \gamma N_0 t} \xrightarrow{\;t \to (\gamma N_0)^{-1}\;} +\infty.
+        \]
+        Zatem $N(t) \wlr y(t)$ wybucha najpóźniej w chwili $\bar{t} = (\gamma N_0)^{-1}$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 17/21: SYMBIOZA — PRZYPADEK 2 (WYKRES WYBUCHU)
+% ======================================================================
+\begin{frame}{Symbioza, przypadek 2: Wykres ucieczki do nieskończoności}
+  \vspace{-5pt}
+  {\footnotesize Dla $r_1=r_2=1$, $K_1=K_2=2$, $b_{12}=b_{21}=0{,}8$ mamy $b_{12}b_{21}K_1K_2 = 2{,}56 > 1$. Wszystkie trajektorie z wnętrza uciekają w prawo i w górę, a dla startu $(1,1)$ populacja wybucha dokładnie przy $t^* \approx 1{,}47$ (wcześniej niż górne oszacowanie $\bar{t} \approx 3{,}33$).\par}
+
+  \vspace{1pt}
+  \begin{center}
+    \includegraphics[height=0.49\textheight,keepaspectratio]{wykresy/symbioza_2_wybuch.png}
+  \end{center}
+  \vspace{-5pt}
+  {\scriptsize \textbf{Dlaczego tak się dzieje?} Człon $+b_{12}N_2$ zakłada, że korzyść rośnie liniowo bez końca --- nawet przy miliardzie partnerów każdy kolejny daje ten sam dodatkowy zysk.\par}
+  \vspace{2pt}
+  {\scriptsize \textcolor{kolor1}{\textbf{Absurd w przyrodzie:}} gdyby każda kolejna pszczoła bez końca zapylała nowe kwiaty, a te dawały nektar dla kolejnych rojów bez żadnych granic, w kilka tygodni na jednej łące byłaby nieskończona liczba pszczół i kwiatów!\par}
+\end{frame}
+
+% ======================================================================
+% SLAJD 18/21: NAPRAWA WYBUCHU — NASYCENIE TYPU HOLLINGA II
+% ======================================================================
+\begin{frame}{Jak naprawić wybuch? Symbioza z nasyceniem (Holling II)}
+  \vspace{-2pt}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.68\textwidth}
+      {\scriptsize \textbf{Intuicja:} pomoc partnera ma swój „sufit”. Liniowy człon $b_{ij}N_j$ zastępujemy funkcją z \textbf{nasyceniem typu Hollinga II}:
+      \[
+        \dot{N}_1 = r_1 N_1 \!\left(1 - \frac{N_1}{K_1} + \frac{b_{12} N_2}{1 + c_{12} N_2}\right),\;
+        \dot{N}_2 = r_2 N_2 \!\left(1 - \frac{N_2}{K_2} + \frac{b_{21} N_1}{1 + c_{21} N_1}\right),
+      \]
+      gdzie $c_{ij} > 0$ ustala sufit $b_{ij}/c_{ij}$ $\Rightarrow$ izokliny dążą do asymptot $K_i(1+b_{ij}/c_{ij}) = 6$ i \textbf{zawsze} się przecinają (start $(1{,}0;\, 0{,}5)$ dla rozróżnienia krzywych).\par}
+    \end{column}
+    \begin{column}{0.30\textwidth}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.56, transform shape, >=Latex]
+        \draw[->, thick] (0,0) -- (4.0,0) node[right, font=\footnotesize] {$N_j$};
+        \draw[->, thick] (0,0) -- (0,2.55) node[above, font=\footnotesize] {korzyść};
+        % Liniowa
+        \draw[kolor1, thick, dashed] (0,0) -- (2.7,2.35) node[above right, font=\footnotesize, kolor1] {$b_{ij}N_j$};
+        % Sufit
+        \draw[gray, dotted, thick] (0,1.6) -- (3.85,1.6) node[right, font=\footnotesize, black] {$b_{ij}/c_{ij}$};
+        % Holling II
+        \draw[kolorok, very thick, domain=0:3.75, samples=40] plot (\x, {1.6 * (0.9*\x)/(1 + 0.9*\x)});
+        \node[font=\footnotesize\bfseries, kolorok] at (2.7,0.92) {Holling II};
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+
+  \vspace{0pt}
+  \begin{center}
+    \includegraphics[height=0.42\textheight,keepaspectratio]{wykresy/symbioza_3_nasycenie.png}
+  \end{center}
+  \vspace{-5pt}
+  {\scriptsize \textcolor{kolorok}{\textbf{W przyrodzie:}} pszczoły zwiększają plon jabłoni tylko do momentu zapylenia wszystkich kwiatów --- kolejne ule nic już nie dodają, więc obie populacje stabilizują się na wysokim, lecz skończonym poziomie.\par}
+\end{frame}
+
+% ======================================================================
+% SLAJD 19/21: ZASTOSOWANIA SYMBIOZY — BIOLOGIA, MEDYCYNA I EKONOMIA
+% ======================================================================
+\begin{frame}{Zastosowania modeli symbiozy: od biologii po ekonomię}
+  \vspace{-4pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Biologia i medycyna}
+        \footnotesize
+        \begin{itemize}
+          \setlength{\itemsep}{5pt}
+          \item \textbf{Mikrobiom człowieka} (gospodarz $\leftrightarrow$ bakterie jelitowe): ponad 2000 gatunków bakterii wspiera trawienie, syntezę witamin i odporność w zamian za środowisko i pokarm.
+          \item \textbf{Mikoryza} (rośliny lądowe $\leftrightarrow$ grzyby): grzyby dostarczają minerały z gleby, a rośliny przekazują związki węgla z fotosyntezy.
+          \item \textbf{Błazenek i ukwiał / porosty:} klasyczne przykłady wzajemnej ochrony (fakultatywnej lub obligatoryjnej).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Zastosowania pozabiologiczne i hybrydowe}
+        \footnotesize
+        Formalizm symbiozy stosuje się również poza ekologią (Yukalov, Yukalova, Sornette):
+        \vspace{3pt}
+        \begin{itemize}
+          \setlength{\itemsep}{5pt}
+          \item \textbf{Symbioza przemysłowa} (fabryka A $\leftrightarrow$ fabryka B): odpady jednego zakładu (para odpadowa, granulat) stają się surowcem dla drugiego.
+          \item \textbf{Gospodarka i nauka:} relacje \textbf{firm i banków} oraz \textbf{badań podstawowych i stosowanych} --- brak „nasycenia” grozi tu niestabilnymi bańkami.
+          \item \textbf{Modele mieszane:} w nowszych pracach łączy się oba mechanizmy --- konkurencję wspomaganą mutualizmem.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================
+% SLAJD 20/21: PODSUMOWANIE — KONKURENCJA VS SYMBIOZA
+% ======================================================================
+\begin{frame}{Podsumowanie: konkurencja vs. symbioza}
+  \vspace{-5pt}
+  \begin{center}
+  {\footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Cecha modelu} & \textbf{Konkurencja $(-,-)$} & \textbf{Symbioza $(+,+)$} \\
+    \midrule
+    Izokliny zerowe & malejące (ujemne nachylenie) & rosnące (dodatnie nachylenie) \\
+    Ograniczoność & zawsze ograniczone & zależy od $b_{12}b_{21}K_1K_2$ \\
+    Koegzystencja & poniżej pojemności ($\bar{x}_i < 1$) & \textbf{powyżej pojemności} ($\bar{N}_i > K_i$) \\
+    Punkty na osiach & stabilne lub siodła & \textbf{zawsze siodła} (współpraca wygrywa) \\
+    Główne zjawisko & wykluczenie Gausego / bistabilność & efekt $\bar{N}_i > K_i$ / ryzyko wybuchu \\
+    \bottomrule
+  \end{tabular}}
+  \end{center}
+
+  \pause
+  \vspace{2pt}
+  \begin{exampleblock}{Trzy główne wnioski do zapamiętania}
+    \footnotesize
+    \begin{enumerate}
+      \setlength{\itemsep}{2pt}
+      \item \textbf{Konkurencja:} trwała koegzystencja wymaga $a_{12}, a_{21} < 1$ (każdy gatunek hamuje siebie mocniej niż rywala); inaczej jeden wyklucza drugiego.
+      \item \textbf{Symbioza:} umiarkowana współpraca ($b_{12}b_{21}K_1K_2 < 1$) podnosi oba gatunki ponad ich samotne pojemności środowiska ($\bar{N}_i > K_i$).
+      \item \textbf{Krytyka modelu:} liniowe korzyści prowadzą do niefizycznego wybuchu --- dodanie nasycenia (Holling II) przywraca realizm biologiczny.
+    \end{enumerate}
+  \end{exampleblock}
+\end{frame}
+
+% ======================================================================
+% SLAJD 21/21: BIBLIOGRAFIA
+% ======================================================================
+\begin{frame}{Bibliografia}
+  \vspace{-4pt}
+  \nocite{*}
+  {\renewcommand*{\bibfont}{\footnotesize}
+  \setlength{\bibitemsep}{3pt}
+  \printbibliography[heading=none]}
+\end{frame}
+
+\end{document}
