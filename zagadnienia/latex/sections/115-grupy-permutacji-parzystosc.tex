@@ -1,0 +1,74 @@
+\zagadnienie{115}{Grupy permutacji, transpozycje i parzystość}{Grupy permutacji. Przykłady. Twierdzenie o rozkładzie na transpozycje. Parzystość i nieparzystość permutacji.}
+
+\begin{defi}[Grupa permutacji, cykle i transpozycje]
+    Dla niepustego zbioru $X$ zbiór wszystkich bijekcji $\fun{\sigma}{X}{X}$ ze składaniem $\circ$ tworzy grupę $\operatorname{Sym}(X)$. Dla $X = \{1, \dots, n\}$ oznaczamy ją $S_n$ i nazywamy \textbf{grupą symetryczną} (permutacji) stopnia $n$; jej rząd wynosi $|S_n| = n!$, a dla $n \wlr 3$ grupa $S_n$ jest nieabelowa. Każdą podgrupę grupy $S_n$ nazywamy \textbf{grupą permutacji}.
+    \begin{itemize}
+        \item \textbf{Cykl długości $k$} ($k \wlr 2$), oznaczany $(a_1\, a_2\, \dots\, a_k)$ ($a_i$ parami różne), to permutacja przeprowadzająca $a_1 \mapsto a_2 \mapsto \dots \mapsto a_k \mapsto a_1$ i pozostawiająca pozostałe elementy stałe. Zbiór $\{a_1,\dots,a_k\}$ to nośnik cyklu; cykle o rozłącznych nośnikach komutują.
+        \item \textbf{Transpozycją} nazywamy cykl długości $2$, tj. permutację $(a\, b)$ zamieniającą $a$ z $b$ i niezmieniającą pozostałych elementów.
+    \end{itemize}
+\end{defi}
+
+\begin{tw}[O rozkładzie na cykle rozłączne i transpozycje]
+    Każda permutacja $\sigma \in S_n$ ($n \wlr 2$) rozkłada się jednoznacznie (z dokładnością do kolejności czynników; dla $\sigma=\id$ rozkład pusty) na złożenie cykli parami rozłącznych, a ponadto daje się zapisać jako skończone złożenie transpozycji (rozkład na transpozycje nie jest jednoznaczny).
+\end{tw}
+
+\begin{dow}
+    Relacja $i \sim j \iff \exists m \in \Z:\; \sigma^m(i) = j$ dzieli $\{1,\dots,n\}$ na rozłączne orbity postaci $\{a, \sigma(a), \dots,\allowbreak \sigma^{k-1}(a)\}$. Każda orbita mocy $k \wlr 2$ wyznacza cykl długości $k$, a złożenie wszystkich takich cykli jest równe $\sigma$. Następnie każdy $k$-cykl ($k \wlr 2$) rozkładamy na $k-1$ transpozycji (składanie od prawej do lewej):
+    \[
+        (a_1\, a_2\, \dots\, a_k) = (a_1\, a_k)(a_1\, a_{k-1})\cdots(a_1\, a_3)(a_1\, a_2).
+    \]
+    Istotnie: $a_1 \mapsto a_2$ (dalej $a_2$ stałe); dla $2 \mlr j \mlr k-1$ element $a_j$ przechodzi przez $(a_1\, a_j)$ na $a_1$, a w kolejnym kroku przez $(a_1\, a_{j+1})$ na $a_{j+1}$; wreszcie $a_k \mapsto a_1$ w ostatniej transpozycji. Dla $\sigma = \id$ mamy $\id = (1\,2)(1\,2)$ (lub złożenie $0$ transpozycji).
+\end{dow}
+
+\begin{tw}[Parzystość i znak permutacji --- poprawność definicji]
+    Rozważmy wielomian $\Delta(x_1,\dots,x_n) := \prod_{1 \mlr i < j \mlr n} (x_i - x_j)$ oraz działanie $(\sigma \cdot \Delta)(x_1,\dots,x_n) := \prod_{i < j} (x_{\sigma(i)} - x_{\sigma(j)})$. Dla każdej $\sigma \in S_n$ zachodzi $\sigma \cdot \Delta = \sgn(\sigma)\,\Delta$, gdzie $\sgn(\sigma) \in \{-1, 1\}$ nazywamy \textbf{znakiem permutacji}. Ponadto:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\fun{\sgn}{S_n}{(\{-1,1\}, \cdot)}$ jest homomorfizmem grup oraz $\sgn(\tau) = -1$ dla każdej transpozycji $\tau$;
+        \item jeśli $\sigma = \tau_1 \circ \dots \circ \tau_m$ jest dowolnym rozkładem $\sigma$ na transpozycje, to $\sgn(\sigma) = (-1)^m$ --- w szczególności \textbf{parzystość liczby transpozycji nie zależy od rozkładu};
+        \item równoważnie $\sgn(\sigma) = (-1)^{I(\sigma)}$, gdzie $I(\sigma) := |\setof{(i,j)}{1 \mlr i < j \mlr n \wedge \sigma(i) > \sigma(j)}|$ to \textbf{liczba inwersji} permutacji $\sigma$.
+    \end{enumerate}
+\end{tw}
+
+\begin{defi}[Permutacje parzyste, nieparzyste i grupa alternująca $A_n$]
+    Permutację $\sigma \in S_n$ nazywamy \textbf{parzystą}, gdy $\sgn(\sigma) = 1$ (rozkłada się na parzystą liczbę transpozycji), oraz \textbf{nieparzystą}, gdy $\sgn(\sigma) = -1$. Jądro homomorfizmu znaku $A_n := \ker\sgn \trianglelefteq S_n$ nazywamy \textbf{grupą alternującą}; dla $n \wlr 2$ zachodzi $[S_n : A_n] = 2$, więc $|A_n| = \frac{n!}{2}$. (Własność: $k$-cykl ma znak $(-1)^{k-1}$, więc cykl nieparzystej długości jest parzysty!)
+\end{defi}
+
+\begin{przyklad}[Permutacja w $S_4$ oraz przykłady grup permutacji]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+        Niech $\sigma = \binom{1\ 2\ 3\ 4}{3\ 4\ 2\ 1} \in S_4$. Jej rozkład na cykle i transpozycje:
+        \[
+            \sigma = (1\,3\,2\,4) = (1\,4)(1\,2)(1\,3) \quad (3\text{ transpozycje}).
+        \]
+        Liczba inwersji wynosi $I(\sigma) = 5$: pary $(1,3)$, $(1,4)$, $(2,3)$, $(2,4)$, $(3,4)$ (odpowiadają dokładnie $5$ przecięciom na diagramie strzałkowym). Zatem $\sgn(\sigma) = (-1)^3 = (-1)^5 = -1$, czyli $\sigma$ jest \textbf{nieparzysta}.
+
+        \emph{Inne przykłady grup permutacji:} $A_4$ ($|A_4|=12$), grupa czwórkowa Kleina $V_4 = \{\id, (12)(34), (13)(24), (14)(23)\} \trianglelefteq A_4$, grupa diedralna $D_4 \mlr S_4$ (izometrie kwadratu, $|D_4|=8$). Z tw. Cayleya każda grupa skończona $G$ jest izomorficzna z pewną podgrupą $S_{|G|}$.
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.43\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape,
+            v/.style={circle, draw=blue!70!black, fill=blue!10, thick, minimum size=15pt, inner sep=1pt, font=\scriptsize\bfseries}]
+            % Diagram dwudzielny (inwersje = przecięcia)
+            \node[font=\scriptsize\bfseries, blue!70!black] at (0.85, 2.75) {Diagram $\sigma$ ($5$ przecięć)};
+            \foreach \i in {1,2,3,4} {
+                \fill[blue!70!black] (0, 2.55-0.55*\i) circle (2pt) node[left, font=\scriptsize] {$\i$};
+                \fill[green!50!black] (1.7, 2.55-0.55*\i) circle (2pt) node[right, font=\scriptsize] {$\i$};
+            }
+            \draw[-{Latex[length=3.5pt]}, thick, blue!70!black] (0.06, 2.0) -- (1.64, 0.9);   % 1->3
+            \draw[-{Latex[length=3.5pt]}, thick, blue!70!black] (0.06, 1.45) -- (1.64, 0.35); % 2->4
+            \draw[-{Latex[length=3.5pt]}, thick, red!75!black]  (0.06, 0.9) -- (1.64, 1.45);  % 3->2
+            \draw[-{Latex[length=3.5pt]}, thick, red!75!black]  (0.06, 0.35) -- (1.64, 2.0);  % 4->1
+            % Graf cyklu (1 3 2 4)
+            \node[font=\scriptsize\bfseries, red!75!black] at (4.15, 2.75) {Cykl $(1\,3\,2\,4)$};
+            \node[v] (n1) at (3.45, 2.05) {$1$};
+            \node[v] (n3) at (4.85, 2.05) {$3$};
+            \node[v] (n2) at (4.85, 0.65) {$2$};
+            \node[v] (n4) at (3.45, 0.65) {$4$};
+            \draw[-{Latex[length=4pt]}, thick, red!75!black] (n1) to[bend left=18] (n3);
+            \draw[-{Latex[length=4pt]}, thick, red!75!black] (n3) to[bend left=18] (n2);
+            \draw[-{Latex[length=4pt]}, thick, red!75!black] (n2) to[bend left=18] (n4);
+            \draw[-{Latex[length=4pt]}, thick, red!75!black] (n4) to[bend left=18] (n1);
+            \node[font=\tiny, gray!65!black] at (2.5, -0.05) {$\sgn(\sigma) = (-1)^{4-1} = (-1)^{I(\sigma)} = -1$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

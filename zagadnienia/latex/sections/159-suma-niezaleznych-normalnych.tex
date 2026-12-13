@@ -1,0 +1,58 @@
+\zagadnienie{159}{Rozkład sumy niezależnych zmiennych normalnych}{Rozkład sumy niezależnych zmiennych losowych o rozkładzie normalnym. Dowód w przypadku zmiennych losowych o tym samym rozkładzie.}
+
+\begin{tw}[Stabilność rozkładu normalnego względem sumowania]
+    Niech $X_1, \dots, X_n$ będą niezależnymi zmiennymi losowymi takimi, że $X_k \sim N(\mu_k, \sigma_k^2)$ ($\mu_k \in \R$, $\sigma_k > 0$) dla $k = 1, \dots, n$. Wówczas ich suma ma rozkład normalny:
+    \[
+        S_n \;=\; \sum_{k=1}^n X_k \;\sim\; N\!\left(\sum_{k=1}^n \mu_k,\; \sum_{k=1}^n \sigma_k^2\right).
+    \]
+    W szczególności dla $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} N(\mu, \sigma^2)$ mamy $S_n \sim N(n\mu, n\sigma^2)$ oraz średnią próbkową $\bar{X}_n = \frac{1}{n}S_n \sim N\!\bigl(\mu, \frac{\sigma^2}{n}\bigr)$.
+\end{tw}
+
+\begin{dow}[Dowód (dla $X, Y \stackrel{\text{i.i.d.}}{\sim} N(\mu, \sigma^2)$)]
+    Niech $X, Y$ będą niezależnymi zmiennymi o tym samym rozkładzie $N(\mu, \sigma^2)$ ($\sigma > 0$), czyli o wspólnej gęstości $f(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\bigl(-\frac{(x-\mu)^2}{2\sigma^2}\bigr)$. Ponieważ $X$ i $Y$ są niezależnymi zmiennymi ciągłymi, gęstość ich sumy $Z := X + Y$ wyraża się splotem $f_Z(z) = (f * f)(z) = \int_\R f(x)\,f(z - x)\dd x$:
+    \[
+        f_Z(z) \;=\; \frac{1}{2\pi\sigma^2}\int_{-\infty}^{+\infty} \exp\!\left(-\frac{(x - \mu)^2 + (z - x - \mu)^2}{2\sigma^2}\right)\dd x.
+    \]
+    Uzupełniamy licznik wykładnika do kwadratu względem $x$. Kładąc $u := x - \mu$ oraz $w := z - 2\mu$ (wtedy $z - x - \mu = w - u$ oraz $u - \frac{w}{2} = x - \frac{z}{2}$), mamy:
+    \[
+        (x - \mu)^2 + (z - x - \mu)^2 \;=\; u^2 + (w - u)^2 \;=\; 2u^2 - 2uw + w^2 \;=\; 2\!\left(u - \frac{w}{2}\right)^{\!2} + \frac{w^2}{2} \;=\; 2\!\left(x - \frac{z}{2}\right)^{\!2} + \frac{(z - 2\mu)^2}{2}.
+    \]
+    Po podzieleniu przez $-2\sigma^2$ wykładnik rozpada się na $-\frac{(x - z/2)^2}{\sigma^2} - \frac{(z - 2\mu)^2}{4\sigma^2}$. Wyłączając czynnik niezależny od $x$ przed całkę, a następnie podstawiając $t = \frac{x - z/2}{\sigma}$ ($\dd x = \sigma\dd t$) i korzystając z całki Gaussa $\int_{-\infty}^{+\infty} e^{-t^2}\dd t = \sqrt{\pi}$, otrzymujemy dla każdego $z \in \R$:
+    \begin{align*}
+        f_Z(z) &= \frac{1}{2\pi\sigma^2}\exp\!\left(-\frac{(z - 2\mu)^2}{2(2\sigma^2)}\right)\int_{-\infty}^{+\infty}\exp\!\left(-\frac{\bigl(x - \frac{z}{2}\bigr)^2}{\sigma^2}\right)\dd x \\
+        &= \frac{\sigma\sqrt{\pi}}{2\pi\sigma^2}\exp\!\left(-\frac{(z - 2\mu)^2}{2(2\sigma^2)}\right)
+        \;=\; \frac{1}{(\sigma\sqrt{2})\sqrt{2\pi}}\exp\!\left(-\frac{(z - 2\mu)^2}{2(2\sigma^2)}\right).
+    \end{align*}
+    Jest to dokładnie gęstość rozkładu $N(2\mu, 2\sigma^2)$, skąd $X + Y \sim N(2\mu, 2\sigma^2)$ (dla dowolnego $n$ i różnych parametrów --- por.\ Uwaga~159.2(1)).
+\end{dow}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+\begin{uwaga}[Dowód ogólny, niezależność i tw.\ Craméra]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Dowód dla dowolnego $n$ i różnych parametrów:} dla niezależnych $X_k \sim N(\mu_k, \sigma_k^2)$ funkcja charakterystyczna sumy jest iloczynem:
+        \[
+            \varphi_{S_n}(t) = \prod_{k=1}^n \exp\!\Bigl(i\mu_k t - \tfrac{1}{2}\sigma_k^2 t^2\Bigr) = \exp\!\Bigl(i\mu t - \tfrac{1}{2}\sigma^2 t^2\Bigr),
+        \]
+        gdzie $\mu = \sum_{k=1}^n \mu_k$ oraz $\sigma^2 = \sum_{k=1}^n \sigma_k^2$. Z jednoznaczności funkcji charakterystycznej wynika $S_n \sim N(\mu, \sigma^2)$.
+        \item \textbf{Istotność niezależności:} bez niej suma zmiennych $N(0,1)$ może nie być normalna --- dla $X \sim N(0,1)$ oraz $Y := X$ gdy $|X|\mlr 1$, $Y := -X$ gdy $|X| > 1$ mamy $Y \sim N(0,1)$, lecz $\PP(X+Y = 0) = \PP(|X| > 1) \approx 0{,}317 > 0$ (atom w $0$).
+        \item \textbf{Twierdzenie Craméra (odwrotne):} jeśli niezależne $X, Y$ spełniają $X + Y \sim N(\mu, \sigma^2)$, to $X$ i $Y$ same mają rozkłady normalne (ewentualnie zdegenerowane, tj.\ stałe $\delta_c$, $\sigma = 0$).
+    \end{enumerate}
+\end{uwaga}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{4pt}
+    \centering
+    \begin{tikzpicture}[scale=0.78, >=Stealth]
+        \draw[->, gray!75] (-3.1,0) -- (3.2,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!75] (0,-0.2) -- (0,2.75) node[above, black, font=\scriptsize] {$f(x)$};
+        % Skala y: *4.2
+        \draw[thick, green!50!black, densely dotted, domain=-2.8:2.8, samples=80, smooth] plot (\x, {2.370*exp(-\x*\x)});
+        \fill[blue!10, domain=-2.95:2.95, samples=80] (-2.95,0) -- plot (\x, {1.676*exp(-\x*\x/2)}) -- (2.95,0) -- cycle;
+        \draw[very thick, blue!70!black, domain=-2.95:2.95, samples=80, smooth] plot (\x, {1.676*exp(-\x*\x/2)});
+        \draw[very thick, red!75!black, densely dashed, domain=-3.05:3.05, samples=80, smooth] plot (\x, {1.185*exp(-\x*\x/4)});
+        \node[green!50!black, font=\scriptsize, anchor=west] at (0.42,2.30) {$\bar{X}_2 \sim N(0,\frac{1}{2})$};
+        \node[blue!70!black, font=\scriptsize, anchor=west] at (0.95,1.48) {$X \sim N(0,1)$};
+        \node[red!75!black, font=\scriptsize, anchor=west] at (1.42,0.88) {$X{+}Y \sim N(0,2)$};
+        \node[font=\scriptsize, align=center] at (0,-0.72) {Dla niezależnych $X, Y \sim N(0,1)$:\\[-1pt] suma się spłaszcza, średnia koncentruje};
+    \end{tikzpicture}
+\end{minipage}

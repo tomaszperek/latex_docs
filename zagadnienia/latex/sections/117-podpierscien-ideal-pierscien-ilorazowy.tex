@@ -1,0 +1,68 @@
+\zagadnienie{117}{Podpierścień, ideał i pierścień ilorazowy}{Definicje podpierścienia, ideału i pierścienia ilorazowego. Przykłady.}
+
+\begin{defi}[Podpierścień i ideał]
+    Niech $(R, +, \cdot)$ będzie pierścieniem.
+    \begin{itemize}
+        \item Niepusty podzbiór $S \subs R$ jest \textbf{podpierścieniem} pierścienia $R$, jeśli jest zamknięty na odejmowanie i mnożenie: $\forall a, b \in S:\; a - b \in S \;\wedge\; ab \in S$ (wtedy $S$ z działaniami zawężonymi jest pierścieniem). W pierścieniach z jedynką wymaga się zwykle dodatkowo $1_R \in S$.
+        \item Podzbiór $I \subs R$ będący \textbf{podgrupą} grupy $(R,+)$ nazywamy \textbf{ideałem lewostronnym}, jeśli $\forall r \in R\;\forall a \in I:\; ra \in I$ (tj. $RI \subs I$), \textbf{prawostronnym}, jeśli $IR \subs I$, a \textbf{ideałem (obustronnym)}, ozn. $I \trianglelefteq R$, jeśli jest jednocześnie lewo- i prawostronny (\emph{własność pochłaniania}). W pierścieniu przemiennym trzy pojęcia pokrywają się.
+        \item Dla pierścienia przemiennego z jedynką i $a \in R$ zbiór $(a) := aR = \setof{ar}{r \in R}$ jest najmniejszym ideałem zawierającym $a$ --- \textbf{ideałem głównym} generowanym przez $a$.
+    \end{itemize}
+    Każdy ideał jest podpierścieniem (w sensie bez wymogu $1_R \in S$); ideał właściwy $I \subsetneq R$ pierścienia z jedynką nie zawiera $1_R$, gdyż z $1_R \in I$ wynika $r = r\cdot 1_R \in I$ dla każdego $r \in R$, czyli $I = R$.
+\end{defi}
+
+\begin{defi}[Pierścień ilorazowy]
+    Niech $I \trianglelefteq R$. Na zbiorze warstw $R/I := \setof{a + I}{a \in R}$ (klas abstrakcji relacji $a \sim b \iff a - b \in I$) określamy
+    \[
+        (a + I) + (b + I) := (a + b) + I, \qquad (a + I)(b + I) := ab + I .
+    \]
+    Działania są \textbf{dobrze określone}: dodawanie --- bo $(I,+)$ jest podgrupą normalną abelowej grupy $(R,+)$; mnożenie --- dzięki pochłanianiu: jeśli $a' = a + i$, $b' = b + j$ ($i, j \in I$), to
+    \[
+        a'b' = ab + \underbrace{aj}_{\in I} + \underbrace{ib}_{\in I} + \underbrace{ij}_{\in I} \in ab + I .
+    \]
+    $(R/I, +, \cdot)$ jest pierścieniem (\textbf{ilorazowym}) o zerze $0 + I = I$; dziedziczy przemienność i jedynkę $1 + I$ z $R$.
+\end{defi}
+
+\begin{tw}[Ideały a jądra homomorfizmów]
+    Jeśli $\fun{\varphi}{R}{P}$ jest homomorfizmem pierścieni (tj. zachowuje dodawanie i mnożenie), to $\ker\varphi := \varphi^{-1}(0) \trianglelefteq R$ (bo $\varphi(ra) = \varphi(r)\cdot 0 = 0$ i analogicznie $\varphi(ar) = 0$ dla $a \in \ker\varphi$). Odwrotnie, każdy ideał $I \trianglelefteq R$ jest jądrem rzutu kanonicznego $\fun{\pi}{R}{R/I}$, $\pi(a) = a + I$. Ponadto (\textbf{tw. o izomorfizmie}) $R/\ker\varphi \cong \varphi(R)$ poprzez $a + \ker\varphi \mapsto \varphi(a)$.
+\end{tw}
+
+\begin{przyklad}[Przykłady i kontrprzykład]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.58\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item $n\Z = (n) \trianglelefteq \Z$; każdy ideał $\Z$ jest tej postaci (dla niezerowego ideału $n$ jest jego najmniejszym dodatnim elementem). Dla $n \wlr 1$: $\Z/n\Z = \{\bar 0, \dots, \overline{n-1}\} \cong \Z_n$.
+            \item $\R[x]/(x^2+1) \cong \C$: homomorfizm $\varphi(f) = f(i)$ jest suriekcją ($a + bx \mapsto a + bi$), a $\ker\varphi = (x^2+1)$, bo z $f = q\cdot(x^2+1) + ax + b$ i $f(i) = ai + b = 0$ mamy $a = b = 0$.
+            \item $\Z \subs \Q$ jest \textbf{podpierścieniem, ale nie ideałem}: $\tfrac12 \cdot 1 = \tfrac12 \notin \Z$.
+            \item W $M_2(\R)$ zbiór macierzy postaci $\bigl(\begin{smallmatrix}a&0\\c&0\end{smallmatrix}\bigr)$ jest ideałem lewostronnym, ale nie prawostronnym; $M_n(\R)$ ma tylko ideały obustronne $\{0\}$ i $M_n(\R)$.
+            \item Jądro ewaluacji $C([0,1]) \ni f \mapsto f(\tfrac12) \in \R$ to ideał $\setof{f}{f(\tfrac12) = 0}$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.40\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.9, transform shape]
+            \node[font=\scriptsize\bfseries] at (-0.75,2.45) {$\Z$};
+            \draw[->, gray!60] (-0.4,2.45) -- (5.6,2.45);
+            \foreach \k in {-1,0,...,8} {
+                \pgfmathtruncatemacro{\r}{mod(\k+3,3)}
+                \ifnum\r=0 \def\col{red!75!black}\fi
+                \ifnum\r=1 \def\col{blue!70!black}\fi
+                \ifnum\r=2 \def\col{green!50!black}\fi
+                \fill[\col] ({0.55*\k+0.55},2.45) circle (2.3pt);
+                \node[font=\tiny, above=2pt] at ({0.55*\k+0.55},2.45) {$\k$};
+            }
+            % klasy
+            \node[draw=red!75!black, fill=red!8, rounded corners=3pt, font=\scriptsize, minimum width=1.4cm] (A) at (0.4,0.8) {$3\Z = \bar 0$};
+            \node[draw=blue!70!black, fill=blue!8, rounded corners=3pt, font=\scriptsize, minimum width=1.4cm] (B) at (2.5,0.8) {$1 + 3\Z$};
+            \node[draw=green!50!black, fill=green!8, rounded corners=3pt, font=\scriptsize, minimum width=1.4cm] (C) at (4.6,0.8) {$2 + 3\Z$};
+            \draw[-{Latex[length=3pt]}, red!75!black] (0.55,2.2) -- (A.north);
+            \draw[-{Latex[length=3pt]}, red!75!black] (2.2,2.2) -- (A.north east);
+            \draw[-{Latex[length=3pt]}, blue!70!black] (1.1,2.2) -- (B.north west);
+            \draw[-{Latex[length=3pt]}, blue!70!black] (2.75,2.2) -- (B.north);
+            \draw[-{Latex[length=3pt]}, green!50!black] (1.65,2.2) -- (C.north west);
+            \draw[-{Latex[length=3pt]}, green!50!black] (3.3,2.2) -- (C.north);
+            \node[font=\small\bfseries] at (5.55,1.6) {$\pi$};
+            \draw[decorate, decoration={brace, mirror, amplitude=4pt}] (-0.35,0.35) -- (5.35,0.35);
+            \node[font=\scriptsize, align=center] at (2.5,-0.15) {$\Z/3\Z$: $\bar 2 \cdot \bar 2 = \bar 4 = \bar 1$, $\;\bar 1 + \bar 2 = \bar 0$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

@@ -1,0 +1,79 @@
+\zagadnienie{71}{Granica ciągu liczb zespolonych}{Definicja granicy ciągu liczb zespolonych. Zbieżność części rzeczywistej i urojonej ciągu zespolonego. Własności granic i ich dowody. Przykład.}
+
+\begin{defi}[Granica ciągu liczb zespolonych]
+    \textbf{Ciągiem liczb zespolonych} nazywamy funkcję $\fun{z}{\N_+}{\C}$, oznaczaną $(z_n)_{n=1}^\infty$. Mówimy, że ciąg $(z_n)$ jest \textbf{zbieżny do granicy} $z_0 \in \C$ (piszemy $\lim_{n\to\infty} z_n = z_0$ lub $z_n \to z_0$), gdy
+    \[
+        \forall\,\eps > 0\;\exists\, N \in \N_+\;\forall\, n \wlr N:\qquad \abs{z_n - z_0} < \eps.
+    \]
+    Geometrycznie: w każdym kole otwartym $B(z_0, \eps) = \setof{z \in \C}{\abs{z - z_0} < \eps}$ leżą prawie wszystkie wyrazy ciągu $(z_n)$.
+\end{defi}
+
+\begin{tw}[Zbieżność części rzeczywistej i urojonej]
+    Niech $z_n = x_n + i y_n$ oraz $z_0 = x_0 + i y_0$, gdzie $x_n = \re z_n$, $y_n = \im z_n$, $x_0, y_0 \in \R$. Wówczas
+    \[
+        \lim_{n\to\infty} z_n = z_0 \iff \Big(\lim_{n\to\infty} x_n = x_0 \;\wedge\; \lim_{n\to\infty} y_n = y_0\Big).
+    \]
+\end{tw}
+\begin{dow}
+    $(\Rightarrow)$ Niech $z_n \to z_0$ i ustalmy $\eps > 0$. Istnieje $N \in \N_+$ takie, że dla wszystkich $n \wlr N$ zachodzi $\abs{z_n - z_0} < \eps$. Z nierówności modułowych $\abs{x_n - x_0} = \abs{\re(z_n - z_0)} \mlr \abs{z_n - z_0} < \eps$ oraz $\abs{y_n - y_0} = \abs{\im(z_n - z_0)} \mlr \abs{z_n - z_0} < \eps$, skąd $x_n \to x_0$ i $y_n \to y_0$.
+
+    $(\Leftarrow)$ Niech $x_n \to x_0$, $y_n \to y_0$ oraz $\eps > 0$. Istnieją $N_1, N_2 \in \N_+$ takie, że $\abs{x_n - x_0} < \frac{\eps}{\sqrt{2}}$ dla $n \wlr N_1$ oraz $\abs{y_n - y_0} < \frac{\eps}{\sqrt{2}}$ dla $n \wlr N_2$. Wówczas dla $n \wlr N := \max\{N_1, N_2\}$ mamy
+    \[
+        \abs{z_n - z_0} = \sqrt{(x_n - x_0)^2 + (y_n - y_0)^2} < \sqrt{\frac{\eps^2}{2} + \frac{\eps^2}{2}} = \eps, \qquad \text{więc } z_n \to z_0. \qedhere
+    \]
+\end{dow}
+
+\begin{tw}[Własności granic ciągów zespolonych]
+    Jeśli $\lim_{n\to\infty} z_n = z_0$ oraz $\lim_{n\to\infty} w_n = w_0$, to:
+    \begin{enumerate}[label=(\arabic*)]
+        \item granica ciągu jest jedyna, a sam ciąg $(z_n)$ jest ograniczony ($\exists\, M > 0\;\forall\, n \in \N_+:\; \abs{z_n} \mlr M$);
+        \item $\lim_{n\to\infty} \bar{z}_n = \bar{z}_0$ oraz $\lim_{n\to\infty} \abs{z_n} = \abs{z_0}$;
+        \item $\lim_{n\to\infty}(z_n \pm w_n) = z_0 \pm w_0$, \; $\lim_{n\to\infty}(z_n w_n) = z_0 w_0$, \; a jeśli $w_0 \neq 0$ (wówczas $w_n \neq 0$ dla dostatecznie dużych $n$), to $\lim_{n\to\infty}\frac{z_n}{w_n} = \frac{z_0}{w_0}$.
+    \end{enumerate}
+\end{tw}
+\begin{dow}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \emph{Jedyność:} Gdyby $z_n \to z_0$ i $z_n \to z_0'$, to dla dowolnego $\eps > 0$ i dostatecznie dużych $n$: $\abs{z_0 - z_0'} \mlr \abs{z_0 - z_n} + \abs{z_n - z_0'} < 2\eps$, skąd $z_0 = z_0'$. \emph{Ograniczoność:} dla $\eps = 1$ istnieje $N$ takie, że $\forall\, n \wlr N:\; \abs{z_n} \mlr \abs{z_n - z_0} + \abs{z_0} < 1 + \abs{z_0}$, zatem $M := \max\{\abs{z_1}, \dots, \abs{z_{N-1}}, 1 + \abs{z_0}\}$ ogranicza ciąg.
+        \item Wynika wprost z $\abs{\bar{z}_n - \bar{z}_0} = \abs{\overline{z_n - z_0}} = \abs{z_n - z_0} \to 0$ oraz $\abs{\abs{z_n} - \abs{z_0}} \mlr \abs{z_n - z_0} \to 0$.
+        \item \emph{Suma/różnica:} $\abs{(z_n \pm w_n) - (z_0 \pm w_0)} \mlr \abs{z_n - z_0} + \abs{w_n - w_0} \to 0$.
+        \emph{Iloczyn:} z (1) mamy $\abs{z_n} \mlr M$, więc $\abs{z_n w_n - z_0 w_0} = \abs{z_n(w_n - w_0) + (z_n - z_0)w_0} \mlr M\abs{w_n - w_0} + \abs{w_0}\abs{z_n - z_0} \to 0$.
+        \emph{Iloraz ($w_0 \neq 0$):} dla $\eps_0 = \frac{1}{2}\abs{w_0}$ istnieje $N_0$ takie, że $\forall\, n \wlr N_0:\; \abs{w_n - w_0} < \frac{1}{2}\abs{w_0}$, skąd $\abs{w_n} \wlr \abs{w_0} - \abs{w_n - w_0} > \frac{1}{2}\abs{w_0} > 0$. Zatem dla $n \wlr N_0$:
+        \[
+            \abs{\frac{1}{w_n} - \frac{1}{w_0}} = \frac{\abs{w_0 - w_n}}{\abs{w_n}\abs{w_0}} < \frac{2}{\abs{w_0}^2}\abs{w_n - w_0} \xrightarrow{n\to\infty} 0,
+        \]
+        czyli $\frac{1}{w_n} \to \frac{1}{w_0}$, a z granicy iloczynu $\frac{z_n}{w_n} = z_n\cdot\frac{1}{w_n} \to \frac{z_0}{w_0}$. \qedhere
+    \end{enumerate}
+\end{dow}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.60\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item Dla $z_n = \frac{2n+1}{n} + i\,\frac{\sin n}{n} = \left(2 + \frac{1}{n}\right) + i\,\frac{\sin n}{n}$ mamy $\re z_n \to 2$ oraz $\abs{\im z_n} \mlr \frac{1}{n} \to 0$, więc $\lim_{n\to\infty} z_n = 2$.
+            \item Dla $u_n = \frac{i^n}{n}$ zachodzi $\abs{u_n - 0} = \frac{1}{n} \to 0$, skąd $u_n \to 0$. Natomiast ciąg $w_n = i^n$ jest rozbieżny, ponieważ jego część rzeczywista przyjmuje okresowo wartości $0, -1, 0, 1, \dots$ (np.\ podciągi $\re(i^{4k})=1$ i $\re(i^{4k+2})=-1$ mają różne granice), więc nie ma granicy.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.37\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.76, transform shape]
+            \draw[->, >=Stealth, thick] (-0.4, 0) -- (4.3, 0) node[right] {\scriptsize $\re$};
+            \draw[->, >=Stealth, thick] (0, -0.3) -- (0, 2.75) node[above] {\scriptsize $\im$};
+            % Koło B(z0, eps)
+            \coordinate (Z0) at (2.4, 1.45);
+            \fill[blue!10] (Z0) circle (0.95);
+            \draw[blue!70!black, dashed, thick] (Z0) circle (0.95);
+            \draw[blue!70!black, <->, >=Stealth] (Z0) -- ++(35:0.95) node[midway, above left, font=\tiny] {$\eps$};
+            \fill[red!75!black] (Z0) circle (2pt) node[below, font=\scriptsize] {$z_0$};
+            \node[above right, font=\scriptsize, blue!70!black] at (3.05, 2.15) {$B(z_0,\eps)$};
+            % Wyrazy poza kołem
+            \foreach \x/\y/\lbl in {0.45/0.45/$z_1$, 0.95/2.35/$z_2$, 1.45/0.4/$z_3$} {
+                \fill[red!75!black] (\x,\y) circle (1.7pt) node[above, font=\tiny] {\lbl};
+            }
+            % Wyrazy w kole
+            \foreach \x/\y in {1.85/1.85, 2.85/1.95, 2.95/1.15, 2.1/1.05, 2.65/1.62, 2.25/1.58, 2.52/1.38} {
+                \fill[blue!70!black] (\x,\y) circle (1.7pt);
+            }
+            \node[right, font=\tiny, blue!70!black] at (2.92, 1.95) {$z_N$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

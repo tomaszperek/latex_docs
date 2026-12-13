@@ -1,0 +1,90 @@
+\zagadnienie{48}{Gradient, pochodna kierunkowa i poziomice}{Definicja gradientu, związek z pochodną kierunkową, poziomice funkcji, interpretacja geometryczna, przykłady.}
+
+\begin{defi}[Gradient]
+    Niech $U \subs \Rn$ będzie zbiorem otwartym, a $\fun{f}{U}{\R}$ ma w punkcie $x_0 \in U$ wszystkie pochodne cząstkowe pierwszego rzędu. \textbf{Gradientem} funkcji $f$ w punkcie $x_0$ nazywamy wektor
+    \[
+        \nabla f(x_0) = \operatorname{grad} f(x_0) \coloneqq \left(\frac{\partial f}{\partial x_1}(x_0), \frac{\partial f}{\partial x_2}(x_0), \dots, \frac{\partial f}{\partial x_n}(x_0)\right) \in \Rn.
+    \]
+\end{defi}
+
+\begin{tw}[Związek gradientu z pochodną kierunkową]
+    Jeśli $\fun{f}{U}{\R}$ jest różniczkowalna w $x_0 \in U$, to dla każdego wektora $v \in \Rn \setminus \{0\}$ istnieje pochodna kierunkowa $\frac{\partial f}{\partial v}(x_0)$ i wyraża się iloczynem skalarnym:
+    \[
+        \frac{\partial f}{\partial v}(x_0) = \inner{\nabla f(x_0)}{v} = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(x_0) v_i.
+    \]
+\end{tw}
+\begin{dow}
+    Z różniczkowalności $f$ w $x_0$ mamy $f(x_0 + tv) - f(x_0) = Df(x_0)(tv) + o(\norm{tv}) = t\inner{\nabla f(x_0)}{v} + o(\abs{t})$ przy $t \to 0$. Dzieląc przez $t$ i przechodząc do granicy $t \to 0$, dostajemy $\frac{\partial f}{\partial v}(x_0) = \inner{\nabla f(x_0)}{v}$.
+\end{dow}
+
+\begin{wn}[Interpretacja geometryczna --- kierunek najszybszego wzrostu]
+    Niech $f$ będzie różniczkowalna w $x_0$ oraz $\nabla f(x_0) \neq 0$. Dla każdego wersora $v \in \Rn$ ($\norm{v}=1$), na mocy nierówności Cauchy'ego--Schwarza:
+    \[
+        -\norm{\nabla f(x_0)} \mlr \frac{\partial f}{\partial v}(x_0) = \inner{\nabla f(x_0)}{v} = \norm{\nabla f(x_0)}\cos\angle(\nabla f(x_0), v) \mlr \norm{\nabla f(x_0)}.
+    \]
+    Wobec tego:
+    \begin{itemize}
+        \item pochodna kierunkowa osiąga \textbf{maksimum} równe $\norm{\nabla f(x_0)}$ dokładnie w kierunku $v = \frac{\nabla f(x_0)}{\norm{\nabla f(x_0)}}$ (\emph{kierunek najszybszego wzrostu}),
+        \item osiąga \textbf{minimum} równe $-\norm{\nabla f(x_0)}$ w kierunku przeciwnym $v = -\frac{\nabla f(x_0)}{\norm{\nabla f(x_0)}}$ (\emph{najszybszy spadek}),
+        \item zeruje się dla kierunków prostopadłych do gradientu ($\inner{\nabla f(x_0)}{v} = 0$).
+    \end{itemize}
+\end{wn}
+
+\begin{defi}[Poziomica / warstwica funkcji]
+    Dla $\fun{f}{U}{\R}$ i stałej $c \in \R$ \textbf{poziomicą} (dla $n=2$: warstwicą, dla $n \wlr 3$: powierzchnią/hiperpowierzchnią poziomą) funkcji $f$ na poziomie $c$ nazywamy zbiór
+    \[
+        S_c \coloneqq \setof{x \in U}{f(x) = c} = f^{-1}(\{c\}).
+    \]
+\end{defi}
+
+\begin{tw}[Prostopadłość gradientu do poziomicy]
+    Niech $\fun{f}{U}{\R}$ będzie różniczkowalna w $x_0 \in S_c$. Jeśli $\fun{\gamma}{(-\delta, \delta)}{S_c}$ jest krzywą różniczkowalną taką, że $\gamma(0) = x_0$, to $\inner{\nabla f(x_0)}{\gamma'(0)} = 0$. W szczególności, gdy $\nabla f(x_0) \neq 0$, wektor $\nabla f(x_0)$ jest \textbf{normalny} (prostopadły) do poziomicy $S_c$ w punkcie $x_0$.
+\end{tw}
+\begin{dow}
+    Ponieważ $f(\gamma(t)) = c$ dla $t \in (-\delta,\delta)$, z reguły łańcucha w $t=0$ otrzymujemy $0 = \left.\frac{\dd}{\dd t}f(\gamma(t))\right|_{t=0} = \inner{\nabla f(\gamma(0))}{\gamma'(0)} = \inner{\nabla f(x_0)}{\gamma'(0)}$.
+\end{dow}
+
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \vspace{0pt}
+    \begin{przyklad}
+        Niech $f(x,y) = x^2 + 2y^2$. Poziomice $S_c$ dla $c > 0$ są współśrodkowymi elipsami $\frac{x^2}{c} + \frac{y^2}{c/2} = 1$, a $S_0 = \{(0,0)\}$. Mamy $\nabla f(x,y) = (2x, 4y)$. W punkcie $x_0 = (1,1) \in S_3$:
+        \begin{itemize}
+            \item $\nabla f(1,1) = (2,4)$, więc kierunek najszybszego wzrostu to $v = \frac{1}{\sqrt{5}}(1,2)$, a maksymalna szybkość wzrostu wynosi $\norm{\nabla f(1,1)} = 2\sqrt{5}$;
+            \item styczna do poziomicy $S_3$ w $(1,1)$ ma równanie $\inner{(2,4)}{(x-1, y-1)} = 0$, czyli $x + 2y = 3$.
+        \end{itemize}
+        Analogicznie w $\R^3$ dla $h(x,y,z) = x^2+y^2+z^2$ poziomice $S_c$ ($c>0$) są sferami o promieniu $\sqrt{c}$, a $\nabla h(x) = 2x$ jest wektorem promieniowym prostopadłym do sfery.
+    \end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.82, transform shape]
+        % Osie
+        \draw[->, >=Stealth] (-2.6,0) -- (2.9,0) node[right] {\scriptsize $x$};
+        \draw[->, >=Stealth] (0,-1.85) -- (0,2.35) node[above] {\scriptsize $y$};
+        % Elipsy poziomice x^2 + 2y^2 = c dla c = 1, 2, 3, 4.5
+        \draw[blue!35, thin] (0,0) ellipse (1.0 and 0.707);
+        \draw[blue!55, thin] (0,0) ellipse (1.414 and 1.0);
+        \draw[blue!75!black, thick] (0,0) ellipse (1.732 and 1.225);
+        \draw[blue!45, thin] (0,0) ellipse (2.121 and 1.5);
+        % Etykiety c
+        \node[blue!60!black, font=\tiny] at (-0.62,-0.78) {$c\!=\!1$};
+        \node[blue!75!black, font=\tiny] at (-1.58,-0.98) {$S_3$};
+        \node[blue!55!black, font=\tiny] at (-2.08,-1.35) {$c\!=\!4.5$};
+        % Punkt (1,1) na S_3
+        \coordinate (P) at (1,1);
+        % Styczna x + 2y = 3: przechodzi przez (-0.2, 1.6) i (2.2, 0.4)
+        \draw[green!50!black, thick] (-0.2,1.6) -- (2.2,0.4);
+        % Wektor styczny
+        \draw[->, >=Stealth, green!45!black, thick] (P) -- (1.8,0.6) node[right=1pt, font=\scriptsize] {$\gamma'(0)$};
+        % Wektor gradientu (skalowany 0.32 -> kierunek (0.64, 1.28))
+        \draw[->, >=Stealth, red!75!black, very thick] (P) -- (1.64,2.28) node[right=1pt, font=\scriptsize] {$\nabla f(1,1)$};
+        % Symbol kąta prostego w P między (1,2) a (2,-1)
+        \draw[gray!80!black, thin] (1.09,1.18) -- (1.27,1.09) -- (1.18,0.91);
+        \fill[black] (P) circle (1.8pt) node[above left=0pt, font=\scriptsize, fill=white, fill opacity=0.75, text opacity=1, inner sep=0.5pt] {$(1,1)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}
+    Wzór $\frac{\partial f}{\partial v}(x_0) = \inner{\nabla f(x_0)}{v}$ wymaga \textbf{różniczkowalności} $f$ w $x_0$, a nie samego istnienia gradientu. Dla $g(x,y) = \frac{xy}{x^2+y^2}$ ($g(0,0)=0$) mamy $\nabla g(0,0) = (0,0)$, mimo że $\frac{\partial g}{\partial v}(0,0)$ nie istnieje dla $v_1 v_2 \neq 0$.
+\end{uwaga}

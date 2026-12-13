@@ -1,0 +1,68 @@
+\zagadnienie{145}{Warunek Lipschitza i twierdzenie Picarda--Lindelöfa}{Warunek Lipschitza i jego zastosowanie do twierdzenia o istnieniu i jednoznaczności rozwiązania równania zwyczajnego I-go rzędu. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Warunek Lipschitza względem drugiej zmiennej]
+    Niech $\fun{f}{D}{\R}$, gdzie $D \subs \R^2$. Mówimy, że funkcja $f$ spełnia w zbiorze $D$ \textbf{warunek Lipschitza względem drugiej zmiennej} (ze stałą $L \wlr 0$), jeżeli:
+    \begin{equation*}
+        \forall (x, y_1), (x, y_2) \in D:\quad \abs{f(x, y_1) - f(x, y_2)} \mlr L\,\abs{y_1 - y_2}.
+    \end{equation*}
+    Mówimy, że $f$ spełnia ten warunek \textbf{lokalnie} w zbiorze otwartym $\Omega \subs \R^2$, jeśli każdy punkt $(x_0, y_0) \in \Omega$ ma otoczenie $U \subs \Omega$, na którym $f$ jest lipschitzowska względem $y$ (ze stałą $L_U$ mogącą zależeć od $U$).
+\end{defi}
+
+\begin{fakt}[Warunek dostateczny]
+    Jeżeli na prostokącie $R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]$ istnieje pochodna cząstkowa $\frac{\partial f}{\partial y}$ i jest ograniczona: $\sup_{(x,y)\in R} \abs{\frac{\partial f}{\partial y}(x,y)} = L < +\infty$ (w szczególności gdy $f \in C^1$ na otoczeniu $R$), to na mocy twierdzenia Lagrange'a o wartości średniej $f$ spełnia na $R$ warunek Lipschitza względem $y$ ze stałą $L$.
+\end{fakt}
+
+\begin{tw}[Picarda--Lindelöfa o lokalnym istnieniu i jednoznaczności]
+    Niech $R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]$ ($a, b > 0$). Jeśli $\fun{f}{R}{\R}$ jest ciągła na $R$, ograniczona przez $M := \sup_{(x,y)\in R} \abs{f(x, y)}$ oraz spełnia na $R$ warunek Lipschitza względem zmiennej $y$ ze stałą $L \wlr 0$, to zagadnienie Cauchy'ego
+    \begin{equation*}
+        y' = f(x, y), \qquad y(x_0) = y_0
+    \end{equation*}
+    posiada \textbf{dokładnie jedno} rozwiązanie $\varphi \in C^1(I_h)$ na przedziale $I_h = [x_0 - h, x_0 + h]$, gdzie
+    \begin{equation*}
+        h = \min\left(a,\, \frac{b}{M}\right) \qquad (\text{dla } M = 0 \text{ przyjmujemy } h = a).
+    \end{equation*}
+\end{tw}
+
+\begin{zarys}[Zarys dowodu (operator Picarda i tw. Banacha o punkcie stałym)]
+    Dla $f$ ciągłej zagadnienie Cauchy'ego jest równoważne równaniu $\varphi(x) = (T\varphi)(x)$ dla \textbf{operatora Picarda} $(T\varphi)(x) := y_0 + \int_{x_0}^x f(t, \varphi(t))\dd t$ w przestrzeni zupełnej $X$ funkcji $\varphi \in C(I_h)$ spełniających $\abs{\varphi(x) - y_0} \mlr b$ na $I_h$. Ponieważ $\abs{(T\varphi)(x) - y_0} \mlr M\abs{x - x_0} \mlr Mh \mlr b$, mamy $T(X) \subs X$. W normie supremum $T$ jest zwężający dla $h < \frac{1}{L}$, a w równoważnej \textbf{normie Bielickiego} $\norm{\varphi}_\lambda = \sup_{x \in I_h} e^{-\lambda\abs{x - x_0}}\abs{\varphi(x)}$ (dla $\lambda > L$) zachodzi $\norm{T\varphi_1 - T\varphi_2}_\lambda \mlr \frac{L}{\lambda}\norm{\varphi_1 - \varphi_2}_\lambda$ na całym $I_h$. Z twierdzenia Banacha o punkcie stałym $T$ ma jedyny punkt stały $\varphi \in X$, będący jednostajną granicą \textbf{iteracji Picarda} $\varphi_{n+1} = T(\varphi_n)$ ($\varphi_0(x) \equiv y_0$).
+\end{zarys}
+
+\begin{uwaga}
+    Przy samej ciągłości $f$ na $R$ (bez warunku Lipschitza) \textbf{twierdzenie Peano} gwarantuje istnienie przynajmniej jednego rozwiązania na $[x_0 - h, x_0 + h]$, lecz jednoznaczność może zawieść.
+\end{uwaga}
+
+\begin{przyklad}[Przykłady i kontrprzykłady]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.57\textwidth}
+        \textbf{1. Brak warunku Lipschitza $\implies$ niejednoznaczność (pędzel Peano):} $y' = 3 y^{2/3}$, $y(0) = 0$ (gdzie $y^{2/3} := \sqrt[3]{y^2} = |y|^{2/3}$). Funkcja $f(x, y) = 3y^{2/3}$ jest ciągła na $\R^2$, ale nie jest lipschitzowska wokół $y = 0$, gdyż $\frac{\abs{f(x,y) - f(x,0)}}{\abs{y - 0}} = 3\abs{y}^{-1/3} \xrightarrow[y\to 0]{} +\infty$. Zagadnienie ma nieskończenie wiele rozwiązań klasy $C^1(\R)$: $y \equiv 0$ oraz dla dowolnych $c_1 \mlr 0 \mlr c_2$:
+        \begin{equation*}
+            y_{c_1, c_2}(x) = \begin{cases} (x - c_1)^3, & x < c_1, \\ 0, & c_1 \mlr x \mlr c_2, \\ (x - c_2)^3, & x > c_2. \end{cases}
+        \end{equation*}
+        \textbf{2. Lokalność (ucieczka w skończonym czasie):} $y' = y^2$, $y(0) = 1$. Prawa strona jest lokalnie (nie globalnie!) lipschitzowska; jedyne rozwiązanie $y(x) = \frac{1}{1 - x}$ istnieje tylko na $(-\infty, 1)$.\\[2pt]
+        \textbf{3. Globalna jednoznaczność:} dla $y' = p(x)y + q(x)$ ($p, q \in C(I)$) mamy globalny warunek Lipschitza na każdym $[c,d] \times \R$ ze stałą $\sup_{[c,d]}\abs{p}$, więc rozwiązanie istnieje na całym $I$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.41\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.75, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-2.2, 0) -- (2.3, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -2.0) -- (0, 2.15) node[above, font=\scriptsize] {$y$};
+            % Rozwiązanie zerowe y = 0
+            \draw[blue!70!black, very thick] (-2.05, 0) -- (2.05, 0);
+            % Gałęzie prawe y = (x - c)^3 dla c = 0, 0.45, 0.9
+            \foreach \c in {0, 0.45, 0.9}{
+                \draw[red!75!black, thick, domain=\c:{min(2.05, \c + 1.24)}, samples=40] plot (\x, {(\x - \c)*(\x - \c)*(\x - \c)});
+            }
+            % Gałęzie lewe y = (x - c)^3 dla c = 0, -0.45, -0.9
+            \foreach \c in {0, -0.45, -0.9}{
+                \draw[red!75!black, thick, domain={max(-2.05, \c - 1.24)}:\c, samples=40] plot (\x, {(\x - \c)*(\x - \c)*(\x - \c)});
+            }
+            % Wyróżniony punkt (0, 0) i punkty oderwania
+            \fill[blue!70!black] (0, 0) circle (2.4pt);
+            \fill[red!75!black] (0.9, 0) circle (1.5pt) node[below=2pt, font=\tiny] {$c_2$};
+            \fill[red!75!black] (-0.9, 0) circle (1.5pt) node[above=2pt, font=\tiny] {$c_1$};
+            \node[blue!70!black, font=\scriptsize\bfseries] at (0.48, -0.72) {$(0,0)$};
+            \draw[-{Stealth[length=3pt]}, blue!70!black, thin] (0.35, -0.55) -- (0.06, -0.08);
+            \node[right, red!75!black, font=\tiny] at (1.92, 0.92) {$y=(x-c_2)^3$};
+            \node[font=\scriptsize, align=center] at (0.05, -2.25) {Pędzel Peano dla $y' = 3y^{2/3}$, $y(0) = 0$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

@@ -1,0 +1,74 @@
+\zagadnienie{98}{Iloczyn skalarny, reprezentacja macierzowa i ortogonalność}{Definicja iloczynu skalarnego, reprezentacja macierzowa. Ortogonalność. Przykłady.}
+
+\begin{defi}[Iloczyn skalarny i przestrzeń euklidesowa]
+    Niech $V$ będzie przestrzenią liniową nad $\R$. Przekształcenie $\fun{\inner{\cdot}{\cdot}}{V \times V}{\R}$ nazywamy \textbf{iloczynem skalarnym} na $V$, jeśli dla dowolnych $u, v, w \in V$ oraz $\alpha \in \R$ spełnia warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\inner{u}{v} = \inner{v}{u}$ \emph{(symetria)},
+        \item $\inner{u + v}{w} = \inner{u}{w} + \inner{v}{w}$ oraz $\inner{\alpha u}{v} = \alpha\inner{u}{v}$ \emph{(dwuliniowość --- z (1) także w drugim argumencie)},
+        \item $\inner{v}{v} > 0$ dla każdego $v \neq 0$ \emph{(dodatnia określoność; ponadto $\inner{0}{v} = \inner{v}{0} = 0$)}.
+    \end{enumerate}
+    Parę $(V, \inner{\cdot}{\cdot})$ nazywamy \textbf{liniową przestrzenią euklidesową}. W przestrzeni nad $\C$ (\textbf{przestrzeni unitarnej}) warunek (1) zastępuje się symetrią hermitowską $\inner{u}{v} = \overline{\inner{v}{u}}$, skąd wynika półtoraliniowość: $\inner{u}{\alpha v} = \bar{\alpha}\inner{u}{v}$.
+\end{defi}
+
+\begin{tw}[Reprezentacja macierzowa iloczynu skalarnego]
+    Niech $V$ będzie $n$-wymiarową przestrzenią liniową nad $\R$ z bazą $B = (v_1, \dots, v_n)$. Dla każdego iloczynu skalarnego na $V$ oraz dowolnych wektorów $x = \sum_{i=1}^n x_i v_i$, $y = \sum_{j=1}^n y_j v_j$ zachodzi
+    \[
+        \inner{x}{y} = \sum_{i,j=1}^n g_{ij} x_i y_j = [x]_B^T G [y]_B, \qquad \text{gdzie } G = \bigl[\inner{v_i}{v_j}\bigr]_{i,j=1}^n \in M_n(\R)
+    \]
+    jest \textbf{macierzą Grama} bazy $B$. Odwrotnie, wzór $(x, y) \mapsto [x]_B^T G [y]_B$ zadaje iloczyn skalarny na $V$ wtedy i tylko wtedy, gdy $G$ jest macierzą \textbf{symetryczną} ($G^T = G$) i \textbf{dodatnio określoną} ($X^T G X > 0$ dla $X \in \Rn \setminus \{0\}$). Przy zmianie bazy z macierzą przejścia $P$ ($[x]_B = P[x]_{B'}$) macierz Grama przekształca się według wzoru $G' = P^T G P$. (W bazie ortonormalnej $G = I_n$; nad $\C$: przy liniowości w pierwszym argumencie $\inner{x}{y} = [x]_B^T G \overline{[y]_B} = [y]_B^* G^T [x]_B$ z macierzą hermitowską dodatnio określoną).
+\end{tw}
+
+\noindent\begin{minipage}[t]{0.60\textwidth}
+    \vspace{0pt}
+    \begin{defi}[Ortogonalność i dopełnienie ortogonalne]
+        W przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$:
+        \begin{enumerate}[label=(\arabic*)]
+            \item wektory $u, v \in V$ są \textbf{ortogonalne} ($u \perp v$), gdy $\inner{u}{v} = 0$;
+            \item dla podzbioru $X \subs V$ jego \textbf{dopełnieniem ortogonalnym} jest podprzestrzeń liniowa $X^\perp := \setof{v \in V}{\forall_{x \in X}\; \inner{v}{x} = 0}$;
+            \item układ $(w_1, \dots, w_k)$ nazywamy \textbf{ortogonalnym}, gdy $w_i \perp w_j$ dla $i \neq j$, oraz \textbf{ortonormalnym}, gdy $\inner{w_i}{w_j} = \delta_{ij}$ (delta Kroneckera).
+        \end{enumerate}
+    \end{defi}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}
+    \vspace{6pt}
+    \centering
+    \begin{tikzpicture}[scale=0.78, transform shape]
+        % Płaszczyzna W
+        \fill[blue!8] (-0.3,-0.3) -- (3.1,-0.3) -- (4.0,0.8) -- (0.6,0.8) -- cycle;
+        \draw[blue!65!black, thick] (-0.3,-0.3) -- (3.1,-0.3) -- (4.0,0.8) -- (0.6,0.8) -- cycle;
+        \node[blue!65!black, font=\small] at (3.45,0.48) {$W$};
+        % Prosta W^\perp
+        \draw[red!75!black, dashed] (1.6,-0.75) -- (1.6,2.35) node[right, font=\small] {$W^\perp$};
+        % Wektory
+        \coordinate (O) at (1.6,0.2);
+        \coordinate (Wpt) at (3.05,0.35);
+        \coordinate (Vpt) at (3.05,1.85);
+        \coordinate (Ppt) at (1.6,1.7);
+        \draw[->, >=Stealth, very thick, black] (O) -- (Vpt) node[above right, font=\scriptsize] {$v = w + w^\perp$};
+        \draw[->, >=Stealth, very thick, blue!70!black] (O) -- (Wpt) node[below, font=\scriptsize] {$w \in W$};
+        \draw[->, >=Stealth, very thick, red!75!black] (O) -- (Ppt) node[left, font=\scriptsize] {$w^\perp$};
+        \draw[gray!65, dashed] (Wpt) -- (Vpt) -- (Ppt);
+        % Kąt prosty
+        \draw (1.6,0.45) -- (1.85,0.48) -- (1.85,0.23);
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{fakt}[Własności ortogonalności]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \emph{Twierdzenie Pitagorasa:} $u \perp v \iff \norm{u + v}^2 = \norm{u}^2 + \norm{v}^2$ (gdzie $\norm{v} := \sqrt{\inner{v}{v}}$).
+        \item Każdy układ ortogonalny wektorów niezerowych $(w_1, \dots, w_k)$ jest liniowo niezależny (istotnie, z $\sum a_i w_i = 0$ po pomnożeniu skalarnym przez $w_j$ dostajemy $a_j \norm{w_j}^2 = 0$, więc $a_j = 0$).
+        \item Jeśli $(e_1, \dots, e_n)$ jest bazą ortonormalną $V$, to dla każdego $v \in V$ zachodzi $v = \sum_{i=1}^n \inner{v}{e_i} e_i$.
+        \item Dla każdej skończenie wymiarowej podprzestrzeni $W \subs V$ zachodzi rozkład ortogonalny $V = W \oplus W^\perp$ oraz $(W^\perp)^\perp = W$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{przyklad}[Przykłady iloczynów skalarnych i ortogonalności]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \emph{Standardowy w $\Rn$ i $\C^n$:} $\inner{x}{y} = \sum_{i=1}^n x_i y_i$ w $\Rn$ ($G = I_n$ w bazie kanonicznej) oraz $\inner{z}{w} = \sum_{i=1}^n z_i \bar{w}_i$ w $\C^n$.
+        \item \emph{Niestandardowy w $\R^3$:} $\inner{x}{y} = x_1 y_1 + 2x_1 y_2 + 2x_2 y_1 + 9x_2 y_2 + 4x_3 y_3$ o macierzy Grama $G = \bigl(\begin{smallmatrix} 1 & 2 & 0 \\ 2 & 9 & 0 \\ 0 & 0 & 4 \end{smallmatrix}\bigr)$ (dodatnio określonej, bo $x^T G x = (x_1 + 2x_2)^2 + 5x_2^2 + 4x_3^2 > 0$ dla $x \neq 0$). Wektory $e_1 = (1,0,0)$ i $e_2 = (0,1,0)$ \textbf{nie są} tu ortogonalne ($\inner{e_1}{e_2} = 2$), lecz $e_1 \perp (-2, 1, 0)$ --- ortogonalność zależy od wyboru iloczynu!
+        \item \emph{Całkowy w $C([a, b])$ ($a < b$):} $\inner{f}{g} = \int_a^b f(t)g(t)\dd t$ (dodatnia określoność wynika z ciągłości: $\int_a^b f^2 = 0 \implies f \equiv 0$). Na $[-\pi, \pi]$ układ $\{1, \cos kx, \sin kx\}_{k \wlr 1}$ jest ortogonalny, np.\ $\int_{-\pi}^\pi \sin x \cos x \dd x = 0$.
+        \item \emph{Iloczyn Frobeniusa w $M_n(\R)$:} $\inner{A}{B} = \tr(A^T B) = \sum_{i,j=1}^n a_{ij} b_{ij}$ (macierze symetryczne i antysymetryczne są względem niego ortogonalne).
+    \end{enumerate}
+\end{przyklad}

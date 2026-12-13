@@ -1,0 +1,67 @@
+\zagadnienie{2}{Produkt kartezjański zbiorów}{Definicja produktu kartezjańskiego zbiorów. Przykłady.}
+
+Konstrukcja produktu kartezjańskiego opiera się na pojęciu pary uporządkowanej, dla której istotna jest kolejność elementów (w odróżnieniu od dwuelementowego zbioru $\{a, b\} = \{b, a\}$).
+
+\begin{defi}[Para uporządkowana --- definicja Kuratowskiego]
+    Dla dowolnych obiektów $a, b$ \textbf{parą uporządkowaną} nazywamy zbiór
+    \begin{equation*}
+        (a, b) := \bigl\{\{a\},\, \{a, b\}\bigr\}.
+    \end{equation*}
+    Element $a$ nazywamy pierwszą współrzędną (poprzednikiem), a $b$ --- drugą współrzędną (następnikiem) pary.
+\end{defi}
+
+\begin{fakt}[Własność charakterystyczna pary uporządkowanej]
+    Dla dowolnych $a, b, c, d$ zachodzi:
+    \begin{equation*}
+        (a, b) = (c, d) \iff (a = c \;\wedge\; b = d).
+    \end{equation*}
+\end{fakt}
+\begin{zarys}
+    Implikacja $(\Leftarrow)$ jest oczywista. Dla $(\Rightarrow)$ z równości $\{\{a\}, \{a, b\}\} = \{\{c\}, \{c, d\}\}$ wynika najpierw $a = c$ (gdyby $a \neq c$, to $\{a\} = \{c, d\}$, co przeczy $a \neq c$), a następnie z $\{\{a\}, \{a, b\}\} = \{\{a\}, \{a, d\}\}$ rozważenie przypadków $\{a, b\} = \{a\}$ oraz $\{a, b\} = \{a, d\}$ daje $b = d$.
+\end{zarys}
+
+\begin{defi}[Produkt (iloczyn) kartezjański dwóch i $n$ zbiorów]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Produktem kartezjańskim} (iloczynem kartezjańskim) zbiorów $A$ i $B$ nazywamy zbiór wszystkich par uporządkowanych o pierwszej współrzędnej z $A$ i drugiej z $B$:
+        \begin{equation*}
+            A \times B := \setof{(a, b)}{a \in A \;\wedge\; b \in B}.
+        \end{equation*}
+        (Formalnie, dla $a \in A$ i $b \in B$ mamy $(a, b) \in \Pow(\Pow(A \cup B))$, więc zbiór $A \times B$ istnieje z aksjomatu wycinania.)
+        \item Indukcyjnie dla $n \wlr 2$ zbiorów $A_1, \dots, A_n$ definiujemy produkt $A_1 \times \dots \times A_n$ jako zbiór wszystkich $n$-tek uporządkowanych $(a_1, \dots, a_n)$ takich, że $a_i \in A_i$ dla $i = 1, \dots, n$ (np. $A \times B \times C := (A \times B) \times C$ lub $A \times (B \times C)$, utożsamiając zagnieżdżone pary z trójkami $(a, b, c)$). Gdy $A_1 = \dots = A_n = A$, piszemy $A^n$.
+    \end{enumerate}
+\end{defi}
+
+\begin{defi}[Uogólniony produkt kartezjański rodziny zbiorów]
+    Dla indeksowanej rodziny zbiorów $(A_t)_{t \in T}$ (gdzie $A_t \subs X$) jej \textbf{produktem kartezjańskim} nazywamy zbiór funkcji
+    \begin{equation*}
+        \prod_{t \in T} A_t := \setof{f \colon T \to \bigcup_{t \in T} A_t}{\forall\, t \in T:\; f(t) \in A_t}.
+    \end{equation*}
+    Dla każdego $s \in T$ określone jest \textbf{rzutowanie} $\fun{\mathrm{pr}_s}{\prod_{t \in T} A_t}{A_s}$ dane wzorem $\mathrm{pr}_s(f) = f(s)$. Gdy $T = \{1, 2\}$, funkcja $f \in \prod_{t \in \{1, 2\}} A_t$ odpowiada jednoznacznie parze $(f(1), f(2)) \in A_1 \times A_2$; gdy wszystkie $A_t = A$, produkt ten to zbiór funkcji $A^T$.
+\end{defi}
+
+\begin{fakt}[Podstawowe własności produktu kartezjańskiego]
+    Dla dowolnych zbiorów $A, B, C, D$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $A \times B = \emptyset \iff (A = \emptyset \;\vee\; B = \emptyset)$; w szczególności $A \times \emptyset = \emptyset \times B = \emptyset$.
+        \item Brak przemienności: w ogólności $A \times B \neq B \times A$ (równość zachodzi wtw, gdy $A = B$ lub któryś ze zbiorów jest pusty).
+        \item Rozdzielność względem działań mnogościowych:
+        \begin{align*}
+            A \times (B \cup C) &= (A \times B) \cup (A \times C), &
+            A \times (B \cap C) &= (A \times B) \cap (A \times C), \\
+            A \times (B \setminus C) &= (A \times B) \setminus (A \times C), &
+            (A \times B) \cap (C \times D) &= (A \cap C) \times (B \cap D).
+        \end{align*}
+        \item Dla skończonych zbiorów: $|A \times B| = |A| \cdot |B|$. (Ogólne twierdzenie, że dla każdej rodziny niepustych zbiorów $(A_t)_{t \in T}$ produkt $\prod_{t \in T} A_t$ jest niepusty, jest równoważne aksjomatowi wyboru.)
+    \end{enumerate}
+\end{fakt}
+
+\begin{przyklad}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zbiory skończone:} dla $A = \{1, 2\}$ i $B = \{a, b, c\}$ mamy $|A \times B| = 6$ oraz
+        \begin{equation*}
+            A \times B = \{(1, a), (1, b), (1, c), (2, a), (2, b), (2, c)\} \neq B \times A = \{(a, 1), (a, 2), \dots, (c, 2)\}.
+        \end{equation*}
+        \item \textbf{Geometria analityczna:} $\R^2 = \R \times \R$ to płaszczyzna kartezjańska, $\R^n$ to $n$-wymiarowa przestrzeń euklidesowa; produkt przedziałów $[a, b] \times [c, d] \subs \R^2$ jest prostokątem domkniętym, a $S^1 \times [0, 1]$ reprezentuje powierzchnię boczną walca (zaś $S^1 \times S^1$ --- torus).
+        \item \textbf{Ciągi jako produkt uogólniony:} dla $T = \N$ i $A_n = \R$ produkt $\prod_{n \in \N} \R = \R^{\N}$ to zbiór wszystkich ciągów liczbowych rzeczywistych.
+    \end{enumerate}
+\end{przyklad}

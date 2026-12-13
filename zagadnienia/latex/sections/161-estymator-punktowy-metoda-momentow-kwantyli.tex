@@ -1,0 +1,72 @@
+\zagadnienie{161}{Estymator punktowy, metoda momentów i metoda kwantyli}{Estymator punktowy. Metoda momentów i kwantyli.}
+
+\begin{defi}[Model statystyczny, statystyka i estymator punktowy]
+    \textbf{Modelem statystycznym} nazywamy trójkę $(\mathcal{X}, \mathcal{A}, \{P_\theta\}_{\theta\in\Theta})$, gdzie $\Theta$ jest przestrzenią parametrów (w modelu parametrycznym $\Theta \subs \R^k$). \textbf{Próbą prostą} rozmiaru $n$ z $P_\theta$ jest wektor $X = (X_1,\dots,X_n)$ niezależnych zmiennych losowych o jednakowym rozkładzie $P_\theta$.
+    \textbf{Statystyką} nazywamy każdą mierzalną funkcję próby $\fun{T}{\mathcal{X}^n}{\R^m}$ (niezależną od $\theta$). \textbf{Estymatorem punktowym} parametru $g(\theta) \in \R^m$ (w szczeg.\ $\theta$) nazywamy statystykę $\hat{\theta} = T(X_1,\dots,X_n)$ o wartościach w $\R^m$ (zwykle $g(\Theta)$); jej wartość $T(x_1,\dots,x_n)$ dla realizacji $x$ to \textbf{ocena}.
+\end{defi}
+
+\begin{defi}[Metoda momentów (MM)]
+    Niech $X_1,\dots,X_n$ będzie próbą prostą zmiennych o wartościach rzeczywistych ($\mathcal{X}\subs\R$) z rozkładu $P_\theta$ ($\theta = (\theta_1,\dots,\theta_k) \in \Theta \subs \R^k$). Dla $r \in \N_+$ definiujemy \textbf{$r$-ty moment teoretyczny} (zwykły) oraz \textbf{$r$-ty moment empiryczny}:
+    \begin{equation*}
+        m_r(\theta) := \EE_\theta[X_1^r] \quad (\text{o ile } \EE_\theta|X_1|^r < \infty), \qquad M_r := \frac{1}{n}\sum_{i=1}^n X_i^r
+    \end{equation*}
+    (analogicznie momenty centralne $\mu_r(\theta) = \EE_\theta[(X_1 - m_1(\theta))^r]$ oraz $C_r = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^r$).
+    \textbf{Estymator metody momentów} $\hat{\theta}_{\mathrm{MM}}$ wyznaczamy z układu $k$ równań $m_r(\theta_1,\dots,\theta_k) = M_r$ ($r = 1,\dots,k$, lub z użyciem momentów centralnych). Ponieważ $M_r \xrightarrow{\text{p.n.}} m_r(\theta)$ z MPWL, przy ciągłości odwrotności otrzymujemy estymator mocno zgodny.
+\end{defi}
+
+\begin{przyklad}[Metoda momentów dla rozkładu $\mathrm{Gamma}(\alpha, \lambda)$]
+    Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Gamma}(\alpha, \lambda)$ ($n \wlr 2$, $\alpha, \lambda > 0$, gęstość $\frac{\lambda^\alpha}{\Gamma(\alpha)} x^{\alpha-1} e^{-\lambda x}\mathbf{1}_{(0,\infty)}(x)$). Zachodzi $m_1 = \frac{\alpha}{\lambda}$ oraz $\mu_2 = \Var(X_1) = \frac{\alpha}{\lambda^2}$. Układ $m_1 = \bar{X}$ oraz $\mu_2 = C_2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2 = M_2 - \bar{X}^2$ ($C_2 > 0$ p.n.) daje:
+    \begin{equation*}
+        \frac{m_1}{\mu_2} = \lambda \implies \hat{\lambda}_{\mathrm{MM}} = \frac{\bar{X}}{C_2}, \qquad \hat{\alpha}_{\mathrm{MM}} = \bar{X}\,\hat{\lambda}_{\mathrm{MM}} = \frac{\bar{X}^2}{C_2}.
+    \end{equation*}
+    W szczególnym przypadku $\alpha = 1$ (rozkład wykładniczy $\mathrm{Exp}(\lambda)$) jedno równanie $\frac{1}{\lambda} = \bar{X}$ daje $\hat{\lambda}_{\mathrm{MM}} = \frac{1}{\bar{X}}$.
+\end{przyklad}
+
+\begin{defi}[Metoda kwantyli (MK)]
+    Niech $F_\theta$ będzie dystrybuantą $P_\theta$, a $\hat{F}_n(x) := \frac{1}{n}\sum_{i=1}^n \mathbf{1}_{(-\infty, x]}(X_i)$ dystrybuantą empiryczną dla statystyk pozycyjnych $X_{(1)} \mlr \dots \mlr X_{(n)}$. Dla $p \in (0,1)$ definiujemy \textbf{kwantyl teoretyczny} oraz \textbf{kwantyl empiryczny} rzędu $p$:
+    \begin{equation*}
+        q_p(\theta) := \inf\setof{x \in \R}{F_\theta(x) \wlr p}, \qquad \hat{q}_p := \inf\setof{x \in \R}{\hat{F}_n(x) \wlr p} = X_{(\lceil np \rceil)}.
+    \end{equation*}
+    \textbf{Estymator metody kwantyli} $\hat{\theta}_{\mathrm{MK}}$ ($\theta \in \Theta \subs \R^k$) wyznaczamy dla wybranych rzędów $0 < p_1 < \dots < p_k < 1$ z układu równań $q_{p_j}(\theta_1,\dots,\theta_k) = \hat{q}_{p_j}$ ($j = 1, \dots, k$).
+\end{defi}
+
+\noindent\begin{minipage}[c]{0.57\textwidth}
+\begin{przyklad}[MK dla rozkładu Cauchy'ego $\mathrm{Cauchy}(\mu, \gamma)$]
+    Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Cauchy}(\mu, \gamma)$ ($\mu \in \R$, $\gamma > 0$), $F_{\mu,\gamma}(x) = \frac{1}{2} + \frac{1}{\pi}\operatorname{arctg}\frac{x-\mu}{\gamma}$. Ponieważ $\EE|X_1| = +\infty$, metoda momentów nie ma zastosowania. Z $F_{\mu,\gamma}(q_p) = p$ mamy $q_p = \mu + \gamma\operatorname{tg}\bigl(\pi(p - \tfrac{1}{2})\bigr)$, więc $q_{0{,}5} = \mu$, $q_{0{,}25} = \mu - \gamma$, $q_{0{,}75} = \mu + \gamma$. Dla zachowania symetrii wyznaczamy $\mu$ z mediany ($q_{0{,}5}=\hat{q}_{0{,}5}$), a $\gamma$ z rozstępu międzykwartylowego ($q_{0{,}75}-q_{0{,}25}=2\gamma$; uogólniona MK):
+    \begin{equation*}
+        \hat{\mu}_{\mathrm{MK}} = \hat{q}_{0{,}5}, \qquad \hat{\gamma}_{\mathrm{MK}} = \frac{\hat{q}_{0{,}75} - \hat{q}_{0{,}25}}{2}
+    \end{equation*}
+    (ścisły układ $2\times 2$ dla $p_1=\tfrac14, p_2=\tfrac34$ daje $\hat{\mu} = \frac{\hat{q}_{0{,}25}+\hat{q}_{0{,}75}}{2}$).
+\end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, xscale=0.64, yscale=2.25]
+        \draw[->, gray!70] (-3.2,0) -- (3.6,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!70] (0,-0.08) -- (0,1.18) node[above, black, font=\scriptsize] {$F(x)$};
+        \draw[dashed, gray!55] (-3.0,1) -- (3.3,1);
+        \node[left, font=\tiny] at (0,1.02) {$1$};
+        % Dystrybuanta teoretyczna Cauchy(0.2, 0.8)
+        \draw[blue!75!black, thick, domain=-3.0:3.3, samples=90, smooth]
+            plot (\x, {0.5 + atan((\x - 0.2)/0.8)/180});
+        % Dystrybuanta empiryczna (n=6 schodkow)
+        \draw[red!75!black, thick]
+            (-3.0,0) -- (-1.7,0) (-1.7,0.167) -- (-0.6,0.167) (-0.6,0.333) -- (0.05,0.333)
+            (0.05,0.5) -- (0.7,0.5) (0.7,0.667) -- (1.85,0.667) (1.85,0.833) -- (2.65,0.833) (2.65,1) -- (3.3,1);
+        \foreach \xx/\yy in {-1.7/0.167, -0.6/0.333, 0.05/0.5, 0.7/0.667, 1.85/0.833, 2.65/1.0}{
+            \node[circle, fill=red!75!black, inner sep=1.1pt] at (\xx,\yy) {};
+        }
+        % Poziom p = 0.75: q_p = 0.2 + 0.8 = 1.0; \hat{q}_p = 1.85
+        \draw[dashed, green!50!black] (-0.1,0.75) -- (1.85,0.75);
+        \node[left, green!45!black, font=\scriptsize] at (0,0.75) {$p$};
+        \draw[dotted, blue!75!black, thick] (1.0,0.75) -- (1.0,0) node[below, font=\scriptsize, xshift=-3pt] {$q_p(\theta)$};
+        \draw[dotted, red!75!black, thick] (1.85,0.833) -- (1.85,0) node[below, font=\scriptsize, xshift=3pt] {$\hat{q}_p$};
+        % Etykiety krzywych
+        \node[blue!75!black, font=\scriptsize] at (-1.9,0.32) {$F_\theta$};
+        \node[red!75!black, font=\scriptsize] at (2.75,0.72) {$\hat{F}_n$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}
+    Metoda momentów i metoda kwantyli są proste rachunkowo (często dostarczają dobrych punktów startowych do algorytmów numerycznych), a metoda kwantyli jest odporna na obserwacje odstające i nie wymaga istnienia momentów. Z drugiej strony wynik zależy od doboru rzędów $r$ lub $p_j$, estymatory nie są na ogół asymptotycznie efektywne (w przeciwieństwie do ENW przy warunkach regularności), a dla małych prób mogą wypadać poza $\Theta$.
+\end{uwaga}

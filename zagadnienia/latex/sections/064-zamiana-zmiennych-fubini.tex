@@ -1,0 +1,79 @@
+\zagadnienie{64}{Zamiana zmiennych i twierdzenie Fubiniego w \texorpdfstring{$\Rn$}{Rn}}{Sformułować twierdzenie o zamianie zmiennych i twierdzenie Fubiniego dla całek Lebesgue'a w $\Rn$.}
+
+\begin{tw}[Zamiana zmiennych dla całki Lebesgue'a w $\Rn$]
+    Niech $U, V \subs \Rn$ będą otwarte, a $\fun{\Phi}{U}{V}$ \textbf{dyfeomorfizmem klasy $C^1$} (bijekcją klasy $C^1$ o odwrotności $\Phi^{-1}$ klasy $C^1$; równoważnie: bijekcją klasy $C^1$ z $\det D\Phi(u) \neq 0$ dla $u \in U$). Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item dla każdego $A \in \mathcal{L}(U)$ mamy $\Phi(A) \in \mathcal{L}(V)$ oraz $\lambda_n(\Phi(A)) = \int_A |\det D\Phi(u)|\dd\lambda_n(u)$;
+        \item dla każdej funkcji mierzalnej $\fun{f}{V}{[0, +\infty]}$ zachodzi wzór:
+              \begin{equation*}
+                  \int_V f(y)\dd\lambda_n(y) \;=\; \int_U f(\Phi(u))\,|\det D\Phi(u)|\dd\lambda_n(u);
+              \end{equation*}
+        \item funkcja mierzalna $\fun{f}{V}{\R}$ należy do $L^1(V, \lambda_n) \iff (f \circ \Phi)|\det D\Phi| \in L^1(U, \lambda_n)$, a wtedy powyższy wzór również zachodzi.
+    \end{enumerate}
+\end{tw}
+
+\begin{uwaga}
+    Założenie dyfeomorfizmu wystarczy spełniać poza zbiorami miary zero (np.\ współrzędne biegunowe $\Phi(r,\varphi) = (r\cos\varphi, r\sin\varphi)$ na $U = (0, \infty) \times (0, 2\pi)$ i $V = \R^2 \setminus ([0,\infty) \times \{0\})$ z $|\det D\Phi| = r$).
+\end{uwaga}
+
+\begin{tw}[Twierdzenie Tonellego i twierdzenie Fubiniego w $\R^{m+k} = \R^m \times \R^k$]
+    Niech $m, k \in \N_+$. Punkty $\R^{m+k}$ zapisujemy jako $(x, y) \in \R^m \times \R^k$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Twierdzenie Tonellego (funkcje nieujemne):} Jeżeli $\fun{f}{\R^m \times \R^k}{[0, +\infty]}$ jest $\mathcal{L}(\R^{m+k})$-mierzalna, to dla $\lambda_m$-p.w.\ $x \in \R^m$ przekrój $y \mapsto f(x,y)$ jest $\mathcal{L}(\R^k)$-mierzalny, funkcja $x \mapsto \int_{\R^k} f(x,y)\dd\lambda_k(y)$ (określona $\lambda_m$-p.w.) jest $\mathcal{L}(\R^m)$-mierzalna (i symetrycznie dla $y$) oraz w $[0, +\infty]$ zachodzą równości:
+              \begin{equation}\label{eq:fubini64}
+                  \int_{\R^{m+k}}\! f\dd\lambda_{m+k} = \int_{\R^m}\!\Bigl(\int_{\R^k} f(x,y)\dd\lambda_k(y)\Bigr)\!\dd\lambda_m(x) = \int_{\R^k}\!\Bigl(\int_{\R^m} f(x,y)\dd\lambda_m(x)\Bigr)\!\dd\lambda_k(y).
+              \end{equation}
+        \item \textbf{Twierdzenie Fubiniego (funkcje całkowalne):} Jeżeli $f \in L^1(\R^m \times \R^k, \lambda_{m+k})$ (tj.\ $\int |f|\dd\lambda_{m+k} < +\infty$), to dla $\lambda_m$-p.w.\ $x$ mamy $f(x, \cdot) \in L^1(\R^k)$, funkcja $x \mapsto \int_{\R^k} f(x,y)\dd\lambda_k(y)$ (określona $\lambda_m$-p.w.) należy do $L^1(\R^m)$ (symetrycznie dla $y$) oraz zachodzą równości~\eqref{eq:fubini64} (całki są skończone).
+    \end{enumerate}
+    (W praktyce dla mierzalnej $f$ stosuje się najpierw tw.\ Tonellego do $|f|$: skończoność całki iterowanej z $|f|$ gwarantuje $f \in L^1$ i uprawnia użycie tw.\ Fubiniego.)
+\end{tw}
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{przyklad}[Całka Gaussa --- Fubini + biegunowe]
+    Niech $I := \int_\R e^{-x^2}\dd x > 0$. Ponieważ $e^{-(x^2+y^2)} > 0$ jest ciągła, z tw.\ Tonellego i zamiany na współrzędne biegunowe ($|\det D\Phi| = r$):
+    \begin{align*}
+        I^2 &= \int_{\R^2} e^{-(x^2+y^2)}\dd\lambda_2(x,y) = \int_0^{2\pi}\!\!\int_0^\infty e^{-r^2} r\dd r\dd\varphi \\
+            &= 2\pi \bigl[-\tfrac{1}{2}e^{-r^2}\bigr]_0^\infty = \pi \implies I = \sqrt{\pi}.
+    \end{align*}
+\end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.68, >=Stealth]
+        % Lewy uklad (r, phi)
+        \begin{scope}[shift={(0,0)}]
+            \draw[->, gray!70] (-0.15,0) -- (2.4,0) node[right, black, font=\scriptsize] {$r$};
+            \draw[->, gray!70] (0,-0.15) -- (0,2.3) node[above, black, font=\scriptsize] {$\varphi$};
+            \filldraw[fill=blue!28, draw=blue!70!black, thick] (0.95,0.65) rectangle (1.65,1.35);
+            \node[below, font=\tiny] at (1.3,0) {$\Delta r$};
+            \draw[dotted, gray] (0.95,0) -- (0.95,0.65) (1.65,0) -- (1.65,0.65);
+            \node[left, font=\tiny] at (0,1.0) {$\Delta\varphi$};
+            \draw[dotted, gray] (0,0.65) -- (0.95,0.65) (0,1.35) -- (0.95,1.35);
+            \node[blue!65!black, font=\tiny] at (1.3,1.0) {$Q$};
+        \end{scope}
+        % Strzalka Phi
+        \draw[->, very thick, red!75!black] (2.45,1.15) -- (3.35,1.15) node[midway, above, font=\scriptsize] {$\Phi$};
+        % Prawy uklad (x, y)
+        \begin{scope}[shift={(3.85,0)}]
+            \draw[->, gray!70] (-0.15,0) -- (2.5,0) node[right, black, font=\scriptsize] {$x$};
+            \draw[->, gray!70] (0,-0.15) -- (0,2.3) node[above, black, font=\scriptsize] {$y$};
+            % Promienie pomocnicze
+            \draw[dotted, gray] (0,0) -- (22:2.2);
+            \draw[dotted, gray] (0,0) -- (55:2.2);
+            % Wycinek pierscienia r in [1.2, 1.9], phi in [22, 55] deg
+            \filldraw[fill=orange!32, draw=orange!80!black, thick]
+                (22:1.2) -- (22:1.9) arc (22:55:1.9) -- (55:1.2) arc (55:22:1.2) -- cycle;
+            \node[orange!70!black, font=\tiny] at (38.5:1.55) {$\Phi(Q)$};
+            \node[font=\tiny] at (38.5:0.75) {$r$};
+        \end{scope}
+        \node[font=\scriptsize] at (3.2,-0.55) {$\lambda_2(\Phi(Q)) \approx r\,\Delta r\,\Delta\varphi$ \ ($|\det D\Phi| = r$)};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}[Istotność założenia $f \in L^1$ w twierdzeniu Fubiniego]
+    Bez założenia całkowalności $|f|$ całki iterowane mogą istnieć, lecz mieć różne wartości. Przykładem jest funkcja $f(x,y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ na $(0,1)^2$:
+    \begin{equation*}
+        \int_0^1 \!\left(\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\dd y\right)\!\dd x = \int_0^1 \frac{1}{1+x^2}\dd x = \frac{\pi}{4} \;\neq\; -\frac{\pi}{4} = \int_0^1 \!\left(\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\dd x\right)\!\dd y,
+    \end{equation*}
+    ponieważ $\int_0^1\int_0^1 |f(x,y)|\dd y\dd x = +\infty$ (współrzędne biegunowe pokazują, że $|f|\,r = |\cos 2\varphi|/r$ ma osobliwość rzędu $r^{-1}$ przy początku układu).
+\end{uwaga}

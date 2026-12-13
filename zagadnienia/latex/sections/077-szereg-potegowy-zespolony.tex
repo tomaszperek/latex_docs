@@ -1,0 +1,74 @@
+\zagadnienie{77}{Zespolony szereg potęgowy, promień i obszar zbieżności}{Definicja szeregu potęgowego. Definicje promienia i obszaru zbieżności. Przykłady.}
+
+\begin{defi}[Zespolony szereg potęgowy]
+    \textbf{Szeregiem potęgowym} o środku w punkcie $z_0 \in \C$ nazywamy szereg funkcyjny postaci
+    \begin{equation*}
+        \sum_{n=0}^{\infty} a_n (z - z_0)^n = a_0 + a_1(z - z_0) + a_2(z - z_0)^2 + \cdots,
+    \end{equation*}
+    gdzie $(a_n)_{n=0}^{\infty} \subs \C$ jest zadanym ciągiem współczynników, $z \in \C$ jest zmienną zespoloną oraz przyjmujemy konwencję $(z - z_0)^0 = 1$ (także dla $z = z_0$).
+\end{defi}
+
+\begin{lem}[Abela o strukturze zbieżności]
+    Jeśli dla pewnego $z_1 \neq z_0$ ciąg wyrazów $\bigl(a_n (z_1 - z_0)^n\bigr)$ jest ograniczony (w szczególności gdy szereg zbiega w $z_1$), to dla każdego $r \in (0, \abs{z_1 - z_0})$ szereg $\sum_{n=0}^{\infty} a_n(z - z_0)^n$ jest zbieżny bezwzględnie i jednostajnie na kole domkniętym $\overline{D}(z_0, r) := \setof{z \in \C}{\abs{z - z_0} \mlr r}$.
+\end{lem}
+\begin{dow}
+    Niech $M > 0$ spełnia $\abs{a_n(z_1 - z_0)^n} \mlr M$ dla wszystkich $n \in \N$. Dla $\abs{z - z_0} \mlr r < \abs{z_1 - z_0}$ oznaczmy $q := \frac{r}{\abs{z_1 - z_0}} \in (0, 1)$. Wówczas $\abs{a_n(z - z_0)^n} = \abs{a_n(z_1 - z_0)^n} \left(\frac{\abs{z - z_0}}{\abs{z_1 - z_0}}\right)^n \mlr M q^n$. Ponieważ $\sum_{n=0}^{\infty} M q^n < \infty$, teza wynika z kryterium Weierstrassa.
+\end{dow}
+
+\begin{defi}[Obszar, promień i koło zbieżności]
+    Dla szeregu potęgowego $\sum_{n=0}^{\infty} a_n (z - z_0)^n$ określamy:
+    \begin{itemize}
+        \item \textbf{obszar (zbiór) zbieżności}: $E := \setof{z \in \C}{\text{szereg } \sum_{n=0}^{\infty} a_n (z - z_0)^n \text{ jest zbieżny}}$ (zawsze $z_0 \in E$);
+        \item \textbf{promień zbieżności}:
+        \begin{equation*}
+            R := \sup\setof{\abs{z - z_0}}{z \in E} = \sup\setof{r \wlr 0}{\text{ciąg } (\abs{a_n} r^n) \text{ jest ograniczony}} \in [0, \infty];
+        \end{equation*}
+        \item \textbf{koło zbieżności} (dla $R > 0$): koło otwarte $D(z_0, R) := \setof{z \in \C}{\abs{z - z_0} < R}$ (przy $R = \infty$ jest to cała płaszczyzna $\C$, a przy $R = 0$ koło zbieżności jest puste i $E = \{z_0\}$).
+    \end{itemize}
+\end{defi}
+
+\noindent\begin{minipage}[c]{0.60\textwidth}
+    \begin{fakt}[Własności zbieżności względem $R$]
+        Z lematu Abela wynikają inkluzje $D(z_0, R) \subs E \subs \overline{D}(z_0, R)$ (przy konwencji $\overline{D}(z_0, \infty) = \C$):
+        \begin{enumerate}[label=(\arabic*)]
+            \item Dla $\abs{z - z_0} < R$ szereg jest zbieżny bezwzględnie, a na każdym zwartym kole $\overline{D}(z_0, r)$ ($r < R$) zbiega jednostajnie.
+            \item Dla $\abs{z - z_0} > R$ szereg jest rozbieżny (ciąg jego wyrazów jest nieograniczony).
+            \item Na okręgu brzegowym $\partial D(z_0, R) = \setof{z}{\abs{z - z_0} = R}$ (gdy $0 < R < \infty$) zachowanie zależy od konkretnego szeregu --- szereg może tam zbiegać w każdym, w części lub w żadnym punkcie.
+        \end{enumerate}
+    \end{fakt}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape]
+        \fill[blue!10] (0, 0) circle (1.65);
+        \fill[blue!24] (0, 0) circle (1.12);
+        \draw[blue!65!black, thin] (0, 0) circle (1.12);
+        \draw[orange!80!black, very thick, dashed] (0, 0) circle (1.65);
+        \fill[blue!75!black] (0, 0) circle (1.8pt) node[below left, font=\scriptsize] {$z_0$};
+        \draw[-{Stealth[length=4pt]}, blue!75!black] (0, 0) -- (1.12, 0) node[midway, above, font=\tiny] {$r$};
+        \draw[-{Stealth[length=4pt]}, orange!80!black] (0, 0) -- (45:1.65) node[midway, above left, font=\tiny] {$R$};
+        \node[blue!75!black, font=\tiny, align=center] at (0, -0.58) {zb. jedn.\\na $\overline{D}(z_0,r)$};
+        \node[blue!60!black, font=\tiny] at (0, 1.38) {zb. bezwzgl.};
+        \node[orange!80!black, font=\tiny] at (1.55, -1.35) {$\abs{z-z_0}=R$ (?)};
+        \node[red!75!black, font=\tiny] at (-1.55, 1.48) {rozb. ($\abs{z-z_0}>R$)};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Przypadki $R = 0$, $R = \infty$ oraz różne zachowanie na brzegu dla $R = 1$]
+    \begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}l@{\quad}c@{\quad}l@{\quad}l@{}}
+        \toprule
+        \textbf{Szereg} & $R$ & \textbf{Obszar zbieżności $E$} & \textbf{Zachowanie na $\partial D(0, R)$} \\
+        \midrule
+        $\sum_{n=0}^{\infty} n!\, z^n$ & $0$ & $\{0\}$ & brak okręgu zbieżności \\
+        $\sum_{n=0}^{\infty} \frac{z^n}{n!} = e^z$ & $\infty$ & $\C$ & zbieżny na całej płaszczyźnie $\C$ \\
+        $\sum_{n=0}^{\infty} z^n = \frac{1}{1-z}$ & $1$ & $D(0, 1)$ & rozbieżny w każdym punkcie $\abs{z} = 1$ (bo $\abs{z^n} = 1 \not\to 0$) \\
+        $\sum_{n=1}^{\infty} \frac{z^n}{n}$ & $1$ & $\overline{D}(0, 1) \setminus \{1\}$ & rozbieżny w $z = 1$, zbieżny dla $\abs{z} = 1$, $z \neq 1$ (kryt. Dirichleta) \\
+        $\sum_{n=1}^{\infty} \frac{z^n}{n^2}$ & $1$ & $\overline{D}(0, 1)$ & zbieżny bezwzględnie na całym $\abs{z} = 1$ (bo $\sum \frac{1}{n^2} < \infty$) \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+    Dla $\sum_{n=1}^\infty \frac{z^n}{n}$ przy $\abs{z} = 1$, $z \neq 1$ sumy częściowe $\abs{\sum_{k=1}^N z^k} = \abs{\frac{z(1-z^N)}{1-z}} \mlr \frac{2}{\abs{1-z}}$ są wspólnie ograniczone, a $1/n \searrow 0$, skąd z kryterium Dirichleta wynika zbieżność w każdym punkcie $\partial D(0, 1) \setminus \{1\}$.
+\end{przyklad}

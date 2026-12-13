@@ -1,0 +1,68 @@
+\zagadnienie{149}{Prawdopodobieństwo klasyczne, geometryczne i warunkowe}{Definicje prawdopodobieństwa klasycznego, geometrycznego, warunkowego. Przykłady.}
+
+\begin{defi}[Prawdopodobieństwo klasyczne]
+    Niech $\Omega = \{\omega_1, \dots, \omega_N\}$ będzie zbiorem skończonym i niepustym ($1 \mlr N < \infty$) oraz $\F = \Pow(\Omega)$. Zakładając \textbf{równoprawdopodobność} zdarzeń elementarnych ($\PP(\{\omega_i\}) = \frac{1}{N}$), definiujemy \textbf{prawdopodobieństwo klasyczne} zdarzenia $A \subs \Omega$ wzorem:
+    \[
+        \PP(A) := \frac{|A|}{|\Omega|}.
+    \]
+    Założenie równoprawdopodobności jest kluczowe --- np.\ dla rzutu dwiema symetrycznymi kostkami spełnia je zbiór par uporządkowanych $\Omega = \{1,\dots,6\}^2$ ($|\Omega|=36$), lecz nie zbiór możliwych sum $\{2,\dots,12\}$.
+\end{defi}
+
+\begin{defi}[Prawdopodobieństwo geometryczne]
+    Niech $\Omega \in \B(\Rn)$ będzie zbiorem borelowskim o dodatniej i skończonej $n$-wymiarowej mierze Lebesgue'a ($0 < \lambda_n(\Omega) < \infty$) oraz $\F = \B(\Omega) := \setof{E \cap \Omega}{E \in \B(\Rn)}$. \textbf{Prawdopodobieństwem geometrycznym} na $(\Omega, \F)$ nazywamy miarę probabilistyczną
+    \[
+        \PP(A) := \frac{\lambda_n(A)}{\lambda_n(\Omega)}, \qquad A \in \F.
+    \]
+    W wymiarach $n = 1, 2, 3$ jest to stosunek długości, pola lub objętości zbioru $A$ do miary $\Omega$. Zdarzenia miary zero (np.\ punkty czy krzywe gładkie w $\R^2$) mają prawdopodobieństwo $0$, choć nie są puste.
+\end{defi}
+
+\begin{defi}[Prawdopodobieństwo warunkowe]
+    Niech $(\Omega, \F, \PP)$ będzie przestrzenią probabilistyczną, zaś $B \in \F$ zdarzeniem takim, że $\PP(B) > 0$. \textbf{Prawdopodobieństwem warunkowym} zdarzenia $A \in \F$ pod warunkiem zajścia zdarzenia $B$ nazywamy liczbę
+    \[
+        \PP(A \mid B) := \frac{\PP(A \cap B)}{\PP(B)}.
+    \]
+\end{defi}
+
+\begin{fakt}[Własności prawdopodobieństwa warunkowego i wzór mnożenia]
+    Dla ustalonego $B \in \F$ z $\PP(B) > 0$ funkcja $A \mapsto \PP(A \mid B)$ jest miarą probabilistyczną na $(\Omega, \F)$ (spełnia aksjomaty Kołmogorowa oraz $\PP(B \mid B) = 1$). Ponadto dla dowolnych $A_1, \dots, A_n \in \F$ ($n \wlr 2$) z $\PP(A_1 \cap \dots \cap A_{n-1}) > 0$ zachodzi \textbf{wzór mnożenia}:
+    \[
+        \PP(A_1 \cap A_2 \cap \dots \cap A_n) = \PP(A_1)\,\PP(A_2 \mid A_1)\,\PP(A_3 \mid A_1 \cap A_2) \cdots \PP(A_n \mid A_1 \cap \dots \cap A_{n-1}).
+    \]
+\end{fakt}
+
+\begin{przyklad}[Zastosowania trzech modeli]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.60\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Klasyczne:} Z talii $52$ kart losujemy bez zwracania $2$ karty ($|\Omega| = \binom{52}{2} = 1326$). Prawdopodobieństwo wylosowania dwóch asów ($|A| = \binom{4}{2} = 6$) wynosi $\PP(A) = \frac{6}{1326} = \frac{1}{221} \approx 0{,}0045$.
+            \item \textbf{Geometryczne (zagadnienie spotkania):} Dwie osoby przychodzą niezależnie z rozkładem jednostajnym na $[0, T]$ i czekają na siebie czas $\tau \in (0, T)$. Przestrzeń to $\Omega = [0,T]^2$ ($\lambda_2(\Omega)=T^2$), a spotkanie zachodzi w pasie $A = \setof{(x,y)\in[0,T]^2}{|x-y|\mlr \tau}$. Dopełnienie $A^c$ to dwa trójkąty prostokątne o przyprostokątnych $T-\tau$, skąd:
+                  \[
+                      \PP(A) = \frac{T^2 - (T-\tau)^2}{T^2} = 1 - \left(1 - \frac{\tau}{T}\right)^2.
+                  \]
+                  Dla $T = 60$ min i $\tau = 15$ min mamy $\PP(A) = 1 - (\frac{3}{4})^2 = \frac{7}{16}$.
+            \item \textbf{Warunkowe:} Rzucamy dwiema symetrycznymi kostkami ($\Omega = \{1,\dots,6\}^2$). Niech $A$ --- suma oczek wynosi $8$ ($|A|=5$), $B$ --- na 1.\ kostce wypadła liczba parzysta ($|B|=18$). Wówczas $A \cap B = \{(2,6),(4,4),(6,2)\}$, więc $\PP(A \mid B) = \frac{3/36}{18/36} = \frac{1}{6}$ (wobec $\PP(A) = \frac{5}{36}$).
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.37\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape]
+            \def\T{3.0}
+            \def\tauval{0.88}
+            \fill[gray!8] (0,0) rectangle (\T,\T);
+            \fill[blue!22] (0,0) -- (\tauval,0) -- (\T,\T-\tauval) -- (\T,\T) -- (\T-\tauval,\T) -- (0,\tauval) -- cycle;
+            \draw[->, >=Stealth, thick] (-0.25,0) -- (\T+0.42,0) node[right, font=\scriptsize] {$x$};
+            \draw[->, >=Stealth, thick] (0,-0.25) -- (0,\T+0.42) node[above, font=\scriptsize] {$y$};
+            \draw[thick] (0,0) rectangle (\T,\T);
+            \draw[blue!70!black, thick] (0,\tauval) -- (\T-\tauval,\T);
+            \draw[blue!70!black, thick] (\tauval,0) -- (\T,\T-\tauval);
+            \draw[gray!65, dashed] (0,0) -- (\T,\T);
+            \draw (\tauval,0.06) -- (\tauval,-0.06) node[below, font=\scriptsize] {$\tau$};
+            \draw (\T,0.06) -- (\T,-0.06) node[below, font=\scriptsize] {$T$};
+            \draw (0.06,\tauval) -- (-0.06,\tauval) node[left, font=\scriptsize] {$\tau$};
+            \draw (0.06,\T) -- (-0.06,\T) node[left, font=\scriptsize] {$T$};
+            \node[font=\scriptsize\bfseries, blue!65!black, rotate=45] at (1.5, 1.5) {$A$: $|x-y|\mlr\tau$};
+            \node[font=\scriptsize, red!70!black] at (0.62, 2.38) {$A^c$};
+            \node[font=\scriptsize, red!70!black] at (2.38, 0.62) {$A^c$};
+            \node[font=\tiny, gray!75!black] at (1.5, -0.55) {Zagadnienie spotkania na $\Omega = [0,T]^2$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

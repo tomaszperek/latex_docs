@@ -1,0 +1,79 @@
+\zagadnienie{113}{Podgrupa normalna a jądro homomorfizmu grup}{Podgrupa normalna i jej związek z jądrem homomorfizmu grup. Przykłady.}
+
+\begin{defi}[Podgrupa normalna]
+    Niech $(G, \cdot)$ będzie grupą oraz $N \mlr G$ jej podgrupą. Podgrupę $N$ nazywamy \textbf{podgrupą normalną} (dzielnikiem normalnym) grupy $G$, co zapisujemy $N \trianglelefteq G$, jeżeli dla każdego $g \in G$ warstwa lewostronna $gN := \setof{gn}{n \in N}$ jest równa warstwie prawostronnej $Ng := \setof{ng}{n \in N}$:
+    \[
+        N \trianglelefteq G \quad \stackrel{\text{def}}{\Longleftrightarrow} \quad \forall g \in G:\; gN = Ng.
+    \]
+\end{defi}
+
+\begin{fakt}[Równoważne charakteryzacje podgrupy normalnej]
+    Dla podgrupy $N \mlr G$ następujące warunki są równoważne:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\forall g \in G:\; gN = Ng$ \quad (zgodność warstw lewostronnych i prawostronnych);
+        \item $\forall g \in G:\; gNg^{-1} = N$ \quad (niezmienniczość względem automorfizmów wewnętrznych, tj. sprzężeń);
+        \item $\forall g \in G:\; gNg^{-1} \subs N$, tj. $\forall g \in G\; \forall n \in N:\; gng^{-1} \in N$.
+    \end{enumerate}
+    Implikacje $(1) \Leftrightarrow (2) \Rightarrow (3)$ wynikają z mnożenia prawostronnego przez $g^{-1}$ lub $g$; natomiast z $(3)$ zastosowanego dla $g^{-1}$ wynika $g^{-1}Ng \subs N$, skąd $N = g(g^{-1}Ng)g^{-1} \subs gNg^{-1}$, a więc $(2)$.
+\end{fakt}
+
+\begin{tw}[Związek podgrupy normalnej z jądrem homomorfizmu]
+    Niech $G$ będzie grupą. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item Jeżeli $\fun{\varphi}{G}{H}$ jest homomorfizmem grup, to jego jądro $\ker\varphi := \setof{g \in G}{\varphi(g) = e_H}$ jest podgrupą normalną grupy $G$ ($\ker\varphi \trianglelefteq G$).
+        \item Odwrotnie, każda podgrupa normalna $N \trianglelefteq G$ jest jądrem pewnego homomorfizmu --- mianowicie projekcji kanonicznej $\fun{\pi}{G}{G/N}$, $\pi(g) := gN$, na grupę ilorazową $G/N$.
+    \end{enumerate}
+    Podsumowując: podgrupy normalne grupy $G$ to dokładnie jądra homomorfizmów określonych na $G$.
+\end{tw}
+
+\begin{dow}
+    \textbf{(1)} Ponieważ $\varphi(e_G) = e_H$, mamy $e_G \in \ker\varphi$. Dla dowolnych $a, b \in \ker\varphi$ zachodzi $\varphi(ab^{-1}) = \varphi(a)\varphi(b)^{-1} = e_H e_H^{-1} = e_H$, więc $ab^{-1} \in \ker\varphi$, tj. $\ker\varphi \mlr G$. Ponadto dla każdych $g \in G$ i $n \in \ker\varphi$:
+    \[
+        \varphi(gng^{-1}) = \varphi(g)\varphi(n)\varphi(g)^{-1} = \varphi(g)\, e_H\, \varphi(g)^{-1} = e_H,
+    \]
+    zatem $g(\ker\varphi)g^{-1} \subs \ker\varphi$, co na mocy warunku (3) oznacza $\ker\varphi \trianglelefteq G$.
+
+    \textbf{(2)} Niech $N \trianglelefteq G$. W zbiorze warstw $G/N := \setof{gN}{g \in G}$ określamy działanie $(aN)(bN) := (ab)N$. Jest ono dobrze określone: jeśli $a' \in aN$ i $b' \in bN$, to $a' = an_1$, $b' = bn_2$ ($n_1, n_2 \in N$); z $N \trianglelefteq G$ mamy $n_1 b = b n_1'$ dla pewnego $n_1' \in N$, skąd $a'b' = ab(n_1'n_2) \in (ab)N$, więc $(a'b')N = (ab)N$. Zbiór $G/N$ z tym działaniem jest grupą o jedynce $e_{G/N} = N$, a $\pi(g) = gN$ spełnia $\pi(ab) = (ab)N = (aN)(bN) = \pi(a)\pi(b)$. Jej jądrem jest $\ker\pi = \setof{g \in G}{gN = N} = N$.
+\end{dow}
+
+\begin{przyklad}[Podgrupy normalne i kontrprzykład]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.57\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Trywialne i abelowe:} $\{e_G\}, G \trianglelefteq G$; w grupie abelowej każda podgrupa jest normalna ($gng^{-1}=n$).
+            \item \textbf{Podgrupy indeksu $2$:} jeśli $[G:H] = 2$, to $H \trianglelefteq G$ (dla $g \in H$: $gH = H = Hg$; dla $g \notin H$: $gH = G \setminus H = Hg$). W szczególności grupa alternująca $A_n \trianglelefteq S_n$ ($n \wlr 2$), będąca jądrem homomorfizmu znaku $\fun{\sgn}{S_n}{\{-1,1\}}$.
+            \item \textbf{Grupy macierzowe i centrum:} specjalna grupa liniowa $SL_n(\R) = \ker(\det\colon GL_n(\R) \to \R^*) \trianglelefteq GL_n(\R)$; centrum $Z(G) = \setof{z \in G}{\forall g \in G:\, gz=zg} \trianglelefteq G$.
+            \item \textbf{Kontrprzykład:} w grupie symetrycznej $S_3$ podgrupa $H = \{\id, (1\,2)\}$ \emph{nie jest} normalna ($H \ntrianglelefteq S_3$): dla $g = (1\,3)$ mamy $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin H$ oraz $(1\,3)H = \{(1\,3), (1\,2\,3)\} \neq \{(1\,3), (1\,3\,2)\} = H(1\,3)$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.41\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.86, transform shape]
+            % Grupa G podzielona na warstwy
+            \draw[rounded corners=6pt, thick, blue!70!black, fill=blue!5] (0,0) rectangle (2.6,3.3);
+            \node[above, font=\small\bfseries, blue!70!black] at (1.3,3.3) {$G$};
+            % Warstwy
+            \fill[red!14, rounded corners=4pt] (0.15,2.2) rectangle (2.45,3.15);
+            \draw[red!75!black, thick, rounded corners=4pt] (0.15,2.2) rectangle (2.45,3.15);
+            \node[font=\scriptsize\bfseries, red!75!black] at (1.3,2.85) {$N = \ker\varphi$};
+            \node[font=\tiny, red!75!black] at (1.3,2.45) {$gNg^{-1} = N$};
+            \draw[blue!50!black, dashed] (0.15,1.15) -- (2.45,1.15);
+            \node[font=\scriptsize, blue!70!black] at (1.3,1.65) {$g_1 N = N g_1$};
+            \node[font=\scriptsize, blue!70!black] at (1.3,0.6) {$g_2 N = N g_2$};
+            % Pętla sprzężenia na N
+            \draw[-{Latex[length=3.5pt]}, red!75!black, thin] (0.35,2.35) to[out=200,in=160,looseness=3.5] (0.35,2.95);
+            % Grupa H
+            \draw[rounded corners=6pt, thick, green!50!black, fill=green!5] (4.3,0.2) rectangle (6.1,3.1);
+            \node[above, font=\small\bfseries, green!50!black] at (5.2,3.1) {$H$};
+            \fill[red!75!black] (5.0,2.65) circle (2.2pt) node[right, font=\scriptsize\bfseries, red!75!black] {$e_H$};
+            \fill[blue!70!black] (5.0,1.65) circle (2pt) node[right, font=\scriptsize] {$\varphi(g_1)$};
+            \fill[blue!70!black] (5.0,0.75) circle (2pt) node[right, font=\scriptsize] {$\varphi(g_2)$};
+            % Strzałki homomorfizmu
+            \draw[-{Latex[length=4.5pt]}, thick, red!75!black] (2.5,2.65) -- (4.85,2.65);
+            \draw[-{Latex[length=4.5pt]}, thick, blue!70!black] (2.5,1.65) -- (4.85,1.65);
+            \draw[-{Latex[length=4.5pt]}, thick, blue!70!black] (2.5,0.65) -- (4.85,0.75);
+            \node[above, font=\small\bfseries] at (3.55,2.7) {$\varphi$};
+            \node[font=\tiny, align=center, gray!60!black] at (3.55,0.15) {cała warstwa $g_iN$\\trafia w $\varphi(g_i)$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

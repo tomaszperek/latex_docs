@@ -1,0 +1,65 @@
+\zagadnienie{102}{Endomorfizmy samosprzężone i diagonalizacja macierzy symetrycznych}{Endomorfizmy samosprzężone. Diagonalizowalność macierzy symetrycznych.}
+
+\begin{defi}[Endomorfizm sprzężony i samosprzężony]
+    Niech $(V, \inner{\cdot}{\cdot})$ będzie skończenie wymiarową przestrzenią euklidesową nad $\R$. Dla każdego endomorfizmu $\fun{T}{V}{V}$ istnieje dokładnie jeden endomorfizm $\fun{T^*}{V}{V}$ (zwany \textbf{sprzężonym} z $T$) taki, że $\inner{T(u)}{v} = \inner{u}{T^*(v)}$ dla wszystkich $u, v \in V$. Endomorfizm $T$ nazywamy \textbf{samosprzężonym} (lub \textbf{symetrycznym}), jeśli $T^* = T$, tj.\ $\inner{T(u)}{v} = \inner{u}{T(v)}$ dla wszystkich $u, v \in V$.
+\end{defi}
+
+\begin{fakt}[Charakteryzacja macierzowa]
+    Endomorfizm $\fun{T}{V}{V}$ jest samosprzężony wtedy i tylko wtedy, gdy w pewnej (równoważnie: w każdej) bazie ortonormalnej $B$ jego macierz $A = M(T)_B \in M_n(\R)$ jest \textbf{symetryczna}, tzn. $A^T = A$ (ponieważ $M(T^*)_B = M(T)_B^T$). W dowolnej bazie o macierzy Grama $G$ warunek ten ma postać $A^T G = G A$. (W przestrzeni unitarnej nad $\C$ odpowiednikiem są operatory hermitowskie: $A^* := \bar{A}^T = A$).
+\end{fakt}
+
+\begin{lem}[Własności spektralne endomorfizmu samosprzężonego]
+    Niech $\fun{T}{V}{V}$ będzie endomorfizmem samosprzężonym przestrzeni euklidesowej $V$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item wszystkie pierwiastki wielomianu charakterystycznego $p_T(\lambda) = \det(T - \lambda\id)$ są \textbf{rzeczywiste} (w szczególności dla $\dim V \wlr 1$ endomorfizm $T$ ma przynajmniej jedną rzeczywistą wartość własną);
+        \item wektory własne odpowiadające różnym wartościom własnym $\lambda \neq \mu$ są \textbf{ortogonalne};
+        \item jeśli podprzestrzeń $W \subs V$ jest $T$-niezmiennicza ($T(W) \subs W$), to $W^\perp$ również jest $T$-niezmiennicza.
+    \end{enumerate}
+\end{lem}
+\begin{dow}
+    (1) Niech $A = M(T)_B \in M_n(\R)$ ($A^T = A$) w bazie ortonormalnej i niech $A z = \lambda z$ dla $z \in \C^n \setminus \{0\}$, $\lambda \in \C$. Ponieważ $A$ jest rzeczywista i symetryczna, zachodzi $A^* = \bar{A}^T = A^T = A$, więc $\lambda z^* z = z^* (Az) = (A^* z)^* z = (Az)^* z = \bar{\lambda} z^* z$, skąd wobec $z^* z = \norm{z}^2 > 0$ dostajemy $\lambda = \bar{\lambda} \in \R$.
+    (2) Jeśli $T(u) = \lambda u$ oraz $T(v) = \mu v$, to $\lambda\inner{u}{v} = \inner{T(u)}{v} = \inner{u}{T(v)} = \mu\inner{u}{v}$, więc $(\lambda - \mu)\inner{u}{v} = 0$, skąd $\inner{u}{v} = 0$.
+    (3) Dla dowolnych $u \in W^\perp$ i $w \in W$ mamy $T(w) \in W$, stąd $\inner{T(u)}{w} = \inner{u}{T(w)} = 0$, czyli $T(u) \in W^\perp$.
+\end{dow}
+
+\begin{tw}[Twierdzenie spektralne / diagonalizowalność macierzy symetrycznych]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item Endomorfizm $\fun{T}{V}{V}$ skończenie wymiarowej przestrzeni euklidesowej jest samosprzężony wtedy i tylko wtedy, gdy istnieje \textbf{baza ortonormalna} przestrzeni $V$ złożona z wektorów własnych $T$.
+        \item \emph{(Wersja macierzowa)} Dla każdej rzeczywistej macierzy symetrycznej $A \in M_n(\R)$ ($A^T = A$) istnieje \textbf{macierz ortogonalna} $Q \in M_n(\R)$ ($Q^T Q = I_n$) oraz macierz diagonalna $D = \diag(\lambda_1, \dots, \lambda_n)$ o wyrazach rzeczywistych takie, że $A = Q D Q^T$ (równoważnie $Q^T A Q = D$). W szczególności każda rzeczywista macierz symetryczna jest diagonalizowalna nad $\R$ (krotności algebraiczne i geometryczne jej wartości własnych są równe).
+    \end{enumerate}
+\end{tw}
+\begin{zarys}
+    $(\Leftarrow)$ W bazie ortonormalnej wektorów własnych macierz $T$ jest diagonalna (więc symetryczna), zatem $T = T^*$.
+    $(\Rightarrow)$ Indukcja po $n = \dim V$. Dla $n = 1$ teza jest oczywista. Dla $n \wlr 2$ z Lematu (1) istnieje rzeczywista wartość własna $\lambda_1$ i unormowany wektor własny $e_1$ ($T(e_1) = \lambda_1 e_1$, $\norm{e_1} = 1$). Podprzestrzeń $W = \lin(e_1)$ jest $T$-niezmiennicza, więc na mocy Lematu (3) podprzestrzeń $W^\perp$ (wymiaru $n - 1$) jest $T$-niezmiennicza, a obcięcie $T|_{W^\perp}$ jest samosprzężone. Z założenia indukcyjnego $W^\perp$ ma bazę ortonormalną $(e_2, \dots, e_n)$ wektorów własnych $T$; układ $(e_1, e_2, \dots, e_n)$ jest szukaną bazą $V$, a macierz $Q = [e_1, \dots, e_n]$ daje $Q^T A Q = \diag(\lambda_1, \dots, \lambda_n)$.
+\end{zarys}
+
+\noindent\begin{minipage}[t]{0.58\textwidth}
+    \vspace{0pt}
+    \begin{przyklad}[Diagonalizacja ortogonalna w $\R^2$]
+        Dla macierzy symetrycznej $A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$ wielomian charakterystyczny wynosi $(3 - \lambda)^2 - 1 = (\lambda - 4)(\lambda - 2)$, więc $\lambda_1 = 4$, $\lambda_2 = 2$. Odpowiadające unormowane wektory własne to $e_1 = \frac{1}{\sqrt{2}}(1, 1)^T$ i $e_2 = \frac{1}{\sqrt{2}}(-1, 1)^T$ (są ortogonalne). Stąd
+        \[
+            Q = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}, \qquad Q^T A Q = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}.
+        \]
+        Geometrycznie $A$ rozciąga płaszczyznę wzdłuż prostopadłych osi własnych $e_1, e_2$ ze skalami $\lambda_1 = 4$ oraz $\lambda_2 = 2$.
+    \end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}
+    \vspace{2pt}
+    \centering
+    \begin{tikzpicture}[scale=0.66, transform shape]
+        \draw[->, >=Stealth, gray!70] (-2.1,0) -- (2.2,0) node[right, font=\scriptsize] {$x$};
+        \draw[->, >=Stealth, gray!70] (0,-2.0) -- (0,2.1) node[above, font=\scriptsize] {$y$};
+        % Okrąg jednostkowy (promień 0.45)
+        \draw[gray!80, thick, dashed] (0,0) circle (0.45);
+        % Obraz okręgu: elipsa obrócona o 45 stopni, półosie 4*0.45=1.8 i 2*0.45=0.9
+        \draw[blue!70!black, very thick, fill=blue!8, fill opacity=0.4, rotate=45] (0,0) ellipse (1.8 and 0.9);
+        % Osie własne
+        \draw[->, >=Stealth, very thick, red!75!black] (0,0) -- (1.27,1.27) node[above right, font=\scriptsize] {$\lambda_1 e_1$};
+        \draw[->, >=Stealth, very thick, green!50!black] (0,0) -- (-0.64,0.64) node[above left, font=\scriptsize] {$\lambda_2 e_2$};
+        % Kąt prosty między osiami
+        \draw[rotate=45] (0.24,0) -- (0.24,0.24) -- (0,0.24);
+        \node[blue!70!black, font=\scriptsize] at (1.55,-1.45) {$A(S^1)$};
+        \node[gray!80!black, font=\scriptsize] at (0.65,-0.55) {$S^1$};
+    \end{tikzpicture}
+\end{minipage}

@@ -1,0 +1,83 @@
+\zagadnienie{121}{Kula, zbiór otwarty i zbiór domknięty}{Definicja kuli, zbioru otwartego i domkniętego w przestrzeni metrycznej. Przykłady.}
+
+\begin{defi}[Kula otwarta, kula domknięta i sfera]
+    Niech $(X, d)$ będzie przestrzenią metryczną, $x \in X$ oraz $r > 0$. Definiujemy:
+    \begin{itemize}
+        \item \textbf{kulę otwartą} o środku $x$ i promieniu $r$: \quad $B(x, r) := \setof{y \in X}{d(x, y) < r}$ (oznaczaną też $K(x,r)$);
+        \item \textbf{kulę domkniętą} o środku $x$ i promieniu $r$: \quad $\overline{B}(x, r) := \setof{y \in X}{d(x, y) \mlr r}$;
+        \item \textbf{sferę} o środku $x$ i promieniu $r$: \quad $S(x, r) := \setof{y \in X}{d(x, y) = r}$.
+    \end{itemize}
+\end{defi}
+
+\begin{defi}[Zbiór otwarty i zbiór domknięty]
+    Niech $(X, d)$ będzie przestrzenią metryczną.
+    \begin{itemize}
+        \item Podzbiór $U \subs X$ nazywamy \textbf{zbiorem otwartym} w $(X, d)$, jeżeli wokół każdego jego punktu można wpisać kulę otwartą zawartą w $U$:
+        \[
+            \forall\, x \in U\;\exists\, r > 0:\quad B(x, r) \subs U.
+        \]
+        Każdy zbiór otwarty $U$ taki, że $x \in U$, nazywamy \textbf{otoczeniem} (otwartym) punktu $x$.
+        \item Podzbiór $F \subs X$ nazywamy \textbf{zbiorem domkniętym} w $(X, d)$, jeżeli jego dopełnienie $X \setminus F$ jest zbiorem otwartym w $(X, d)$.
+    \end{itemize}
+\end{defi}
+
+\begin{fakt}[Otwartość kuli otwartej i domkniętość kuli domkniętej]
+    W dowolnej przestrzeni metrycznej $(X, d)$ dla każdych $x \in X$ i $r > 0$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item Kula otwarta $B(x, r)$ jest \textbf{zbiorem otwartym}. Istotnie, dla $y \in B(x, r)$ połóżmy $r_0 := r - d(x, y) > 0$. Jeśli $z \in B(y, r_0)$, to z nierówności trójkąta $d(x, z) \mlr d(x, y) + d(y, z) < d(x,y) + r_0 = r$, więc $B(y, r_0) \subs B(x, r)$.
+        \item Kula domknięta $\overline{B}(x, r)$ jest \textbf{zbiorem domkniętym}. Istotnie, dla $y \in X \setminus \overline{B}(x, r)$ mamy $d(x,y) > r$; przyjmując $r_0 := d(x,y) - r > 0$, dla każdego $z \in B(y, r_0)$ dostajemy $d(x, z) \wlr d(x,y) - d(y,z) > d(x,y) - r_0 = r$, czyli $B(y, r_0) \subs X \setminus \overline{B}(x, r)$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84, transform shape]
+    % Panel 1: Zbiór otwarty U i otwartość kuli B(x,r)
+    \begin{scope}[xshift=0cm]
+        % Zbiór otwarty U (nieregularna obwiednia przerywana)
+        \draw[thick, dashed, blue!70!black, fill=blue!7]
+            plot[smooth cycle, tension=0.75] coordinates {(-2.2,-0.8) (-0.6,-1.45) (1.7,-1.1) (2.35,0.2) (1.3,1.45) (-1.1,1.35) (-2.3,0.4)};
+        \node[font=\scriptsize\bfseries, blue!70!black] at (-1.75, 1.05) {$U$ (otwarty)};
+        % Kula B(x,r)
+        \draw[thick, dashed, green!50!black, fill=green!12] (-0.1,0.0) circle (1.05);
+        \fill[green!45!black] (-0.1,0.0) circle (1.8pt) node[below left, font=\scriptsize] {$x$};
+        \draw[->, >=Stealth, green!45!black] (-0.1,0.0) -- (-0.98, 0.56) node[midway, below, font=\tiny] {$r$};
+        % Mniejsza kula B(y, r_0) w B(x,r)
+        \draw[thick, dashed, red!75!black, fill=red!14] (0.52,0.22) circle (0.37);
+        \fill[red!75!black] (0.52,0.22) circle (1.6pt) node[left, font=\tiny] {$y$};
+        \node[font=\tiny, red!75!black, align=left] at (2.85, 0.98) {$B(y, r_0) \subs B(x,r)$};
+        \draw[->, >=Stealth, red!75!black] (1.92, 0.85) -- (0.82, 0.42);
+        \node[font=\scriptsize] at (0,-1.85) {(a) kula $B(x,r) \subs U$ i otwartość kuli};
+    \end{scope}
+
+    % Panel 2: Zbiór ani otwarty, ani domknięty A = [0,1) x (0,1) w R^2
+    \begin{scope}[xshift=8.2cm]
+        \fill[orange!12] (-1.45,-1.0) rectangle (1.45,1.0);
+        % Lewy bok domknięty (ciągły)
+        \draw[very thick, orange!80!black] (-1.45,-1.0) -- (-1.45,1.0);
+        % Pozostałe boki otwarte (przerywane)
+        \draw[thick, dashed, orange!80!black] (-1.45,1.0) -- (1.45,1.0) -- (1.45,-1.0) -- (-1.45,-1.0);
+        \draw[thick, orange!80!black, fill=white] (-1.45,1.0) circle (2.2pt);
+        \draw[thick, orange!80!black, fill=white] (-1.45,-1.0) circle (2.2pt);
+        % Punkt p na ciągłym brzegu (świadczy, że nie jest otwarty)
+        \draw[thick, dashed, red!75!black] (-1.45,0.05) circle (0.36);
+        \fill[red!75!black] (-1.45,0.05) circle (2pt) node[right=2pt, font=\scriptsize] {$p$};
+        \node[font=\tiny, red!75!black, align=center] at (-2.65,0.05) {$B(p,r) \not\subs A$\\($A$ nieotwarty)};
+        % Punkt q na przerywanym brzegu (świadczy, że nie jest domknięty)
+        \draw[thick, dashed, blue!70!black] (1.45,0.15) circle (0.36);
+        \fill[blue!70!black] (1.45,0.15) circle (2pt) node[left=2pt, font=\scriptsize] {$q$};
+        \node[font=\tiny, blue!70!black, align=center] at (2.70,0.15) {$B(q,r) \not\subs \R^2\setminus A$\\($A$ niedomknięty)};
+        \node[font=\scriptsize, orange!80!black] at (0,-0.58) {$A = [0,1)\times(0,1)$};
+        \node[font=\scriptsize] at (0,-1.85) {(b) zbiór ani otwarty, ani domknięty};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Przykłady i uwagi o względności pojęć]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Prosta $(\R, |\cdot|)$:} kule to przedziały $B(x,r) = (x-r, x+r)$, $\overline{B}(x,r) = [x-r, x+r]$, $S(x,r)=\{x-r, x+r\}$. Zbiory otwarte: $(a,b)$, $(a,+\infty)$, $\emptyset$, $\R$. Zbiory domknięte: $[a,b]$, $\{x_0\}$, $\Z$, $\emptyset$, $\R$. Zbiory \emph{ani otwarte, ani domknięte}: $[a,b)$ (dla $a < b$), $\Q$.
+        \item \textbf{Zbiory otwarto-domknięte:} w każdej przestrzeni $(X,d)$ zbiory $\emptyset$ i $X$ są jednocześnie otwarte i domknięte (w $\R$ są to jedyne takie zbiory, co wyraża spójność $\R$). Z kolei w przestrzeni \textbf{dyskretnej} $(X, d_{\mathrm{dysk}})$ mamy $B(x, \tfrac12) = \{x\}$ (ale $B(x, 1) = \{x\}$ i $\overline{B}(x,1) = X$!), więc \emph{każdy} podzbiór $A \subs X$ jest jednocześnie otwarty i domknięty.
+        \item \textbf{Zależność od metryki i podprzestrzeni:} otwartość zależy od całej przestrzeni $(X,d)$ --- przedział $[0, 1)$ nie jest otwarty w $\R$, lecz jest otwarty w podprzestrzeni $Y = [0, 2]$ (dla $x=0$ mamy $B_Y(0, 1) = [0, 1) \subs [0,1)$).
+        \item \textbf{Charakteryzacja ciągowa domkniętości:} $F \subs X$ jest domknięty $\iff$ granica każdego ciągu zbieżnego o wyrazach w $F$ należy do $F$.
+    \end{enumerate}
+\end{przyklad}

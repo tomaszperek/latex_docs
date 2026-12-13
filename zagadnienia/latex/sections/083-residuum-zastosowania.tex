@@ -1,0 +1,65 @@
+\zagadnienie{83}{Residuum funkcji zespolonej i zastosowania do całek}{Definicja residuum funkcji zespolonej. Wzory na obliczanie residuów. Zastosowanie residuów do obliczania całek.}
+
+\begin{defi}[Residuum funkcji zespolonej]
+    Niech $z_0 \in \C$ będzie izolowanym punktem osobliwym funkcji $f \in \mathcal{O}(P(z_0; 0, R))$ o rozwinięciu Laurenta $f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n$ w $P(z_0; 0, R)$. \textbf{Residuum} funkcji $f$ w punkcie $z_0$ nazywamy współczynnik $a_{-1}$ przy $(z - z_0)^{-1}$:
+    \begin{equation*}
+        \Res_{z_0} f := a_{-1} = \frac{1}{2\pi i} \int_{\abs{\zeta - z_0} = \rho} f(\zeta) \dd\zeta \qquad (\text{okrąg zorientowany dodatnio, } \rho \in (0, R)).
+    \end{equation*}
+\end{defi}
+
+\begin{fakt}[Wzory na obliczanie residuów]
+    Niech $z_0$ będzie izolowanym punktem osobliwym funkcji $f$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Osobliwość usuwalna:} $\Res_{z_0} f = 0$.
+        \item \textbf{Biegun prosty ($k = 1$):} $\Res_{z_0} f = \lim_{z \to z_0} (z - z_0)\, f(z)$.
+        \item \textbf{Iloraz $f = g/h$:} jeśli $g, h$ są holomorficzne w otoczeniu $z_0$, $g(z_0) \neq 0$, a $h$ ma zero proste w $z_0$ ($h(z_0) = 0$, $h'(z_0) \neq 0$), to $\Res_{z_0} \frac{g}{h} = \frac{g(z_0)}{h'(z_0)}$.
+        \item \textbf{Biegun rzędu $k \wlr 1$:}
+        \begin{equation*}
+            \Res_{z_0} f = \frac{1}{(k - 1)!} \lim_{z \to z_0} \frac{\dd^{k-1}}{\dd z^{k-1}} \Bigl((z - z_0)^k f(z)\Bigr).
+        \end{equation*}
+        \item \textbf{Osobliwość istotna:} odczytujemy $a_{-1}$ wprost z rozwinięcia Laurenta (np. $\Res_0(z^2 e^{1/z}) = \frac{1}{3!} = \frac{1}{6}$).
+    \end{enumerate}
+\end{fakt}
+
+\begin{tw}[Cauchy'ego o residuach]
+    Niech $\Omega \subs \C$ będzie obszarem ograniczonym przez dodatnio zorientowaną, przedziałami gładką krzywą Jordana $\gamma = \partial\Omega$. Jeśli funkcja $f$ jest holomorficzna w pewnym otoczeniu otwartym zbioru $\overline{\Omega}$ poza skończonym zbiorem punktów osobliwych $z_1, \dots, z_m \in \Omega$, to
+    \begin{equation*}
+        \int_\gamma f(z)\dd z = 2\pi i \sum_{j=1}^{m} \Res_{z_j} f.
+    \end{equation*}
+\end{tw}
+
+\begin{uwaga}[Zastosowania residuów do obliczania całek]
+    Twierdzenie o residuach pozwala obliczać m.in.: (a) całki zespolone po krzywych zamkniętych; (b) całki trygonometryczne $\int_0^{2\pi} R(\cos t, \sin t)\dd t$ przez podstawienie $z = e^{it}$ ($\cos t = \frac{z + z^{-1}}{2}$, $\sin t = \frac{z - z^{-1}}{2i}$, $\dd t = \frac{\dd z}{iz}$) i całkowanie po $\abs{z} = 1$; (c) całki niewłaściwe $\int_{-\infty}^{\infty} \frac{P(x)}{Q(x)}\dd x$ (gdy $\deg Q \wlr \deg P + 2$, $Q(x) \neq 0$ na $\R$) oraz całki Fouriera $\int_{-\infty}^{\infty} R(x) e^{i\alpha x}\dd x$ (dla $\alpha > 0$, $R$ bez biegunów na $\R$ z $\lim_{\abs{z}\to\infty} R(z) = 0$, z lematem Jordana) przez domknięcie przedziału $[-R, R]$ górnym półokręgiem $C_R^+$ (dla $\alpha < 0$: dolnym $C_R^-$).
+\end{uwaga}
+
+\begin{przyklad}[Obliczenie całki $\int_{-\infty}^{\infty} \frac{\dd x}{1 + x^2} = \pi$ metodą residuów]\leavevmode\par\vspace{1pt}
+    \noindent\begin{minipage}[c]{0.64\textwidth}
+        Rozważmy $f(z) := \frac{1}{1 + z^2} = \frac{1}{(z - i)(z + i)}$ oraz dla $R > 1$ kontur dodatnio zorientowany $\Gamma_R := [-R, R] \cup C_R^+$, gdzie $C_R^+ = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$.
+        \begin{enumerate}[label=(\arabic*)]
+            \item Jedyną osobliwością $f$ wewnątrz $\Gamma_R$ jest biegun prosty $z_1 = i$ ($z_2 = -i$ leży na zewnątrz), dla którego $\Res_i f = \lim_{z \to i}\frac{1}{z + i} = \frac{1}{2i}$.
+            \item Z twierdzenia o residuach dla każdego $R > 1$:
+            \begin{equation*}
+                \int_{-R}^{R} \frac{\dd x}{1 + x^2} + \int_{C_R^+} \frac{\dd z}{1 + z^2} = 2\pi i \cdot \Res_i f = 2\pi i \cdot \frac{1}{2i} = \pi.
+            \end{equation*}
+            \item Na $C_R^+$ ($\abs{z} = R > 1$) mamy $\abs{1 + z^2} \wlr R^2 - 1$ i $L(C_R^+) = \pi R$, więc z oszacowania ML zachodzi $\abs{\int_{C_R^+} \frac{\dd z}{1 + z^2}} \mlr \frac{\pi R}{R^2 - 1} \xrightarrow{R \to \infty} 0$.
+        \end{enumerate}
+        Ponieważ $\frac{1}{1+x^2} > 0$ jest całkowalna na $\R$, przechodząc do granicy $R \to \infty$, otrzymujemy $\int_{-\infty}^{\infty} \frac{\dd x}{1 + x^2} = \pi$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.34\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.75, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-2.2, 0) -- (2.3, 0) node[right, font=\scriptsize] {$\re$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -1.35) -- (0, 2.2) node[above, font=\scriptsize] {$\im$};
+            \fill[blue!10] (1.75, 0) arc (0:180:1.75) -- cycle;
+            \draw[blue!70!black, very thick] (-1.75, 0) -- (1.75, 0) arc (0:180:1.75);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] (-0.25, 0) -- (0.35, 0);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] (48:1.75) -- (58:1.75);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] (128:1.75) -- (138:1.75);
+            \fill[red!75!black] (0, 0.85) circle (2.2pt) node[right, font=\scriptsize] {$z_1 = i$};
+            \draw[gray!70!black, thick] (0, -0.85) circle (2.2pt) node[right, font=\scriptsize] {$z_2 = -i$};
+            \node[blue!70!black, font=\scriptsize] at (1.55, 1.38) {$C_R^+$};
+            \node[below, font=\scriptsize] at (-1.75, -0.05) {$-R$};
+            \node[below, font=\scriptsize] at (1.75, -0.05) {$R$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

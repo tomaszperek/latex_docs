@@ -1,0 +1,67 @@
+\zagadnienie{151}{Niezależność zdarzeń i schemat Bernoulliego}{Definicja zdarzeń niezależnych. Schemat Bernoulliego. Przykłady.}
+
+Niech $(\Omega, \F, \PP)$ będzie przestrzenią probabilistyczną.
+
+\begin{defi}[Niezależność dwóch oraz $n$ zdarzeń]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dwa zdarzenia $A, B \in \F$ nazywamy \textbf{niezależnymi}, gdy $\PP(A \cap B) = \PP(A)\,\PP(B)$ (dla $\PP(B) > 0$ równoważnie $\PP(A \mid B) = \PP(A)$).
+        \item Zdarzenia $A_1, \dots, A_n \in \F$ ($n \wlr 2$) nazywamy \textbf{niezależnymi parami}, gdy $\PP(A_i \cap A_j) = \PP(A_i)\,\PP(A_j)$ dla wszystkich $1 \mlr i < j \mlr n$.
+        \item Zdarzenia $A_1, \dots, A_n \in \F$ nazywamy \textbf{niezależnymi zespołowo} (krótko: \textbf{niezależnymi}), jeśli dla każdego podzbioru $\{i_1, \dots, i_k\} \subs \{1, \dots, n\}$ ($2 \mlr k \mlr n$) zachodzi $\PP(A_{i_1} \cap \dots \cap A_{i_k}) = \PP(A_{i_1}) \cdots \PP(A_{i_k})$ (łącznie $2^n - n - 1$ równości). Rodzinę $\{A_t\}_{t \in T}$ nazywamy niezależną, gdy każda jej skończona podrodzina jest zespołowo niezależna.
+    \end{enumerate}
+\end{defi}
+
+\begin{fakt}[Własności niezależności]
+    (1) W niezależnym układzie $A_1, \dots, A_n$ zastąpienie dowolnych zdarzeń ich dopełnieniami zachowuje niezależność (np.\ $\PP(A \cap B^c) = \PP(A) - \PP(A\cap B) = \PP(A)\PP(B^c)$).
+    (2) Zdarzenia o prawdopodobieństwie $0$ lub $1$ są niezależne od każdego $B \in \F$.
+    (3) Zdarzenia \textbf{rozłączne} o dodatnich prawdopodobieństwach są zawsze \textbf{zależne}, bo $\PP(A \cap B) = 0 \neq \PP(A)\PP(B)$ --- nie należy mylić niezależności z rozłącznością!
+\end{fakt}
+
+\begin{przyklad}[Kontrprzykład Bernsteina: niezależność parami nie implikuje zespołowej]
+    Rzucamy dwukrotnie symetryczną monetą: $\Omega = \{OO, OR, RO, RR\}$ z prawdopodobieństwem klasycznym. Rozważmy zdarzenia: $A = \{OO, OR\}$ (orzeł w 1.\ rzucie), $B = \{OO, RO\}$ (orzeł w 2.\ rzucie) oraz $C = \{OO, RR\}$ (jednakowe wyniki w obu rzutach). Wówczas $\PP(A) = \PP(B) = \PP(C) = \frac{1}{2}$ oraz
+    \[
+        \PP(A \cap B) = \PP(A \cap C) = \PP(B \cap C) = \PP(\{OO\}) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2},
+    \]
+    więc $A, B, C$ są \textbf{niezależne parami}. Jednak $\PP(A \cap B \cap C) = \PP(\{OO\}) = \frac{1}{4} \neq \frac{1}{8} = \PP(A)\PP(B)\PP(C)$, zatem \textbf{nie są niezależne zespołowo}. (Równoważnie: czworościan Bernsteina o ścianach czerwonej, zielonej, niebieskiej i trzykolorowej.)
+\end{przyklad}
+
+\begin{defi}[Schemat Bernoulliego i rozkład dwumianowy $B(n,p)$]
+    \textbf{Schematem Bernoulliego} nazywamy ciąg $n$ niezależnych powtórzeń tego samego doświadczenia losowego (prób Bernoulliego), z których każde daje \emph{sukces} ($1$) z prawdopodobieństwem $p \in [0,1]$ albo \emph{porażkę} ($0$) z prawdopodobieństwem $q := 1 - p$. Formalnie $\Omega = \{0,1\}^n$ z rozkładem produktowym $\PP(\{(\omega_1,\dots,\omega_n)\}) = p^{\sum \omega_i} q^{n-\sum \omega_i}$.
+    Niech $S_n$ oznacza liczbę sukcesów w $n$ próbach. Ponieważ istnieje $\binom{n}{k}$ ciągów o dokładnie $k$ sukcesach, zmienna $S_n$ ma \textbf{rozkład dwumianowy} $B(n,p)$ (z konwencją $0^0=1$):
+    \[
+        P_n(k) := \PP(S_n = k) = \binom{n}{k} p^k (1-p)^{n-k}, \qquad k = 0, 1, \dots, n.
+    \]
+    Ze wzoru dwumianowego Newtona $\sum_{k=0}^n P_n(k) = (p+q)^n = 1$. Z rozkładu $S_n = \sum_{i=1}^n X_i$ na niezależne indykatory $X_i \sim B(1,p)$ mamy $\EE S_n = np$ oraz $\Var(S_n) = np(1-p)$. Dla $p \in (0,1)$ najbardziej prawdopodobna liczba sukcesów (moda) to $k_0 = \lfloor (n+1)p \rfloor$ (gdy $(n+1)p \in \Z$, mody są dwie: $(n+1)p - 1$ oraz $(n+1)p$; dla $p=0$ modą jest $0$, a dla $p=1$ --- $n$).
+\end{defi}
+
+\begin{przyklad}[Schemat Bernoulliego w praktyce]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.51\textwidth}
+        W serii $n = 5$ niezależnych rzutów symetryczną kostką sukcesem jest wyrzucenie szóstki ($p = \frac{1}{6}$, $q = \frac{5}{6}$). Wówczas:
+        \begin{itemize}
+            \item dokładnie dwie szóstki: $\PP(S_5 = 2) = \binom{5}{2}(\frac{1}{6})^2(\frac{5}{6})^3 = \frac{1250}{7776} \approx 0{,}1608$;
+            \item co najmniej jedna szóstka: $\PP(S_5 \wlr 1) = 1 - \PP(S_5 = 0) = 1 - (\frac{5}{6})^5 \approx 0{,}5981$.
+        \end{itemize}
+        Obok pokazano rozkład słupkowy $B(10,\,0{,}3)$ o wartości oczekiwanej $\EE S_{10} = 3$ (równej modzie $k_0 = \lfloor 11 \cdot 0{,}3 \rfloor = 3$) i wariancji $\Var(S_{10}) = 2{,}1$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.47\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.76, transform shape]
+            \draw[->, >=Stealth, thick] (-0.35, 0) -- (6.3, 0) node[right, font=\scriptsize] {$k$};
+            \draw[->, >=Stealth, thick] (0, -0.2) -- (0, 2.45) node[above, font=\scriptsize] {$P_{10}(k)$};
+            \draw (0.08, 0.75) -- (-0.08, 0.75) node[left, font=\tiny] {$0{,}1$};
+            \draw (0.08, 1.50) -- (-0.08, 1.50) node[left, font=\tiny] {$0{,}2$};
+            \draw[gray!35, dashed] (0, 0.75) -- (6.1, 0.75);
+            \draw[gray!35, dashed] (0, 1.50) -- (6.1, 1.50);
+            \foreach \k/\p in {0/0.028, 1/0.121, 2/0.233, 4/0.200, 5/0.103, 6/0.037, 7/0.009, 8/0.0014, 9/0.0001, 10/0.00001} {
+                \pgfmathsetmacro{\x}{0.52*\k + 0.35}
+                \pgfmathsetmacro{\h}{7.5*\p}
+                \fill[blue!35, draw=blue!70!black] (\x-0.16, 0) rectangle (\x+0.16, \h);
+                \node[below, font=\tiny] at (\x, -0.02) {$\k$};
+            }
+            \pgfmathsetmacro{\xm}{0.52*3 + 0.35}
+            \fill[red!45, draw=red!75!black, thick] (\xm-0.16, 0) rectangle (\xm+0.16, 2.00);
+            \node[below, font=\tiny\bfseries, red!75!black] at (\xm, -0.02) {$3$};
+            \node[above, font=\tiny, red!75!black] at (\xm, 2.02) {$0{,}267$ (moda)};
+            \node[font=\tiny, gray!75!black] at (3.2, -0.58) {Rozkład dwumianowy $B(10,\,0{,}3)$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

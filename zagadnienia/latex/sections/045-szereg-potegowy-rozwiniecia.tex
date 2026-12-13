@@ -1,0 +1,74 @@
+\zagadnienie{45}{Rozwinięcia funkcji w szereg potęgowy i ich jednoznaczność}{Rozwinięcia funkcji w szereg potęgowy --- jednoznaczność, przykłady.}
+
+\begin{defi}[Szereg potęgowy i rozwijalność (analityczność)]
+    \textbf{Szeregiem potęgowym} o środku $x_0 \in \R$ (lub $\C$) nazywamy szereg funkcyjny $\sum_{n=0}^{\infty} a_n (x - x_0)^n$ o współczynnikach $a_n \in \R$ (lub $\C$). Mówimy, że funkcja $f$ \textbf{rozwija się w szereg potęgowy} (jest \textbf{analityczna}) w otoczeniu $x_0$, jeśli istnieją $r > 0$ i ciąg $(a_n)$ takie, że $f(x) = \sum_{n=0}^{\infty} a_n (x - x_0)^n$ dla wszystkich $x \in (x_0 - r, x_0 + r)$.
+\end{defi}
+
+\begin{tw}[Cauchy'ego--Hadamarda i różniczkowanie wyraz po wyrazie]
+    Dla szeregu $\sum_{n=0}^\infty a_n(x - x_0)^n$ określamy \textbf{promień zbieżności} (z konwencją $1/0 = \infty$, $1/\infty = 0$):
+    \begin{equation*}
+        R := \Bigl(\limsup_{n \to \infty} \sqrt[n]{\abs{a_n}}\Bigr)^{-1} \in [0, \infty]
+        \qquad \Bigl(\text{gdy istnieje } \lim_{n \to \infty}\abs{\frac{a_n}{a_{n+1}}}, \text{ jest ona równa } R\Bigr).
+    \end{equation*}
+    \begin{enumerate}[label=(\arabic*)]
+        \item Szereg zbiega bezwzględnie dla $\abs{x - x_0} < R$, rozbiega dla $\abs{x - x_0} > R$, a na każdym $[x_0 - \rho, x_0 + \rho]$ ($0 < \rho < R$) zbiega \textbf{jednostajnie} (na końcach $x_0 \pm R$ zbieżność bada się osobno).
+        \item Dla $R > 0$ suma $f(x) = \sum_{n=0}^\infty a_n(x - x_0)^n$ jest klasy $C^\infty$ na $(x_0 - R, x_0 + R)$ i można ją różniczkować oraz całkować wyraz po wyrazie z tym samym promieniem $R$:
+        \begin{equation*}
+            f^{(k)}(x) = \sum_{n=k}^{\infty} n(n-1)\cdots(n-k+1)\,a_n (x - x_0)^{n-k} \qquad (k \in \N_+,\; \abs{x - x_0} < R).
+        \end{equation*}
+    \end{enumerate}
+\end{tw}
+
+\begin{tw}[Jednoznaczność rozwinięcia w szereg potęgowy]
+    Jeśli $f(x) = \sum_{n=0}^{\infty} a_n (x - x_0)^n$ dla $\abs{x - x_0} < r$ ($r > 0$), to współczynniki $a_n$ są wyznaczone \textbf{jednoznacznie} jako współczynniki szeregu Taylora funkcji $f$ w $x_0$:
+    \begin{equation*}
+        a_n = \frac{f^{(n)}(x_0)}{n!} \qquad (n = 0, 1, 2, \dots).
+    \end{equation*}
+    W szczególności, jeśli $\sum_{n=0}^\infty a_n(x - x_0)^n = \sum_{n=0}^\infty b_n(x - x_0)^n$ na $(x_0 - r, x_0 + r)$, to $a_n = b_n$ dla każdego $n \in \N$.
+\end{tw}
+\begin{dow}
+    Ponieważ szereg zbiega na $(x_0 - r, x_0 + r)$, mamy $R \wlr r > 0$. Dla $k = 0$ od razu $a_0 = f(x_0)$, a dla $k \in \N_+$ z punktu (2) powyższego twierdzenia $f \in C^\infty(x_0 - r, x_0 + r)$ i $f^{(k)}(x) = \sum_{n=k}^\infty \frac{n!}{(n-k)!} a_n (x - x_0)^{n-k}$. Podstawiając $x = x_0$, wszystkie wyrazy z $n > k$ znikają, więc $f^{(k)}(x_0) = k!\,a_k$, czyli jednoznacznie $a_k = f^{(k)}(x_0)/k!$.
+\end{dow}
+
+\begin{przyklad}[Klasyczne rozwinięcia w szereg Maclaurina ($x_0 = 0$)]
+    \begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}l@{\quad}l@{\quad}c@{\quad}l@{}}
+        \toprule
+        \textbf{Funkcja} & \textbf{Rozwinięcie w szereg potęgowy} & $R$ & \textbf{Obszar zbieżności} \\
+        \midrule
+        $e^x$ & $\sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots$ & $\infty$ & $x \in \R$ \\
+        $\sin x$ & $\sum_{n=0}^{\infty} \frac{(-1)^n x^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$ & $\infty$ & $x \in \R$ \\
+        $\cos x$ & $\sum_{n=0}^{\infty} \frac{(-1)^n x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots$ & $\infty$ & $x \in \R$ \\
+        $\frac{1}{1 - x}$ & $\sum_{n=0}^{\infty} x^n = 1 + x + x^2 + x^3 + \cdots$ & $1$ & $x \in (-1, 1)$ \\
+        $\ln(1 + x)$ & $\sum_{n=1}^{\infty} \frac{(-1)^{n-1} x^n}{n} = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots$ & $1$ & $x \in (-1, 1]$ \\
+        $\operatorname{arctg} x$ & $\sum_{n=0}^{\infty} \frac{(-1)^n x^{2n+1}}{2n+1} = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots$ & $1$ & $x \in [-1, 1]$ \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+    Rozwinięcia $\ln(1+x)$ i $\operatorname{arctg} x$ otrzymuje się przez całkowanie wyraz po wyrazie $\frac{1}{1+t}$ i $\frac{1}{1+t^2}$ (zbieżność w $x = 1$ dla $\ln(1+x)$ oraz w $x = \pm 1$ dla $\operatorname{arctg} x$ wynika z kryterium Leibniza i tw. Abela). Z jednoznaczności np. rozwinięcie $e^{-x^2} = \sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{n!}$ uzyskane przez podstawienie jest automatycznie szeregiem Taylora tej funkcji.
+\end{przyklad}
+
+\begin{uwaga}[Klasa $C^\infty$ nie gwarantuje analityczności --- przykład Cauchy'ego]\leavevmode\par\vspace{1pt}
+    \noindent\begin{minipage}[c]{0.65\textwidth}
+        Dla funkcji $g(x) := e^{-1/x^2}$ ($x \neq 0$) oraz $g(0) := 0$ mamy $g \in C^\infty(\R)$ i $g^{(n)}(0) = 0$ dla każdego $n \in \N$. Jej szereg Maclaurina jest tożsamościowo równy $0$, więc zbiega do $g(x)$ wyłącznie w punkcie $x = 0$ --- funkcja $g$ \textbf{nie rozwija się} w szereg potęgowy w żadnym otoczeniu zera.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.33\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.68, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-2.5, 0) -- (2.6, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -0.25) -- (0, 1.95) node[above, font=\scriptsize] {$y$};
+            \draw[gray!50, dashed] (-2.4, 1.48) -- (2.4, 1.48);
+            \node[left, font=\tiny, gray!70!black] at (0, 1.48) {$1$};
+            \draw[blue!70!black, very thick]
+                plot[domain=-2.35:-0.26, samples=50] (\x, {1.48*exp(-1/(\x*\x))})
+                -- (-0.20, 0) -- (0.20, 0) --
+                plot[domain=0.26:2.35, samples=50] (\x, {1.48*exp(-1/(\x*\x))});
+            \draw[red!75!black, very thick, dashed] (-2.35, 0) -- (2.35, 0);
+            \fill[red!75!black] (0, 0) circle (2pt);
+            \node[blue!70!black, font=\scriptsize\bfseries] at (1.65, 1.18) {$e^{-1/x^2}$};
+            \node[red!75!black, font=\tiny] at (1.55, -0.25) {$T_g(x) \equiv 0$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{uwaga}

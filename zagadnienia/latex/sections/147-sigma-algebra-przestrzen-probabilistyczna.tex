@@ -1,0 +1,59 @@
+\zagadnienie{147}{\texorpdfstring{$\sigma$-algebra}{Sigma-algebra}, rozkład i przestrzeń probabilistyczna}{Definicje sigma-algebry, rozkładu prawdopodobieństwa i przestrzeni probabilistycznej.}
+
+Niech $\Omega \neq \emptyset$ będzie ustalonym zbiorem, zwanym \textbf{przestrzenią zdarzeń elementarnych} (jego elementy $\omega \in \Omega$ nazywamy \emph{zdarzeniami elementarnymi} lub wynikami doświadczenia losowego).
+
+\begin{defi}[$\sigma$-algebra zdarzeń]
+    Rodzinę podzbiorów $\F \subs \Pow(\Omega)$ nazywamy \textbf{$\sigma$-algebrą} (\textbf{$\sigma$-ciałem}) podzbiorów zbioru $\Omega$, jeżeli spełnia następujące warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\Omega \in \F$ (równoważnie $\emptyset \in \F$);
+        \item \emph{zamkniętość na dopełnienia:} $\forall A \in \F:\; A^c := \Omega \setminus A \in \F$;
+        \item \emph{zamkniętość na przeliczalne sumy:} $\forall \{A_n\}_{n=1}^\infty \subs \F:\; \bigcup_{n=1}^\infty A_n \in \F$.
+    \end{enumerate}
+    Parę $(\Omega, \F)$ nazywamy \textbf{przestrzenią mierzalną}, a elementy rodziny $\F$ --- \textbf{zdarzeniami losowymi}. Z praw De Morgana $\F$ jest też zamknięta na przeliczalne przekroje ($\bigcap_{n=1}^\infty A_n = (\bigcup_{n=1}^\infty A_n^c)^c \in \F$), skończone sumy, skończone przekroje i różnice zbiorów. Dla dowolnej rodziny $\mathcal{G} \subs \Pow(\Omega)$ symbol $\sigma(\mathcal{G})$ oznacza najmniejszą $\sigma$-algebrę zawierającą $\mathcal{G}$; w szczególności \textbf{$\sigma$-algebrą borelowską} na $\R$ nazywamy $\B(\R)$, czyli $\sigma$-algebrę generowaną przez zbiory otwarte w $\R$.
+\end{defi}
+
+\begin{defi}[Prawdopodobieństwo i przestrzeń probabilistyczna --- aksjomatyka Kołmogorowa]
+    Niech $(\Omega, \F)$ będzie przestrzenią mierzalną. \textbf{Prawdopodobieństwem} (\textbf{miarą probabilistyczną}, \textbf{rozkładem prawdopodobieństwa} na $(\Omega, \F)$) nazywamy funkcję $\fun{\PP}{\F}{\R}$ spełniającą aksjomaty Kołmogorowa:
+    \begin{enumerate}[label=(A\arabic*)]
+        \item \emph{nieujemność:} $\forall A \in \F:\; \PP(A) \wlr 0$;
+        \item \emph{unormowanie:} $\PP(\Omega) = 1$;
+        \item \emph{przeliczalna addytywność ($\sigma$-addytywność):} dla każdego ciągu parami rozłącznych zdarzeń $\{A_n\}_{n=1}^\infty \subs \F$ ($A_i \cap A_j = \emptyset$ dla $i \neq j$) zachodzi
+              \[
+                  \PP\!\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty \PP(A_n).
+              \]
+    \end{enumerate}
+    Trójkę $(\Omega, \F, \PP)$ nazywamy \textbf{przestrzenią probabilistyczną}. Zdarzenie $\Omega$ nazywamy \emph{pewnym}, $\emptyset$ --- \emph{niemożliwym}, zaś zdarzenie $A \in \F$ takie, że $\PP(A) = 1$ (resp.\ $\PP(A) = 0$) --- \emph{prawie pewnym} (resp.\ \emph{prawie niemożliwym}).
+\end{defi}
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{defi}[Rozkład prawdopodobieństwa zmiennej losowej]
+    Terminem \textbf{rozkład prawdopodobieństwa} określa się każdą miarę probabilistyczną na przestrzeni mierzalnej (w szczególności na $(\R, \B(\R))$), a zwłaszcza miarę $\mu_X$ indukowaną przez zmienną losową $\fun{X}{\Omega}{\R}$ (tj.\ funkcję $(\F, \B(\R))$-mierzalną):
+    \[
+        \mu_X(B) := \PP\big(X^{-1}(B)\big) = \PP(X \in B), \quad B \in \B(\R).
+    \]
+    Ponieważ przeciwobraz zachowuje sumy i rozłączność zbiorów, $\mu_X$ jest miarą probabilistyczną na $(\R, \B(\R))$.
+\end{defi}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.84, transform shape]
+        % Przestrzeń F i B(R) (poziom sigma-algebr z przemiennym trójkątem \mu_X = P \circ X^{-1})
+        \node[draw=blue!70!black, fill=blue!7, rounded corners=4pt, thick, inner sep=4.5pt, font=\scriptsize] (Om) at (-1.85, 1.35) {$\F \subs \Pow(\Omega)$};
+        \node[draw=green!50!black, fill=green!8, rounded corners=4pt, thick, inner sep=4.5pt, font=\scriptsize] (Re) at (1.95, 1.35) {$\B(\R)$};
+        \node[draw=red!75!black, fill=red!6, rounded corners=4pt, thick, inner sep=4pt, font=\scriptsize] (Unit) at (0.05, -0.75) {$[0, 1]$};
+        % Strzałki (przemienny trójkąt: X^{-1} w lewo!)
+        \draw[->, >=Stealth, thick, blue!70!black] (Re) -- node[above, font=\scriptsize\bfseries] {$X^{-1}$} node[below, font=\tiny, gray!70!black] {$B \mapsto X^{-1}(B)$} (Om);
+        \draw[->, >=Stealth, thick, red!75!black] (Om) -- node[below left, font=\scriptsize] {$\PP$} (Unit);
+        \draw[->, >=Stealth, thick, green!45!black] (Re) -- node[below right, font=\scriptsize] {$\mu_X$} (Unit);
+        % Podpis przemienności poniżej [0,1]
+        \node[font=\tiny, gray!75!black] at (0.05, -1.38) {$\mu_X = \PP \circ X^{-1}$ (przeniesienie miary przez $X\colon\Omega\to\R$)};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Przestrzenie probabilistyczne i rozkłady]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Przestrzeń dyskretna:} $\Omega = \{\omega_1, \omega_2, \dots\}$ (zbiór co najwyżej przeliczalny), $\F = \Pow(\Omega)$, $\PP(A) := \sum_{\omega_k \in A} p_k$, gdzie $p_k \wlr 0$ oraz $\sum_k p_k = 1$. Dla skończonego $\Omega$ i $p_k = 1/|\Omega|$ otrzymujemy model klasyczny.
+        \item \textbf{Model geometryczny na $[0,1]$:} $\Omega = [0,1]$, $\F = \B([0,1])$, $\PP = \lambda_1|_{[0,1]}$ (miara Lebesgue'a). Wówczas $\PP([a,b]) = b - a$ dla $0 \mlr a \mlr b \mlr 1$, przy czym dla każdego punktu $x \in [0,1]$ mamy $\PP(\{x\}) = 0$. (Nie da się rozszerzyć $\lambda_1$ na całe $\Pow([0,1])$ z zachowaniem niezmienniczości na przesunięcia mod $1$ --- zbiory Vitalego.)
+        \item \textbf{Niepełna informacja (mniejsza $\sigma$-algebra):} przy rzucie kostką $\Omega = \{1,\dots,6\}$ możemy przyjąć $\F_0 = \{\emptyset, \{2,4,6\}, \{1,3,5\}, \Omega\}$ z $\PP(\{2,4,6\}) = \PP(\{1,3,5\}) = \frac{1}{2}$, gdy obserwujemy wyłącznie parzystość wyniku.
+    \end{enumerate}
+\end{przyklad}

@@ -1,0 +1,92 @@
+\zagadnienie{96}{Jądro przekształcenia liniowego}{Definicja jądra przekształcenia liniowego. Przykłady. Udowodnić, że jądro przekształcenia liniowego \texorpdfstring{$T:U\to V$}{T: U -> V} jest podprzestrzenią liniową przestrzeni liniowej \texorpdfstring{$U$}{U}.}
+
+\begin{defi}[Jądro przekształcenia liniowego]
+    Niech $U, V$ będą przestrzeniami liniowymi nad ciałem $\mathbb{K}$ ($\mathbb{K} = \R$ lub $\mathbb{K} = \C$), a $\fun{T}{U}{V}$ przekształceniem liniowym (tzn. $T(\alpha u_1 + \beta u_2) = \alpha T(u_1) + \beta T(u_2)$ dla wszystkich $u_1, u_2 \in U$ i $\alpha, \beta \in \mathbb{K}$). \textbf{Jądrem} przekształcenia $T$ nazywamy zbiór wszystkich wektorów z $U$ przechodzących na wektor zerowy $0_V \in V$:
+    \[
+        \ker T := \setof{u \in U}{T(u) = 0_V} = T^{-1}(\{0_V\}).
+    \]
+\end{defi}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+    \vspace{0pt}
+    \begin{tw}[Jądro jest podprzestrzenią liniową]
+        Dla każdego przekształcenia liniowego $\fun{T}{U}{V}$ jego jądro $\ker T$ jest podprzestrzenią liniową przestrzeni $U$.
+    \end{tw}
+    \begin{dow}
+        Sprawdzamy warunki bycia podprzestrzenią liniową zbioru $\ker T \subs U$:
+        \begin{enumerate}[label=(\arabic*)]
+            \item \emph{Niepustość ($0_U \in \ker T$):} z liniowości $T$ mamy $T(0_U) = T(0 \cdot 0_U) = 0 \cdot T(0_U) = 0_V$, więc $0_U \in \ker T$.
+            \item \emph{Zamkniętość na kombinacje liniowe:} ustalmy dowolne $u_1, u_2 \in \ker T$ oraz skalary $\alpha, \beta \in \mathbb{K}$. Wówczas $T(u_1) = 0_V$ i $T(u_2) = 0_V$, skąd na mocy liniowości $T$:
+            \[
+                T(\alpha u_1 + \beta u_2) = \alpha T(u_1) + \beta T(u_2) = \alpha \cdot 0_V + \beta \cdot 0_V = 0_V.
+            \]
+            Zatem $\alpha u_1 + \beta u_2 \in \ker T$ (w szczególności dla $\alpha = \beta = 1$ mamy $u_1 + u_2 \in \ker T$, a dla $\beta = 0$ mamy $\alpha u_1 \in \ker T$).
+        \end{enumerate}
+        Stąd $\ker T$ jest podprzestrzenią liniową przestrzeni $U$.
+    \end{dow}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{4pt}
+    \centering
+    \begin{tikzpicture}[scale=0.82, transform shape]
+        % Przestrzeń U
+        \draw[blue!65!black, thick, fill=blue!5] (0,0) ellipse (1.25 and 1.85);
+        \node[blue!65!black, font=\small\bfseries] at (0,2.1) {$U$};
+        % Podprzestrzeń ker T
+        \draw[red!75!black, very thick] (-0.95,-0.55) -- (0.95,-0.55);
+        \fill[red!75!black] (0,-0.55) circle (1.8pt) node[below, font=\scriptsize] {$0_U$};
+        \node[red!75!black, font=\scriptsize] at (0,-0.95) {$\ker T$};
+        % Warstwa u0 + ker T
+        \draw[green!50!black, thick, dashed] (-0.95,0.65) -- (0.95,0.65);
+        \fill[green!50!black] (0,0.65) circle (1.8pt) node[above, font=\scriptsize] {$u_0 + \ker T$};
+        % Przestrzeń V
+        \draw[blue!65!black, thick, fill=blue!5] (4.0,0) ellipse (1.15 and 1.85);
+        \node[blue!65!black, font=\small\bfseries] at (4.0,2.1) {$V$};
+        % Obraz Im T
+        \draw[orange!80!black, fill=orange!12, thick] (4.0,0) ellipse (0.72 and 1.15);
+        \node[orange!80!black, font=\scriptsize] at (4.0,-1.45) {$\im T$};
+        % Punkty w V
+        \fill[red!75!black] (4.0,-0.55) circle (2pt) node[right=2pt, font=\scriptsize] {$0_V$};
+        \fill[green!50!black] (4.0,0.65) circle (2pt) node[right=2pt, font=\scriptsize] {$T(u_0)$};
+        % Strzałki T
+        \draw[->, >=Stealth, thick, red!75!black] (1.0,-0.55) to[bend right=12] (3.9,-0.55);
+        \draw[->, >=Stealth, thick, green!50!black] (1.0,0.65) to[bend left=12] (3.9,0.65);
+        \draw[->, >=Stealth, thick, blue!65!black] (1.3,1.65) -- (2.7,1.65) node[midway, above, font=\small] {$T$};
+    \end{tikzpicture}
+    \par\vspace{2pt}
+    {\scriptsize\color{gray!70!black} Przeciwobrazy punktów są warstwami równoległymi do $\ker T$.}
+\end{minipage}
+
+\begin{tw}[Charakteryzacja iniekcji przez jądro]
+    Przekształcenie liniowe $\fun{T}{U}{V}$ jest \textbf{iniekcją} (monomorfizmem) wtedy i tylko wtedy, gdy $\ker T = \{0_U\}$.
+\end{tw}
+\begin{dow}
+    $(\Rightarrow)$ Jeśli $T$ jest iniekcją i $u \in \ker T$, to $T(u) = 0_V = T(0_U)$, skąd $u = 0_U$, czyli $\ker T = \{0_U\}$.
+
+    $(\Leftarrow)$ Załóżmy, że $\ker T = \{0_U\}$, oraz niech $T(u_1) = T(u_2)$ dla pewnych $u_1, u_2 \in U$. Z liniowości $T(u_1 - u_2) = T(u_1) - T(u_2) = 0_V$, zatem $u_1 - u_2 \in \ker T = \{0_U\}$, czyli $u_1 = u_2$.
+\end{dow}
+
+\begin{fakt}[Własności jądra i związek z układami równań liniowych]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla każdego $v = T(u_0) \in \im T$ przeciwobraz $T^{-1}(\{v\})$ jest warstwą afiniczną $u_0 + \ker T = \{u_0 + h \colon h \in \ker T\}$.
+        \item Jeśli $A \in M_{m \times n}(\mathbb{K})$ i $T_A(x) = Ax$, to $\ker T_A$ jest przestrzenią rozwiązań układu jednorodnego $Ax = 0$, a jego wymiar (\textbf{defekt}) wynosi $\dim \ker T_A = n - \rz A$.
+        \item Dla skończenie wymiarowej przestrzeni $U$ zachodzi $\dim \ker T + \dim \im T = \dim U$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{przyklad}[Przykłady jąder przekształceń liniowych]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \emph{Rzut prostopadły w $\R^3$:} dla $\fun{P}{\R^3}{\R^3}$, $P(x, y, z) = (x, y, 0)$, mamy
+        \[
+            \ker P = \setof{(x, y, z) \in \R^3}{x = 0 \land y = 0} = \lin\bigl((0, 0, 1)\bigr) \qquad (\dim \ker P = 1).
+        \]
+        \item \emph{Przekształcenie macierzowe:} niech $\fun{T}{\R^3}{\R^2}$ będzie zadane macierzą $A = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 4 & -2 \end{pmatrix}$. Układ $Ax = 0$ sprowadza się do równania $x_1 + 2x_2 - x_3 = 0$, czyli $x_1 = -2x_2 + x_3$, skąd
+        \[
+            \ker T = \setof{(-2s + t, s, t)}{s, t \in \R} = \lin\bigl((-2, 1, 0),\, (1, 0, 1)\bigr) \qquad (\dim \ker T = 2 = 3 - \rz A).
+        \]
+        \item \emph{Operator różniczkowania:} dla $\fun{D}{C^1(\R)}{C(\R)}$, $D(f) = f'$, jądrem jest jednowymiarowa podprzestrzeń funkcji stałych: $\ker D = \setof{f \in C^1(\R)}{f' \equiv 0} = \lin(1)$.
+        \item \emph{Izomorfizm:} dla każdego przekształcenia odwracalnego (np. obrotu $R_\varphi$ w $\R^2$) mamy $\ker R_\varphi = \{0\}$.
+    \end{enumerate}
+\end{przyklad}

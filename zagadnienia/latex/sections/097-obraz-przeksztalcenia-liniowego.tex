@@ -1,0 +1,82 @@
+\zagadnienie{97}{Obraz przekształcenia liniowego}{Definicja obrazu przekształcenia liniowego. Przykłady. Udowodnić, że obraz przekształcenia liniowego \texorpdfstring{$T:U\to V$}{T: U -> V} jest podprzestrzenią liniową przestrzeni liniowej \texorpdfstring{$V$}{V}.}
+
+\begin{defi}[Obraz i rząd przekształcenia liniowego]
+    Niech $U, V$ będą przestrzeniami liniowymi nad ciałem $\mathbb{K}$ ($\R$ lub $\C$), a $\fun{T}{U}{V}$ przekształceniem liniowym. \textbf{Obrazem} przekształcenia $T$ nazywamy zbiór wszystkich wartości $T$:
+    \[
+        \im T := T(U) = \setof{T(u)}{u \in U} = \setof{v \in V}{\exists_{u \in U}\; T(u) = v}.
+    \]
+    Przekształcenie $T$ jest \textbf{suriekcją} (epimorfizmem) wtedy i tylko wtedy, gdy $\im T = V$. Jeśli $\im T$ ma wymiar skończony, liczbę $\rz T := \dim \im T$ nazywamy \textbf{rzędem} przekształcenia $T$.
+\end{defi}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+    \vspace{0pt}
+    \begin{tw}[Obraz jest podprzestrzenią liniową]
+        Dla każdego przekształcenia liniowego $\fun{T}{U}{V}$ jego obraz $\im T$ jest podprzestrzenią liniową przestrzeni $V$.
+    \end{tw}
+    \begin{dow}
+        Sprawdzamy warunki bycia podprzestrzenią liniową zbioru $\im T \subs V$:
+        \begin{enumerate}[label=(\arabic*)]
+            \item \emph{Niepustość ($0_V \in \im T$):} ponieważ $0_U \in U$ oraz $T(0_U) = T(0\cdot 0_U) = 0\cdot T(0_U) = 0_V$, więc $0_V \in \im T$.
+            \item \emph{Zamkniętość na kombinacje liniowe:} ustalmy dowolne $v_1, v_2 \in \im T$ oraz $\alpha, \beta \in \mathbb{K}$. Z definicji obrazu istnieją $u_1, u_2 \in U$ takie, że $v_1 = T(u_1)$ oraz $v_2 = T(u_2)$. Ponieważ $U$ jest przestrzenią liniową, wektor $\alpha u_1 + \beta u_2$ należy do $U$, a z liniowości $T$ zachodzi
+            \[
+                \alpha v_1 + \beta v_2 = \alpha T(u_1) + \beta T(u_2) = T(\alpha u_1 + \beta u_2) \in \im T.
+            \]
+        \end{enumerate}
+        Zatem $\im T$ jest podprzestrzenią liniową przestrzeni $V$.
+    \end{dow}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{4pt}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape]
+        % Przestrzeń U = ker T + W
+        \draw[blue!65!black, thick, fill=blue!5] (0,0) ellipse (1.35 and 1.85);
+        \node[blue!65!black, font=\small\bfseries] at (0,2.1) {$U = \ker T \oplus W$};
+        % Podprzestrzeń ker T
+        \draw[red!75!black, very thick] (-0.95,-0.8) -- (0.95,-0.8);
+        \node[red!75!black, font=\scriptsize] at (0,-1.15) {$\ker T$};
+        % Dopełnienie W
+        \draw[green!50!black, very thick] (0,-0.8) -- (0,1.45);
+        \node[green!50!black, font=\scriptsize, right] at (0.05,0.85) {$W$};
+        \fill[black] (0,-0.8) circle (1.8pt) node[below left, font=\scriptsize] {$0_U$};
+        % Przestrzeń V
+        \draw[blue!65!black, thick, fill=blue!5] (4.1,0) ellipse (1.25 and 1.85);
+        \node[blue!65!black, font=\small\bfseries] at (4.1,2.1) {$V$};
+        % Obraz Im T
+        \draw[orange!80!black, very thick] (4.1,-0.8) -- (4.1,1.45);
+        \node[orange!80!black, font=\scriptsize, right] at (4.15,0.85) {$\im T$};
+        \fill[red!75!black] (4.1,-0.8) circle (2pt) node[below, font=\scriptsize] {$0_V$};
+        % Strzałki
+        \draw[->, >=Stealth, thick, red!75!black] (1.0,-0.8) to[bend right=14] (4.0,-0.8);
+        \draw[->, >=Stealth, thick, green!50!black] (0.2,0.5) to[bend left=14] node[midway, above, font=\scriptsize] {$T|_W \cong$} (4.0,0.5);
+    \end{tikzpicture}
+    \par\vspace{2pt}
+    {\scriptsize\color{gray!70!black} Obcięcie $T|_W$ jest izomorfizmem $W \xrightarrow{\sim} \im T$, skąd $\dim W = \dim \im T$.}
+\end{minipage}
+
+\begin{fakt}[Generatory obrazu i interpretacja macierzowa]
+    Jeśli $U = \lin(u_1, \dots, u_n)$, to $\im T = \lin(T(u_1), \dots, T(u_n))$. Dla przekształcenia $T_A(x) = Ax$ o macierzy $A = [a_1, \dots, a_n] \in M_{m \times n}(\mathbb{K})$ obraz $\im T_A = \lin(a_1, \dots, a_n)$ jest powłoką liniową kolumn macierzy $A$ (przestrzenią kolumn), skąd $\rz T_A = \dim \im T_A = \rz A$.
+\end{fakt}
+
+\begin{tw}[O rzędzie --- wymiarze jądra i obrazu]
+    Jeżeli $\dim U < \infty$ oraz $\fun{T}{U}{V}$ jest przekształceniem liniowym, to
+    \[
+        \dim U = \dim \ker T + \dim \im T.
+    \]
+\end{tw}
+\begin{zarys}
+    Niech $(e_1, \dots, e_k)$ będzie bazą $\ker T$ (gdy $\ker T = \{0\}$, układ jest pusty). Dopełniamy go do bazy $(e_1, \dots, e_k, w_1, \dots, w_r)$ przestrzeni $U$ i kładziemy $W := \lin(w_1, \dots, w_r)$. Wówczas wektory $T(w_1), \dots, T(w_r)$ generują $\im T$ (bo $T(e_i) = 0$) i są liniowo niezależne: jeśli $\sum_{j=1}^r \alpha_j T(w_j) = 0$, to $\sum_{j=1}^r \alpha_j w_j \in \ker T \cap W = \{0\}$, skąd wszystkie $\alpha_j = 0$. Zatem $\dim \im T = r = \dim U - k$.
+\end{zarys}
+
+\begin{wn}[Przekształcenia między przestrzeniami równego wymiaru]
+    Jeśli $\dim U = \dim V < \infty$, to dla przekształcenia liniowego $\fun{T}{U}{V}$ następujące warunki są równoważne: (1) $T$ jest iniekcją ($\ker T = \{0\}$), (2) $T$ jest suriekcją ($\im T = V$), (3) $T$ jest izomorfizmem.
+\end{wn}
+
+\begin{przyklad}[Przykłady obrazów przekształceń liniowych]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \emph{Rzut na płaszczyznę w $\R^3$:} dla $P(x, y, z) = (x, y, 0)$ mamy $\im P = \{(x, y, 0) \colon x, y \in \R\} = \lin\bigl((1,0,0), (0,1,0)\bigr)$, więc $\dim \im P = 2$ oraz $\dim \ker P + \dim \im P = 1 + 2 = 3$.
+        \item \emph{Przekształcenie macierzowe:} niech $\fun{T}{\R^3}{\R^2}$ ma macierz $A = \begin{pmatrix} 1 & 0 & 2 \\ 1 & 1 & 3 \end{pmatrix}$. Kolumny $a_1 = (1,1)^T$ i $a_2 = (0,1)^T$ są liniowo niezależne (zaś $a_3 = 2a_1 + a_2$), zatem $\im T = \lin(a_1, a_2) = \R^2$ ($T$ jest suriekcją, $\rz T = 2$, $\dim \ker T = 3 - 2 = 1$).
+        \item \emph{Operator różniczkowania na wielomianach ($n \wlr 1$):} dla $\fun{D}{\R_n[x]}{\R_n[x]}$, $D(p) = p'$, obrazem jest podprzestrzeń wielomianów stopnia co najwyżej $n-1$, czyli $\im D = \R_{n-1}[x]$ ($\dim \im D = n$, $\ker D = \R_0[x]$, $1 + n = n + 1$).
+    \end{enumerate}
+\end{przyklad}

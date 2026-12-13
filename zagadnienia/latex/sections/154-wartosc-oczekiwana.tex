@@ -1,0 +1,79 @@
+\zagadnienie{154}{Wartość oczekiwana zmiennej losowej}{Wartość oczekiwana zmiennej losowej ciągłej/dyskretnej: definicje, własności, przykłady.}
+
+Niech $(\Omega, \F, \PP)$ będzie przestrzenią probabilistyczną, a $\fun{X}{\Omega}{\R}$ zmienną losową.
+
+\begin{defi}[Wartość oczekiwana --- definicja ogólna, dyskretna i ciągła]
+    Mówimy, że zmienna losowa $X$ ma (skończoną) \textbf{wartość oczekiwaną}, jeśli $X \in L^1(\Omega, \F, \PP)$, tzn.\ $\EE|X| := \int_\Omega |X|\dd\PP < \infty$. Definiujemy wówczas:
+    \[
+        \EE X \;:=\; \int_\Omega X\dd\PP \;=\; \int_\Omega X^+\dd\PP - \int_\Omega X^-\dd\PP,
+    \]
+    gdzie $X^+ = \max(X, 0)$, $X^- = \max(-X, 0)$. (Dla $X \wlr 0$ wartość $\EE X \in [0, +\infty]$ istnieje zawsze; dopuszcza się też $\EE X = \pm\infty$, gdy dokładnie jedna z całek $\EE X^+, \EE X^-$ jest nieskończona.) W szczególności:
+    \begin{itemize}
+        \item \textbf{zmienna dyskretna} o parami różnych wartościach $\{x_k\}_{k\in I}$ ($I$ przeliczalny) i prawdopodobieństwach $p_k = \PP(X = x_k)$ ($\sum_{k\in I} p_k = 1$): jeśli szereg jest \textbf{bezwzględnie zbieżny}, tj.\ $\sum_{k\in I} |x_k|\,p_k < \infty$ (co zapewnia niezależność sumy od kolejności składników), to $\EE X = \sum_{k\in I} x_k\,p_k$;
+        \item \textbf{zmienna ciągła} o gęstości $f_X\colon \R \to [0, \infty)$: jeśli $\int_{-\infty}^{+\infty} |x|\,f_X(x)\dd x < \infty$, to $\EE X = \int_{-\infty}^{+\infty} x\,f_X(x)\dd x$.
+    \end{itemize}
+\end{defi}
+
+\begin{tw}[Wzór na wartość oczekiwaną funkcji zmiennej losowej]
+    Dla funkcji borelowskiej $\fun{g}{\R}{\R}$ spełniającej $\EE|g(X)| < \infty$ zachodzi $\EE[g(X)] = \int_\R g(x)\dd\mu_X(x)$, gdzie $\mu_X$ jest rozkładem $X$. W szczególności:
+    \[
+        \EE[g(X)] = \sum_{k\in I} g(x_k)\,p_k \quad\text{(zmienna dyskretna)}, \qquad \EE[g(X)] = \int_{-\infty}^{+\infty} g(x)\,f_X(x)\dd x \quad\text{(zmienna ciągła)}.
+    \]
+\end{tw}
+
+\begin{tw}[Własności wartości oczekiwanej]
+    Dla $X, Y \in L^1(\Omega, \F, \PP)$, stałych $a, b, c \in \R$ oraz zdarzenia $A \in \F$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Stała i indykator:} $\EE c = c$ oraz $\EE[\mathbf{1}_A] = \PP(A)$.
+        \item \textbf{Liniowość:} $\EE(aX + bY) = a\,\EE X + b\,\EE Y$ (nie wymaga niezależności $X$ i $Y$).
+        \item \textbf{Monotoniczność i moduł:} jeśli $X \mlr Y$ p.n., to $\EE X \mlr \EE Y$; zawsze $|\EE X| \mlr \EE|X|$; dla $X \wlr 0$ p.n.\ zachodzi $\EE X = 0 \iff X = 0$ p.n.
+        \item \textbf{Multiplikatywność dla niezależnych:} jeśli $X, Y \in L^1$ są niezależne, to $XY \in L^1$ oraz $\EE[XY] = \EE X \cdot \EE Y$.
+        \item \textbf{Nierówność Markowa:} dla $X \wlr 0$ p.n.\ i każdego $t > 0$ zachodzi $\PP(X \wlr t) \mlr \frac{\EE X}{t}$ (bo $t\,\mathbf{1}_{\{X \wlr t\}} \mlr X$ p.n., skąd $t\,\PP(X \wlr t) \mlr \EE X$).
+        \item \textbf{Nierówność Jensena:} jeśli $\fun{\varphi}{\R}{\R}$ jest wypukła oraz $\varphi(X) \in L^1$, to $\varphi(\EE X) \mlr \EE[\varphi(X)]$.
+    \end{enumerate}
+\end{tw}
+
+\begin{przyklad}[Przykłady i kontrprzykład]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.56\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Rozkład Poissona} $X \sim \mathrm{Poiss}(\lambda)$ ($\lambda > 0$): $p_k = e^{-\lambda}\frac{\lambda^k}{k!}$ ($k \in \N_0$). Ponieważ $x_k \wlr 0$:
+            \[
+                \EE X = \sum_{k=1}^{\infty} k\,e^{-\lambda}\frac{\lambda^k}{k!} = \lambda e^{-\lambda}\sum_{k=1}^{\infty}\frac{\lambda^{k-1}}{(k-1)!} = \lambda.
+            \]
+            \item \textbf{Rozkład wykładniczy} $X \sim \mathrm{Exp}(\lambda)$ ($\lambda > 0$): $f_X(x) = \lambda e^{-\lambda x}\mathbf{1}_{[0,\infty)}(x)$. Całkując przez części:
+            \[
+                \EE X = \int_0^\infty x\lambda e^{-\lambda x}\dd x = \Bigl[-xe^{-\lambda x}\Bigr]_0^\infty + \int_0^\infty e^{-\lambda x}\dd x = \frac{1}{\lambda}.
+            \]
+            \item \textbf{Kontrprzykład --- rozkład Cauchy'ego:} $f_X(x) = \frac{1}{\pi(1+x^2)}$, $x \in \R$. Mimo parzystości $f_X$ mamy
+            \[
+                \EE|X| = \frac{2}{\pi}\int_0^\infty \frac{x}{1+x^2}\dd x = \left.\frac{\ln(1+x^2)}{\pi}\right|_0^\infty = +\infty,
+            \]
+            więc $\EE X^+ = \EE X^- = +\infty$ i $\EE X$ \textbf{nie istnieje}.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.78, >=Stealth]
+            \draw[->, gray!75] (-3.1,0) -- (4.0,0) node[right, black, font=\scriptsize] {$x$};
+            \draw[->, gray!75] (0,-0.45) -- (0,2.50) node[above, black, font=\scriptsize] {$f(x)$};
+            % Wypełnienie Exp(1) (skala y: *2.2)
+            \fill[blue!14, domain=0:3.8, samples=60] (0,0) -- plot (\x, {2.2*exp(-\x)}) -- (3.8,0) -- cycle;
+            \draw[very thick, blue!70!black, domain=0:3.8, samples=60, smooth] plot (\x, {2.2*exp(-\x)});
+            \node[blue!70!black, font=\scriptsize, anchor=west] at (0.45,1.85) {$\mathrm{Exp}(1)$: $e^{-x}$};
+            % Gęstość Cauchy'ego (skala y: *2.2, 2.2/pi = 0.7003)
+            \fill[red!12, opacity=0.7, domain=-2.95:3.8, samples=90] (-2.95,0) -- plot (\x, {0.7003/(1+\x*\x)}) -- (3.8,0) -- cycle;
+            \draw[thick, red!75!black, densely dashed, domain=-2.95:3.8, samples=90, smooth] plot (\x, {0.7003/(1+\x*\x)});
+            \node[red!75!black, font=\scriptsize, anchor=east] at (-0.25,1.18) {Cauchy};
+            \node[red!75!black, font=\tiny, align=center] at (-1.92,0.72) {ciężkie ogony\\$\sim \frac{1}{\pi x^2}$};
+            % Środek ciężkości Exp(1): EX = 1
+            \draw[dashed, blue!70!black] (1,0) -- (1,{2.2*exp(-1)});
+            \fill[blue!70!black] (1,0) -- (0.83,-0.26) -- (1.17,-0.26) -- cycle;
+            \node[blue!70!black, font=\scriptsize, below] at (1,-0.28) {$\EE X = 1$};
+            \node[font=\tiny, gray!70!black, left] at (0,2.2) {$1$};
+            \draw[gray!75] (-0.07,2.2) -- (0.07,2.2);
+            \node[font=\tiny, gray!70!black, below left] at (0,0) {$0$};
+            \node[font=\scriptsize, align=center] at (0.5,-1.32) {Interpretacja fizyczna: $\EE X$ to środek masy;\\[-1pt] ogony Cauchy'ego nie bilansują się};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

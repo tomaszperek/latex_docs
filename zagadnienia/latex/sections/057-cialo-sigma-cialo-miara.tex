@@ -1,0 +1,65 @@
+\zagadnienie{57}{Ciało, \texorpdfstring{$\sigma$-ciało}{sigma-ciało} zbiorów i miara}{Ciało i $\sigma$-ciało zbiorów, miara na $\sigma$-ciele zbiorów --- definicje, własności, przykłady.}
+
+\begin{defi}[Ciało i $\sigma$-ciało zbiorów]
+    Niech $X \neq \emptyset$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Ciałem (algebrą)} podzbiorów $X$ nazywamy rodzinę $\F \subs \Pow(X)$ taką, że: (i) $\emptyset \in \F$; (ii) $\forall_{A \in \F}\; X \setminus A \in \F$; (iii) $\forall_{A, B \in \F}\; A \cup B \in \F$ (stąd $X \in \F$ i zamkniętość na skończone sumy, przekroje, różnice).
+        \item \textbf{$\sigma$-ciałem ($\sigma$-algebrą)} podzbiorów $X$ nazywamy rodzinę $\M \subs \Pow(X)$ spełniającą (i)--(ii) oraz: (iii) $\forall_{\{A_n\}_{n=1}^\infty \subs \M}\; \bigcup_{n=1}^\infty A_n \in \M$. Parę $(X, \M)$ nazywamy \textbf{przestrzenią mierzalną}, a elementy $\M$ --- zbiorami $\M$-mierzalnymi. Z praw De Morgana $\M$ jest też zamknięte na przeliczalne przekroje.
+    \end{enumerate}
+    Każde $\sigma$-ciało jest ciałem ($A_n = \emptyset$ dla $n \wlr 3$). Najmniejsze $\sigma$-ciało zawierające $\mathcal{G} \subs \Pow(X)$ oznaczamy $\sigma(\mathcal{G})$; w szczególności \textbf{$\sigma$-ciało borelowskie} to $\B(\Rn) := \sigma(\mathrm{top}(\Rn))$.
+\end{defi}
+
+\begin{defi}[Miara na $\sigma$-ciele]
+    Niech $(X, \M)$ będzie przestrzenią mierzalną. Funkcję $\fun{\mu}{\M}{[0, +\infty]}$ nazywamy \textbf{miarą} na $\M$, jeżeli:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\mu(\emptyset) = 0$;
+        \item dla każdego ciągu parami rozłącznych zbiorów $\{A_j\}_{j=1}^\infty \subs \M$ zachodzi \textbf{przeliczalna addytywność} ($\sigma$-addytywność):
+              $\mu\!\left(\bigcup_{j=1}^\infty A_j\right) = \sum_{j=1}^\infty \mu(A_j)$.
+    \end{enumerate}
+    Trójkę $(X, \M, \mu)$ nazywamy \textbf{przestrzenią z miarą}. Miarę $\mu$ nazywamy \textbf{zupełną}, gdy $Z \in \M$, $\mu(Z) = 0$ i $E \subs Z \implies E \in \M$; \textbf{$\sigma$-skończoną}, gdy $X = \bigcup_{k=1}^\infty X_k$ ($X_k \in \M$, $\mu(X_k) < \infty$); \textbf{skończoną} (resp.\ \textbf{probabilistyczną}), gdy $\mu(X) < \infty$ (resp.\ $\mu(X) = 1$).
+\end{defi}
+
+\noindent\begin{minipage}[c]{0.62\textwidth}
+\begin{fakt}[Podstawowe własności miary]
+    W przestrzeni z miarą $(X, \M, \mu)$ zachodzi \textbf{skończona addytywność} (dopisując $A_j=\emptyset$ dla $j>m$) oraz:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Monotoniczność:} $A \subs B \implies \mu(A) \mlr \mu(B)$; jeśli ponadto $\mu(A) < +\infty$, to $\mu(B \setminus A) = \mu(B) - \mu(A)$.
+        \item \textbf{Przeliczalna podaddytywność:} dla dowolnych $A_j \in \M$ zachodzi $\mu\!\left(\bigcup_{j=1}^\infty A_j\right) \mlr \sum_{j=1}^\infty \mu(A_j)$.
+        \item \textbf{Ciągłość z dołu:} jeśli $A_1 \subs A_2 \subs \dots$ ($A_k \uparrow A := \bigcup_k A_k$), to $\mu(A) = \lim_{k\to\infty} \mu(A_k)$.
+        \item \textbf{Ciągłość z góry:} jeśli $A_1 \sups A_2 \sups \dots$ ($A_k \downarrow A := \bigcap_k A_k$) oraz $\mu(A_1) < +\infty$, to $\mu(A) = \lim_{k\to\infty} \mu(A_k)$.
+    \end{enumerate}
+\end{fakt}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.69]
+        % Pierścienie rozłączne D_k = A_k \ A_{k-1}
+        \filldraw[fill=blue!8, draw=blue!70!black, dashed] (0,0) ellipse (2.05 and 1.35);
+        \filldraw[fill=blue!16, draw=blue!70!black, thick] (-0.15,0) ellipse (1.55 and 1.02);
+        \filldraw[fill=blue!28, draw=blue!70!black, thick] (-0.32,0) ellipse (1.02 and 0.68);
+        \filldraw[fill=blue!44, draw=blue!70!black, thick] (-0.48,0) ellipse (0.5 and 0.34);
+        \node[font=\scriptsize, white] at (-0.48,0) {$A_1$};
+        \node[font=\scriptsize, blue!50!black] at (0.35,0) {$D_2$};
+        \node[font=\scriptsize, blue!60!black] at (1.05,0) {$D_3$};
+        \node[font=\scriptsize, blue!70!black] at (1.72,0) {$\cdots$};
+        \node[font=\scriptsize, blue!70!black] at (0,-1.65) {$A_k \uparrow A = \bigsqcup_{j=1}^\infty D_j$};
+        \node[font=\scriptsize, gray!50!black] at (0,-2.05) {$D_j := A_j \setminus A_{j-1}$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{zarys}[Uzasadnienie własności]
+    (1) Rozkład rozłączny $B = A \cup (B \setminus A)$ daje $\mu(B) = \mu(A) + \mu(B \setminus A)$.
+    (2) Rozłączając zbiory ($B_1 := A_1$, $B_j := A_j \setminus \bigcup_{i<j} A_i \subs A_j$), mamy $\mu(\bigcup A_j) = \sum \mu(B_j) \mlr \sum \mu(A_j)$.
+    (3) Dla $A_0 := \emptyset$ i rozłącznych $D_j := A_j \setminus A_{j-1}$ mamy $\mu(A) = \sum_{j=1}^\infty \mu(D_j) = \lim_{m\to\infty} \sum_{j=1}^m \mu(D_j) = \lim_{m\to\infty} \mu(A_m)$.
+    (4) Stosujemy (3) do wstępującego ciągu $B_k := A_1 \setminus A_k \uparrow A_1 \setminus A$ i odejmujemy od $\mu(A_1) < +\infty$. Warunek $\mu(A_1) < +\infty$ jest istotny: dla $A_k = [k, +\infty) \subs \R$ z miarą Lebesgue'a $\lambda_1(A_k) = +\infty$, lecz $\lambda_1(\bigcap_k A_k) = \lambda_1(\emptyset) = 0$.
+\end{zarys}
+
+\begin{przyklad}[Ciała, $\sigma$-ciała i miary]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Ciało niebędące $\sigma$-ciałem:} rodzina $\F$ podzbiorów $\N$ skończonych lub o skończonym dopełnieniu jest ciałem, ale nie $\sigma$-ciałem, bo $\{2n\} \in \F$, natomiast $\bigcup_{n=1}^\infty \{2n\} = 2\N \notin \F$.
+        \item \textbf{Trywialne $\sigma$-ciała:} $\{\emptyset, X\}$ (najmniejsze) oraz $\Pow(X)$ (największe); ponadto $\B(\Rn)$ i $\sigma$-ciało Lebesgue'a $\mathcal{L}(\Rn)$.
+        \item \textbf{Miara Diraca} $\delta_{x_0}$ na $(X, \Pow(X))$ skupiona w $x_0 \in X$: $\delta_{x_0}(A) = 1$, gdy $x_0 \in A$, oraz $\delta_{x_0}(A) = 0$, gdy $x_0 \notin A$ (miara probabilistyczna).
+        \item \textbf{Miara licząca} $\mu_{\#}$ na $(X, \Pow(X))$: $\mu_{\#}(A) = |A|$ dla $A$ skończonych oraz $\mu_{\#}(A) = +\infty$ dla $A$ nieskończonych ($\sigma$-skończona wtedy i tylko wtedy, gdy $X$ jest co najwyżej przeliczalny).
+        \item \textbf{Miara Lebesgue'a} $\lambda_n$ na $(\Rn, \mathcal{L}(\Rn))$ --- uogólnienie długości, pola i objętości ($\sigma$-skończona i zupełna).
+    \end{enumerate}
+\end{przyklad}

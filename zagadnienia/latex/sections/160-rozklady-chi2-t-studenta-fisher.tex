@@ -1,0 +1,83 @@
+\zagadnienie{160}{Rozkłady \texorpdfstring{$\chi^2$}{chi-kwadrat}, \texorpdfstring{$t$}{t} Studenta i twierdzenie Fishera}{Rozkłady chi kwadrat, t Studenta. Twierdzenie Fishera.}
+
+\begin{defi}[Rozkład chi-kwadrat $\chi^2(n)$]
+    Niech $Z_1,\dots,Z_n \stackrel{\mathrm{i.i.d.}}{\sim} N(0,1)$ ($n \in \N_+$). Rozkład zmiennej $Y = \sum_{i=1}^n Z_i^2$ nazywamy \textbf{rozkładem chi-kwadrat z $n$ stopniami swobody}, co zapisujemy $Y \sim \chi^2(n)$. Jest to rozkład ciągły typu $\mathrm{Gamma}(\tfrac{n}{2}, \tfrac{1}{2})$ o gęstości
+    \begin{equation*}
+        f_{\chi^2(n)}(y) = \frac{1}{2^{n/2}\,\Gamma(n/2)}\,y^{n/2 - 1} e^{-y/2}\,\mathbf{1}_{(0,\infty)}(y).
+    \end{equation*}
+    \textbf{Własności:} $\EE Y = n$, $\Var Y = 2n$; \textbf{addytywność}: jeśli $Y_1 \sim \chi^2(n_1)$ i $Y_2 \sim \chi^2(n_2)$ są niezależne, to $Y_1 + Y_2 \sim \chi^2(n_1 + n_2)$.
+\end{defi}
+
+\begin{defi}[Rozkład $t$-Studenta $t(n)$]
+    Niech $Z \sim N(0,1)$ oraz $Y \sim \chi^2(n)$ będą niezależne ($n \in \N_+$). Rozkład zmiennej $T = \frac{Z}{\sqrt{Y/n}}$ nazywamy \textbf{rozkładem $t$-Studenta z $n$ stopniami swobody}, $T \sim t(n)$. Ma on gęstość
+    \begin{equation*}
+        f_{t(n)}(x) = \frac{\Gamma\bigl(\frac{n+1}{2}\bigr)}{\sqrt{n\pi}\,\Gamma\bigl(\frac{n}{2}\bigr)}\,\Bigl(1 + \frac{x^2}{n}\Bigr)^{-\frac{n+1}{2}}, \qquad x \in \R.
+    \end{equation*}
+    \textbf{Własności:} gęstość jest symetryczna względem $0$ i ma cięższe ogony niż $N(0,1)$ (dla $n=1$ jest to rozkład Cauchy'ego); $\EE T = 0$ dla $n > 1$ (nie istnieje dla $n=1$); $\Var T = \frac{n}{n-2}$ dla $n > 2$ ($+\infty$ dla $n=2$). Ponadto $t(n) \xrightarrow{d} N(0,1)$ przy $n \to \infty$ (ponieważ $Y/n \xrightarrow{\PP} 1$ z PWL i tw.\ Słuckiego).
+\end{defi}
+
+\vspace{-3pt}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    % Lewy wykres: rozklady chi^2(k)
+    \begin{scope}[shift={(0,0)}, xscale=0.52, yscale=3.2]
+        \draw[->, gray!70] (-0.4,0) -- (11.2,0) node[right, black, font=\scriptsize] {$y$};
+        \draw[->, gray!70] (0,-0.04) -- (0,0.58) node[above, black, font=\scriptsize] {$f(y)$};
+        \foreach \x in {2,4,6,8,10} \draw[gray!70] (\x,0.015) -- (\x,-0.015) node[below, black, font=\tiny] {\x};
+        % k=2: 0.5*exp(-x/2)
+        \draw[blue!75!black, thick, domain=0:10.5, samples=80, smooth] plot (\x, {0.5*exp(-\x/2)});
+        % k=4: 0.25*x*exp(-x/2)
+        \draw[red!75!black, thick, domain=0:10.5, samples=80, smooth] plot (\x, {0.25*\x*exp(-\x/2)});
+        % k=6: (1/16)*x^2*exp(-x/2)
+        \draw[green!50!black, thick, domain=0:10.5, samples=80, smooth] plot (\x, {0.0625*\x*\x*exp(-\x/2)});
+        % Legenda
+        \node[blue!75!black, font=\scriptsize, right] at (0.7, 0.44) {$\chi^2(2)$};
+        \node[red!75!black, font=\scriptsize, above] at (2.8, 0.20) {$\chi^2(4)$};
+        \node[green!50!black, font=\scriptsize, above] at (6.2, 0.12) {$\chi^2(6)$};
+    \end{scope}
+    % Prawy wykres: N(0,1) vs t(2) vs t(1)
+    \begin{scope}[shift={(10.2,0)}, xscale=0.82, yscale=4.0]
+        \draw[->, gray!70] (-3.8,0) -- (3.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!70] (0,-0.03) -- (0,0.47) node[above, black, font=\scriptsize] {$f(x)$};
+        \foreach \x in {-3,-2,-1,1,2,3} \draw[gray!70] (\x,0.012) -- (\x,-0.012) node[below, black, font=\tiny] {\x};
+        % N(0,1)
+        \draw[blue!75!black, thick, domain=-3.5:3.5, samples=90, smooth] plot (\x, {0.39894*exp(-0.5*\x*\x)});
+        % t(2)
+        \draw[red!75!black, thick, dashed, domain=-3.5:3.5, samples=90, smooth] plot (\x, {0.35355*(1 + 0.5*\x*\x)^(-1.5)});
+        % t(1) = Cauchy
+        \draw[orange!80!black, thick, densely dotted, domain=-3.5:3.5, samples=90, smooth] plot (\x, {0.31831/(1 + \x*\x)});
+        % Legenda
+        \node[blue!75!black, font=\scriptsize, right] at (0.85, 0.39) {$N(0,1)$};
+        \node[red!75!black, font=\scriptsize, right] at (1.15, 0.29) {$t(2)$};
+        \node[orange!80!black, font=\scriptsize, right] at (1.55, 0.19) {$t(1)$};
+        \node[font=\tiny, gray!70!black] at (-2.35, 0.16) {cięższe ogony};
+        \draw[->, gray!70!black, thin] (-2.35, 0.13) -- (-2.55, 0.055);
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-3pt}
+
+\begin{tw}[Twierdzenie Fishera]
+    Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} N(\mu, \sigma^2)$ będzie próbą prostą z rozkładu normalnego ($n \wlr 2$, $\sigma > 0$). Oznaczmy $\bar{X} := \frac{1}{n}\sum_{i=1}^n X_i$ oraz $S^2 := \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\bar{X} \sim N\bigl(\mu, \frac{\sigma^2}{n}\bigr)$;
+        \item $\dfrac{(n-1)S^2}{\sigma^2} = \dfrac{1}{\sigma^2}\displaystyle\sum_{i=1}^n (X_i - \bar{X})^2 \sim \chi^2(n-1)$;
+        \item zmienne losowe $\bar{X}$ oraz $S^2$ są niezależne.
+    \end{enumerate}
+\end{tw}
+
+\begin{zarys}
+    Standaryzujemy próbę: $Z_i = \frac{X_i - \mu}{\sigma} \stackrel{\mathrm{i.i.d.}}{\sim} N(0,1)$, czyli $Z = (Z_1,\dots,Z_n)^T \sim N_n(0, I_n)$. Wybieramy macierz ortogonalną $O \in O(n)$ (np.\ Helmerta), której pierwszy wiersz wynosi $(\frac{1}{\sqrt{n}},\dots,\frac{1}{\sqrt{n}})$, i kładziemy $U = OZ$. Z niezmienniczości rozkładu $N_n(0, I_n)$ na przekształcenia ortogonalne mamy $U_1,\dots,U_n \stackrel{\mathrm{i.i.d.}}{\sim} N(0,1)$. Zachodzi $U_1 = \frac{1}{\sqrt{n}}\sum_{i=1}^n Z_i = \frac{\sqrt{n}(\bar{X}-\mu)}{\sigma}$, co daje (1), oraz z zachowania normy:
+    \begin{equation*}
+        \sum_{i=2}^n U_i^2 = \norm{U}_2^2 - U_1^2 = \sum_{i=1}^n Z_i^2 - n\bar{Z}^2 = \sum_{i=1}^n (Z_i - \bar{Z})^2 = \frac{(n-1)S^2}{\sigma^2}.
+    \end{equation*}
+    Stąd natychmiast wynikają (2) (suma $n-1$ kwadratów i.i.d.\ $N(0,1)$) oraz (3) ($U_1$ jest niezależne od $(U_2,\dots,U_n)$).
+\end{zarys}
+
+\begin{wn}
+    Dla próby prostej $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} N(\mu,\sigma^2)$ ($n \wlr 2$, $\sigma > 0$) na mocy (1)--(3) oraz definicji rozkładu $t$-Studenta statystyka
+    \begin{equation*}
+        T = \frac{\bar{X} - \mu}{S / \sqrt{n}} = \frac{\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}}{\sqrt{\frac{(n-1)S^2/\sigma^2}{n-1}}} \;\sim\; t(n-1).
+    \end{equation*}
+    Jest to podstawowy wynik do budowy testów $t$ i przedziałów ufności dla $\mu$ przy nieznanym $\sigma^2$.
+\end{wn}

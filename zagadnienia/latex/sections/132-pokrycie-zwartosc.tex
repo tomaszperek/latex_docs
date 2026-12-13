@@ -1,0 +1,69 @@
+\zagadnienie{132}{Pokrycie otwarte i zwartość przestrzeni metrycznej}{Definicja pokrycia zbiorami otwartymi przestrzeni metrycznej. Definicja przestrzeni metrycznej zwartej. Charakteryzacja zwartości za pomocą ciągów. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Pokrycie otwarte i przestrzeń metryczna zwarta]
+    Niech $(X, d)$ będzie przestrzenią metryczną.
+    \begin{enumerate}[label=(\arabic*)]
+        \item Rodzinę $\mathcal{U} = \{U_i\}_{i \in I}$ podzbiorów otwartych w $(X, d)$ nazywamy \textbf{pokryciem otwartym} przestrzeni $X$, jeżeli $\bigcup_{i \in I} U_i = X$ (analogicznie: pokryciem otwartym podzbioru $A \subs X$, jeśli $A \subs \bigcup_{i \in I} U_i$). Dowolną podrodzinę $\mathcal{U}' \subs \mathcal{U}$, która również pokrywa $X$, nazywamy \textbf{podpokryciem}.
+        \item Przestrzeń metryczną $(X, d)$ nazywamy \textbf{zwartą} (spełniającą \emph{warunek Borela--Lebesgue'a}), jeżeli z każdego jej pokrycia otwartego $\mathcal{U}$ można wybrać \textbf{podpokrycie skończone}: $\bigcup \mathcal{U} = X \implies \exists\,U_1, \dots, U_k \in \mathcal{U}:\; X = \bigcup_{j=1}^{k} U_j$. Podzbiór $K \subs X$ nazywamy \textbf{zwartym}, jeśli podprzestrzeń $(K, d|_{K \times K})$ jest zwarta (równoważnie: każde pokrycie $K$ zbiorami otwartymi w $X$ ma podpokrycie skończone).
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Charakteryzacja zwartości za pomocą ciągów i równoważne warunki]
+    Dla przestrzeni metrycznej $(X, d)$ następujące warunki są równoważne:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $(X, d)$ jest \textbf{zwarta} (każde pokrycie otwarte ma podpokrycie skończone);
+        \item $(X, d)$ jest \textbf{ciągowo zwarta}: każdy ciąg $(x_n)_{n=1}^{\infty}$ elementów przestrzeni $X$ posiada podciąg $(x_{n_k})_{k=1}^{\infty}$ zbieżny do pewnego punktu $x \in X$;
+        \item $(X, d)$ jest \textbf{zupełna} i \textbf{całkowicie ograniczona} (tzn. dla każdego $\eps > 0$ istnieje skończona $\eps$-sieć --- skończone pokrycie $X$ kulami otwartymi o promieniu $\eps$);
+        \item każda niepusta rodzina scentrowana zbiorów domkniętych w $X$ (tzn. taka, której każdy skończony przekrój jest niepusty) ma niepusty przekrój.
+    \end{enumerate}
+\end{tw}
+
+\begin{tw}[Twierdzenie Heinego--Borela]
+    Podzbiór $K \subs \Rn$ (z metryką euklidesową $d_e$) jest zwarty wtedy i tylko wtedy, gdy jest \textbf{domknięty i ograniczony}. W ogólnej przestrzeni metrycznej bycie zbiorem domkniętym i ograniczonym jest warunkiem koniecznym zwartości, lecz \emph{nie} wystarczającym (por. przykłady niżej).
+\end{tw}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.76]
+    % Oś z przedziałem (0, 1)
+    \draw[->, gray!80] (-0.5,0) -- (7.9,0) node[right, black, font=\scriptsize] {$\R$};
+    \draw[very thick, blue!70!black] (0,0) -- (7.2,0);
+    \draw[thick, blue!70!black, fill=white] (0,0) circle (2.2pt) node[below, font=\scriptsize] {$0$};
+    \draw[thick, blue!70!black, fill=white] (7.2,0) circle (2.2pt) node[below, font=\scriptsize] {$1$};
+    \node[blue!70!black, font=\scriptsize\bfseries] at (4.0,-0.42) {$(0, 1)$};
+
+    % Pokrycie U_n = (1/n, 1) dla n=2,3,4,N — etykiety czysto nad/po prawej, zero kolizji z linia 1/N
+    \draw[thick, green!50!black] (3.6,0.40) -- (7.2,0.40);
+    \draw[thick, green!50!black, fill=white] (3.6,0.40) circle (1.7pt) (7.2,0.40) circle (1.7pt);
+    \node[green!45!black, font=\tiny, left] at (3.5,0.40) {$U_2 = (\tfrac{1}{2}, 1)$};
+
+    \draw[thick, green!50!black] (2.4,0.80) -- (7.2,0.80);
+    \draw[thick, green!50!black, fill=white] (2.4,0.80) circle (1.7pt) (7.2,0.80) circle (1.7pt);
+    \node[green!45!black, font=\tiny, left, fill=white, inner sep=1pt] at (2.3,0.80) {$U_3 = (\tfrac{1}{3}, 1)$};
+
+    \draw[thick, green!50!black] (1.8,1.20) -- (7.2,1.20);
+    \draw[thick, green!50!black, fill=white] (1.8,1.20) circle (1.7pt) (7.2,1.20) circle (1.7pt);
+    \node[green!45!black, font=\tiny, above] at (4.5,1.18) {$U_4 = (\tfrac{1}{4}, 1)$};
+
+    \draw[thick, orange!80!black] (1.0,1.65) -- (7.2,1.65);
+    \draw[thick, orange!80!black, fill=white] (1.0,1.65) circle (1.7pt) (7.2,1.65) circle (1.7pt);
+    \node[orange!75!black, font=\tiny, above] at (4.1,1.63) {$U_N = (\tfrac{1}{N}, 1)$};
+
+    % Niepokryty fragment (0, 1/N]
+    \draw[red!75!black, dashed] (1.0,0) -- (1.0,1.65);
+    \draw[ultra thick, red!75!black] (0.06,0) -- (1.0,0);
+    \fill[red!75!black] (1.0,0) circle (1.7pt) node[below, font=\tiny] {$\frac{1}{N}$};
+    \draw[decorate, decoration={brace, amplitude=2.5pt, mirror}, red!75!black] (0.04,-0.46) -- (1.0,-0.46) node[midway, below=2pt, font=\tiny, align=center] {niepokryte};
+
+    \node[font=\tiny, align=left] at (10.5,0.92) {$\mathcal{U} = \{(1/n, 1) : n \wlr 2\}$\\pokrywa $(0,1)$, lecz dla\\$N = \max_j n_j$ mamy\\$\bigcup_{j=1}^k U_{n_j} = (\tfrac{1}{N}, 1) \neq (0,1)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Przykłady przestrzeni zwartych i kontrprzykłady]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zwarte:} każda przestrzeń skończona; zbiór $K = \{0\} \cup \setof{1/n}{n \in \N} \subs \R$ (domknięty i ograniczony; zbiór pokrycia zawierający $0$ pokrywa wszystkie $1/n$ od pewnego $N$); przedział $[a, b]$, kostka $\prod_{i=1}^n [a_i, b_i]$, kula domknięta $\overline{B}(0, R)$, sfera $S^{n-1} \subs \Rn$ oraz trójkowy zbiór Cantora $\mathcal{C} \subs [0, 1]$.
+        \item \textbf{Niezwarte --- $(0, 1) \subs \R$:} pokrycie $\mathcal{U} = \setof{(1/n, 1)}{n \wlr 2}$ bez podpokrycia skończonego (rys.); ciąg $x_n = \frac{1}{n+1}$ zbiega w $\R$ do $0 \notin (0, 1)$, więc nie ma podciągu zbieżnego w $(0, 1)$.
+        \item \textbf{Niezwarte --- $(\R, |\cdot|)$:} pokrycie $\setof{(-n, n)}{n \in \N}$ bez podpokrycia skończonego; ciąg $x_n = n$ nie ma podciągu zbieżnego (brak ograniczoności).
+        \item \textbf{Niezwarte --- nieskończona przestrzeń dyskretna $(X, d_{\mathrm{dysk}})$:} jest zupełna i ograniczona ($\diam X = 1$), ale pokrycie $\setof{\{x\}}{x \in X}$ nie ma podpokrycia skończonego (różnowartościowy ciąg ma $d(x_n, x_m) = 1$, brak podciągu zbieżnego).
+        \item \textbf{Niezwarte --- kula domknięta $\overline{B}(0, 1)$ w $\ell^2$:} domknięta i ograniczona, lecz niezwarta --- ciąg wersorów bazy standardowej $e_n$ spełnia $\norm{e_n - e_m}_2 = \sqrt{2}$ ($n \neq m$), więc nie ma podciągu zbieżnego (brak całkowitej ograniczoności).
+    \end{enumerate}
+\end{przyklad}

@@ -1,0 +1,67 @@
+\zagadnienie{133}{Podprzestrzeń domknięta przestrzeni zwartej}{Definicja podprzestrzeni przestrzeni metrycznej. Udowodnić, że podprzestrzeń domknięta przestrzeni metrycznej zwartej jest zwarta.}
+
+\begin{defi}[Podprzestrzeń przestrzeni metrycznej]
+    Niech $(X, d)$ będzie przestrzenią metryczną oraz niech $Y \subs X$. Obcięcie metryki $d$ do zbioru $Y \times Y$, tj. funkcja $d_Y := d|_{Y \times Y} \colon Y \times Y \to [0, \infty)$, spełnia aksjomaty metryki na $Y$. Parę $(Y, d_Y)$ nazywamy \textbf{podprzestrzenią metryczną} przestrzeni $(X, d)$. Jeśli dodatkowo $Y$ jest zbiorem domkniętym (odp. otwartym) w $(X, d)$, to $(Y, d_Y)$ nazywamy \textbf{podprzestrzenią domkniętą} (odp. \textbf{otwartą}).
+\end{defi}
+
+\begin{fakt}[Topologia dziedziczona w podprzestrzeni metrycznej]
+    Dla podprzestrzeni $(Y, d_Y)$ przestrzeni metrycznej $(X, d)$ zachodzą następujące własności:
+    \begin{enumerate}[label=(\arabic*)]
+        \item Kule otwarte w $(Y, d_Y)$ są przekrojami kul z $X$ ze zbiorem $Y$: $B_Y(y, r) = B_X(y, r) \cap Y$ dla $y \in Y$, $r > 0$.
+        \item Podzbiór $W \subs Y$ jest \textbf{otwarty} w $(Y, d_Y)$ wtedy i tylko wtedy, gdy istnieje zbiór $U \subs X$ otwarty w $(X, d)$ taki, że $W = U \cap Y$. Analogicznie $E \subs Y$ jest \textbf{domknięty} w $(Y, d_Y)$ wtedy i tylko wtedy, gdy istnieje zbiór $K \subs X$ domknięty w $(X, d)$ taki, że $E = K \cap Y$.
+        \item Dla każdego $A \subs Y$ domknięcie w podprzestrzeni wyraża się wzorem $\cl_Y A = Y \cap \cl_X A$. Jeżeli $Y$ jest podprzestrzenią domkniętą w $X$, to każdy zbiór domknięty w $Y$ jest także domknięty w $X$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{tw}[Zwartość podprzestrzeni domkniętej przestrzeni zwartej]
+    Niech $(X, d)$ będzie przestrzenią metryczną zwartą, a $F \subs X$ jej podzbiorem domkniętym. Wówczas podprzestrzeń domknięta $(F, d_F)$ jest zwarta.
+\end{tw}
+
+\begin{dow}[Dowód pokryciowy]
+    Niech $\mathcal{W} = \{W_i\}_{i \in I}$ będzie dowolnym pokryciem otwartym podprzestrzeni $(F, d_F)$, czyli każdy $W_i$ jest otwarty w $(F, d_F)$ oraz $F = \bigcup_{i \in I} W_i$. Na mocy charakteryzacji zbiorów otwartych w podprzestrzeni (Fakt~133.2(2)) dla każdego $i \in I$ istnieje zbiór $U_i \subs X$ otwarty w $(X, d)$ taki, że $W_i = U_i \cap F$.
+
+    Ponieważ $F$ jest domknięty w $(X, d)$, jego dopełnienie $X \setminus F$ jest zbiorem otwartym w $(X, d)$. Rozważmy rodzinę zbiorów otwartych w $(X, d)$ daną wzorem $\mathcal{U} := \setof{U_i}{i \in I} \cup \{X \setminus F\}$. Rodzina $\mathcal{U}$ jest pokryciem otwartym całej przestrzeni $X$, ponieważ
+    \begin{equation*}
+        \bigcup \mathcal{U} = \Bigl(\bigcup_{i \in I} U_i\Bigr) \cup (X \setminus F) \sups \Bigl(\bigcup_{i \in I} (U_i \cap F)\Bigr) \cup (X \setminus F) = \Bigl(\bigcup_{i \in I} W_i\Bigr) \cup (X \setminus F) = F \cup (X \setminus F) = X.
+    \end{equation*}
+    Ze zwartości przestrzeni $(X, d)$ istnieje skończone podpokrycie pokrycia $\mathcal{U}$, a zatem istnieją indeksy $i_1, \dots, i_k \in I$ takie, że $X = U_{i_1} \cup \dots \cup U_{i_k} \cup (X \setminus F)$ (jeżeli zbiór $X \setminus F$ nie znalazł się w podpokryciu, równość ta tym bardziej zachodzi). Przecinając obie strony z $F$ i korzystając z $F \cap (X \setminus F) = \emptyset$, otrzymujemy
+    \begin{equation*}
+        F = F \cap X = \Bigl(\bigcup_{j=1}^{k} (F \cap U_{i_j})\Bigr) \cup \bigl(F \cap (X \setminus F)\bigr) = \bigcup_{j=1}^{k} W_{i_j}.
+    \end{equation*}
+    Zatem $\{W_{i_1}, \dots, W_{i_k}\}$ jest skończonym podpokryciem rodziny $\mathcal{W}$ dla $F$, co dowodzi zwartości podprzestrzeni $(F, d_F)$.
+\end{dow}
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{uwaga}[Dowód ciągowy, własności odwrotne i konieczność założeń]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Dowód ciągowy} (korzystający z równoważności zwartości i zwartości ciągowej w przestrzeniach metrycznych): niech $(x_n)_{n=1}^{\infty} \subs F$ będzie dowolnym ciągiem. Ze zwartości $X$ istnieje podciąg $(x_{n_k})$ zbieżny do pewnego $x \in X$. Ponieważ $F$ jest domknięty w $X$, granica $x$ należy do $F$, więc $(F, d_F)$ jest zwarta.
+        \item \textbf{Własność odwrotna:} każdy podzbiór zwarty $K$ \emph{dowolnej} przestrzeni metrycznej $(X, d)$ jest w niej \textbf{domknięty i ograniczony} (jeśli $x_n \in K$ i $x_n \to x \in X$, to podciąg zbiega do $y \in K$, skąd z jedyności granicy $x = y \in K$; ograniczoność wynika z pokrycia $\{B(x_0, n) : n \in \N\}$).
+        \item \textbf{Konieczność domkniętości:} przedział $(0, 1)$ jest podprzestrzenią zwartego $[0, 1]$, lecz nie jest domknięty i nie jest zwarty.
+    \end{enumerate}
+\end{uwaga}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.43\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.73]
+        % Przestrzen X (i obszar X\F)
+        \draw[thick, gray!80, fill=orange!10, rounded corners=12pt] (-2.65,-1.7) rectangle (2.65,1.82);
+        \node[font=\scriptsize\bfseries] at (-2.15,1.52) {$X$};
+        \node[orange!70!black, font=\tiny, align=right] at (1.85,1.38) {$X \setminus F$\\(otwarty)};
+
+        % Domkniety podzbior F (caly zawarty wewnatrz U_1 u U_2 u U_3)
+        \draw[very thick, blue!70!black, fill=blue!16] plot[smooth cycle, tension=0.72] coordinates {(-1.30,-0.45) (-0.95,0.58) (0.28,0.68) (1.15,0.10) (0.78,-0.75) (-0.52,-0.78)};
+        \node[blue!70!black, font=\scriptsize\bfseries] at (-0.05,-0.08) {$F$ (domknięty)};
+
+        % Zbiory otwarte U_1, U_2, U_3 pokrywajace caly F
+        \draw[thick, dashed, green!50!black, fill=green!14, fill opacity=0.45] (-0.85,-0.10) circle (0.95cm);
+        \node[green!45!black, font=\tiny] at (-2.05,0.55) {$U_{i_1}$};
+
+        \draw[thick, dashed, red!75!black, fill=red!12, fill opacity=0.40] (0.25,0.28) circle (0.95cm);
+        \node[red!75!black, font=\tiny] at (0.25,1.42) {$U_{i_2}$};
+
+        \draw[thick, dashed, green!50!black, fill=green!14, fill opacity=0.45] (0.45,-0.35) circle (0.98cm);
+        \node[green!45!black, font=\tiny] at (1.72,-0.92) {$U_{i_3}$};
+
+        \node[font=\tiny, align=center] at (0,-2.12) {Pokrycie $\mathcal{U} = \{U_i\} \cup \{X \setminus F\}$ pokrywa $X$;\\po przecięciu z $F$ zostają $W_{i_j} = U_{i_j} \cap F$};
+    \end{tikzpicture}
+\end{minipage}

@@ -1,0 +1,81 @@
+\zagadnienie{50}{Reguły różniczkowania, złożenie i wartość średnia}{Reguły różniczkowania, twierdzenie o różniczce złożenia i twierdzenia o wartości średniej dla funkcji wielu zmiennych.}
+
+\begin{tw}[Reguły algebraiczne różniczkowania]
+    Niech $U \subs \Rn$ będzie otwarty, $x_0 \in U$, a odwzorowania $\fun{f, g}{U}{\R^m}$ będą różniczkowalne w $x_0$. Wówczas dla dowolnych $\alpha, \beta \in \R$ kombinacja $\alpha f + \beta g$ jest różniczkowalna w $x_0$ i
+    \[
+        D(\alpha f + \beta g)(x_0) = \alpha Df(x_0) + \beta Dg(x_0).
+    \]
+    Dla funkcji skalarnych ($m=1$) iloczyn $fg$ jest różniczkowalny w $x_0$, a jeśli $g(x_0) \neq 0$, to w pewnym otwartym otoczeniu $x_0$ (gdzie $g \neq 0$) określony i różniczkowalny w $x_0$ jest iloraz $f/g$:
+    \[
+        D(fg)(x_0) = g(x_0)\,Df(x_0) + f(x_0)\,Dg(x_0), \qquad D\!\left(\frac{f}{g}\right)\!(x_0) = \frac{g(x_0)\,Df(x_0) - f(x_0)\,Dg(x_0)}{(g(x_0))^2}.
+    \]
+    Ogólniej, dla przekształcenia dwuliniowego $\fun{B}{\R^p \times \R^q}{\R^r}$ oraz $\fun{f}{U}{\R^p}$, $\fun{g}{U}{\R^q}$ różniczkowalnych w $x_0$ zachodzi $D\bigl(B(f,g)\bigr)(x_0)(h) = B\bigl(Df(x_0)(h), g(x_0)\bigr) + B\bigl(f(x_0), Dg(x_0)(h)\bigr)$.
+\end{tw}
+
+\begin{tw}[Różniczka złożenia --- reguła łańcucha]
+    Niech $U \subs \Rn$ i $V \subs \R^m$ będą zbiorami otwartymi, $\fun{f}{U}{V}$ będzie różniczkowalne w $x_0 \in U$, a $\fun{g}{V}{\R^k}$ będzie różniczkowalne w $y_0 = f(x_0) \in V$. Wówczas złożenie $\fun{g \circ f}{U}{\R^k}$ jest różniczkowalne w $x_0$ oraz
+    \[
+        D(g \circ f)(x_0) = Dg\bigl(f(x_0)\bigr) \circ Df(x_0), \qquad J_{g \circ f}(x_0) = J_g\bigl(f(x_0)\bigr) \cdot J_f(x_0).
+    \]
+    Współrzędnościowo (dla $1 \mlr i \mlr k$, $1 \mlr j \mlr n$):
+    $\displaystyle \frac{\partial (g_i \circ f)}{\partial x_j}(x_0) = \sum_{l=1}^m \frac{\partial g_i}{\partial y_l}(y_0)\,\frac{\partial f_l}{\partial x_j}(x_0)$.
+\end{tw}
+\begin{zarys}
+    Z definicji różniczki $f(x_0+h) = y_0 + k(h)$, gdzie $k(h) = Df(x_0)(h) + r_1(h)$ i $r_1(h) = o(\norm{h})$, więc $\norm{k(h)} = O(\norm{h})$. Następnie $g(y_0+k) = g(y_0) + Dg(y_0)(k) + r_2(k)$ z $r_2(k) = o(\norm{k})$. Podstawiając $k = k(h)$ i korzystając z liniowości oraz ciągłości $Dg(y_0)$, otrzymujemy $g(f(x_0+h)) - g(f(x_0)) = Dg(y_0)(Df(x_0)(h)) + Dg(y_0)(r_1(h)) + r_2(k(h))$, przy czym dwa ostatnie składniki są rzędu $o(\norm{h})$.
+\end{zarys}
+
+\begin{tw}[Twierdzenie o wartości średniej --- przypadek skalarny]
+    Niech $U \subs \Rn$ będzie otwarty, a odcinek $[a,b] \coloneqq \setof{a + t(b-a)}{t \in [0,1]}$ zawiera się w $U$. Jeśli $\fun{f}{U}{\R}$ jest ciągła na $[a,b]$ i różniczkowalna na $(a,b)$, to istnieje $\theta \in (0,1)$ takie, że dla punktu $c = a + \theta(b-a) \in (a,b)$ zachodzi
+    \[
+        f(b) - f(a) = Df(c)(b - a) = \inner{\nabla f(c)}{b - a}.
+    \]
+\end{tw}
+\begin{dow}
+    Rozważmy funkcję $\fun{\varphi}{[0,1]}{\R}$, $\varphi(t) \coloneqq f\bigl(a + t(b-a)\bigr)$. Jest ona ciągła na $[0,1]$, a na mocy reguły łańcucha różniczkowalna na $(0,1)$ z pochodną $\varphi'(t) = Df\bigl(a+t(b-a)\bigr)(b-a)$. Z jednowymiarowego twierdzenia Lagrange'a istnieje $\theta \in (0,1)$ takie, że $f(b) - f(a) = \varphi(1) - \varphi(0) = \varphi'(\theta) = Df(c)(b-a)$.
+\end{dow}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+    \vspace{0pt}
+    \begin{tw}[Nierówność o wartości średniej dla odwzorowań wektorowych]
+        Niech $U \subs \Rn$ otwarty, $[a,b] \subs U$, $\fun{f}{U}{\R^m}$ ciągłe na $[a,b]$ i różniczkowalne na $(a,b)$. Wówczas (dla normy euklidesowej i normy operatorowej $\norm{L}_{\mathrm{op}} = \sup_{\norm{v}=1}\norm{L(v)}$):
+        \[
+            \norm{f(b) - f(a)} \mlr \sup_{c \in (a,b)} \norm{Df(c)}_{\mathrm{op}} \cdot \norm{b - a}.
+        \]
+    \end{tw}
+    \begin{wn}
+        Jeśli $U \subs \Rn$ jest otwarty i spójny, a odwzorowanie różniczkowalne $\fun{f}{U}{\R^m}$ spełnia $Df(x) = 0$ dla każdego $x \in U$, to $f$ jest stałe na $U$.
+    \end{wn}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{2pt}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape]
+        % Schemat złożenia (góra)
+        \node[draw=blue!60!black, fill=blue!6, rounded corners=3pt, inner sep=3.5pt, font=\scriptsize] (U) at (0,2.2) {$U \subs \Rn$};
+        \node[draw=blue!60!black, fill=blue!6, rounded corners=3pt, inner sep=3.5pt, font=\scriptsize] (V) at (2.25,2.2) {$V \subs \R^m$};
+        \node[draw=blue!60!black, fill=blue!6, rounded corners=3pt, inner sep=3.5pt, font=\scriptsize] (W) at (4.45,2.2) {$\R^k$};
+        \draw[->, >=Stealth, thick] (U) -- (V) node[midway, above, font=\scriptsize] {$f$} node[midway, below, font=\tiny, blue!60!black] {$Df(x_0)$};
+        \draw[->, >=Stealth, thick] (V) -- (W) node[midway, above, font=\scriptsize] {$g$} node[midway, below, font=\tiny, blue!60!black] {$Dg(y_0)$};
+        \draw[->, >=Stealth, red!75!black, thick] (U.north) to[bend left=22] node[above, font=\scriptsize] {$g \circ f$} (W.north);
+        % Schemat odcinka [a,b] w U (dół)
+        \fill[blue!5] (0.35,-0.55) .. controls (1.5,-0.85) and (3.4,-0.75) .. (4.25,-0.05)
+                     .. controls (4.4,0.7) and (2.7,1.05) .. (1.1,0.85)
+                     .. controls (0.15,0.65) and (0.0,-0.25) .. cycle;
+        \draw[blue!45!black, dashed] (0.35,-0.55) .. controls (1.5,-0.85) and (3.4,-0.75) .. (4.25,-0.05)
+                     .. controls (4.4,0.7) and (2.7,1.05) .. (1.1,0.85)
+                     .. controls (0.15,0.65) and (0.0,-0.25) .. cycle;
+        \node[blue!50!black, font=\scriptsize] at (0.85,0.52) {$U$};
+        \coordinate (A) at (0.8,-0.15);
+        \coordinate (B) at (3.55,0.35);
+        \coordinate (C) at (2.35,0.13);
+        \draw[blue!75!black, very thick] (A) -- (B);
+        \draw[->, >=Stealth, red!75!black, thick] (C) -- (2.15,0.95) node[above=0pt, font=\scriptsize, fill=white, fill opacity=0.8, text opacity=1, inner sep=0.5pt] {$\nabla f(c)$};
+        \fill[black] (A) circle (1.6pt) node[below=1pt, font=\scriptsize] {$a$};
+        \fill[black] (B) circle (1.6pt) node[below=1pt, font=\scriptsize] {$b$};
+        \fill[red!75!black] (C) circle (1.8pt) node[below=1pt, font=\scriptsize] {$c$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}[Brak równości w tw. o wartości średniej dla $m \wlr 2$]
+    Dla odwzorowań wektorowych $\fun{f}{U}{\R^m}$ ($m \wlr 2$) na ogół \textbf{nie istnieje} jeden wspólny punkt $c \in (a,b)$ taki, że $f(b)-f(a) = Df(c)(b-a)$. Na przykład dla $\fun{\gamma}{\R}{\R^2}$, $\gamma(t) = (\cos t, \sin t)$, mamy $\gamma(2\pi) - \gamma(0) = (0,0)$, tymczasem $\norm{\gamma'(t)} = \norm{(-\sin t, \cos t)} = 1 \neq 0$ dla każdego $t \in (0, 2\pi)$. (Nierówność dowodzi się, stosując wariant skalarny do $x \mapsto \inner{f(b)-f(a)}{f(x)}$).
+\end{uwaga}

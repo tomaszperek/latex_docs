@@ -1,0 +1,71 @@
+\zagadnienie{53}{Pochodne cząstkowe wyższych rzędów}{Pochodne cząstkowe wyższych rzędów i ich podstawowe własności.}
+
+\begin{defi}[Pochodne cząstkowe wyższych rzędów i klasa $C^k(U)$]
+    Niech $U \subs \Rn$ będzie zbiorem otwartym, a $\fun{f}{U}{\R}$ ma na $U$ pochodną cząstkową $\frac{\partial f}{\partial x_i}$. Jeśli $\frac{\partial f}{\partial x_i}$ ma w punkcie $x_0 \in U$ pochodną cząstkową względem $x_j$, to nazywamy ją \textbf{pochodną cząstkową II rzędu} w $x_0$ i oznaczamy:
+    \[
+        \frac{\partial^2 f}{\partial x_j \partial x_i}(x_0) = D_j(D_i f)(x_0) = f''_{x_i x_j}(x_0) \coloneqq \frac{\partial}{\partial x_j}\!\left(\frac{\partial f}{\partial x_i}\right)\!(x_0).
+    \]
+    Dla $i = j$ piszemy $\frac{\partial^2 f}{\partial x_i^2}(x_0)$, zaś dla $i \neq j$ mówimy o \textbf{pochodnej mieszanej} (kolejność: najpierw po $x_i$, potem po $x_j$). Indukcyjnie pochodna rzędu $k \wlr 2$ to $\frac{\partial^k f}{\partial x_{i_k}\cdots\partial x_{i_1}}(x_0) \coloneqq \frac{\partial}{\partial x_{i_k}}\!\left(\frac{\partial^{k-1} f}{\partial x_{i_{k-1}}\cdots\partial x_{i_1}}\right)\!(x_0)$.
+    Mówimy, że $f$ jest \textbf{klasy $C^k(U)$} ($k \in \N$), gdy wszystkie pochodne cząstkowe rzędu $\mlr k$ istnieją i są ciągłe na $U$; ponadto $C^0(U) \coloneqq C(U)$ oraz $C^\infty(U) \coloneqq \bigcap_{k=1}^\infty C^k(U)$.
+\end{defi}
+
+\begin{defi}[Macierz Hessego (hesjan)]
+    Jeśli $f$ ma w punkcie $x_0 \in U$ wszystkie pochodne cząstkowe II rzędu, to \textbf{macierzą Hessego} (hesjanem) funkcji $f$ w $x_0$ nazywamy macierz $n \times n$:
+    \[
+        H_f(x_0) = D^2 f(x_0) \coloneqq \left[\frac{\partial^2 f}{\partial x_i \partial x_j}(x_0)\right]_{1 \mlr i, j \mlr n}.
+    \]
+\end{defi}
+
+\begin{tw}[Twierdzenie Schwarza o symetrii pochodnych mieszanych]
+    Niech $U \subs \Rn$ otwarty, $\fun{f}{U}{\R}$, $x_0 \in U$, $i, j \in \{1, \dots, n\}$. Jeśli w pewnym otoczeniu $x_0$ istnieją pochodne $\frac{\partial f}{\partial x_i}$, $\frac{\partial f}{\partial x_j}$ oraz $\frac{\partial^2 f}{\partial x_j \partial x_i}$, a pochodna mieszana $\frac{\partial^2 f}{\partial x_j \partial x_i}$ jest \textbf{ciągła w punkcie $x_0$}, to istnieje również $\frac{\partial^2 f}{\partial x_i \partial x_j}(x_0)$ i zachodzi
+    \[
+        \frac{\partial^2 f}{\partial x_i \partial x_j}(x_0) = \frac{\partial^2 f}{\partial x_j \partial x_i}(x_0).
+    \]
+\end{tw}
+
+\noindent\begin{minipage}[t]{0.59\textwidth}
+    \vspace{0pt}
+    \begin{zarys}
+        Dla małych $h, k \neq 0$ rozważamy podwójną różnicę
+        $\Delta(h,k) \coloneqq f(x_0+he_i+ke_j) - f(x_0+he_i) - f(x_0+ke_j) + f(x_0)$.
+        Kładąc $\varphi(t) \coloneqq f(x_0+te_i+ke_j) - f(x_0+te_i)$ mamy $\Delta(h,k) = \varphi(h)-\varphi(0)$. Dwukrotne zastosowanie tw. Lagrange'a daje $\theta_1, \theta_2 \in (0,1)$ takie, że $\Delta(h,k) = hk\, \frac{\partial^2 f}{\partial x_j \partial x_i}(x_0 + \theta_1 h e_i + \theta_2 k e_j)$. Z ciągłości tej pochodnej w $x_0$ wynika $\lim_{h \to 0}\lim_{k \to 0} \frac{\Delta(h,k)}{hk} = \frac{\partial^2 f}{\partial x_j \partial x_i}(x_0)$, zaś granica iterowana po lewej daje kolejno $\frac{\partial f}{\partial x_j}(x_0+he_i) - \frac{\partial f}{\partial x_j}(x_0)$ dzielone przez $h$, a następnie $\frac{\partial^2 f}{\partial x_i \partial x_j}(x_0)$.
+    \end{zarys}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.76, transform shape]
+        \draw[->, >=Stealth] (-0.2,0) -- (4.15,0) node[right] {\scriptsize $x_i$};
+        \draw[->, >=Stealth] (0,-0.25) -- (0,2.70) node[above] {\scriptsize $x_j$};
+        \fill[blue!8] (0.95,0.55) rectangle (3.35,2.05);
+        \draw[blue!70!black, thick] (0.95,0.55) rectangle (3.35,2.05);
+        \fill[blue!75!black] (0.95,0.55) circle (1.8pt) node[below=1pt, font=\tiny] {$x_0\,(+)$};
+        \fill[red!75!black] (3.35,0.55) circle (1.8pt) node[below=1pt, font=\tiny] {$+he_i\,(-)$};
+        \fill[red!75!black] (0.95,2.05) circle (1.8pt) node[above=1pt, font=\tiny] {$+ke_j\,(-)$};
+        \fill[blue!75!black] (3.35,2.05) circle (1.8pt) node[above=1pt, font=\tiny] {$+he_i\!+\!ke_j\,(+)$};
+        \coordinate (M) at (2.3,1.38);
+        \draw[gray!65, dashed] (2.3,0.55) -- (2.3,2.05);
+        \draw[gray!65, dashed] (0.95,1.38) -- (3.35,1.38);
+        \fill[green!50!black] (M) circle (2pt);
+        \node[green!45!black, font=\tiny, above right=-1pt] at (M) {$\xi$};
+        \node[font=\scriptsize] at (2.15,0.34) {$h$};
+        \node[font=\scriptsize] at (0.72,1.30) {$k$};
+        \node[blue!65!black, font=\scriptsize] at (2.15,-0.40) {$\Delta(h,k) = hk\,f''_{x_i x_j}(\xi)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{wn}[Podstawowe własności w klasie $C^k(U)$]
+    Jeśli $f \in C^k(U)$, to: (1) każda pochodna cząstkowa rzędu $r \mlr k$ \textbf{nie zależy od kolejności różniczkowania} (stąd w zapisie wielowskaźnikowym $\partial^\alpha f$ jest jednoznaczna); (2) dla $k \wlr 2$ macierz Hessego $H_f(x)$ jest \textbf{symetryczna}; (3) przestrzeń $C^k(U)$ jest algebrą (zamkniętą na kombinacje liniowe i iloczyny), a złożenia odwzorowań klasy $C^k$ (o zgodnych dziedzinach) pozostają klasy $C^k$.
+\end{wn}
+
+\begin{przyklad}[Kontrprzykład Peano --- istotność ciągłości pochodnych mieszanych]
+    Niech $\fun{f}{\R^2}{\R}$ będzie dana wzorem $f(x,y) = xy\,\frac{x^2 - y^2}{x^2 + y^2}$ dla $(x,y) \neq (0,0)$ oraz $f(0,0) = 0$. Funkcja $f$ jest klasy $C^1(\R^2)$ (i $C^\infty$ poza $(0,0)$). Z definicji dla $y \neq 0$ oraz $x \neq 0$ mamy $f'_x(0,0) = f'_y(0,0) = 0$ oraz:
+    \[
+        f'_x(0,y) = \lim_{h \to 0}\frac{h y(h^2 - y^2)}{h(h^2 + y^2)} = -y, \qquad f'_y(x,0) = \lim_{k \to 0}\frac{x k(x^2 - k^2)}{k(x^2 + k^2)} = x.
+    \]
+    Stąd pochodne mieszane drugiego rzędu w punkcie $(0,0)$ są różne:
+    \[
+        \frac{\partial^2 f}{\partial y \partial x}(0,0) = \lim_{k \to 0} \frac{f'_x(0,k) - 0}{k} = -1 \;\neq\; 1 = \lim_{h \to 0}\frac{f'_y(h,0) - 0}{h} = \frac{\partial^2 f}{\partial x \partial y}(0,0).
+    \]
+    Teza twierdzenia Schwarza nie zachodzi, gdyż pochodne mieszane $f''_{xy}$ i $f''_{yx}$ są \textbf{nieciągłe} w punkcie $(0,0)$.
+\end{przyklad}

@@ -1,0 +1,79 @@
+\zagadnienie{31}{Pochodna funkcji w punkcie, interpretacja geometryczna i pochodne jednostronne}{Definicja pochodnej funkcji w punkcie. Przykłady wyznaczania pochodnej przy użyciu definicji. Interpretacja geometryczna pochodnej. Pochodne jednostronne: warunek dostateczny istnienia pochodnej.}
+
+\begin{defi}[Pochodna funkcji w punkcie]
+    Niech funkcja $f$ będzie określona w pewnym otoczeniu punktu $x_0 \in \R$. \textbf{Pochodną} funkcji $f$ w punkcie $x_0$ nazywamy granicę właściwą (skończoną) ilorazu różnicowego:
+    \begin{equation*}
+        f'(x_0) \;:=\; \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} \;=\; \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} \in \R,
+    \end{equation*}
+    o ile granica ta istnieje. Mówimy wówczas, że funkcja $f$ jest \textbf{różniczkowalna w punkcie $x_0$} (oznaczamy również $\frac{\dd f}{\dd x}(x_0)$). Gdy powyższa granica wynosi $+\infty$ lub $-\infty$, mówimy o \emph{pochodnej niewłaściwej} (funkcja nie jest wtedy różniczkowalna w $x_0$).
+\end{defi}
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+    \textbf{Interpretacja geometryczna pochodnej.} Dla $h \neq 0$ iloraz różnicowy
+    \begin{equation*}
+        \frac{f(x_0 + h) - f(x_0)}{h} = \tg\alpha_h
+    \end{equation*}
+    jest współczynnikiem kierunkowym \textbf{siecznej} przechodzącej przez punkty $P_0 = (x_0, f(x_0))$ oraz $P_h = (x_0 + h, f(x_0 + h))$ wykresu funkcji $f$. Przy $h \to 0$ punkt $P_h$ dąży wzdłuż wykresu do $P_0$, a sieczna przechodzi w położenie graniczne --- \textbf{styczną} do wykresu w punkcie $P_0$ o współczynniku kierunkowym $f'(x_0) = \tg\alpha$ i równaniu:
+    \begin{equation*}
+        y = f(x_0) + f'(x_0)(x - x_0).
+    \end{equation*}
+    (Gdy $f$ jest ciągła w $x_0$ oraz $f'(x_0) = \pm\infty$, styczna w $P_0$ jest pionowa: $x = x_0$.)
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.78]
+        \draw[->, gray] (-0.3,0) -- (4.5,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.3) -- (0,3.15) node[above, black, font=\scriptsize] {$y$};
+        % Krzywa y = 0.22*x^2 + 0.55
+        \draw[very thick, blue!70!black, domain=0.25:3.45, samples=60] plot (\x, {0.22*\x*\x + 0.55});
+        \coordinate (P0) at (1.1, {0.22*1.1*1.1 + 0.55});
+        \coordinate (Ph) at (3.0, {0.22*3.0*3.0 + 0.55});
+        % Styczna w x0=1.1: f'(1.1) = 0.484, y = 0.8162 + 0.484*(x - 1.1)
+        \draw[thick, red!75!black, domain=0.1:3.9] plot (\x, {0.8162 + 0.484*(\x - 1.1)});
+        \node[red!75!black, font=\scriptsize] at (3.65,1.82) {styczna};
+        % Sieczna przez P0 i Ph: nachylenie = (2.53 - 0.8162)/1.9 = 0.902
+        \draw[thick, green!50!black, dashed, domain=0.35:3.45] plot (\x, {0.8162 + 0.902*(\x - 1.1)});
+        \node[green!50!black, font=\scriptsize, above left] at (2.45,2.08) {sieczna};
+        % Przyrosty h i Delta y
+        \draw[dotted, gray] (1.1,0) node[below, black, font=\scriptsize] {$x_0$} -- (P0);
+        \draw[dotted, gray] (3.0,0) node[below, black, font=\scriptsize] {$x_0\!+\!h$} -- (Ph);
+        \draw[gray] (P0) -- (3.0, 0.8162) node[midway, below, font=\scriptsize, black] {$h$} -- (Ph) node[midway, right, font=\scriptsize, black] {$\Delta y$};
+        % Kat alpha stycznej
+        \draw[red!75!black] (1.75,0.8162) arc (0:25.8:0.65);
+        \node[red!75!black, font=\tiny] at (1.92,0.97) {$\alpha$};
+        \fill[red!75!black] (P0) circle (2pt) node[above left, font=\scriptsize] {$P_0$};
+        \fill[green!50!black] (Ph) circle (2pt) node[above left, font=\scriptsize] {$P_h$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{defi}[Pochodne jednostronne]
+    Dla funkcji $f$ określonej na $[x_0, x_0+\delta)$ (odp. $(x_0-\delta, x_0]$) \textbf{pochodną prawostronną} oraz \textbf{pochodną lewostronną} w $x_0$ nazywamy odpowiednio granice jednostronne (o ile istnieją):
+    \begin{equation*}
+        f'_+(x_0) := \lim_{h \to 0^+} \frac{f(x_0 + h) - f(x_0)}{h}, \qquad f'_-(x_0) := \lim_{h \to 0^-} \frac{f(x_0 + h) - f(x_0)}{h}.
+    \end{equation*}
+\end{defi}
+
+\begin{tw}[Warunek konieczny i dostateczny istnienia pochodnej]
+    Funkcja $f$ określona w otoczeniu punktu $x_0$ posiada skończoną pochodną $f'(x_0) \in \R$ wtedy i tylko wtedy, gdy istnieją obie skończone pochodne jednostronne $f'_-(x_0), f'_+(x_0) \in \R$ i są sobie równe:
+    \begin{equation*}
+        f'_-(x_0) = f'_+(x_0) \in \R.
+    \end{equation*}
+    Wówczas $f'(x_0) = f'_-(x_0) = f'_+(x_0)$. W szczególności warunek $f'_-(x_0) = f'_+(x_0) \in \R$ jest warunkiem \textbf{dostatecznym} (i zarazem koniecznym) istnienia pochodnej w $x_0$. (Wynika to bezpośrednio z analogicznego kryterium istnienia granicy funkcji w punkcie zastosowanego do ilorazu różnicowego.)
+\end{tw}
+
+\begin{przyklad}[Pochodne z definicji oraz pochodne jednostronne]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Funkcja kwadratowa} $f(x) = x^2$ ($x_0 \in \R$):
+        $f'(x_0) = \lim_{h \to 0} \frac{(x_0 + h)^2 - x_0^2}{h} = \lim_{h \to 0} (2x_0 + h) = 2x_0$.
+        \item \textbf{Pierwiastek kwadratowy} $f(x) = \sqrt{x}$ ($x_0 > 0$):
+        \begin{equation*}
+            f'(x_0) = \lim_{h \to 0} \frac{\sqrt{x_0 + h} - \sqrt{x_0}}{h} = \lim_{h \to 0} \frac{h}{h\bigl(\sqrt{x_0 + h} + \sqrt{x_0}\bigr)} = \frac{1}{2\sqrt{x_0}},
+        \end{equation*}
+        natomiast w punkcie brzegowym $x_0 = 0$ istnieje jedynie pochodna prawostronna niewłaściwa: $f'_+(0) = \lim_{h \to 0^+} \frac{\sqrt{h}}{h} = +\infty$.
+        \item \textbf{Funkcja sinus} $f(x) = \sin x$ ($x_0 \in \R$, korzystając ze wzoru na różnicę sinusów i $\lim_{t\to 0}\frac{\sin t}{t} = 1$):
+        \begin{equation*}
+            (\sin)'(x_0) = \lim_{h \to 0} \frac{\sin(x_0 + h) - \sin x_0}{h} = \lim_{h \to 0} \frac{\sin(h/2)}{h/2}\cos\!\left(x_0 + \frac{h}{2}\right) = \cos x_0.
+        \end{equation*}
+        \item \textbf{Pochodne jednostronne:} dla $f(x) = |x|$ w $x_0 = 0$ mamy $f'_-(0) = -1 \neq 1 = f'_+(0)$, więc $f'(0)$ nie istnieje. Z kolei dla $g(x) = x|x|$ mamy $g'_-(0) = \lim_{h\to 0^-}(-h) = 0 = \lim_{h\to 0^+} h = g'_+(0)$, skąd $g'(0) = 0$.
+    \end{enumerate}
+\end{przyklad}

@@ -1,0 +1,76 @@
+\zagadnienie{19}{Podciąg i zbieżność podciągów ciągu zbieżnego}{Definicja podciągu ciągu liczbowego. Przykłady. Udowodnić, że każdy podciąg ciągu zbieżnego jest też zbieżny do tej samej granicy.}
+
+\begin{defi}[Podciąg ciągu liczbowego]
+    Niech $(a_n)_{n=1}^\infty$ będzie ciągiem liczbowym, a $(k_n)_{n=1}^\infty$ \textbf{ściśle rosnącym} ciągiem liczb naturalnych dodatnich, tzn. $k_1 < k_2 < k_3 < \dots$ ($k_n \in \N_+$). Ciąg $(b_n)_{n=1}^\infty$ określony wzorem
+    \[
+        b_n = a_{k_n} \qquad (n \in \N_+)
+    \]
+    nazywamy \textbf{podciągiem} ciągu $(a_n)$ i oznaczamy $(a_{k_n})_{n=1}^\infty$. Formalnie podciąg jest złożeniem $a \circ k$, gdzie $\fun{k}{\N_+}{\N_+}$ jest funkcją ściśle rosnącą.
+\end{defi}
+
+\begin{lem}\label{lem:kn-ge-n}
+    Dla każdego ściśle rosnącego ciągu liczb naturalnych dodatnich $(k_n)_{n=1}^\infty$ zachodzi nierówność $k_n \wlr n$ dla wszystkich $n \in \N_+$.
+\end{lem}
+\begin{dow}
+    Dowodzimy przez indukcję względem $n \in \N_+$. Dla $n = 1$ mamy $k_1 \in \N_+$, więc $k_1 \wlr 1$. Załóżmy, że $k_n \wlr n$ dla pewnego $n \wlr 1$. Ponieważ ciąg $(k_n)$ jest ściśle rosnący i ma wyrazy całkowite, zachodzi $k_{n+1} > k_n$, czyli $k_{n+1} \wlr k_n + 1 \wlr n + 1$. Na mocy zasady indukcji $k_n \wlr n$ dla każdego $n \in \N_+$.
+\end{dow}
+
+\begin{tw}[O zbieżności podciągów ciągu zbieżnego]
+    Jeśli ciąg $(a_n)$ jest zbieżny do granicy $g \in \R$, to każdy jego podciąg $(a_{k_n})$ jest również zbieżny i spełnia $\lim_{n\to\infty} a_{k_n} = g$.
+\end{tw}
+\begin{dow}
+    Ustalmy dowolne $\eps > 0$. Ponieważ $\lim_{n\to\infty} a_n = g$, istnieje indeks $N \in \N_+$ taki, że
+    \[
+        \forall\, m \wlr N:\qquad \abs{a_m - g} < \eps.
+    \]
+    Niech teraz $n \in \N_+$ spełnia $n \wlr N$. Na mocy Lematu~\ref{lem:kn-ge-n} mamy $k_n \wlr n \wlr N$, więc podstawiając $m = k_n$ w powyższej implikacji, otrzymujemy:
+    \[
+        \abs{a_{k_n} - g} < \eps.
+    \]
+    Wobec dowolności $\eps > 0$ dowodzi to, że $\lim_{n\to\infty} a_{k_n} = g$.
+\end{dow}
+
+\begin{wn}[Kryterium rozbieżności oraz podział na podciągi parzysty i nieparzysty]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Jeśli ciąg $(a_n)$ posiada dwa podciągi zbieżne do różnych granic (albo posiada podciąg rozbieżny), to ciąg $(a_n)$ jest \textbf{rozbieżny}.
+        \item Ciąg $(a_n)$ jest zbieżny do $g \in \R$ wtedy i tylko wtedy, gdy oba podciągi $(a_{2n})$ i $(a_{2n-1})$ są zbieżne do $g$.
+        \item Analogiczne twierdzenie zachodzi dla granic niewłaściwych: jeśli $a_n \to +\infty$ ($-\infty$), to każdy podciąg spełnia $a_{k_n} \to +\infty$ ($-\infty$).
+    \end{enumerate}
+\end{wn}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla $a_n = \frac{1}{n} \to 0$ podciągi $a_{2n} = \frac{1}{2n}$ ($k_n = 2n$) oraz $a_{n^2} = \frac{1}{n^2}$ ($k_n = n^2$) są zbieżne do $0$.
+        \item \textbf{Rozbieżność $c_n = (-1)^n$:} podciąg wyrazów parzystych $c_{2n} = 1 \to 1$, zaś nieparzystych $c_{2n-1} = -1 \to -1$. Ponieważ $1 \neq -1$, ciąg $(c_n)$ nie ma granicy.
+        \item Ciąg $d_n = \sin\!\left(\frac{\pi n}{2}\right)$ ma trzy granice częściowe: $d_{4n} = 0$, $d_{4n+1} = 1$, $d_{4n+3} = -1$, więc jest rozbieżny.
+        \item Zestaw $(a_2, a_1, a_4, a_3, \dots)$ \textbf{nie jest} podciągiem $(a_n)$ (indeksy nie rosną ściśle), choć jest permutacją jego wyrazów.
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{4pt}
+        \centering
+        \begin{tikzpicture}[scale=0.82, transform shape]
+            \draw[->, >=Stealth, thick] (-0.15, 0) -- (6.1, 0) node[right] {\scriptsize $n$};
+            \draw[->, >=Stealth, thick] (0, -1.55) -- (0, 1.65) node[above] {\scriptsize $c_n = (-1)^n$};
+            \draw[blue!65!black, dashed] (0, 1.05) -- (5.8, 1.05) node[right, font=\scriptsize] {$1$};
+            \draw[red!70!black, dashed] (0, -1.05) -- (5.8, -1.05) node[right, font=\scriptsize] {$-1$};
+            % Kreski na osi n
+            \foreach \n in {1,...,10} {
+                \draw (\n*0.52, -0.06) -- (\n*0.52, 0.06);
+                \node[below, font=\tiny] at (\n*0.52, -0.05) {\n};
+            }
+            % Nieparzyste c_{2n-1} = -1
+            \foreach \n in {1,3,5,7,9} {
+                \fill[red!75!black] (\n*0.52-0.06, -1.05-0.06) rectangle (\n*0.52+0.06, -1.05+0.06);
+            }
+            % Parzyste c_{2n} = 1
+            \foreach \n in {2,4,6,8,10} {
+                \fill[blue!70!black] (\n*0.52, 1.05) circle (2.2pt);
+            }
+            % Legenda
+            \node[font=\scriptsize, blue!70!black] at (3.1, 1.42) {$c_{2n} = 1 \to 1$ (parzysty)};
+            \node[font=\scriptsize, red!75!black] at (3.1, -1.42) {$c_{2n-1} = -1 \to -1$ (nieparzysty)};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

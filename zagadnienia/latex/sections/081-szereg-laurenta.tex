@@ -1,0 +1,68 @@
+\zagadnienie{81}{Szereg Laurenta i rozwijanie funkcji w pierścieniu}{Definicje: szeregu Laurenta oraz jego części regularnej i osobliwej, zbieżności/rozbieżności szeregu Laurenta, pierścienia zbieżności. Sformułować twierdzenie o rozwijaniu funkcji w szereg Laurenta. Przykłady.}
+
+\begin{defi}[Szereg Laurenta, część regularna i część osobliwa]
+    \textbf{Szeregiem Laurenta} o środku w punkcie $z_0 \in \C$ nazywamy szereg obustronny o współczynnikach $a_n \in \C$ ($n \in \Z$) postaci
+    \begin{equation*}
+        \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n
+        := \underbrace{\sum_{n=0}^{\infty} a_n (z - z_0)^n}_{\text{część regularna}}
+        + \underbrace{\sum_{n=1}^{\infty} a_{-n} (z - z_0)^{-n}}_{\text{część osobliwa (główna)}}.
+    \end{equation*}
+\end{defi}
+
+\begin{defi}[Zbieżność, rozbieżność i pierścień zbieżności szeregu Laurenta]
+    Szereg Laurenta jest \textbf{zbieżny} w punkcie $z \in \C \setminus \{z_0\}$, gdy \emph{oba} szeregi: część regularna $\sum_{n=0}^{\infty} a_n(z - z_0)^n$ oraz część osobliwa $\sum_{n=1}^{\infty} a_{-n}(z - z_0)^{-n}$ są zbieżne; jego sumą jest suma sum obu części. Gdy przynajmniej jedna część jest rozbieżna, szereg nazywamy \textbf{rozbieżnym} w $z$.
+
+    \noindent\begin{minipage}[c]{0.63\textwidth}
+        Niech $R := \bigl(\limsup_{n\to\infty}\sqrt[n]{\abs{a_n}}\bigr)^{-1} \in [0, \infty]$ będzie promieniem zbieżności części regularnej, a $r := \limsup_{n\to\infty}\sqrt[n]{\abs{a_{-n}}} \in [0, \infty]$ (po podstawieniu $w = (z-z_0)^{-1}$ część osobliwa zbiega dla $\abs{w} < 1/r$, tj. $\abs{z - z_0} > r$).
+        Gdy $r < R$, \textbf{pierścieniem zbieżności} nazywamy zbiór otwarty $P(z_0; r, R) := \setof{z \in \C}{r < \abs{z - z_0} < R}$.
+        Wewnątrz $P(z_0; r, R)$ szereg zbiega bezwzględnie oraz jednostajnie na każdym zwartym pierścieniu $r < \rho_1 \mlr \abs{z - z_0} \mlr \rho_2 < R$, a jego suma jest holomorficzna (można go różniczkować wyraz po wyrazie). Dla $\abs{z - z_0} < r$ lub $\abs{z - z_0} > R$ szereg jest rozbieżny (gdy $r > R$, rozbiega wszędzie).
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.35\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.73, transform shape]
+            \fill[blue!14] (0, 0) circle (1.72);
+            \fill[red!10] (0, 0) circle (0.72);
+            \draw[orange!80!black, thick, dashed] (0, 0) circle (1.72);
+            \draw[red!75!black, thick, dashed] (0, 0) circle (0.72);
+            \draw[green!50!black, thick] (0, 0) circle (1.22);
+            \draw[-{Stealth[length=4pt]}, green!50!black, thick] (1.22, -0.05) -- (1.22, 0.22);
+            \fill[blue!75!black] (0, 0) circle (1.6pt) node[below left, font=\scriptsize] {$z_0$};
+            \draw[-{Stealth[length=3.5pt]}, red!75!black] (0, 0) -- (160:0.72) node[midway, above, font=\tiny] {$r$};
+            \draw[-{Stealth[length=3.5pt]}, green!50!black] (0, 0) -- (45:1.22) node[pos=0.72, above left, font=\tiny] {$\rho$};
+            \draw[-{Stealth[length=3.5pt]}, orange!80!black] (0, 0) -- (-30:1.72) node[pos=0.80, above right, font=\tiny] {$R$};
+            \node[blue!70!black, font=\tiny\bfseries] at (0, -1.46) {$P(z_0; r, R)$};
+            \node[red!75!black, font=\tiny] at (0, -0.40) {rozb.};
+            \node[orange!80!black, font=\tiny] at (1.55, 1.52) {rozb.};
+        \end{tikzpicture}
+    \end{minipage}
+\end{defi}
+
+\begin{tw}[Laurenta o rozwijaniu funkcji w szereg Laurenta]
+    Niech $0 \mlr r < R \mlr \infty$ oraz niech $\fun{f}{P(z_0; r, R)}{\C}$ będzie holomorficzna w pierścieniu $P(z_0; r, R)$. Wówczas $f$ daje się \textbf{jednoznacznie} rozwinąć w szereg Laurenta zbieżny w całym $P(z_0; r, R)$:
+    \begin{equation*}
+        f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n, \qquad
+        a_n = \frac{1}{2\pi i} \int_{\abs{\zeta - z_0} = \rho} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \dd\zeta \qquad (n \in \Z),
+    \end{equation*}
+    gdzie $\rho \in (r, R)$ jest dowolne, a okrąg $\abs{\zeta - z_0} = \rho$ jest zorientowany dodatnio.
+\end{tw}
+\begin{zarys}
+    Dla $r < \rho_1 < \abs{z - z_0} < \rho_2 < R$ niech $C_1, C_2$ będą dodatnio zorientowanymi okręgami o środku $z_0$ i promieniach $\rho_1, \rho_2$. Z tw. Cauchy'ego dla pierścienia wynika $f(z) = \frac{1}{2\pi i}\int_{C_2} \frac{f(\zeta)}{\zeta - z}\dd\zeta - \frac{1}{2\pi i}\int_{C_1} \frac{f(\zeta)}{\zeta - z}\dd\zeta$. Pierwsze jądro rozwija się w szereg potęg $\frac{z-z_0}{\zeta-z_0}$ (część regularna), drugie w potęgi $\frac{\zeta-z_0}{z-z_0}$ (część osobliwa); niezależność współczynników od $\rho \in (r, R)$ gwarantuje tw. Cauchy'ego.
+\end{zarys}
+
+\begin{przyklad}[Rozwinięcia w szereg Laurenta w różnych pierścieniach]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla $f(z) = \frac{1}{z(z-1)} = \frac{1}{z-1} - \frac{1}{z}$ wokół środka $z_0 = 0$ (punkty osobliwe: $0$ oraz $1$):
+        \begin{itemize}
+            \item w $P(0; 0, 1) = \setof{z}{0 < \abs{z} < 1}$ korzystamy z $\frac{1}{1-z} = \sum_{n=0}^{\infty} z^n$:
+            \begin{equation*}
+                f(z) = -\frac{1}{z} - \frac{1}{1 - z} = -\frac{1}{z} - \sum_{n=0}^{\infty} z^n = -\frac{1}{z} - 1 - z - z^2 - \cdots;
+            \end{equation*}
+            \item w $P(0; 1, \infty) = \setof{z}{\abs{z} > 1}$ mamy $\abs{1/z} < 1$, więc $\frac{1}{z-1} = \frac{1}{z}\cdot\frac{1}{1 - 1/z} = \sum_{k=0}^{\infty} z^{-k-1}$, skąd:
+            \begin{equation*}
+                f(z) = \sum_{k=0}^{\infty} \frac{1}{z^{k+1}} - \frac{1}{z} = \sum_{n=2}^{\infty} \frac{1}{z^n} = \frac{1}{z^2} + \frac{1}{z^3} + \frac{1}{z^4} + \cdots
+            \end{equation*}
+            (w tym pierścieniu część regularna znika tożsamościowo).
+        \end{itemize}
+        \item Funkcja $g(z) = e^{1/z} = \sum_{n=0}^{\infty} \frac{1}{n!\, z^n} = 1 + \frac{1}{z} + \frac{1}{2!\,z^2} + \cdots$ rozwija się w $P(0; 0, \infty) = \C \setminus \{0\}$ i ma nieskończoną część osobliwą.
+    \end{enumerate}
+\end{przyklad}

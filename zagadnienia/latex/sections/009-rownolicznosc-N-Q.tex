@@ -1,0 +1,50 @@
+\zagadnienie{9}{Równoliczność zbiorów \texorpdfstring{$\N$ i $\Q$}{N i Q} oraz przykłady równolicznych podzbiorów}{Zbiory przeliczalne --- dowód równoliczności $\N$ i $\Q$. Przykłady ich równolicznych podzbiorów.}
+
+Przyjmujemy $\N = \{0, 1, 2, \dots\}$ oraz $\N_+ = \{1, 2, 3, \dots\}$. Choć zbiór $\Q$ jest gęsty w $\R$, ma tę samą moc $\alef$ co $\N$.
+
+\begin{tw}[Równoliczność $\N$ i $\Q$]\label{tw:rownolicznosc_NQ}
+    Zbiór liczb naturalnych $\N$ i zbiór liczb wymiernych $\Q$ są równoliczne, tzn. $|\N| = |\Q| = \alef$.
+\end{tw}
+
+\begin{dow}[Dowód (twierdzenie Cantora--Bernsteina i jednoznaczność rozkładu)]
+    Na mocy twierdzenia Cantora--Bernsteina wystarczy wskazać dwie iniekcje: $\fun{f}{\N}{\Q}$ oraz $\fun{g}{\Q}{\N}$.
+
+    \textbf{Krok 1 ($|\N| \mlr |\Q|$):} Inkluzja $\fun{f}{\N}{\Q}$, $f(n) = n$, jest iniekcją.
+
+    \textbf{Krok 2 ($|\Q| \mlr |\N|$):} Każdą liczbę wymierną $q \in \Q$ zapisujemy \emph{jednoznacznie} w postaci ułamka nieskracalnego $q = \frac{p}{r}$, gdzie $p \in \Z$, $r \in \N_+$ oraz $\NWD(|p|, r) = 1$ (dla $q = 0$ przyjmujemy $p = 0, r = 1$). Określmy funkcję $\fun{g}{\Q}{\N}$ wzorem:
+    \begin{equation*}
+        g\!\left(\frac{p}{r}\right) := \begin{cases}
+            2^p \cdot 3^r, & \text{gdy } p \wlr 0, \\
+            2^{-p} \cdot 3^r \cdot 5, & \text{gdy } p < 0.
+        \end{cases}
+    \end{equation*}
+    Załóżmy, że $g\!\left(\frac{p_1}{r_1}\right) = g\!\left(\frac{p_2}{r_2}\right)$ dla przedstawień nieskracalnych. Z jednoznaczności rozkładu liczby naturalnej dodatniej na czynniki pierwsze (Podstawowe Twierdzenie Arytmetyki; tu $g(q) \wlr 3$): wykładnik przy $5$ ($0$ lub $1$) przesądza o zgodności znaku $p_1$ i $p_2$, porównanie wykładników przy $2$ daje $|p_1| = |p_2|$ (więc $p_1 = p_2$), a przy $3$ daje $r_1 = r_2$. Zatem $\frac{p_1}{r_1} = \frac{p_2}{r_2}$, czyli $g$ jest iniekcją i $|\Q| \mlr |\N|$. Z twierdzenia Cantora--Bernsteina $|\N| = |\Q|$.
+\end{dow}
+
+\begin{uwaga}[Alternatywne ujęcia: „wężyk Cantora” i suriekcja z $\N_+ \times \N_+$]
+    Dodatnie liczby wymierne $\Q_+$ można ponumerować jawnie, przechodząc po przekątnych o stałej sumie $p + r = 2, 3, 4, \dots$ z pomijaniem ułamków skracalnych ($\NWD(p, r) > 1$):
+    \begin{equation*}
+        \underbrace{\tfrac{1}{1}}_{2},\; \underbrace{\tfrac{1}{2},\, \tfrac{2}{1}}_{3},\; \underbrace{\tfrac{1}{3},\, \cancel{\tfrac{2}{2}},\, \tfrac{3}{1}}_{4},\; \underbrace{\tfrac{1}{4},\, \tfrac{2}{3},\, \tfrac{3}{2},\, \tfrac{4}{1}}_{5},\; \dots \quad \leadsto \quad q_1, q_2, q_3, \dots
+    \end{equation*}
+    Przeplatanie znaków $0, q_1, -q_1, q_2, -q_2, \dots$ daje jawną bijekcję $\N \to \Q$. Równoważnie, suriekcja $(p, r) \mapsto \frac{p}{r}$ daje $|\Q_+| \mlr |\N_+ \times \N_+| = |\N|$, skąd dla $\Q = \Q_+ \cup \{0\} \cup \Q_-$ otrzymujemy $|\Q| = \alef$.
+\end{uwaga}
+
+\begin{przyklad}[Równoliczne podzbiory zbiorów $\N$ i $\Q$]
+    Każdy nieskończony podzbiór $\N$ lub $\Q$ jest równoliczny z $\N$ (mocy $\alef$), a każdy skończony $k$-elementowy ma moc $k$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Podzbiory $\N$ równoliczne z $\N$:}
+        \begin{itemize}
+            \item liczby parzyste $2\N = \{0, 2, 4, \dots\}$ (bijekcja $n \mapsto 2n$) oraz nieparzyste $2\N + 1$ ($n \mapsto 2n + 1$);
+            \item kwadraty $\setof{n^2}{n \in \N}$ (bijekcja $n \mapsto n^2$) oraz potęgi dwójki $\setof{2^n}{n \in \N}$ ($n \mapsto 2^n$);
+            \item liczby pierwsze $\mathbb{P} = \{2, 3, 5, 7, 11, \dots\}$ (nieskończony podzbiór $\N$, więc $|\mathbb{P}| = |\N|$).
+        \end{itemize}
+        \item \textbf{Podzbiory $\Q$ równoliczne z $\Q$ (i z $\N$):}
+        \begin{itemize}
+            \item zbiór liczb całkowitych $\Z \subs \Q$ (bijekcja $\Z \to \N$: $0 \mapsto 0$, $k \mapsto 2k$ dla $k > 0$, $k \mapsto -2k - 1$ dla $k < 0$);
+            \item zbiór odwrotności $\setof{\frac{1}{n}}{n \in \N_+}$ (jawna bijekcja $\N_+ \to \setof{\frac{1}{n}}{n \in \N_+}$, $n \mapsto \frac{1}{n}$);
+            \item przedział wymierny $\Q \cap (0, 1)$: zawiera $\setof{\frac{1}{n+1}}{n \in \N_+}$, więc $|\N| \mlr |\Q \cap (0, 1)| \mlr |\Q| = |\N|$;
+            \item ułamki dwójkowe $\setof{\frac{k}{2^n}}{k \in \Z,\; n \in \N} \subs \Q$ (zawierają $\Z$, więc mają moc $\alef$).
+        \end{itemize}
+        \item \textbf{Równoliczne podzbiory skończone:} np. $\{1, 2, 3\} \subs \N$ oraz $\left\{-\frac{1}{2}, 0, \frac{5}{7}\right\} \subs \Q$ (oba 3-elementowe).
+    \end{enumerate}
+\end{przyklad}

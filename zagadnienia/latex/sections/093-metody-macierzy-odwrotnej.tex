@@ -1,0 +1,106 @@
+\zagadnienie{93}{Metody znajdowania macierzy odwrotnej}{Podać przynajmniej dwie różne metody znajdywania macierzy odwrotnej dowolnego wymiaru. Przykłady.}
+
+Macierz kwadratowa $A \in M_n(\mathbb{K})$ ma macierz odwrotną wtedy i tylko wtedy, gdy $\det A \neq 0$ (równoważnie $\rz A = n$). Poniżej przedstawiamy dwie klasyczne metody wyznaczania $A^{-1}$ dla dowolnego $n \wlr 1$.
+
+\begin{fakt}[Metoda 1: Eliminacja Gaussa--Jordana (operacje elementarne)]
+    Tworzymy macierz blokową $[A \mid I_n] \in M_{n \times 2n}(\mathbb{K})$ i wykonujemy wyłącznie \textbf{wierszowe} operacje elementarne (E1)--(E3), sprowadzając lewy blok do macierzy jednostkowej $I_n$:
+    \[
+        [A \mid I_n] \;\xrightarrow{\;\text{operacje wierszowe } E_k \cdots E_1\;}\; [I_n \mid A^{-1}].
+    \]
+    \emph{Uzasadnienie:} każda operacja wierszowa odpowiada lewostronnemu mnożeniu przez odwracalną macierz elementarną $E_j$. Jeśli $P := E_k \cdots E_1$ spełnia $PA = I_n$, to ponieważ $P$ jest odwracalna, mamy $A = P^{-1}$, skąd $P = A^{-1}$, więc prawy blok $P I_n$ przechodzi w $A^{-1}$. Jeśli w lewym bloku powstanie wiersz zerowy, to $\rz A < n$ i macierz $A$ jest nieodwracalna. Metoda ma złożoność $O(n^3)$ i jest optymalna rachunkowo dla dużych $n$.
+\end{fakt}
+
+\begin{fakt}[Metoda 2: Metoda dopełnień algebraicznych (macierzy dołączonej)]
+    Jeżeli $\det A \neq 0$, to macierz odwrotna wyraża się wzorem
+    \[
+        A^{-1} = \frac{1}{\det A}\, A^D, \qquad \text{gdzie } A^D := [D_{ij}]^T = [D_{ji}]_{n\times n}
+    \]
+    jest \textbf{macierzą dołączoną} (transponowaną macierzą dopełnień algebraicznych $D_{ij} = (-1)^{i+j} M_{ij}$, gdzie $M_{ij}$ jest minorem po wykreśleniu $i$-tego wiersza i $j$-tej kolumny).\\
+    \emph{Uzasadnienie:} dla dowolnych $i, j \in \{1,\dots,n\}$ wyraz $(i,j)$ iloczynu $A A^D$ wynosi $\sum_{k=1}^n a_{ik} D_{jk}$. Dla $i = j$ jest to rozwinięcie Laplace'a dające $\det A$, a dla $i \neq j$ jest to rozwinięcie wyznacznika macierzy z powtórzonym $i$-tym wierszem na miejscu $j$-tego, czyli $0$. Stąd $A A^D = (\det A) I_n$, a po podzieleniu przez $\det A \neq 0$ dostajemy $A \bigl(\frac{1}{\det A}A^D\bigr) = I_n$. Metoda ma złożoność $O(n \cdot n!)$ (przy naiwnym rozwinięciu Laplace'a minorów), ale daje jawny wzór algebraiczny (cenny dla macierzy symbolicznych i dowodów).
+\end{fakt}
+
+\vspace{-4pt}
+\begin{center}
+    \begin{tikzpicture}[scale=0.76, transform shape,
+        box/.style={draw=blue!65!black, fill=blue!6, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize, align=center},
+        res/.style={draw=green!50!black, fill=green!9, thick, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize\bfseries, align=center}]
+        % Metoda 1
+        \node[box] (M1a) at (0, 0.55) {Macierz blokowa\\$[A \mid I_n]$};
+        \node[box] (M1b) at (3.25, 0.55) {Operacje wierszowe\\$P = E_k\cdots E_1$};
+        \node[res] (M1c) at (6.5, 0.55) {$[I_n \mid P] = [I_n \mid A^{-1}]$\\($O(n^3)$)};
+        \draw[->, >=Stealth, thick, blue!70!black] (M1a) -- (M1b);
+        \draw[->, >=Stealth, thick, blue!70!black] (M1b) -- (M1c);
+        \node[left, font=\scriptsize\bfseries, blue!70!black] at (-1.35, 0.55) {Metoda 1:};
+        % Metoda 2
+        \node[box] (M2a) at (0, -0.55) {Wyznacznik $\det A \neq 0$\\i dopełnienia $D_{ij}$};
+        \node[box] (M2b) at (3.25, -0.55) {Transpozycja\\$A^D = [D_{ij}]^T$};
+        \node[res] (M2c) at (6.5, -0.55) {$A^{-1} = \frac{1}{\det A} A^D$\\(wzór jawny)};
+        \draw[->, >=Stealth, thick, red!75!black] (M2a) -- (M2b);
+        \draw[->, >=Stealth, thick, red!75!black] (M2b) -- (M2c);
+        \node[left, font=\scriptsize\bfseries, red!75!black] at (-1.35, -0.55) {Metoda 2:};
+    \end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+\begin{przyklad}[Odwrócenie macierzy $3\times 3$ obiema metodami]
+    Wyznaczymy macierz odwrotną do nieosobliwej, niesymetrycznej macierzy $A = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 0 \end{bmatrix} \in M_3(\R)$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Metoda Gaussa--Jordana:}
+        {\small\begin{align*}
+            \left[\begin{array}{ccc|ccc}
+                1 & 1 & 0 & 1 & 0 & 0 \\
+                0 & 1 & 1 & 0 & 1 & 0 \\
+                1 & 0 & 0 & 0 & 0 & 1
+            \end{array}\right]
+            &\xrightarrow{w_1 \leftrightarrow w_3}
+            \left[\begin{array}{ccc|ccc}
+                1 & 0 & 0 & 0 & 0 & 1 \\
+                0 & 1 & 1 & 0 & 1 & 0 \\
+                1 & 1 & 0 & 1 & 0 & 0
+            \end{array}\right]
+            \xrightarrow{w_3 - w_1}
+            \left[\begin{array}{ccc|ccc}
+                1 & 0 & 0 & 0 & 0 & 1 \\
+                0 & 1 & 1 & 0 & 1 & 0 \\
+                0 & 1 & 0 & 1 & 0 & -1
+            \end{array}\right] \\
+            &\xrightarrow{w_2 \leftrightarrow w_3}
+            \left[\begin{array}{ccc|ccc}
+                1 & 0 & 0 & 0 & 0 & 1 \\
+                0 & 1 & 0 & 1 & 0 & -1 \\
+                0 & 1 & 1 & 0 & 1 & 0
+            \end{array}\right]
+            \xrightarrow{w_3 - w_2}
+            \left[\begin{array}{ccc|ccc}
+                1 & 0 & 0 & 0 & 0 & 1 \\
+                0 & 1 & 0 & 1 & 0 & -1 \\
+                0 & 0 & 1 & -1 & 1 & 1
+            \end{array}\right].
+        \end{align*}}
+        Odczytujemy $A^{-1} = \bigl[\begin{smallmatrix} 0 & 0 & 1 \\ 1 & 0 & -1 \\ -1 & 1 & 1 \end{smallmatrix}\bigr]$.
+        \item \textbf{Metoda dopełnień algebraicznych:} rozwijając względem 3.\ wiersza, $\det A = 1 \cdot \det\bigl[\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr] = 1 \neq 0$. Obliczamy $D_{ij} = (-1)^{i+j} M_{ij}$:
+        {\small\[
+            [D_{ij}] = \begin{bmatrix}
+                0 & 1 & -1 \\
+                0 & 0 & 1 \\
+                1 & -1 & 1
+            \end{bmatrix}
+            \implies
+            A^D = [D_{ij}]^T = \begin{bmatrix}
+                0 & 0 & 1 \\
+                1 & 0 & -1 \\
+                -1 & 1 & 1
+            \end{bmatrix}
+            \implies
+            A^{-1} = \frac{1}{1} A^D = \begin{bmatrix}
+                0 & 0 & 1 \\
+                1 & 0 & -1 \\
+                -1 & 1 & 1
+            \end{bmatrix}.
+        \]}
+    \end{enumerate}
+\end{przyklad}
+
+\begin{uwaga}[Inne metody]
+    Dla dużych macierzy stosuje się również \emph{rozkład $LU$} ($PA = LU \implies A^{-1} = U^{-1} L^{-1} P$), a teoretycznie --- \emph{twierdzenie Cayleya--Hamiltona} (wyrażające $A^{-1}$ jako wielomian stopnia $\mlr n-1$ od $A$).
+\end{uwaga}

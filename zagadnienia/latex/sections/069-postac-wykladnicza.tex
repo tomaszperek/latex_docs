@@ -1,0 +1,86 @@
+\zagadnienie{69}{Postać wykładnicza liczby zespolonej}{Postać wykładnicza liczby zespolonej, własności, przykłady.}
+
+\begin{defi}[Zespolona funkcja wykładnicza, wzór Eulera i postać wykładnicza]
+    Dla dowolnej liczby zespolonej $z = x + iy$ ($x, y \in \R$) \textbf{funkcję wykładniczą} $\fun{\exp}{\C}{\C}$ definiujemy wzorem
+    \[
+        e^z = \exp(z) := e^x(\cos y + i\sin y) \qquad \left(= \sum_{n=0}^{\infty}\frac{z^n}{n!}\right).
+    \]
+    Kładąc $x = 0$ i $y = \varphi \in \R$, otrzymujemy \textbf{wzór Eulera}:
+    \[
+        e^{i\varphi} = \cos\varphi + i\sin\varphi.
+    \]
+    \textbf{Postacią wykładniczą} liczby $z \in \C \setminus \{0\}$ nazywamy zapis $z = r e^{i\varphi}$, gdzie $r = \abs{z} > 0$ oraz $\varphi \in \arg z$.
+\end{defi}
+
+\begin{tw}[Własności funkcji wykładniczej i postaci wykładniczej]
+    Dla dowolnych $z, w \in \C$, $r, r_1, r_2 > 0$, $\varphi, \varphi_1, \varphi_2 \in \R$ oraz $n \in \Z$ zachodzą:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Własność wykładnicza (homomorfizm):} $e^{z+w} = e^z e^w$, \; $e^0 = 1$, \; $e^z \neq 0$, \; $(e^z)^{-1} = e^{-z}$.
+        \item \textbf{Moduł i sprzężenie:} $\abs{e^z} = e^{\re z}$ oraz $\overline{e^z} = e^{\bar{z}}$; w szczególności $\abs{e^{i\varphi}} = 1$ i $\overline{e^{i\varphi}} = e^{-i\varphi}$.
+        \item \textbf{Okresowość ($2\pi i$):} $e^z = e^w \iff z - w = 2k\pi i$ dla pewnego $k \in \Z$ (w szczególności $e^z = 1 \iff z = 2k\pi i$).
+        \item \textbf{Działania w postaci wykładniczej:}
+        \[
+            (r_1 e^{i\varphi_1})(r_2 e^{i\varphi_2}) = r_1 r_2 e^{i(\varphi_1 + \varphi_2)}, \qquad
+            \frac{r_1 e^{i\varphi_1}}{r_2 e^{i\varphi_2}} = \frac{r_1}{r_2}e^{i(\varphi_1 - \varphi_2)}, \qquad
+            \overline{r e^{i\varphi}} = r e^{-i\varphi}, \qquad
+            (r e^{i\varphi})^n = r^n e^{in\varphi}.
+        \]
+        \item \textbf{Wzory Eulera na funkcje trygonometryczne:}
+        \[
+            \cos\varphi = \frac{e^{i\varphi} + e^{-i\varphi}}{2}, \qquad \sin\varphi = \frac{e^{i\varphi} - e^{-i\varphi}}{2i}.
+        \]
+    \end{enumerate}
+\end{tw}
+
+\begin{zarys}
+    (1) Dla $z = x_1 + iy_1$ oraz $w = x_2 + iy_2$ mnożenie w postaci trygonometrycznej daje $e^z e^w = e^{x_1+x_2}\big(\cos(y_1+y_2) + i\sin(y_1+y_2)\big) = e^{z+w}$; stąd $e^z e^{-z} = e^0 = 1$, więc $e^z \neq 0$.
+    (2) Ponieważ $\cos^2 y + \sin^2 y = 1$, mamy $\abs{e^z} = e^x = e^{\re z}$ oraz $\overline{e^z} = e^x(\cos(-y) + i\sin(-y)) = e^{\bar{z}}$.
+    (3) $e^z = e^w \iff e^{z-w} = 1$, czyli $e^{\re(z-w)} = 1$, $\cos(\im(z-w)) = 1$ oraz $\sin(\im(z-w)) = 0$, co daje $\re(z-w) = 0$ i $\im(z-w) \in 2\pi\Z$.
+    (4) Wynika z (1), (2) i wzoru de Moivre'a.
+    (5) Dodając i odejmując stronami $e^{i\varphi} = \cos\varphi + i\sin\varphi$ oraz $e^{-i\varphi} = \cos\varphi - i\sin\varphi$, dostajemy wzory na $\cos\varphi$ i $\sin\varphi$.
+\end{zarys}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.59\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Tożsamość Eulera:} dla $\varphi = \pi$ mamy $e^{i\pi} = \cos\pi + i\sin\pi = -1$, czyli $e^{i\pi} + 1 = 0$. Ponadto $e^{i\frac{\pi}{2}} = i$, $e^{-i\frac{\pi}{2}} = -i$, $e^{2\pi i} = 1$.
+            \item \textbf{Rachunki:} $z = 1 - i = \sqrt{2}e^{-i\frac{\pi}{4}}$, $w = -\sqrt{3} + i = 2e^{i\frac{5\pi}{6}}$, skąd:
+            \[
+                z^8 = (\sqrt{2})^8 e^{-2\pi i} = 16, \qquad \frac{w}{z} = \sqrt{2}\,e^{i\left(\frac{5\pi}{6}+\frac{\pi}{4}\right)} = \sqrt{2}\,e^{i\frac{13\pi}{12}}.
+            \]
+            \item \textbf{Linearyzacja potęg trygonometrycznych:} Ze wzorów Eulera
+            \[
+                \cos^2\!\varphi = \left(\tfrac{e^{i\varphi}+e^{-i\varphi}}{2}\right)^2 = \tfrac{e^{2i\varphi}+2+e^{-2i\varphi}}{4} = \tfrac{1 + \cos 2\varphi}{2}.
+            \]
+            \item \textbf{Równanie $e^z = -2$:} zapisujemy $-2 = 2e^{i\pi}$, więc $e^x = 2$ i $y = \pi + 2k\pi$, czyli $z = \ln 2 + i(2k+1)\pi$ ($k \in \Z$).
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.38\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape]
+            \draw[->, >=Stealth, thick] (-2.2, 0) -- (2.3, 0) node[right] {\scriptsize $\re$};
+            \draw[->, >=Stealth, thick] (0, -2.1) -- (0, 2.3) node[above] {\scriptsize $\im$};
+            \draw[blue!60!black, thick] (0,0) circle (1.55);
+            % Punkt e^{i phi}, phi = 48 deg
+            \coordinate (P) at (48:1.55);
+            \coordinate (Pb) at (-48:1.55);
+            \draw[gray!70, dashed] (P) -- ({1.55*cos(48)}, 0) -- (Pb);
+            \draw[gray!70, dashed] (P) -- (0, {1.55*sin(48)});
+            \draw[->, >=Stealth, blue!70!black, very thick] (0,0) -- (P);
+            \draw[->, >=Stealth, red!75!black, thick, dashed] (0,0) -- (Pb);
+            % Łuk kąta
+            \draw[blue!70!black, ->, >=Stealth] (0.55,0) arc (0:48:0.55);
+            \node[font=\scriptsize, blue!70!black] at (24:0.78) {$\varphi$};
+            % Punkty kardynalne
+            \fill[black] (1.55,0) circle (1.8pt) node[below right, font=\scriptsize] {$1$};
+            \fill[black] (-1.55,0) circle (1.8pt) node[below left, font=\scriptsize] {$-1 = e^{i\pi}$};
+            \fill[black] (0,1.55) circle (1.8pt) node[above right, font=\scriptsize] {$i = e^{i\frac{\pi}{2}}$};
+            \fill[black] (0,-1.55) circle (1.8pt) node[below right, font=\scriptsize] {$-i = e^{-i\frac{\pi}{2}}$};
+            \fill[blue!70!black] (P) circle (2.2pt) node[above right, font=\scriptsize] {$e^{i\varphi}$};
+            \fill[red!75!black] (Pb) circle (2pt) node[below right, font=\scriptsize] {$e^{-i\varphi}$};
+            \node[below right, font=\tiny, gray!70!black, fill=white, inner sep=0.8pt] at ({1.55*cos(48)}, -0.04) {$\cos\varphi$};
+            \node[left, font=\tiny, gray!70!black] at (0, {1.55*sin(48)}) {$\sin\varphi$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

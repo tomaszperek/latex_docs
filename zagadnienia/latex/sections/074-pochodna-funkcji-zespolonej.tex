@@ -1,0 +1,73 @@
+\zagadnienie{74}{Pochodna funkcji zespolonej}{Definicja pochodnej w punkcie funkcji zespolonej zmiennej zespolonej --- przykłady. Warunek konieczny istnienia pochodnej --- przykłady i kontrprzykłady. Sformułować twierdzenie o pochodnej sumy, różnicy, iloczynu, ilorazu, złożenia funkcji.}
+
+\begin{defi}[Pochodna funkcji zespolonej w punkcie]
+    Niech $U \subs \C$ będzie zbiorem otwartym (ogólniej: $z_0 \in \Int D$ dla $\fun{f}{D}{\C}$). Funkcję $\fun{f}{U}{\C}$ nazywamy \textbf{różniczkowalną (w sensie zespolonym) w punkcie $z_0 \in U$}, jeśli istnieje skończona granica ilorazu różnicowego
+    \[
+        f'(z_0) := \lim_{z \to z_0} \frac{f(z) - f(z_0)}{z - z_0} = \lim_{h \to 0} \frac{f(z_0 + h) - f(z_0)}{h} \in \C.
+    \]
+    Granicę $f'(z_0)$ nazywamy \textbf{pochodną} funkcji $f$ w $z_0$. Przyrost $h \in \C \setminus \{0\}$ dąży do $0$ \emph{po dowolnej drodze w $\C$}, co czyni różniczkowalność zespoloną znacznie silniejszą niż różniczkowalność funkcji w $\R^2$. (Funkcję różniczkowalną w każdym punkcie otwartego zbioru $U$ nazywamy \textbf{holomorficzną} na $U$.)
+\end{defi}
+
+\begin{przyklad}[Funkcje różniczkowalne]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla $f(z) = c$ (stałej): $f'(z_0) = 0$. Dla $f(z) = z^n$ ($n \in \N_+$) ze wzoru dwumianowego Newtona:
+        \[
+            \frac{(z_0 + h)^n - z_0^n}{h} = \sum_{k=1}^{n} \binom{n}{k} z_0^{n-k} h^{k-1} = n z_0^{n-1} + h\sum_{k=2}^{n}\binom{n}{k} z_0^{n-k} h^{k-2} \xrightarrow{h\to 0} n z_0^{n-1}.
+        \]
+        \item Dla $f(z) = \frac{1}{z}$ ($z_0 \neq 0$): $\frac{\frac{1}{z_0 + h} - \frac{1}{z_0}}{h} = \frac{-h}{h z_0(z_0 + h)} = \frac{-1}{z_0(z_0 + h)} \xrightarrow{h\to 0} -\frac{1}{z_0^2}$.
+    \end{enumerate}
+\end{przyklad}
+
+\begin{tw}[Warunek konieczny istnienia pochodnej]
+    Niech $U \subs \C$ będzie zbiorem otwartym. Jeśli funkcja $\fun{f}{U}{\C}$ jest różniczkowalna w punkcie $z_0 \in U$, to jest w punkcie $z_0$ \textbf{ciągła}.
+\end{tw}
+\begin{dow}
+    Dla $z \in U \setminus \{z_0\}$ zapisujemy $f(z) - f(z_0) = \frac{f(z) - f(z_0)}{z - z_0}\cdot(z - z_0)$. Z arytmetyki granic otrzymujemy $\lim_{z\to z_0}\big(f(z) - f(z_0)\big) = f'(z_0)\cdot 0 = 0$, a więc $\lim_{z\to z_0} f(z) = f(z_0)$.
+\end{dow}
+
+\begin{przyklad}[Przykłady i kontrprzykłady do warunku koniecznego]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.61\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Brak ciągłości $\implies$ brak pochodnej:} $\Arg z$ jest nieciągła na $(-\infty, 0)$, więc nie ma tam pochodnej.
+            \item \textbf{Ciągła, lecz nigdzie nieróżniczkowalna:} $f(z) = \bar{z}$ jest ciągła na $\C$, ale dla $h \neq 0$: $\frac{\overline{z_0 + h} - \bar{z}_0}{h} = \frac{\bar{h}}{h}$. Dla $h = t \in \R\setminus\{0\}$ iloraz wynosi $1$, a dla $h = it$ ($t \in \R\setminus\{0\}$) wynosi $\frac{-it}{it} = -1 \neq 1$; pochodna nie istnieje w żadnym $z_0 \in \C$.
+            \item \textbf{Ciągła, różniczkowalna w dokładnie jednym punkcie:} $g(z) = \abs{z}^2 = z\bar{z}$. Dla $z_0 = 0$: $\frac{\abs{h}^2 - 0}{h} = \bar{h} \to 0$, więc $g'(0) = 0$. Dla $z_0 \neq 0$:
+            \[
+                \frac{\abs{z_0 + h}^2 - \abs{z_0}^2}{h} = \bar{z}_0 + \bar{h} + z_0\frac{\bar{h}}{h},
+            \]
+            co dla $h = t \to 0$ dąży do $\bar{z}_0 + z_0$, zaś dla $h = it \to 0$ dąży do $\bar{z}_0 - z_0 \neq \bar{z}_0 + z_0$. Zatem $g$ nie ma pochodnej dla żadnego $z_0 \neq 0$ (mimo że jako funkcja $\R^2 \to \R^2$ jest klasy $C^\infty$!).
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.36\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape]
+            \draw[->, >=Stealth, thick] (-0.4, 0) -- (3.8, 0) node[right] {\scriptsize $\re$};
+            \draw[->, >=Stealth, thick] (0, -0.3) -- (0, 3.1) node[above] {\scriptsize $\im$};
+            \coordinate (Z0) at (1.9, 1.55);
+            \fill[blue!8] (Z0) circle (1.15);
+            \draw[gray!65, dashed] (Z0) circle (1.15);
+            % Droga rzeczywista h = t
+            \draw[blue!70!black, very thick, ->, >=Stealth] (3.25, 1.55) -- (2.06, 1.55);
+            \node[above, font=\scriptsize, blue!70!black] at (2.82, 1.62) {$h = t \in \R$};
+            % Droga urojona h = it
+            \draw[red!75!black, very thick, ->, >=Stealth] (1.9, 2.85) -- (1.9, 1.71);
+            \node[left, font=\scriptsize, red!75!black] at (1.84, 2.55) {$h = it \in i\R$};
+            % Dowolna krzywa
+            \draw[green!50!black, thick, ->, >=Stealth] (0.85, 0.55) .. controls (1.15, 1.3) and (1.55, 0.95) .. (1.82, 1.44);
+            \node[below left, font=\tiny, green!50!black] at (1.35, 0.72) {dowolna $h \to 0$};
+            % Punkt z0
+            \fill[black] (Z0) circle (2.2pt) node[below right, font=\scriptsize] {$z_0$};
+            \node[font=\scriptsize, align=center] at (1.9, -0.45) {Granica ilorazu musi być\\taka sama wzdłuż każdej drogi};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{tw}[Reguły różniczkowania funkcji zespolonych]
+    Niech $U \subs \C$ będzie zbiorem otwartym, funkcje $\fun{f, g}{U}{\C}$ będą różniczkowalne w punkcie $z_0 \in U$, a $c \in \C$. Wówczas funkcje $f \pm g$, $cf$, $fg$ oraz (gdy $g(z_0) \neq 0$, w pewnym otwartym otoczeniu $z_0$) $f/g$ są różniczkowalne w $z_0$ i zachodzą wzory:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $(f \pm g)'(z_0) = f'(z_0) \pm g'(z_0)$, \qquad $(cf)'(z_0) = c\,f'(z_0)$;
+        \item $(fg)'(z_0) = f'(z_0)g(z_0) + f(z_0)g'(z_0)$;
+        \item $\left(\dfrac{f}{g}\right)'(z_0) = \dfrac{f'(z_0)g(z_0) - f(z_0)g'(z_0)}{[g(z_0)]^2}$ \quad (przy założeniu $g(z_0) \neq 0$);
+        \item \textbf{(Złożenie)} jeśli ponadto $f(U) \subs V$ ($V$ otwarty), a $\fun{h}{V}{\C}$ jest różniczkowalna w $w_0 = f(z_0)$, to $h \circ f$ jest różniczkowalna w $z_0$ oraz $(h \circ f)'(z_0) = h'\big(f(z_0)\big)\cdot f'(z_0)$.
+    \end{enumerate}
+\end{tw}

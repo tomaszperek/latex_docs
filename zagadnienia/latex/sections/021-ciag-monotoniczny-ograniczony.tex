@@ -1,0 +1,84 @@
+\zagadnienie{21}{Zbieżność ciągu monotonicznego i ograniczonego}{Udowodnić, że każdy ciąg monotoniczny i ograniczony jest zbieżny.}
+
+\begin{defi}[Monotoniczność i ograniczoność ciągu]
+    Ciąg liczb rzeczywistych $(a_n)_{n=1}^\infty$ nazywamy:
+    \begin{itemize}
+        \item \textbf{niemalejącym} (odp. \textbf{rosnącym}), jeśli $\forall\, n \in \N_+:\; a_n \mlr a_{n+1}$ (odp. $a_n < a_{n+1}$),
+        \item \textbf{nierosnącym} (odp. \textbf{malejącym}), jeśli $\forall\, n \in \N_+:\; a_n \wlr a_{n+1}$ (odp. $a_n > a_{n+1}$),
+        \item \textbf{monotonicznym}, jeśli jest niemalejący albo nierosnący,
+        \item \textbf{ograniczonym z góry} (odp. \textbf{z dołu}), jeśli $\exists\, M \in \R\;\forall\, n:\; a_n \mlr M$ (odp. $\exists\, m \in \R\;\forall\, n:\; a_n \wlr m$), oraz \textbf{ograniczonym}, jeśli jest ograniczony z góry i z dołu.
+    \end{itemize}
+\end{defi}
+
+Kluczowym narzędziem dowodu jest \textbf{aksjomat ciągłości $\R$} (własność kresu górnego): każdy niepusty podzbiór $A \subs \R$ ograniczony z góry ma w $\R$ kres górny $\sup A \in \R$ (i analogicznie każdy niepusty zbiór ograniczony z dołu ma kres dolny $\inf A \in \R$).
+
+\begin{tw}[Weierstrassa o ciągu monotonicznym i ograniczonym]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Jeśli ciąg $(a_n)$ jest niemalejący i ograniczony z góry, to jest zbieżny oraz $\lim_{n\to\infty} a_n = \sup\setof{a_n}{n \in \N_+}$.
+        \item Jeśli ciąg $(a_n)$ jest nierosnący i ograniczony z dołu, to jest zbieżny oraz $\lim_{n\to\infty} a_n = \inf\setof{a_n}{n \in \N_+}$.
+    \end{enumerate}
+    W szczególności każdy ciąg monotoniczny i ograniczony jest zbieżny.
+\end{tw}
+
+\begin{dow}
+    \textbf{Przypadek (1):} Niech $(a_n)$ będzie ciągiem niemalejącym i ograniczonym z góry. Zbiór jego wyrazów $A = \setof{a_n}{n \in \N_+}$ jest niepusty ($a_1 \in A$) i ograniczony z góry, więc z aksjomatu ciągłości $\R$ istnieje liczba $g = \sup A \in \R$. Ustalmy dowolne $\eps > 0$. Ponieważ $g - \eps < g$ oraz $g$ jest \emph{najmniejszym} ograniczeniem górnym zbioru $A$, liczba $g - \eps$ nie jest ograniczeniem górnym zbioru $A$. Istnieje zatem indeks $N \in \N_+$ taki, że
+    \[
+        a_N > g - \eps.
+    \]
+    Z założenia niemalejącości ciągu oraz z faktu, że $g = \sup A$ jest ograniczeniem górnym $A$, dla każdego $n \wlr N$ otrzymujemy:
+    \[
+        g - \eps < a_N \mlr a_n \mlr g < g + \eps,
+    \]
+    czyli $\abs{a_n - g} < \eps$. Zatem $\lim_{n\to\infty} a_n = g = \sup A$.
+
+    \textbf{Przypadek (2):} Jeśli $(a_n)$ jest nierosnący i ograniczony z dołu, to ciąg $b_n = -a_n$ jest niemalejący i ograniczony z góry. Z części (1) istnieje granica $\lim_{n\to\infty} b_n = \sup\setof{-a_n}{n \in \N_+} = -\inf\setof{a_n}{n \in \N_+}$, skąd natychmiast $\lim_{n\to\infty} a_n = -\lim_{n\to\infty} b_n = \inf\setof{a_n}{n \in \N_+}$.
+\end{dow}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Liczba Eulera $e$:} dla $e_n = \left(1 + \frac{1}{n}\right)^n$ ze wzoru dwumianowego Newtona mamy
+        \[
+            e_n = 1 + \sum_{k=1}^n \frac{1}{k!}\prod_{j=0}^{k-1}\!\left(1 - \frac{j}{n}\right).
+        \]
+        Każdy czynnik $\left(1 - \frac{j}{n}\right)$ jest niemalejący względem $n$ (a dla $j \wlr 1$ ściśle rośnie) i przybywa dodatni składnik, więc $(e_n)$ jest rosnący. Ponadto $k! \wlr 2^{k-1}$, stąd $e_n \mlr 1 + 1 + \sum_{k=2}^n \frac{1}{2^{k-1}} = 3 - \frac{1}{2^{n-1}} < 3$. Zatem $(e_n)$ ma skończoną granicę $e := \lim_{n\to\infty} e_n \in (2, 3]$.
+        \item \textbf{Ciąg rekurencyjny:} $a_1 = 1$, $a_{n+1} = \sqrt{2 + a_n}$. Indukcyjnie $a_n < 2$ oraz $a_{n+1} > a_n$, więc istnieje granica $g = \lim a_n \in [1, 2]$. Przechodząc do granicy w $a_{n+1}^2 = 2 + a_n$, dostajemy $g^2 - g - 2 = 0$, skąd $g = 2$.
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{4pt}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape]
+            % Pas (g-eps, g] (y(4)=1.952 < 2.00 < 2.071=y(5))
+            \fill[blue!10] (0, 2.00) rectangle (5.9, 2.65);
+            \draw[blue!75!black, thick] (0, 2.65) -- (5.9, 2.65);
+            \draw[blue!60!black, dashed] (0, 2.00) -- (5.9, 2.00);
+            % Osie
+            \draw[->, >=Stealth, thick] (-0.15, 0) -- (6.05, 0) node[right] {\scriptsize $n$};
+            \draw[->, >=Stealth, thick] (0, -0.15) -- (0, 3.15) node[above] {\scriptsize $a_n$};
+            % Etykiety na osi y
+            \node[left, font=\scriptsize\bfseries, blue!75!black] at (0, 2.65) {$g=\sup A$};
+            \node[left, font=\scriptsize, blue!60!black] at (0, 2.00) {$g-\eps$};
+            % Pionowa linia N (k=5 -> x=2.4, y=2.07)
+            \draw[red!75!black, dotted, thick] (2.4, 0) -- (2.4, 2.07);
+            \node[below, font=\scriptsize, red!75!black] at (2.4, 0) {$N$};
+            % Punkty ciągu niemalejącego y = 2.65 - 2.2/(0.65*k + 0.55)
+            \foreach \k in {1,...,11} {
+                \pgfmathsetmacro{\x}{0.48*\k}
+                \pgfmathsetmacro{\y}{2.65 - 2.2/(\k*0.65 + 0.55)}
+                \ifnum\k<5
+                    \fill[red!75!black] (\x, \y) circle (1.8pt);
+                \else
+                    \fill[blue!70!black] (\x, \y) circle (1.8pt);
+                \fi
+            }
+            \node[above left, font=\scriptsize, red!75!black] at (2.42, 2.10) {$a_N$};
+            \node[font=\scriptsize, blue!70!black] at (4.15, 1.28) {$g - \eps < a_N \mlr a_n \mlr g$};
+            \draw[->, >=Stealth, blue!60!black, thin] (4.15, 1.48) -- (3.85, 2.25);
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{uwaga}
+    Każdy ciąg monotoniczny ma granicę właściwą lub niewłaściwą: ciąg niemalejący nieograniczony z góry jest rozbieżny do $+\infty$, a ciąg nierosnący nieograniczony z dołu jest rozbieżny do $-\infty$.
+\end{uwaga}

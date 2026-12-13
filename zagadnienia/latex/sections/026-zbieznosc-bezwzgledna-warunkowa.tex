@@ -1,0 +1,69 @@
+\zagadnienie{26}{Zbieżność bezwzględna i warunkowa szeregów}{Definicja zbieżności bezwzględnej i warunkowej szeregów liczbowych. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Zbieżność bezwzględna i warunkowa szeregu]
+    Niech $\sum_{n=1}^\infty a_n$ będzie szeregiem liczbowym (rzeczywistym lub zespolonym). Mówimy, że szereg $\sum_{n=1}^\infty a_n$ jest:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{zbieżny bezwzględnie}, jeśli zbieżny jest szereg wartości bezwzględnych (modułów) $\sum_{n=1}^\infty \abs{a_n}$,
+        \item \textbf{zbieżny warunkowo}, jeśli szereg $\sum_{n=1}^\infty a_n$ jest zbieżny, natomiast szereg $\sum_{n=1}^\infty \abs{a_n}$ jest rozbieżny.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Zbieżność bezwzględna implikuje zbieżność]
+    Jeśli szereg $\sum_{n=1}^\infty a_n$ jest zbieżny bezwzględnie, to jest zbieżny oraz zachodzi nierówność
+    \[
+        \abs{\sum_{n=1}^\infty a_n} \mlr \sum_{n=1}^\infty \abs{a_n}.
+    \]
+\end{tw}
+\begin{dow}
+    Załóżmy, że szereg $\sum_{n=1}^\infty \abs{a_n}$ jest zbieżny. Ciąg jego sum częściowych $T_n = \sum_{k=1}^n \abs{a_k}$ spełnia warunek Cauchy'ego: dla dowolnego $\eps > 0$ istnieje $N \in \N_+$ takie, że dla wszystkich $m > n \wlr N$ zachodzi $\sum_{k=n+1}^m \abs{a_k} = \abs{T_m - T_n} < \eps$. Dla sum częściowych $S_n = \sum_{k=1}^n a_k$ na mocy nierówności trójkąta dostajemy:
+    \[
+        \abs{S_m - S_n} = \abs{\sum_{k=n+1}^m a_k} \mlr \sum_{k=n+1}^m \abs{a_k} < \eps \qquad (m > n \wlr N).
+    \]
+    Ciąg $(S_n)$ spełnia więc warunek Cauchy'ego, a z zupełności $\R$ (odp. $\C$) jest zbieżny. Przechodząc do granicy $n \to \infty$ w nierówności $\abs{S_n} \mlr T_n$, uzyskujemy $\abs{\sum_{n=1}^\infty a_n} \mlr \sum_{n=1}^\infty \abs{a_n}$.
+\end{dow}
+
+\begin{tw}[Przestawianie wyrazów --- twierdzenia Dirichleta i Riemanna]
+    Niech $\fun{\sigma}{\N_+}{\N_+}$ będzie bijekcją (permutacją indeksów).
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{(Dirichleta)} Jeśli szereg $\sum_{n=1}^\infty a_n$ jest \textbf{zbieżny bezwzględnie}, to każdy szereg przestawiony $\sum_{n=1}^\infty a_{\sigma(n)}$ jest również zbieżny bezwzględnie i ma \textbf{tę samą sumę} (zbieżność bezwarunkowa).
+        \item \textbf{(Riemanna)} Jeśli szereg rzeczywisty $\sum_{n=1}^\infty a_n$ jest \textbf{zbieżny warunkowo}, to dla dowolnej liczby $L \in \R \cup \{-\infty, +\infty\}$ istnieje permutacja $\sigma$ taka, że $\sum_{n=1}^\infty a_{\sigma(n)} = L$ (a także permutacje dające szereg oscylujący bez granicy). Dzieje się tak, gdyż zarówno podszereg wyrazów dodatnich, jak i ujemnych są rozbieżne do $\pm\infty$.
+    \end{enumerate}
+\end{tw}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.56\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zbieżny bezwzględnie:} $\sum_{n=1}^\infty \frac{\sin n}{n^2}$ zbiega bezwzględnie (a więc i w zwykłym sensie), bo $\abs{\frac{\sin n}{n^2}} \mlr \frac{1}{n^2}$, a $\sum \frac{1}{n^2}$ jest zbieżny. Podobnie $\sum_{n=1}^\infty \frac{(-1)^n}{2^n}$.
+        \item \textbf{Kontrprzykład (zbieżny warunkowo):} szereg naprzemienny harmoniczny $\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}$ jest zbieżny (z kryterium Leibniza do $\ln 2$), lecz $\sum_{n=1}^\infty \abs{\frac{(-1)^{n-1}}{n}} = \sum \frac{1}{n} = +\infty$. Zatem zbieżność \textbf{nie} implikuje zbieżności bezwzględnej!
+        \item \textbf{Efekt Riemanna:} przestawiając wyrazy powyższego szeregu w blokach „1 dodatni, 2 ujemne”:
+        \[
+            \left(1 - \frac{1}{2} - \frac{1}{4}\right) + \left(\frac{1}{3} - \frac{1}{6} - \frac{1}{8}\right) + \dots = \frac{1}{2}\ln 2 \neq \ln 2.
+        \]
+        \item Dla szeregów o wyrazach nieujemnych ($a_n \wlr 0$) zbieżność i zbieżność bezwzględna są tożsame.
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.41\textwidth}
+        \vspace{4pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape]
+            % Zewnętrzny prostokąt: wszystkie szeregi
+            \draw[thick, gray!70!black, fill=gray!6, rounded corners=6pt] (0, 0) rectangle (6.2, 4.4);
+            \node[anchor=north west, font=\scriptsize\bfseries, gray!60!black] at (0.12, 4.32) {Wszystkie szeregi};
+            \node[anchor=north east, font=\scriptsize, gray!55!black] at (6.08, 4.30) {np. $\sum (-1)^n$};
+            % a_n -> 0
+            \draw[thick, orange!80!black, fill=orange!9, rounded corners=6pt] (0.28, 0.25) rectangle (5.92, 3.65);
+            \node[anchor=north west, font=\scriptsize\bfseries, orange!75!black] at (0.4, 3.57) {Spełniające $a_n \to 0$};
+            \node[anchor=north east, font=\scriptsize, orange!75!black] at (5.8, 3.55) {np. $\sum \frac{1}{n}$};
+            % Zbieżne (podział na bezwzględnie i warunkowo)
+            \draw[thick, blue!70!black, fill=blue!10, rounded corners=6pt] (0.58, 0.50) rectangle (5.62, 2.88);
+            \node[anchor=north, font=\scriptsize\bfseries, blue!70!black] at (3.1, 2.82) {Szeregi zbieżne};
+            % Zbieżne bezwzględnie (wewnątrz zbieżnych, lewa/dolna część)
+            \draw[thick, green!50!black, fill=green!14, rounded corners=5pt] (0.82, 0.72) rectangle (3.35, 2.35);
+            \node[align=center, font=\scriptsize\bfseries, green!45!black] at (2.08, 1.82) {Zbieżne\\bezwzględnie};
+            \node[font=\scriptsize, green!45!black] at (2.08, 1.05) {$\sum \frac{(-1)^n}{n^2},\;\sum \frac{\sin n}{n^2}$};
+            % Zbieżne warunkowo (dopełnienie w zbieżnych)
+            \node[align=center, font=\scriptsize\bfseries, red!75!black] at (4.5, 1.82) {Zbieżne\\warunkowo};
+            \node[font=\scriptsize, red!75!black] at (4.5, 1.05) {$\sum \frac{(-1)^{n-1}}{n}$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

@@ -1,0 +1,73 @@
+\zagadnienie{14}{Współczynniki dwumianowe i dwumian Newtona}{Współczynniki dwumianowe, ich podstawowe własności. Twierdzenie o dwumianie Newtona.}
+
+\begin{defi}[Współczynnik dwumianowy]
+    Dla $n, k \in \N$ \textbf{współczynnikiem dwumianowym} $\binom{n}{k}$ (czyt. ,,$n$ po $k$'') nazywamy liczbę $k$-elementowych podzbiorów zbioru $n$-elementowego:
+    \begin{equation*}
+        \binom{n}{k} := \frac{n!}{k!\,(n - k)!} = \frac{n(n-1)\cdots(n-k+1)}{k!} \quad (0 \mlr k \mlr n), \qquad \binom{n}{k} := 0 \quad (k > n).
+    \end{equation*}
+    Dla dowolnego $x \in \C$ i $k \in \N$ uogólniony współczynnik dwumianowy określa się jako $\binom{x}{k} = \frac{x(x-1)\cdots(x-k+1)}{k!}$ (z $\binom{x}{0} = 1$).
+\end{defi}
+
+\begin{fakt}[Podstawowe własności współczynników dwumianowych]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.53\textwidth}
+        Dla wszystkich $n, k \in \N$ ($0 \mlr k \mlr n$) zachodzą:
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Brzegowe:} $\binom{n}{0} = \binom{n}{n} = 1$, $\binom{n}{1} = n$.
+            \item \textbf{Symetria:} $\binom{n}{k} = \binom{n}{n - k}$ (bijekcja $A \mapsto X \setminus A$).
+            \item \textbf{Reguła Pascala} ($1 \mlr k \mlr n$): $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$ (podział $k$-podzbiorów wg $x_0 \in A$ lub $x_0 \notin A$).
+            \item \textbf{Pochłanianie:} $k\binom{n}{k} = n\binom{n-1}{k-1}$ ($k \wlr 1$).
+            \item \textbf{Sumy wiersza:} $\sum_{k=0}^n \binom{n}{k} = 2^n$ oraz dla $n \wlr 1$: $\sum_{k=0}^n (-1)^k \binom{n}{k} = 0$.
+            \item \textbf{Vandermonde} (dla dowolnych $m, n, k \in \N$): $\sum_{j=0}^k \binom{m}{j}\binom{n}{k-j} = \binom{m+n}{k}$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape,
+            p/.style={circle, inner sep=1pt, minimum size=13pt, font=\scriptsize},
+            hi/.style={circle, draw=red!75!black, fill=red!12, thick, inner sep=1pt, minimum size=13pt, font=\scriptsize\bfseries},
+            res/.style={circle, draw=blue!70!black, fill=blue!12, thick, inner sep=1pt, minimum size=13pt, font=\scriptsize\bfseries}]
+            \def\dy{0.56}
+            \def\dx{0.66}
+            \node[p] (0-0) at (0, 0) {$1$};
+            \node[p] (1-0) at (-0.5*\dx, -\dy) {$1$}; \node[p] (1-1) at (0.5*\dx, -\dy) {$1$};
+            \node[p] (2-0) at (-1*\dx, -2*\dy) {$1$}; \node[p] (2-1) at (0, -2*\dy) {$2$}; \node[p] (2-2) at (1*\dx, -2*\dy) {$1$};
+            \node[p] (3-0) at (-1.5*\dx, -3*\dy) {$1$}; \node[hi] (3-1) at (-0.5*\dx, -3*\dy) {$3$}; \node[hi] (3-2) at (0.5*\dx, -3*\dy) {$3$}; \node[p] (3-3) at (1.5*\dx, -3*\dy) {$1$};
+            \node[p] (4-0) at (-2*\dx, -4*\dy) {$1$}; \node[p] (4-1) at (-1*\dx, -4*\dy) {$4$}; \node[res] (4-2) at (0, -4*\dy) {$6$}; \node[p] (4-3) at (1*\dx, -4*\dy) {$4$}; \node[p] (4-4) at (2*\dx, -4*\dy) {$1$};
+            \node[p] (5-0) at (-2.5*\dx, -5*\dy) {$1$}; \node[p] (5-1) at (-1.5*\dx, -5*\dy) {$5$}; \node[p] (5-2) at (-0.5*\dx, -5*\dy) {$10$}; \node[p] (5-3) at (0.5*\dx, -5*\dy) {$10$}; \node[p] (5-4) at (1.5*\dx, -5*\dy) {$5$}; \node[p] (5-5) at (2.5*\dx, -5*\dy) {$1$};
+            \draw[-{Latex[length=3.5pt]}, thick, red!75!black] (3-1) -- (4-2);
+            \draw[-{Latex[length=3.5pt]}, thick, red!75!black] (3-2) -- (4-2);
+            \foreach \n/\s in {0/1, 1/2, 2/4, 3/8, 4/16, 5/32} {
+                \node[font=\tiny, color=green!45!black, right] at (2.8*\dx, -\n*\dy) {$2^{\n}=\s$};
+                \node[font=\tiny, color=gray!80!black, left] at (-2.8*\dx, -\n*\dy) {$n=\n$};
+            }
+            \node[font=\scriptsize] at (0, -5*\dy - 0.50) {Trójkąt Pascala: {\color{red!75!black}$\binom{3}{1}+\binom{3}{2}$} $=$ {\color{blue!70!black}$\binom{4}{2}$}};
+        \end{tikzpicture}
+    \end{minipage}
+\end{fakt}
+
+\begin{tw}[Twierdzenie o dwumianie Newtona]
+    Dla dowolnych elementów $a, b$ pierścienia przemiennego z jedynką (w szczególności $a, b \in \C$; przy konwencji $0^0 = 1$) oraz każdego $n \in \N$ zachodzi tożsamość:
+    \begin{equation*}
+        (a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n - k} b^k.
+    \end{equation*}
+\end{tw}
+
+\begin{dow}[Dowód --- przez indukcję matematyczną względem $n$]
+    \leavevmode
+    \begin{itemize}
+        \item \textbf{Baza ($n = 0$):} $(a + b)^0 = 1 = \binom{0}{0} a^0 b^0$.
+        \item \textbf{Krok indukcyjny:} załóżmy prawdziwość wzoru dla ustalonego $n \in \N$. Mnożąc przez $(a + b)$ i podstawiając $j = k + 1$ w drugiej sumie, otrzymujemy:
+        \begin{align*}
+            (a + b)^{n+1} &= \sum_{k=0}^{n} \binom{n}{k} a^{n+1-k} b^k + \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^{k+1}
+            = \sum_{k=0}^{n} \binom{n}{k} a^{n+1-k} b^k + \sum_{j=1}^{n+1} \binom{n}{j-1} a^{n+1-j} b^j \\
+            &= \binom{n}{0} a^{n+1} + \sum_{k=1}^{n} \left[\binom{n}{k} + \binom{n}{k-1}\right] a^{n+1-k} b^k + \binom{n}{n} b^{n+1}
+            = \sum_{k=0}^{n+1} \binom{n+1}{k} a^{n+1-k} b^k,
+        \end{align*}
+        na mocy reguły Pascala oraz $\binom{n}{0} = \binom{n+1}{0} = 1$, $\binom{n}{n} = \binom{n+1}{n+1} = 1$.
+    \end{itemize}
+    \emph{Interpretacja kombinatoryczna:} w rozwinięciu iloczynu $(a+b)\cdots(a+b)$ ($n$ nawiasów) składnik $a^{n-k} b^k$ powstaje przez wybór $b$ z dokładnie $k$ nawiasów (a z pozostałych $n-k$ wyrazu $a$), co można uczynić na $\binom{n}{k}$ sposobów.
+\end{dow}
+
+\begin{wn}[Zastosowania wzoru dwumianowego]
+    Podstawiając $a = b = 1$, dostajemy $\sum_{k=0}^{n} \binom{n}{k} = 2^n$ (moc zbioru potęgowego). Podstawiając $a = 1$, $b = -1$ ($n \wlr 1$), otrzymujemy $\sum_{k=0}^{n} (-1)^k \binom{n}{k} = 0$, tzn. zbiór $n$-elementowy ($n \wlr 1$) ma tyle samo podzbiorów o mocy parzystej, co o mocy nieparzystej (po $2^{n-1}$).
+\end{wn}

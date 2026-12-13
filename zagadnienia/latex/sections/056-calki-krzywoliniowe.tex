@@ -1,0 +1,79 @@
+\zagadnienie{56}{Całka krzywoliniowa niezorientowana i zorientowana}{Definicje całki krzywoliniowej niezorientowanej i zorientowanej. Związek między nimi.}
+
+\begin{defi}[Krzywa kawałkami klasy $C^1$ i orientacja]
+    \textbf{Krzywą kawałkami klasy $C^1$} w $\Rn$ nazywamy ciągłe odwzorowanie $\fun{\gamma}{[a,b]}{\Rn}$, dla którego istnieje podział $a = t_0 < t_1 < \dots < t_k = b$ taki, że $\gamma|_{[t_{j-1}, t_j]}$ jest klasy $C^1$ ($j = 1, \dots, k$). Krzywa jest \textbf{kawałkami regularna}, gdy $\gamma'(t) \neq 0$ na każdym $[t_{j-1}, t_j]$. Gdy $\gamma|_{(a,b)}$ jest iniekcją, parametryzacja zadaje \textbf{orientację} obrazu $\Gamma := \gamma([a,b])$, a $-\Gamma$ oznacza orientację przeciwną (np.\ $\tilde{\gamma}(t) = \gamma(a+b-t)$).
+\end{defi}
+
+\begin{defi}[Całka krzywoliniowa niezorientowana (I rodzaju)]
+    Dla prostej krzywej $\Gamma$ o parametryzacji $\fun{\gamma}{[a,b]}{\Rn}$ kawałkami klasy $C^1$ oraz funkcji ciągłej (ogólniej takiej, że $t \mapsto f(\gamma(t))\norm{\gamma'(t)}$ jest całkowalna na $[a,b]$) $\fun{f}{\Gamma}{\R}$ \textbf{całką krzywoliniową niezorientowaną} nazywamy liczbę:
+    \begin{equation*}
+        \int_\Gamma f \dd s \;:=\; \int_a^b f(\gamma(t))\norm{\gamma'(t)}\dd t \;=\; \sum_{j=1}^k \int_{t_{j-1}}^{t_j} f(\gamma(t))\norm{\gamma'(t)}\dd t,
+    \end{equation*}
+    gdzie $\dd s = \norm{\gamma'(t)}\dd t$ to element długości łuku. Dla $f \equiv 1$ dostajemy długość $L(\Gamma) = \int_\Gamma 1\dd s$, a dla gęstości $f \wlr 0$ --- masę łuku $\Gamma$.
+\end{defi}
+
+\begin{defi}[Całka krzywoliniowa zorientowana (II rodzaju)]
+    Dla zorientowanej krzywej $\Gamma$ o parametryzacji $\fun{\gamma}{[a,b]}{\Rn}$ kawałkami klasy $C^1$ oraz ciągłego pola wektorowego $\fun{F}{\Gamma}{\Rn}$, $F = (F_1, \dots, F_n)$, \textbf{całką krzywoliniową zorientowaną} nazywamy liczbę (w fizyce: pracę pola $F$ wzdłuż $\Gamma$):
+    \begin{equation*}
+        \int_\Gamma \inner{F}{\dd r} \;=\; \int_\Gamma \sum_{i=1}^n F_i \dd x_i \;:=\; \int_a^b \inner{F(\gamma(t))}{\gamma'(t)}\dd t \;=\; \sum_{i=1}^n \int_a^b F_i(\gamma(t))\,\gamma_i'(t)\dd t.
+    \end{equation*}
+\end{defi}
+
+\begin{fakt}[Wpływ reparametryzacji]
+    Dla bijekcji klasy $C^1$ $\fun{\varphi}{[c,d]}{[a,b]}$ z $\varphi' \neq 0$ i $\tilde{\gamma} := \gamma \circ \varphi$, z twierdzenia o podstawieniu:
+    \begin{itemize}
+        \item całka \textbf{niezorientowana} nie zależy od parametryzacji ani orientacji ($\norm{\tilde{\gamma}'(u)} = \norm{\gamma'(\varphi(u))}|\varphi'(u)|$);
+        \item całka \textbf{zorientowana} jest niezmiennicza dla $\varphi' > 0$, a przy odwróceniu orientacji ($\varphi' < 0$) zmienia znak: $\int_{-\Gamma} \inner{F}{\dd r} = -\int_\Gamma \inner{F}{\dd r}$.
+    \end{itemize}
+\end{fakt}
+
+\noindent\begin{minipage}[c]{0.60\textwidth}
+\begin{tw}[Związek między całkami]
+    Niech $\Gamma \subs \Rn$ będzie kawałkami regularną krzywą zorientowaną o parametryzacji $\fun{\gamma}{[a,b]}{\Rn}$, a $\fun{F}{\Gamma}{\Rn}$ ciągłym polem wektorowym. Definiując w punktach gładkości \textbf{jednostkowy wektor styczny} $T(\gamma(t)) := \frac{\gamma'(t)}{\norm{\gamma'(t)}}$, otrzymujemy:
+    \begin{equation*}
+        \int_\Gamma \inner{F}{\dd r} \;=\; \int_\Gamma \inner{F}{T} \dd s.
+    \end{equation*}
+\end{tw}
+\begin{dow}
+    Ponieważ $\gamma'(t) = \norm{\gamma'(t)}\,T(\gamma(t))$ poza skończenie wieloma punktami, z dwuliniowości iloczynu skalarnego mamy:
+    \begin{equation*}
+        \int_\Gamma \inner{F}{\dd r} = \int_a^b \inner{F(\gamma(t))}{T(\gamma(t))}\norm{\gamma'(t)}\dd t = \int_\Gamma \inner{F}{T}\dd s. \qedhere
+    \end{equation*}
+\end{dow}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.76, >=Stealth]
+        \draw[->, gray!70] (-0.2,0) -- (4.3,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!70] (0,-0.2) -- (0,3.2) node[above, black, font=\scriptsize] {$y$};
+        % Krzywa Gamma
+        \draw[very thick, blue!70!black] (0.4,0.6) .. controls (1.3,1.8) and (2.5,1.2) .. (3.9,2.6);
+        % Strzalka orientacji na krzywej
+        \draw[->, very thick, blue!70!black] (3.35,2.08) -- (3.62,2.33);
+        \node[blue!70!black, font=\scriptsize] at (3.75,1.95) {$\Gamma$};
+        % Punkt gamma(t) w t=0.35 -> (1.45, 1.36), jednostkowy styczny (0.94, 0.35)
+        \coordinate (P) at (1.45,1.36);
+        % Jednostkowy wektor styczny T
+        \draw[->, very thick, green!50!black] (P) -- ++(1.13, 0.42) coordinate (Tend) node[below right, font=\scriptsize] {$T$};
+        % Pole wektorowe F
+        \draw[->, very thick, red!75!black] (P) -- ++(0.28, 1.35) coordinate (Fend) node[above right, font=\scriptsize] {$F(\gamma(t))$};
+        % Dokladny rzut prostopadly F na prosta styczna
+        \coordinate (Proj) at ($(P)!(Fend)!(Tend)$);
+        \draw[dashed, gray!80] (Fend) -- (Proj);
+        \draw[very thick, orange!80!black, ->] (P) -- (Proj);
+        \node[orange!80!black, font=\scriptsize, below] at (1.92,1.34) {$\inner{F}{T}T$};
+        % Punkt P
+        \fill[black] (P) circle (1.8pt) node[above left, font=\scriptsize] {$\gamma(t)$};
+        \fill[blue!70!black] (0.4,0.6) circle (1.5pt) node[below, font=\scriptsize] {$\gamma(a)$};
+        \fill[blue!70!black] (3.9,2.6) circle (1.5pt) node[above, font=\scriptsize] {$\gamma(b)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\vspace{2pt}
+\begin{przyklad}
+    Niech $\Gamma$ będzie górnym półokręgiem o promieniu $R > 0$ zorientowanym przeciwnie do ruchu wskazówek zegara: $\gamma(t) = (R\cos t, R\sin t)$, $t \in [0,\pi]$. Wówczas $\gamma'(t) = (-R\sin t, R\cos t)$, $\norm{\gamma'(t)} = R$, $T(\gamma(t)) = (-\sin t, \cos t)$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla funkcji skalarnej $f(x,y) = y$: $\int_\Gamma y \dd s = \int_0^\pi (R\sin t)\cdot R\dd t = R^2\bigl[-\cos t\bigr]_0^\pi = 2R^2$.
+        \item Dla pola wektorowego $F(x,y) = (-y, x)$: na $\Gamma$ mamy $F(\gamma(t)) = (-R\sin t, R\cos t) = R\,T(\gamma(t))$, czyli składowa styczna wynosi $\inner{F}{T} = R$. Stąd $\int_\Gamma \inner{F}{\dd r} = \int_\Gamma R \dd s = R \cdot L(\Gamma) = \pi R^2$, co zgadza się z rachunkiem bezpośrednim $\int_0^\pi \bigl(R^2\sin^2 t + R^2\cos^2 t\bigr)\dd t = \pi R^2$.
+    \end{enumerate}
+\end{przyklad}

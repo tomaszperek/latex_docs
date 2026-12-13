@@ -1,0 +1,89 @@
+\zagadnienie{47}{Pochodna kierunkowa i pochodne cząstkowe}{Definicja pochodnej kierunkowej i pochodnych cząstkowych funkcji wielu zmiennych. Przykłady.}
+
+\begin{defi}[Pochodna kierunkowa]
+    Niech $U \subs \Rn$ będzie zbiorem otwartym, $\fun{f}{U}{\R}$, $x_0 \in U$ oraz $v \in \Rn \setminus \{0\}$. \textbf{Pochodną kierunkową} funkcji $f$ w punkcie $x_0$ w kierunku wektora $v$ nazywamy granicę (o ile istnieje i jest skończona):
+    \[
+        \frac{\partial f}{\partial v}(x_0) = D_v f(x_0) \coloneqq \lim_{t \to 0} \frac{f(x_0 + tv) - f(x_0)}{t}.
+    \]
+    Często przyjmuje się dodatkowo unormowanie $\norm{v} = 1$ (wersor kierunku); w ogólnym ujęciu zachodzi jednorodność $D_{\alpha v} f(x_0) = \alpha D_v f(x_0)$ dla $\alpha \in \R \setminus \{0\}$.
+\end{defi}
+
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \vspace{0pt}
+    Ponieważ $U$ jest otwarty, dla dostatecznie małych $\abs{t} < \delta$ mamy $x_0 + tv \in U$. Definiując funkcję jednej zmiennej $\varphi(t) \coloneqq f(x_0 + tv)$, otrzymujemy równoważnie
+    \[
+        \frac{\partial f}{\partial v}(x_0) = \varphi'(0).
+    \]
+    Geometrycznie (dla $\norm{v} = 1$) liczba $\frac{\partial f}{\partial v}(x_0)$ jest współczynnikiem kierunkowym stycznej do krzywej powstałej z przecięcia wykresu $z = f(x)$ płaszczyzną pionową rozpiętą przez $v$ i oś $Oz$ (szybkością zmiany wartości $f$ wzdłuż kierunku $v$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{-4pt}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape]
+        % Osie 3D w rzucie ukośnym
+        \draw[->, >=Stealth] (0,0) -- (3.9,0) node[right] {\scriptsize $x$};
+        \draw[->, >=Stealth] (0,0) -- (-1.15,-0.95) node[below left=-2pt] {\scriptsize $y$};
+        \draw[->, >=Stealth] (0,0) -- (0,2.75) node[above] {\scriptsize $z$};
+        % Obszar U na płaszczyźnie xy
+        \fill[blue!6] (0.55,-0.55) .. controls (1.9,-0.85) and (3.2,-0.45) .. (3.25,0.25)
+                      .. controls (3.2,0.75) and (1.7,0.85) .. (0.7,0.45)
+                      .. controls (0.15,0.2) and (0.1,-0.3) .. cycle;
+        \draw[blue!40!black, dashed] (0.55,-0.55) .. controls (1.9,-0.85) and (3.2,-0.45) .. (3.25,0.25)
+                      .. controls (3.2,0.75) and (1.7,0.85) .. (0.7,0.45)
+                      .. controls (0.15,0.2) and (0.1,-0.3) .. cycle;
+        \node[blue!50!black, font=\scriptsize] at (2.85,-0.45) {$U$};
+        % Punkt x_0 i kierunek v w dziedzinie
+        \coordinate (X0) at (1.55,-0.1);
+        \coordinate (A) at (0.65,-0.45);
+        \coordinate (B) at (2.75,0.37);
+        \draw[gray!70, thin] (A) -- (B);
+        \draw[->, >=Stealth, red!75!black, thick] (X0) -- (2.35,0.21) node[below right=-2pt, font=\scriptsize] {$v$};
+        \fill[black] (X0) circle (1.5pt) node[below=1pt, font=\scriptsize] {$x_0$};
+        % Przekrój wykresu płaszczyzną pionową
+        \coordinate (P0) at (1.55,1.55);
+        \coordinate (PA) at (0.65,1.00);
+        \coordinate (PB) at (2.75,1.88);
+        \fill[blue!10, opacity=0.65] (A) -- (B) -- (PB) .. controls (2.0,1.75) and (1.2,1.45) .. (PA) -- cycle;
+        \draw[gray!65, dotted] (X0) -- (P0);
+        \draw[gray!50, thin] (A) -- (PA) (B) -- (PB);
+        % Krzywa przekroju
+        \draw[blue!70!black, very thick] (PA) .. controls (1.2,1.45) and (2.0,1.75) .. (PB);
+        \node[blue!70!black, font=\scriptsize] at (2.6,2.12) {$f(x_0+tv)$};
+        % Styczna w P0
+        \draw[green!50!black, thick] (0.75,1.19) -- (2.55,2.00);
+        \fill[red!75!black] (P0) circle (1.8pt);
+        \node[green!45!black, font=\scriptsize, left] at (1.15,1.85) {styczna};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{defi}[Pochodne cząstkowe]
+    Niech $e_1, \dots, e_n$ będzie bazą standardową przestrzeni $\Rn$. \textbf{Pochodną cząstkową} funkcji $\fun{f}{U}{\R}$ względem $i$-tej zmiennej ($i \in \{1, \dots, n\}$) w punkcie $x_0 = (x_0^{(1)}, \dots, x_0^{(n)}) \in U$ nazywamy pochodną kierunkową w kierunku wersora $e_i$:
+    \[
+        \frac{\partial f}{\partial x_i}(x_0) = f'_{x_i}(x_0) = D_i f(x_0) \coloneqq \lim_{h \to 0} \frac{f(x_0 + h e_i) - f(x_0)}{h}.
+    \]
+    Praktycznie obliczamy ją, różniczkując $f$ względem $x_i$ jak funkcję jednej zmiennej, przy pozostałych zmiennych $x_j$ ($j \neq i$) ustalonych jako stałe.
+\end{defi}
+
+\begin{uwaga}
+    Dla funkcji wektorowej $\fun{f = (f_1, \dots, f_m)}{U}{\R^m}$ pochodne kierunkowe i cząstkowe definiuje się identycznie (równoważnie: po współrzędnych). Istnienie wszystkich pochodnych cząstkowych --- a nawet wszystkich pochodnych kierunkowych --- w punkcie $x_0$ \textbf{nie implikuje} ciągłości funkcji $f$ w $x_0$.
+\end{uwaga}
+
+\begin{przyklad}[Obliczanie pochodnych cząstkowych i kierunkowej]
+    Dla $f(x, y) = x^2 y + \sin(xy)$ na $\R^2$ mamy:
+    \[
+        \frac{\partial f}{\partial x}(x,y) = 2xy + y\cos(xy), \qquad \frac{\partial f}{\partial y}(x,y) = x^2 + x\cos(xy).
+    \]
+    W punkcie $x_0 = (1, 0)$ w kierunku wersora $v = \left(\frac{3}{5}, \frac{4}{5}\right)$ obliczamy z definicji:
+    \[
+        \frac{\partial f}{\partial v}(1,0) = \lim_{t \to 0} \frac{\left(1+\frac{3}{5}t\right)^2 \frac{4}{5}t + \sin\!\left(\left(1+\frac{3}{5}t\right)\frac{4}{5}t\right) - 0}{t} = \frac{4}{5} + \frac{4}{5} = \frac{8}{5}.
+    \]
+\end{przyklad}
+
+\begin{przyklad}[Istnienie pochodnych cząstkowych bez ciągłości i bez pozostałych kierunkowych]
+    Rozważmy funkcję $\fun{g}{\R^2}{\R}$ daną wzorem $g(x,y) = \frac{xy}{x^2+y^2}$ dla $(x,y) \neq (0,0)$ oraz $g(0,0) = 0$.
+    Wówczas $g(h,0) = g(0,h) = 0$, więc istnieją obie pochodne cząstkowe w $(0,0)$:
+    \[
+        \frac{\partial g}{\partial x}(0,0) = \lim_{h \to 0} \frac{g(h,0)-0}{h} = 0, \qquad \frac{\partial g}{\partial y}(0,0) = \lim_{h \to 0} \frac{g(0,h)-0}{h} = 0.
+    \]
+    Jednak dla dowolnego wektora $v = (v_1, v_2)$ z $v_1 v_2 \neq 0$ mamy $\frac{g(tv)-g(0,0)}{t} = \frac{v_1 v_2}{t(v_1^2+v_2^2)}$, co przy $t \to 0^\pm$ dąży do nieskończoności przeciwnych znaków (zależnie od znaku $v_1 v_2$), więc $\frac{\partial g}{\partial v}(0,0)$ nie istnieje. Co więcej, dla $t \neq 0$ jest $g(t,t) = \frac{1}{2} \xrightarrow{t\to 0} \frac{1}{2} \neq 0 = g(0,0)$, zatem $g$ jest nieciągła w $(0,0)$.
+\end{przyklad}

@@ -1,0 +1,65 @@
+\zagadnienie{20}{Twierdzenie Bolzano--Weierstrassa i wnioski}{Twierdzenie Bolzano--Weierstrassa i wnioski.}
+
+\begin{defi}[Ciąg ograniczony i granica częściowa]
+    Ciąg $(a_n)$ liczb rzeczywistych nazywamy \textbf{ograniczonym}, jeśli istnieje stała $M > 0$ taka, że $\abs{a_n} \mlr M$ dla każdego $n \in \N_+$. Element $g \in \overline{\R} = \R \cup \{-\infty, +\infty\}$ nazywamy \textbf{granicą częściową} (punktem skupienia) ciągu $(a_n)$, jeśli istnieje podciąg $(a_{k_n})$ mający granicę $g$.
+\end{defi}
+
+\begin{tw}[Bolzano--Weierstrassa]
+    Z każdego ograniczonego ciągu liczb rzeczywistych $(a_n)$ można wybrać podciąg zbieżny $(a_{k_n})$.
+\end{tw}
+
+\begin{zarys}[Metoda połowienia przedziałów]
+    Ponieważ $(a_n)$ jest ograniczony, istnieje przedział domknięty $I_0 = [\alpha_0, \beta_0]$ zawierający wszystkie wyrazy ciągu. Dzielimy $I_0$ punktem środkowym $\frac{\alpha_0+\beta_0}{2}$ na dwie połowy; co najmniej jedna z nich zawiera wyrazy $a_n$ dla nieskończenie wielu indeksów $n$. Oznaczamy ją przez $I_1 = [\alpha_1, \beta_1]$. Postępując indukcyjnie, konstruujemy zstępujący ciąg przedziałów domkniętych $I_0 \sups I_1 \sups I_2 \sups \dots$, gdzie $I_m = [\alpha_m, \beta_m]$ zawiera wyrazy $a_n$ dla nieskończenie wielu indeksów $n$ oraz ma długość
+    \[
+        \beta_m - \alpha_m = \frac{\beta_0 - \alpha_0}{2^m} \xrightarrow{m\to\infty} 0.
+    \]
+    Ciąg $(\alpha_m)$ jest niemalejący i ograniczony z góry przez $\beta_0$, zaś $(\beta_m)$ jest nierosnący i ograniczony z dołu przez $\alpha_0$. Zatem istnieją skończone granice $g_1 = \lim \alpha_m$ i $g_2 = \lim \beta_m$, a ponieważ $\beta_m - \alpha_m \to 0$, mamy $g_1 = g_2 =: g$ (jest to jedyny punkt w $\bigcap_{m=0}^\infty I_m$, por. tw. Cantora). Wybieramy teraz ściśle rosnący ciąg indeksów $(k_m)$: bierzemy dowolne $k_1$ takie, że $a_{k_1} \in I_1$, a mając $k_m$, wybieramy $k_{m+1} > k_m$ takie, że $a_{k_{m+1}} \in I_{m+1}$ (co jest możliwe, bo $I_{m+1}$ zawiera wyrazy o dowolnie dużych indeksach). Wówczas $\alpha_m \mlr a_{k_m} \mlr \beta_m$ dla każdego $m \in \N_+$, skąd na mocy twierdzenia o trzech ciągach $\lim_{m\to\infty} a_{k_m} = g$.
+\end{zarys}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.92, transform shape]
+        % Oś główna
+        \draw[->, >=Stealth, gray!70] (-0.3, 0) -- (11.2, 0);
+        % I_0
+        \draw[thick, blue!70!black] (0.5, 0) -- (10.5, 0);
+        \draw[thick, blue!70!black] (0.5, -0.14) -- (0.5, 0.14) node[above=2pt, font=\scriptsize] {$\alpha_0$};
+        \draw[thick, blue!70!black] (10.5, -0.14) -- (10.5, 0.14) node[above=2pt, font=\scriptsize] {$\beta_0$};
+        \node[left, font=\scriptsize\bfseries, blue!70!black] at (0.35, 0) {$I_0$};
+        % I_1 (prawa połowa: 5.5 -- 10.5)
+        \draw[thick, green!55!black] (5.5, -0.55) -- (10.5, -0.55);
+        \draw[thick, green!55!black] (5.5, -0.68) -- (5.5, -0.42);
+        \draw[thick, green!55!black] (10.5, -0.68) -- (10.5, -0.42);
+        \node[left, font=\scriptsize\bfseries, green!55!black] at (5.35, -0.55) {$I_1 = [\alpha_1, \beta_1]$};
+        \fill[red!75!black] (9.1, -0.55) circle (2pt) node[above=1pt, font=\scriptsize] {$a_{k_1}$};
+        % I_2 (lewa połowa I_1: 5.5 -- 8.0)
+        \draw[thick, orange!85!black] (5.5, -1.10) -- (8.0, -1.10);
+        \draw[thick, orange!85!black] (5.5, -1.23) -- (5.5, -0.97);
+        \draw[thick, orange!85!black] (8.0, -1.23) -- (8.0, -0.97);
+        \node[left, font=\scriptsize\bfseries, orange!85!black] at (5.35, -1.10) {$I_2 = [\alpha_2, \beta_2]$};
+        \fill[red!75!black] (6.15, -1.10) circle (2pt) node[above=1pt, font=\scriptsize] {$a_{k_2}$};
+        % I_3 (prawa połowa I_2: 6.75 -- 8.0)
+        \draw[thick, red!75!black] (6.75, -1.65) -- (8.0, -1.65);
+        \draw[thick, red!75!black] (6.75, -1.78) -- (6.75, -1.52);
+        \draw[thick, red!75!black] (8.0, -1.78) -- (8.0, -1.52);
+        \node[left, font=\scriptsize\bfseries, red!75!black] at (6.6, -1.65) {$I_3 = [\alpha_3, \beta_3]$};
+        \fill[red!75!black] (7.58, -1.65) circle (2pt) node[above=1pt, font=\scriptsize] {$a_{k_3}$};
+        % Pionowa linia punktu g
+        \draw[blue!75!black, dotted, thick] (7.22, 0.25) -- (7.22, -2.05);
+        \fill[blue!75!black] (7.22, 0) circle (2.2pt);
+        \node[below, font=\scriptsize\bfseries, blue!75!black] at (7.22, -2.02) {$g \in \bigcap_{m=0}^\infty I_m$};
+    \end{tikzpicture}
+\end{center}
+
+\begin{wn}[Najważniejsze konsekwencje twierdzenia Bolzano--Weierstrassa]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zwartość ciągowa przedziałów domkniętych:} Każdy ciąg $(a_n) \subs [a, b]$ ma podciąg zbieżny do granicy należącej do $[a, b]$ (gdyż $a \mlr a_{k_n} \mlr b \implies a \mlr g \mlr b$).
+        \item \textbf{Twierdzenie Bolzano--Weierstrassa dla zbiorów:} Każdy nieskończony i ograniczony podzbiór $A \subs \R$ posiada w $\R$ co najmniej jeden punkt skupienia (wystarczy wybrać ze zbioru $A$ ciąg parami różnych wyrazów).
+        \item \textbf{Istnienie $\liminf$ i $\limsup$:} Zbiór granic częściowych $E \subs \R$ każdego ciągu ograniczonego $(a_n)$ jest niepusty, ograniczony i domknięty; istnieją skończone granice dolna i górna $\liminf_{n\to\infty} a_n = \min E$ oraz $\limsup_{n\to\infty} a_n = \max E$. Ponadto ciąg ograniczony $(a_n)$ jest zbieżny $\iff \liminf a_n = \limsup a_n$.
+        \item \textbf{Zupełność $\R$ (warunek Cauchy'ego):} Każdy ciąg Cauchy'ego $(a_n) \subs \R$ jest ograniczony, więc na mocy twierdzenia B--W ma podciąg zbieżny $a_{k_n} \to g$, a stąd cały ciąg jest zbieżny do $g$.
+        \item \textbf{Uogólnienie na $\R^d$:} Z każdego ciągu ograniczonego $(x_n) \subs \R^d$ można wybrać podciąg zbieżny — stosujemy twierdzenie kolejno do $1., 2., \dots, d$-tej współrzędnej, każdorazowo zawężając poprzednio wybrany podciąg.
+    \end{enumerate}
+\end{wn}
+
+\begin{uwaga}
+    Założenie ograniczoności jest kluczowe: ciąg $a_n = n$ nie ma żadnego podciągu zbieżnego. Równie istotna jest zupełność przestrzeni $\R$: ciąg liczb wymiernych $a_n = \frac{\lfloor 10^n \sqrt{2} \rfloor}{10^n} \in \Q$ jest ograniczony, lecz każdy jego podciąg dąży w $\R$ do $\sqrt{2} \notin \Q$, więc nie ma podciągu zbieżnego w $\Q$.
+\end{uwaga}

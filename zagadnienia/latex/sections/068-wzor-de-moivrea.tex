@@ -1,0 +1,98 @@
+\zagadnienie{68}{Wzór de Moivre'a i jego dowód}{Wzór de Moivre'a i jego dowód.}
+
+\begin{tw}[Wzór de Moivre'a]
+    Dla każdej niezerowej liczby zespolonej w postaci trygonometrycznej $z = r(\cos\varphi + i\sin\varphi)$ ($r = \abs{z} > 0$, $\varphi \in \R$) oraz dla dowolnej liczby całkowitej $n \in \Z$ zachodzi tożsamość
+    \[
+        z^n = r^n\big(\cos(n\varphi) + i\sin(n\varphi)\big).
+    \]
+    W szczególności, dla liczb o module $r = 1$:
+    \[
+        (\cos\varphi + i\sin\varphi)^n = \cos(n\varphi) + i\sin(n\varphi) \qquad (\forall\, n \in \Z).
+    \]
+\end{tw}
+
+\begin{uwaga}
+    Dla dodatnich wykładników $n \in \N_+$ wzór $z^n = r^n(\cos n\varphi + i\sin n\varphi)$ pozostaje prawdziwy również dla $z = 0$ (przy $r = 0$). Dla $n \mlr 0$ wymagamy $z \neq 0$, aby uniknąć nieoznaczonego wyrażenia $0^0$ oraz dzielenia przez zero.
+\end{uwaga}
+
+\begin{dow}
+    Rozważymy osobno wykładniki nieujemne ($n \in \N$) oraz ujemne ($n \in \Z_-$).
+
+    \textbf{Krok 1 ($n \in \N$):} Przeprowadzamy dowód przez indukcję matematyczną względem $n \wlr 0$.
+    \begin{itemize}
+        \item \emph{Baza indukcji ($n = 0$):} Ponieważ $z \neq 0$ i $r > 0$, mamy $z^0 = 1$ oraz $r^0(\cos 0 + i\sin 0) = 1\cdot(1 + 0i) = 1$, więc teza zachodzi.
+        \item \emph{Krok indukcyjny:} Załóżmy, że wzór jest prawdziwy dla pewnego $k \in \N$, tzn. $z^k = r^k\big(\cos(k\varphi) + i\sin(k\varphi)\big)$. Korzystając ze wzoru na mnożenie liczb zespolonych w postaci trygonometrycznej (tożsamości na cosinus i sinus sumy kątów), otrzymujemy dla $k + 1$:
+        \begin{align*}
+            z^{k+1} = z^k \cdot z &= r^k\big(\cos(k\varphi) + i\sin(k\varphi)\big) \cdot r(\cos\varphi + i\sin\varphi) \\
+            &= r^{k+1}\big[(\cos(k\varphi)\cos\varphi - \sin(k\varphi)\sin\varphi) + i(\sin(k\varphi)\cos\varphi + \cos(k\varphi)\sin\varphi)\big] \\
+            &= r^{k+1}\big(\cos((k+1)\varphi) + i\sin((k+1)\varphi)\big).
+        \end{align*}
+    \end{itemize}
+    Na mocy zasady indukcji matematycznej wzór de Moivre'a jest prawdziwy dla każdego $n \in \N$.
+
+    \textbf{Krok 2 ($n \in \Z_-$):} Niech $n = -m$, gdzie $m \in \N_+$. Z definicji potęgi o wykładniku ujemnym, Kroku 1 (dla $m$), jedynki trygonometrycznej oraz parzystości cosinusa i nieparzystości sinusa mamy:
+    \begin{align*}
+        z^n = z^{-m} = (z^m)^{-1} &= \frac{1}{r^m\big(\cos(m\varphi) + i\sin(m\varphi)\big)}
+        = \frac{\cos(m\varphi) - i\sin(m\varphi)}{r^m\big(\cos^2(m\varphi) + \sin^2(m\varphi)\big)} \\
+        &= r^{-m}\big(\cos(-m\varphi) + i\sin(-m\varphi)\big)
+        = r^n\big(\cos(n\varphi) + i\sin(n\varphi)\big). \qedhere
+    \end{align*}
+\end{dow}
+
+\begin{przyklad}[Zastosowania wzoru de Moivre'a]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.61\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Obliczanie wysokich potęg:} Obliczmy $(1+i)^{10}$. Ponieważ $\abs{1+i} = \sqrt{2}$ i $\Arg(1+i) = \frac{\pi}{4}$, dostajemy $1+i = \sqrt{2}\left(\cos\frac{\pi}{4}+i\sin\frac{\pi}{4}\right)$, a ze wzoru de Moivre'a:
+            \begin{align*}
+                (1+i)^{10} &= (\sqrt{2})^{10}\!\left(\cos\tfrac{10\pi}{4} + i\sin\tfrac{10\pi}{4}\right) \\
+                &= 32\!\left(\cos\tfrac{\pi}{2} + i\sin\tfrac{\pi}{2}\right) = 32i.
+            \end{align*}
+            \item \textbf{Wzory dla wielokrotności kąta:} Dla $n=3$ porównujemy wzór de Moivre'a ze wzorem dwumianowym Newtona:
+            \begin{align*}
+                \cos 3\varphi + i\sin 3\varphi &= (\cos\varphi + i\sin\varphi)^3 \\
+                &= (\cos^3\!\varphi - 3\cos\varphi\sin^2\!\varphi) \\
+                &\quad + i(3\cos^2\!\varphi\sin\varphi - \sin^3\!\varphi).
+            \end{align*}
+            Przyrównując części rzeczywiste i urojone oraz korzystając z $\sin^2\varphi + \cos^2\varphi = 1$, otrzymujemy:
+            \[
+                \cos 3\varphi = 4\cos^3\varphi - 3\cos\varphi, \qquad \sin 3\varphi = 3\sin\varphi - 4\sin^3\varphi.
+            \]
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.36\textwidth}
+        \vspace{4pt}
+        \centering
+        \begin{tikzpicture}[scale=0.73, transform shape]
+            \draw[->, >=Stealth, thick] (-2.1, 0) -- (2.3, 0) node[right] {\scriptsize $\re$};
+            \draw[->, >=Stealth, thick] (0, -2.0) -- (0, 2.25) node[above] {\scriptsize $\im$};
+            \draw[gray!60, thick] (0,0) circle (1.6);
+            \node[below right, font=\scriptsize, gray!70!black] at (1.58, -0.02) {$1$};
+            % Kąty: phi = 38 deg
+            \coordinate (Z1) at (38:1.6);
+            \coordinate (Z2) at (76:1.6);
+            \coordinate (Z3) at (114:1.6);
+            \coordinate (Zm1) at (-38:1.6);
+            % Wektory
+            \draw[->, >=Stealth, blue!70!black, very thick] (0,0) -- (Z1);
+            \draw[->, >=Stealth, green!50!black, very thick] (0,0) -- (Z2);
+            \draw[->, >=Stealth, red!75!black, very thick] (0,0) -- (Z3);
+            \draw[->, >=Stealth, orange!80!black, thick, dashed] (0,0) -- (Zm1);
+            % Łuki
+            \draw[blue!70!black, ->, >=Stealth] (0.55,0) arc (0:38:0.55);
+            \node[font=\scriptsize, blue!70!black] at (19:0.78) {$\varphi$};
+            \draw[green!50!black, ->, >=Stealth] (0.85,0) arc (0:76:0.85);
+            \node[font=\scriptsize, green!50!black] at (55:1.08) {$2\varphi$};
+            \draw[red!75!black, ->, >=Stealth] (1.15,0) arc (0:114:1.15);
+            \node[font=\scriptsize, red!75!black] at (96:1.38) {$3\varphi$};
+            \draw[orange!80!black, ->, >=Stealth] (0.55,0) arc (0:-38:0.55);
+            \node[font=\scriptsize, orange!80!black] at (-19:0.86) {$-\varphi$};
+            % Punkty i etykiety
+            \fill[black] (1.6,0) circle (1.8pt);
+            \fill[blue!70!black] (Z1) circle (2pt) node[above right, font=\scriptsize] {$z$};
+            \fill[green!50!black] (Z2) circle (2pt) node[above right, font=\scriptsize] {$z^2$};
+            \fill[red!75!black] (Z3) circle (2pt) node[above left, font=\scriptsize] {$z^3$};
+            \fill[orange!80!black] (Zm1) circle (2pt) node[below right, font=\scriptsize] {$z^{-1}$};
+            \node[font=\scriptsize, gray!70!black] at (0, -2.35) {Potęgowanie na okręgu $\abs{z}=1$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

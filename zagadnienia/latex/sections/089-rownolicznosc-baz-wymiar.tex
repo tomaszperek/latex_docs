@@ -1,0 +1,82 @@
+\zagadnienie{89}{Równoliczność baz i wymiar przestrzeni liniowej}{Twierdzenie o równoliczności baz w danej przestrzeni. Definicja wymiaru przestrzeni liniowej. Przykłady. Wymiary podstawowych przestrzeni liniowych.}
+
+\begin{lem}[Lemat Steinitza o wymianie]
+    Niech $V$ będzie przestrzenią liniową nad ciałem $\mathbb{K}$. Jeśli układ $(w_1, \dots, w_n)$ generuje $V$ ($V = \lin(w_1,\dots,w_n)$), a układ $(v_1, \dots, v_m)$ jest liniowo niezależny w $V$, to $m \mlr n$. Ponadto (po odpowiedniej zmianie numeracji wektorów $w_j$) układ $(v_1, \dots, v_m, w_{m+1}, \dots, w_n)$ również generuje $V$.
+\end{lem}
+
+\begin{tw}[O równoliczności baz]
+    Dowolne dwie bazy $\B_1, \B_2$ tej samej przestrzeni liniowej $V$ nad ciałem $\mathbb{K}$ są równoliczne ($|\B_1| = |\B_2|$). W szczególności, jeśli $V$ ma bazę skończoną o $n$ elementach, to każda baza przestrzeni $V$ składa się z dokładnie $n$ wektorów.
+\end{tw}
+
+\begin{zarys}
+    \emph{Przypadek skończony:} załóżmy, że $|\B_1| = n < \infty$. Ponieważ $\B_1$ generuje $V$, każdy skończony podzbiór bazy $\B_2$ (jako liniowo niezależny) ma na mocy lematu Steinitza co najwyżej $n$ elementów. Zatem $\B_2$ jest zbiorem skończonym o mocy $m \mlr n$. Zamieniając role $\B_1$ i $\B_2$, otrzymujemy $n \mlr m$, skąd $m = n$.
+
+    \emph{Przypadek nieskończony (bazy Hamela):} jeśli obie bazy są nieskończone, każdemu $b \in \B_1$ przyporządkujmy skończony nośnik $F(b) \subs \B_2$ złożony z elementów bazy $\B_2$ występujących z niezerowym współczynnikiem w rozkładzie $b$. Ponieważ $\B_1$ generuje $V$ i $\B_2$ jest LN, zachodzi $\B_2 = \bigcup_{b \in \B_1} F(b)$ (gdyby $c \in \B_2 \setminus \bigcup_{b\in \B_1} F(b)$, to $c \in \lin(\B_1) \subs \lin(\B_2 \setminus \{c\})$, sprzeczność z LN). Z arytmetyki liczb kardynalnych $|\B_2| \mlr \aleph_0 \cdot |\B_1| = |\B_1|$; przez symetrię $|\B_1| = |\B_2|$.
+\end{zarys}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+    \vspace{0pt}
+    \begin{defi}[Wymiar przestrzeni liniowej]
+        \textbf{Wymiarem} przestrzeni liniowej $V$ nad ciałem $\mathbb{K}$ nazywamy wspólną moc jej baz:
+        \[
+            \dim_{\mathbb{K}} V := |\B|.
+        \]
+        Jeśli istnieje baza skończona o $n$ elementach, mówimy, że $V$ jest \textbf{skończenie wymiarowa} ($\dim_{\mathbb{K}} V = n \in \N$; przy czym $\dim \{0_V\} = 0$). W przeciwnym razie $V$ jest \textbf{nieskończenie wymiarowa} ($\dim_{\mathbb{K}} V = \infty$ lub moc $|\B|$).
+    \end{defi}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape,
+        box/.style={draw=blue!65!black, fill=blue!7, rounded corners=2pt, inner sep=3pt, font=\scriptsize, align=center},
+        baza/.style={draw=red!75!black, fill=red!10, thick, rounded corners=2pt, inner sep=3pt, font=\scriptsize\bfseries, align=center}]
+        % Schemat nierówności Steinitza
+        \node[box] (LN) at (0, 1.35) {układ LN\\$(v_1,\dots,v_m)$};
+        \node[baza] (B) at (2.55, 1.35) {BAZA $\B$\\$|\B| = \dim V$};
+        \node[box] (G) at (5.1, 1.35) {generatory\\$(w_1,\dots,w_n)$};
+        \draw[->, >=Stealth, thick, blue!70!black] (LN) -- (B) node[midway, above] {\tiny uzupełnienie};
+        \draw[->, >=Stealth, thick, green!50!black] (G) -- (B) node[midway, above] {\tiny wybór};
+        \node[font=\scriptsize] at (2.55, 0.42) {$m \;\mlr\; \dim V \;\mlr\; n$ \quad (Steinitz)};
+        % Wymiana Steinitza
+        \draw[rounded corners=2pt, fill=gray!8, draw=gray!50] (-0.6,-0.55) rectangle (5.7,-0.02);
+        \node[font=\scriptsize] at (2.55,-0.28) {$(w_1,\dots,w_n) \;\leadsto\; ({\color{blue!70!black}v_1,\dots,v_m}, w_{m+1},\dots,w_n)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}[Istnienie bazy i własności wymiaru]
+    Na mocy lematu Kuratowskiego--Zorna (równoważnego aksjomatowi wyboru) \emph{każda} przestrzeń liniowa ma bazę (bazę Hamela), a każdy zbiór liniowo niezależny można uzupełnić do bazy. Jeśli $\dim V = n < \infty$, to:
+    \begin{enumerate}[label=(\arabic*)]
+        \item każdy układ $n$ wektorów LN jest bazą, oraz każdy $n$-elementowy zbiór generatorów jest bazą;
+        \item dla podprzestrzeni $W \mlr V$ zachodzi $\dim W \mlr \dim V$, przy czym $\dim W = \dim V \iff W = V$;
+        \item \textbf{wzór Grassmanna:} dla podprzestrzeni $U, W \mlr V$ zachodzi $\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$.
+    \end{enumerate}
+\end{uwaga}
+
+\begin{przyklad}[Wymiary podstawowych przestrzeni i przykład podprzestrzeni]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.61\textwidth}
+        \centering\footnotesize
+        \begin{tabular}{@{}lcc@{}}
+            \toprule
+            \textbf{Przestrzeń liniowa $V$ nad $\mathbb{K}$} & \textbf{Przykładowa baza} & \textbf{$\dim_{\mathbb{K}} V$} \\
+            \midrule
+            Przestrzeń zerowa $\{0_V\}$ & $\emptyset$ & $0$ \\
+            $\mathbb{K}^n$ (np. $\R^n$, $\C^n$ nad $\C$) & $(e_1,\dots,e_n)$ & $n$ \\
+            $\C$ nad $\R$ (oraz $\C^n$ nad $\R$) & $(1, i)$ & $2$ (odp. $2n$) \\
+            $M_{m\times n}(\mathbb{K})$ & $\{E_{ij}\}$ & $mn$ \\
+            $\mathbb{K}_n[x]$ (wielomiany st. $\mlr n$) & $(1, x, \dots, x^n)$ & $n + 1$ \\
+            $\mathbb{K}[x]$ (wszystkie wielomiany) & $\{1, x, x^2, \dots\}$ & $\alef$ ($\infty$) \\
+            $C([a,b])$ nad $\R$, $\R$ nad $\Q$ & baza Hamela (AC) & $\continuum$ ($\infty$) \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.36\textwidth}
+        \small
+        \textbf{Podprzestrzeń w $\R^3$:}\\
+        $W = \setof{(x,y,z)\in\R^3}{x+y+z=0}$.\\
+        Kładąc $x = -y-z$, dostajemy
+        \[
+            (x,y,z) = y(-1,1,0) + z(-1,0,1).
+        \]
+        Wektory $(-1,1,0), (-1,0,1)$ są LN i generują $W$, więc tworzą bazę $W$, skąd $\dim_{\R} W = 2$.
+    \end{minipage}
+\end{przyklad}

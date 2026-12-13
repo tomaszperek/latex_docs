@@ -1,0 +1,57 @@
+\zagadnienie{6}{Funkcja jako relacja, iniekcja, suriekcja, bijekcja i równoliczność zbiorów}{Funkcja jako relacja, definicja iniekcji, suriekcji, bijekcji. Bijekcja a równoliczność zbiorów --- definicja, przykłady.}
+
+\begin{defi}[Funkcja jako relacja]
+    Relację dwuargumentową $f \subs X \times Y$ nazywamy \textbf{funkcją} (odwzorowaniem) ze zbioru $X$ w zbiór $Y$ --- co zapisujemy $\fun{f}{X}{Y}$ --- jeśli każdemu elementowi $x \in X$ przyporządkowuje \textbf{dokładnie jeden} element $y \in Y$, tzn. spełnione są dwa warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{jednoznaczność:} $\forall\, x \in X\;\forall\, y_1, y_2 \in Y:\; \bigl((x, y_1) \in f \wedge (x, y_2) \in f\bigr) \implies y_1 = y_2$;
+        \item \textbf{określoność na całym $X$:} $\dom(f) = X$, tj. $\forall\, x \in X\;\exists\, y \in Y:\; (x, y) \in f$.
+    \end{enumerate}
+    Fakt $(x, y) \in f$ zapisujemy jako $y = f(x)$. Zbiór wszystkich funkcji z $X$ do $Y$ oznaczamy przez $Y^X$. Dwie funkcje $\fun{f, g}{X}{Y}$ są równe wtedy i tylko wtedy, gdy $f(x) = g(x)$ dla każdego $x \in X$.
+\end{defi}
+
+\begin{defi}[Iniekcja, suriekcja i bijekcja]
+    Niech $\fun{f}{X}{Y}$ będzie funkcją. Mówimy, że $f$ jest:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{iniekcją} (funkcją różnowartościową), jeśli różnym argumentom przyporządkowuje różne wartości:
+        \begin{equation*}
+            \forall\, x_1, x_2 \in X:\; \bigl(x_1 \neq x_2 \implies f(x_1) \neq f(x_2)\bigr) \;\iff\; \forall\, x_1, x_2 \in X:\; \bigl(f(x_1) = f(x_2) \implies x_1 = x_2\bigr);
+        \end{equation*}
+        \item \textbf{suriekcją} (funkcją „na” zbiór $Y$), jeśli każdy element przeciwdziedziny $Y$ jest wartością funkcji:
+        \begin{equation*}
+            \rng(f) = Y \quad \Longleftrightarrow \quad \forall\, y \in Y\;\exists\, x \in X:\; f(x) = y;
+        \end{equation*}
+        \item \textbf{bijekcją} (odwzorowaniem wzajemnie jednoznacznym), jeśli jest jednocześnie iniekcją i suriekcją, tzn. dla każdego $y \in Y$ istnieje \emph{dokładnie jeden} $x \in X$ taki, że $f(x) = y$.
+    \end{enumerate}
+\end{defi}
+
+\begin{defi}[Równoliczność zbiorów]
+    Mówimy, że zbiór $X$ jest \textbf{równoliczny} ze zbiorem $Y$ (ma tę samą moc), co zapisujemy $|X| = |Y|$ lub $X \sim Y$, jeśli istnieje \textbf{bijekcja} $\fun{f}{X}{Y}$.
+\end{defi}
+
+\begin{fakt}[Własności równoliczności i twierdzenie Cantora--Bernsteina]
+    Równoliczność spełnia formalne własności relacji równoważności:
+    \begin{itemize}
+        \item $|X| = |X|$ (świadczy o tym bijekcja $\id_X$),
+        \item $|X| = |Y| \implies |Y| = |X|$ (jeśli $f$ jest bijekcją, to $f^{-1}$ też jest bijekcją),
+        \item $(|X| = |Y| \wedge |Y| = |Z|) \implies |X| = |Z|$ (złożenie bijekcji jest bijekcją).
+    \end{itemize}
+    Jeśli istnieje iniekcja $\fun{f}{X}{Y}$, piszemy $|X| \mlr |Y|$. \textbf{Twierdzenie Cantora--Bernsteina} mówi, że jeśli $|X| \mlr |Y|$ oraz $|Y| \mlr |X|$, to $|X| = |Y|$. Dla zbiorów skończonych $|X| = |Y|$ oznacza równą liczbę elementów; zbiór nieskończony może być równoliczny ze swoim właściwym podzbiorem (własność Dedekinda).
+\end{fakt}
+
+\begin{przyklad}[Typy funkcji --- czwórka porównawcza]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Iniekcja, ale nie suriekcja:} $\fun{f}{\R}{\R}$, $f(x) = e^x$ (różnowartościowa jako ściśle rosnąca, ale $\rng(f) = (0, \infty) \neq \R$).
+        \item \textbf{Suriekcja, ale nie iniekcja:} $\fun{g}{\R}{\R}$, $g(x) = x^3 - x$ (ciągła i $\lim_{x \to \pm\infty} g(x) = \pm\infty$, więc „na” $\R$, lecz $g(-1) = g(0) = g(1) = 0$).
+        \item \textbf{Ani iniekcja, ani suriekcja:} $\fun{h}{\R}{\R}$, $h(x) = x^2$ (bo $h(-1) = h(1) = 1$ oraz $-1 \notin \rng(h)$).
+        \item \textbf{Bijekcja:} $\fun{\varphi}{\R}{\R}$, $\varphi(x) = 2x + 1$ (oraz $\fun{\psi}{\R}{(0, \infty)}$, $\psi(x) = e^x$ --- zauważmy, że zmiana przeciwdziedziny czyni $e^x$ bijekcją!).
+    \end{enumerate}
+\end{przyklad}
+
+\begin{przyklad}[Bijekcje i równoliczność zbiorów nieskończonych; przyjmujemy $\N = \{0, 1, 2, \dots\}$]
+    \begin{enumerate}[label=(\arabic*)]
+        \item $|\N| = |2\N|$: funkcja $\fun{f}{\N}{2\N}$, $f(n) = 2n$ jest bijekcją między $\N$ a jego właściwym podzbiorem liczb parzystych.
+        \item $|\Z| = |\N|$: bijekcja $\fun{g}{\Z}{\N}$ dana wzorem $g(k) = 2k$ dla $k \wlr 0$ oraz $g(k) = -2k - 1$ dla $k < 0$.
+        \item $|(a, b)| = |(0, 1)|$ dla dowolnych $a < b$: bijekcja liniowa $\fun{\ell}{(0, 1)}{(a, b)}$, $\ell(t) = a + (b - a)t$.
+        \item $|(0, 1)| = |\R|$: bijekcja $\fun{h}{(0, 1)}{\R}$ zadana wzorem $h(x) = \tg\!\bigl(\pi(x - \tfrac{1}{2})\bigr)$ (ściśle rosnąca i ciągła z granicami $\mp\infty$ na końcach przedziału).
+    \end{enumerate}
+\end{przyklad}

@@ -1,0 +1,62 @@
+\zagadnienie{46}{Twierdzenia o wartości średniej dla całek i ich zastosowania}{Twierdzenia o wartości średniej dla całek i ich zastosowania.}
+
+\begin{tw}[Pierwsze twierdzenie o wartości średniej dla całek --- wersja uogólniona i klasyczna]
+    Niech $f \in C([a, b])$, a $g \in \mathcal{R}([a, b])$ niech zachowuje stały znak na $[a, b]$ (np. $g(x) \wlr 0$ dla wszystkich $x \in [a, b]$). Wówczas istnieje punkt $c \in [a, b]$ taki, że
+    \begin{equation*}
+        \int_a^b f(x)\,g(x)\dd x = f(c) \int_a^b g(x)\dd x.
+    \end{equation*}
+    W szczególności, dla wagi $g(x) \equiv 1$ (\textbf{wersja klasyczna}), dla każdej $f \in C([a, b])$ istnieje $c \in [a, b]$ takie, że
+    \begin{equation*}
+        \int_a^b f(x)\dd x = f(c)\,(b - a), \qquad \text{tj.} \qquad f(c) = \frac{1}{b - a} \int_a^b f(x)\dd x \quad (\text{\textbf{wartość średnia}} \; f \text{ na } [a, b]).
+    \end{equation*}
+\end{tw}
+
+\begin{dow}
+    Z twierdzenia Weierstrassa $f \in C([a, b])$ osiąga na $[a, b]$ kresy $m := \min_{[a,b]} f$ oraz $M := \max_{[a,b]} f$. Ponieważ $g \wlr 0$, mamy $m\,g(x) \mlr f(x)g(x) \mlr M\,g(x)$ na $[a, b]$, skąd po scałkowaniu:
+    \begin{equation*}
+        m \int_a^b g(x)\dd x \mlr \int_a^b f(x)\,g(x)\dd x \mlr M \int_a^b g(x)\dd x.
+    \end{equation*}
+    Gdy $\int_a^b g = 0$, również $\int_a^b fg = 0$ i teza zachodzi dla dowolnego $c \in [a, b]$. Gdy $\int_a^b g > 0$, liczba $\mu := \frac{\int_a^b fg}{\int_a^b g}$ spełnia $m \mlr \mu \mlr M$, więc z własności Darboux funkcji ciągłej $f$ istnieje $c \in [a, b]$ takie, że $f(c) = \mu$. (Dla $g \mlr 0$ stosujemy wynik do $-g \wlr 0$.)
+\end{dow}
+
+\noindent\begin{minipage}[c]{0.52\textwidth}
+\begin{uwaga}[Drugie twierdzenie o wartości średniej --- Bonneta]
+    Jeśli $f \in \mathcal{R}([a, b])$, a $\fun{g}{[a, b]}{\R}$ jest \textbf{monotoniczna}, to istnieje $c \in [a, b]$ takie, że:
+    \begin{equation*}
+        \int_a^b f(x)\,g(x)\dd x = g(a)\int_a^c f(x)\dd x + g(b)\int_c^b f(x)\dd x.
+    \end{equation*}
+    Dla $g \wlr 0$ nierosnącej dostajemy $\int_a^b fg = g(a)\int_a^c f$. Twierdzenie Bonneta wykorzystuje się m.in. w dowodzie kryterium Dirichleta dla całek niewłaściwych oraz w analizie Fouriera.
+\end{uwaga}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape]
+        \draw[-{Stealth[length=4pt]}, gray!70!black] (-0.25, 0) -- (5.8, 0) node[right, font=\scriptsize] {$x$};
+        \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -0.25) -- (0, 2.75) node[above, font=\scriptsize] {$y$};
+        \fill[blue!15] (0.7, 0) -- plot[domain=0.7:5.1, samples=70] (\x, {1.45 + 0.65*sin(deg(1.1*(\x-0.7))) + 0.1*(\x-0.7)}) -- (5.1, 0) -- cycle;
+        \draw[red!75!black, very thick, dashed] (0.7, 0) rectangle (5.1, 1.79);
+        \fill[red!10, opacity=0.45] (0.7, 0) rectangle (5.1, 1.79);
+        \draw[blue!70!black, very thick] plot[domain=0.7:5.1, samples=70] (\x, {1.45 + 0.65*sin(deg(1.1*(\x-0.7))) + 0.1*(\x-0.7)});
+        \draw[red!75!black, dotted, thick] (3.44, 0) -- (3.44, 1.79);
+        \draw[red!75!black, dotted, thick] (0, 1.79) -- (0.7, 1.79);
+        \fill[red!75!black] (3.44, 1.79) circle (2.2pt);
+        \node[below, font=\scriptsize] at (0.7, 0) {$a$};
+        \node[below, font=\scriptsize, red!75!black] at (3.44, 0) {$c$};
+        \node[below, font=\scriptsize] at (5.1, 0) {$b$};
+        \node[left, font=\scriptsize, red!75!black] at (0, 1.79) {$f(c)$};
+        \node[blue!70!black, font=\scriptsize\bfseries] at (2.15, 2.40) {$y = f(x)$};
+        \node[red!75!black, font=\scriptsize] at (2.9, 0.72) {Pole prostokąta $= f(c)(b-a) = \int_a^b f$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Zastosowania twierdzeń o wartości średniej]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Dowód I części PTRC:} niech $f \in C([a, b])$ i $F(x) = \int_a^x f(t)\dd t$. Z klasycznego I twierdzenia istnieje $c_h$ między $x_0$ a $x_0 + h$ takie, że $\frac{F(x_0+h) - F(x_0)}{h} = \frac{1}{h}\int_{x_0}^{x_0+h} f(t)\dd t = f(c_h)$. Gdy $h \to 0$, to $c_h \to x_0$, więc z ciągłości $f$ mamy $F'(x_0) = \lim_{h\to 0} f(c_h) = f(x_0)$.
+        \item \textbf{Reszta Lagrange'a we wzorze Taylora:} dla $f \in C^{n+1}$ w reszcie całkowej $R_n(x) = \frac{1}{n!}\int_{x_0}^x f^{(n+1)}(t)(x - t)^n\dd t$ waga $g(t) = (x - t)^n$ ma stały znak między $x_0$ a $x$; stąd dla pewnego $c$ między $x_0$ a $x$:
+        \begin{equation*}
+            R_n(x) = \frac{f^{(n+1)}(c)}{n!} \int_{x_0}^x (x - t)^n \dd t = \frac{f^{(n+1)}(c)}{(n + 1)!}\,(x - x_0)^{n+1}.
+        \end{equation*}
+        \item \textbf{Oszacowania całek nieelementarnych:} dla $I = \int_0^{\pi/2} \frac{\sin x}{1 + x^2}\dd x$ (waga $g(x) = \sin x \wlr 0$) istnieje $c \in [0, \frac{\pi}{2}]$ takie, że $I = \frac{1}{1+c^2}\int_0^{\pi/2}\sin x\dd x = \frac{1}{1+c^2}$, skąd natychmiast $\frac{4}{4 + \pi^2} \mlr I \mlr 1$.
+        \item \textbf{Granice ciągów całek:} dla $I_n = \int_0^1 \frac{x^n}{1 + x^2}\dd x$ ($g(x) = x^n \wlr 0$) istnieje $c_n \in [0, 1]$ takie, że $I_n = \frac{1}{1+c_n^2}\int_0^1 x^n\dd x = \frac{1}{(1+c_n^2)(n+1)}$, stąd $0 \mlr I_n \mlr \frac{1}{n+1} \xrightarrow[n\to\infty]{} 0$.
+    \end{enumerate}
+\end{przyklad}

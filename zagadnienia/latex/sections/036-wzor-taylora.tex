@@ -1,0 +1,76 @@
+\zagadnienie{36}{Wzór Taylora i dwie postaci reszty}{Wzór Taylora. Dwie przykładowe postaci reszty.}
+
+Wzór Taylora pozwala przybliżyć lokalnie dostatecznie regularną funkcję wielomianem o tych samych pochodnych w zadanym punkcie $x_0$ oraz dokładnie kontrolować błąd (resztę) tego przybliżenia.
+
+\begin{defi}[Wielomian Taylora i wzór Taylora / Maclaurina]
+    Niech funkcja $f$ będzie $n$-krotnie różniczkowalna w punkcie $x_0 \in \R$ ($n \wlr 0$). \textbf{$n$-tym wielomianem Taylora} funkcji $f$ o środku w $x_0$ nazywamy wielomian
+    \begin{equation*}
+        T_n(x) := \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k = f(x_0) + \frac{f'(x_0)}{1!}(x - x_0) + \frac{f''(x_0)}{2!}(x - x_0)^2 + \dots + \frac{f^{(n)}(x_0)}{n!}(x - x_0)^n.
+    \end{equation*}
+    Jest to jedyny wielomian stopnia $\mlr n$ spełniający $T_n^{(k)}(x_0) = f^{(k)}(x_0)$ ($k = 0, \dots, n$). \textbf{Wzorem Taylora} rzędu $n$ nazywamy równość $f(x) = T_n(x) + R_n(x)$, gdzie $R_n(x) := f(x) - T_n(x)$ jest \textbf{$n$-tą resztą}. Dla $x_0 = 0$ mówimy o \textbf{wzorze Maclaurina}.
+\end{defi}
+
+\begin{tw}[Wzór Taylora z resztą w postaci Peano --- postać lokalna]
+    Jeżeli funkcja $f$ jest $(n-1)$-krotnie różniczkowalna w pewnym otoczeniu punktu $x_0$ oraz istnieje skończona pochodna $f^{(n)}(x_0)$ ($n \wlr 1$), to reszta $R_n$ ma postać \textbf{Peano}:
+    \begin{equation*}
+        R_n(x) = o\bigl((x - x_0)^n\bigr) \quad \text{przy } x \to x_0, \qquad \text{tzn.} \qquad \lim_{x \to x_0} \frac{R_n(x)}{(x - x_0)^n} = 0.
+    \end{equation*}
+    Innymi słowy, istnieje funkcja $\alpha$ taka, że $R_n(x) = \alpha(x)(x - x_0)^n$ oraz $\lim_{x \to x_0} \alpha(x) = 0$.
+\end{tw}
+
+\begin{tw}[Wzór Taylora z resztą w postaci Lagrange'a --- postać przedziałowa]
+    Niech $I$ będzie przedziałem domkniętym o końcach $x_0$ i $x$ ($x \neq x_0$). Jeżeli funkcja $f$ jest klasy $C^n(I)$ (ciągłe pochodne do rzędu $n$ na $I$) oraz istnieje pochodna $f^{(n+1)}$ wewnątrz przedziału $I$, to istnieje punkt $c$ leżący ściśle między $x_0$ i $x$ (tj. $c = x_0 + \theta(x - x_0)$ dla pewnego $\theta \in (0, 1)$) taki, że reszta ma postać \textbf{Lagrange'a}:
+    \begin{equation*}
+        R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - x_0)^{n+1}.
+    \end{equation*}
+\end{tw}
+
+\begin{uwaga}[Inne postaci reszty i idea dowodów]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla $n = 0$ wzór Taylora z resztą Lagrange'a sprowadza się do twierdzenia Lagrange'a o wartości średniej: $f(x) = f(x_0) + f'(c)(x - x_0)$. Resztę Lagrange'a dowodzi się z twierdzenia Rolle'a dla funkcji $\varphi(t) = f(x) - \sum_{k=0}^n \frac{f^{(k)}(t)}{k!}(x - t)^k - K(x - t)^{n+1}$ (z $K$ dobranym tak, by $\varphi(x_0) = 0$), natomiast resztę Peano --- przez $(n-1)$-krotne użycie reguły de l'Hospitala dla $\frac{R_n(x)}{(x - x_0)^n}$.
+        \item Jeśli $f \in C^{n+1}(I)$, zachodzi także \textbf{postać całkowa reszty} (z całkowania przez części):
+        $R_n(x) = \frac{1}{n!}\int_{x_0}^{x} (x - t)^n f^{(n+1)}(t)\dd t$ (z tw. o wartości średniej dla całek wynika stąd postać Lagrange'a).
+    \end{enumerate}
+\end{uwaga}
+
+\begin{przyklad}[Rozwinięcia i zastosowania obu postaci reszty]\leavevmode\par\vspace{1pt}
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Wzory Maclaurina:}
+        $e^x = \sum_{k=0}^{n} \frac{x^k}{k!} + \frac{e^c}{(n+1)!}x^{n+1}$ ($c$ między $0$ i $x$),\\
+        $\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} + o(x^6)$.
+        \item \textbf{Reszta Peano (granice):} z $\sin x = x - \frac{x^3}{6} + o(x^3)$ mamy
+        \begin{equation*}
+            \lim_{x \to 0} \frac{\sin x - x}{x^3} = \lim_{x \to 0} \frac{-\frac{1}{6}x^3 + o(x^3)}{x^3} = -\frac{1}{6}.
+        \end{equation*}
+        \item \textbf{Reszta Lagrange'a (błąd przybliżenia):} dla $f(x) = e^x$, $x_0 = 0$, $x = 1$, $n = 4$ dostajemy $e = 1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} + \frac{e^c}{120} = \frac{65}{24} + R_4(1)$ ($c \in (0, 1)$). Skoro $e^c < e < 3$, błąd spełnia $0 < R_4(1) < \frac{3}{120} = 0{,}025$.
+    \end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+    \vspace{2pt}
+    \centering
+    \begin{tikzpicture}[scale=0.68]
+        \draw[->, gray] (-3.5,0) -- (3.7,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-2.05) -- (0,2.2) node[above, black, font=\scriptsize] {$y$};
+        % Znaczniki +-pi
+        \draw[gray] (3.1416,0.08) -- (3.1416,-0.08) node[below, black, font=\tiny] {$\pi$};
+        \draw[gray] (-3.1416,0.08) -- (-3.1416,-0.08) node[below, black, font=\tiny] {$-\pi$};
+        \begin{scope}
+            \clip (-3.45,-1.95) rectangle (3.45,1.95);
+            % T1(x) = x
+            \draw[thick, orange!80!black, dotted, domain=-2.1:2.1] plot (\x, {\x});
+            % T3(x) = x - x^3/6
+            \draw[thick, green!50!black, dashed, domain=-2.9:2.9, samples=70] plot (\x, {\x - \x*\x*\x/6});
+            % T5(x) = x - x^3/6 + x^5/120
+            \draw[thick, red!75!black, dash dot, domain=-3.4:3.4, samples=80] plot (\x, {\x - \x*\x*\x/6 + \x*\x*\x*\x*\x/120});
+            % sin(x)
+            \draw[very thick, blue!70!black, domain=-3.4:3.4, samples=100] plot (\x, {sin(deg(\x))});
+        \end{scope}
+        \node[blue!70!black, font=\tiny\bfseries] at (2.2,1.12) {$\sin x$};
+        \node[orange!80!black, font=\tiny] at (1.55,1.72) {$T_1$};
+        \node[green!50!black, font=\tiny] at (2.8,-1.55) {$T_3$};
+        \node[red!75!black, font=\tiny] at (3.25,1.52) {$T_5$};
+        \node[font=\scriptsize] at (0,-2.45) {Aproksymacja $\sin x$ wielomianami $T_1, T_3, T_5$};
+    \end{tikzpicture}
+\end{minipage}
+\end{przyklad}

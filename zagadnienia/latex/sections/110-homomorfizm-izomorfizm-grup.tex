@@ -1,0 +1,76 @@
+\zagadnienie{110}{Homomorfizm, izomorfizm, jądro i obraz}{Definicje homomorfizmu i izomorfizmu grup. Jądro i obraz jako podgrupy. Przykłady.}
+
+\begin{defi}[Homomorfizm, izomorfizm, jądro i obraz]
+    Niech $(G, \cdot)$ i $(H, \ast)$ będą grupami. Odwzorowanie $\fun{\varphi}{G}{H}$ nazywamy \textbf{homomorfizmem grup}, jeśli zachowuje działanie grupowe:
+    \[
+        \forall a, b \in G:\quad \varphi(a \cdot b) = \varphi(a) \ast \varphi(b).
+    \]
+    Homomorfizm będący bijekcją nazywamy \textbf{izomorfizmem grup}; jeśli istnieje izomorfizm $\fun{\varphi}{G}{H}$, mówimy, że grupy $G$ i $H$ są \textbf{izomorficzne} (ozn. $G \cong H$). Homomorfizm iniektywny to \emph{monomorfizm}, suriektywny --- \emph{epimorfizm}, z $G$ w $G$ --- \emph{endomorfizm}, a bijektywny endomorfizm --- \emph{automorfizm}.
+
+    \textbf{Jądrem} oraz \textbf{obrazem} homomorfizmu $\fun{\varphi}{G}{H}$ nazywamy podzbiory:
+    \[
+        \ker\varphi := \setof{g \in G}{\varphi(g) = e_H} \subs G, \qquad \operatorname{Im}\varphi := \varphi(G) = \setof{\varphi(g)}{g \in G} \subs H.
+    \]
+\end{defi}
+
+\begin{tw}[Własności homomorfizmu; jądro i obraz jako podgrupy]
+    Niech $\fun{\varphi}{G}{H}$ będzie homomorfizmem grup. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\varphi(e_G) = e_H$ oraz $\varphi(a^{-1}) = \varphi(a)^{-1}$ dla każdego $a \in G$ (ogólniej $\varphi(a^k) = \varphi(a)^k$ dla $k \in \Z$);
+        \item $\ker\varphi \mlr G$ (ponadto $\ker\varphi$ jest podgrupą normalną w $G$) oraz $\operatorname{Im}\varphi \mlr H$;
+        \item $\varphi$ jest iniekcją (monomorfizmem) wtedy i tylko wtedy, gdy $\ker\varphi = \{e_G\}$;
+        \item jeśli $\varphi$ jest izomorfizmem, to odwzorowanie odwrotne $\fun{\varphi^{-1}}{H}{G}$ również jest izomorfizmem.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}[Dowód (1)--(3)]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Mamy $\varphi(e_G) \ast e_H = \varphi(e_G) = \varphi(e_G \cdot e_G) = \varphi(e_G) \ast \varphi(e_G)$; skracając, dostajemy $\varphi(e_G) = e_H$. Ponadto $\varphi(a) \ast \varphi(a^{-1}) = \varphi(a \cdot a^{-1}) = \varphi(e_G) = e_H$ i analogicznie $\varphi(a^{-1})\ast\varphi(a) = e_H$, więc z jednoznaczności odwrotności $\varphi(a^{-1}) = \varphi(a)^{-1}$.
+        \item Z (1) mamy $e_G \in \ker\varphi$ i $e_H \in \operatorname{Im}\varphi$ (zbiory są niepuste). Dla $a, b \in \ker\varphi$ zachodzi
+        \[
+            \varphi(ab^{-1}) = \varphi(a) \ast \varphi(b)^{-1} = e_H \ast e_H^{-1} = e_H \implies ab^{-1} \in \ker\varphi,
+        \]
+        skąd $\ker\varphi \mlr G$ (a dla $g \in G$, $a \in \ker\varphi$: $\varphi(gag^{-1}) = \varphi(g)\ast e_H\ast\varphi(g)^{-1} = e_H$, więc $g(\ker\varphi)g^{-1} \subs \ker\varphi$; stosując to również do $g^{-1}$, dostajemy $g(\ker\varphi)g^{-1} = \ker\varphi$). Dla $y_1 = \varphi(a), y_2 = \varphi(b) \in \operatorname{Im}\varphi$ mamy $y_1 \ast y_2^{-1} = \varphi(a) \ast \varphi(b^{-1}) = \varphi(ab^{-1}) \in \operatorname{Im}\varphi$, czyli $\operatorname{Im}\varphi \mlr H$.
+        \item ($\Rightarrow$) Jeśli $\varphi$ jest iniekcją i $g \in \ker\varphi$, to $\varphi(g) = e_H = \varphi(e_G)$, skąd $g = e_G$. ($\Leftarrow$) Jeśli $\ker\varphi = \{e_G\}$ oraz $\varphi(a) = \varphi(b)$, to $\varphi(ab^{-1}) = \varphi(a)\ast\varphi(b)^{-1} = e_H$, więc $ab^{-1} \in \ker\varphi = \{e_G\}$, skąd $a = b$.
+    \end{enumerate}
+\end{dow}
+
+\begin{przyklad}[Homomorfizmy i izomorfizmy grup]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.55\textwidth}
+        \begin{itemize}
+            \item \textbf{Wyznacznik} $\fun{\det}{GL_n(\R)}{(\R^*, \cdot)}$: epimorfizm ($\det(AB) = \det A \det B$), $\ker(\det) = SL_n(\R)$, $\operatorname{Im}(\det) = \R^*$.
+            \item \textbf{Eksponenta} $\fun{\exp}{(\R, +)}{(\R_+, \cdot)}$, $\exp(x) = e^x$: \textbf{izomorfizm} ($\exp(x+y) = e^x e^y$, odwrotny to $\ln$), zatem $(\R, +) \cong (\R_+, \cdot)$.
+            \item \textbf{Znak permutacji} $\fun{\sgn}{S_n}{(\{\pm 1\}, \cdot)}$ ($n \wlr 2$): epimorfizm, $\ker(\sgn) = A_n$, $\operatorname{Im}(\sgn) = \{\pm 1\}$.
+            \item \textbf{Rzutowanie kanoniczne} $\fun{\pi}{(\Z, +)}{(\Z_n, +_n)}$, $\pi(k) = k \bmod n$: epimorfizm, $\ker\pi = n\Z$.
+        \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.43\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.86, transform shape]
+            % Grupa G
+            \draw[fill=gray!6, draw=gray!70, thick] (-1.85, 0) ellipse (1.15 and 1.45);
+            \node[font=\scriptsize\bfseries] at (-1.85, 1.65) {$(G, \cdot)$};
+            % Jądro w G
+            \draw[fill=red!12, draw=red!75!black, thick] (-1.85, 0.55) ellipse (0.72 and 0.48);
+            \node[font=\scriptsize\bfseries, red!75!black] at (-1.85, 0.72) {$\ker\varphi$};
+            \fill[red!75!black] (-1.85, 0.35) circle (1.7pt) node[right, font=\tiny] {$e_G$};
+            % Warstwa g ker \varphi w G
+            \draw[fill=blue!12, draw=blue!70!black, thick] (-1.85, -0.62) ellipse (0.72 and 0.42);
+            \node[font=\scriptsize, blue!70!black] at (-1.85, -0.62) {$g\ker\varphi$};
+            % Grupa H
+            \draw[fill=gray!6, draw=gray!70, thick] (1.85, 0) ellipse (1.15 and 1.45);
+            \node[font=\scriptsize\bfseries] at (1.85, 1.65) {$(H, \ast)$};
+            % Obraz Im \varphi w H
+            \draw[fill=green!10, draw=green!50!black, thick] (1.85, -0.05) ellipse (0.78 and 1.02);
+            \node[font=\scriptsize\bfseries, green!45!black] at (1.85, -0.82) {$\operatorname{Im}\varphi$};
+            % Punkty w H
+            \fill[red!75!black] (1.85, 0.55) circle (2.2pt) node[right, font=\scriptsize] {$e_H$};
+            \fill[blue!70!black] (1.85, -0.35) circle (2.2pt) node[above, font=\scriptsize] {$\varphi(g)$};
+            % Strzałki \varphi
+            \draw[->, >=Stealth, red!75!black, thick] (-1.12, 0.62) to[bend left=14] (1.77, 0.57);
+            \draw[->, >=Stealth, blue!70!black, thick] (-1.12, -0.58) to[bend right=14] (1.77, -0.37);
+            \node[font=\scriptsize\bfseries] at (0, 1.02) {$\varphi$};
+            \node[font=\tiny, gray!75!black] at (0, -1.55) {Tw. o izomorfizmie: $G/\ker\varphi \cong \operatorname{Im}\varphi$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

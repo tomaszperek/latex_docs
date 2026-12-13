@@ -1,0 +1,60 @@
+\zagadnienie{131}{Przestrzeń metryczna ośrodkowa}{Definicja przestrzeni metrycznej ośrodkowej. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Zbiór gęsty i przestrzeń metryczna ośrodkowa]
+    Niech $(X, d)$ będzie przestrzenią metryczną.
+    \begin{enumerate}[label=(\arabic*)]
+        \item Podzbiór $D \subs X$ nazywamy \textbf{gęstym} w $(X, d)$, jeżeli $\cl D = X$, czyli równoważnie: każda niepusta kula otwarta przecina zbiór $D$ ($\forall\,x \in X\;\forall\,r > 0:\; B(x, r) \cap D \neq \emptyset$).
+        \item Przestrzeń metryczną $(X, d)$ nazywamy \textbf{ośrodkową}, jeżeli zawiera \textbf{przeliczalny} (tj. skończony lub równoliczny z $\N$) podzbiór gęsty $D \subs X$.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Własności przestrzeni metrycznych ośrodkowych]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Charakteryzacja przez bazę:} przestrzeń metryczna $(X, d)$ jest ośrodkowa wtedy i tylko wtedy, gdy posiada \textbf{przeliczalną bazę} (spełnia II aksjomat przeliczalności).
+        \item \textbf{Dziedziczność:} każda podprzestrzeń $(Y, d|_{Y\times Y})$ przestrzeni metrycznej ośrodkowej $(X, d)$ jest ośrodkowa. \emph{(Uwaga: w ogólnych przestrzeniach topologicznych ośrodkowość nie jest dziedziczna!)}
+        \item \textbf{Ciągłe obrazy:} jeśli $\fun{f}{X}{Y}$ jest ciągłą surjekcją i $X$ jest ośrodkowa, to $Y$ jest ośrodkowa (bo dla gęstego $D \subs X$ zbiór $f(D)$ jest przeliczalny i spełnia $Y = f(\cl D) \subs \cl f(D)$). W szczególności ośrodkowość jest niezmiennikiem topologicznym.
+        \item \textbf{Zwartość a ośrodkowość:} każda przestrzeń metryczna zwarta jest ośrodkowa (dla każdego $n \in \N$ istnieje skończona $\tfrac{1}{n}$-sieć $F_n$, a wówczas $D = \bigcup_{n=1}^{\infty} F_n$ jest przeliczalny i gęsty).
+    \end{enumerate}
+\end{tw}
+
+\begin{zarys}[Dowód (1) i (2)]
+    \emph{(1, $\Rightarrow$):} jeśli $D \subs X$ jest przeliczalny i gęsty, to rodzina $\B = \setof{B(a, 1/n)}{a \in D,\, n \in \N}$ jest przeliczalna i jest bazą: dla otwartego $U$ i $x \in U$ dobieramy $n \in \N$ z $B(x, 2/n) \subs U$ oraz $a \in D \cap B(x, 1/n)$, skąd $x \in B(a, 1/n) \subs B(x, 2/n) \subs U$.
+    \emph{(1, $\Leftarrow$):} mając przeliczalną bazę $\B$, wybieramy po jednym punkcie z każdego niepustego zbioru $W \in \B$; powstały zbiór jest przeliczalny i przecina każdy niepusty zbiór otwarty, więc jest gęsty.
+    \emph{(2):} jeśli $\B$ jest przeliczalną bazą $X$, to $\B_Y = \setof{W \cap Y}{W \in \B}$ jest przeliczalną bazą podprzestrzeni $Y$, więc z (1) przestrzeń $Y$ jest ośrodkowa.
+\end{zarys}
+
+\begin{przyklad}[Przykłady przestrzeni metrycznych ośrodkowych]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Przestrzenie euklidesowe $\Rn$ i $\C^n$:} zbiór $\Q^n$ jest przeliczalny i gęsty w $(\Rn, d_e)$ (odpowiednio $(\Q + i\Q)^n$ w $\C^n$). Na mocy dziedziczności każda podprzestrzeń $\Rn$ (np. $\R \setminus \Q$, sfera $S^{n-1}$, zbiór Cantora) jest ośrodkowa.
+        \item \textbf{Przestrzeń rzeczywistych funkcji ciągłych $(C([a, b]), d_\infty)$} z metryką supremum $d_\infty(f, g) = \sup_{x \in [a,b]} |f(x) - g(x)|$: na mocy twierdzenia Weierstrassa każdą funkcję ciągłą na $[a, b]$ można przybliżać jednostajnie wielomianami, a każdy wielomian --- wielomianem o współczynnikach wymiernych. Zatem przeliczalny zbiór $\Q[x]$ jest gęsty w $C([a, b])$.
+        \item \textbf{Rzeczywiste przestrzenie ciągowe $(\ell^p, d_p)$ dla $1 \mlr p < \infty$,} gdzie $\ell^p = \setof{(x_k)}{\sum_{k=1}^\infty |x_k|^p < \infty}$ i $d_p(x, y) = \bigl(\sum_{k=1}^\infty |x_k - y_k|^p\bigr)^{1/p}$: zbiór $D = \bigcup_{N=1}^\infty \setof{(q_1, \dots, q_N, 0, 0, \dots)}{q_j \in \Q}$ jest przeliczalny i gęsty (ogon szeregu $\sum_{k>N} |x_k|^p \to 0$ przy $N \to \infty$, a pierwsze $N$ współrzędnych aproksymujemy liczbami wymiernymi; nad $\C$ bierzemy $\Q + i\Q$).
+    \end{enumerate}
+\end{przyklad}
+
+\begin{przyklad}[Kontrprzykłady --- przestrzenie nieośrodkowe]
+    \leavevmode\par\vspace{2pt}\noindent
+    \begin{minipage}[c]{0.57\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Nieprzeliczalna przestrzeń dyskretna $(X, d_{\mathrm{dysk}})$} (np. $(\R, d_{\mathrm{dysk}})$): każdy podzbiór $A \subs X$ jest domknięty ($\cl A = A$), więc jedynym podzbiorem gęstym jest całe $X$, które jest nieprzeliczalne.
+            \item \textbf{Przestrzeń ciągów ograniczonych $(\ell^\infty, d_\infty)$} z metryką $d_\infty(x, y) = \sup_{k \in \N} |x_k - y_k|$: rozważmy zbiór ciągów zero-jedynkowych $S = \{0, 1\}^\N \subs \ell^\infty$, który ma moc $\continuum$. Dla dowolnych różnych $s, s' \in S$ istnieje indeks $k$ z $|s_k - s'_k| = 1$, więc $d_\infty(s, s') = 1$. Kule otwarte $B(s, \tfrac{1}{2})$ ($s \in S$) są zatem \textbf{parami rozłączne}. Każdy zbiór gęsty $D \subs \ell^\infty$ musi mieć element w każdej z tych $\continuum$ rozłącznych kul, stąd $|D| \wlr \continuum > \alef$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.41\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.78]
+            \draw[thick, gray!65, rounded corners=8pt, fill=gray!4] (-2.35,-1.5) rectangle (2.35,1.65);
+            \node[font=\scriptsize\bfseries] at (-1.55,1.38) {$(\ell^\infty, d_\infty)$};
+            % Kule rozlaczne B(s, 1/2)
+            \foreach \cx/\cy/\lbl in {-1.25/0.35/s_1, 0.05/0.65/s_2, 1.35/0.25/s_3, -0.7/-0.75/s_4, 0.85/-0.72/s_5} {
+                \draw[thick, dashed, blue!70!black, fill=blue!10] (\cx,\cy) circle (0.52cm);
+                \fill[blue!70!black] (\cx,\cy) circle (1.5pt) node[below, font=\tiny] {$\lbl$};
+                \fill[red!75!black] ({\cx+0.22},{\cy+0.18}) circle (1.5pt);
+            }
+            % Promien na kuli s_3 (w lewo-gore, z dala od czerwonego punktu w (+0.22, +0.18)) i odleglosc miedzy s_1 i s_2
+            \draw[blue!70!black, -{Stealth[scale=0.55]}] (1.35,0.25) -- (0.98,0.62) node[midway, below left, font=\tiny, inner sep=1pt] {$\frac{1}{2}$};
+            \draw[green!50!black, <->] (-1.22,0.36) -- (0.02,0.64) node[midway, above, font=\tiny, inner sep=1.5pt] {$1$};
+            % Legenda
+            \node[font=\tiny, align=center] at (0,-1.88) {$\continuum$ rozłącznych kul $B(s, \tfrac{1}{2})$ ($s \in \{0,1\}^\N$);\\czerwone punkty z $D \implies |D| \wlr \continuum$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

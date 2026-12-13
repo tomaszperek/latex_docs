@@ -1,0 +1,70 @@
+\zagadnienie{99}{Norma z iloczynu skalarnego: Schwarz, trójkąt, równoległobok}{Norma indukowana przez iloczyn skalarny i jej własności: nierówność trójkąta, nierówność Schwarza, tożsamość równoległoboku (z dowodami).}
+
+\begin{defi}[Norma indukowana przez iloczyn skalarny]
+    Niech $(V, \inner{\cdot}{\cdot})$ będzie liniową przestrzenią euklidesową nad $\R$. \textbf{Normą} (długością) wektora $v \in V$ indukowaną przez iloczyn skalarny nazywamy liczbę nieujemną $\norm{v} := \sqrt{\inner{v}{v}}$. Bezpośrednio z aksjomatów iloczynu skalarnego wynikają dwa pierwsze aksjomaty normy: (1) $\norm{v} \wlr 0$ oraz $\norm{v} = 0 \iff v = 0$; (2) dla każdego $\alpha \in \R$ mamy $\norm{\alpha v} = \sqrt{\inner{\alpha v}{\alpha v}} = \sqrt{\alpha^2 \inner{v}{v}} = \abs{\alpha}\norm{v}$. Trzeci aksjomat (nierówność trójkąta) wyprowadza się z nierówności Cauchy'ego--Schwarza.
+\end{defi}
+
+\begin{tw}[Nierówność Cauchy'ego--Schwarza]
+    W przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ dla dowolnych $v, w \in V$ zachodzi nierówność
+    \[
+        \abs{\inner{v}{w}} \mlr \norm{v}\norm{w} \qquad \bigl(\text{równoważnie } \inner{v}{w}^2 \mlr \inner{v}{v}\inner{w}{w}\bigr),
+    \]
+    przy czym równość zachodzi wtedy i tylko wtedy, gdy wektory $v$ i $w$ są liniowo zależne.
+\end{tw}
+\begin{dow}
+    Jeśli $v = 0$, obie strony są równe $0$ (zachodzi równość), a układ $(0, w)$ jest liniowo zależny. Załóżmy teraz, że $v \neq 0$, i rozważmy trójmian kwadratowy zmiennej $t \in \R$: $f(t) := \norm{tv + w}^2 = t^2\inner{v}{v} + 2t\inner{v}{w} + \inner{w}{w} \wlr 0$. Ponieważ $\inner{v}{v} > 0$, jego wyróżnik jest niedodatni:
+    \[
+        \Delta = 4\inner{v}{w}^2 - 4\inner{v}{v}\inner{w}{w} \mlr 0 \iff \inner{v}{w}^2 \mlr \norm{v}^2\norm{w}^2 \iff \abs{\inner{v}{w}} \mlr \norm{v}\norm{w}.
+    \]
+    Gdy zachodzi równość (dla $v \neq 0$), to $\Delta = 0$, więc istnieje $t_0 \in \R$ takie, że $\norm{t_0 v + w}^2 = f(t_0) = 0$, skąd $t_0 v + w = 0$ (zależność liniowa). Odwrotnie, gdy $w = \alpha v$, mamy $\abs{\inner{v}{\alpha v}} = \abs{\alpha}\norm{v}^2 = \norm{v}\norm{\alpha v}$.
+\end{dow}
+
+\begin{tw}[Nierówność trójkąta]
+    Dla dowolnych wektorów $v, w \in V$ zachodzi nierówność $\norm{v + w} \mlr \norm{v} + \norm{w}$, przy czym równość ma miejsce wtedy i tylko wtedy, gdy $v = 0$ lub $w = \alpha v$ dla pewnego $\alpha \wlr 0$.
+\end{tw}
+\begin{dow}
+    Rozwijając kwadrat normy sumy i stosując nierówność Cauchy'ego--Schwarza ($\inner{v}{w} \mlr \abs{\inner{v}{w}} \mlr \norm{v}\norm{w}$), dostajemy
+    \[
+        \norm{v + w}^2 = \inner{v + w}{v + w} = \norm{v}^2 + 2\inner{v}{w} + \norm{w}^2 \mlr \norm{v}^2 + 2\norm{v}\norm{w} + \norm{w}^2 = (\norm{v} + \norm{w})^2.
+    \]
+    Ponieważ obie strony są nieujemne, wyciągnięcie pierwiastka daje $\norm{v + w} \mlr \norm{v} + \norm{w}$. Równość zachodzi dokładnie wtedy, gdy $\inner{v}{w} = \norm{v}\norm{w}$, czyli (dla $v \neq 0$) $w = \alpha v$ z $\alpha \wlr 0$.
+\end{dow}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+    \vspace{0pt}
+    \begin{tw}[Tożsamość równoległoboku]
+        Dla dowolnych wektorów $v, w \in V$ zachodzi tożsamość
+        \[
+            \norm{v + w}^2 + \norm{v - w}^2 = 2\bigl(\norm{v}^2 + \norm{w}^2\bigr).
+        \]
+    \end{tw}
+    \begin{dow}
+        Korzystając z dwuliniowości i symetrii iloczynu skalarnego, rozwijamy oba kwadraty norm:
+        \begin{align*}
+            \norm{v + w}^2 &= \inner{v + w}{v + w} = \norm{v}^2 + 2\inner{v}{w} + \norm{w}^2, \\
+            \norm{v - w}^2 &= \inner{v - w}{v - w} = \norm{v}^2 - 2\inner{v}{w} + \norm{w}^2.
+        \end{align*}
+        Dodając obie równości stronami, wyrazy $\pm 2\inner{v}{w}$ redukują się i otrzymujemy $\norm{v + w}^2 + \norm{v - w}^2 = 2\norm{v}^2 + 2\norm{w}^2$.
+    \end{dow}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{6pt}
+    \centering
+    \begin{tikzpicture}[scale=0.76, transform shape]
+        \coordinate (O) at (0,0);
+        \coordinate (V) at (3.2,0);
+        \coordinate (W) at (1.1,1.9);
+        \coordinate (VW) at (4.3,1.9);
+        \fill[blue!7] (O) -- (V) -- (VW) -- (W) -- cycle;
+        \draw[blue!65!black, thick] (V) -- (VW) -- (W);
+        \draw[->, >=Stealth, very thick, blue!70!black] (O) -- (V) node[midway, below, font=\small] {$v$};
+        \draw[->, >=Stealth, very thick, blue!70!black] (O) -- (W) node[midway, left, font=\small] {$w$};
+        \draw[->, >=Stealth, very thick, red!75!black] (O) -- (VW) node[pos=0.68, above left, font=\scriptsize] {$v + w$};
+        \draw[->, >=Stealth, very thick, green!50!black] (W) -- (V) node[pos=0.35, above right, font=\scriptsize] {$v - w$};
+        \node[gray!75!black, font=\scriptsize, align=center] at (2.15,-0.78) {Suma kwadratów przekątnych\\[-1pt]$=$ suma kwadratów boków};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}[Charakteryzacja Jordana--von Neumanna i przypadek zespolony]
+    W przestrzeni unitarnej nad $\C$ dowody są analogiczne (w rozwinięciu występuje $2\re\inner{v}{w}$, a w nierówności Schwarza kładziemy $t = -\inner{w}{v}/\norm{v}^2$). Na mocy \textbf{twierdzenia Jordana--von Neumanna} dowolna norma $\norm{\cdot}$ na przestrzeni liniowej $V$ nad $\R$ pochodzi od pewnego iloczynu skalarnego wtedy i tylko wtedy, gdy spełnia tożsamość równoległoboku; iloczyn odzyskuje się wówczas przez \textbf{tożsamość polaryzacyjną} $\inner{v}{w} = \frac{1}{4}\bigl(\norm{v+w}^2 - \norm{v-w}^2\bigr)$. Na przykład norma $\norm{(x,y)}_\infty = \max(\abs{x},\abs{y})$ w $\R^2$ \textbf{nie pochodzi} od żadnego iloczynu skalarnego, bo dla $v = (1,0), w = (0,1)$ mamy $\norm{v+w}_\infty^2 + \norm{v-w}_\infty^2 = 1 + 1 = 2 \neq 4 = 2(\norm{v}_\infty^2 + \norm{w}_\infty^2)$.
+\end{uwaga}

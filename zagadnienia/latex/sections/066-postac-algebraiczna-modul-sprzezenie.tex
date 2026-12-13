@@ -1,0 +1,80 @@
+\zagadnienie{66}{Postać algebraiczna, moduł i sprzężenie liczby zespolonej}{Postać algebraiczna liczby zespolonej, część rzeczywista i urojona. Definicje modułu liczby zespolonej oraz liczby sprzężonej. Własności modułu i sprzężenia oraz ich dowody. Interpretacja geometryczna. Przykłady.}
+
+\begin{defi}[Postać algebraiczna, moduł i sprzężenie]
+    Każda liczba $z \in \C$ ma jednoznaczną \textbf{postać algebraiczną} $z = x + iy$, gdzie $x, y \in \R$. Liczbę $x =: \re z \in \R$ nazywamy \textbf{częścią rzeczywistą}, a liczbę $y =: \im z \in \R$ --- \textbf{częścią urojoną} liczby $z$.
+    \begin{itemize}
+        \item \textbf{Modułem} liczby $z = x + iy$ nazywamy liczbę rzeczywistą nieujemną $\abs{z} := \sqrt{x^2 + y^2} \wlr 0$.
+        \item \textbf{Liczbą sprzężoną} do $z = x + iy$ nazywamy liczbę zespoloną $\bar{z} := x - iy$.
+    \end{itemize}
+\end{defi}
+
+\begin{tw}[Własności sprzężenia i modułu]
+    Dla dowolnych liczb zespolonych $z, w \in \C$ zachodzą:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Sprzężenie:} $\overline{\bar{z}} = z$; \; $\overline{z \pm w} = \bar{z} \pm \bar{w}$; \; $\overline{zw} = \bar{z}\bar{w}$ oraz $\overline{z/w} = \bar{z}/\bar{w}$ ($w \neq 0$); \; $z + \bar{z} = 2\re z$, \; $z - \bar{z} = 2i\im z$, \; $z\bar{z} = \abs{z}^2$; \; $z \in \R \iff z = \bar{z}$.
+        \item \textbf{Moduł:} $\abs{z} \wlr 0$, \; $\abs{z} = 0 \iff z = 0$, \; $\abs{\bar{z}} = \abs{-z} = \abs{z}$; \; $\abs{\re z} \mlr \abs{z}$, \; $\abs{\im z} \mlr \abs{z}$; \; $\abs{zw} = \abs{z}\abs{w}$ oraz $\abs{z/w} = \abs{z}/\abs{w}$ ($w \neq 0$);
+        \item \textbf{Nierówności trójkąta:} $\abs{z + w} \mlr \abs{z} + \abs{w}$ \; oraz \; $\abs{\abs{z} - \abs{w}} \mlr \abs{z - w}$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Niech $z = x + iy$, $w = u + iv$ ($x, y, u, v \in \R$).
+    \begin{itemize}
+        \item \emph{Sprzężenie:} Równości $\overline{\bar{z}} = z$, $\overline{z \pm w} = \bar{z} \pm \bar{w}$, $z + \bar{z} = 2x$, $z - \bar{z} = 2iy$, $z = \bar{z} \iff y = 0$ oraz $z\bar{z} = (x+iy)(x-iy) = x^2 + y^2 = \abs{z}^2$ wynikają bezpośrednio z definicji. Dla iloczynu:
+        \[
+            \overline{zw} = \overline{(xu - yv) + i(xv + yu)} = (xu - yv) - i(xv + yu) = (x - iy)(u - iv) = \bar{z}\bar{w}.
+        \]
+        Dla $w \neq 0$ mamy $\bar{z} = \overline{(z/w)\cdot w} = \overline{z/w}\cdot\bar{w}$, a ponieważ $\bar{w} \neq 0$, dzieląc przez $\bar{w}$ dostajemy $\overline{z/w} = \bar{z}/\bar{w}$.
+        \item \emph{Moduł:} Własności $\abs{z} = 0 \iff x^2 + y^2 = 0 \iff x = y = 0$, $\abs{\bar{z}} = \abs{-z} = \abs{z}$ oraz $\abs{x} = \sqrt{x^2} \mlr \sqrt{x^2+y^2} = \abs{z}$ (analogicznie $\abs{y} \mlr \abs{z}$) są oczywiste. Dla iloczynu:
+        \[
+            \abs{zw}^2 = (zw)\overline{(zw)} = (z\bar{z})(w\bar{w}) = \abs{z}^2\abs{w}^2 \implies \abs{zw} = \abs{z}\abs{w} \quad (\text{bo } \abs{\cdot} \wlr 0).
+        \]
+        Dla $w \neq 0$ stąd $\abs{z} = \abs{(z/w)\cdot w} = \abs{z/w}\abs{w}$, więc $\abs{z/w} = \abs{z}/\abs{w}$.
+        \item \emph{Nierówności trójkąta:} Korzystając z tożsamości $\zeta + \bar{\zeta} = 2\re \zeta$ i oszacowania $\re \zeta \mlr \abs{\zeta}$ dla $\zeta = z\bar{w}$:
+        \begin{align*}
+            \abs{z + w}^2 &= (z + w)(\bar{z} + \bar{w}) = z\bar{z} + z\bar{w} + \overline{z\bar{w}} + w\bar{w} = \abs{z}^2 + 2\re(z\bar{w}) + \abs{w}^2 \\
+            &\mlr \abs{z}^2 + 2\abs{z\bar{w}} + \abs{w}^2 = \abs{z}^2 + 2\abs{z}\abs{w} + \abs{w}^2 = (\abs{z} + \abs{w})^2.
+        \end{align*}
+        Pierwiastkując nieujemne strony, otrzymujemy $\abs{z+w} \mlr \abs{z}+\abs{w}$. Ponadto $\abs{z} = \abs{(z-w)+w} \mlr \abs{z-w}+\abs{w}$, czyli $\abs{z}-\abs{w} \mlr \abs{z-w}$; zamieniając role $z$ i $w$, dostajemy $\abs{w}-\abs{z} \mlr \abs{z-w}$, skąd $\abs{\abs{z}-\abs{w}} \mlr \abs{z-w}$.
+    \end{itemize}
+\end{dow}
+
+\begin{przyklad}[Interpretacja geometryczna i rachunki]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.57\textwidth}
+        Na płaszczyźnie Gaussa $\abs{z}$ to odległość punktu $z$ od początku układu (długość wektora), $\abs{z-w}$ to odległość euklidesowa między $z$ a $w$, a $\bar{z}$ jest odbiciem symetrycznym punktu $z$ względem osi rzeczywistej.
+        \begin{enumerate}[label=(\arabic*)]
+            \item Dla $z = 3 - 4i$: $\re z = 3$, $\im z = -4$, $\bar{z} = 3 + 4i$, $\abs{z} = \sqrt{3^2+(-4)^2} = 5$.
+            \item Dzielenie przez sprzężenie ($w^{-1} = \bar{w}/\abs{w}^2$):
+            \[
+                \frac{1 + 2i}{3 - 4i} = \frac{(1 + 2i)(3 + 4i)}{3^2 + 4^2} = \frac{-5 + 10i}{25} = -\frac{1}{5} + \frac{2}{5}i.
+            \]
+            \item Zbiór $\setof{z \in \C}{\abs{z - (1+i)} \mlr 2}$ jest kołem domkniętym o środku $1+i$ i promieniu $2$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.40\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape]
+            \draw[->, >=Stealth, thick] (-0.7, 0) -- (3.7, 0) node[right] {\scriptsize $\re z$};
+            \draw[->, >=Stealth, thick] (0, -2.1) -- (0, 2.2) node[above] {\scriptsize $\im z$};
+            % Rzuty
+            \draw[gray!70, dashed] (2.6, 1.6) -- (2.6, -1.6);
+            \draw[gray!70, dashed] (0, 1.6) -- (2.6, 1.6);
+            \draw[gray!70, dashed] (0, -1.6) -- (2.6, -1.6);
+            % Wektory z i z sprzężone
+            \draw[->, >=Stealth, blue!70!black, very thick] (0,0) -- (2.6, 1.6);
+            \draw[->, >=Stealth, red!75!black, very thick] (0,0) -- (2.6, -1.6);
+            % Strzałka symetrii
+            \draw[<->, >=Stealth, orange!80!black, thick, bend left=22] (2.75, 1.35) to (2.75, -1.35);
+            \node[right, font=\scriptsize, orange!80!black] at (3.0, 0.35) {symetria};
+            % Punkty i opisy
+            \fill[blue!70!black] (2.6, 1.6) circle (2pt) node[above right, font=\scriptsize] {$z = x + iy$};
+            \fill[red!75!black] (2.6, -1.6) circle (2pt) node[below right, font=\scriptsize] {$\bar{z} = x - iy$};
+            \node[above left, font=\scriptsize, blue!70!black] at (1.35, 0.85) {$\abs{z}$};
+            \node[below left, font=\scriptsize, red!75!black] at (1.35, -0.85) {$\abs{\bar{z}} = \abs{z}$};
+            \node[left, font=\scriptsize] at (0, 1.6) {$y$};
+            \node[left, font=\scriptsize] at (0, -1.6) {$-y$};
+            \node[below right, font=\scriptsize] at (2.55, 0) {$x$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

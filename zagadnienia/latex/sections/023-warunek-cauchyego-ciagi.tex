@@ -1,0 +1,80 @@
+\zagadnienie{23}{Warunek Cauchy'ego dla ciągów liczbowych}{Warunek Cauchy'ego. Udowodnić, że ciąg zbieżny spełnia warunek Cauchy'ego.}
+
+\begin{defi}[Warunek Cauchy'ego / ciąg Cauchy'ego]
+    Mówimy, że ciąg liczb rzeczywistych $(a_n)_{n=1}^\infty$ spełnia \textbf{warunek Cauchy'ego} (jest \textbf{ciągiem Cauchy'ego}, zw. też \emph{ciągiem podstawowym}), jeśli
+    \[
+        \forall\,\eps > 0\;\exists\, N \in \N_+\;\forall\, m, n \wlr N:\qquad \abs{a_n - a_m} < \eps.
+    \]
+    Równoważny zapis: $\forall\,\eps > 0\;\exists\, N \in \N_+\;\forall\, n \wlr N\;\forall\, p \in \N:\; \abs{a_{n+p} - a_n} < \eps$. Intuicyjnie wyrazy ciągu o dostatecznie dużych indeksach są dowolnie bliskie \emph{sobie nawzajem} (bez odwoływania się do granicy).
+\end{defi}
+
+\begin{tw}[Konieczność warunku Cauchy'ego]
+    Każdy ciąg zbieżny $(a_n)$ spełnia warunek Cauchy'ego.
+\end{tw}
+\begin{dow}
+    Niech $\lim_{n\to\infty} a_n = g \in \R$ i ustalmy dowolne $\eps > 0$. Z definicji granicy, zastosowanej dla liczby $\frac{\eps}{2} > 0$, istnieje indeks $N \in \N_+$ taki, że
+    \[
+        \forall\, k \wlr N:\qquad \abs{a_k - g} < \frac{\eps}{2}.
+    \]
+    Niech $m, n \wlr N$ będą dowolne. Z nierówności trójkąta otrzymujemy:
+    \[
+        \abs{a_n - a_m} = \abs{(a_n - g) + (g - a_m)} \mlr \abs{a_n - g} + \abs{a_m - g} < \frac{\eps}{2} + \frac{\eps}{2} = \eps.
+    \]
+    Wobec dowolności $\eps > 0$ ciąg $(a_n)$ spełnia warunek Cauchy'ego.
+\end{dow}
+
+\begin{tw}[Kryterium zbieżności Cauchy'ego --- zupełność $\R$]
+    Ciąg liczb rzeczywistych $(a_n)$ jest zbieżny (w $\R$) wtedy i tylko wtedy, gdy spełnia warunek Cauchy'ego.
+\end{tw}
+\begin{zarys}[Implikacja $\Leftarrow$]
+    (1) Każdy ciąg Cauchy'ego jest \emph{ograniczony}: dla $\eps = 1$ istnieje $N_0$, że $\forall\, n \wlr N_0:\; \abs{a_n - a_{N_0}} < 1$, więc $\abs{a_n} \mlr \max\{\abs{a_1},\dots,\abs{a_{N_0}}, \abs{a_{N_0}}+1\}$. (2) Z twierdzenia Bolzano--Weierstrassa $(a_n)$ posiada podciąg zbieżny $a_{k_j} \to g \in \R$. (3) Dla dowolnego $\eps > 0$ dobieramy $N$ z warunku Cauchy'ego dla $\frac{\eps}{2}$ oraz $k_j \wlr N$ tak, by $\abs{a_{k_j} - g} < \frac{\eps}{2}$; wówczas dla każdego $n \wlr N$ mamy $\abs{a_n - g} \mlr \abs{a_n - a_{k_j}} + \abs{a_{k_j} - g} < \eps$.
+\end{zarys}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Brak zupełności $\Q$ (kontrprzykład):} ciąg wymiernych przybliżeń $a_1 = 1$, $a_{n+1} = \frac{1}{2}\!\left(a_n + \frac{2}{a_n}\right)$ (lub $b_n = \frac{\lfloor 10^n\sqrt{2}\rfloor}{10^n}$) spełnia warunek Cauchy'ego w $\Q$, lecz nie ma granicy w $\Q$ (w $\R$ dąży do $\sqrt{2} \notin \Q$). Zatem implikacja odwrotna zależy istotnie od zupełności $\R$!
+        \item \textbf{Dowód rozbieżności sum harmonicznych:} dla $S_n = \sum_{k=1}^n \frac{1}{k}$ mamy dla każdego $n \in \N_+$:
+        \[
+            \abs{S_{2n} - S_n} = \sum_{k=n+1}^{2n} \frac{1}{k} \wlr n \cdot \frac{1}{2n} = \frac{1}{2}.
+        \]
+        Dla $\eps = \frac{1}{2}$ warunek Cauchy'ego zawodzi, więc $(S_n)$ jest rozbieżny (mimo że $\abs{S_{n+1}-S_n} = \frac{1}{n+1} \to 0$ — uwaga: samo $a_{n+1}-a_n \to 0$ \textbf{nie} wystarcza!).
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{4pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape]
+            % Osie
+            \draw[->, >=Stealth, thick] (-0.15, 0) -- (6.2, 0) node[right] {\scriptsize $n$};
+            \draw[->, >=Stealth, thick] (0, -0.15) -- (0, 3.15) node[above] {\scriptsize $a_n$};
+            % Obszar po N (pierwszy niebieski punkt na x = 2.48)
+            \fill[blue!8] (2.48, 1.38) rectangle (5.65, 2.22);
+            \draw[blue!55!black, dashed] (2.48, 1.38) -- (5.65, 1.38);
+            \draw[blue!55!black, dashed] (2.48, 2.22) -- (5.65, 2.22);
+            % Linia pionowa N
+            \draw[red!75!black, dotted, thick] (2.48, 0) -- (2.48, 2.9);
+            \node[below, font=\scriptsize, red!75!black] at (2.48, 0) {$N$};
+            % Punkty n < N
+            \foreach \x/\y in {0.42/0.45, 0.88/2.85, 1.34/0.95, 1.80/2.48} {
+                \fill[red!75!black] (\x, \y) circle (1.8pt);
+            }
+            % Punkty n >= N
+            \foreach \x/\y in {2.48/2.12, 2.92/1.54, 3.36/2.03, 3.80/1.64, 4.24/1.96, 4.68/1.72, 5.12/1.91, 5.52/1.78} {
+                \fill[blue!70!black] (\x, \y) circle (1.8pt);
+            }
+            % Wyróżnienie a_n i a_m oraz różnicy |a_n - a_m| < eps po prawej stronie
+            \draw[green!50!black, dashed, thin] (2.92, 0) -- (2.92, 1.54);
+            \node[below, font=\scriptsize, green!50!black] at (2.92, 0) {$n$};
+            \draw[green!50!black, dashed, thin] (4.24, 0) -- (4.24, 1.96);
+            \node[below, font=\scriptsize, green!50!black] at (4.24, 0) {$m$};
+            \draw[green!50!black, dotted, thin] (2.92, 1.54) -- (5.92, 1.54);
+            \draw[green!50!black, dotted, thin] (4.24, 1.96) -- (5.92, 1.96);
+            \draw[<->, >=Stealth, green!50!black, thick] (5.88, 1.54) -- (5.88, 1.96);
+            \node[right, font=\scriptsize, green!50!black] at (5.92, 1.75) {$\abs{a_n-a_m}$};
+            % Klamra szerokości < eps
+            \draw[decorate, decoration={brace, amplitude=4pt}, blue!70!black, thick] (2.42, 1.38) -- (2.42, 2.22) node[midway, left=4pt, font=\scriptsize] {$<\eps$};
+            \node[font=\scriptsize, blue!70!black] at (3.95, 2.55) {bez odwołania do $g$!};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

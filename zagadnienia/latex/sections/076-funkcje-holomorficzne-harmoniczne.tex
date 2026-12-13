@@ -1,0 +1,69 @@
+\zagadnienie{76}{Funkcje holomorficzne i harmoniczne}{Definicje funkcji holomorficznej i harmonicznej. Twierdzenie o harmoniczności części rzeczywistej i urojonej funkcji holomorficznej. Przykłady.}
+
+\begin{defi}[Funkcja holomorficzna]
+    Niech $U \subs \C$ będzie zbiorem otwartym. Funkcję $\fun{f}{U}{\C}$ nazywamy \textbf{holomorficzną} (lub \textbf{analityczną}) w zbiorze $U$ (piszemy $f \in \mathcal{O}(U)$), jeśli w każdym punkcie $z_0 \in U$ istnieje pochodna zespolona $f'(z_0)$. Mówimy, że $f$ jest holomorficzna w punkcie $z_0$, jeśli jest holomorficzna w pewnym otoczeniu otwartym punktu $z_0$. Funkcję holomorficzną na całym $\C$ nazywamy \textbf{funkcją całkowitą}.
+\end{defi}
+
+\begin{defi}[Funkcja harmoniczna i sprzężona harmonicznie]
+    Niech $U \subs \R^2 \cong \C$ będzie zbiorem otwartym. Funkcję $\fun{u}{U}{\R}$ nazywamy \textbf{harmoniczną} w $U$, jeśli $u \in C^2(U)$ oraz spełnia w $U$ \textbf{równanie Laplace'a}:
+    \begin{equation*}
+        \Delta u := \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = u_{xx} + u_{yy} = 0.
+    \end{equation*}
+    Funkcję $\fun{v}{U}{\R}$ klasy $C^2(U)$ nazywamy \textbf{sprzężoną harmonicznie} do $u$ w $U$, jeśli funkcja $f = u + iv$ jest holomorficzna w $U$ (tj. para $(u, v)$ spełnia w $U$ równania Cauchy'ego--Riemanna).
+\end{defi}
+
+\begin{tw}[O harmoniczności części rzeczywistej i urojonej funkcji holomorficznej]
+    Jeśli funkcja $f = u + iv$ jest holomorficzna w zbiorze otwartym $U \subs \C$, to jej część rzeczywista $u = \re f$ oraz część urojona $v = \im f$ są funkcjami harmonicznymi w $U$.
+\end{tw}
+\begin{dow}
+    Z twierdzenia o nieskończonej różniczkowalności funkcji holomorficznych (zag. 80) wynika, że $f$ ma pochodne zespolone wszystkich rzędów w $U$, a stąd $u, v \in C^\infty(U) \subs C^2(U)$. Na całym zbiorze $U$ zachodzą równania Cauchy'ego--Riemanna $u_x = v_y$ oraz $u_y = -v_x$. Różniczkując je ponownie i korzystając z twierdzenia Schwarza o równości pochodnych mieszanych ($v_{yx} = v_{xy}$ oraz $u_{xy} = u_{yx}$), otrzymujemy:
+    \begin{align*}
+        \Delta u &= u_{xx} + u_{yy} = (v_y)_x + (-v_x)_y = v_{yx} - v_{xy} = 0, \\
+        \Delta v &= v_{xx} + v_{yy} = (-u_y)_x + (u_x)_y = -u_{yx} + u_{xy} = 0. \qedhere
+    \end{align*}
+\end{dow}
+
+\begin{tw}[Istnienie funkcji sprzężonej harmonicznie]
+    Jeśli $U \subs \C$ jest obszarem jednospójnym, a $\fun{u}{U}{\R}$ funkcją harmoniczną w $U$, to istnieje (jedyna z dokładnością do stałej addytywnej $c \in \R$) funkcja $v$ sprzężona harmonicznie do $u$ w $U$.
+\end{tw}
+\begin{zarys}
+    Funkcja $g := u_x - i u_y$ jest klasy $C^1(U)$ i spełnia równania C--R (gdyż $(u_x)_x = u_{xx} = -u_{yy} = (-u_y)_y$ oraz $(u_x)_y = u_{xy} = -(-u_y)_x$), więc $g \in \mathcal{O}(U)$. Na obszarze jednospójnym $g$ ma funkcję pierwotną $f = \tilde{u} + iv \in \mathcal{O}(U)$, skąd $f' = \tilde{u}_x - i \tilde{u}_y = u_x - i u_y$, czyli $\tilde{u} - u = \text{const}$.
+\end{zarys}
+
+\begin{przyklad}[Funkcje holomorficzne, harmoniczne i ortogonalność poziomic]\leavevmode\par\vspace{1pt}
+    \noindent\begin{minipage}[c]{0.60\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item $f(z) = z^2 = (x^2 - y^2) + i(2xy)$ jest całkowita; części $u(x,y) = x^2 - y^2$ oraz $v(x,y) = 2xy$ są harmoniczne na $\R^2$ ($\Delta u = 2 - 2 = 0$, $\Delta v = 0$).
+            \item $f(z) = e^z = e^x \cos y + i e^x \sin y$ jest całkowita; $\Delta(e^x\cos y) = e^x\cos y - e^x\cos y = 0$.
+            \item $u(x,y) = \ln\sqrt{x^2 + y^2}$ jest harmoniczna na $\C \setminus \{0\}$ (lokalnie $u = \re(\operatorname{Log} z)$), lecz na niejednospójnym obszarze $\C \setminus \{0\}$ nie ma globalnej funkcji sprzężonej harmonicznie ($\arg z$ jest wielowartościowy).
+            \item Funkcja $g(z) = \overline{z} = x - iy$ \textbf{nie jest} holomorficzna w żadnym punkcie ($u_x = 1 \neq -1 = v_y$), mimo że $x$ i $-y$ są harmoniczne.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.38\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.68, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-2.4, 0) -- (2.5, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -2.3) -- (0, 2.4) node[above, font=\scriptsize] {$y$};
+            % u = x^2 - y^2 = 0 (asymptoty)
+            \draw[blue!45!white, dashed] (-2.1, -2.1) -- (2.1, 2.1);
+            \draw[blue!45!white, dashed] (-2.1, 2.1) -- (2.1, -2.1);
+            % u = x^2 - y^2 = c (c = 1, -1)
+            \draw[blue!70!black, thick, smooth] plot[domain=-1.75:1.75, samples=40] ({sqrt(1+\x*\x)}, {\x});
+            \draw[blue!70!black, thick, smooth] plot[domain=-1.75:1.75, samples=40] ({-sqrt(1+\x*\x)}, {\x});
+            \draw[blue!70!black, thick, smooth] plot[domain=-1.75:1.75, samples=40] ({\x}, {sqrt(1+\x*\x)});
+            \draw[blue!70!black, thick, smooth] plot[domain=-1.75:1.75, samples=40] ({\x}, {-sqrt(1+\x*\x)});
+            % v = 2xy = d (d = 2, -2 -> xy = 1, -1)
+            \draw[red!75!black, thick, smooth] plot[domain=0.48:2.1, samples=40] ({\x}, {1/\x});
+            \draw[red!75!black, thick, smooth] plot[domain=-2.1:-0.48, samples=40] ({\x}, {1/\x});
+            \draw[red!75!black, thick, smooth] plot[domain=0.48:2.1, samples=40] ({\x}, {-1/\x});
+            \draw[red!75!black, thick, smooth] plot[domain=-2.1:-0.48, samples=40] ({\x}, {-1/\x});
+            \node[blue!70!black, font=\scriptsize\bfseries] at (1.55, 0.42) {$u{=}c$};
+            \node[red!75!black, font=\scriptsize\bfseries] at (1.92, 0.80) {$v{=}d$};
+            \node[font=\tiny, gray!70!black] at (0, -2.55) {Poziomice $u$ i $v$ są ortogonalne ($\nabla u \cdot \nabla v = 0$)};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{uwaga}
+    Dla dowolnej funkcji holomorficznej $f = u + iv$ z równań C--R wynika natychmiast $\nabla u \cdot \nabla v = u_x v_x + u_y v_y = u_x(-u_y) + u_y u_x = 0$, więc w punktach, gdzie $f'(z) \neq 0$, rodziny poziomic $u = c$ oraz $v = d$ przecinają się pod kątem prostym.
+\end{uwaga}

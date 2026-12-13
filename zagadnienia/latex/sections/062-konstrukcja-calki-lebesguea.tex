@@ -1,0 +1,73 @@
+\zagadnienie{62}{Konstrukcja całki Lebesgue'a z funkcji mierzalnej}{Konstrukcja całki z funkcji mierzalnej względem danej miary. Przykład.}
+
+Niech $(X, \M, \mu)$ będzie przestrzenią z miarą. W teorii całki przyjmujemy arytmetykę w $\overline{\R}$ z konwencją $0 \cdot (\pm\infty) = (\pm\infty) \cdot 0 = 0$. Konstrukcja całki Lebesgue'a przebiega w czterech kolejnych etapach (od funkcji najprostszych do ogólnych).
+
+\begin{enumerate}[label=\textbf{Etap \arabic*.}, leftmargin=4.2em]
+    \item \textbf{Indykatory.} Dla dowolnego zbioru mierzalnego $A \in \M$ definiujemy $\int_X \mathbf{1}_A \dd\mu := \mu(A) \in [0, +\infty]$.
+    \item \textbf{Nieujemne funkcje proste.} Dla $s = \sum_{i=1}^k c_i \mathbf{1}_{A_i}$ ($c_i \in [0, +\infty)$, $A_i \in \M$ parami rozłączne) definiujemy:
+          \begin{equation*}
+              \int_X s \dd\mu \;:=\; \sum_{i=1}^k c_i \mu(A_i) \in [0, +\infty].
+          \end{equation*}
+          Ze skończonej addytywności $\mu$ definicja ta jest \textbf{poprawna} (nie zależy od reprezentacji $s$), liniowa dla $a, b \wlr 0$ i monotoniczna ($s_1 \mlr s_2 \implies \int_X s_1 \dd\mu \mlr \int_X s_2 \dd\mu$).
+    \item \textbf{Nieujemne funkcje mierzalne.} Dla $\M$-mierzalnej $\fun{f}{X}{[0, +\infty]}$ definiujemy:
+          \begin{equation*}
+              \int_X f \dd\mu \;:=\; \sup\setof{\int_X s \dd\mu}{s \text{ jest nieujemną funkcją prostą oraz } 0 \mlr s \mlr f} \in [0, +\infty].
+          \end{equation*}
+          Dla funkcji prostych supremum jest osiągane (zgodność z Etapem~2); ponadto dla $0 \mlr s_n \uparrow f$ mamy $\int_X f \dd\mu = \lim_{n\to\infty} \int_X s_n \dd\mu$.
+    \item \textbf{Funkcje mierzalne dowolnego znaku.} Dla $\M$-mierzalnej $\fun{f}{X}{\overline{\R}}$ zapisujemy $f = f^+ - f^-$, gdzie $f^+ := \max(f, 0)$, $f^- := \max(-f, 0)$ (obie mierzalne, nieujemne, $|f| = f^+ + f^-$). Gdy co najmniej jedna z całek $\int_X f^+ \dd\mu$, $\int_X f^- \dd\mu$ jest skończona, kładziemy:
+          \begin{equation*}
+              \int_X f \dd\mu \;:=\; \int_X f^+ \dd\mu - \int_X f^- \dd\mu \in \overline{\R}.
+          \end{equation*}
+          Funkcję $f$ nazywamy \textbf{całkowalną} ($f \in L^1(X, \mu)$), gdy obie całki są skończone, tzn.\ $\int_X |f| \dd\mu < +\infty$. Całkę po $E \in \M$ definiujemy jako $\int_E f \dd\mu := \int_X f\mathbf{1}_E \dd\mu$.
+\end{enumerate}
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{fakt}[Podstawowe własności całki Lebesgue'a]
+    Dla $f, g \in L^1(X, \mu)$ oraz $\alpha, \beta \in \R$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Liniowość:} $\alpha f + \beta g$ (określona $\mu$-p.w.) należy do $L^1$ oraz $\int_X (\alpha f + \beta g)\dd\mu = \alpha\int_X f\dd\mu + \beta\int_X g\dd\mu$.
+        \item \textbf{Monotoniczność i moduł:} jeśli $f \mlr g$ $\mu$-p.w., to $\int_X f\dd\mu \mlr \int_X g\dd\mu$; ponadto $\abs{\int_X f\dd\mu} \mlr \int_X |f|\dd\mu$.
+        \item \textbf{Zbiory miary zero:} jeśli $f = g$ $\mu$-p.w., to $\int_X f\dd\mu = \int_X g\dd\mu$; dla $f \wlr 0$: $\int_X f\dd\mu = 0 \iff f = 0$ $\mu$-p.w.
+        \item \textbf{Zgodność z całką Riemanna:} każda funkcja całkowalna w sensie Riemanna na $[a,b]$ jest całkowalna w sensie Lebesgue'a względem $\lambda_1$ i obie całki są równe.
+    \end{enumerate}
+\end{fakt}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.77, >=Stealth]
+        \draw[->, gray!70] (-0.2,0) -- (4.8,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!70] (0,-0.2) -- (0,3.15) node[above, black, font=\scriptsize] {$y$};
+        % Podzial osi wartosci (Lebesgue)
+        \fill[orange!22] (0,1.15) rectangle (4.5,1.65);
+        \draw[dashed, orange!80!black] (0,1.15) -- (4.5,1.15);
+        \draw[dashed, orange!80!black] (0,1.65) -- (4.5,1.65);
+        \node[left, font=\scriptsize, orange!70!black] at (0,1.15) {$y_i$};
+        \node[left, font=\scriptsize, orange!70!black] at (0,1.65) {$y_{i+1}$};
+        % Wykres funkcji f(x) = 1.45 + 1.1*sin(1.4*x - 0.3)
+        \draw[very thick, blue!70!black, domain=0.25:4.45, samples=80, smooth]
+            plot (\x, {1.45 + 1.05*sin((1.55*\x - 0.4) r)});
+        \node[blue!70!black, font=\scriptsize] at (1.55,2.72) {$f(x)$};
+        % Przeciwobraz A_i = {y_i <= f < y_{i+1}} na osi x:
+        % sin = (1.15-1.45)/1.05 = -0.286 -> arg = -0.29, pi+0.29=3.43, 2pi-0.29=5.99
+        % sin = (1.65-1.45)/1.05 = 0.190  -> arg = 0.19, pi-0.19=2.95, 2pi+0.19=6.47
+        % x1: (arg+0.4)/1.55 -> [-0.29,0.19] => [0.07, 0.38] (od 0.25 do 0.38)
+        % x2: [2.95,3.43] => [2.16, 2.47]
+        % x3: [5.99,6.47] => [4.12, 4.43]
+        \draw[dotted, red!75!black] (0.25,1.44) -- (0.25,0) (0.38,1.65) -- (0.38,0);
+        \draw[dotted, red!75!black] (2.16,1.65) -- (2.16,0) (2.47,1.15) -- (2.47,0);
+        \draw[dotted, red!75!black] (4.12,1.15) -- (4.12,0) (4.43,1.65) -- (4.43,0);
+        \foreach \xa/\xb in {0.25/0.38, 2.16/2.47, 4.12/4.43} {
+            \draw[line width=2.4pt, red!75!black] (\xa,0) -- (\xb,0);
+        }
+        \node[red!75!black, font=\scriptsize, below] at (2.32,-0.08) {$A_i = f^{-1}([y_i, y_{i+1}))$};
+        \node[font=\scriptsize, align=center] at (2.35,-0.78) {\textbf{Idea Lebesgue'a:} podział osi $y$,\\[-1pt] suma $\sum_i y_i\,\mu(A_i)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Całka Lebesgue'a z funkcji Dirichleta]
+    Na przestrzeni $([0,1], \mathcal{L}([0,1]), \lambda_1)$ rozważmy funkcję Dirichleta $D(x) = \mathbf{1}_{\Q \cap [0,1]}(x)$.
+    \begin{itemize}
+        \item \textbf{Całka Riemanna nie istnieje:} na każdym podprzedziale podziału $P$ leżą liczby wymierne i niewymierne, stąd sumy Darboux wynoszą $s_P = 0 < 1 = S_P$.
+        \item \textbf{Całka Lebesgue'a wynosi $0$:} zbiór $\Q \cap [0,1]$ jest przeliczalny, więc $\lambda_1(\Q \cap [0,1]) = 0$, a $D$ jest nieujemną funkcją prostą, skąd $\int_{[0,1]} D \dd\lambda_1 = 1 \cdot \lambda_1(\Q \cap [0,1]) + 0 \cdot \lambda_1([0,1] \setminus \Q) = 0$.
+    \end{itemize}
+\end{przyklad}

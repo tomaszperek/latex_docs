@@ -1,0 +1,61 @@
+\zagadnienie{118}{Ciało i jego związki z pierścieniem}{Definicja ciała. Jakie są związki między pierścieniem a ciałem? Przykłady i kontrprzykłady.}
+
+\begin{defi}[Ciało]
+    \textbf{Ciałem} nazywamy strukturę algebraiczną $(K, +, \cdot)$ będącą \textbf{pierścieniem przemiennym z jedynką} $1 \neq 0$, w którym każdy niezerowy element jest \textbf{odwracalny} względem mnożenia, tj.
+    \[
+        \forall\, a \in K \setminus \{0\}\;\exists\, a^{-1} \in K:\quad a \cdot a^{-1} = a^{-1} \cdot a = 1.
+    \]
+    Równoważnie $(K, +, \cdot)$ jest ciałem wtedy i tylko wtedy, gdy $(K, +)$ jest grupą abelową (z elementem neutralnym $0$), $(K \setminus \{0\}, \cdot)$ jest grupą abelową (z elementem neutralnym $1 \neq 0$) oraz mnożenie jest rozdzielne względem dodawania. Strukturę spełniającą wszystkie aksjomaty ciała poza przemiennością mnożenia nazywamy \textbf{pierścieniem z dzieleniem} (lub \emph{ciałem nieprzemiennym}).
+\end{defi}
+
+\begin{tw}[Związki między pierścieniem a ciałem]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Każde ciało jest dziedziną całkowitości} (a w szczególności pierścieniem przemiennym z jedynką $1 \neq 0$ bez dzielników zera).
+        \item \textbf{Każda skończona dziedzina całkowitości jest ciałem.}
+        \item \textbf{Ciało ułamków:} każdą dziedzinę całkowitości $R$ można zanurzyć (poprzez monomorfizm pierścieni) w najmniejsze (z dokładnością do izomorfizmu) ciało ją zawierające --- tzw. \textbf{ciało ułamków} $\operatorname{Frac}(R) = (R \times (R\setminus\{0\}))/{\sim}$, gdzie $(a,b)\sim(c,d) \iff ad = bc$.
+        \item \textbf{Charakteryzacja przez ideały:} pierścień przemienny $R$ z jedynką $1 \neq 0$ jest ciałem wtedy i tylko wtedy, gdy ma dokładnie dwa ideały: $\{0\}$ oraz $R$. Ponadto dla ideału $I \trianglelefteq R$ pierścień ilorazowy $R/I$ jest ciałem wtedy i tylko wtedy, gdy $I$ jest \textbf{ideałem maksymalnym} (zaś dziedziną całkowitości $\iff I$ jest ideałem pierwszym).
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}[Dowód (1) i (2)]
+    \textbf{(1)} Niech $K$ będzie ciałem oraz $ab = 0$ dla pewnych $a, b \in K$. Jeśli $a \neq 0$, to istnieje $a^{-1} \in K$, skąd $b = 1\cdot b = (a^{-1}a)b = a^{-1}(ab) = a^{-1}\cdot 0 = 0$. Zatem $K$ nie ma dzielników zera.
+
+    \textbf{(2)} Niech $R$ będzie skończoną dziedziną całkowitości i ustalmy $a \in R \setminus \{0\}$. Odwzorowanie $\fun{L_a}{R\setminus\{0\}}{R\setminus\{0\}}$, $L_a(x) = ax$, jest dobrze określone (brak dzielników zera) oraz jest \textbf{iniekcją}: z $ax = ay$ wynika $a(x-y)=0$, więc $x=y$. Jako iniekcja ze zbioru skończonego w siebie, $L_a$ jest suriekcją; stąd istnieje $b \in R\setminus\{0\}$ takie, że $ab = 1$.
+\end{dow}
+
+\begin{uwaga}[Zbiór elementów odwracalnych]
+    W dowolnym pierścieniu z jedynką $R$ elementy odwracalne tworzą \textbf{grupę multiplikatywną} $R^\times = \setof{u \in R}{\exists\, v \in R:\; uv = vu = 1}$. Nietrywialny pierścień przemienny z jedynką $R$ jest ciałem dokładnie wtedy, gdy $R^\times = R \setminus \{0\}$. W ciele każde równanie liniowe $ax = b$ ($a \neq 0$) ma jednoznaczne rozwiązanie $x = a^{-1}b$, a każdy niezerowy homomorfizm z ciała w nietrywialny pierścień jest iniekcją (bo jego jądro jest ideałem właściwym, więc musi być równe $\{0\}$).
+\end{uwaga}
+
+\begin{przyklad}[Przykłady, kontrprzykłady i schemat związków]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Ciała nieskończone:} $(\Q,+,\cdot)$, $(\R,+,\cdot)$, $(\C,+,\cdot)$, podciało $\Q(\sqrt{2}) = \setof{a+b\sqrt{2}}{a,b\in\Q}$, ciało funkcji wymiernych $K(x) = \operatorname{Frac}(K[x])$ (dla ciała $K$).
+            \item \textbf{Ciała skończone:} pierścień reszt $\Z_p = \Z/p\Z$ jest ciałem $\iff p$ jest \textbf{liczbą pierwszą} (np. w $\Z_5$: $2^{-1}=3$, $4^{-1}=4$). Istnieją ciała skończone $\mathbb{F}_{p^k}$ dla każdej potęgi liczby pierwszej $p^k$ (np. $\mathbb{F}_4 \cong \Z_2[x]/(x^2+x+1)$).
+            \item \textbf{Dziedziny niebędące ciałami:} $(\Z,+,\cdot)$ ($\Z^\times = \{-1,1\}$, brak $2^{-1}$), lecz $\operatorname{Frac}(\Z) = \Q$; pierścień wielomianów $K[x]$ nad ciałem $K$ ($K[x]^\times = K\setminus\{0\}$, brak $x^{-1}$).
+            \item \textbf{Pierścienie przemienne niebędące dziedzinami:} $\Z_n$ dla $n$ złożonego (w $\Z_6$: $2\cdot 3 = 0$, więc $2$ nieodwracalne), $C([0,1])$, $\R \times \R$.
+            \item \textbf{Pierścień z dzieleniem (nieprzemienny):} kwaterniony $\mathbb{H} = \setof{a+bi+cj+dk}{a,b,c,d\in\R}$ (każdy $q\neq 0$ ma $q^{-1} = \bar q / |q|^2$, lecz $ij = k \neq -k = ji$).
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.43\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.86, transform shape,
+            box/.style={draw=#1, fill=#1!9, rounded corners=4pt, thick, minimum width=4.6cm, align=center, inner sep=4pt}]
+            \node[box=gray!70!black] (P) at (0, 4.1) {\scriptsize\textbf{Pierścień} $(R,+,\cdot)$\\[-1pt]\tiny $2\Z,\; M_2(\R),\; \mathbb{H}$};
+            \node[box=blue!70!black] (PU) at (0, 2.75) {\scriptsize\textbf{Pierścień przemienny z $1\neq 0$}\\[-1pt]\tiny $\Z_6,\; C([0,1]),\; \R\times\R$};
+            \node[box=orange!80!black] (DC) at (0, 1.4) {\scriptsize\textbf{Dziedzina całkowitości}\\[-1pt]\tiny $\Z,\; K[x],\; \Z[i]$ (brak dzielników zera)};
+            \node[box=red!75!black] (C) at (0, 0.05) {\scriptsize\textbf{Ciało} ($R^\times = R\setminus\{0\}$)\\[-1pt]\tiny $\Q,\; \R,\; \C,\; \Z_p,\; \mathbb{F}_{p^k},\; K(x)$};
+
+            % Strzałki inkluzji w górę
+            \draw[-{Stealth[length=4pt]}, thick, red!75!black] (C.north) -- (DC.south);
+            \draw[-{Stealth[length=4pt]}, thick, orange!80!black] (DC.north) -- (PU.south);
+            \draw[-{Stealth[length=4pt]}, thick, blue!70!black] (PU.north) -- (P.south);
+
+            % Strzałki konstrukcji/warunków po bokach
+            \draw[-{Stealth[length=4pt]}, thick, green!50!black, bend left=42] (DC.east) to node[right, font=\tiny, align=left, green!45!black] {skończona\\lub $\operatorname{Frac}(R)$} (C.east);
+            \draw[-{Stealth[length=4pt]}, thick, blue!60!black, bend right=38] (PU.west) to node[left, font=\tiny, align=right, blue!60!black] {$R/I$,\\$I$ maks.} (C.west);
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

@@ -1,0 +1,71 @@
+\zagadnienie{35}{Wypukłość, wklęsłość, nierówność Jensena i badanie pochodną}{Definicje funkcji wypukłej/wklęsłej. Nierówność Jensena. Badanie wypukłości/wklęsłości z zastosowaniem pochodnej.}
+
+\begin{defi}[Funkcja wypukła i wklęsła]
+    Niech $I \subs \R$ będzie przedziałem. Funkcję $\fun{f}{I}{\R}$ nazywamy:
+    \begin{itemize}
+        \item \textbf{wypukłą} na $I$, jeśli $\forall\,x_1, x_2 \in I\;\forall\,q_1, q_2 \wlr 0\;(q_1 + q_2 = 1):\; f(q_1 x_1 + q_2 x_2) \mlr q_1 f(x_1) + q_2 f(x_2)$;
+        \item \textbf{wklęsłą} na $I$, jeśli zachodzi nierówność przeciwna: $f(q_1 x_1 + q_2 x_2) \wlr q_1 f(x_1) + q_2 f(x_2)$.
+    \end{itemize}
+    Jeśli dla $x_1 \neq x_2$ i $q_1, q_2 > 0$ zachodzi nierówność \textbf{ostra}, funkcję nazywamy \textbf{ściśle wypukłą} (odp. \textbf{ściśle wklęsłą}). Funkcja $f$ jest wklęsła wtedy i tylko wtedy, gdy $-f$ jest wypukła; każda funkcja wypukła na przedziale otwartym jest na nim automatycznie ciągła.
+\end{defi}
+
+\noindent\begin{minipage}[c]{0.52\textwidth}
+    \textbf{Interpretacja geometryczna.} Dla $x_1 < x_2$ wartość $q_1 f(x_1) + q_2 f(x_2)$ leży na \textbf{cięciwie} łączącej $(x_1, f(x_1))$ i $(x_2, f(x_2))$: wykres funkcji wypukłej leży \emph{nie wyżej} niż każda jego cięciwa (wklęsłej --- nie niżej). Równoważnie, ilorazy różnicowe są niemalejące: dla $x_1 < x < x_2$
+    \begin{equation*}
+        \frac{f(x) - f(x_1)}{x - x_1} \mlr \frac{f(x_2) - f(x_1)}{x_2 - x_1} \mlr \frac{f(x_2) - f(x)}{x_2 - x}.
+    \end{equation*}
+    Dla funkcji różniczkowalnej wykres wypukły leży ponadto \emph{nie niżej} niż każda jego \textbf{styczna}: $f(x) \wlr f(x_0) + f'(x_0)(x - x_0)$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.69]
+        \draw[->, gray] (-0.35,0) -- (5.5,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.3) -- (0,3.55) node[above, black, font=\scriptsize] {$y$};
+        % f(x) = 0.19*(x-1.2)^2 + 0.55
+        \draw[very thick, blue!70!black, domain=0.25:5.05, samples=60] plot (\x, {0.19*(\x-1.2)*(\x-1.2) + 0.55});
+        \coordinate (X1) at (0.7, {0.19*(0.7-1.2)*(0.7-1.2) + 0.55});
+        \coordinate (X2) at (4.85, {0.19*(4.85-1.2)*(4.85-1.2) + 0.55});
+        % q1=0.52, q2=0.48 => xm = 2.692
+        \coordinate (XM) at (2.692, {0.19*(2.692-1.2)*(2.692-1.2) + 0.55});
+        \coordinate (CM) at (2.692, {0.52*(0.19*0.25+0.55) + 0.48*(0.19*13.3225+0.55)});
+        % Cieciwa
+        \draw[thick, red!75!black] (X1) -- (X2) node[pos=0.26, above left, font=\scriptsize] {cięciwa};
+        % Styczna w xm=2.692: f'(xm) = 0.38*(1.492) = 0.567, f(xm) = 0.973
+        \draw[thick, green!50!black, dashed, domain=1.15:4.85] plot (\x, {0.973 + 0.567*(\x - 2.692)});
+        \node[green!50!black, font=\scriptsize, below right] at (3.65,1.52) {styczna};
+        % Rzutowania
+        \draw[dotted, gray] (0.7,0) node[below, black, font=\scriptsize] {$x_1$} -- (X1);
+        \draw[dotted, gray] (4.85,0) node[below, black, font=\scriptsize] {$x_2$} -- (X2);
+        \draw[dotted, gray] (2.692,0) node[below, black, font=\scriptsize] {$q_1 x_1 \!+\! q_2 x_2$} -- (CM);
+        \fill[blue!70!black] (X1) circle (1.8pt) (X2) circle (1.8pt) (XM) circle (2pt);
+        \fill[red!75!black] (CM) circle (2pt);
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{tw}[Nierówność Jensena]
+    Jeżeli $\fun{f}{I}{\R}$ jest funkcją wypukłą na przedziale $I$, to dla każdego $n \wlr 1$, dowolnych punktów $x_1, \dots, x_n \in I$ oraz wag $q_1, \dots, q_n \wlr 0$ z $\sum_{i=1}^n q_i = 1$ mamy $\sum_{i=1}^n q_i x_i \in I$ oraz
+    \begin{equation*}
+        f\!\left(\sum_{i=1}^{n} q_i x_i\right) \mlr \sum_{i=1}^{n} q_i f(x_i) \qquad \text{(dla funkcji wklęsłej znak $\wlr$)}.
+    \end{equation*}
+    Dla funkcji ściśle wypukłej i $q_i > 0$ równość zachodzi wtedy i tylko wtedy, gdy $x_1 = \dots = x_n$. \emph{(Dowód przez indukcję: dla $n=2$ jest to definicja; w kroku $n \to n+1$ przypadek $q_{n+1}=1$ jest trywialny, a przy $S := 1 - q_{n+1} > 0$ i $y := \sum_{i=1}^n \frac{q_i}{S} x_i \in I$ mamy $f(Sy + q_{n+1}x_{n+1}) \mlr Sf(y) + q_{n+1}f(x_{n+1}) \mlr \sum_{i=1}^{n+1} q_i f(x_i)$.)}
+\end{tw}
+
+\begin{tw}[Badanie wypukłości i wklęsłości za pomocą pochodnej]
+    Niech $I \subs \R$ będzie przedziałem otwartym (przy ciągłości $f$ na końcach kryteria przenoszą się na przedziały domknięte i półotwarte).
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Kryterium I pochodnej:} dla $f$ różniczkowalnej na $I$ funkcja $f$ jest (ściśle) wypukła na $I$ $\iff$ $f'$ jest niemalejąca (ściśle rosnąca) na $I$ (dla wklęsłej: $f'$ nierosnąca / ściśle malejąca).
+        \item \textbf{Kryterium II pochodnej:} dla $f$ dwukrotnie różniczkowalnej na $I$ funkcja $f$ jest wypukła (odp. wklęsła) $\iff$ $f'' \wlr 0$ (odp. $f'' \mlr 0$) na $I$, a ściśle wypukła (wklęsła) $\iff$ dodatkowo $f''$ nie znika tożsamościowo na żadnym niezdegenerowanym podprzedziale $I$. W szczególności $f'' > 0$ ($< 0$) jest warunkiem \textbf{dostatecznym}, lecz nie koniecznym (np. $x^4$ ma $f''(0) = 0$, a jest ściśle wypukła na $\R$).
+    \end{enumerate}
+\end{tw}
+
+\begin{defi}[Punkt przegięcia i jego kryteria]
+    Punkt wewnętrzny $x_0 \in \Int I$, w którym $f$ jest ciągła, nazywamy \textbf{punktem przegięcia}, jeśli na jednostronnych sąsiedztwach $(x_0-\delta, x_0)$ i $(x_0, x_0+\delta)$ funkcja ma przeciwne kierunki ścisłej wypukłości (w jednym ściśle wypukła, w drugim ściśle wklęsła). \textbf{Warunek konieczny:} jeśli istnieje $f''(x_0)$, to $f''(x_0) = 0$. \textbf{Warunki dostateczne:} zmiana znaku $f''$ przy przejściu przez $x_0$ albo $f''(x_0) = 0 \wedge f'''(x_0) \neq 0$.
+\end{defi}
+
+\begin{przyklad}[Zastosowanie nierówności Jensena oraz badanie wypukłości pochodną]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Nierówność AM--GM z Jensena:} funkcja $f(x) = -\ln x$ na $(0, +\infty)$ ma $f''(x) = \frac{1}{x^2} > 0$, więc jest ściśle wypukła. Dla $x_1, \dots, x_n > 0$ i $q_i > 0$ ($\sum q_i = 1$) nierówność Jensena daje $-\ln\bigl(\sum q_i x_i\bigr) \mlr -\sum q_i \ln x_i = -\ln\bigl(\prod x_i^{q_i}\bigr)$, skąd $\prod_{i=1}^n x_i^{q_i} \mlr \sum_{i=1}^n q_i x_i$ (dla $q_i = \frac{1}{n}$: $\sqrt[n]{x_1 \cdots x_n} \mlr \frac{x_1 + \dots + x_n}{n}$).
+        \item \textbf{Krzywa Gaussa} $f(x) = e^{-x^2/2}$: mamy $f'(x) = -x e^{-x^2/2}$ oraz $f''(x) = (x^2 - 1)e^{-x^2/2}$. Zatem $f$ jest ściśle wypukła na przedziałach $(-\infty, -1]$ oraz $[1, +\infty)$, ściśle wklęsła na $[-1, 1]$, a punkty $x = \pm 1$ są punktami przegięcia.
+        \item \textbf{Uwaga o braku różniczkowalności:} $f(x) = |x|$ jest wypukła na $\R$ bez istnienia $f'(0)$, a $g(x) = \sqrt[3]{x}$ ma w $x = 0$ punkt przegięcia mimo braku $g'(0)$ i $g''(0)$ ($g''(x) = -\frac{2}{9}x^{-5/3}$ zmienia znak w $0$).
+    \end{enumerate}
+\end{przyklad}

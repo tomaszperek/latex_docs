@@ -1,0 +1,62 @@
+\zagadnienie{80}{Wzór całkowy Cauchy'ego i gładkość funkcji holomorficznych}{Wzór całkowy Cauchy'ego. Dowód faktu, że funkcje holomorficzne są nieskończenie wiele razy różniczkowalne.}
+
+\begin{tw}[Wzór całkowy Cauchy'ego]
+    Niech $U \subs \C$ będzie zbiorem otwartym, $\fun{f}{U}{\C}$ funkcją holomorficzną, a $\gamma$ dodatnio zorientowaną, przedziałami gładką krzywą Jordana w $U$, której wnętrze $\Omega$ zawiera się w $U$ (w szczególności $\gamma = \partial D(z_0, R)$ dla $\overline{D}(z_0, R) \subs U$). Wówczas dla każdego $z \in \Omega$ zachodzi
+    \begin{equation*}
+        f(z) = \frac{1}{2\pi i} \int_\gamma \frac{f(\zeta)}{\zeta - z} \dd\zeta.
+    \end{equation*}
+\end{tw}
+\begin{zarys}[Idei wyprowadzenia]
+    Dla małego $\rho > 0$ z $\overline{D}(z, \rho) \subs \Omega$ funkcja $\zeta \mapsto \frac{f(\zeta)}{\zeta - z}$ jest holomorficzna na $U \setminus \{z\}$ (obejmującym otoczenie $\overline{\Omega} \setminus D(z, \rho)$), więc z tw. Cauchy'ego całka po $\gamma$ równa się całce po $C_\rho = \partial D(z, \rho)$. Z rozkładu $f(\zeta) = f(z) + (f(\zeta) - f(z))$ otrzymujemy $\frac{1}{2\pi i}\int_{C_\rho}\frac{f(z)}{\zeta-z}\dd\zeta = f(z)$, zaś reszta spełnia $\abs{\frac{1}{2\pi i}\int_{C_\rho}\frac{f(\zeta)-f(z)}{\zeta-z}\dd\zeta} \mlr \sup_{\abs{\zeta-z}=\rho}\abs{f(\zeta)-f(z)} \xrightarrow{\rho \to 0^+} 0$ z ciągłości $f$ w $z$.
+\end{zarys}
+
+\begin{tw}[Nieskończona różniczkowalność i uogólniony wzór całkowy Cauchy'ego]
+    Jeśli $\fun{f}{U}{\C}$ jest holomorficzna w zbiorze otwartym $U \subs \C$, to $f$ jest \textbf{analityczna} (rozwija się lokalnie w szereg potęgowy) oraz \textbf{nieskończenie wiele razy różniczkowalna} w sensie zespolonym w $U$. Ponadto dla każdego $\overline{D}(z_0, R) \subs U$ (i ogólniej dla krzywej Jordana $\gamma$ jak wyżej z $z_0 \in \Omega$) oraz każdego $n \in \N$:
+    \begin{equation*}
+        f^{(n)}(z_0) = \frac{n!}{2\pi i} \int_{\partial D(z_0, R)} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \dd\zeta.
+    \end{equation*}
+\end{tw}
+
+\begin{dow}[Dowód nieskończonej różniczkowalności funkcji holomorficznych]
+    Ustalmy $z_0 \in U$. Ponieważ $U$ jest otwarty, istnieje $R > 0$ takie, że $\overline{D}(z_0, R) \subs U$. Oznaczmy dodatnio zorientowany okrąg $C := \partial D(z_0, R)$ i ustalmy $z \in D(z_0, R)$.
+
+    \noindent\begin{minipage}[c]{0.64\textwidth}
+        Dla każdego $\zeta \in C$ mamy $\abs{\zeta - z_0} = R$ oraz $q := \frac{\abs{z - z_0}}{R} < 1$. Rozwijając jądro Cauchy'ego w zbieżny szereg geometryczny, otrzymujemy:
+        \begin{equation*}
+            \frac{1}{\zeta - z}
+            = \frac{1}{\zeta - z_0} \cdot \frac{1}{1 - \frac{z - z_0}{\zeta - z_0}}
+            = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}.
+        \end{equation*}
+        Ponieważ $f$ jest ciągła na zwartym okręgu $C$, zachodzi $M := \sup_{\zeta \in C} \abs{f(\zeta)} < \infty$. Dla każdego $\zeta \in C$ i $n \in \N$ mamy oszacowanie $\abs{\frac{f(\zeta)\,(z - z_0)^n}{(\zeta - z_0)^{n+1}}} \mlr \frac{M}{R}\, q^n$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.34\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.72, transform shape]
+            \draw[gray!55, fill=gray!8, dashed] plot[smooth cycle, tension=0.8] coordinates {(-2.0,-1.2) (0.2,-1.6) (2.1,-1.0) (2.0,1.1) (0.1,1.65) (-1.9,1.2)};
+            \node[gray!65!black, font=\scriptsize] at (-1.55, 0.98) {$U$};
+            \fill[blue!10] (0, 0) circle (1.30);
+            \draw[blue!70!black, very thick] (0, 0) circle (1.30);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] (1.30, -0.05) -- (1.30, 0.25);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] (-1.30, 0.05) -- (-1.30, -0.25);
+            \fill[blue!75!black] (0, 0) circle (1.8pt) node[below left, font=\scriptsize] {$z_0$};
+            \fill[red!75!black] (0.52, 0.40) circle (1.8pt) node[right, font=\scriptsize] {$z$};
+            \fill[green!50!black] (130:1.30) circle (1.8pt) node[above left, font=\scriptsize] {$\zeta$};
+            \draw[red!75!black, thick] (0, 0) -- (0.52, 0.40);
+            \draw[green!50!black, dashed] (0, 0) -- (130:1.30) node[midway, left, font=\tiny] {$R$};
+            \node[blue!70!black, font=\scriptsize] at (1.25, -1.10) {$C$};
+            \node[font=\tiny, gray!70!black] at (0, -1.88) {$\abs{z - z_0} < R = \abs{\zeta - z_0}$};
+        \end{tikzpicture}
+    \end{minipage}
+
+    Ponieważ $q < 1$, szereg $\sum_{n=0}^{\infty} \frac{M}{R} q^n$ zbiega, więc z kryterium Weierstrassa szereg $\sum_{n=0}^{\infty} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}(z - z_0)^n$ jest zbieżny \textbf{jednostajnie} względem $\zeta \in C$. Możemy zatem we wzorze całkowym Cauchy'ego scałkować wyraz po wyrazie:
+    \begin{equation*}
+        f(z) = \frac{1}{2\pi i} \int_C \frac{f(\zeta)}{\zeta - z} \dd\zeta
+        = \sum_{n=0}^{\infty} \left(\frac{1}{2\pi i} \int_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \dd\zeta\right) (z - z_0)^n
+        = \sum_{n=0}^{\infty} a_n (z - z_0)^n,
+    \end{equation*}
+    gdzie $a_n := \frac{1}{2\pi i} \int_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \dd\zeta$ nie zależą od $z$. W całym kole $D(z_0, R)$ funkcja $f$ jest więc sumą szeregu potęgowego o promieniu zbieżności $\wlr R$. Na mocy twierdzenia o holomorficzności sumy szeregu potęgowego (zag. 78) funkcja $f$ ma w $D(z_0, R)$ (w szczególności w $z_0$) pochodne zespolone wszystkich rzędów oraz $f^{(n)}(z_0) = n!\, a_n = \frac{n!}{2\pi i} \int_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \dd\zeta$. Wobec dowolności $z_0 \in U$ funkcja $f$ jest nieskończenie wiele razy różniczkowalna w $U$.
+\end{dow}
+
+\begin{wn}[Nierówności Cauchy'ego i twierdzenie Liouville'a]
+    Dla $\overline{D}(z_0, R) \subs U$ i $M = \sup_{\abs{\zeta - z_0} = R}\abs{f(\zeta)}$ z oszacowania ML wynikają \textbf{nierówności Cauchy'ego}: $\abs{f^{(n)}(z_0)} \mlr \frac{n!\, M}{R^n}$ ($n \in \N$). W szczególności dla funkcji całkowitej ograniczonej ($\abs{f} \mlr M$ na $\C$) mamy $\abs{f'(z_0)} \mlr \frac{M}{R} \xrightarrow{R \to \infty} 0$, więc $f' \equiv 0$, czyli $f$ jest stała (\textbf{twierdzenie Liouville'a}).
+\end{wn}

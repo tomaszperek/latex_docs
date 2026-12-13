@@ -1,0 +1,86 @@
+\zagadnienie{127}{Zbiór gęsty, brzegowy i nigdziegęsty}{Definicje zbioru gęstego, brzegowego i nigdziegęstego w przestrzeni metrycznej. Przykłady.}
+
+\begin{defi}[Zbiór gęsty, brzegowy i nigdziegęsty]
+    Niech $(X, d)$ będzie przestrzenią metryczną oraz $A \subs X$. Zbiór $A$ nazywamy w przestrzeni $X$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{gęstym}, jeżeli $\cl(A) = X$;
+        \item \textbf{brzegowym}, jeżeli $\Int(A) = \emptyset$;
+        \item \textbf{nigdziegęstym}, jeżeli $\Int(\cl(A)) = \emptyset$ (tj. domknięcie zbioru $A$ jest zbiorem brzegowym).
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Charakteryzacje i relacje między pojęciami]
+    Niech $(X, d)$ będzie przestrzenią metryczną oraz $A \subs X$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Charakteryzacja gęstości:} $A$ jest gęsty w $X \iff$ dla każdego niepustego zbioru otwartego $U \subs X$ zachodzi $U \cap A \neq \emptyset$ (równoważnie: każda kula otwarta $B(x, r)$ zawiera co najmniej jeden punkt zbioru $A$).
+        \item \textbf{Dualność gęsty $\leftrightarrow$ brzegowy:} $A$ jest brzegowy w $X \iff X \setminus A$ jest gęsty w $X$. Istotnie, z dualności domknięcia i wnętrza mamy $\cl(X \setminus A) = X \setminus \Int(A)$, skąd $\cl(X \setminus A) = X \iff \Int(A) = \emptyset$.
+        \item \textbf{Charakteryzacja nigdziegęstości:} następujące warunki są równoważne:
+        \begin{enumerate}[label=(\alph*), leftmargin=2em]
+            \item $A$ jest nigdziegęsty w $X$ (tj. $\Int(\cl(A)) = \emptyset$);
+            \item zbiór otwarty $X \setminus \cl(A)$ jest gęsty w $X$;
+            \item w każdym niepustym zbiorze otwartym $U \subs X$ istnieje niepusty zbiór otwarty $V \subs U$ (np. kula otwarta) taki, że $V \cap A = \emptyset$.
+        \end{enumerate}
+        \item \textbf{Zależności:} każdy zbiór \textbf{nigdziegęsty jest brzegowy} (bo $A \subs \cl(A) \implies \Int(A) \subs \Int(\cl(A)) = \emptyset$), lecz nie odwrotnie. Dla zbioru \textbf{domkniętego} $F$ oba pojęcia są równoważne ($F$ nigdziegęsty $\iff F$ brzegowy). Żaden zbiór nie może być jednocześnie gęsty i nigdziegęsty (bo $\Int(\cl(A)) = \Int(X) = X \neq \emptyset$), natomiast zbiór \emph{może} być jednocześnie gęsty i brzegowy!
+    \end{enumerate}
+\end{tw}
+
+\begin{przyklad}[Przykłady klasyczne]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Gęste i jednocześnie brzegowe w $\R$:} $\Q$ oraz $\R \setminus \Q$ spełniają $\cl(\Q) = \R$ i $\Int(\Q) = \emptyset$ (podobnie dla $\R \setminus \Q$); żaden z nich nie jest nigdziegęsty, gdyż $\Int(\cl(\Q)) = \R \neq \emptyset$. Analogicznie w $\R^2$: $\Q^2$ jest gęsty i brzegowy.
+        \item \textbf{Gęste, ale niebrzegowe w $\R$:} $\R \setminus \{0\}$ oraz $\R \setminus \Z$ mają domknięcie $\R$ i niepuste wnętrze.
+        \item \textbf{Nigdziegęste (a więc i brzegowe):} w $\R$ są to $\emptyset$, zbiory skończone, $\Z$, zbiór $A := \setof{\frac{1}{n}}{n \in \N_+}$ (domknięcie to $A \cup \{0\}$ o pustym wnętrzu) oraz \textbf{trójkowy zbiór Cantora} $C \subs [0,1]$ (zbiór domknięty mocy $\continuum$, niezawierający żadnego nietrywialnego przedziału, więc $\Int(\cl(C)) = \Int(C) = \emptyset$). W $\R^2$: każda prosta i każdy okrąg są domknięte i nigdziegęste.
+        \item \textbf{Przestrzeń dyskretna $(X, d_{\mathrm{dysk}})$:} dla każdego $A \subs X$ mamy $\Int(A) = \cl(A) = A$; stąd jedynym zbiorem gęstym jest $X$, a jedynym brzegowym (i nigdziegęstym) jest $\emptyset$.
+    \end{enumerate}
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84, transform shape]
+    % Panel 1: Schemat relacji dla (X, d) = (R, |.|)
+    \begin{scope}[xshift=0cm]
+        \draw[rounded corners=6pt, thick, gray!65!black, fill=gray!5] (-3.1,-1.35) rectangle (3.3,1.55);
+        \node[font=\tiny\bfseries, gray!60!black, anchor=north west] at (-3.0,1.50) {Podzbiory $\R$ (np. $[0,1]$ poza)};
+        % Brzegowe
+        \draw[rounded corners=6pt, thick, orange!80!black, fill=orange!10] (-2.90,-1.05) rectangle (0.95,1.12);
+        \node[font=\tiny\bfseries, orange!80!black, anchor=north west] at (-2.80,1.06) {Brzegowe ($\Int A = \emptyset$)};
+        % Nigdziegęste (wewnątrz brzegowych, rozłączne z gęstymi)
+        \draw[rounded corners=5pt, thick, red!75!black, fill=red!12] (-2.70,-0.85) rectangle (-0.45,0.55);
+        \node[font=\scriptsize\bfseries, red!75!black] at (-1.58,0.32) {Nigdziegęste};
+        \node[font=\tiny, red!70!black, align=center] at (-1.58,-0.25) {$\Int(\cl A)=\emptyset$\\$\Z,\; C,\; \{1/n\}$};
+        % Gęste (przecinają brzegowe, rozłączne z nigdziegęstymi)
+        \draw[rounded corners=6pt, thick, blue!70!black, fill=blue!10, fill opacity=0.65] (-0.10,-0.85) rectangle (3.10,1.12);
+        \node[font=\tiny\bfseries, blue!70!black, anchor=north east] at (3.00,1.06) {Gęste ($\cl A = \R$)};
+        \node[font=\tiny, blue!70!black, align=center] at (2.05,-0.15) {$\R\setminus\{0\}$\\$\R\setminus\Z$};
+        % Część wspólna gęste & brzegowe
+        \node[font=\tiny\bfseries, green!45!black, align=center] at (0.42,-0.15) {$\Q$,\\$\R\!\setminus\!\Q$};
+        \node[font=\scriptsize] at (0.1,-1.72) {(a) relacje między klasami podzbiorów};
+    \end{scope}
+
+    % Panel 2: Zbiór Cantora (nigdziegęsty mocy c)
+    \begin{scope}[xshift=7.8cm]
+        \node[font=\scriptsize\bfseries, red!75!black] at (2.25, 1.38) {Zbiór Cantora $C = \bigcap_{k=0}^\infty C_k$ (nigdziegęsty)};
+        % C_0
+        \node[left, font=\tiny] at (-0.1, 0.90) {$C_0$};
+        \draw[line width=2.4pt, blue!70!black] (0, 0.90) -- (4.5, 0.90);
+        % C_1
+        \node[left, font=\tiny] at (-0.1, 0.35) {$C_1$};
+        \draw[line width=2.4pt, blue!70!black] (0, 0.35) -- (1.5, 0.35);
+        \draw[line width=2.4pt, blue!70!black] (3.0, 0.35) -- (4.5, 0.35);
+        % C_2
+        \node[left, font=\tiny] at (-0.1, -0.20) {$C_2$};
+        \foreach \a/\b in {0/0.5, 1.0/1.5, 3.0/3.5, 4.0/4.5} {
+            \draw[line width=2.4pt, blue!70!black] (\a, -0.20) -- (\b, -0.20);
+        }
+        % C_3
+        \node[left, font=\tiny] at (-0.1, -0.75) {$C_3$};
+        \foreach \a in {0, 0.333, 1.0, 1.333, 3.0, 3.333, 4.0, 4.333} {
+            \draw[line width=2.4pt, red!75!black] (\a, -0.75) -- (\a+0.167, -0.75);
+        }
+        \node[font=\tiny, gray!70!black] at (0, -1.12) {$0$};
+        \node[font=\tiny, gray!70!black] at (1.5, -1.12) {$1/3$};
+        \node[font=\tiny, gray!70!black] at (3.0, -1.12) {$2/3$};
+        \node[font=\tiny, gray!70!black] at (4.5, -1.12) {$1$};
+        \node[font=\scriptsize] at (2.25,-1.72) {(b) konstrukcja zbioru Cantora ($\Int(C)=\emptyset$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}

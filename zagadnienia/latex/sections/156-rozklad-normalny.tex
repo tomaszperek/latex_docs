@@ -1,0 +1,71 @@
+\zagadnienie{156}{Rozkład normalny, własności, zastosowanie}{Rozkład normalny, własności, zastosowanie.}
+
+\begin{defi}[Rozkład normalny $N(\mu, \sigma^2)$ i standardowy $N(0,1)$]
+    Zmienna losowa $X$ ma \textbf{rozkład normalny} (Gaussa) z parametrami $\mu \in \R$ i $\sigma^2 > 0$ ($\sigma > 0$), co zapisujemy $X \sim N(\mu, \sigma^2)$, jeżeli jest zmienną typu ciągłego o gęstości:
+    \[
+        \varphi_{\mu,\sigma}(x) \;=\; \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right), \qquad x \in \R.
+    \]
+    Dla $\mu = 0$ i $\sigma = 1$ otrzymujemy \textbf{standardowy rozkład normalny} $N(0,1)$ o gęstości $\varphi(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ oraz dystrybuancie $\Phi(x) = \int_{-\infty}^x \varphi(t)\dd t$. Funkcja $\Phi$ nie wyraża się przez funkcje elementarne (jej wartości są stablicowane), spełnia tożsamość symetrii $\Phi(-x) = 1 - \Phi(x)$. (Dla $\sigma = 0$ przyjmuje się niekiedy rozkład zdegenerowany $\delta_\mu$.)
+\end{defi}
+
+\begin{tw}[Własności rozkładu normalnego]
+    Niech $X \sim N(\mu, \sigma^2)$ ($\sigma > 0$). Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Kształt krzywej Gaussa:} $\varphi_{\mu,\sigma}(x) > 0$ dla $x \in \R$, wykres jest symetryczny względem prostej $x = \mu$, osiąga jedyne maksimum globalne w $x = \mu$ równe $\frac{1}{\sigma\sqrt{2\pi}}$, ma dokładnie dwa \textbf{punkty przegięcia} w $x = \mu \pm \sigma$ oraz asymptotę poziomą $y = 0$ przy $x \to \pm\infty$.
+        \item \textbf{Momenty:} $\EE X = \mu$ oraz $\Var(X) = \sigma^2$ (odchylenie standardowe wynosi $\sigma$). Istnieją momenty wszystkich rzędów: nieparzyste centralne znikają, a parzyste wynoszą $\EE[(X-\mu)^{2k}] = (2k-1)!!\,\sigma^{2k}$ ($k \in \N_+$).
+        \item \textbf{Przekształcenia afiniczne i standaryzacja:} dla dowolnych $a \neq 0$ i $b \in \R$ zachodzi
+        \[
+            aX + b \;\sim\; N(a\mu + b,\; a^2\sigma^2).
+        \]
+        W szczególności zmienna standaryzowana $Z := \frac{X-\mu}{\sigma}$ ma rozkład $N(0,1)$, skąd $F_X(x) = \Phi\!\left(\frac{x-\mu}{\sigma}\right)$.
+        \item \textbf{Funkcja charakterystyczna i addytywność:} $\psi_X(t) = \EE[e^{itX}] = \exp\!\left(i\mu t - \frac{1}{2}\sigma^2 t^2\right)$ ($t \in \R$). Wynika stąd, że dla niezależnych $X_k \sim N(\mu_k, \sigma_k^2)$ ($k=1,\dots,n$) mamy $\sum_{k=1}^n X_k \sim N\bigl(\sum \mu_k, \sum \sigma_k^2\bigr)$.
+        \item \textbf{Reguła trzech sigm ($1\sigma / 2\sigma / 3\sigma$):}
+        \[
+            \PP(|X - \mu| \mlr \sigma) \approx 68{,}27\%, \qquad \PP(|X - \mu| \mlr 2\sigma) \approx 95{,}45\%, \qquad \PP(|X - \mu| \mlr 3\sigma) \approx 99{,}73\%.
+        \]
+    \end{enumerate}
+\end{tw}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.55, yscale=1.05, >=Stealth]
+    % Obszary pod krzywą y = 5.5 * (1/sqrt(2pi)) * exp(-x^2/2) = 2.1942 * exp(-x^2/2)
+    \fill[blue!10, domain=-3:3, samples=80] (-3,0) -- plot (\x, {2.1942*exp(-\x*\x/2)}) -- (3,0) -- cycle;
+    \fill[blue!22, domain=-2:2, samples=70] (-2,0) -- plot (\x, {2.1942*exp(-\x*\x/2)}) -- (2,0) -- cycle;
+    \fill[blue!38, domain=-1:1, samples=50] (-1,0) -- plot (\x, {2.1942*exp(-\x*\x/2)}) -- (1,0) -- cycle;
+    % Linie pionowe w +-1, +-2, +-3 i 0
+    \draw[dashed, blue!60!black] (0,0) -- (0,2.1942);
+    \foreach \k in {-2,-1,1,2} {
+        \draw[dotted, blue!65!black] (\k,0) -- (\k,{2.1942*exp(-\k*\k/2)});
+    }
+    % Krzywa Gaussa
+    \draw[very thick, blue!75!black, domain=-3.75:3.75, samples=120, smooth] plot (\x, {2.1942*exp(-\x*\x/2)});
+    % Oś x i przerywana oś symetrii w x = \mu (nie sugerujemy, że \mu = 0)
+    \draw[->, gray!80] (-3.95,0) -- (4.05,0) node[right, black, font=\scriptsize] {$x$};
+    \draw[dashed, blue!60!black] (0,0) -- (0,2.50);
+    \node[blue!75!black, font=\scriptsize] at (-2.35,1.88) {$y = \varphi_{\mu,\sigma}(x)$};
+    % Znaczniki na osi x
+    \foreach \x/\lab in {-3/{\mu-3\sigma}, -2/{\mu-2\sigma}, -1/{\mu-\sigma}, 0/{\mu}, 1/{\mu+\sigma}, 2/{\mu+2\sigma}, 3/{\mu+3\sigma}} {
+        \draw[gray!80] (\x,0.06) -- (\x,-0.06);
+        \node[font=\scriptsize, below] at (\x,-0.06) {$\lab$};
+    }
+    % Punkty przegięcia w +-1 (y = 2.1942 * e^{-0.5} = 1.3309) i maksimum w (0, 2.1942)
+    \node[circle, fill=blue!75!black, inner sep=1.4pt] at (0,2.1942) {};
+    \node[circle, fill=red!75!black, inner sep=1.4pt] at (-1,1.3309) {};
+    \node[circle, fill=red!75!black, inner sep=1.4pt] at (1,1.3309) {};
+    \draw[<-, red!75!black, thin] (1.06,1.36) -- (1.85,1.82) node[right, font=\scriptsize, align=left] {punkty przegięcia\\$\mu \pm \sigma$};
+    \node[blue!75!black, font=\scriptsize, anchor=west] at (0.12,2.24) {$\frac{1}{\sigma\sqrt{2\pi}}$};
+    % Etykiety procentowe w przedziałach (pod osią x, 3 poziomy)
+    \draw[<->, blue!75!black, thick] (-1,-0.55) -- (1,-0.55) node[midway, fill=white, inner sep=1.5pt, font=\scriptsize\bfseries] {$68{,}27\%\; (1\sigma)$};
+    \draw[<->, blue!60!black, thick] (-2,-0.92) -- (2,-0.92) node[midway, fill=white, inner sep=1.5pt, font=\scriptsize\bfseries] {$95{,}45\%\; (2\sigma)$};
+    \draw[<->, blue!45!black, thick] (-3,-1.29) -- (3,-1.29) node[midway, fill=white, inner sep=1.5pt, font=\scriptsize\bfseries] {$99{,}73\%\; (3\sigma)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{uwaga}[Główne zastosowania rozkładu normalnego]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Centralne Twierdzenie Graniczne (CTG):} rozkład normalny jest granicą rozkładów unormowanych sum dużej liczby niezależnych zmiennych losowych o skończonej wariancji. Tłumaczy to powszechność rozkładu Gaussa przy opisie wielkości będących efektem nakładania się wielu drobnych, niezależnych czynników (np.\ cechy biometryczne, błędy pomiarowe, szum termiczny).
+        \item \textbf{Metrologia i kontrola jakości:} model losowych błędów pomiarów; reguła $3\sigma$ wyznacza granice kontrolne procesów produkcyjnych (metodologia \emph{Six Sigma}) i służy do identyfikacji obserwacji odstających.
+        \item \textbf{Statystyka matematyczna:} fundament wnioskowania parametrycznego --- konstrukcja przedziałów ufności dla średniej, test $Z$, regresja liniowa z błędem normalnym, a także definicja kluczowych rozkładów próbkowych ($\chi^2$, $t$-Studenta, $F$-Snedecora).
+        \item \textbf{Nauki ścisłe i finanse:} opis dyfuzji i ruchu Browna (proces Wienera $W_t \sim N(0, t)$), rozkład składowych prędkości cząsteczek w gazie (prowadzący do rozkładu Maxwella--Boltzmanna) oraz modelowanie logarytmicznych stóp zwrotu (model Blacka--Scholesa).
+    \end{enumerate}
+\end{uwaga}

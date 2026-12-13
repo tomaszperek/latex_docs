@@ -1,0 +1,67 @@
+\zagadnienie{79}{Twierdzenie Cauchy'ego o całce po krzywej zamkniętej}{Twierdzenie Cauchy'ego o całce z funkcji holomorficznej po krzywej zamkniętej. Szkic dowodu tego twierdzenia w wersji dla trójkąta.}
+
+Dla przedziałami gładkiej krzywej $\gamma \colon [a, b] \to U$ (o długości $L(\gamma)$) oraz funkcji ciągłej $\fun{f}{U}{\C}$ definiujemy $\int_\gamma f(z)\dd z := \int_a^b f(\gamma(t))\gamma'(t)\dd t$. Zachodzi \textbf{oszacowanie ML}: $\abs{\int_\gamma f(z)\dd z} \mlr \sup_{z \in \gamma}\abs{f(z)} \cdot L(\gamma)$.
+
+\begin{tw}[Cauchy'ego--Goursata dla trójkąta]
+    Niech $U \subs \C$ będzie zbiorem otwartym, $\fun{f}{U}{\C}$ funkcją holomorficzną, a $\Delta \subs U$ domkniętym trójkątem (wraz z wnętrzem) o brzegu $\partial\Delta$ zorientowanym dodatnio. Wówczas $\int_{\partial\Delta} f(z)\dd z = 0$.
+\end{tw}
+
+\begin{tw}[Cauchy'ego dla obszarów gwiaździstych i jednospójnych]
+    Niech $U \subs \C$ będzie obszarem jednospójnym (w szczególności gwiaździstym lub wypukłym), a $\fun{f}{U}{\C}$ funkcją holomorficzną. Wówczas dla każdej zamkniętej, przedziałami gładkiej krzywej $\gamma \subs U$ zachodzi $\int_\gamma f(z)\dd z = 0$. Równoważnie: $f$ posiada w $U$ funkcję pierwotną $F \in \mathcal{O}(U)$ ($F' = f$), a całka $\int_\gamma f(z)\dd z$ zależy wyłącznie od końców krzywej $\gamma$.
+\end{tw}
+
+\begin{zarys}[Szkic dowodu twierdzenia Cauchy'ego--Goursata dla trójkąta]
+    Niech $\Delta_0 := \Delta$, $I := \abs{\int_{\partial\Delta_0} f(z)\dd z}$, $L_0 := L(\partial\Delta_0)$ oraz $d_0 := \diam(\Delta_0)$.
+
+    \noindent\begin{minipage}[c]{0.61\textwidth}
+        \textbf{Krok 1 (Podział trójkąta).} Łącząc środki boków $\Delta_0$, dzielimy go na $4$ przystające trójkąty $\Delta_0^{(1)}, \dots, \Delta_0^{(4)}$ o dodatnio zorientowanych brzegach. Krawędzie wewnętrzne są przebiegnięte dwukrotnie w przeciwnych kierunkach, więc ich całki znoszą się parami:
+        $\int_{\partial\Delta_0} f(z)\dd z = \sum_{j=1}^{4} \int_{\partial\Delta_0^{(j)}} f(z)\dd z$.
+        Z nierówności trójkąta istnieje $j \in \{1, 2, 3, 4\}$ takie, że dla $\Delta_1 := \Delta_0^{(j)}$ mamy $\abs{\int_{\partial\Delta_1} f} \wlr \frac{1}{4} I$, przy czym $L(\partial\Delta_1) = \frac{1}{2} L_0$ oraz $\diam(\Delta_1) = \frac{1}{2} d_0$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.37\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.70, transform shape]
+            \coordinate (A) at (0, 0);
+            \coordinate (B) at (3.6, 0);
+            \coordinate (C) at (1.55, 2.75);
+            \coordinate (Mab) at ($(A)!0.5!(B)$);
+            \coordinate (Mbc) at ($(B)!0.5!(C)$);
+            \coordinate (Mca) at ($(C)!0.5!(A)$);
+            \fill[blue!15] (Mab) -- (Mbc) -- (Mca) -- cycle;
+            \draw[blue!70!black, thick] (A) -- (B) -- (C) -- cycle;
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] ($(A)!0.18!(Mab)$) -- ($(A)!0.65!(Mab)$);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] ($(Mab)!0.18!(B)$) -- ($(Mab)!0.65!(B)$);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] ($(B)!0.18!(Mbc)$) -- ($(B)!0.65!(Mbc)$);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] ($(Mbc)!0.18!(C)$) -- ($(Mbc)!0.65!(C)$);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] ($(C)!0.18!(Mca)$) -- ($(C)!0.65!(Mca)$);
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, thick] ($(Mca)!0.18!(A)$) -- ($(Mca)!0.65!(A)$);
+            \draw[red!75!black, thick] (Mab) -- (Mbc) -- (Mca) -- cycle;
+            \draw[-{Stealth[length=3.5pt]}, red!75!black] ($(Mab)!0.32!(Mbc)+(-0.12,0.04)$) -- ($(Mab)!0.68!(Mbc)+(-0.12,0.04)$);
+            \draw[-{Stealth[length=3.5pt]}, red!75!black] ($(Mbc)!0.32!(Mab)+(0.12,-0.04)$) -- ($(Mbc)!0.68!(Mab)+(0.12,-0.04)$);
+            \draw[-{Stealth[length=3.5pt]}, red!75!black] ($(Mbc)!0.32!(Mca)+(0,-0.11)$) -- ($(Mbc)!0.68!(Mca)+(0,-0.11)$);
+            \draw[-{Stealth[length=3.5pt]}, red!75!black] ($(Mca)!0.32!(Mbc)+(0,0.11)$) -- ($(Mca)!0.68!(Mbc)+(0,0.11)$);
+            \draw[-{Stealth[length=3.5pt]}, red!75!black] ($(Mca)!0.32!(Mab)+(0.12,0.04)$) -- ($(Mca)!0.68!(Mab)+(0.12,0.04)$);
+            \draw[-{Stealth[length=3.5pt]}, red!75!black] ($(Mab)!0.32!(Mca)+(-0.12,-0.04)$) -- ($(Mab)!0.68!(Mca)+(-0.12,-0.04)$);
+            \fill[green!50!black] (1.68, 0.92) circle (1.8pt) node[right, font=\scriptsize] {$z_0$};
+            \node[blue!70!black, font=\scriptsize\bfseries] at (1.72, 0.56) {$\Delta_1$};
+            \node[blue!70!black, font=\scriptsize] at (3.25, 2.35) {$\Delta_0$};
+        \end{tikzpicture}
+    \end{minipage}
+
+    \textbf{Krok 2 (Ciąg zstępujący i twierdzenie Cantora).} Indukcyjnie dostajemy zstępujący ciąg domkniętych trójkątów $\Delta_0 \sups \Delta_1 \sups \Delta_2 \sups \dots$ spełniających dla każdego $n \in \N$:
+    \begin{equation*}
+        L(\partial\Delta_n) = 2^{-n} L_0, \qquad \diam(\Delta_n) = 2^{-n} d_0 \xrightarrow{n \to \infty} 0, \qquad I \mlr 4^n \abs{\int_{\partial\Delta_n} f(z)\dd z}.
+    \end{equation*}
+    Z twierdzenia Cantora o zstępującym ciągu zbiorów zwartych w $\C$ istnieje jedyny punkt $z_0 \in \bigcap_{n=0}^{\infty} \Delta_n \subs \Delta_0 \subs U$.
+
+    \textbf{Krok 3 (Oszacowanie z różniczkowalności w $z_0$).} Ustalmy $\eps > 0$. Ponieważ $f$ jest różniczkowalna w $z_0$, istnieje $\delta > 0$ takie, że dla $\abs{z - z_0} < \delta$ mamy $f(z) = f(z_0) + f'(z_0)(z - z_0) + \eta(z)(z - z_0)$, gdzie $\abs{\eta(z)} < \eps$.
+    Dla dostatecznie dużego $n$ zachodzi $\Delta_n \subs D(z_0, \delta)$. Funkcje $1$ oraz $z - z_0$ mają funkcje pierwotne ($z$ oraz $\frac{1}{2}(z-z_0)^2$), więc ich całki po $\partial\Delta_n$ wynoszą $0$. Ponieważ dla $z \in \partial\Delta_n$ jest $\abs{z - z_0} \mlr \diam(\Delta_n) = 2^{-n} d_0$, oszacowanie ML daje:
+    \begin{equation*}
+        I \mlr 4^n \abs{\int_{\partial\Delta_n} \eta(z)(z - z_0)\dd z} \mlr 4^n \cdot \eps \cdot (2^{-n} d_0) \cdot (2^{-n} L_0) = \eps \, d_0 L_0.
+    \end{equation*}
+    Wobec dowolności $\eps > 0$ otrzymujemy $I = 0$, czyli $\int_{\partial\Delta} f(z)\dd z = 0$.
+\end{zarys}
+
+\begin{uwaga}
+    Założenie jednospójności $U$ jest istotne: $f(z) = \frac{1}{z}$ jest holomorficzna na $\C \setminus \{0\}$, lecz $\int_{\abs{z}=1} \frac{\dd z}{z} = 2\pi i \neq 0$. Ponadto dowód Goursata \textbf{nie wymaga} założenia ciągłości $f'$ (wystarcza sama różniczkowalność zespolona w każdym punkcie $U$).
+\end{uwaga}

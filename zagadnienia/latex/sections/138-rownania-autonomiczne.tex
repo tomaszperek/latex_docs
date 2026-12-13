@@ -1,0 +1,74 @@
+\zagadnienie{138}{Równania autonomiczne I rzędu}{Równanie różniczkowe zwyczajne I-go rzędu nie zawierające zmiennej niezależnej (tzw. równania autonomiczne), metoda rozwiązywania, przykład.}
+
+\begin{defi}[Równanie autonomiczne i rozwiązania stacjonarne]
+    \textbf{Równaniem autonomicznym I rzędu} nazywamy równanie $y' = f(y)$, którego prawa strona nie zależy jawnie od zmiennej niezależnej $x$, gdzie $\fun{f}{J}{\R}$ jest ciągła na przedziale otwartym $J \subs \R$. Każdy pierwiastek $y_* \in J$ równania $f(y_*) = 0$ nazywamy \textbf{punktem krytycznym (położeniem równowagi)}, a funkcję stałą $y(x) \equiv y_*$ ($x \in \R$) --- \textbf{rozwiązaniem stacjonarnym}.
+\end{defi}
+
+\begin{fakt}[Własności jakościowe i portret fazowy 1D]
+    Dla równania autonomicznego $y' = f(y)$ zachodzą:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Niezmienniczość względem przesunięć:} jeśli $\fun{\varphi}{I}{\R}$ jest rozwiązaniem, to dla każdego $c \in \R$ funkcja $\psi(x) = \varphi(x - c)$ jest rozwiązaniem na $I + c$ (krzywe całkowe powstają przez przesunięcia poziome).
+        \item \textbf{Monotoniczność:} jeśli $f$ jest lokalnie lipschitzowska, to z jednoznaczności żadne rozwiązanie niestacjonarne nie przecina prostej $y = y_*$; na każdym przedziale stałego znaku $f$ rozwiązania są ściśle monotoniczne ($f > 0$ rosnące, $f < 0$ malejące).
+        \item \textbf{Linia fazowa i stabilność:} oznaczając na osi $Oy$ zera $f$ oraz strzałki kierunku ($\uparrow$ dla $f>0$, $\downarrow$ dla $f<0$), otrzymujemy 1D \textbf{portret fazowy}. Dla izolowanego punktu krytycznego $y_*$: zmiana znaku $f$ z $+$ na $-$ (np.\ $f'(y_*) < 0$) daje punkt \textbf{asymptotycznie stabilny (przyciągający)}; z $-$ na $+$ (np.\ $f'(y_*) > 0$) --- \textbf{niestabilny (odpychający)}; brak zmiany znaku --- \textbf{półstabilny}.
+    \end{enumerate}
+\end{fakt}
+
+\textbf{Metoda rozwiązywania równania $y' = f(y)$:}
+\begin{enumerate}[label=\textbf{Krok \arabic*.}, leftmargin=4.2em]
+    \item Wyznaczamy wszystkie rozwiązania stacjonarne $y(x) \equiv y_*$, rozwiązując równanie $f(y) = 0$.
+    \item Na każdym przedziale $J_k \subs J$, gdzie $f(y) \neq 0$, rozdzielamy zmienne $\frac{\dd y}{f(y)} = \dd x$ i całkujemy:
+    \begin{equation*}
+        G(y) := \int \frac{\dd y}{f(y)} = x + C \quad (C \in \R), \qquad \text{a dla } y(x_0) = y_0:\quad \int_{y_0}^{y(x)} \frac{\dd u}{f(u)} = x - x_0.
+    \end{equation*}
+    Ponieważ $G'(y) = 1/f(y) \neq 0$, funkcja $G$ jest ściśle monotoniczna na $J_k$, więc istnieje $G^{-1} \in C^1$ dająca $y(x) = G^{-1}(x + C)$.
+\end{enumerate}
+
+\begin{przyklad}[Równanie logistyczne Verhulsta $y' = y(1 - y)$]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.55\textwidth}
+        Model wzrostu populacji w środowisku o pojemności $K = 1$.\\[2pt]
+        \textbf{Krok 1.} $f(y) = y(1-y) = 0 \iff y \in \{0, 1\}$. Dwa rozwiązania stacjonarne: $y \equiv 0$ (niestabilne, $f'(0) = 1 > 0$) oraz $y \equiv 1$ (asymptotycznie stabilne, $f'(1) = -1 < 0$).\\[2pt]
+        \textbf{Krok 2.} Dla $y \notin \{0, 1\}$ rozkładamy na ułamki proste:
+        \begin{equation*}
+            \int \left(\frac{1}{y} + \frac{1}{1 - y}\right)\dd y = \ln\abs{\frac{y}{1 - y}} = x + C_1.
+        \end{equation*}
+        Stąd $\frac{y}{1 - y} = C e^x$ ($C = \pm e^{C_1} \neq 0$), czyli po rozwikłaniu:
+        \begin{equation*}
+            y(x) = \frac{C e^x}{1 + C e^x} = \frac{1}{1 + A e^{-x}}, \qquad A = C^{-1} \neq 0.
+        \end{equation*}
+        Dla $C = 0$ odzyskujemy $y \equiv 0$, a $y \equiv 1$ odpowiada $A = 0$. Dla zagadnienia Cauchy'ego $y(0) = y_0$:
+        \begin{equation*}
+            y(x) = \frac{y_0 e^x}{1 - y_0 + y_0 e^x}.
+        \end{equation*}
+        Dla $y_0 \in (0, 1)$ rozwiązanie istnieje na całym $\R$ (krzywa sigmoidalna: $\lim_{x\to-\infty} y = 0$, $\lim_{x\to+\infty} y = 1$). Dla $y_0 > 1$ lub $y_0 < 0$ mianownik zeruje się w $x_* = \ln\frac{y_0 - 1}{y_0}$ (pionowa asymptota).
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.43\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.74, transform shape]
+            % Linia fazowa 1D po lewej
+            \draw[-{Stealth[length=4pt]}, black, thick] (-1.25, -1.1) -- (-1.25, 2.7) node[above, font=\scriptsize] {$y$ (linia fazowa)};
+            \draw[-{Stealth[length=4pt]}, red!75!black, very thick] (-1.25, 2.35) -- (-1.25, 1.85);
+            \draw[-{Stealth[length=4pt]}, blue!70!black, very thick] (-1.25, 0.55) -- (-1.25, 1.15);
+            \draw[-{Stealth[length=4pt]}, red!75!black, very thick] (-1.25, -0.3) -- (-1.25, -0.8);
+            \fill[green!50!black] (-1.25, 1.5) circle (2.6pt) node[left=3pt, font=\scriptsize] {$1$};
+            \draw[red!75!black, fill=white, thick] (-1.25, 0) circle (2.6pt) node[left=3pt, font=\scriptsize] {$0$};
+            % Układ (x, y) po prawej
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-0.2, 0) -- (4.3, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (1.8, -1.1) -- (1.8, 2.7) node[above, font=\scriptsize] {$y$};
+            % Rozwiązania stacjonarne (skala y: 1.5 cm = 1)
+            \draw[green!50!black, very thick] (0, 1.5) -- (4.1, 1.5) node[right, font=\tiny\bfseries] {$y\equiv 1$};
+            \draw[red!75!black, very thick, dashed] (0, 0) -- (4.1, 0);
+            \node[below, red!75!black, font=\tiny\bfseries] at (3.6, -0.05) {$y\equiv 0$};
+            % Krzywe w pasie (0, 1)
+            \foreach \s in {0.9, 1.8, 2.7}{
+                \draw[blue!70!black, thick, domain=0.05:4.05, samples=60] plot (\x, {1.5/(1 + exp(-1.5*(\x - \s)))});
+            }
+            % Krzywe dla y > 1 i y < 0 (dokładne dziedziny w obrębie y in [-1.05, 2.55], bez płaskich odcinków)
+            \draw[orange!80!black, thick, domain=1.39:4.05, samples=50] plot (\x, {1.5/(1 - exp(-1.5*(\x - 0.8)))});
+            \draw[orange!80!black, thick, domain=2.69:4.05, samples=50] plot (\x, {1.5/(1 - exp(-1.5*(\x - 2.1)))});
+            \draw[orange!80!black, thick, domain=0.05:2.01, samples=50] plot (\x, {1.5/(1 - exp(-1.5*(\x - 2.6)))});
+            % Strzałka przesunięcia poziomego
+            \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, black!70] (0.9, 0.75) -- (2.7, 0.75);
+            \node[black!75, fill=white, inner sep=1pt, font=\tiny] at (1.8, 0.98) {przesunięcie};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

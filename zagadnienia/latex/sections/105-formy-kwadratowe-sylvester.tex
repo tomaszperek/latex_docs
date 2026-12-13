@@ -1,0 +1,82 @@
+\zagadnienie{105}{Formy kwadratowe i kryterium Sylvestera}{Formy kwadratowe. Dodatnia i ujemna określoność form kwadratowych - twierdzenie Sylvestera.}
+
+\begin{defi}[Forma kwadratowa i jej macierz]
+    Niech $V$ będzie $n$-wymiarową przestrzenią liniową nad $\R$. \textbf{Formą kwadratową} na $V$ nazywamy funkcję $\fun{Q}{V}{\R}$ postaci $Q(v) := B(v, v)$, gdzie $\fun{B}{V \times V}{\R}$ jest symetryczną formą dwuliniową (wyznaczoną jednoznacznie przez $Q$ wzorem polaryzacyjnym $B(u, v) = \frac{1}{2}\bigl(Q(u + v) - Q(u) - Q(v)\bigr)$). W bazie $E = (e_1, \dots, e_n)$ dla wektora o współrzędnych $x = (x_1, \dots, x_n)^T \in \Rn$ zachodzi $Q(x) = x^T A x = \sum_{i,j=1}^n a_{ij} x_i x_j = \sum_{i=1}^n a_{ii} x_i^2 + 2\sum_{i < j} a_{ij} x_i x_j$, gdzie $A = [B(e_i, e_j)]_{n \times n} \in M_n(\R)$ jest jednoznacznie określoną \textbf{macierzą symetryczną} ($A^T = A$) formy $Q$ w bazie $E$. Przy zmianie bazy ($x = Py$) macierz zmienia się przez kongruencję: $A' = P^T A P$.
+\end{defi}
+
+\begin{defi}[Klasyfikacja określoności formy kwadratowej]
+    Formę kwadratową $Q$ (i jej macierz symetryczną $A$) nazywamy:
+    \begin{itemize}
+        \item \textbf{dodatnio} (resp.\ \textbf{ujemnie}) \textbf{określoną}, jeśli $\forall_{x \neq 0}\; Q(x) > 0$ (resp.\ $Q(x) < 0$), tj.\ wszystkie wartości własne $A$ są $>0$ (resp.\ $<0$);
+        \item \textbf{dodatnio} (resp.\ \textbf{ujemnie}) \textbf{półokreśloną}, jeśli $\forall_x\; Q(x) \wlr 0$ (resp.\ $Q(x) \mlr 0$);
+        \item \textbf{nieokreśloną}, jeśli istnieją $u, w \in V$ takie, że $Q(u) > 0$ oraz $Q(w) < 0$.
+    \end{itemize}
+    (Określoność nie zależy od bazy; formy dodatnio określone odpowiadają dokładnie iloczynom skalarnym.)
+\end{defi}
+
+\begin{tw}[Kryterium Sylvestera]
+    Niech $A = [a_{ij}] \in M_n(\R)$ będzie macierzą symetryczną formy kwadratowej $Q$, a $\Delta_k := \det [a_{ij}]_{1 \mlr i,j \mlr k}$ ($k = 1, \dots, n$) jej \textbf{wiodącymi minorami głównymi} (wyznacznikami lewych górnych podmacierzy $A_k$ rozmiaru $k \times k$). Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $Q$ jest \textbf{dodatnio określona} $\iff \Delta_k > 0$ dla każdego $k = 1, \dots, n$;
+        \item $Q$ jest \textbf{ujemnie określona} $\iff (-1)^k \Delta_k > 0$ dla każdego $k = 1, \dots, n$ (tj. $\Delta_1 < 0,\; \Delta_2 > 0,\; \Delta_3 < 0,\; \dots$).
+    \end{enumerate}
+\end{tw}
+\begin{zarys}
+    (1) $(\Rightarrow)$ Jeśli $Q > 0$, to obcięcie $Q$ do $\lin(e_1, \dots, e_k)$ o macierzy $A_k$ jest także dodatnio określone, więc wszystkie wartości własne $A_k$ są dodatnie, a ich iloczyn $\Delta_k = \det A_k > 0$ (alternatywnie: $A_k$ jest macierzą Grama bazy dla iloczynu zadanego przez $Q$).
+    $(\Leftarrow)$ Indukcja po $n$: dla $n = 1$ jest $\Delta_1 = a_{11} > 0$. Dla $n \wlr 2$ z założenia indukcyjnego $A_{n-1}$ jest dodatnio określona, więc istnieje macierz dolnotrójkątna $L$ z jedynkami na przekątnej ($\det L = 1$), dla której $A = L D L^T$ z $D = \diag(d_1, \dots, d_{n-1}, d_n)$ i $d_1, \dots, d_{n-1} > 0$ (wówczas $A_{n-1} = L_{n-1} D_{n-1} L_{n-1}^T$, więc $d_1 \cdots d_{n-1} = \Delta_{n-1}$). Ponieważ $\Delta_n = \det A = d_1 \cdots d_{n-1} d_n > 0$, mamy $d_n = \Delta_n / \Delta_{n-1} > 0$, skąd $Q > 0$.
+    (2) $Q$ jest ujemnie określona $\iff$ $-Q$ (o macierzy $-A$) jest dodatnio określona; z własności wyznacznika $\Delta_k(-A) = (-1)^k \Delta_k(A)$, co po zastosowaniu (1) daje warunek $(-1)^k \Delta_k > 0$.
+\end{zarys}
+
+\begin{uwaga}[Pułapka przy półokreśloności]
+    Warunek $\Delta_k \wlr 0$ dla samych minorów \emph{wiodących} \textbf{nie wystarcza} do dodatniej półokreśloności! Na przykład $A = \bigl(\begin{smallmatrix} 0 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$ ma $\Delta_1 = \Delta_2 = 0$, ale $Q(x, y) = -y^2 \mlr 0$ jest ujemnie półokreślona. Do dodatniej półokreśloności wymagana jest nieujemność \textbf{wszystkich} minorów głównych (tj. wszystkich symetrycznych podmacierzy $k \times k$).
+\end{uwaga}
+
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \vspace{0pt}
+    \begin{przyklad}[Zastosowanie kryterium Sylvestera w $\R^3$]
+        Zbadajmy określoność formy $Q(x, y, z) = 2x^2 + 3y^2 + 2z^2 + 2xy - 2yz$. Jej macierz symetryczna to
+        \[
+            A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 3 & -1 \\ 0 & -1 & 2 \end{pmatrix}.
+        \]
+        Obliczamy wiodące minory główne:
+        \[
+            \Delta_1 = 2 > 0, \quad \Delta_2 = \begin{vmatrix} 2 & 1 \\ 1 & 3 \end{vmatrix} = 5 > 0,
+        \]
+        $\Delta_3 = \det A = 2(6 - 1) - 1(2) = 8 > 0$. Na mocy kryterium Sylvestera forma $Q$ jest \textbf{dodatnio określona}. (W analizie: dodatnio określony hesjan $D^2 f(x_0)$ daje ostre minimum lokalne).
+    \end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{4pt}
+    \centering
+    \begin{tikzpicture}[scale=0.61, transform shape]
+        % Lewy wykres: dodatnio określona x^2 + 2y^2 = c
+        \begin{scope}[shift={(0,0)}]
+            \draw[->, >=Stealth, gray!65] (-1.55,0) -- (1.6,0) node[right, font=\scriptsize] {$x$};
+            \draw[->, >=Stealth, gray!65] (0,-1.35) -- (0,1.45) node[above, font=\scriptsize] {$y$};
+            \foreach \r in {0.45, 0.85, 1.25} {
+                \draw[blue!70!black, thick] (0,0) ellipse ({\r} and {0.7*\r});
+            }
+            \fill[red!75!black] (0,0) circle (2pt);
+            \node[blue!70!black, font=\scriptsize, align=center] at (0,-1.65) {$Q > 0$: $x^2 + 2y^2 = c$ \\ (elipsy, min w $0$)};
+        \end{scope}
+        % Prawy wykres: nieokreślona x^2 - y^2 = c
+        \begin{scope}[shift={(3.75,0)}]
+            \draw[->, >=Stealth, gray!65] (-1.55,0) -- (1.6,0) node[right, font=\scriptsize] {$x$};
+            \draw[->, >=Stealth, gray!65] (0,-1.35) -- (0,1.45) node[above, font=\scriptsize] {$y$};
+            \draw[gray!75, dashed] (-1.25,-1.25) -- (1.25,1.25);
+            \draw[gray!75, dashed] (-1.25,1.25) -- (1.25,-1.25);
+            % Hiperbole Q = +c (niebieskie)
+            \foreach \a in {0.42, 0.82} {
+                \draw[blue!70!black, thick, domain=-1.05:1.05, samples=25, smooth] plot ({\a*0.5*(exp(\x)+exp(-\x))}, {\a*0.5*(exp(\x)-exp(-\x))});
+                \draw[blue!70!black, thick, domain=-1.05:1.05, samples=25, smooth] plot ({-\a*0.5*(exp(\x)+exp(-\x))}, {\a*0.5*(exp(\x)-exp(-\x))});
+            }
+            % Hiperbole Q = -c (czerwone)
+            \foreach \a in {0.42, 0.82} {
+                \draw[red!75!black, thick, domain=-1.05:1.05, samples=25, smooth] plot ({\a*0.5*(exp(\x)-exp(-\x))}, {\a*0.5*(exp(\x)+exp(-\x))});
+                \draw[red!75!black, thick, domain=-1.05:1.05, samples=25, smooth] plot ({\a*0.5*(exp(\x)-exp(-\x))}, {-\a*0.5*(exp(\x)+exp(-\x))});
+            }
+            \fill[black] (0,0) circle (2pt);
+            \node[red!75!black, font=\scriptsize, align=center] at (0,-1.65) {nieokreślona: $x^2 - y^2 = c$ \\ (siodło w $0$)};
+        \end{scope}
+    \end{tikzpicture}
+\end{minipage}

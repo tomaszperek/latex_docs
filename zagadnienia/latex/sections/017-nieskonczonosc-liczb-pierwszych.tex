@@ -1,0 +1,85 @@
+\zagadnienie{17}{Nieskończoność zbioru liczb pierwszych}{Nieskończoność liczb pierwszych, dowód.}
+
+\begin{tw}[Twierdzenie Euklidesa, ok. 300 r. p.n.e.]
+    Zbiór $\mathbb{P} = \{2, 3, 5, 7, 11, 13, \dots\}$ wszystkich liczb pierwszych jest nieskończony (nie istnieje największa liczba pierwsza).
+\end{tw}
+
+\begin{dow}[Dowód Euklidesa --- nie wprost]
+    Załóżmy nie wprost, że zbiór wszystkich liczb pierwszych jest skończony i składa się dokładnie z $k$ liczb:
+    \begin{equation*}
+        \mathbb{P} = \{p_1, p_2, \dots, p_k\} \qquad (k \wlr 1,\; \text{ponieważ } 2 \in \mathbb{P}).
+    \end{equation*}
+    Rozważmy liczbę całkowitą
+    \begin{equation*}
+        N := p_1 p_2 \cdots p_k + 1.
+    \end{equation*}
+    Ponieważ $N \wlr 2 + 1 = 3 > 1$, liczba $N$ ma co najmniej jeden dzielnik pierwszy $p \in \mathbb{P}$ (na mocy Podstawowego Twierdzenia Arytmetyki lub wprost z zasady minimum: najmniejszy dzielnik liczby $N$ większy od $1$ jest liczbą pierwszą).
+
+    Skoro $\mathbb{P} = \{p_1, \dots, p_k\}$, istnieje indeks $i \in \{1, \dots, k\}$ taki, że $p = p_i$. Wówczas $p \mid p_1 p_2 \cdots p_k$, a jednocześnie $p \mid N$. Wynika stąd, że $p$ dzieli różnicę obu liczb:
+    \begin{equation*}
+        p \mid (N - p_1 p_2 \cdots p_k) = 1.
+    \end{equation*}
+    Jest to jednak sprzeczne z faktem, że każda liczba pierwsza spełnia $p \wlr 2$ (jedynym dzielnikiem dodatnim liczby $1$ jest $1$). Otrzymana sprzeczność dowodzi, że zbiór liczb pierwszych jest nieskończony.
+\end{dow}
+
+\begin{uwaga}[Częsty błąd w interpretacji dowodu Euklidesa]
+    W dowodzie \textbf{nie twierdzimy}, że sama liczba $N = p_1 p_2 \cdots p_k + 1$ musi być pierwsza! Istotnie, dla pierwszych sześciu liczb pierwszych otrzymujemy liczbę złożoną:
+    \begin{equation*}
+        2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30\,031 = 59 \cdot 509.
+    \end{equation*}
+    Kluczowe jest jedynie to, że $N$ posiada \emph{pewien} dzielnik pierwszy $p$ (w przykładzie $59$ lub $509$), który nie może należeć do skończonej listy $\{p_1, \dots, p_k\}$, gdyż $N$ daje resztę $1$ przy dzieleniu przez każde $p_i$.
+\end{uwaga}
+
+\begin{center}
+    \noindent\begin{minipage}[c]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.82, transform shape,
+            bx/.style={rounded corners=2.5pt, draw=blue!70!black, fill=blue!7, font=\scriptsize, align=center, inner sep=3.5pt},
+            er/.style={rounded corners=2.5pt, draw=red!75!black, fill=red!10, font=\scriptsize, align=center, inner sep=3.5pt}]
+            \node[bx] (A) at (0, 2.35) {Zał.: $\mathbb{P} = \{p_1, \dots, p_k\}$};
+            \node[bx] (B) at (0, 1.25) {$N = p_1 p_2 \cdots p_k + 1 > 1$};
+            \node[er] (C) at (0, 0.05) {$\exists\, p \in \mathbb{P}:\; p \mid N$ oraz $p \mid \prod p_i$\\$\implies p \mid 1$ \;\textbf{(sprzeczność!)}};
+            \draw[-{Latex[length=4pt]}, thick, blue!70!black] (A) -- (B);
+            \draw[-{Latex[length=4pt]}, thick, red!75!black] (B) -- node[right, font=\tiny]{dzielnik pierwszy} (C);
+        \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.52\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.66, transform shape]
+            % Sito Eratostenesa dla 1..30 (siatka 3 x 10)
+            \foreach \n in {1,...,30} {
+                \pgfmathtruncatemacro{\col}{mod(\n-1, 10)}
+                \pgfmathtruncatemacro{\row}{2 - floor((\n-1)/10)}
+                \ifnum\n=1
+                    \draw[fill=gray!15, draw=gray!60] (\col*0.82, \row*0.72) rectangle ++(0.76, 0.64);
+                    \node[font=\scriptsize, gray!70!black] at (\col*0.82+0.38, \row*0.72+0.32) {\n};
+                \else
+                    \pgfmathtruncatemacro{\isprime}{
+                        (\n==2 || \n==3 || \n==5 || \n==7 || \n==11 || \n==13 || \n==17 || \n==19 || \n==23 || \n==29) ? 1 : 0
+                    }
+                    \ifnum\isprime=1
+                        \draw[fill=green!16, draw=green!50!black, thick] (\col*0.82, \row*0.72) rectangle ++(0.76, 0.64);
+                        \node[font=\scriptsize\bfseries, green!40!black] at (\col*0.82+0.38, \row*0.72+0.32) {\n};
+                    \else
+                        \draw[fill=gray!8, draw=gray!50] (\col*0.82, \row*0.72) rectangle ++(0.76, 0.64);
+                        \node[font=\scriptsize, gray!60] at (\col*0.82+0.38, \row*0.72+0.32) {\n};
+                        \draw[red!60!black, opacity=0.45] (\col*0.82+0.12, \row*0.72+0.12) -- ++(0.52, 0.40);
+                    \fi
+                \fi
+            }
+            \node[font=\scriptsize] at (4.1, -0.35) {Sito Eratostenesa ($1\text{--}30$): wyróżniono $10$ liczb pierwszych};
+        \end{tikzpicture}
+    \end{minipage}
+\end{center}
+
+\begin{fakt}[Alternatywny dowód --- liczby Fermata (Ch. Goldbach, 1730)]
+    Rozważmy ciąg \textbf{liczb Fermata} $F_n := 2^{2^n} + 1$ ($n \in \N$: $3, 5, 17, 257, 65537, \dots$). Przez indukcję względem $n \wlr 1$ (ze wzoru $a^2 - 1 = (a-1)(a+1)$) zachodzi tożsamość
+    \begin{equation*}
+        F_n - 2 = \prod_{k=0}^{n-1} F_k.
+    \end{equation*}
+    Wynika stąd, że każde dwie różne liczby Fermata są \textbf{względnie pierwsze}: jeśli $d = \NWD(F_m, F_n) \in \N_+$ dla $m < n$, to $d \mid \bigl(F_n - \prod_{k=0}^{n-1} F_k\bigr) = 2$; ponieważ każda liczba $F_n$ jest nieparzysta, musi być $d = 1$. Wybierając dla każdego $n \in \N$ dowolny dzielnik pierwszy $q_n \mid F_n$, otrzymujemy nieskończony ciąg parami różnych liczb pierwszych.
+\end{fakt}
+
+\begin{uwaga}[Twierdzenie Eulera i asymptotyka rozmieszczenia liczb pierwszych]
+    Leonhard Euler (1737) wzmocnił twierdzenie Euklidesa, wykazując poprzez iloczyn $\zeta(s) = \sum_{n=1}^{\infty} n^{-s} = \prod_{p \in \mathbb{P}} (1 - p^{-s})^{-1}$ ($s > 1$), że szereg odwrotności liczb pierwszych jest rozbieżny: $\sum_{p \in \mathbb{P}} \frac{1}{p} = +\infty$. Dokładną gęstość liczb pierwszych opisuje \emph{twierdzenie o liczbach pierwszych} (Hadamard, de la Vallée Poussin, 1896): dla funkcji zliczającej $\pi(x) := |\setof{p \in \mathbb{P}}{p \mlr x}|$ zachodzi $\lim_{x \to \infty} \frac{\pi(x)}{x / \ln x} = 1$.
+\end{uwaga}

@@ -1,0 +1,65 @@
+\zagadnienie{24}{Szereg liczbowy i warunek konieczny zbieżności}{Definicje szeregu liczbowego, sumy częściowej, szeregu zbieżnego oraz rozbieżnego, sumy szeregu. Warunek konieczny zbieżności szeregów --- przykłady i kontrprzykłady.}
+
+\begin{defi}[Szereg liczbowy, suma częściowa, zbieżność i suma szeregu]
+    Niech $(a_n)_{n=1}^\infty$ będzie ciągiem liczb rzeczywistych (lub zespolonych).
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{$n$-tą sumą częściową} nazywamy liczbę $S_n = \sum_{k=1}^n a_k = a_1 + a_2 + \dots + a_n$ ($n \in \N_+$).
+        \item \textbf{Szeregiem liczbowym} nazywamy formalną parę ciągów $((a_n), (S_n))$, zapisywaną jako $\sum_{n=1}^\infty a_n$ (lub $a_1 + a_2 + \dots$); liczbę $a_n$ nazywamy \textbf{$n$-tym wyrazem szeregu}.
+        \item Szereg $\sum_{n=1}^\infty a_n$ nazywamy \textbf{zbieżnym}, jeśli ciąg jego sum częściowych $(S_n)_{n=1}^\infty$ jest zbieżny do granicy właściwej $S = \lim_{n\to\infty} S_n \in \R$ (odp. $\C$). Liczbę $S$ nazywamy wówczas \textbf{sumą szeregu} i piszemy $\sum_{n=1}^\infty a_n = S$.
+        \item Szereg $\sum_{n=1}^\infty a_n$ nazywamy \textbf{rozbieżnym}, jeśli ciąg $(S_n)$ jest rozbieżny (w przypadku rzeczywistym: rozbieżny do $+\infty$ lub $-\infty$, albo niemający żadnej granicy).
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Warunek konieczny zbieżności szeregu]
+    Jeśli szereg liczbowy $\sum_{n=1}^\infty a_n$ jest zbieżny, to $\lim_{n\to\infty} a_n = 0$.
+\end{tw}
+\begin{dow}
+    Niech $S_n = \sum_{k=1}^n a_k$ oznacza $n$-tą sumę częściową oraz niech $\lim_{n\to\infty} S_n = S \in \R$ (odp. $\C$). Wówczas również podciąg $(S_{n+1})_{n=1}^\infty$ zbiega do $S$. Z tożsamości $a_{n+1} = S_{n+1} - S_n$ dla $n \in \N_+$ otrzymujemy:
+    \[
+        \lim_{n\to\infty} a_n = \lim_{n\to\infty} a_{n+1} = \lim_{n\to\infty} (S_{n+1} - S_n) = S - S = 0. \qedhere
+    \]
+\end{dow}
+
+\begin{uwaga}
+    Przez kontrapozycję: \textbf{jeśli $\lim_{n\to\infty} a_n \neq 0$ (lub granica ta nie istnieje), to szereg $\sum_{n=1}^\infty a_n$ jest rozbieżny}. Natomiast warunek $a_n \to 0$ \textbf{nie jest wystarczający} do zbieżności szeregu!
+\end{uwaga}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.57\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Szereg geometryczny $\sum_{n=0}^\infty q^n$:} dla $q \neq 1$ mamy $S_n = \sum_{k=0}^n q^k = \frac{1-q^{n+1}}{1-q}$. Gdy $\abs{q} < 1$, szereg jest zbieżny do sumy $\frac{1}{1-q}$. Gdy $\abs{q} \wlr 1$, to $q^n \not\to 0$, więc szereg jest rozbieżny (z warunku koniecznego).
+        \item \textbf{Szereg teleskopowy:} $\sum_{n=1}^\infty \frac{1}{n(n+1)} = 1$, gdyż $S_n = \sum_{k=1}^n \!\left(\frac{1}{k} - \frac{1}{k+1}\right) = 1 - \frac{1}{n+1} \to 1$.
+        \item \textbf{Rozbieżność z warunku koniecznego:} $\sum_{n=1}^\infty \frac{n}{2n+1}$ jest rozbieżny, bo $\lim \frac{n}{2n+1} = \frac{1}{2} \neq 0$; podobnie $\sum_{n=1}^\infty (-1)^n$ jest rozbieżny ($S_{2k}=0$, $S_{2k-1}=-1$).
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.40\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape]
+            \draw[->, >=Stealth, thick] (-0.15, 0) -- (5.8, 0) node[right] {\scriptsize $n$};
+            \draw[->, >=Stealth, thick] (0, -0.15) -- (0, 3.25) node[above] {\scriptsize $S_n$};
+            % Asymptota y = 2 dla szeregu geometrycznego
+            \draw[blue!70!black, dashed] (0, 1.75) -- (5.5, 1.75);
+            \node[left, font=\scriptsize, blue!70!black] at (0, 1.75) {$2$};
+            % Sumy częściowe geometrycznego: S_n = 2(1 - 2^{-n}), skala y: 0.875/jednostkę
+            \foreach \k/\v in {1/1.00, 2/1.50, 3/1.75, 4/1.875, 5/1.938, 6/1.969, 7/1.984, 8/1.992, 9/1.996, 10/1.998} {
+                \fill[blue!70!black] (0.5*\k, 0.875*\v) circle (1.7pt);
+            }
+            % Sumy częściowe harmonicznego: H_n = 1, 1.5, 1.833, 2.083, 2.283, 2.45, 2.593, 2.718, 2.829, 2.929
+            \foreach \k/\v in {1/1.00, 2/1.50, 3/1.833, 4/2.083, 5/2.283, 6/2.450, 7/2.593, 8/2.718, 9/2.829, 10/2.929} {
+                \fill[red!75!black] (0.5*\k, 0.875*\v) circle (1.7pt);
+            }
+            % Krzywa łącząca orientacyjnie
+            \draw[red!75!black, thin, dashed] (0.5,0.875) -- (1.0,1.3125) -- (1.5,1.604) -- (2.0,1.823) -- (2.5,1.998) -- (3.0,2.144) -- (3.5,2.269) -- (4.0,2.378) -- (4.5,2.475) -- (5.0,2.563);
+            \node[font=\scriptsize\bfseries, red!75!black] at (3.3, 2.88) {$\sum \frac{1}{k} \to +\infty$ (rozb.)};
+            \node[font=\scriptsize\bfseries, blue!70!black] at (3.7, 1.28) {$\sum \frac{1}{2^{k-1}} = 2$ (zb.)};
+        \end{tikzpicture}
+    \end{minipage}
+    \begin{enumerate}[label=(\arabic*),start=4]
+        \item \textbf{Klasyczny kontrprzykład (szereg harmoniczny):} w szeregu $\sum_{n=1}^\infty \frac{1}{n}$ warunek konieczny jest spełniony ($\frac{1}{n} \to 0$), lecz szereg jest \textbf{rozbieżny do $+\infty$}. Grupując wyrazy w bloki długości $2^{k-1}$, otrzymujemy dla każdego $m \in \N_+$:
+        \[
+            S_{2^m} = 1 + \frac{1}{2} + \underbrace{\left(\frac{1}{3} + \frac{1}{4}\right)}_{> 2\cdot\frac{1}{4} = \frac{1}{2}} + \underbrace{\left(\frac{1}{5} + \frac{1}{6} + \frac{1}{7} + \frac{1}{8}\right)}_{> 4\cdot\frac{1}{8} = \frac{1}{2}} + \dots + \underbrace{\left(\frac{1}{2^{m-1}+1} + \dots + \frac{1}{2^m}\right)}_{\wlr 2^{m-1}\cdot\frac{1}{2^m} = \frac{1}{2}} \wlr 1 + \frac{m}{2} \xrightarrow{m\to\infty} +\infty.
+        \]
+        Ponieważ ciąg sum częściowych $(S_n)$ jest rosnący i ma podciąg $(S_{2^m})$ rozbieżny do $+\infty$, zachodzi $\sum_{n=1}^\infty \frac{1}{n} = +\infty$.
+    \end{enumerate}
+\end{przyklad}

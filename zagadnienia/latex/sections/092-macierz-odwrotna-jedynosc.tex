@@ -1,0 +1,78 @@
+\zagadnienie{92}{Macierz odwrotna i jej jednoznaczność}{Definicja macierzy odwrotnej. Udowodnić, że macierz odwrotna (jeśli istnieje) jest określona jednoznacznie.}
+
+\begin{defi}[Macierz odwrotna]
+    Macierz kwadratową $A \in M_n(\mathbb{K})$ nazywamy \textbf{odwracalną} (nieosobliwą), jeśli istnieje macierz $B \in M_n(\mathbb{K})$ spełniająca warunek
+    \[
+        AB = BA = I_n,
+    \]
+    gdzie $I_n$ jest macierzą jednostkową stopnia $n$. Macierz $B$ nazywamy \textbf{macierzą odwrotną} do $A$ i oznaczamy $A^{-1}$. Zbiór wszystkich macierzy odwracalnych w $M_n(\mathbb{K})$ wraz z mnożeniem tworzy \textbf{pełną grupę liniową} $GL_n(\mathbb{K})$.
+\end{defi}
+
+\begin{tw}[Jednoznaczność macierzy odwrotnej]
+    Jeżeli macierz $A \in M_n(\mathbb{K})$ jest odwracalna, to jej macierz odwrotna jest wyznaczona jednoznacznie.
+\end{tw}
+
+\begin{dow}
+    Załóżmy, że macierze $B, C \in M_n(\mathbb{K})$ są macierzami odwrotnymi do $A$, tzn. zachodzą równości
+    \[
+        AB = BA = I_n \qquad \text{oraz} \qquad AC = CA = I_n.
+    \]
+    Korzystając z faktu, że $I_n$ jest elementem neutralnym mnożenia macierzy, oraz z \emph{łączności} mnożenia macierzy, otrzymujemy:
+    \[
+        B = B I_n = B (A C) = (B A) C = I_n C = C.
+    \]
+    Stąd $B = C$, co kończy dowód jednoznaczności macierzy odwrotnej.
+\end{dow}
+
+\begin{uwaga}
+    Powyższy dowód korzysta wyłącznie z równości $BA = I_n$ oraz $AC = I_n$ (każda odwrotność lewostronna równa się każdej odwrotności prawostronnej). Ponadto w przestrzeni skończenie wymiarowej $M_n(\mathbb{K})$ już pojedynczy warunek $AB = I_n$ implikuje $BA = I_n$ (ponieważ odwzorowanie liniowe $x \mapsto Bx$ jest iniekcją z $\mathbb{K}^n$ w $\mathbb{K}^n$, więc jest bijekcją).
+\end{uwaga}
+
+\begin{tw}[Charakteryzacja macierzy odwracalnych]
+    Dla macierzy kwadratowej $A \in M_n(\mathbb{K})$ następujące warunki są równoważne:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $A$ jest odwracalna (istnieje $A^{-1} \in M_n(\mathbb{K})$);
+        \item $\det A \neq 0$;
+        \item $\rz A = n$ (wiersze, a także kolumny $A$, tworzą bazę $\mathbb{K}^n$);
+        \item układ jednorodny $Ax = 0$ ma wyłącznie rozwiązanie trywialne $x = 0$ (równoważnie: układ $Ax = b$ ma jedyne rozwiązanie $x = A^{-1}b$ dla każdego $b \in \mathbb{K}^n$).
+    \end{enumerate}
+\end{tw}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+    \vspace{0pt}
+    \begin{fakt}[Własności macierzy odwrotnej]
+        Niech $A, B \in GL_n(\mathbb{K})$ oraz $\alpha \in \mathbb{K} \setminus \{0\}$. Wówczas:
+        \begin{enumerate}[label=(\arabic*)]
+            \item $(A^{-1})^{-1} = A$;
+            \item $(AB)^{-1} = B^{-1} A^{-1}$ \quad (odwrócenie kolejności!);
+            \item $(A^T)^{-1} = (A^{-1})^T$;
+            \item $(\alpha A)^{-1} = \alpha^{-1} A^{-1}$ oraz $(A^k)^{-1} = (A^{-1})^k$ ($k \in \N$);
+            \item $\det(A^{-1}) = (\det A)^{-1}$ (bo $\det A \cdot \det A^{-1} = \det I_n = 1$).
+        \end{enumerate}
+    \end{fakt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.82, transform shape,
+        sp/.style={circle, draw=blue!70!black, fill=blue!7, minimum size=21pt, inner sep=1pt, font=\scriptsize\bfseries}]
+        \node[sp] (V1) at (0, 0.8) {$\mathbb{K}^n$};
+        \node[sp] (V2) at (2.2, 0.8) {$\mathbb{K}^n$};
+        \node[sp] (V3) at (4.4, 0.8) {$\mathbb{K}^n$};
+        % Strzałki górne: B potem A
+        \draw[->, >=Stealth, thick, blue!70!black] (V1) to[bend left=22] node[above, font=\scriptsize] {$B$} (V2);
+        \draw[->, >=Stealth, thick, blue!70!black] (V2) to[bend left=22] node[above, font=\scriptsize] {$A$} (V3);
+        \draw[->, >=Stealth, very thick, green!50!black] (V1) to[bend left=48] node[above, font=\scriptsize] {$AB$} (V3);
+        % Strzałki dolne: A^{-1} potem B^{-1}
+        \draw[->, >=Stealth, thick, red!75!black] (V3) to[bend left=22] node[below, font=\scriptsize] {$A^{-1}$} (V2);
+        \draw[->, >=Stealth, thick, red!75!black] (V2) to[bend left=22] node[below, font=\scriptsize] {$B^{-1}$} (V1);
+        \draw[->, >=Stealth, very thick, orange!80!black] (V3) to[bend left=48] node[below, font=\scriptsize] {$(AB)^{-1} = B^{-1}A^{-1}$} (V1);
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Macierze $2\times 2$ i sprawdzenie $(AB)^{-1} = B^{-1}A^{-1}$]
+    Dla $A = \begin{bmatrix}a&b\\c&d\end{bmatrix} \in M_2(\mathbb{K})$ z $\det A = ad - bc \neq 0$ zachodzi $A^{-1} = \frac{1}{ad - bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.
+    Na przykład dla $A = \begin{bmatrix}2&1\\5&3\end{bmatrix}$ mamy $\det A = 1 \neq 0$, więc $A^{-1} = \begin{bmatrix}3&-1\\-5&2\end{bmatrix}$ (sprawdzenie: $AA^{-1} = A^{-1}A = I_2$).
+    Z kolei macierz $C = \begin{bmatrix}1&2\\2&4\end{bmatrix}$ ma $\det C = 0$, zatem jest osobliwa i \textbf{nie posiada} macierzy odwrotnej.
+    Własność (2) weryfikuje się bezpośrednio: $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A I_n A^{-1} = AA^{-1} = I_n$.
+\end{przyklad}

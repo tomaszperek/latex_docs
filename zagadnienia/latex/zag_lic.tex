@@ -1,0 +1,439 @@
+\documentclass[a4paper]{wmpart}
+
+\usepackage[a4paper,top=1.7cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsthm}
+\usepackage[colorlinks,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{cancel}
+\usetikzlibrary{arrows.meta,calc,positioning,babel,patterns,decorations.pathreplacing}
+\nonfrenchspacing
+
+\input{macros}
+
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.8em}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\parskip}{2pt}
+
+\uczelnia{Uniwersytet Kardynała Stefana Wyszyńskiego w Warszawie}
+\instytut{Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych}
+\author{Tomasz Perek}
+\title{Opracowanie zagadnień na egzamin licencjacki z matematyki}
+\kierunek{matematyka zaoczna}
+\date{2026}
+\keywords{egzamin licencjacki, logika i teoria mnogości, matematyka dyskretna, analiza matematyczna, analiza zespolona, algebra liniowa, algebra, topologia, równania różniczkowe, rachunek prawdopodobieństwa, statystyka}
+
+\begin{document}
+
+\maketitle
+\vspace{-0.4cm}
+
+\begin{abstract}
+    Niniejszy dokument stanowi zwięzłe, uporządkowane opracowanie odpowiedzi na wszystkie \textbf{166 pytań} z zestawu na egzamin licencjacki z matematyki (UKSW). Każde zagadnienie opracowano w osobnej sekcji mieszczącej się na jednej stronie A4, zawierającej ścisłe definicje, twierdzenia, przykłady (i kontrprzykłady tam, gdzie są istotne), ilustracje oraz pełne dowody dla twierdzeń wymaganych w treści pytania lub krótkich, a zarysy idei w pozostałych przypadkach. Dokument obejmuje pełny zakres egzaminu: Elementy logiki i teorii mnogości (1--9), Matematykę dyskretną (10--17), Analizę matematyczną I--IV (18--64), Analizę zespoloną (65--84), Algebrę liniową i geometrię (85--105), Algebrę (106--119), Topologię (120--136), Równania różniczkowe zwyczajne (137--146), Rachunek prawdopodobieństwa (147--159) oraz Statystykę (160--166).
+\end{abstract}
+
+\vspace{-0.2cm}
+{\small \tableofcontents}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: ELEMENTY LOGIKI I TEORII MNOGOŚCI
+% ======================================================================
+\dzial{Elementy logiki i teorii mnogości}
+\input{sections/001-prawa-rachunku-zbiorow}
+\clearpage
+\input{sections/002-produkt-kartezjanski}
+\clearpage
+\input{sections/003-relacje-dwuargumentowe}
+\clearpage
+\input{sections/004-relacja-rownowaznosci}
+\clearpage
+\input{sections/005-relacja-porzadku}
+\clearpage
+\input{sections/006-funkcja-bijekcja-rownolicznosc}
+\clearpage
+\input{sections/007-zlozenie-odwrotna-obraz-przeciwobraz}
+\clearpage
+\input{sections/008-zbiory-przeliczalne-nieprzeliczalnosc-01}
+\clearpage
+\input{sections/009-rownolicznosc-N-Q}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: MATEMATYKA DYSKRETNA
+% ======================================================================
+\dzial{Matematyka dyskretna}
+\input{sections/010-indukcja-matematyczna}
+\clearpage
+\input{sections/011-zbior-potegowy}
+\clearpage
+\input{sections/012-permutacje-kombinacje}
+\clearpage
+\input{sections/013-algorytm-euklidesa}
+\clearpage
+\input{sections/014-wspolczynniki-dwumianowe-newton}
+\clearpage
+\input{sections/015-ciag-fibonacciego-zlota-proporcja}
+\clearpage
+\input{sections/016-podstawowe-twierdzenie-arytmetyki}
+\clearpage
+\input{sections/017-nieskonczonosc-liczb-pierwszych}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: ANALIZA MATEMATYCZNA I I II
+% ======================================================================
+\dzial{Analiza matematyczna I i II}
+\input{sections/018-granica-ciagu-jedynosc}
+\clearpage
+\input{sections/019-podciag-zbieznosc}
+\clearpage
+\input{sections/020-twierdzenie-bolzano-weierstrassa}
+\clearpage
+\input{sections/021-ciag-monotoniczny-ograniczony}
+\clearpage
+\input{sections/022-twierdzenie-o-trzech-ciagach}
+\clearpage
+\input{sections/023-warunek-cauchyego-ciagi}
+\clearpage
+\input{sections/024-szereg-liczbowy-warunek-konieczny}
+\clearpage
+\input{sections/025-kryteria-zbieznosci-szeregow}
+\clearpage
+\input{sections/026-zbieznosc-bezwzgledna-warunkowa}
+\clearpage
+\input{sections/027-granica-funkcji-granice-jednostronne}
+\clearpage
+\input{sections/028-ciaglosc-funkcji-w-punkcie}
+\clearpage
+\input{sections/029-weierstrass-darboux}
+\clearpage
+\input{sections/030-jednostajna-ciaglosc-lipschitz}
+\clearpage
+\input{sections/031-pochodna-definicja-interpretacja}
+\clearpage
+\input{sections/032-ciaglosc-warunek-konieczny-pochodnej}
+\clearpage
+\input{sections/033-twierdzenia-rollea-lagrangea}
+\clearpage
+\input{sections/034-monotonicznosc-ekstrema-lokalne}
+\clearpage
+\input{sections/035-wypuklosc-wkleslosc-jensen}
+\clearpage
+\input{sections/036-wzor-taylora}
+\clearpage
+\input{sections/037-funkcje-elementarne}
+\clearpage
+\input{sections/038-supremum-infimum}
+\clearpage
+\input{sections/039-ciag-funkcyjny-zbieznosc}
+\clearpage
+\input{sections/040-szereg-funkcyjny-weierstrass}
+\clearpage
+\input{sections/041-pierwotna-calka-nieoznaczona}
+\clearpage
+\input{sections/042-calka-riemanna-konstrukcja}
+\clearpage
+\input{sections/043-podstawowe-twierdzenie-rachunku-calkowego}
+\clearpage
+\input{sections/044-calki-niewlasciwe}
+\clearpage
+\input{sections/045-szereg-potegowy-rozwiniecia}
+\clearpage
+\input{sections/046-twierdzenia-o-wartosci-sredniej-calki}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: ANALIZA MATEMATYCZNA III I IV
+% ======================================================================
+\dzial{Analiza matematyczna III i IV}
+\input{sections/047-pochodna-kierunkowa-czastkowe}
+\clearpage
+\input{sections/048-gradient-poziomice}
+\clearpage
+\input{sections/049-rozniczka-odwzorowania}
+\clearpage
+\input{sections/050-reguly-rozniczkowania-zlozenie-mvt}
+\clearpage
+\input{sections/051-twierdzenie-o-funkcji-uwiklanej}
+\clearpage
+\input{sections/052-ekstrema-warunkowe-lagrange}
+\clearpage
+\input{sections/053-pochodne-czastkowe-wyzszych-rzedow}
+\clearpage
+\input{sections/054-ekstrema-funkcji-wielu-zmiennych}
+\clearpage
+\input{sections/055-wzor-taylora-wiele-zmiennych}
+\clearpage
+\input{sections/056-calki-krzywoliniowe}
+\clearpage
+\input{sections/057-cialo-sigma-cialo-miara}
+\clearpage
+\input{sections/058-miara-zewnetrzna-caratheodory}
+\clearpage
+\input{sections/059-konstrukcja-miary-lebesguea}
+\clearpage
+\input{sections/060-charakteryzacja-wlasnosci-lebesguea}
+\clearpage
+\input{sections/061-funkcje-mierzalne}
+\clearpage
+\input{sections/062-konstrukcja-calki-lebesguea}
+\clearpage
+\input{sections/063-twierdzenia-graniczne-lebesguea}
+\clearpage
+\input{sections/064-zamiana-zmiennych-fubini}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: ANALIZA ZESPOLONA
+% ======================================================================
+\dzial{Analiza zespolona}
+\input{sections/065-liczba-zespolona-dzialania}
+\clearpage
+\input{sections/066-postac-algebraiczna-modul-sprzezenie}
+\clearpage
+\input{sections/067-argument-postac-trygonometryczna}
+\clearpage
+\input{sections/068-wzor-de-moivrea}
+\clearpage
+\input{sections/069-postac-wykladnicza}
+\clearpage
+\input{sections/070-pierwiastki-zespolone}
+\clearpage
+\input{sections/071-granica-ciagu-zespolonego}
+\clearpage
+\input{sections/072-granica-funkcji-zespolonej}
+\clearpage
+\input{sections/073-ciaglosc-funkcji-zespolonej}
+\clearpage
+\input{sections/074-pochodna-funkcji-zespolonej}
+\clearpage
+\input{sections/075-rownania-cauchyego-riemanna}
+\clearpage
+\input{sections/076-funkcje-holomorficzne-harmoniczne}
+\clearpage
+\input{sections/077-szereg-potegowy-zespolony}
+\clearpage
+\input{sections/078-twierdzenie-cauchyego-hadamarda}
+\clearpage
+\input{sections/079-twierdzenie-cauchyego-calka}
+\clearpage
+\input{sections/080-wzor-calkowy-cauchyego}
+\clearpage
+\input{sections/081-szereg-laurenta}
+\clearpage
+\input{sections/082-punkty-osobliwe}
+\clearpage
+\input{sections/083-residuum-zastosowania}
+\clearpage
+\input{sections/084-zasada-maksimum-modulu}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: ALGEBRA LINIOWA I GEOMETRIA Z ALGEBRĄ LINIOWĄ
+% ======================================================================
+\dzial{Algebra liniowa i geometria z algebrą liniową}
+\input{sections/085-przestrzen-liniowa}
+\clearpage
+\input{sections/086-podprzestrzen-liniowa-przeciecie}
+\clearpage
+\input{sections/087-kombinacja-liniowa-niezaleznosc}
+\clearpage
+\input{sections/088-powloka-liniowa-baza}
+\clearpage
+\input{sections/089-rownolicznosc-baz-wymiar}
+\clearpage
+\input{sections/090-macierze-dzialania-rzad}
+\clearpage
+\input{sections/091-wyznacznik-macierzy}
+\clearpage
+\input{sections/092-macierz-odwrotna-jedynosc}
+\clearpage
+\input{sections/093-metody-macierzy-odwrotnej}
+\clearpage
+\input{sections/094-twierdzenie-kroneckera-capellego}
+\clearpage
+\input{sections/095-przeksztalcenie-liniowe-macierz}
+\clearpage
+\input{sections/096-jadro-przeksztalcenia-liniowego}
+\clearpage
+\input{sections/097-obraz-przeksztalcenia-liniowego}
+\clearpage
+\input{sections/098-iloczyn-skalarny-ortogonalnosc}
+\clearpage
+\input{sections/099-norma-schwarz-trojkat-rownoleglobok}
+\clearpage
+\input{sections/100-ortogonalizacja-grama-schmidta}
+\clearpage
+\input{sections/101-wyznacznik-grama}
+\clearpage
+\input{sections/102-endomorfizmy-samosprzezone-diagonalizacja}
+\clearpage
+\input{sections/103-izometrie-liniowe}
+\clearpage
+\input{sections/104-przestrzenie-przeksztalcenia-afiniczne}
+\clearpage
+\input{sections/105-formy-kwadratowe-sylvester}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: ALGEBRA
+% ======================================================================
+\dzial{Algebra}
+\input{sections/106-grupa-abelowa-rzad}
+\clearpage
+\input{sections/107-grupa-cykliczna-generator}
+\clearpage
+\input{sections/108-rzad-elementu-inwolucje}
+\clearpage
+\input{sections/109-podgrupa-trywialna}
+\clearpage
+\input{sections/110-homomorfizm-izomorfizm-grup}
+\clearpage
+\input{sections/111-warstwy-indeks-podgrupy}
+\clearpage
+\input{sections/112-twierdzenie-lagrangea}
+\clearpage
+\input{sections/113-podgrupa-normalna-jadro}
+\clearpage
+\input{sections/114-grupa-ilorazowa-twierdzenie-o-izomorfizmie}
+\clearpage
+\input{sections/115-grupy-permutacji-parzystosc}
+\clearpage
+\input{sections/116-pierscien-dzielniki-zera-dziedzina}
+\clearpage
+\input{sections/117-podpierscien-ideal-pierscien-ilorazowy}
+\clearpage
+\input{sections/118-cialo-zwiazki-z-pierscieniem}
+\clearpage
+\input{sections/119-pierscienie-wielomianow-bezout}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: WPROWADZENIE DO TOPOLOGII I JEJ ZASTOSOWAŃ
+% ======================================================================
+\dzial{Wprowadzenie do topologii i jej zastosowań}
+\input{sections/120-przestrzen-metryczna}
+\clearpage
+\input{sections/121-kula-zbiory-otwarte-domkniete}
+\clearpage
+\input{sections/122-wlasnosci-zbiorow-otwartych}
+\clearpage
+\input{sections/123-wlasnosci-zbiorow-domknietych}
+\clearpage
+\input{sections/124-wnetrze-zbioru}
+\clearpage
+\input{sections/125-domkniecie-zbioru}
+\clearpage
+\input{sections/126-granica-ciagu-metryczna}
+\clearpage
+\input{sections/127-zbior-gesty-brzegowy-nigdziegesty}
+\clearpage
+\input{sections/128-przeksztalcenie-ciagle-metryczne}
+\clearpage
+\input{sections/129-homeomorfizm}
+\clearpage
+\input{sections/130-otoczenie-baza-metryczna}
+\clearpage
+\input{sections/131-przestrzen-osrodkowa}
+\clearpage
+\input{sections/132-pokrycie-zwartosc}
+\clearpage
+\input{sections/133-podprzestrzen-domknieta-zwartej}
+\clearpage
+\input{sections/134-ciag-cauchyego-zupelnosc}
+\clearpage
+\input{sections/135-przeksztalcenie-zwezajace-banach}
+\clearpage
+\input{sections/136-zbior-spojny-skladowe}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: RÓWNANIA RÓŻNICZKOWE ZWYCZAJNE
+% ======================================================================
+\dzial{Równania różniczkowe zwyczajne}
+\input{sections/137-rrz-n-tego-rzedu-cauchy}
+\clearpage
+\input{sections/138-rownania-autonomiczne}
+\clearpage
+\input{sections/139-rownania-zmienne-rozdzielone}
+\clearpage
+\input{sections/140-rrz-liniowe-1-rzedu-stale-wsp}
+\clearpage
+\input{sections/141-metoda-uzmienniania-stalej}
+\clearpage
+\input{sections/142-metoda-czynnika-calkujacego}
+\clearpage
+\input{sections/143-metoda-przewidywan}
+\clearpage
+\input{sections/144-rrz-liniowe-n-rzedu-stale-wsp}
+\clearpage
+\input{sections/145-warunek-lipschitza-picard}
+\clearpage
+\input{sections/146-pola-kierunkow-krzywe-calkowe}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: RACHUNEK PRAWDOPODOBIEŃSTWA
+% ======================================================================
+\dzial{Rachunek prawdopodobieństwa}
+\input{sections/147-sigma-algebra-przestrzen-probabilistyczna}
+\clearpage
+\input{sections/148-wlasnosci-prawdopodobienstwa}
+\clearpage
+\input{sections/149-prawdopodobienstwo-klasyczne-geometryczne-warunkowe}
+\clearpage
+\input{sections/150-prawdopodobienstwo-calkowite-bayes}
+\clearpage
+\input{sections/151-niezaleznosc-schemat-bernoulliego}
+\clearpage
+\input{sections/152-zmienne-losowe-dyskretne-ciagle}
+\clearpage
+\input{sections/153-dystrybuanta-zmiennej-losowej}
+\clearpage
+\input{sections/154-wartosc-oczekiwana}
+\clearpage
+\input{sections/155-wariancja-zmiennej-losowej}
+\clearpage
+\input{sections/156-rozklad-normalny}
+\clearpage
+\input{sections/157-twierdzenia-graniczne-prawdopodobienstwa}
+\clearpage
+\input{sections/158-zmienne-losowe-dwuwymiarowe}
+\clearpage
+\input{sections/159-suma-niezaleznych-normalnych}
+\clearpage
+
+% ======================================================================
+% DZIAŁ: STATYSTYKA
+% ======================================================================
+\dzial{Statystyka}
+\input{sections/160-rozklady-chi2-t-studenta-fisher}
+\clearpage
+\input{sections/161-estymator-punktowy-metoda-momentow-kwantyli}
+\clearpage
+\input{sections/162-estymator-najwiekszej-wiarogodnosci}
+\clearpage
+\input{sections/163-estymator-nieobciazony-wariancja-normalnego}
+\clearpage
+\input{sections/164-blad-sredniokwadratowy}
+\clearpage
+\input{sections/165-przedzial-ufnosci}
+\clearpage
+\input{sections/166-regresja-liniowa}
+\clearpage
+
+\input{sections/bibliografia}
+
+\end{document}

@@ -1,0 +1,64 @@
+\zagadnienie{95}{Przekształcenie liniowe i jego macierz w bazach}{Definicja przekształcenia liniowego oraz macierzy przekształcenia liniowego w wybranych bazach - związek między nimi. Przykłady.}
+
+\begin{defi}[Przekształcenie liniowe]
+    Niech $V, W$ będą przestrzeniami liniowymi nad tym samym ciałem $\mathbb{K}$. Odwzorowanie $\fun{T}{V}{W}$ nazywamy \textbf{przekształceniem liniowym} (homomorfizmem przestrzeni liniowych), jeśli dla wszystkich $u, v \in V$ oraz $\alpha \in \mathbb{K}$ spełnia warunki:
+    \[
+        \text{(1) } T(u + v) = T(u) + T(v) \quad (\text{addytywność}), \qquad \text{(2) } T(\alpha v) = \alpha T(v) \quad (\text{jednorodność}),
+    \]
+    co jest równoważne warunkowi $\forall_{u,v \in V}\,\forall_{\alpha,\beta \in \mathbb{K}}\; T(\alpha u + \beta v) = \alpha T(u) + \beta T(v)$. W szczególności $T(0_V) = 0_W$. Zbiór przekształceń liniowych $V \to W$ oznaczamy $\operatorname{Hom}_{\mathbb{K}}(V, W)$ (dla $V = W$: endomorfizmy $\operatorname{End}_{\mathbb{K}}(V)$).
+\end{defi}
+
+\begin{defi}[Macierz przekształcenia liniowego w wybranych bazach]
+    Niech $\dim V = n \wlr 1$, $\dim W = m \wlr 1$ oraz niech $\B = (v_1, \dots, v_n)$ i $\B' = (w_1, \dots, w_m)$ będą uporządkowanymi bazami odpowiednio $V$ i $W$. \textbf{Macierzą przekształcenia liniowego} $\fun{T}{V}{W}$ w bazach $\B, \B'$ nazywamy macierz $M(T)_{\B}^{\B'} = [a_{ij}] \in M_{m\times n}(\mathbb{K})$, której $j$-tą kolumną jest wektor współrzędnych obrazu $T(v_j)$ w bazie $\B'$:
+    \[
+        T(v_j) = \sum_{i=1}^{m} a_{ij} w_i \quad (j = 1, \dots, n), \qquad\text{tzn.}\quad M(T)_{\B}^{\B'} := \bigl[\,[T(v_1)]_{\B'} \;\big|\; \dots \;\big|\; [T(v_n)]_{\B'}\,\bigr].
+    \]
+\end{defi}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+    \vspace{0pt}
+    \begin{tw}[Związek przekształcenia z jego macierzą]
+        Przy oznaczeniach jak wyżej:
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Wzór na działanie:} dla każdego $v \in V$ zachodzi $[T(v)]_{\B'} = M(T)_{\B}^{\B'} \cdot [v]_{\B}$ (gdzie $[v]_{\B} \in \mathbb{K}^n$, $[T(v)]_{\B'} \in \mathbb{K}^m$ to kolumny współrzędnych).
+            \item \textbf{Izomorfizm:} $T \mapsto M(T)_{\B}^{\B'}$ jest izomorfizmem przestrzeni liniowych $\operatorname{Hom}_{\mathbb{K}}(V, W) \cong M_{m\times n}(\mathbb{K})$ (stąd $\dim \operatorname{Hom}_{\mathbb{K}}(V,W) = mn$).
+            \item \textbf{Złożenie:} dla przekształcenia liniowego $\fun{S}{W}{U}$ i uporządkowanej bazy $\B''$ skończenie wymiarowej $U$ zachodzi $M(S \circ T)_{\B}^{\B''} = M(S)_{\B'}^{\B''} \cdot M(T)_{\B}^{\B'}$.
+            \item \textbf{Zmiana bazy:} dla $T \in \operatorname{End}_{\mathbb{K}}(V)$ i macierzy przejścia $P = M(\id_V)_{\tilde{\B}}^{\B}$ zachodzi $M(T)_{\tilde{\B}}^{\tilde{\B}} = P^{-1} M(T)_{\B}^{\B} P$.
+        \end{enumerate}
+    \end{tw}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.82, transform shape,
+        obj/.style={font=\small\bfseries, inner sep=3pt}]
+        \node[obj, blue!70!black] (V) at (0, 2.2) {$V$};
+        \node[obj, blue!70!black] (W) at (3.6, 2.2) {$W$};
+        \node[obj, green!45!black] (Kn) at (0, 0) {$\mathbb{K}^n$};
+        \node[obj, green!45!black] (Km) at (3.6, 0) {$\mathbb{K}^m$};
+        \draw[->, >=Stealth, very thick, blue!70!black] (V) -- (W) node[midway, above, font=\scriptsize] {$T$};
+        \draw[->, >=Stealth, thick, red!75!black] (V) -- (Kn) node[midway, left, font=\scriptsize, align=right] {$\Phi_{\B}$\\$v \mapsto [v]_{\B}$};
+        \draw[->, >=Stealth, thick, red!75!black] (W) -- (Km) node[midway, right, font=\scriptsize, align=left] {$\Phi_{\B'}$\\$w \mapsto [w]_{\B'}$};
+        \draw[->, >=Stealth, very thick, green!50!black] (Kn) -- (Km) node[midway, below, font=\scriptsize] {$x \mapsto M(T)_{\B}^{\B'} x$};
+        \node[font=\scriptsize, gray!70!black] at (1.8, 1.1) {diagram przemienny};
+        \node[font=\scriptsize, red!75!black] at (1.8, -0.82) {$\Phi_{\B'} \circ T = M(T)_{\B}^{\B'} \circ \Phi_{\B}$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{dow}[Dowód wzoru (1)]
+    Niech $v = \sum_{j=1}^n x_j v_j \in V$, więc $[v]_{\B} = (x_1, \dots, x_n)^T$. Z liniowości $T$ oraz definicji $M(T)_{\B}^{\B'} = [a_{ij}]$ dostajemy $T(v) = \sum_{j=1}^{n} x_j T(v_j) = \sum_{j=1}^{n} x_j \sum_{i=1}^{m} a_{ij} w_i = \sum_{i=1}^{m} \bigl(\sum_{j=1}^{n} a_{ij} x_j\bigr) w_i$. Z jednoznaczności współrzędnych w bazie $\B'$ wynika, że $i$-ta współrzędna $[T(v)]_{\B'}$ równa się $\sum_{j=1}^n a_{ij} x_j = \bigl(M(T)_{\B}^{\B'} [v]_{\B}\bigr)_i$.
+\end{dow}
+
+\begin{przyklad}[Przekształcenia liniowe i ich macierze]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Obrót na płaszczyźnie $\R^2$ o kąt $\varphi$:} $R_\varphi(x, y) = (x\cos\varphi - y\sin\varphi,\; x\sin\varphi + y\cos\varphi)$. Ponieważ $R_\varphi(e_1) = (\cos\varphi, \sin\varphi)$ i $R_\varphi(e_2) = (-\sin\varphi, \cos\varphi)$, macierz w bazie standardowej ma postać
+        \[
+            M(R_\varphi)_{\B_{\text{st}}}^{\B_{\text{st}}} = \begin{bmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{bmatrix}, \qquad\text{przy czym } R_{\varphi+\psi} = R_\varphi \circ R_\psi \implies M(R_{\varphi+\psi}) = M(R_\varphi)M(R_\psi).
+        \]
+        \item \textbf{Operator różniczkowania $\fun{D}{\R_2[x]}{\R_2[x]}$, $D(p) = p'$:} w bazie standardowej $\B = (1, x, x^2)$ mamy $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, zatem
+        \[
+            M(D)_{\B}^{\B} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{bmatrix}.
+        \]
+        Dla $p(x) = a + bx + cx^2$ otrzymujemy $[p']_{\B} = M(D)_{\B}^{\B} [a, b, c]^T = [b, 2c, 0]^T$, tj. $p'(x) = b + 2cx$.
+    \end{enumerate}
+\end{przyklad}

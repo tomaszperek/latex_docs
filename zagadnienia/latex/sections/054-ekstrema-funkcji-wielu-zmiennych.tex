@@ -1,0 +1,88 @@
+\zagadnienie{54}{Ekstrema lokalne funkcji wielu zmiennych}{Warunek konieczny i dostateczny istnienia ekstremum funkcji wielu zmiennych, przykłady.}
+
+\begin{defi}[Ekstremum lokalne]
+    Niech $U \subs \Rn$ będzie zbiorem otwartym, $\fun{f}{U}{\R}$ oraz $x_0 \in U$. Funkcja $f$ ma w punkcie $x_0$ \textbf{minimum (odp. maksimum) lokalne}, jeśli istnieje otoczenie otwarte $V \subs U$ punktu $x_0$ takie, że $\forall x \in V\; f(x) \wlr f(x_0)$ (odp. $f(x) \mlr f(x_0)$). Gdy nierówność jest ostra dla $x \in V \setminus \{x_0\}$, mówimy o ekstremum \textbf{właściwym} (ostrym).
+\end{defi}
+
+\begin{tw}[Warunek konieczny istnienia ekstremum --- uogólnione tw. Fermata]
+    Jeśli $\fun{f}{U}{\R}$ ma w $x_0 \in U$ ekstremum lokalne i istnieją wszystkie pochodne cząstkowe I rzędu w $x_0$, to $x_0$ jest \textbf{punktem stacjonarnym} (krytycznym):
+    \[
+        \nabla f(x_0) = 0, \qquad \text{tj. } \frac{\partial f}{\partial x_1}(x_0) = \dots = \frac{\partial f}{\partial x_n}(x_0) = 0.
+    \]
+\end{tw}
+\begin{dow}
+    Dla każdego $i \in \{1,\dots,n\}$ funkcja jednej zmiennej $\varphi_i(t) \coloneqq f(x_0 + t e_i)$ ma ekstremum lokalne w $t = 0$. Na mocy klasycznego twierdzenia Fermata $\frac{\partial f}{\partial x_i}(x_0) = \varphi_i'(0) = 0$.
+\end{dow}
+
+\begin{tw}[Warunek dostateczny istnienia ekstremum II rzędu]
+    Niech $f \in C^2(U, \R)$, $\nabla f(x_0) = 0$, a $H \coloneqq H_f(x_0)$ będzie (symetryczną) macierzą Hessego z formą kwadratową $Q(h) = \frac{1}{2} h^T H h = \frac{1}{2}\mathrm{d}^2 f(x_0)(h)$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $H$ \textbf{dodatnio określona} ($\forall h \neq 0\;\; h^T H h > 0$) $\implies$ $x_0$ jest punktem właściwego \textbf{minimum lokalnego};
+        \item $H$ \textbf{ujemnie określona} ($\forall h \neq 0\;\; h^T H h < 0$) $\implies$ $x_0$ jest punktem właściwego \textbf{maksimum lokalnego};
+        \item $H$ \textbf{nieokreślona} ($\exists h_1, h_2\;\; h_1^T H h_1 > 0 > h_2^T H h_2$) $\implies$ brak ekstremum w $x_0$ (\textbf{punkt siodłowy});
+        \item $H$ półokreślona, lecz nie określona (wówczas $\det H = 0$) $\implies$ kryterium \textbf{nie rozstrzyga} (np. w $(0,0)$: $x^4+y^4$ ma min, $-x^4-y^4$ ma max, a $x^3+y^3$ nie ma ekstremum, choć wszędzie $H = 0$).
+    \end{enumerate}
+\end{tw}
+\begin{zarys}
+    Ze wzoru Taylora z resztą Peano przy $\nabla f(x_0) = 0$: $f(x_0+h) - f(x_0) = \frac{1}{2}h^T H h + o(\norm{h}^2)$. Gdy $H$ jest dodatnio określona, zwartość sfery jednostkowej daje $m \coloneqq \min_{\norm{u}=1} u^T H u > 0$, więc $f(x_0+h)-f(x_0) \wlr \bigl(\frac{m}{2} + \frac{o(\norm{h}^2)}{\norm{h}^2}\bigr)\norm{h}^2 > 0$ dla małych $h \neq 0$. Pozostałe przypadki wynikają analogicznie.
+\end{zarys}
+
+\begin{fakt}[Kryterium Sylvestera i przypadek $n = 2$]
+    Oznaczmy przez $\Delta_k$ ($k = 1, \dots, n$) kolejne minory główne wiodące macierzy symetrycznej $H$. Wówczas:
+    \[
+        H \text{ dodatnio określona} \iff \forall k\;\; \Delta_k > 0; \qquad H \text{ ujemnie określona} \iff \forall k\;\; (-1)^k \Delta_k > 0.
+    \]
+    Dla $n = 2$ ($\Delta_1 = f''_{xx}$, $\Delta_2 = \det H = f''_{xx} f''_{yy} - (f''_{xy})^2$):
+    \begin{itemize}
+        \item $\Delta_2 > 0$ i $f''_{xx} > 0 \implies$ minimum lokalne; \qquad $\Delta_2 > 0$ i $f''_{xx} < 0 \implies$ maksimum lokalne;
+        \item $\Delta_2 < 0 \implies$ punkt siodłowy (brak ekstremum); \qquad $\Delta_2 = 0 \implies$ przypadek nierozstrzygnięty.
+    \end{itemize}
+\end{fakt}
+
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \vspace{0pt}
+    \begin{przyklad}
+        Zbadać ekstrema funkcji $f(x,y) = x^3 + y^3 - 3xy$ na $\R^2$.
+        Warunek konieczny $\nabla f(x,y) = (3x^2 - 3y,\; 3y^2 - 3x) = (0,0)$ daje $y = x^2$ oraz $x^4 - x = 0$, skąd punkty stacjonarne: $P_1 = (0,0)$ oraz $P_2 = (1,1)$.
+        Macierz Hessego ma postać
+        \[
+            H_f(x,y) = \begin{pmatrix} 6x & -3 \\ -3 & 6y \end{pmatrix}.
+        \]
+        \begin{itemize}
+            \item W $P_1 = (0,0)$: $\Delta_2 = \det \begin{psmallmatrix} 0 & -3 \\ -3 & 0 \end{psmallmatrix} = -9 < 0 \implies$ \textbf{punkt siodłowy} (brak ekstremum).
+            \item W $P_2 = (1,1)$: $\Delta_1 = 6 > 0$, $\Delta_2 = \det \begin{psmallmatrix} 6 & -3 \\ -3 & 6 \end{psmallmatrix} = 27 > 0 \implies$ właściwe \textbf{minimum lokalne} $f(1,1) = -1$.
+        \end{itemize}
+    \end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{4pt}
+    \centering
+    \begin{tikzpicture}[scale=0.76, transform shape]
+        % Lewy szkic: paraboloida eliptyczna (minimum, \Delta_2 > 0, \Delta_1 > 0)
+        \begin{scope}[shift={(0,0)}]
+            % Brzeg górny (elipsa)
+            \draw[blue!70!black, thick, fill=blue!8] (0,2.1) ellipse (1.25 and 0.36);
+            % Parabole boczne i przekroje
+            \draw[blue!70!black, very thick] (-1.25,2.1) parabola bend (0,0.45) (1.25,2.1);
+            \draw[blue!45!black, thin, dashed] (-0.7,1.82) parabola bend (0,0.45) (0.7,2.38);
+            \draw[blue!45, thin] (0,1.25) ellipse (0.87 and 0.22);
+            \fill[red!75!black] (0,0.45) circle (2pt);
+            \node[font=\scriptsize, blue!70!black] at (0,-0.05) {\textbf{Minimum} ($H > 0$)};
+            \node[font=\tiny] at (0,-0.42) {$\Delta_1 > 0,\; \Delta_2 > 0$};
+        \end{scope}
+        % Prawy szkic: siodło z = x^2 - y^2 (\Delta_2 < 0)
+        \begin{scope}[shift={(3.35,0)}]
+            % Krzywe siatki siodła
+            \draw[red!75!black, very thick] (-1.2,2.05) .. controls (-0.45,1.2) and (0.45,1.2) .. (1.2,2.05);
+            \draw[blue!70!black, very thick] (-1.05,0.55) .. controls (-0.35,1.70) and (0.35,1.70) .. (1.05,0.55);
+            % Krawędzie siodła (szkic perspektywiczny)
+            \draw[gray!75!black, thin] (-1.2,2.05) -- (-1.05,0.55);
+            \draw[gray!75!black, thin] (1.2,2.05) -- (1.05,0.55);
+            \draw[gray!55, dashed] (-1.2,2.05) .. controls (0,2.28) .. (1.2,2.05);
+            \draw[gray!55, dashed] (-1.05,0.55) .. controls (0,0.32) .. (1.05,0.55);
+            \fill[red!75!black] (0,1.41) circle (2pt);
+            \node[font=\scriptsize, red!75!black] at (0,-0.05) {\textbf{Siodło} ($H$ nieokr.)};
+            \node[font=\tiny] at (0,-0.42) {$\Delta_2 < 0$};
+        \end{scope}
+    \end{tikzpicture}
+\end{minipage}

@@ -1,0 +1,79 @@
+\zagadnienie{58}{Miara zewnętrzna, warunek i twierdzenie Carathéodory'ego}{Definicja miary zewnętrznej. Warunek Carathéodory'ego oraz twierdzenie o tym, że zbiory mierzalne tworzą $\sigma$-algebrę, a miara zewnętrzna jest $\sigma$-addytywna.}
+
+\begin{defi}[Miara zewnętrzna]
+    Niech $X$ będzie niepustym zbiorem. Funkcję $\fun{\mu^*}{\Pow(X)}{[0, +\infty]}$ nazywamy \textbf{miarą zewnętrzną} (w sensie Carathéodory'ego) na $X$, jeżeli spełnia trzy aksjomaty:
+    \begin{enumerate}[label=(\roman*)]
+        \item $\mu^*(\emptyset) = 0$;
+        \item \textbf{monotoniczność:} $\forall_{A, B \subs X}\; \bigl(A \subs B \implies \mu^*(A) \mlr \mu^*(B)\bigr)$;
+        \item \textbf{przeliczalna podaddytywność:} dla każdego $\{A_j\}_{j=1}^\infty \subs \Pow(X)$ mamy $\mu^*\!\bigl(\bigcup_{j=1}^\infty A_j\bigr) \mlr \sum_{j=1}^\infty \mu^*(A_j)$.
+    \end{enumerate}
+\end{defi}
+
+\noindent\begin{minipage}[c]{0.60\textwidth}
+\begin{defi}[Warunek Carathéodory'ego]
+    Zbiór $A \subs X$ nazywamy \textbf{mierzalnym względem $\mu^*$ w sensie Carathéodory'ego} (krótko: $\mu^*$-mierzalnym), jeżeli dla każdego zbioru testowego $E \subs X$ zachodzi:
+    \begin{equation}\label{eq:carath58}
+        \mu^*(E) \;=\; \mu^*(E \cap A) + \mu^*(E \setminus A).
+    \end{equation}
+    Rodzinę wszystkich zbiorów $\mu^*$-mierzalnych oznaczamy przez $\M_{\mu^*}$.
+\end{defi}
+\begin{uwaga}
+    Ponieważ $E = (E \cap A) \cup (E \setminus A)$, z podaddytywności zawsze zachodzi $\mu^*(E) \mlr \mu^*(E \cap A) + \mu^*(E \setminus A)$. Aby sprawdzić $A \in \M_{\mu^*}$, wystarczy wykazać nierówność przeciwną dla każdego $E \subs X$ o $\mu^*(E) < +\infty$: $\mu^*(E) \wlr \mu^*(E \cap A) + \mu^*(E \setminus A)$.
+\end{uwaga}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.75]
+        % Przestrzen X i zbior A przyciete do zaokraglonej ramki
+        \begin{scope}
+            \clip[rounded corners=4pt] (-0.2,-0.2) rectangle (4.2,2.8);
+            \fill[gray!5] (-0.2,-0.2) rectangle (4.2,2.8);
+            \fill[blue!10] (-0.2,-0.2) rectangle (2.0,2.8);
+            \draw[very thick, blue!70!black] (2.0,-0.2) -- (2.0,2.8);
+        \end{scope}
+        \draw[rounded corners=4pt, gray!60] (-0.2,-0.2) rectangle (4.2,2.8);
+        \node[font=\scriptsize, gray!60!black] at (3.95,2.55) {$X$};
+        \node[font=\scriptsize, blue!70!black] at (0.3,2.52) {$A$};
+        \node[font=\scriptsize, gray!55!black] at (2.45,2.52) {$A^c$};
+        % Zbior testowy E rozciety przez A
+        \begin{scope}
+            \clip (-0.2,-0.2) rectangle (2.0,2.8);
+            \fill[blue!35, opacity=0.75] (2.0,1.25) ellipse (1.35 and 0.85);
+        \end{scope}
+        \begin{scope}
+            \clip (2.0,-0.2) rectangle (4.2,2.8);
+            \fill[orange!40, opacity=0.75] (2.0,1.25) ellipse (1.35 and 0.85);
+        \end{scope}
+        \draw[very thick, red!75!black] (2.0,1.25) ellipse (1.35 and 0.85);
+        \node[font=\scriptsize, blue!50!black] at (1.35,1.25) {$E \cap A$};
+        \node[font=\scriptsize, orange!60!black] at (2.68,1.25) {$E \setminus A$};
+        \node[font=\scriptsize, red!75!black] at (3.35,2.0) {$E$};
+        \node[font=\scriptsize] at (2.0,-0.55) {$\mu^*(E) = \mu^*(E \cap A) + \mu^*(E \setminus A)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{tw}[Twierdzenie Carathéodory'ego]
+    Niech $\mu^*$ będzie miarą zewnętrzną na $X$. Wówczas: (i) rodzina $\M_{\mu^*}$ jest $\sigma$-algebrą podzbiorów $X$; (ii) obcięcie $\mu := \mu^*|_{\M_{\mu^*}}$ jest miarą ($\sigma$-addytywną) oraz zupełną na $\M_{\mu^*}$.
+\end{tw}
+
+\begin{dow}
+    \textbf{Krok 1 ($\M_{\mu^*}$ jest algebrą).} Dla $A = \emptyset$ mamy $\mu^*(E \cap \emptyset) + \mu^*(E \setminus \emptyset) = \mu^*(E)$, więc $\emptyset \in \M_{\mu^*}$. Warunek~\eqref{eq:carath58} jest symetryczny względem dopełnienia ($E \setminus A = E \cap A^c$), zatem $A \in \M_{\mu^*} \implies A^c \in \M_{\mu^*}$. Dla $A, B \in \M_{\mu^*}$ i $E \subs X$ stosujemy~\eqref{eq:carath58} do $A$ z testem $E$, a potem do $B$ z testem $E \setminus A$:
+    \begin{equation*}
+        \mu^*(E) = \mu^*(E \cap A) + \mu^*(E \setminus A) = \mu^*(E \cap A) + \mu^*((E \setminus A) \cap B) + \mu^*((E \setminus A) \setminus B).
+    \end{equation*}
+    Ponieważ $(E \cap A) \cup ((E \setminus A) \cap B) = E \cap (A \cup B)$ i $(E \setminus A) \setminus B = E \setminus (A \cup B)$, podaddytywność daje $\mu^*(E) \wlr \mu^*(E \cap (A \cup B)) + \mu^*(E \setminus (A \cup B))$, skąd $A \cup B \in \M_{\mu^*}$.
+
+    \textbf{Krok 2 (Skończona addytywność rozcinania).} Dla rozłącznych $A, B \in \M_{\mu^*}$ podstawienie testu $E \cap (A \cup B)$ do~\eqref{eq:carath58} dla $A$ daje $\mu^*(E \cap (A \cup B)) = \mu^*(E \cap A) + \mu^*(E \cap B)$. Indukcyjnie, dla parami rozłącznych $A_1, \dots, A_m \in \M_{\mu^*}$: $\mu^*\!\bigl(E \cap \bigcup_{j=1}^m A_j\bigr) = \sum_{j=1}^m \mu^*(E \cap A_j)$.
+
+    \textbf{Krok 3 (Przeliczalne sumy).} Niech $\{A_j\}_{j=1}^\infty \subs \M_{\mu^*}$ będą parami rozłączne, $A := \bigcup_{j=1}^\infty A_j$, $B_m := \bigcup_{j=1}^m A_j \in \M_{\mu^*}$. Ponieważ $E \setminus A \subs E \setminus B_m$, z Kroku~2 i monotoniczności $\mu^*$:
+    \begin{equation*}
+        \mu^*(E) = \mu^*(E \cap B_m) + \mu^*(E \setminus B_m) \wlr \sum_{j=1}^m \mu^*(E \cap A_j) + \mu^*(E \setminus A).
+    \end{equation*}
+    Przechodząc z $m \to \infty$ i stosując przeliczalną podaddytywność $\mu^*$, dostajemy:
+    \begin{equation}\label{eq:carath_sum58}
+        \mu^*(E) \;\wlr\; \sum_{j=1}^\infty \mu^*(E \cap A_j) + \mu^*(E \setminus A) \;\wlr\; \mu^*(E \cap A) + \mu^*(E \setminus A),
+    \end{equation}
+    skąd $A \in \M_{\mu^*}$. Dowolną przeliczalną sumę $\bigcup_{j=1}^\infty C_j$ z algebry $\M_{\mu^*}$ rozłączamy przez $A_1 := C_1$, $A_j := C_j \setminus \bigcup_{i<j} C_i \in \M_{\mu^*}$, więc $\M_{\mu^*}$ jest $\sigma$-algebrą.
+
+    \textbf{Krok 4 ($\sigma$-addytywność i zupełność).} W~\eqref{eq:carath_sum58} kładziemy $E = A = \bigcup_{j=1}^\infty A_j$ ($A \cap A_j = A_j$, $A \setminus A = \emptyset$), otrzymując $\mu^*(A) \wlr \sum_{j=1}^\infty \mu^*(A_j)$; nierówność przeciwna wynika z podaddytywności, więc $\mu = \mu^*|_{\M_{\mu^*}}$ jest $\sigma$-addytywna. Jeśli $\mu^*(Z) = 0$ i $S \subs Z$, to $\mu^*(E \cap S) \mlr \mu^*(Z) = 0$ i $\mu^*(E \setminus S) \mlr \mu^*(E)$, skąd $\mu^*(E \cap S) + \mu^*(E \setminus S) \mlr \mu^*(E)$, więc $S \in \M_{\mu^*}$ i $\mu(S) = 0$.
+\end{dow}

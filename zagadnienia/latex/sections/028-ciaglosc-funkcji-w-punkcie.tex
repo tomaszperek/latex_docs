@@ -1,0 +1,85 @@
+\zagadnienie{28}{Ciągłość funkcji w punkcie}{Definicja funkcji ciągłej w punkcie. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Ciągłość funkcji w punkcie --- definicje Cauchy'ego i Heinego]
+    Niech $\fun{f}{D}{\R}$ ($D \subs \R$) oraz $x_0 \in D$. Mówimy, że funkcja $f$ jest \textbf{ciągła w punkcie $x_0$}:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{w sensie Cauchy'ego}, jeżeli
+        \begin{equation*}
+            \forall\,\eps > 0\;\exists\,\delta > 0\;\forall\,x \in D:\quad |x - x_0| < \delta \implies |f(x) - f(x_0)| < \eps;
+        \end{equation*}
+        \item \textbf{w sensie Heinego}, jeżeli dla każdego ciągu $(x_n)_{n=1}^{\infty}$ elementów zbioru $D$ zachodzi implikacja
+        \begin{equation*}
+            \lim_{n \to \infty} x_n = x_0 \implies \lim_{n \to \infty} f(x_n) = f(x_0).
+        \end{equation*}
+    \end{enumerate}
+    Funkcję nazywamy \textbf{ciągłą na zbiorze $D$}, jeśli jest ciągła w każdym punkcie $x_0 \in D$. Analogicznie, ograniczając $x$ do $D \cap [x_0, \infty)$ lub $D \cap (-\infty, x_0]$, definiujemy \textbf{ciągłość prawostronną} i \textbf{lewostronną} w $x_0$.
+\end{defi}
+
+\begin{fakt}[Równoważność definicji, granica i algebra funkcji ciągłych]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item Definicje Cauchy'ego i Heinego są \textbf{równoważne} (dowód implikacji Heine $\implies$ Cauchy korzysta z przeliczalnego aksjomatu wyboru).
+        \item Jeśli $x_0 \in D$ jest punktem skupienia zbioru $D$, to $f$ jest ciągła w $x_0$ wtedy i tylko wtedy, gdy istnieje granica właściwa $\lim_{x \to x_0} f(x)$ i spełnia ona $\lim_{x \to x_0} f(x) = f(x_0)$ (równoważnie: $f(x_0^-) = f(x_0) = f(x_0^+)$, gdy $x_0$ jest obustronnym punktem skupienia). W punkcie \emph{izolowanym} zbioru $D$ każda funkcja jest automatycznie ciągła.
+        \item Jeśli $f, g$ są ciągłe w $x_0$, to ciągłe w $x_0$ są także $f \pm g$, $f \cdot g$, $|f|$ oraz $f/g$ (o ile $g(x_0) \neq 0$). Jeśli $f$ jest ciągła w $x_0$, a $h$ jest ciągła w $f(x_0)$, to złożenie $h \circ f$ jest ciągłe w $x_0$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{defi}[Klasyfikacja punktów nieciągłości]
+    Niech $x_0$ będzie obustronnym punktem skupienia dziedziny $D$, w którym funkcja $f$ nie jest ciągła (lub nie jest określona w samym $x_0$). Punkt $x_0$ nazywamy punktem nieciągłości:
+    \begin{itemize}
+        \item \textbf{usuwalnej}, jeśli istnieje skończona granica $\lim_{x \to x_0} f(x) = g \in \R$, lecz $g \neq f(x_0)$ (lub $x_0 \notin D$);
+        \item \textbf{skokowej (I rodzaju)}, jeśli istnieją skończone granice jednostronne $f(x_0^-), f(x_0^+) \in \R$, lecz $f(x_0^-) \neq f(x_0^+)$;
+        \item \textbf{istotnej (II rodzaju)}, jeśli co najmniej jedna z granic jednostronnych $f(x_0^-)$, $f(x_0^+)$ nie istnieje lub jest niewłaściwa ($\pm\infty$).
+    \end{itemize}
+\end{defi}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    % 1. Usuwalna
+    \begin{scope}[xshift=0cm]
+        \draw[->, gray] (-1.7,0) -- (1.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.4) -- (0,2.1) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!70!black, domain=-1.45:-0.08, samples=30] plot (\x, {1.25 - 0.35*\x*\x});
+        \draw[very thick, blue!70!black, domain=0.08:1.45, samples=30] plot (\x, {1.25 - 0.35*\x*\x});
+        \draw[thick, blue!70!black, fill=white] (0,1.25) circle (2.2pt);
+        \fill[red!75!black] (0,0.45) circle (2.2pt);
+        \node[font=\scriptsize, red!75!black, right] at (0.08,0.45) {$f(0)$};
+        \node[font=\scriptsize] at (0,-0.78) {(a) nieciągłość usuwalna};
+    \end{scope}
+    % 2. Skokowa
+    \begin{scope}[xshift=5.6cm]
+        \draw[->, gray] (-1.7,0) -- (1.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-1.1) -- (0,1.6) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!70!black] (-1.5,-0.75) -- (-0.07,-0.75);
+        \draw[very thick, blue!70!black] (0.07,0.75) -- (1.5,0.75);
+        \draw[thick, blue!70!black, fill=white] (0,-0.75) circle (2.2pt);
+        \draw[thick, blue!70!black, fill=white] (0,0.75) circle (2.2pt);
+        \fill[red!75!black] (0,0) circle (2.2pt);
+        \node[font=\scriptsize, right] at (0.12,0.95) {$1$};
+        \node[font=\scriptsize, left] at (-0.12,-0.75) {$-1$};
+        \node[font=\scriptsize] at (0,-1.45) {(b) skokowa: $\sgn x$};
+    \end{scope}
+    % 3. Istotna
+    \begin{scope}[xshift=11.2cm]
+        \draw[->, gray] (-1.7,0) -- (1.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-1.1) -- (0,1.6) node[above, black, font=\scriptsize] {$y$};
+        \draw[dashed, gray!60] (-1.5,0.85) -- (1.5,0.85);
+        \draw[dashed, gray!60] (-1.5,-0.85) -- (1.5,-0.85);
+        \draw[thick, blue!70!black, domain=0.14:1.55, samples=160] plot (\x, {0.85*sin(deg(1/\x))});
+        \draw[thick, blue!70!black, domain=-1.55:-0.14, samples=160] plot (\x, {0.85*sin(deg(1/\x))});
+        \fill[blue!70!black, opacity=0.22] (-0.14,-0.85) rectangle (0.14,0.85);
+        \fill[red!75!black] (0,0) circle (2pt);
+        \node[font=\scriptsize] at (0,-1.45) {(c) istotna: $\sin(1/x)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Przykłady funkcji ciągłych i kontrprzykłady]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Funkcje ciągłe:} wielomiany, funkcje wymierne w swojej dziedzinie, $f(x) = |x|$ (bo $\bigl||x|-|x_0|\bigr| \mlr |x-x_0|$, więc wystarczy $\delta = \eps$), a także $\sin x, \cos x, e^x, \ln x$ (w ich naturalnych dziedzinach).
+        \item \textbf{Nieciągłość usuwalna:} $f(x) = \frac{\sin x}{x}$ dla $x \neq 0$ oraz $f(0) = 0$. Mamy $\lim_{x \to 0} f(x) = 1 \neq f(0)$; przyjęcie $f(0) := 1$ usuwa nieciągłość.
+        \item \textbf{Nieciągłość skokowa:} funkcja $\sgn(x)$ ma w $x_0 = 0$ granice $\lim_{x\to 0^-}\sgn x = -1 \neq 1 = \lim_{x\to 0^+}\sgn x$. Część całkowita $\lfloor x \rfloor$ ma skoki jednostkowe w każdym $k \in \Z$ (jest tam prawostronnie ciągła).
+        \item \textbf{Nieciągłość istotna:} $f(x) = \sin\frac{1}{x}$ dla $x \neq 0$, $f(0) = 0$ (dla $x_n = \frac{1}{n\pi} \to 0$ mamy $f(x_n)=0$, zaś dla $y_n = \frac{1}{\pi/2 + 2n\pi} \to 0$ mamy $f(y_n) = 1$, więc z definicji Heinego brak granicy); także $g(x) = \frac{1}{x}$ dla $x \neq 0$, $g(0)=0$.
+        \item \textbf{Funkcja Dirichleta} $D(x) = 1$ dla $x \in \Q$ oraz $D(x) = 0$ dla $x \in \R \setminus \Q$ jest \textbf{nieciągła w każdym punkcie $x_0 \in \R$}: z gęstości $\Q$ i $\R\setminus\Q$ istnieją ciągi $q_n \in \Q$, $r_n \in \R\setminus\Q$ zbieżne do $x_0$, lecz $D(q_n) = 1 \to 1 \neq 0 \leftarrow D(r_n)$. Z kolei funkcja $h(x) = x \cdot D(x)$ jest ciągła \textbf{wyłącznie w punkcie} $x_0 = 0$ (bo $|h(x) - h(0)| \mlr |x| < \eps$ dla $|x| < \eps$, a dla $x_0 \neq 0$ jest nieciągła jak $D$).
+    \end{enumerate}
+\end{przyklad}

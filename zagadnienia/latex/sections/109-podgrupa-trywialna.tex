@@ -1,0 +1,66 @@
+\zagadnienie{109}{Podgrupa i podgrupa trywialna}{Definicje podgrupy i podgrupy trywialnej. Przykłady.}
+
+\begin{defi}[Podgrupa]
+    Niech $(G, \cdot)$ będzie grupą. Niepusty podzbiór $H \subs G$ nazywamy \textbf{podgrupą} grupy $G$ (ozn. $H \mlr G$), jeśli $H$ wraz z zawężeniem działania z $G$ do $H \times H$ stanowi grupę, tzn.:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\forall a, b \in H:\; ab \in H$ (zamkniętość ze względu na działanie),
+        \item $e \in H$ (element neutralny grupy $G$ należy do $H$),
+        \item $\forall a \in H:\; a^{-1} \in H$ (zamkniętość ze względu na element odwrotny).
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Kryterium podgrupy]
+    Niepusty podzbiór $H \subs G$ jest podgrupą grupy $G$ wtedy i tylko wtedy, gdy
+    \[
+        \forall a, b \in H:\quad a b^{-1} \in H \qquad \text{(w notacji addytywnej: } a - b \in H\text{)}.
+    \]
+\end{tw}
+\begin{dow}
+    ($\Rightarrow$) Jeśli $H \mlr G$ oraz $a, b \in H$, to $b^{-1} \in H$ z (3), skąd $ab^{-1} \in H$ z (1). ($\Leftarrow$) Ponieważ $H \neq \emptyset$, istnieje $a \in H$, zatem $e = aa^{-1} \in H$. Dla dowolnego $b \in H$ dostajemy $b^{-1} = eb^{-1} \in H$, a dla $a, b \in H$ mamy $b^{-1} \in H$, skąd $ab = a(b^{-1})^{-1} \in H$. Łączność dziedziczy się z $G$, więc $H \mlr G$.
+\end{dow}
+
+\begin{defi}[Podgrupa trywialna i podgrupa właściwa]
+    W każdej grupie $G$ podzbiory $\{e\}$ oraz $G$ są podgrupami.
+    \begin{itemize}
+        \item Podgrupę jednoelementową $\{e\}$ nazywamy \textbf{podgrupą trywialną}.
+        \item Podgrupę $H \mlr G$ taką, że $H \neq G$, nazywamy \textbf{podgrupą właściwą} (ozn. $H < G$), natomiast $G$ --- podgrupą \textbf{niewłaściwą}.
+    \end{itemize}
+    \emph{Konwencja terminologiczna:} w części literatury (zwłaszcza polskiej) mianem \textbf{podgrup trywialnych} określa się łącznie obie podgrupy $\{e\}$ oraz $G$; pozostałe podgrupy ($\{e\} \subsetneq H \subsetneq G$) nazywa się wówczas \textbf{nietrywialnymi podgrupami właściwymi}.
+\end{defi}
+
+\begin{fakt}[Działania na podgrupach i kryterium dla zbiorów skończonych]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Przekrój $\bigcap_{i \in I} H_i$ dowolnej niepustej rodziny podgrup grupy $G$ jest podgrupą $G$. Natomiast suma $H_1 \cup H_2$ jest podgrupą wtedy i tylko wtedy, gdy $H_1 \subs H_2$ lub $H_2 \subs H_1$.
+        \item Jeśli $H \subs G$ jest zbiorem niepustym i \textbf{skończonym}, to $H \mlr G \iff (\forall a, b \in H:\; ab \in H)$ (dla $a \in H$ ciąg $a, a^2, \dots \in H$ powtarza się, skąd $e = a^k \in H$ dla pewnego $k \in \N_+$ oraz $a^{-1} = a^{2k-1} \in H$).
+    \end{enumerate}
+\end{fakt}
+
+\begin{przyklad}[Przykłady podgrup i krata podgrup]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.57\textwidth}
+        \begin{itemize}
+            \item W $(\Z, +)$: podgrupami są dokładnie zbiory $n\Z = \setof{nk}{k \in \Z}$ ($n \in \N$); tutaj $0\Z = \{0\}$ (trywialna) i $1\Z = \Z$ (niewłaściwa). Zauważmy, że $\N \subs \Z$ nie jest podgrupą (brak elementów przeciwnych).
+            \item \textbf{Specjalna grupa liniowa} $SL_n(\R) = \setof{A \in GL_n(\R)}{\det A = 1} \mlr GL_n(\R)$, gdyż dla $A, B \in SL_n(\R)$ jest $\det(AB^{-1}) = \det A \cdot (\det B)^{-1} = 1$.
+            \item \textbf{Grupa alternująca} $A_n \mlr S_n$ permutacji parzystych ($|A_n| = n!/2$ dla $n \wlr 2$).
+            \item W $(\C^*, \cdot)$: okrąg jednostkowy $S^1 = \setof{z \in \C}{|z| = 1}$ oraz grupy pierwiastków $U_n \mlr S^1 \mlr \C^*$.
+            \item W $(\Z_6, +_6)$: dokładnie cztery podgrupy --- $\{0\}$, $\langle 3 \rangle = \{0, 3\}$, $\langle 2 \rangle = \{0, 2, 4\}$ oraz $\Z_6$ (krata podgrup obok).
+        \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.41\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.90, transform shape,
+            triv/.style={rounded corners=3pt, draw=red!75!black, fill=red!10, thick, font=\scriptsize, inner sep=3.5pt},
+            prop/.style={rounded corners=3pt, draw=blue!70!black, fill=blue!10, thick, font=\scriptsize, inner sep=3.5pt}]
+            \node[triv] (Z6) at (0, 2.35) {$\Z_6 = \langle 1 \rangle$};
+            \node[prop] (H3) at (-1.15, 1.15) {$\{0, 2, 4\} = \langle 2 \rangle$};
+            \node[prop] (H2) at (1.15, 1.15) {$\{0, 3\} = \langle 3 \rangle$};
+            \node[triv] (H1) at (0, 0) {$\{0\} = \langle 0 \rangle$};
+            \draw[thick, gray!70!black] (H1) -- (H3) -- (Z6);
+            \draw[thick, gray!70!black] (H1) -- (H2) -- (Z6);
+            % Rzędy z prawej strony
+            \node[font=\tiny, gray!75!black, right] at (2.25, 2.35) {rząd $6$};
+            \node[font=\tiny, gray!75!black, right] at (2.25, 1.15) {rzędy $3, 2$};
+            \node[font=\tiny, gray!75!black, right] at (2.25, 0) {rząd $1$};
+            \node[font=\scriptsize, align=center] at (0, -0.78) {Krata podgrup $(\Z_6, +_6)$:\\ {\color{red!75!black}trywialne ($\{0\}, \Z_6$)} i {\color{blue!70!black}właściwe nietrywialne}};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

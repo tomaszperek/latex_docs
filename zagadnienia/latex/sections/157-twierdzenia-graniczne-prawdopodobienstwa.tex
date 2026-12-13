@@ -1,0 +1,69 @@
+\zagadnienie{157}{Twierdzenia graniczne rachunku prawdopodobieństwa}{Sformułować dwa wybrane twierdzenia graniczne. Przykłady zastosowań.}
+
+Dla ciągu zmiennych losowych $(Y_n)_{n\wlr 1}$ na przestrzeni $(\Omega, \F, \PP)$ rozróżniamy podstawowe typy zbieżności do $Y$:
+\begin{itemize}
+    \item \textbf{prawie na pewno} ($Y_n \xrightarrow{\text{p.n.}} Y$): $\PP\bigl(\lim_{n\to\infty} Y_n = Y\bigr) = 1$;
+    \item \textbf{według prawdopodobieństwa} ($Y_n \xrightarrow{\PP} Y$): $\forall\,\eps > 0:\; \lim_{n\to\infty} \PP(|Y_n - Y| > \eps) = 0$;
+    \item \textbf{według rozkładu} ($Y_n \xrightarrow{d} Y$): $\lim_{n\to\infty} F_{Y_n}(x) = F_Y(x)$ w każdym punkcie ciągłości dystrybuanty $F_Y$.
+\end{itemize}
+Zachodzą implikacje $\text{p.n.} \implies \PP \implies d$ (w ogólnym przypadku nieodwracalne). Oznaczmy $\bar{X}_n := \frac{1}{n}\sum_{k=1}^n X_k$ oraz $S_n := \sum_{k=1}^n X_k$.
+
+\begin{tw}[Prawo Wielkich Liczb --- SPWL Czebyszewa oraz MPWL Kołmogorowa]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Słabe Prawo Wielkich Liczb (Czebyszewa):} Niech $(X_n)_{n\wlr 1}$ będzie ciągiem zmiennych losowych parami nieskorelowanych o wspólnie ograniczonych wariancjach ($\exists\, C > 0\;\forall\, n:\; \Var(X_n) \mlr C$). Wówczas $\bar{X}_n - \EE\bar{X}_n \xrightarrow{\PP} 0$. (\emph{Dowód:} z nier.\ Czebyszewa $\PP(|\bar{X}_n - \EE\bar{X}_n| \wlr \eps) \mlr \Var(\bar{X}_n)/\eps^2 = \frac{1}{n^2\eps^2}\sum_{k=1}^n \Var(X_k) \mlr \frac{C}{n\eps^2} \to 0$.)
+        \item \textbf{Mocne Prawo Wielkich Liczb (Kołmogorowa):} Niech $(X_n)_{n\wlr 1}$ będzie ciągiem niezależnych zmiennych losowych o jednakowym rozkładzie (i.i.d.). Istnieje stała $c \in \R$ taka, że $\bar{X}_n \xrightarrow{\text{p.n.}} c$, wtedy i tylko wtedy, gdy $\EE|X_1| < \infty$; wówczas $c = \EE X_1$:
+        \[
+            \bar{X}_n \;\xrightarrow{\text{p.n.}}\; \EE X_1.
+        \]
+    \end{enumerate}
+\end{tw}
+
+\begin{tw}[Centralne Twierdzenie Graniczne --- CTG Lindeberga--Lévy'ego]
+    Niech $(X_n)_{n\wlr 1}$ będzie ciągiem niezależnych zmiennych losowych o jednakowym rozkładzie (i.i.d.) ze średnią $\EE X_1 = \mu \in \R$ oraz skończoną dodatnią wariancją $\Var(X_1) = \sigma^2 \in (0, \infty)$. Wówczas
+    \[
+        Z_n \;:=\; \frac{S_n - n\mu}{\sigma\sqrt{n}} \;=\; \frac{\bar{X}_n - \mu}{\sigma/\sqrt{n}} \;\xrightarrow{d}\; N(0, 1),
+    \]
+    tzn.\ dla każdego $x \in \R$ zachodzi $\lim_{n\to\infty} \PP(Z_n \mlr x) = \Phi(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^x e^{-t^2/2}\dd t$.
+\end{tw}
+
+\begin{uwaga}[Różnica między PWL a CTG oraz warianty]
+    PWL orzeka zbieżność samej średniej $\bar{X}_n$ do stałej $\mu$ (według $\PP$ lub p.n.), natomiast CTG opisuje asymptotyczny rozkład jej fluktuacji rzędu $O(n^{-1/2})$: $\sqrt{n}(\bar{X}_n - \mu) \xrightarrow{d} N(0, \sigma^2)$ (zbieżność wyłącznie według rozkładu, nie punktowa!). Szczególnym przypadkiem CTG dla $X_k \sim \mathrm{Bern}(p)$ ($p \in (0,1)$) jest \textbf{tw.\ de Moivre'a--Laplace'a}; dla rzadkich zdarzeń ($np_n \to \lambda > 0$) zachodzi natomiast \textbf{tw.\ Poissona}: $B(n, p_n) \xrightarrow{d} \mathrm{Poiss}(\lambda)$.
+\end{uwaga}
+
+\begin{przyklad}[Zastosowania PWL i CTG]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Całkowanie Monte Carlo i częstość (PWL):} dla ograniczonej funkcji mierzalnej $g\colon [0,1]\to\R$ losujemy i.i.d.\ $U_1,\dots,U_n \sim U(0,1)$ i kładziemy $X_k = g(U_k)$. Ponieważ $\EE X_k = \int_0^1 g(x)\dd x =: I$, z MPWL estymator $\hat{I}_n = \frac{1}{n}\sum_{k=1}^n g(U_k) \xrightarrow{\text{p.n.}} I$. Analogicznie w schemacie Bernoulliego częstość sukcesów $S_n/n \xrightarrow{\text{p.n.}} p$.
+            \item \textbf{Aproksymacja rozkładu dwumianowego (CTG):} rzucamy $n = 100$ razy symetryczną monetą; liczba orłów $S_{100} = \sum_{k=1}^{100} X_k \sim B(100,\, 0{,}5)$ ma $\EE S_{100} = 50$ i $\sigma_{S_{100}} = \sqrt{100\cdot 0{,}25} = 5$. Z CTG:
+            \begin{align*}
+                \PP(45 \mlr S_{100} \mlr 55) &= \PP\!\left(-1 \mlr \frac{S_{100}-50}{5} \mlr 1\right) \\
+                &\approx 2\Phi(1) - 1 \approx 0{,}6827
+            \end{align*}
+            (z poprawką na ciągłość: $\PP(44{,}5 \mlr S_{100} \mlr 55{,}5) \approx 2\Phi(1{,}1)-1 \approx 0{,}7287$; dokładna wartość: $0{,}72875$).
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{4pt}
+        \centering
+        \begin{tikzpicture}[xscale=0.45, yscale=1.15, >=Stealth]
+            % Histogram B(16, 0.5), skala y: *12.5
+            \foreach \k/\p in {2/0.0018, 3/0.0085, 4/0.0278, 5/0.0667, 6/0.1222, 7/0.1746, 8/0.1964, 9/0.1746, 10/0.1222, 11/0.0667, 12/0.0278, 13/0.0085, 14/0.0018} {
+                \fill[blue!22, draw=blue!65!black, line width=0.5pt] (\k-0.5, 0) rectangle (\k+0.5, {12.5*\p});
+            }
+            % Krzywa N(8, 4): 12.5 * 0.19947 * exp(-(x-8)^2 / 8) = 2.4934 * exp(-(x-8)^2 / 8)
+            \draw[very thick, red!75!black, domain=1.5:14.5, samples=90, smooth]
+                plot (\x, {2.4934*exp(-(\x-8)*(\x-8)/8)});
+            % Osie
+            \draw[->, gray!80] (1.0,0) -- (15.2,0) node[right, black, font=\scriptsize] {$k$};
+            \draw[->, gray!80] (1.3,-0.1) -- (1.3,2.95) node[above, black, font=\scriptsize] {$p_k,\, \varphi$};
+            \foreach \x in {2,4,6,8,10,12,14} {
+                \draw[gray!80] (\x,0.06) -- (\x,-0.06);
+                \node[font=\tiny, below] at (\x,-0.05) {$\x$};
+            }
+            \draw[dashed, gray!75] (8,0) -- (8,2.4934);
+            \node[blue!70!black, font=\scriptsize, anchor=west] at (1.8,2.45) {$B(16,\,0{,}5)$};
+            \node[red!75!black, font=\scriptsize, anchor=east] at (14.6,2.45) {$N(8,\,4)$};
+            \node[font=\scriptsize, align=center] at (8,-0.78) {Aproksymacja normalna rozkładu\\[-1pt] dwumianowego ($\mu=np=8$, $\sigma=\sqrt{npq}=2$)};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

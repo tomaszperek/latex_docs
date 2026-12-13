@@ -1,0 +1,70 @@
+\zagadnienie{126}{Granica ciągu punktów w przestrzeni metrycznej}{Definicja granicy ciągu punktów w przestrzeni metrycznej. Przykłady. Jaki jest związek z definicją granicy ciągu liczbowego (por. pytanie nr 18 z Analizy Matematycznej I i II)?}
+
+\begin{defi}[Granica ciągu punktów w przestrzeni metrycznej]
+    Niech $(X, d)$ będzie przestrzenią metryczną, $(x_n)_{n=1}^{\infty}$ ciągiem punktów w $X$ (tj. funkcją $\N_+ \ni n \mapsto x_n \in X$) oraz $x \in X$. Mówimy, że ciąg $(x_n)$ jest \textbf{zbieżny do granicy $x$} (zapisujemy $\lim_{n\to\infty} x_n = x$ lub $x_n \to x$), jeżeli
+    \[
+        \forall\,\eps > 0\;\exists\, N \in \N_+\;\forall\, n \wlr N:\quad d(x_n, x) < \eps.
+    \]
+    Równoważnie: dla każdej kuli otwartej $B(x, \eps)$ (a więc dla każdego otoczenia otwartego $U$ punktu $x$) niemal wszystkie wyrazy ciągu $(x_n)$ należą do $B(x, \eps)$ (odp. $U$), tj. $\exists\, N \in \N_+\;\forall\, n \wlr N:\; x_n \in B(x, \eps)$. Ciąg nieposiadający granicy nazywamy \textbf{rozbieżnym}.
+\end{defi}
+
+\begin{tw}[Jednoznaczność granicy i ograniczoność ciągu zbieżnego]
+    Każdy ciąg zbieżny $(x_n)$ w przestrzeni metrycznej $(X, d)$ ma \textbf{dokładnie jedną granicę} oraz jest \textbf{ograniczony} (tzn. zbiór jego wyrazów zawiera się w pewnej kuli). Ponadto każdy podciąg ciągu zbieżnego do $x$ jest zbieżny do $x$.
+\end{tw}
+
+\begin{dow}[Dowód jednoznaczności granicy]
+    Przypuśćmy nie wprost, że $x_n \to x$ oraz $x_n \to y$ przy $x \neq y$. Wówczas z aksjomatu (M1) mamy $d(x, y) > 0$, więc $\eps := \frac{1}{2} d(x, y) > 0$. Z definicji granicy istnieją $N_1, N_2 \in \N_+$ takie, że $d(x_n, x) < \eps$ dla $n \wlr N_1$ oraz $d(x_n, y) < \eps$ dla $n \wlr N_2$. Przyjmując $N := \max\{N_1, N_2\}$ oraz korzystając z symetrii i nierówności trójkąta, otrzymujemy
+    \[
+        d(x, y) \mlr d(x, x_N) + d(x_N, y) < \eps + \eps = 2\eps = d(x, y),
+    \]
+    co daje sprzeczność $d(x, y) < d(x, y)$. Zatem $x = y$. (Dla ograniczoności: przy $\eps = 1$ wszystkie $x_n$ dla $n \wlr N$ leżą w $B(x, 1)$, więc cały ciąg leży w kuli $B(x, R)$ dla $R = \max\{1, d(x_1,x), \dots, d(x_{N-1},x)\} + 1$.)
+\end{dow}
+
+\begin{fakt}[Związek z definicją granicy ciągu liczbowego --- por. Zagadnienie 18]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Przypadek szczególny $(\R, |\cdot|)$:} dla przestrzeni metrycznej $(\R, d_{\mathrm{euk}})$ z metryką $d_{\mathrm{euk}}(a, b) = \abs{a - b}$ warunek $d(a_n, g) < \eps$ przyjmuje \textbf{dokładnie} postać $\abs{a_n - g} < \eps$ z definicji granicy właściwej ciągu liczbowego (Zagadnienie 18). Definicja metryczna jest zatem bezpośrednim uogólnieniem zbieżności właściwej ciągów rzeczywistych (a w $(\C, |\cdot|)$ --- zespolonych).
+        \item \textbf{Redukcja do ciągów liczbowych:} w \emph{dowolnej} przestrzeni metrycznej $(X, d)$ zachodzi równoważność
+        \[
+            \lim_{n\to\infty} x_n = x \text{ w } (X, d) \iff \lim_{n\to\infty} d(x_n, x) = 0 \text{ w } (\R, |\cdot|).
+        \]
+        \item \textbf{Istotna różnica:} w ogólnej przestrzeni metrycznej brak porządku liniowego i działań algebraicznych --- nie definiuje się granic niewłaściwych $\pm\infty$ ani arytmetyki granic (chyba że $X$ jest dodatkowo np. przestrzenią unormowaną).
+    \end{enumerate}
+\end{fakt}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.57\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Zbieżność po współrzędnych w $(\Rn, d_2)$} (a także dla $d_1, d_\infty$): ciąg $x^{(m)} = (x_1^{(m)}, \dots, x_n^{(m)})$ zbiega do $x = (x_1, \dots, x_n)$ wtedy i tylko wtedy, gdy $\lim_{m\to\infty} x_j^{(m)} = x_j$ dla każdego $j \in \{1,\dots,n\}$ (z nierówności $|x_j^{(m)} - x_j| \mlr d_2(x^{(m)}, x) \mlr \sqrt{n}\max_j |x_j^{(m)} - x_j|$).
+            \item \textbf{Zbieżność jednostajna w $(C([a,b]), d_\infty)$:} $\lim_{n\to\infty} f_n = f$ oznacza $\sup_{t\in[a,b]} |f_n(t) - f(t)| \to 0$, czyli zbieżność \emph{jednostajną}. Np. $f_n(t) = t^n$ na $[0,1]$ \textbf{nie jest zbieżny} w $(C([0,1]), d_\infty)$, choć zbiega punktowo do funkcji nieciągłej.
+            \item \textbf{Przestrzeń dyskretna $(X, d_{\mathrm{dysk}})$:} ciąg $(x_n)$ jest zbieżny do $x$ wtedy i tylko wtedy, gdy jest \textbf{od pewnego miejsca stały} ($\exists\, N\;\forall\, n \wlr N:\; x_n = x$), gdyż warunek $d_{\mathrm{dysk}}(x_n, x) < \frac{1}{2}$ wymusza $x_n = x$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.41\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.86, transform shape]
+            % Kula B(x, eps)
+            \draw[thick, dashed, blue!70!black, fill=blue!9] (0, 0) circle (1.45);
+            \fill[blue!70!black] (0, 0) circle (2.2pt) node[below right, font=\scriptsize] {$x$};
+            \draw[->, >=Stealth, blue!70!black] (0, 0) -- (-1.02, 1.02) node[midway, below left, font=\scriptsize] {$\eps$};
+            \node[font=\scriptsize\bfseries, blue!70!black] at (0.0, 1.72) {$B(x, \eps)$};
+            % Punkty n < N poza kulą (czerwone)
+            \fill[red!75!black] (-2.30, -0.75) circle (2pt) node[below, font=\tiny] {$x_1$};
+            \fill[red!75!black] (-1.85, 0.85) circle (2pt) node[above, font=\tiny] {$x_2$};
+            \fill[red!75!black] (1.95, 0.95) circle (2pt) node[above, font=\tiny] {$x_3$};
+            \fill[red!75!black] (1.75, -1.05) circle (2pt) node[below, font=\tiny] {$x_{N-1}$};
+            % Punkty n >= N wewnątrz kuli (zielone)
+            \fill[green!50!black] (0.95, -0.62) circle (2pt) node[below=2pt, font=\tiny] {$x_N$};
+            \fill[green!50!black] (0.68, 0.52) circle (1.9pt) node[above left, font=\tiny] {$x_{N+1}$};
+            \fill[green!50!black] (-0.58, -0.42) circle (1.8pt) node[below=2pt, font=\tiny] {$x_{N+2}$};
+            \fill[green!50!black] (0.30, 0.18) circle (1.7pt);
+            \fill[green!50!black] (-0.18, 0.15) circle (1.5pt);
+            \fill[green!50!black] (0.12, -0.09) circle (1.4pt);
+            % Strzałki wskazujące trend
+            \draw[->, dotted, gray!70] (-2.30,-0.75) -- (-1.85,0.85) -- (1.95,0.95);
+            \draw[->, dotted, green!50!black] (0.95,-0.62) -- (0.68,0.52) -- (-0.58,-0.42) -- (0.30,0.18);
+            \node[font=\tiny, green!45!black, align=center] at (0, -1.85) {$\forall\, n \wlr N:\; x_n \in B(x,\eps)$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

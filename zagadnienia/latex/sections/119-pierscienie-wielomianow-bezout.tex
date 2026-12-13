@@ -1,0 +1,65 @@
+\zagadnienie{119}{Pierścienie wielomianów i twierdzenie Bézouta}{Pierścienie wielomianów; wielomian zerowy, stopień wielomianu; twierdzenie Bézouta. Przykłady.}
+
+\begin{defi}[Pierścień wielomianów, wielomian zerowy i stopień]
+    Niech $(R, +, \cdot)$ będzie pierścieniem przemiennym z jedynką $1 \neq 0$. \textbf{Wielomianem jednej zmiennej $x$} nad $R$ nazywamy ciąg $(a_0, a_1, \dots) \in R^{\N}$ o skończenie wielu wyrazach niezerowych, zapisywany formalnie jako $f(x) = \sum_{k=0}^{n} a_k x^k = a_0 + a_1 x + \dots + a_n x^n$ ($a_k \in R$). Zbiór $R[x]$ z dodawaniem po współczynnikach $(f+g)_k = a_k + b_k$ i mnożeniem splotowym $(fg)_m = \sum_{i+j=m} a_i b_j$ tworzy pierścień przemienny z jedynką $1$ --- \textbf{pierścień wielomianów nad $R$} (analogicznie $R[x_1,\dots,x_m]$).
+    \begin{itemize}
+        \item \textbf{Wielomianem zerowym} (ozn. $0$) nazywamy wielomian, którego wszystkie współczynniki są równe $0$.
+        \item \textbf{Stopniem} niezerowego wielomianu $f \in R[x]$ nazywamy $\deg f := \max\setof{k \in \N}{a_k \neq 0}$; współczynnik $a_{\deg f}$ nazywamy \textbf{wiodącym} (jeśli $a_{\deg f}=1$, wielomian jest \textbf{unormowany}). Dla wielomianu zerowego przyjmujemy konwencję $\deg 0 := -\infty$ (z regułami $-\infty + n = -\infty$ dla $n \in \N \cup \{-\infty\}$ oraz $-\infty < n$ dla $n \in \N$).
+    \end{itemize}
+\end{defi}
+
+\begin{fakt}[Własności stopnia wielomianu]
+    Dla dowolnych $f, g \in R[x]$ zachodzą:
+    \[
+        \deg(f + g) \mlr \max\{\deg f, \deg g\} \quad (\text{równość, gdy } \deg f \neq \deg g), \qquad \deg(fg) \mlr \deg f + \deg g.
+    \]
+    Jeżeli $R$ jest \textbf{dziedziną całkowitości} (w szczególności ciałem), to zachodzi równość $\deg(fg) = \deg f + \deg g$, a ponadto $R[x]$ jest dziedziną całkowitości oraz $(R[x])^\times = R^\times$.
+\end{fakt}
+
+\begin{tw}[Dzielenie z resztą i twierdzenie Bézouta]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Dzielenie z resztą:} dla $f, g \in R[x]$, gdzie współczynnik wiodący $g$ jest odwracalny w $R$ (w szczególności dla dowolnego $g \neq 0$ nad ciałem $K$), istnieje dokładnie jedna para $q, r \in R[x]$ taka, że $f(x) = q(x)g(x) + r(x)$ oraz $\deg r < \deg g$.
+        \item \textbf{Twierdzenie Bézouta:} dla dowolnych $f \in R[x]$ i $a \in R$ reszta z dzielenia $f(x)$ przez $(x - a)$ jest równa $f(a) := \sum_{k=0}^{n} a_k a^k$. W szczególności $a \in R$ jest \textbf{pierwiastkiem} wielomianu $f$ ($f(a) = 0$) wtedy i tylko wtedy, gdy $(x - a) \mid f(x)$ w $R[x]$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}[Dowód twierdzenia Bézouta]
+    Dwumian $g(x) = x - a$ ma współczynnik wiodący $1 \in R^\times$ i stopień $1$. Na mocy twierdzenia o dzieleniu z resztą istnieją jedyne $q, r \in R[x]$ takie, że $f(x) = q(x)(x - a) + r(x)$ oraz $\deg r < 1$. Stąd $r$ jest wielomianem stałym $r(x) = c \in R$ (także $c=0$ dla $\deg r = -\infty$). Ponieważ ewaluacja $\mathrm{ev}_a \colon R[x] \to R$, $h \mapsto h(a)$, jest homomorfizmem pierścieni, dostajemy $f(a) = q(a)(a - a) + c = c$. Zatem $f(x) = q(x)(x - a) + f(a)$, skąd $(x - a) \mid f(x) \iff r = 0 \iff f(a) = 0$.
+\end{dow}
+
+\begin{wn}[Liczba pierwiastków i funkcje wielomianowe]
+    Przez indukcję względem $\deg f$: niezerowy wielomian $f \in R[x]$ nad \textbf{dziedziną całkowitości} $R$ ma co najwyżej $\deg f$ pierwiastków w $R$. Stąd nad ciałem \emph{nieskończonym} $K$ funkcja wielomianowa $\fun{\tilde f}{K}{K}$ wyznacza wielomian formalny $f \in K[x]$ jednoznacznie (przyporządkowanie $f \mapsto \tilde f$ jest iniekcją); nad ciałem skończonym tak nie jest.
+\end{wn}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.56\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Zastosowanie tw. Bézouta w $\R[x]$:} dla $f(x) = x^3 - 2x^2 - x + 2$ mamy $f(1) = 0$, więc $(x-1) \mid f(x)$. Dzieląc (np. schematem Hornera), dostajemy $f(x) = (x-1)(x^2 - x - 2) = (x-1)(x+1)(x-2)$.
+            \item \textbf{Dzielniki zera obniżają stopień:} w $\Z_6[x]$ dla $f(x) = 2x+1$ i $g(x) = 3x+1$ zachodzi $fg = 6x^2 + 5x + 1 = 5x + 1$, więc $\deg(fg) = 1 < 1 + 1$. Ponadto $x^2 - 1 \in \Z_8[x]$ ma aż cztery pierwiastki: $1, 3, 5, 7$.
+            \item \textbf{Wielomian $\neq$ funkcja wielomianowa:} w $\Z_3[x]$ niezerowy wielomian $h(x) = x^3 - x$ stopnia $3$ spełnia $h(0)=h(1)=h(2)=0$, zadając funkcję zerową na $\Z_3$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape]
+            \draw[->, >=Stealth, gray!70] (-1.8,0) -- (3.0,0) node[right, black, font=\scriptsize] {$x$};
+            \draw[->, >=Stealth, gray!70] (0,-1.25) -- (0,2.5) node[above, black, font=\scriptsize] {$y$};
+            \draw[very thick, blue!70!black, domain=-1.30:2.40, samples=80, smooth]
+                plot (\x, {0.55*(\x*\x*\x - 2*\x*\x - \x + 2)});
+            \foreach \r/\lbl in {-1/{$-1$}, 1/{$1$}, 2/{$2$}} {
+                \fill[red!75!black] (\r, 0) circle (2.3pt);
+                \node[below=3pt, font=\scriptsize, red!75!black] at (\r, 0) {\lbl};
+            }
+            \fill[blue!70!black] (0, 1.1) circle (1.8pt);
+            \node[above right, font=\tiny, blue!70!black] at (0.02, 1.12) {$2$};
+            \draw[dashed, green!50!black] (0.5, 0) -- (0.5, 0.619) -- (0, 0.619);
+            \node[below=2pt, font=\scriptsize, green!45!black] at (0.5, 0) {$a$};
+            \fill[green!50!black] (0.5, 0.619) circle (2pt);
+            \node[above right, font=\tiny, green!45!black] at (0.52, 0.62) {reszta $f(a)$};
+            \node[font=\scriptsize, blue!70!black] at (1.65, 2.20) {$f(x) = (x+1)(x-1)(x-2)$};
+            \node[font=\tiny, red!75!black] at (1.35, -1.05) {$f(a)=0 \iff (x-a)\mid f(x)$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

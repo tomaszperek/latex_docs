@@ -1,0 +1,73 @@
+\zagadnienie{42}{Konstrukcja całki Riemanna i klasy funkcji całkowalnych}{Konstrukcja całki Riemanna, charakteryzacja funkcji całkowalnych w sensie Riemanna, klasy funkcji, które są całkowalne w sensie Riemanna.}
+
+\begin{defi}[Konstrukcja całki Riemanna (Darboux i Riemanna)]
+    Niech $\fun{f}{[a, b]}{\R}$ będzie funkcją \textbf{ograniczoną} ($a < b$).
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Podziałem} przedziału $[a, b]$ nazywamy ciąg $P = (x_0, x_1, \dots, x_n)$ taki, że $a = x_0 < x_1 < \dots < x_n = b$; oznaczamy $\Delta x_i := x_i - x_{i-1}$ oraz $\delta(P) := \max_{1 \mlr i \mlr n} \Delta x_i$ (\textbf{średnica podziału}).
+        \item \textbf{Sumy Darboux:} kładąc $m_i := \inf_{x \in [x_{i-1}, x_i]} f(x)$ oraz $M_i := \sup_{x \in [x_{i-1}, x_i]} f(x)$, definiujemy \textbf{sumę dolną} i \textbf{górną}: $L(f, P) := \sum_{i=1}^{n} m_i\,\Delta x_i \mlr \sum_{i=1}^{n} M_i\,\Delta x_i =: U(f, P)$.
+        \item \textbf{Całka dolna i górna Darboux:} przy rozdrobnieniu podziału $L$ nie maleje, a $U$ nie rośnie oraz $L(f, P_1) \mlr U(f, P_2)$. Definiujemy:
+        \begin{equation*}
+            \underline{\int_a^b} f(x)\dd x := \sup_{P} L(f, P) \quad \mlr \quad \inf_{P} U(f, P) =: \overline{\int_a^b} f(x)\dd x.
+        \end{equation*}
+        Funkcję $f$ nazywamy \textbf{całkowalną w sensie Riemanna} ($f \in \mathcal{R}([a, b])$), gdy $\underline{\int_a^b} f = \overline{\int_a^b} f$; wspólną wartość oznaczamy $\int_a^b f(x)\dd x$.
+        \item \textbf{Równoważnie (sumy Riemanna):} dla punktów pośrednich $\xi_i \in [x_{i-1}, x_i]$ definiujemy $S(f, P, \xi) := \sum_{i=1}^n f(\xi_i)\,\Delta x_i$. Wówczas $f \in \mathcal{R}([a, b])$ o całce $I$ $\iff \forall\, \eps > 0\;\exists\, \delta > 0\;\forall\, (P, \xi):\; \delta(P) < \delta \implies \abs{S(f, P, \xi) - I} < \eps$.
+    \end{enumerate}
+\end{defi}
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{tw}[Charakteryzacje całkowalności]
+    Dla funkcji ograniczonej $\fun{f}{[a, b]}{\R}$ następujące warunki są równoważne:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $f \in \mathcal{R}([a, b])$;
+        \item \textbf{Kryterium Riemanna--Darboux:} dla każdego $\eps > 0$ istnieje podział $P$ taki, że
+        \begin{equation*}
+            U(f, P) - L(f, P) = \sum_{i=1}^{n} (M_i - m_i)\,\Delta x_i < \eps;
+        \end{equation*}
+        \item \textbf{Twierdzenie Lebesgue'a:} zbiór punktów nieciągłości funkcji $f$ w $[a, b]$ ma miarę Lebesgue'a $0$ ($f$ jest ciągła prawie wszędzie).
+    \end{enumerate}
+\end{tw}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.43\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.76, transform shape]
+        \draw[-{Stealth[length=4pt]}, gray!70!black] (-0.25, 0) -- (6.15, 0) node[right, font=\scriptsize] {$x$};
+        \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -0.25) -- (0, 2.95) node[above, font=\scriptsize] {$y$};
+        \foreach \xa/\xb/\m/\M in {0.6/1.8/1.49/2.32, 1.8/3.0/2.12/2.37, 3.0/4.2/1.41/2.12, 4.2/5.4/1.27/1.41} {
+            \fill[blue!18] (\xa, 0) rectangle (\xb, \m);
+            \fill[red!18] (\xa, \m) rectangle (\xb, \M);
+            \draw[blue!60!black, thin] (\xa, 0) rectangle (\xb, \m);
+            \draw[red!70!black, thin] (\xa, \m) rectangle (\xb, \M);
+        }
+        \draw[blue!70!black, very thick] plot[domain=0.6:5.4, samples=80] (\x, {1.4 + 0.75*sin(deg((\x-0.5)*1.05)) + 0.14*(\x-0.5)});
+        \node[below, font=\scriptsize] at (0.6, 0) {$a=x_0$};
+        \node[below, font=\scriptsize] at (1.8, 0) {$x_1$};
+        \node[below, font=\scriptsize] at (3.0, 0) {$x_2$};
+        \node[below, font=\scriptsize] at (4.2, 0) {$x_3$};
+        \node[below, font=\scriptsize] at (5.4, 0) {$x_4=b$};
+        \draw[dashed, gray!70!black] (0, 1.49) -- (0.6, 1.49);
+        \draw[dashed, gray!70!black] (0, 2.31) -- (0.6, 2.31);
+        \node[left, font=\tiny, blue!70!black] at (0, 1.49) {$m_1$};
+        \node[left, font=\tiny, red!75!black] at (0, 2.31) {$M_1$};
+        \node[font=\tiny, blue!70!black] at (1.2, 0.75) {$L(f, P)$};
+        \node[font=\tiny, red!75!black] at (3.75, 2.50) {$U(f,P)-L(f,P)$};
+        \draw[->, red!75!black, thin] (3.6, 2.34) -- (3.6, 1.85);
+        \node[blue!70!black, font=\scriptsize\bfseries] at (4.9, 1.95) {$f(x)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{tw}[Klasy funkcji całkowalnych w sensie Riemanna]
+    Do klasy $\mathcal{R}([a, b])$ należą wszystkie funkcje $\fun{f}{[a, b]}{\R}$, które są:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{ciągłe} na $[a, b]$ (z jednostajnej ciągłości na zwartym $[a, b]$: dla $\delta(P) < \delta$ mamy $M_i - m_i < \frac{\eps}{b-a}$, więc $U - L < \eps$);
+        \item \textbf{monotoniczne} na $[a, b]$ (dla podziału równomiernego $U - L = \frac{b-a}{n}\abs{f(b)-f(a)} \to 0$; zbiór nieciągłości jest co najwyżej przeliczalny);
+        \item \textbf{ograniczone i kawałkami ciągłe} (ogólniej: ograniczone z co najwyżej skończenie lub przeliczalnie wieloma nieciągłościami).
+    \end{enumerate}
+    Ponadto $\mathcal{R}([a, b])$ jest algebrą funkcji (zamkniętą na kombinacje liniowe, iloczyn, $\abs{f}$ oraz $\max(f, g)$).
+\end{tw}
+
+\begin{przyklad}[Kontrprzykład Dirichleta oraz funkcja Thomaego]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Funkcja Dirichleta} $D(x) = \mathbf{1}_{\Q \cap [0, 1]}(x)$ na $[0, 1]$ jest ograniczona, lecz $D \notin \mathcal{R}([0, 1])$: w każdym podprzedziale $[x_{i-1}, x_i]$ leżą punkty wymierne i niewymierne, więc $m_i = 0$ i $M_i = 1$, czyli $L(D, P) = 0$ oraz $U(D, P) = 1$, skąd $\underline{\int_0^1} D = 0 \neq 1 = \overline{\int_0^1} D$ (nieciągła na całym $[0, 1]$, miara $1 > 0$).
+        \item \textbf{Funkcja Thomaego} ($f(p/q) = \frac{1}{q}$ dla ułamka nieskracalnego $p/q \in \Q \cap (0, 1]$, $f(x) = 0$ w pozostałych punktach) jest nieciągła wyłącznie na zbiorze $\Q \cap (0, 1]$ miary $0$ (w $0$ jest ciągła), więc $f \in \mathcal{R}([0, 1])$ oraz $\int_0^1 f(x)\dd x = 0$.
+    \end{enumerate}
+\end{przyklad}

@@ -1,0 +1,70 @@
+\zagadnienie{59}{Konstrukcja miary Lebesgue'a w \texorpdfstring{$\Rn$}{Rn}}{Konstrukcja miary Lebesgue'a w $\Rn$.}
+
+Celem konstrukcji Lebesgue'a--Carathéodory'ego jest rozszerzenie elementarnej objętości prostopadłościanów na możliwie bogatą $\sigma$-algebrę podzbiorów $\Rn$ (zawierającą wszystkie zbiory borelowskie) przy zachowaniu $\sigma$-addytywności.
+
+\noindent\begin{minipage}[c]{0.60\textwidth}
+\textbf{Etap 1. Kostki $n$-wymiarowe i objętość elementarna.}
+\textbf{Kostką otwartą} (resp.\ \textbf{domkniętą}) w $\Rn$ nazywamy iloczyn $Q = \prod_{j=1}^n (a_j, b_j)$ (resp.\ $P = \prod_{j=1}^n [a_j, b_j]$), gdzie $a_j, b_j \in \R$, $a_j < b_j$ ($j = 1, \dots, n$). Dla dowolnej kostki ograniczonej $R$ jej \textbf{objętość elementarną} określamy wzorem $V^n(R) := \prod_{j=1}^n (b_j - a_j)$ oraz $V^n(\emptyset) := 0$.
+
+\smallskip
+\textbf{Etap 2. Zewnętrzna miara Lebesgue'a $\lambda_n^*$.}
+Dla dowolnego podzbioru $A \subs \Rn$ definiujemy jego \textbf{zewnętrzną miarę Lebesgue'a}:
+\begin{equation*}
+    \lambda_n^*(A) := \inf\setof{\sum_{k=1}^\infty V^n(Q_k)}{Q_k \text{ otwarte},\, A \subs \bigcup_{k=1}^\infty Q_k}.
+\end{equation*}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.76]
+        % Osie R^2
+        \draw[->, gray!70] (-0.2,0) -- (4.3,0) node[right, black, font=\scriptsize] {$x_1$};
+        \draw[->, gray!70] (0,-0.2) -- (0,3.2) node[above, black, font=\scriptsize] {$x_2$};
+        % Zbior A w R^2
+        \filldraw[fill=blue!28, draw=blue!70!black, thick]
+            plot[smooth cycle, tension=0.75] coordinates {(0.75,0.8) (1.75,0.55) (2.95,0.95) (3.45,1.85) (2.65,2.55) (1.45,2.35) (0.65,1.7)};
+        \node[blue!60!black, font=\small\bfseries] at (2.05,1.55) {$A$};
+        % Pokrycie prostokatami Q_k (caly zbior A lezy wewnatrz sumy)
+        \draw[thick, red!75!black, fill=red!12, fill opacity=0.35] (0.50,0.55) rectangle (1.65,2.30);
+        \node[red!75!black, font=\scriptsize] at (0.78,2.10) {$Q_1$};
+        \draw[thick, orange!80!black, fill=orange!15, fill opacity=0.35] (1.15,0.45) rectangle (3.05,1.45);
+        \node[orange!70!black, font=\scriptsize] at (2.75,0.65) {$Q_2$};
+        \draw[thick, green!50!black, fill=green!15, fill opacity=0.35] (1.15,1.35) rectangle (3.15,2.68);
+        \node[green!45!black, font=\scriptsize] at (1.50,2.48) {$Q_3$};
+        \draw[thick, red!75!black, fill=red!12, fill opacity=0.35] (2.65,0.85) rectangle (3.60,2.40);
+        \node[red!75!black, font=\scriptsize] at (3.35,2.18) {$Q_4$};
+        \node[font=\scriptsize] at (2.15,-0.5) {$A \subs \bigcup_{k=1}^\infty Q_k$, \; $\lambda_2^*(A) = \inf \sum_k V^2(Q_k)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}[Równoważne pokrycia]
+    Wartość $\lambda_n^*(A)$ nie zmienia się po zastąpieniu kostek otwartych $Q_k$ domkniętymi $P_k$ ($V^n(\overline{Q_k}) = V^n(Q_k)$, a każdą $P_k$ powiększamy do otwartej $Q_k \sups P_k$ z $V^n(Q_k) < V^n(P_k) + \eps 2^{-k}$) ani po dodaniu warunku $\diam(Q_k) < \delta$ dla ustalonego $\delta > 0$ (podział kostek domkniętych $P_k$ na $m^n$ równych podkostek i powiększenie do otwartych).
+\end{uwaga}
+
+\begin{fakt}[Własności $\lambda_n^*$]
+    Funkcja $\fun{\lambda_n^*}{\Pow(\Rn)}{[0, +\infty]}$ spełnia następujące własności:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Jest miarą zewnętrzną:} $\lambda_n^*(\emptyset) = 0$, monotoniczność wynika z inkluzji pokryć, a przeliczalna podaddytywność z metody $\eps 2^{-j}$ (dla każdego $A_j$ bierzemy pokrycie o sumie objętości $< \lambda_n^*(A_j) + \eps 2^{-j}$).
+        \item \textbf{Zgodność z objętością kostek:} dla każdej kostki $P \subs \Rn$ zachodzi $\lambda_n^*(P) = V^n(P)$.
+              (\textit{Idea:} $\mlr$ przez pokrycie $\overline{P}$ nieco większą kostką; $\wlr$ ze zwartości: w $P$ wpisujemy zwartą kostkę $P_0 \subs P$ z $V^n(P_0) > V^n(P) - \eps$, a z pokrycia otwartego $\{Q_k\}$ wybieramy z tw.\ Heinego--Borela podpokrycie skończone $P_0 \subs \bigcup_{k=1}^N Q_k$, skąd $V^n(P_0) \mlr \sum_{k=1}^N V^n(Q_k) \mlr \sum_{k=1}^\infty V^n(Q_k)$.)
+        \item \textbf{Metryczność:} jeśli $\rho := \dist(A, B) > 0$, to $\lambda_n^*(A \cup B) = \lambda_n^*(A) + \lambda_n^*(B)$.
+              (\textit{Idea:} w pokryciu $A \cup B$ kostkami o średnicy $< \rho/3$ żadna kostka nie przecina jednocześnie $A$ i $B$, więc pokrycie rozpada się na rozłączne pokrycia $A$ i $B$.)
+    \end{enumerate}
+\end{fakt}
+
+\noindent\textbf{Etap 3. Konstrukcja Carathéodory'ego i definicja miary Lebesgue'a.}
+Definiujemy \textbf{$\sigma$-algebrę zbiorów mierzalnych w sensie Lebesgue'a} oraz \textbf{$n$-wymiarową miarę Lebesgue'a}:
+\begin{equation*}
+    \mathcal{L}(\Rn) := \setof{A \subs \Rn}{\forall_{E \subs \Rn}\; \lambda_n^*(E) = \lambda_n^*(E \cap A) + \lambda_n^*(E \setminus A)}, \qquad \lambda_n := \lambda_n^*|_{\mathcal{L}(\Rn)}.
+\end{equation*}
+
+\begin{tw}[Własności skonstruowanej przestrzeni $(\Rn, \mathcal{L}(\Rn), \lambda_n)$]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item Z twierdzenia Carathéodory'ego $\mathcal{L}(\Rn)$ jest $\sigma$-algebrą, a $\lambda_n$ jest miarą ($\sigma$-addytywną) i \textbf{zupełną}.
+        \item Miara $\lambda_n$ jest \textbf{$\sigma$-skończona}: $\Rn = \bigcup_{m=1}^\infty [-m, m]^n$ oraz $\lambda_n([-m, m]^n) = (2m)^n < +\infty$.
+        \item Z metryczności $\lambda_n^*$ każdy zbiór otwarty (a stąd każdy zbiór borelowski) jest mierzalny: $\B(\Rn) \subs \mathcal{L}(\Rn)$. W szczególności każda kostka $P$ należy do $\mathcal{L}(\Rn)$ i spełnia $\lambda_n(P) = V^n(P)$.
+    \end{enumerate}
+\end{tw}
+
+\begin{zarys}[Mierzalność zbiorów otwartych]
+    Dla otwartego $G \subs \Rn$ ($G \neq \emptyset, \Rn$, gdyż przypadki skrajne są trywialne) i $E \subs \Rn$ o $\lambda_n^*(E) < \infty$ rozważa się wstępujące $G_k := \setof{x \in G}{\dist(x, G^c) > \frac{1}{k}}$. Z metryczności $\lambda_n^*$ mamy $\lambda_n^*(E \cap G_k) + \lambda_n^*(E \setminus G) \mlr \lambda_n^*(E)$. Warstwy $W_j := G_{j+1} \setminus G_j$ o indeksach różniących się o $\wlr 2$ są odseparowane, co (osobno dla $j$ parzystych i nieparzystych) daje $\sum_j \lambda_n^*(E \cap W_j) < \infty$, skąd $\lambda_n^*(E \cap (G \setminus G_k)) \to 0$ i warunek Carathéodory'ego dla $G$.
+\end{zarys}

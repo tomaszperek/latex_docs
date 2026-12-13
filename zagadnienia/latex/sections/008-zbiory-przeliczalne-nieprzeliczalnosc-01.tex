@@ -1,0 +1,50 @@
+\zagadnienie{8}{Zbiory przeliczalne i nieprzeliczalne. Nieprzeliczalność przedziału \texorpdfstring{$(0, 1)$}{(0, 1)}}{Zbiory przeliczalne i nieprzeliczalne. Dowód, że przedział $(0, 1)$ nie jest przeliczalny.}
+
+Przyjmujemy $\N = \{0, 1, 2, \dots\}$ oraz $\N_+ = \{1, 2, 3, \dots\}$.
+
+\begin{defi}[Zbiór przeliczalny i nieprzeliczalny]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Zbiór $X$ nazywamy \textbf{przeliczalnym}, jeśli jest skończony albo równoliczny z $\N$, tzn. $|X| \mlr |\N|$ (istnieje iniekcja $\fun{f}{X}{\N}$). Dla $X \neq \emptyset$ jest to równoważne istnieniu suriekcji $\fun{g}{\N}{X}$, czyli zapisaniu $X = \{x_0, x_1, x_2, \dots\}$.
+        \item Zbiór przeliczalny nieskończony (równoliczny z $\N$) ma moc $\alef$ (alef zero): $|X| = \alef$.
+        \item Zbiór $X$ nazywamy \textbf{nieprzeliczalnym}, jeśli nie jest przeliczalny (równoważnie: $|\N| < |X|$, tj. $|\N| \mlr |X|$ i $|\N| \neq |X|$).
+    \end{enumerate}
+    \emph{Uwaga terminologiczna:} część literatury nazywa „przeliczalnymi” wyłącznie zbiory mocy $\alef$, a zbiory z $|X| \mlr \alef$ --- „co najwyżej przeliczalnymi”; na UKSW obowiązuje definicja $|X| \mlr |\N|$.
+\end{defi}
+
+\begin{fakt}[Własności i przykłady]
+    Podzbiór zbioru przeliczalnego, produkt kartezjański $X \times Y$ zbiorów przeliczalnych oraz suma przeliczalnej rodziny zbiorów przeliczalnych (z przeliczalnym AC) są przeliczalne; nadzbiór zbioru nieprzeliczalnego jest nieprzeliczalny. \textbf{Przeliczalne:} $\emptyset$, zbiory skończone, $\N, \Z, \Q$, liczby algebraiczne. \textbf{Nieprzeliczalne:} $(0, 1)$, $\R$, $\R \setminus \Q$, $\Pow(\N)$, $\{0, 1\}^{\N}$ (wszystkie mocy continuum $\continuum = |\R|$).
+\end{fakt}
+
+\begin{tw}[Cantor, 1891]\label{tw:nieprzeliczalnosc_01}
+    Przedział otwarty $(0, 1) \subs \R$ jest zbiorem nieprzeliczalnym.
+\end{tw}
+
+\begin{dow}[Dowód (metoda przekątniowa Cantora)]
+    Przedział $(0, 1)$ jest nieskończony (zawiera różne liczby $\frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \dots$). Przypuśćmy nie wprost, że $(0, 1)$ jest przeliczalny. Wówczas istnieje suriekcja $\fun{f}{\N_+}{(0, 1)}$, więc wszystkie elementy przedziału można ustawić w ciąg $(x_n)_{n=1}^{\infty}$: $(0, 1) = \{x_1, x_2, x_3, \dots\}$. Każdą liczbę $x_n \in (0, 1)$ zapisujemy w rozwinięciu dziesiętnym (w razie niejednoznaczności, np. $0{,}5000\dots = 0{,}4999\dots$, wybieramy rozwinięcie bez nieskończonego ciągu dziewiątek):
+    \begin{equation*}
+        x_1 = 0{,}\,\mathbf{a_{1,1}}\, a_{1,2}\, a_{1,3}\dots, \qquad
+        x_2 = 0{,}\,a_{2,1}\, \mathbf{a_{2,2}}\, a_{2,3}\dots, \qquad
+        x_3 = 0{,}\,a_{3,1}\, a_{3,2}\, \mathbf{a_{3,3}}\dots, \qquad \dots
+    \end{equation*}
+    gdzie $a_{n,k} \in \{0, 1, \dots, 9\}$ oznacza $k$-tą cyfrę po przecinku liczby $x_n$.
+
+    Konstruujemy liczbę $y = 0{,}b_1 b_2 b_3 \dots = \sum_{n=1}^{\infty} \frac{b_n}{10^n}$, modyfikując cyfry przekątniowe:
+    \begin{equation*}
+        b_n := \begin{cases}
+            3, & \text{jeśli } a_{n,n} \neq 3, \\
+            5, & \text{jeśli } a_{n,n} = 3
+        \end{cases}
+        \qquad (n \in \N_+).
+    \end{equation*}
+    Sprawdzamy trzy kluczowe fakty:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{$y \in (0, 1)$:} ponieważ $3 \mlr b_n \mlr 5$ dla każdego $n \in \N_+$, zachodzi $0 < \frac{1}{3} = \sum_{n=1}^{\infty} \frac{3}{10^n} \mlr y \mlr \sum_{n=1}^{\infty} \frac{5}{10^n} = \frac{5}{9} < 1$.
+        \item \textbf{Jednoznaczność rozwinięcia $y$:} wszystkie cyfry $b_n \in \{3, 5\}$, więc w rozwinięciu $y$ nie ma zer ani dziewiątek (nie kończy się samymi zerami ani samymi dziewiątkami), zatem $y$ ma \emph{dokładnie jedno} rozwinięcie dziesiętne.
+        \item \textbf{$y \notin \{x_1, x_2, \dots\}$:} dla każdego $n \in \N_+$ zachodzi $b_n \neq a_{n,n}$, co wraz z jednoznacznością rozwinięcia liczby $y$ gwarantuje $y \neq x_n$.
+    \end{enumerate}
+    Zatem $y \in (0, 1) \setminus \{x_1, x_2, \dots\}$ --- sprzeczność. Przedział $(0, 1)$ jest więc nieprzeliczalny.
+\end{dow}
+
+\begin{wn}
+    Ponieważ $(0, 1) \subs \R$ (i $|(0, 1)| = |\R|$), zbiór $\R$ jest nieprzeliczalny. Wobec przeliczalności $\Q$ nieprzeliczalny jest także zbiór liczb niewymiernych $\R \setminus \Q$ (co więcej, $|\R \setminus \Q| = \continuum$).
+\end{wn}

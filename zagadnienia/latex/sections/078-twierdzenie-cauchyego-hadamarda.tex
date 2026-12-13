@@ -1,0 +1,62 @@
+\zagadnienie{78}{Twierdzenie Cauchy'ego--Hadamarda i holomorficzność sumy}{Twierdzenie Cauchy'ego--Hadamarda wraz z dowodem. Sformułować twierdzenie o holomorficzności sumy szeregu potęgowego.}
+
+\begin{tw}[Cauchy'ego--Hadamarda]
+    Dla zespolonego szeregu potęgowego $\sum_{n=0}^{\infty} a_n (z - z_0)^n$ niech
+    \begin{equation*}
+        L := \limsup_{n \to \infty} \sqrt[n]{\abs{a_n}} \in [0, \infty], \qquad
+        R := \frac{1}{L} \in [0, \infty] \quad \Bigl(\text{z konwencją } \frac{1}{0} = \infty,\; \frac{1}{\infty} = 0\Bigr).
+    \end{equation*}
+    Wówczas $R$ jest promieniem zbieżności tego szeregu, tzn.:
+    \begin{enumerate}[label=(\arabic*)]
+        \item jeśli $\abs{z - z_0} < R$, to szereg jest zbieżny bezwzględnie; ponadto dla każdego $0 < r < R$ szereg jest zbieżny jednostajnie na kole domkniętym $\overline{D}(z_0, r)$;
+        \item jeśli $\abs{z - z_0} > R$, to szereg jest rozbieżny.
+    \end{enumerate}
+\end{tw}
+\begin{dow}
+    \textbf{Część (1).} Załóżmy, że $R > 0$ i ustalmy dowolne $r \in (0, R)$. Dobierzmy liczbę $\rho$ spełniającą $r < \rho < R$ (gdy $R = \infty$, weźmy dowolne $\rho > r$). Wówczas $L = \frac{1}{R} < \frac{1}{\rho}$. Z definicji granicy górnej istnieje wskaźnik $N \in \N_+$ taki, że dla wszystkich $n \wlr N$ zachodzi $\sqrt[n]{\abs{a_n}} \mlr \frac{1}{\rho}$, czyli $\abs{a_n} \mlr \frac{1}{\rho^n}$. Stąd dla dowolnego $z \in \overline{D}(z_0, r)$ i każdego $n \wlr N$:
+    \begin{equation*}
+        \abs{a_n (z - z_0)^n} \mlr \left(\frac{r}{\rho}\right)^n.
+    \end{equation*}
+    Ponieważ $q := r/\rho \in (0, 1)$, szereg geometryczny $\sum_{n=N}^{\infty} q^n$ jest zbieżny. Na mocy kryterium Weierstrassa szereg $\sum_{n=0}^{\infty} a_n (z - z_0)^n$ jest zbieżny jednostajnie i bezwzględnie na $\overline{D}(z_0, r)$. Dla dowolnego $z \in D(z_0, R)$ wystarczy przyjąć $r := \abs{z - z_0} < R$ (dla $z = z_0$ zbieżność jest trywialna).
+
+    \textbf{Część (2).} Załóżmy, że $\abs{z - z_0} > R$ (stąd $R < \infty$ oraz $L > 0$). Wówczas $L = \frac{1}{R} > \frac{1}{\abs{z - z_0}}$ (w szczególności, gdy $R = 0$ i $L = \infty$, nierówność zachodzi dla każdego $z \neq z_0$). Z własności granicy górnej istnieje nieskończenie wiele wskaźników $n \in \N_+$ takich, że $\sqrt[n]{\abs{a_n}} > \frac{1}{\abs{z - z_0}}$, czyli $\abs{a_n (z - z_0)^n} > 1$. Wyrazy szeregu nie zbiegają zatem do zera, więc szereg $\sum_{n=0}^{\infty} a_n (z - z_0)^n$ jest rozbieżny.
+\end{dow}
+
+\begin{uwaga}
+    Jeśli dla prawie wszystkich $n$ jest $a_n \neq 0$ oraz istnieje granica $g = \lim_{n \to \infty} \abs{\frac{a_n}{a_{n+1}}} \in [0, \infty]$, to $R = g$. Wzór Cauchy'ego--Hadamarda jest jednak ogólniejszy: np. dla szeregu $\sum_{n=0}^{\infty} (2 + (-1)^n)^n z^n$ granica ilorazów nie istnieje, podczas gdy $\limsup_{n\to\infty}\sqrt[n]{\abs{a_n}} = \limsup (2 + (-1)^n) = 3$, skąd $R = \frac{1}{3}$.
+\end{uwaga}
+
+\begin{tw}[O holomorficzności sumy szeregu potęgowego]
+    Niech szereg potęgowy $f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n$ ma dodatni promień zbieżności $R > 0$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item funkcja $f$ jest \textbf{holomorficzna} w kole zbieżności $D(z_0, R)$;
+        \item pochodną $f'$ otrzymuje się przez \textbf{różniczkowanie wyraz po wyrazie}:
+        \begin{equation*}
+            f'(z) = \sum_{n=1}^{\infty} n a_n (z - z_0)^{n-1} \qquad \text{dla każdego } z \in D(z_0, R),
+        \end{equation*}
+        przy czym szereg pochodnych ma ten sam promień zbieżności $R$;
+        \item indukcyjnie $f$ ma w $D(z_0, R)$ pochodne zespolone wszystkich rzędów, wyrażające się przez różniczkowanie wyraz po wyrazie, a współczynniki spełniają wzór Taylora $a_n = \frac{f^{(n)}(z_0)}{n!}$ dla $n \in \N$.
+    \end{enumerate}
+\end{tw}
+
+\noindent\begin{minipage}[c]{0.60\textwidth}
+    \begin{zarys}[Idei dowodu holomorficzności sumy]
+        Ponieważ $\lim_{n\to\infty} \sqrt[n]{n} = 1$, szereg $g(z) := \sum_{n=1}^\infty n a_n (z-z_0)^{n-1}$ ma promień zbieżności $R_g = (\limsup \sqrt[n-1]{n\abs{a_n}})^{-1} = (\limsup \sqrt[n]{n\abs{a_n}})^{-1} = R$. Dla ustalonych $z \in D(z_0, R)$ i $r \in (\abs{z-z_0}, R)$ oraz małego $h \neq 0$ (takiego że $z + h \in \overline{D}(z_0, r)$) przekształca się iloraz różnicowy przez tożsamość $w^n - \zeta^n = (w - \zeta)\sum_{k=0}^{n-1} w^k \zeta^{n-1-k}$ i szacuje ogon różnicy przez $2\sum_{n>N} n \abs{a_n} r^{n-1} < \infty$, uzyskując $\lim_{h \to 0} \frac{f(z+h)-f(z)}{h} = g(z)$.
+    \end{zarys}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.72, transform shape]
+        \fill[blue!8] (0, 0) circle (1.72);
+        \fill[green!12] (0, 0) circle (1.30);
+        \fill[blue!22] (0, 0) circle (0.86);
+        \draw[blue!70!black, thick] (0, 0) circle (0.86);
+        \draw[green!50!black, dashed, thick] (0, 0) circle (1.30);
+        \draw[orange!80!black, thick, dashed] (0, 0) circle (1.72);
+        \fill[blue!75!black] (0, 0) circle (1.6pt) node[below left, font=\scriptsize] {$z_0$};
+        \draw[-{Stealth[length=3.5pt]}, blue!75!black] (0, 0) -- (0.86, 0) node[midway, above, font=\tiny] {$r$};
+        \draw[-{Stealth[length=3.5pt]}, green!50!black] (0, 0) -- (125:1.30) node[pos=0.68, above right, font=\tiny] {$\rho$};
+        \draw[-{Stealth[length=3.5pt]}, orange!80!black] (0, 0) -- (-40:1.72) node[pos=0.72, above right, font=\tiny] {$R$};
+        \node[font=\tiny, gray!70!black, align=center] at (0, -2.02) {$0 < r < \rho < R \implies \abs{a_n(z-z_0)^n} \mlr (r/\rho)^n$ ($n \wlr N$)};
+    \end{tikzpicture}
+\end{minipage}

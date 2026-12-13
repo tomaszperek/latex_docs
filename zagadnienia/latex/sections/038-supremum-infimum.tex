@@ -1,0 +1,86 @@
+\zagadnienie{38}{Supremum i infimum a maksimum i minimum zbioru}{Definicja supremum i infimum, różnice między nimi a maksimum i minimum dla zbiorów. Przykłady.}
+
+\begin{defi}[Ograniczenia, supremum i infimum zbioru]
+    Niech $A \subs \R$ będzie niepustym podzbiorem przestrzeni liczb rzeczywistych (analogiczne pojęcia wprowadza się w dowolnym zbiorze częściowo uporządkowanym).
+    \begin{enumerate}[label=(\arabic*)]
+        \item Liczbę $M \in \R$ nazywamy \textbf{ograniczeniem górnym} zbioru $A$, jeśli $\forall\, a \in A:\; a \mlr M$. Gdy takie $M$ istnieje, zbiór $A$ nazywamy \textbf{ograniczonym z góry}. Analogicznie $m \in \R$ jest \textbf{ograniczeniem dolnym} zbioru $A$, jeśli $\forall\, a \in A:\; m \mlr a$ (wtedy $A$ jest \textbf{ograniczony z dołu}). Zbiór ograniczony z góry i z dołu nazywamy \textbf{ograniczonym}.
+        \item \textbf{Supremum (kresem górnym)} zbioru $A$, oznaczanym $\sup A$, nazywamy \emph{najmniejsze ograniczenie górne} zbioru $A$, tj. liczbę $M_0 \in \R$ taką, że:
+        \begin{equation*}
+            \bigl(\forall\, a \in A:\; a \mlr M_0\bigr) \;\wedge\; \bigl(\forall\, M \in \R:\; (\forall\, a \in A:\; a \mlr M) \implies M_0 \mlr M\bigr).
+        \end{equation*}
+        \item \textbf{Infimum (kresem dolnym)} zbioru $A$, oznaczanym $\inf A$, nazywamy \emph{największe ograniczenie dolne} zbioru $A$, tj. liczbę $m_0 \in \R$ taką, że:
+        \begin{equation*}
+            \bigl(\forall\, a \in A:\; m_0 \mlr a\bigr) \;\wedge\; \bigl(\forall\, m \in \R:\; (\forall\, a \in A:\; m \mlr a) \implies m \mlr m_0\bigr).
+        \end{equation*}
+    \end{enumerate}
+    W rozszerzonej prostej $\overline{\R} = \R \cup \{-\infty, +\infty\}$ przyjmuje się ponadto $\sup A = +\infty$, gdy $A$ nie jest ograniczony z góry, $\inf A = -\infty$, gdy $A$ nie jest ograniczony z dołu, oraz $\sup \emptyset = -\infty$ i $\inf \emptyset = +\infty$.
+\end{defi}
+
+\begin{fakt}[Charakteryzacja $\eps$-owa oraz aksjomat ciągłości $\R$]
+    Niech $A \subs \R$, $A \neq \emptyset$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Charakteryzacja $\eps$-owa:} dla liczb $M_0, m_0 \in \R$ zachodzą równoważności:
+        \begin{align*}
+            M_0 = \sup A &\iff \bigl(\forall\, a \in A:\; a \mlr M_0\bigr) \;\wedge\; \bigl(\forall\, \eps > 0\;\exists\, a \in A:\; M_0 - \eps < a\bigr), \\
+            m_0 = \inf A &\iff \bigl(\forall\, a \in A:\; m_0 \mlr a\bigr) \;\wedge\; \bigl(\forall\, \eps > 0\;\exists\, a \in A:\; a < m_0 + \eps\bigr).
+        \end{align*}
+        \item \textbf{Aksjomat ciągłości (zupełności) $\R$:} każdy niepusty podzbiór $A \subs \R$ ograniczony z góry posiada w $\R$ skończone supremum (równoważnie: każdy niepusty podzbiór ograniczony z dołu posiada skończone infimum). Kresy, o ile istnieją, są wyznaczone \textbf{jednoznacznie}.
+    \end{enumerate}
+\end{fakt}
+
+\begin{uwaga}[Różnice między $\sup/\inf$ a $\max/\min$]
+    Przypomnijmy, że $M \in \R$ jest \textbf{maksimum} ($\max A$, elementem największym) zbioru $A$, gdy $M \in A$ oraz $\forall\, a \in A:\; a \mlr M$; analogicznie $m = \min A \iff (m \in A \wedge \forall\, a \in A:\; m \mlr a)$. Kluczowe różnice:
+    \begin{itemize}
+        \item \textbf{Przynależność do zbioru:} $\max A$ i $\min A$ \emph{muszą należeć} do $A$, natomiast $\sup A$ i $\inf A$ \emph{nie muszą} być elementami $A$.
+        \item \textbf{Związek obu pojęć:} maksimum zbioru $A$ istnieje wtedy i tylko wtedy, gdy $\sup A \in A$ (i wówczas $\max A = \sup A$). Analogicznie $\min A$ istnieje $\iff \inf A \in A$ (i wówczas $\min A = \inf A$).
+        \item \textbf{Istnienie w $\R$:} każdy niepusty zbiór ograniczony z góry ma w $\R$ skończone supremum, lecz nie musi mieć maksimum (gdy $\sup A \notin A$; w zbiorze niepustym domkniętym i ograniczonym --- w szczególności skończonym --- oba kresy są osiągane).
+    \end{itemize}
+\end{uwaga}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item $A = (0, 1]$: $\sup A = \max A = 1 \in A$, natomiast $\inf A = 0 \notin A$, więc $\min A$ \textbf{nie istnieje}.
+        \item $B = \setof{\frac{1}{n}}{n \in \N_+}$: $\sup B = \max B = 1 \in B$, natomiast $\inf B = 0 \notin B$, bo dla każdego $\eps > 0$ istnieje $n > \frac{1}{\eps}$ takie, że $0 < \frac{1}{n} < \eps$; zatem $\min B$ \textbf{nie istnieje}.
+        \item $C = \setof{q \in \Q}{q^2 < 2}$: w $\R$ mamy $\sup C = \sqrt{2}$ i $\inf C = -\sqrt{2}$ (brak $\max C$ i $\min C$). Rozpatrywany w samym zbiorze $(\Q, \mlr)$ zbiór $C$ jest ograniczony, lecz \textbf{nie posiada} ani $\sup$, ani $\inf$ (brak zupełności $\Q$).
+        \item $D = [0, \infty)$: $\inf D = \min D = 0$, a $D$ nie jest ograniczony z góry, więc $\sup D = +\infty$ i brak $\max D$.
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.43\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.95, transform shape]
+            % Oś 1: A = (0, 1]
+            \node[anchor=west, font=\scriptsize\bfseries, blue!70!black] at (-0.6, 2.75) {1) $A = (0, 1]$:};
+            \draw[-{Stealth[length=4pt]}, thick, gray!70!black] (-0.6, 2.15) -- (4.3, 2.15) node[right, font=\scriptsize] {$\R$};
+            \draw[line width=2.4pt, blue!70!black] (0.5, 2.15) -- (3.3, 2.15);
+            % pas eps przy 0
+            \draw[orange!80!black, thick, decorate, decoration={brace, amplitude=3pt}] (0.5, 2.34) -- (1.15, 2.34) node[midway, above=3pt, font=\tiny] {$\eps$};
+            \draw[orange!80!black, dashed] (1.15, 2.02) -- (1.15, 2.34);
+            \fill[orange!80!black] (0.88, 2.15) circle (1.5pt) node[below=2pt, font=\tiny] {$a$};
+            % końce
+            \draw[red!75!black, fill=white, thick] (0.5, 2.15) circle (2.6pt);
+            \fill[green!50!black] (3.3, 2.15) circle (2.6pt);
+            \node[below=5pt, font=\scriptsize, red!75!black] at (0.35, 2.05) {$0 = \inf A$};
+            \node[below=13pt, font=\tiny, red!75!black] at (0.35, 2.05) {(brak $\min$)};
+            \node[above=4pt, font=\scriptsize, green!50!black] at (3.3, 2.15) {$1 = \sup A = \max A$};
+
+            % Oś 2: B = {1/n}
+            \node[anchor=west, font=\scriptsize\bfseries, blue!70!black] at (-0.6, 0.72) {2) $B = \{1/n \colon n \in \N_+\}$:};
+            \draw[-{Stealth[length=4pt]}, thick, gray!70!black] (-0.6, 0.05) -- (4.3, 0.05) node[right, font=\scriptsize] {$\R$};
+            % punkty 1/n: x = 0.5 + 2.8/n
+            \foreach \n in {2,3,4,5,6,8,12,20} {
+                \fill[blue!70!black] ({0.5 + 2.8/\n}, 0.05) circle (1.6pt);
+            }
+            \fill[green!50!black] (3.3, 0.05) circle (2.5pt);
+            \draw[red!75!black, fill=white, thick] (0.5, 0.05) circle (2.6pt);
+            \node[above=3pt, font=\tiny, blue!70!black] at (1.9, 0.05) {$\frac{1}{2}$};
+            \node[above=3pt, font=\tiny, blue!70!black] at (1.43, 0.05) {$\frac{1}{3}$};
+            \node[above=3pt, font=\tiny, blue!70!black] at (1.20, 0.05) {$\frac{1}{4}$};
+            \node[above=3pt, font=\tiny, blue!70!black] at (0.85, 0.05) {$\cdots$};
+            \node[below=4pt, font=\scriptsize, red!75!black] at (0.5, 0.05) {$0 = \inf B$};
+            \node[below=12pt, font=\tiny, red!75!black] at (0.5, 0.05) {(punkt skupienia, $\notin B$)};
+            \node[above=4pt, font=\scriptsize, green!50!black] at (3.3, 0.05) {$1 = \sup B = \max B$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

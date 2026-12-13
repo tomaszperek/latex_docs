@@ -1,0 +1,70 @@
+\zagadnienie{122}{Własności rodziny zbiorów otwartych}{Własności rodziny wszystkich zbiorów otwartych w przestrzeni metrycznej i ich dowody.}
+
+\begin{tw}[Własności rodziny zbiorów otwartych --- aksjomaty topologii]
+    Niech $(X, d)$ będzie przestrzenią metryczną, a $\mathcal{T} := \setof{U \subs X}{U \text{ jest otwarty w } (X,d)}$ rodziną wszystkich jej podzbiorów otwartych. Wówczas zachodzą własności:
+    \begin{enumerate}[label=(O\arabic*)]
+        \item Zbiór pusty i cała przestrzeń są otwarte: $\emptyset \in \mathcal{T}$ oraz $X \in \mathcal{T}$.
+        \item \textbf{Dowolna suma} zbiorów otwartych jest zbiorem otwartym: jeśli $\setof{U_i}{i \in I} \subs \mathcal{T}$, to $\bigcup_{i \in I} U_i \in \mathcal{T}$.
+        \item \textbf{Skończony przekrój} zbiorów otwartych jest zbiorem otwartym: jeśli $U_1, \dots, U_n \in \mathcal{T}$ ($n \in \N_+$), to $\bigcap_{k=1}^{n} U_k \in \mathcal{T}$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    \textbf{(O1)} Warunek otwartości zbioru $\emptyset$, tj. $\forall\, x \in \emptyset\;\exists\, r > 0:\; B(x, r) \subs \emptyset$, jest spełniony w sposób pusty (poprzednik implikacji jest fałszywy), więc $\emptyset \in \mathcal{T}$. Dla całej przestrzeni $X$ i dowolnego $x \in X$ przyjmijmy $r = 1 > 0$; wówczas z definicji kuli w $X$ mamy $B(x, 1) \subs X$, zatem $X \in \mathcal{T}$.
+
+    \textbf{(O2)} Niech $\setof{U_i}{i \in I} \subs \mathcal{T}$ i oznaczmy $U := \bigcup_{i \in I} U_i$. Jeśli $U = \emptyset$, to $U \in \mathcal{T}$ z (O1). Dla dowolnego $x \in U$ istnieje z definicji sumy indeks $i_0 \in I$ taki, że $x \in U_{i_0}$. Z otwartości $U_{i_0}$ istnieje promień $r > 0$ taki, że $B(x, r) \subs U_{i_0}$. Stąd
+    \[
+        B(x, r) \subs U_{i_0} \subs \bigcup_{i \in I} U_i = U,
+    \]
+    co wobec dowolności $x \in U$ dowodzi, że $U \in \mathcal{T}$.
+
+    \textbf{(O3)} Niech $U_1, \dots, U_n \in \mathcal{T}$ oraz $V := \bigcap_{k=1}^{n} U_k$. Jeśli $V = \emptyset$, to $V \in \mathcal{T}$ z (O1). Dla dowolnego $x \in V$ mamy $x \in U_k$ dla każdego $k \in \{1, \dots, n\}$. Z otwartości każdego $U_k$ istnieje promień $r_k > 0$ taki, że $B(x, r_k) \subs U_k$. Przyjmijmy $r := \min\{r_1, r_2, \dots, r_n\}$. Ponieważ jest to minimum \textbf{skończenie wielu} liczb dodatnich, zachodzi $r > 0$. Dla każdego $k \in \{1, \dots, n\}$ mamy $r \mlr r_k$, więc $B(x, r) \subs B(x, r_k) \subs U_k$, skąd
+    \[
+        B(x, r) \subs \bigcap_{k=1}^{n} U_k = V.
+    \]
+    Wobec dowolności $x \in V$ oznacza to, że $V \in \mathcal{T}$.
+\end{dow}
+
+\begin{uwaga}[Topologia metryczna i baza kul otwartych]
+    Własności (O1)--(O3) oznaczają, że $\mathcal{T}$ jest \textbf{topologią} na zbiorze $X$ (tzw. \emph{topologią indukowaną przez metrykę $d$}). Każdy zbiór otwarty $U \in \mathcal{T}$ jest sumą kul otwartych: $U = \bigcup_{x \in U} B(x, r_x)$ (gdzie $B(x, r_x) \subs U$), więc rodzina wszystkich kul otwartych jest \textbf{bazą} topologii $\mathcal{T}$.
+\end{uwaga}
+
+\begin{przyklad}[Nieskończony przekrój zbiorów otwartych nie musi być otwarty]
+    Własności (O3) nie można rozszerzyć na przeliczalne przekroje: w $(\R, |\cdot|)$ zbiory $U_n = \bigl(-\tfrac{1}{n}, \tfrac{1}{n}\bigr)$ ($n \in \N_+$) są otwarte, lecz $\bigcap_{n=1}^{\infty} \bigl(-\tfrac{1}{n}, \tfrac{1}{n}\bigr) = \{0\} \notin \mathcal{T}$, gdyż żadna kula $(-\eps, \eps)$ ($\eps > 0$) nie zawiera się w $\{0\}$. W dowodzie (O3) zawodzi wybór wspólnego promienia: $\inf_{n \wlr 1} \frac{1}{n} = 0$, więc nie istnieje dodatnie minimum. (Przeliczalne przekroje zbiorów otwartych nazywa się zbiorami typu $G_\delta$.)
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80, transform shape]
+    % Panel 1: Skończony przekrój U_1 \cap U_2 z r = min(r_1, r_2)
+    \begin{scope}[xshift=0cm]
+        \draw[thick, dashed, blue!70!black, fill=blue!8] (-0.95,0) ellipse (1.75 and 1.10);
+        \draw[thick, dashed, green!50!black, fill=green!8, fill opacity=0.7] (0.95,0) ellipse (1.75 and 1.10);
+        \node[font=\scriptsize\bfseries, blue!70!black] at (-1.85,0.78) {$U_1$};
+        \node[font=\scriptsize\bfseries, green!50!black] at (1.90,0.78) {$U_2$};
+        \coordinate (X) at (0.12, 0.02);
+        \draw[dotted, thick, green!50!black] (X) circle (0.76);
+        \draw[thick, dashed, red!75!black, fill=red!12] (X) circle (0.48);
+        \fill[red!75!black] (X) circle (1.8pt) node[left, font=\scriptsize] {$x$};
+        \draw[->, >=Stealth, red!75!black] (X) -- ++(0.35, -0.32);
+        \node[font=\tiny, red!75!black, fill=white, inner sep=1pt] at (1.58, -0.52) {$r=\min\{r_1,r_2\}$};
+        \node[font=\scriptsize] at (0,-1.45) {(a) skończony przekrój $U_1 \cap U_2 \in \mathcal{T}$};
+    \end{scope}
+
+    % Panel 2: Kontrprzykład \bigcap (-1/n, 1/n) = {0}
+    \begin{scope}[xshift=7.8cm]
+        \draw[->, >=Stealth, thick] (-2.6, 0) -- (2.9, 0) node[right, font=\scriptsize] {$\R$};
+        \foreach \n/\w/\y/\col in {1/2.1/0.92/blue!70!black, 2/1.05/0.60/blue!60!black, 3/0.70/0.30/blue!50!black} {
+            \draw[very thick, \col] (-\w, \y) -- (\w, \y);
+            \draw[thick, \col, fill=white] (-\w, \y) circle (2pt);
+            \draw[thick, \col, fill=white] (\w, \y) circle (2pt);
+            \node[right, font=\tiny, \col] at (\w+0.08, \y) {$U_{\n} = (-\frac{1}{\n},\frac{1}{\n})$};
+        }
+        \node[font=\tiny, gray!75!black] at (0, 0.13) {$\vdots$};
+        \fill[red!75!black] (0, 0) circle (2.4pt);
+        \node[below=3pt, font=\scriptsize, red!75!black] at (0, 0) {$0$};
+        \draw[dashed, red!75!black] (0, 0) -- (0, 1.12);
+        \node[font=\tiny, red!75!black] at (1.55, -0.42) {$\bigcap_{n=1}^\infty U_n = \{0\} \notin \mathcal{T}$};
+        \node[font=\scriptsize] at (0.1,-1.45) {(b) przeliczalny przekrój nie jest otwarty};
+    \end{scope}
+\end{tikzpicture}
+\end{center}

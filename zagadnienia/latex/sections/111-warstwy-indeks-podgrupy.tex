@@ -1,0 +1,66 @@
+\zagadnienie{111}{Warstwy lewo- i prawostronne, indeks podgrupy}{Definicje warstwy lewostronnej oraz prawostronnej elementu względem podgrupy. Indeks podgrupy. Przykłady.}
+
+\begin{defi}[Warstwy podgrupy i indeks podgrupy]
+    Niech $H \mlr G$ będzie podgrupą grupy $(G, \cdot)$ oraz $g \in G$.
+    \begin{itemize}
+        \item \textbf{Warstwą lewostronną} elementu $g$ względem podgrupy $H$ nazywamy zbiór $gH := \setof{gh}{h \in H}$.
+        \item \textbf{Warstwą prawostronną} elementu $g$ względem podgrupy $H$ nazywamy zbiór $Hg := \setof{hg}{h \in H}$.
+    \end{itemize}
+    W notacji addytywnej (dla grup abelowych) warstwy zapisuje się jako $g + H = H + g = \setof{g + h}{h \in H}$.
+
+    Zbiór wszystkich warstw lewostronnych oznaczamy przez $G/H := \setof{gH}{g \in G}$ (prawostronnych: $H \backslash G$). \textbf{Indeksem podgrupy} $H$ w grupie $G$ nazywamy moc zbioru warstw lewostronnych:
+    \[
+        [G : H] := |G/H|.
+    \]
+\end{defi}
+
+\begin{tw}[Podział grupy na warstwy i podstawowe własności]
+    Niech $H \mlr G$. Relacja $\sim_L$ w $G$ zdefiniowana warunkiem $a \sim_L b \iff a^{-1}b \in H$ jest relacją równoważności, a klasą abstrakcji elementu $a \in G$ jest warstwa lewostronna $aH$. W konsekwencji dla dowolnych $a, b \in G$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $a \in aH$, ponadto $aH = H \iff a \in H$;
+        \item $aH = bH \iff a^{-1}b \in H \iff a \in bH$;
+        \item dwie warstwy są albo równe, albo rozłączne ($aH \cap bH \neq \emptyset \implies aH = bH$), zatem $G/H$ stanowi \textbf{podział} zbioru $G$;
+        \item wszystkie warstwy lewostronne i prawostronne są \textbf{równoliczne} z $H$ (bijekcje $H \ni h \mapsto gh \in gH$ oraz $h \mapsto hg \in Hg$);
+        \item $|G/H| = |H \backslash G|$ (przez bijekcję $gH \mapsto Hg^{-1}$), więc indeks $[G : H]$ nie zależy od wyboru strony warstw.
+    \end{enumerate}
+\end{tw}
+
+\begin{uwaga}[Równość warstw a podgrupy normalne]
+    W grupie abelowej zawsze zachodzi $gH = Hg$ dla każdego $g \in G$. W dowolnej grupie warunek $\forall g \in G:\; gH = Hg$ definiuje \textbf{podgrupę normalną} ($H \trianglelefteq G$); tylko wtedy mnożenie warstw $(aH)(bH) := (ab)H$ jest dobrze określone i tworzy na $G/H$ grupę ilorazową.
+\end{uwaga}
+
+\begin{przyklad}[Warstwy w grupach abelowych i nieabelowych]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.54\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Podgrupa $n\Z \mlr (\Z, +)$ ($n \wlr 1$):} warstwy to klasy reszt modulo $n$: $r + n\Z$ ($r = 0, 1, \dots, n-1$), a indeks wynosi $[\Z : n\Z] = n$.
+            \item \textbf{Prosta $L \mlr (\R^2, +)$ przechodząca przez $(0,0)$:} warstwy $v + L$ to wszystkie proste równoległe do $L$; indeks $[\R^2 : L] = \continuum$.
+            \item \textbf{Różne warstwy lewo- i prawostronne w $S_3$:} niech $H = \{\id, (12)\} \mlr S_3$. Indeks $[S_3 : H] = 3$, przy czym:
+            \begin{itemize}
+                \item warstwy lewostronne: $H = \{\id, (12)\}$, $(13)H = \{(13), (123)\}$, $(23)H = \{(23), (132)\}$;
+                \item warstwy prawostronne: $H = \{\id, (12)\}$, $H(13) = \{(13), (132)\}$, $H(23) = \{(23), (123)\}$.
+            \end{itemize}
+            Ponieważ $(13)H \neq H(13)$, podgrupa $H$ nie jest normalna w $S_3$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.44\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape,
+            box/.style={rounded corners=3pt, minimum width=2.05cm, minimum height=0.66cm, align=center, font=\scriptsize}]
+            % Lewa kolumna: warstwy lewostronne S_3/H
+            \node[font=\scriptsize\bfseries, blue!70!black] at (-1.65, 2.25) {Warstwy lewostronne $S_3/H$};
+            \node[box, draw=gray!70!black, fill=gray!10] (L1) at (-1.65, 1.50) {$H = \{\id, (12)\}$};
+            \node[box, draw=blue!70!black, fill=blue!10, thick] (L2) at (-1.65, 0.72) {$(13)H = \{(13), {\color{red!75!black}(123)}\}$};
+            \node[box, draw=green!50!black, fill=green!10, thick] (L3) at (-1.65, -0.06) {$(23)H = \{(23), {\color{orange!80!black}(132)}\}$};
+            % Prawa kolumna: warstwy prawostronne H\S_3
+            \node[font=\scriptsize\bfseries, red!75!black] at (1.85, 2.25) {Warstwy prawostronne $H\backslash S_3$};
+            \node[box, draw=gray!70!black, fill=gray!10] (R1) at (1.85, 1.50) {$H = \{\id, (12)\}$};
+            \node[box, draw=red!75!black, fill=red!10, thick] (R2) at (1.85, 0.72) {$H(13) = \{(13), {\color{orange!80!black}(132)}\}$};
+            \node[box, draw=orange!80!black, fill=orange!12, thick] (R3) at (1.85, -0.06) {$H(23) = \{(23), {\color{red!75!black}(123)}\}$};
+            % Oznaczenie różnicy
+            \node[font=\scriptsize\bfseries, gray!70!black] at (0.10, 1.50) {$=$};
+            \node[font=\scriptsize\bfseries, red!75!black] at (0.10, 0.72) {$\neq$};
+            \node[font=\scriptsize\bfseries, red!75!black] at (0.10, -0.06) {$\neq$};
+            \node[font=\scriptsize, align=center] at (0.10, -0.82) {Dwa różne podziały $S_3$ na $[S_3:H] = 3$\\ warstwy równoliczne z $H$ (po $2$ elementy)};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

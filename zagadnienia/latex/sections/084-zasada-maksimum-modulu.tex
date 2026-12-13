@@ -1,0 +1,59 @@
+\zagadnienie{84}{Zasada maksimum modułu funkcji holomorficznej}{Zasada maksimum modułu funkcji holomorficznej, dowód.}
+
+\begin{lem}[Własność wartości średniej]
+    Niech $U \subs \C$ będzie zbiorem otwartym, $\fun{f}{U}{\C}$ funkcją holomorficzną oraz $\overline{D}(z_0, r) \subs U$ ($r > 0$). Wówczas:
+    \begin{equation*}
+        f(z_0) = \frac{1}{2\pi} \int_0^{2\pi} f(z_0 + r e^{it}) \dd t,
+        \qquad \text{skąd} \qquad
+        \abs{f(z_0)} \mlr \frac{1}{2\pi} \int_0^{2\pi} \abs{f(z_0 + r e^{it})} \dd t.
+    \end{equation*}
+\end{lem}
+\begin{dow}
+    Ze wzoru całkowego Cauchy'ego (zag. 80) dla $\zeta(t) = z_0 + r e^{it}$ ($t \in [0, 2\pi]$, $\dd\zeta = i r e^{it}\dd t$) mamy $f(z_0) = \frac{1}{2\pi i} \int_0^{2\pi} \frac{f(z_0 + r e^{it})}{r e^{it}}\, i r e^{it} \dd t = \frac{1}{2\pi} \int_0^{2\pi} f(z_0 + r e^{it}) \dd t$. Nierówność wynika z $\abs{\int g}\mlr \int \abs{g}$.
+\end{dow}
+
+\begin{tw}[Zasada maksimum modułu --- wersja lokalna]
+    Niech $U \subs \C$ będzie \textbf{obszarem} (zbiorem otwartym i spójnym), a $\fun{f}{U}{\C}$ funkcją holomorficzną. Jeżeli funkcja $\abs{f}$ osiąga \textbf{maksimum lokalne} w pewnym punkcie $z_0 \in U$, to $f$ jest \textbf{stała} na całym obszarze $U$.
+\end{tw}
+\begin{dow}
+    Niech $z_0 \in U$ będzie punktem maksimum lokalnego $\abs{f}$, tzn. istnieje $R > 0$ takie, że $\overline{D}(z_0, R) \subs U$ oraz $\abs{f(z)} \mlr M := \abs{f(z_0)}$ dla każdego $z \in \overline{D}(z_0, R)$.
+
+    \noindent\begin{minipage}[c]{0.65\textwidth}
+        \textbf{Krok 1 ($\abs{f} \equiv M$ na $D(z_0, R)$).} Dla dowolnego $r \in (0, R)$ z własności wartości średniej mamy:
+        \begin{equation*}
+            M = \abs{f(z_0)} \mlr \frac{1}{2\pi} \int_0^{2\pi} \abs{f(z_0 + r e^{it})} \dd t \mlr \frac{1}{2\pi} \int_0^{2\pi} M \dd t = M.
+        \end{equation*}
+        Zatem $\int_0^{2\pi} \bigl(M - \abs{f(z_0 + r e^{it})}\bigr) \dd t = 0$. Ponieważ funkcja podcałkowa jest ciągła i nieujemna na $[0, 2\pi]$, znika tożsamościowo, więc $\abs{f(z_0 + r e^{it})} = M$ dla wszystkich $t \in [0, 2\pi]$. Wobec dowolności $r \in (0, R)$ zachodzi $\abs{f(z)} = M$ na całym $D(z_0, R)$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.33\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.71, transform shape]
+            \draw[blue!65!black, fill=blue!7, thick] plot[smooth cycle, tension=0.8] coordinates {(-2.0,-1.1) (0.2,-1.45) (2.1,-0.9) (1.9,1.15) (-0.2,1.55) (-1.9,1.05)};
+            \node[blue!65!black, font=\scriptsize] at (-1.5, 0.90) {$U$};
+            \node[blue!65!black, font=\scriptsize] at (1.92, -1.18) {$\partial U$};
+            \fill[blue!18] (-0.2, 0.05) circle (0.92);
+            \draw[blue!70!black, dashed, thick] (-0.2, 0.05) circle (0.92);
+            \fill[blue!75!black] (-0.2, 0.05) circle (1.8pt) node[below left, font=\scriptsize] {$z_0$};
+            \draw[-{Stealth[length=3.5pt]}, blue!75!black] (-0.2, 0.05) -- (0.72, 0.05) node[midway, above, font=\tiny] {$r$};
+            \fill[red!75!black] (1.90, 1.15) circle (2.2pt);
+            \node[red!75!black, font=\tiny, align=center] at (1.55, 1.68) {$\max_{\overline{U}}\abs{f}$ na $\partial U$};
+            \node[font=\tiny, gray!70!black] at (-0.2, -1.72) {$\overline{D}(z_0, r) \subs U$};
+        \end{tikzpicture}
+    \end{minipage}
+
+    \textbf{Krok 2 ($f$ jest stała na $D(z_0, R)$).} Jeśli $M = 0$, to $f \equiv 0$ na $D(z_0, R)$. Dla $M > 0$ zapiszmy $f = u + iv$; na $D(z_0, R)$ mamy $u^2 + v^2 = M^2$. Różniczkując po $x$ i $y$ oraz korzystając z równań C--R ($u_y = -v_x$, $v_y = u_x$), dostajemy układ jednorodny $u u_x + v v_x = 0$ oraz $v u_x - u v_x = 0$. Jego wyznacznik względem $(u_x, v_x)$ wynosi $-(u^2 + v^2) = -M^2 \neq 0$, więc $u_x = v_x = 0$, czyli $f' = u_x + i v_x \equiv 0$ na spójnym kole $D(z_0, R)$, skąd $f(z) = f(z_0)$ dla wszystkich $z \in D(z_0, R)$.
+
+    \textbf{Krok 3 (Rozszerzenie na $U$ przez spójność).} Niech $B := \{z \in U \colon f^{(n)}(z) = 0 \text{ dla wszystkich } n \wlr 1\}$. Z kroku 2 mamy $z_0 \in B \neq \emptyset$. Jako przekrój $B = \bigcap_{n=1}^{\infty} (f^{(n)})^{-1}(\{0\})$ (każda $f^{(n)}$ jest ciągła w $U$ z zag. 80), zbiór $B$ jest \textbf{domknięty} w $U$. Jest też \textbf{otwarty} w $U$: dla $w \in B$ i $\overline{D}(w, \rho) \subs U$ rozwinięcie Taylora (zag. 80) daje $f(z) = \sum_{n=0}^{\infty} \frac{f^{(n)}(w)}{n!}(z - w)^n = f(w)$ na $D(w, \rho)$, więc $f^{(n)} \equiv 0$ na $D(w, \rho)$ dla $n \wlr 1$, tj. $D(w, \rho) \subs B$. Ze spójności $U$ wynika $B = U$, w szczególności $f' \equiv 0$ w $U$, czyli $f$ jest stała na całym $U$.
+\end{dow}
+
+\begin{wn}[Zasada maksimum modułu --- wersja globalna na obszarze ograniczonym]
+    Jeśli $U \subs \C$ jest obszarem \textbf{ograniczonym}, a $f$ jest ciągła na $\overline{U}$ i holomorficzna w $U$, to $\abs{f}$ osiąga maksimum na brzegu $\partial U$:
+    \begin{equation*}
+        \max_{z \in \overline{U}} \abs{f(z)} = \max_{z \in \partial U} \abs{f(z)}.
+    \end{equation*}
+    \textit{Uzasadnienie:} $\overline{U}$ jest zwarty, więc z tw. Weierstrassa $\abs{f}$ osiąga maksimum w pewnym $z_0 \in \overline{U}$. Jeśli $z_0 \in U$, to z wersji lokalnej $f$ jest stała na $U$, a przez ciągłość na $\overline{U}$, więc tę samą wartość przyjmuje na $\partial U$.
+\end{wn}
+
+\begin{uwaga}
+    Założenie \textbf{ograniczoności} $U$ w wersji globalnej jest istotne: np. $f(z) = e^z$ na półpłaszczyźnie $\re z > 0$ spełnia $\abs{f(iy)} = 1$ na $\partial U = i\R$, lecz $\abs{f(x)} = e^x \to \infty$ dla $x \to +\infty$. Jeśli dodatkowo $f(z) \neq 0$ w $U$, stosując zasadę maksimum do $1/f$, dostajemy \textbf{zasadę minimum modułu}: niestała funkcja holomorficzna bez zer nie może osiągać minimum lokalnego $\abs{f}$ w $U$.
+\end{uwaga}

@@ -1,0 +1,73 @@
+\zagadnienie{166}{Model regresji liniowej}{Model regresji liniowej: idea, założenia, istotność zmiennych, mierniki oceny dopasowania modelu.}
+
+\begin{defi}[Idea i postać klasycznego modelu regresji liniowej]
+    Regresja liniowa modeluje liniową zależność zmiennej objaśnianej $Y$ od deterministycznych zmiennych objaśniających $x_1,\dots,x_p$ ($p \in \N_+$) z addytywnym błędem losowym $\eps$. Dla $n > p+1$ obserwacji zapisujemy model macierzowo: $Y = X\beta + \eps$, gdzie $Y, \eps \in \R^n$, $\beta = (\beta_0,\beta_1,\dots,\beta_p)^T \in \R^{p+1}$, $X \in M_{n\times(p+1)}(\R)$ (pierwsza kolumna jedynek odpowiada wyrazowi wolnemu $\beta_0$). W \textbf{regresji prostej} ($p=1$): $Y_i = \beta_0 + \beta_1 x_i + \eps_i$ ($i=1,\dots,n$).
+\end{defi}
+
+\begin{defi}[Założenia Gaussa--Markowa i założenie normalności]
+    \begin{enumerate}[label=(GM\arabic*), leftmargin=3.3em]
+        \item Model jest liniowy względem $\beta$, macierz $X$ jest deterministyczna i ma pełny rząd kolumnowy: $\rz(X) = p+1$ (brak ścisłej współliniowości zmiennych objaśniających).
+        \item Zerowa wartość oczekiwana błędu: $\EE[\eps] = 0$ (czyli $\EE[Y] = X\beta$).
+        \item Homoskedastyczność i brak autokorelacji: $\Cov(\eps) = \sigma^2 I_n$ ($\sigma^2 > 0$).
+    \end{enumerate}
+    \textbf{(N) Założenie normalności} (do wnioskowania statystycznego): $\eps \sim N_n(0, \sigma^2 I_n)$.
+\end{defi}
+
+\begin{tw}[Estymator MNK i twierdzenie Gaussa--Markowa]
+    \textbf{Estymator metody najmniejszych kwadratów} (MNK, ang.\ \textit{OLS}) minimalizuje sumę kwadratów reszt $\norm{Y - X\beta}_2^2 = \sum_{i=1}^n (Y_i - (X\beta)_i)^2$. Rozwiązanie równań normalnych $X^T X\hat{\beta} = X^T Y$ daje $\hat{\beta} = (X^T X)^{-1} X^T Y$, wartości dopasowane $\hat{Y} = X\hat{\beta}$ oraz wektor reszt $e = Y - \hat{Y}$ (dla $p=1$: $\hat{\beta}_1 = \frac{\sum (x_i-\bar{x})(Y_i-\bar{Y})}{\sum (x_i-\bar{x})^2}$, $\hat{\beta}_0 = \bar{Y} - \hat{\beta}_1\bar{x}$). Przy założeniach (GM1)--(GM3) estymator $\hat{\beta}$ jest \textbf{BLUE} (najlepszym liniowym nieobciążonym estymatorem): $\EE[\hat{\beta}] = \beta$, $\Cov(\hat{\beta}) = \sigma^2 (X^T X)^{-1}$, a dla dowolnego liniowego nieobciążonego estymatora $\tilde{\beta}$ macierz $\Cov(\tilde{\beta}) - \Cov(\hat{\beta})$ jest dodatnio półokreślona. Nieobciążonym estymatorem $\sigma^2$ jest $s_e^2 := \frac{1}{n-p-1}\sum_{i=1}^n e_i^2$.
+\end{tw}
+
+\begin{fakt}[Badanie istotności zmiennych (przy założeniu (N))]
+    Wówczas $\hat{\beta} \sim N_{p+1}\bigl(\beta, \sigma^2(X^T X)^{-1}\bigr)$ niezależnie od $\frac{(n-p-1)s_e^2}{\sigma^2} \sim \chi^2(n-p-1)$.
+    \begin{itemize}
+        \item \textbf{Test $t$ istotności pojedynczej zmiennej} ($H_0\colon \beta_j = 0$ vs $H_1\colon \beta_j \neq 0$, dla $j \in \{1,\dots,p\}$, lub wyrazu wolnego $j=0$; macierz $(X^T X)^{-1}$ indeksujemy od $0$ do $p$): statystyka
+              \begin{equation*}
+                  t_j = \frac{\hat{\beta}_j}{\mathrm{SE}(\hat{\beta}_j)} \stackrel{H_0}{\sim} t(n-p-1), \qquad \mathrm{SE}(\hat{\beta}_j) = s_e\sqrt{\bigl[(X^T X)^{-1}\bigr]_{jj}}.
+              \end{equation*}
+              Odrzucamy $H_0$ na poziomie $\alpha$, gdy $|t_j| > t_{n-p-1,\,1-\alpha/2}$ (zmienna $x_j$ jest istotna statystycznie).
+        \item \textbf{Test $F$ istotności łącznej modelu} ($H_0\colon \beta_1 = \dots = \beta_p = 0$ vs $H_1\colon \exists_j\, \beta_j \neq 0$): w modelu z wyrazem wolnym zachodzi ortogonalna dekompozycja sum kwadratów $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$, tj.\ $\sum_{i=1}^n (Y_i - \bar{Y})^2 = \sum_{i=1}^n (\hat{Y}_i - \bar{Y})^2 + \sum_{i=1}^n (Y_i - \hat{Y}_i)^2$, a statystyka (przy $R^2 := \mathrm{SSR}/\mathrm{SST}$)
+              \begin{equation*}
+                  F = \frac{\mathrm{SSR}/p}{\mathrm{SSE}/(n-p-1)} = \frac{R^2/p}{(1-R^2)/(n-p-1)} \stackrel{H_0}{\sim} F(p, n-p-1).
+              \end{equation*}
+              Odrzucamy $H_0$, gdy $F > F_{p,\,n-p-1;\,1-\alpha}$ (dla regresji prostej $p=1$ zachodzi $F = t_1^2$).
+    \end{itemize}
+\end{fakt}
+
+\vspace{-2pt}
+\noindent\begin{minipage}[c]{0.57\textwidth}
+\begin{defi}[Mierniki oceny dopasowania modelu]\leavevmode
+    \begin{itemize}
+        \item \textbf{Współczynnik determinacji:} $R^2 := \frac{\mathrm{SSR}}{\mathrm{SST}} = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}} \in [0,1]$ --- odsetek zmienności $Y$ wyjaśnionej przez model (dla $p=1$: $R^2 = r_{xY}^2$).
+        \item \textbf{Skorygowany $R^2$:} $\bar{R}^2 := 1 - (1 - R^2)\frac{n-1}{n-p-1}$ --- karze za dodawanie nieistotnych zmiennych (służy do porównywania modeli o różnym $p$).
+        \item \textbf{Błąd standardowy reszt:} $s_e = \sqrt{\frac{\mathrm{SSE}}{n-p-1}}$ (w jednostkach $Y$).
+        \item \textbf{Kryteria informacyjne:} $\mathrm{AIC} = -2\ell + 2k$, $\mathrm{BIC} = -2\ell + k\ln n$ (dla modelu normalnego z $k=p+2$ parametrami, z dokładnością do stałej zależnej od $n$: $n\ln(\mathrm{SSE}/n) + 2(p+2)$ oraz $n\ln(\mathrm{SSE}/n) + (p+2)\ln n$; mniejsze wartości są lepsze).
+    \end{itemize}
+\end{defi}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=0.72]
+        \draw[->, gray!70] (-0.2,0) -- (5.0,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!70] (0,-0.2) -- (0,3.6) node[above, black, font=\scriptsize] {$y$};
+        % Dokladna prosta MNK dla ponizszych 8 punktow: y = 0.55 + 0.55*x, srednia y_bar = 1.939
+        \draw[blue!75!black, very thick] (0.2, 0.66) -- (4.7, 3.135);
+        \node[blue!75!black, font=\scriptsize] at (1.75, 3.05) {$\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$};
+        \draw[->, blue!75!black, thin] (1.95, 2.86) -- (2.35, 1.8425);
+        % Srednia y_bar = 1.939
+        \draw[dashed, gray!70] (0, 1.939) -- (4.75, 1.939);
+        \node[left, gray!60!black, font=\scriptsize] at (0, 1.939) {$\bar{y}$};
+        % Punkty (x_i, y_i) o zerowej sumie reszt i dokladnej prostej MNK 0.55 + 0.55*x
+        \foreach \xx/\yy in {0.6/0.54, 1.15/1.6025, 1.7/1.165, 2.25/2.0275, 2.8/2.33, 3.35/2.0725, 3.9/3.115, 4.45/2.6575}{
+            \pgfmathsetmacro{\yhat}{0.55 + 0.55*\xx}
+            \draw[red!75!black, thick] (\xx,\yy) -- (\xx,\yhat);
+            \fill[blue!75!black] (\xx,\yy) circle (2pt);
+        }
+        % Etykiety dla punktu x=3.9, y=3.115, yhat=2.695
+        \node[red!75!black, font=\scriptsize, left] at (3.88, 2.91) {$e_i$};
+        \fill[orange!85!black] (3.9, 2.695) circle (1.7pt);
+        \node[font=\tiny, right] at (3.94, 3.16) {$(x_i, y_i)$};
+        \draw[green!50!black, thick, densely dotted] (3.9, 1.939) -- (3.9, 2.695);
+        \node[green!45!black, font=\tiny, right] at (3.94, 2.30) {$\hat{y}_i - \bar{y}$};
+        \node[gray!65!black, font=\tiny] at (2.4, -0.35) {$\min\sum e_i^2 = \mathrm{SSE}$};
+    \end{tikzpicture}
+\end{minipage}

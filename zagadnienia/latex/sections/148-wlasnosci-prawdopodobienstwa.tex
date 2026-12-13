@@ -1,0 +1,72 @@
+\zagadnienie{148}{Własności prawdopodobieństwa}{Własności prawdopodobieństwa. Dowód wybranej własności.}
+
+Niech $(\Omega, \F, \PP)$ będzie przestrzenią probabilistyczną. Z aksjomatów Kołmogorowa (nieujemności, $\PP(\Omega)=1$ oraz $\sigma$-addytywności) wynikają poniższe własności prawdopodobieństwa.
+
+\begin{tw}[Podstawowe własności prawdopodobieństwa]
+    Dla dowolnych zdarzeń $A, B, A_1, A_2, \dots \in \F$ zachodzą:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zdarzenie niemożliwe i skończona addytywność:} $\PP(\emptyset) = 0$; jeśli $A_1, \dots, A_n \in \F$ są parami rozłączne, to $\PP\!\left(\bigcup_{i=1}^n A_i\right) = \sum_{i=1}^n \PP(A_i)$.
+        \item \textbf{Dopełnienie i ograniczenie:} $\PP(A^c) = 1 - \PP(A)$, skąd $0 \mlr \PP(A) \mlr 1$.
+        \item \textbf{Monotoniczność i różnica:} jeśli $A \subs B$, to $\PP(B \setminus A) = \PP(B) - \PP(A)$ oraz $\PP(A) \mlr \PP(B)$ (ogólniej $\PP(B \setminus A) = \PP(B) - \PP(A \cap B)$).
+        \item \textbf{Prawdopodobieństwo sumy oraz zasada włączeń i wyłączeń:} $\PP(A \cup B) = \PP(A) + \PP(B) - \PP(A \cap B)$, a ogólniej dla $A_1, \dots, A_n \in \F$:
+              \[
+                  \PP\!\left(\bigcup_{i=1}^n A_i\right) = \sum_{k=1}^n (-1)^{k-1} \sum_{1 \mlr i_1 < \dots < i_k \mlr n} \PP(A_{i_1} \cap \dots \cap A_{i_k}).
+              \]
+        \item \textbf{Przeliczalna podaddytywność (nierówność Boole'a):} $\PP\!\left(\bigcup_{n=1}^\infty A_n\right) \mlr \sum_{n=1}^\infty \PP(A_n)$.
+        \item \textbf{Ciągłość z dołu:} jeśli $A_1 \subs A_2 \subs \dots$ ($A_n \uparrow A := \bigcup_{n=1}^\infty A_n$), to $\PP(A) = \lim_{n \to \infty} \PP(A_n)$.
+        \item \textbf{Ciągłość z góry:} jeśli $A_1 \sups A_2 \sups \dots$ ($A_n \downarrow A := \bigcap_{n=1}^\infty A_n$), to $\PP(A) = \lim_{n \to \infty} \PP(A_n)$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}[Dowód własności (1)--(7)]
+    \begin{itemize}
+        \item[(1)] Dla ciągu rozłącznego $A_k := \emptyset$ ($k \wlr 1$) z $\sigma$-addytywności mamy $\PP(\emptyset) = \sum_{k=1}^\infty \PP(\emptyset)$; wobec $\PP(\emptyset) \in [0,1]$ musi być $\PP(\emptyset) = 0$. Dobierając $A_k := \emptyset$ dla $k > n$, z $\sigma$-addytywności dostajemy skończoną addytywność.
+        \item[(2)--(3)] Z rozłącznego rozkładu $\Omega = A \sqcup A^c$ mamy $1 = \PP(A) + \PP(A^c)$, skąd $\PP(A^c) = 1 - \PP(A)$ i $\PP(A) \mlr 1$. Jeśli $A \subs B$, to $B = A \sqcup (B \setminus A)$, więc $\PP(B) = \PP(A) + \PP(B \setminus A)$; ponieważ $\PP(B \setminus A) \wlr 0$, otrzymujemy $\PP(B \setminus A) = \PP(B) - \PP(A)$ oraz $\PP(A) \mlr \PP(B)$.
+        \item[(4)] Korzystamy z rozłącznych rozkładów $A \cup B = A \sqcup (B \setminus A)$ oraz $B = (A \cap B) \sqcup (B \setminus A)$. Ze skończonej addytywności (1): $\PP(A \cup B) = \PP(A) + \PP(B \setminus A)$ oraz $\PP(B) = \PP(A \cap B) + \PP(B \setminus A)$. Wyznaczając $\PP(B \setminus A) = \PP(B) - \PP(A \cap B)$ i podstawiając do pierwszej równości, dostajemy $\PP(A \cup B) = \PP(A) + \PP(B) - \PP(A \cap B)$. (Wersja dla $n$ zdarzeń wynika stąd przez indukcję po $n$.)
+        \item[(5)] Rozłączamy ciąg: $B_1 := A_1$, $B_n := A_n \setminus \bigcup_{k<n} A_k \subs A_n$, skąd $\PP(\bigcup A_n) = \sum \PP(B_n) \mlr \sum \PP(A_n)$.
+        \item[(6)] Połóżmy $A_0 := \emptyset$ oraz zdefiniujmy pierścienie $D_k := A_k \setminus A_{k-1} \in \F$ ($k \wlr 1$). Zbiory $D_1, D_2, \dots$ są parami rozłączne, przy czym $\bigsqcup_{k=1}^n D_k = A_n$ oraz $\bigsqcup_{k=1}^\infty D_k = \bigcup_{n=1}^\infty A_n = A$. Z $\sigma$-addytywności i (1):
+              \[
+                  \PP(A) = \PP\!\left(\bigsqcup_{k=1}^\infty D_k\right) = \sum_{k=1}^\infty \PP(D_k) = \lim_{n \to \infty} \sum_{k=1}^n \PP(D_k) = \lim_{n \to \infty} \PP\!\left(\bigsqcup_{k=1}^n D_k\right) = \lim_{n \to \infty} \PP(A_n).
+              \]
+        \item[(7)] Jeśli $A_n \downarrow A$, to $A_n^c \uparrow A^c$; z (2) i (6) mamy $1 - \PP(A) = \PP(A^c) = \lim_{n\to\infty}(1 - \PP(A_n))$, czyli $\PP(A) = \lim_{n\to\infty}\PP(A_n)$. \qedhere
+    \end{itemize}
+\end{dow}
+
+\vspace{-3pt}
+\noindent\begin{minipage}[c]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.68, transform shape]
+        \draw[draw=gray!70, fill=gray!5, rounded corners=3pt] (-2.6, -1.15) rectangle (2.6, 1.25);
+        \node[font=\scriptsize, gray!60!black] at (2.3, 1.0) {$\Omega$};
+        \fill[blue!18] (-0.65, 0) ellipse (1.35 and 0.88);
+        \fill[red!18] (0.65, 0) ellipse (1.35 and 0.88);
+        \begin{scope}
+            \clip (-0.65, 0) ellipse (1.35 and 0.88);
+            \fill[blue!35!red!35] (0.65, 0) ellipse (1.35 and 0.88);
+        \end{scope}
+        \draw[blue!70!black, thick] (-0.65, 0) ellipse (1.35 and 0.88);
+        \draw[red!75!black, thick] (0.65, 0) ellipse (1.35 and 0.88);
+        \node[font=\scriptsize\bfseries, blue!70!black] at (-1.2, 0) {$A\setminus B$};
+        \node[font=\scriptsize\bfseries, red!75!black] at (1.2, 0) {$B\setminus A$};
+        \node[font=\scriptsize\bfseries, black] at (0, 0) {$A\cap B$};
+        \node[font=\scriptsize, gray!75!black] at (0, -1.45) {$A\cup B = A \sqcup (B\setminus A)$, \;$B = (A\cap B) \sqcup (B\setminus A)$};
+    \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.68, transform shape]
+        \filldraw[fill=blue!8, draw=blue!70!black, dashed] (0,0) ellipse (2.2 and 1.08);
+        \filldraw[fill=blue!16, draw=blue!70!black, thick] (-0.18,0) ellipse (1.65 and 0.82);
+        \filldraw[fill=blue!28, draw=blue!70!black, thick] (-0.36,0) ellipse (1.08 and 0.54);
+        \filldraw[fill=blue!45, draw=blue!70!black, thick] (-0.54,0) ellipse (0.52 and 0.28);
+        \node[font=\scriptsize, white] at (-0.54,0) {$A_1$};
+        \node[font=\scriptsize, blue!50!black] at (0.34,0) {$D_2$};
+        \node[font=\scriptsize, blue!60!black] at (1.10,0) {$D_3$};
+        \node[font=\scriptsize, blue!70!black] at (1.82,0) {$\cdots$};
+        \node[font=\scriptsize, gray!75!black] at (0, -1.45) {Ciągłość z dołu: $A_n \uparrow A = \bigsqcup_{k=1}^\infty D_k$, \;$D_k = A_k\setminus A_{k-1}$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}
+    W przeciwieństwie do ogólnej miary, ciągłość z góry (7) nie wymaga tu założenia $\PP(A_1) < \infty$, bo zawsze $\PP(A_1) \mlr 1$. Ponadto dla $\fun{\PP}{\F}{[0,1]}$ z $\PP(\Omega)=1$ skończona addytywność i ciągłość w $\emptyset$ ($B_n \downarrow \emptyset \implies \PP(B_n) \to 0$) są równoważne $\sigma$-addytywności.
+\end{uwaga}

@@ -1,0 +1,82 @@
+\zagadnienie{49}{Różniczka odwzorowania i związek z pochodną}{Definicja różniczki odwzorowania, twierdzenie o istnieniu różniczki. Różniczka a pochodna --- związek obu definicji w przypadku \texorpdfstring{$n=1$}{n=1}.}
+
+\begin{defi}[Różniczka odwzorowania w sensie Frécheta]
+    Niech $U \subs \Rn$ będzie zbiorem otwartym, $\fun{f}{U}{\R^m}$ oraz $x_0 \in U$. Odwzorowanie $f$ nazywamy \textbf{różniczkowalnym w punkcie $x_0$}, jeśli istnieje przekształcenie liniowe $\fun{L}{\Rn}{\R^m}$ takie, że
+    \[
+        \lim_{h \to 0} \frac{\norm{f(x_0 + h) - f(x_0) - L(h)}}{\norm{h}} = 0 \qquad \bigl(\text{równoważnie: } f(x_0 + h) = f(x_0) + L(h) + o(\norm{h})\bigr).
+    \]
+    Przekształcenie $L$ jest wyznaczone \textbf{jednoznacznie}, nazywa się \textbf{różniczką} odwzorowania $f$ w $x_0$ i oznacza $Df(x_0)$ lub $\mathrm{d}f(x_0)$. (Ze względu na równoważność norm w $\Rn$ i $\R^m$ definicja nie zależy od wyboru normy).
+\end{defi}
+
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \vspace{0pt}
+    \begin{fakt}[Własności różniczki i macierz Jacobiego]
+        Jeśli $\fun{f=(f_1,\dots,f_m)}{U}{\R^m}$ jest różniczkowalne w $x_0$, to:
+        \begin{enumerate}[label=(\arabic*)]
+            \item $f$ jest ciągłe w punkcie $x_0$;
+            \item dla każdego $v \in \Rn \setminus \{0\}$ istnieje pochodna kierunkowa i $D_v f(x_0) = Df(x_0)(v)$;
+            \item macierzą $Df(x_0)$ w bazach standardowych jest \textbf{macierz Jacobiego}
+            $J_f(x_0) = \left[\frac{\partial f_i}{\partial x_j}(x_0)\right]_{m \times n}$.
+            Dla $m=1$: $Df(x_0)(h) = \inner{\nabla f(x_0)}{h}$.
+        \end{enumerate}
+    \end{fakt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.76, transform shape]
+        \draw[->, >=Stealth] (0,0) -- (4.3,0) node[right] {\scriptsize $x$};
+        \draw[->, >=Stealth] (0,0) -- (0,2.95) node[above] {\scriptsize $z$};
+        % Płaszczyzna styczna (równoległobok) dla f(x)=0.45+0.19x^2 w x0=1.2 (T(x)=0.7236+0.456(x-1.2))
+        \fill[green!12, opacity=0.75] (0.5,0.404) -- (3.8,1.909) -- (4.15,2.309) -- (0.85,0.804) -- cycle;
+        \draw[green!50!black, thick] (0.5,0.404) -- (3.8,1.909);
+        % Wykres z=f(x)
+        \draw[blue!70!black, very thick, domain=0.45:3.85, samples=40] plot (\x, {0.45 + 0.19*\x*\x});
+        \coordinate (X0) at (1.2,0);
+        \coordinate (XH) at (3.35,0);
+        \coordinate (P0) at (1.2,0.7236);
+        \coordinate (PL) at (3.35,1.704);
+        \coordinate (PF) at (3.35,2.582);
+        \draw[gray!60, dashed] (X0) -- (P0) -- (3.35,0.7236);
+        \draw[gray!60, dashed] (XH) -- (PF);
+        \fill[black] (X0) circle (1.4pt) node[below] {\scriptsize $x_0$};
+        \fill[black] (XH) circle (1.4pt) node[below] {\scriptsize $x_0+h$};
+        \fill[blue!70!black] (P0) circle (1.8pt);
+        \fill[blue!70!black] (PF) circle (1.8pt);
+        \fill[green!50!black] (PL) circle (1.8pt);
+        \draw[decorate, decoration={brace, amplitude=3pt}, green!45!black] (3.42,1.70) -- (3.42,0.73) node[midway, right=3pt, font=\scriptsize] {$Df(x_0)(h)$};
+        \draw[decorate, decoration={brace, amplitude=3pt}, red!75!black] (3.42,2.58) -- (3.42,1.71) node[midway, right=3pt, font=\scriptsize] {$o(\norm{h})$};
+        \node[blue!70!black, font=\scriptsize] at (1.55,2.45) {$z = f(x)$};
+        \node[green!45!black, font=\scriptsize] at (2.45,0.92) {aproks. liniowa};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{tw}[Warunek dostateczny istnienia różniczki]
+    Niech $U \subs \Rn$ będzie otwarty, $\fun{f}{U}{\R^m}$ o składowych $f_1, \dots, f_m$ oraz $x_0 \in U$. Jeśli wszystkie pochodne cząstkowe $\frac{\partial f_i}{\partial x_j}$ ($1 \mlr i \mlr m$, $1 \mlr j \mlr n$) istnieją w pewnym otoczeniu $x_0$ i są \textbf{ciągłe w punkcie $x_0$}, to $f$ jest różniczkowalne w $x_0$. W szczególności każde odwzorowanie klasy $C^1(U, \R^m)$ jest różniczkowalne w każdym punkcie $U$.
+\end{tw}
+\begin{zarys}
+    Wystarczy rozważyć składowe ($m=1$). Rozpisujemy $f(x_0+h)-f(x_0)$ na sumę $n$ przyrostów wzdłuż kolejnych osi i stosujemy twierdzenie Lagrange'a do każdego z nich, otrzymując punkty pośrednie $c_j \to x_0$ takie, że $f(x_0+h)-f(x_0) = \sum_{j=1}^n \frac{\partial f}{\partial x_j}(c_j)h_j$. Stąd
+    \[
+        \frac{\abs{f(x_0+h)-f(x_0)-\inner{\nabla f(x_0)}{h}}}{\norm{h}} \mlr \sum_{j=1}^n \abs{\frac{\partial f}{\partial x_j}(c_j) - \frac{\partial f}{\partial x_j}(x_0)} \xrightarrow{h \to 0} 0.
+    \]
+\end{zarys}
+
+\begin{przyklad}[Istnienie pochodnych cząstkowych bez różniczki]
+    Funkcja $f(x,y) = \sqrt{\abs{xy}}$ jest ciągła na $\R^2$ i ma $f_x(0,0) = f_y(0,0) = 0$ (bo $f(h,0)=f(0,h)=0$). Gdyby była różniczkowalna w $(0,0)$, musiałoby być $Df(0,0) = 0$. Tymczasem dla $h = (t,t)$ ($t \neq 0$) mamy $\frac{\abs{f(t,t)}}{\norm{(t,t)}} = \frac{\abs{t}}{\sqrt{2}\abs{t}} = \frac{1}{\sqrt{2}} \not\to 0$, więc $f$ \textbf{nie jest} różniczkowalna w $(0,0)$.
+\end{przyklad}
+
+\begin{tw}[Różniczka a pochodna w przypadku $n = 1$]
+    Niech $I \subs \R$ będzie przedziałem otwartym, $\fun{f}{I}{\R}$ oraz $x_0 \in I$. Funkcja $f$ jest różniczkowalna w $x_0$ wtedy i tylko wtedy, gdy istnieje jej pochodna $f'(x_0) \in \R$. Wówczas dla każdego $h \in \R$:
+    \[
+        Df(x_0)(h) = f'(x_0) \cdot h \qquad (\text{klasycznie: } \mathrm{d}f(x_0) = f'(x_0)\,\mathrm{d}x).
+    \]
+\end{tw}
+\begin{dow}
+    Każde odwzorowanie liniowe $\fun{L}{\R}{\R}$ ma postać $L(h) = c \cdot h$ dla jednoznacznej stałej $c = L(1) \in \R$. Warunek
+    \[
+        \lim_{h \to 0} \frac{\abs{f(x_0 + h) - f(x_0) - ch}}{\abs{h}} = 0 \;\iff\; \lim_{h \to 0} \abs{\frac{f(x_0+h) - f(x_0)}{h} - c} = 0
+    \]
+    jest więc równoważny istnieniu granicy $\lim_{h \to 0}\frac{f(x_0+h)-f(x_0)}{h} = c = f'(x_0)$.
+\end{dow}
+
+\noindent\textbf{Różnica pojęciowa:} dla $n=m=1$ \emph{pochodna} $f'(x_0) \in \R$ jest \textbf{liczbą} (nachyleniem stycznej), natomiast \emph{różniczka} $Df(x_0) \in \mathcal{L}(\R,\R)$ jest \textbf{przekształceniem liniowym} $h \mapsto f'(x_0)h$ (dla $n=1, m>1$: $Df(x_0)(h) = h f'(x_0)$ z wektorem prędkości $f'(x_0) \in \R^m$).

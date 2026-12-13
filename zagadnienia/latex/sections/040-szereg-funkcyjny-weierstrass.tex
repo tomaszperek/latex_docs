@@ -1,0 +1,67 @@
+\zagadnienie{40}{Szereg funkcyjny i kryterium Weierstrassa}{Definicja szeregu funkcyjnego. Kryterium Weierstrassa zbieżności jednostajnej szeregów funkcyjnych. Przykłady.}
+
+\begin{defi}[Szereg funkcyjny i rodzaje jego zbieżności]
+    Niech $(f_n)_{n=1}^\infty$ będzie ciągiem funkcji $\fun{f_n}{D}{\R}$ (lub $\C$) na zbiorze $D \neq \emptyset$. \textbf{Szeregiem funkcyjnym} nazywamy parę $\bigl((f_n), (S_N)\bigr)$, zapisywaną jako $\sum_{n=1}^{\infty} f_n(x)$, gdzie $S_N(x) := \sum_{n=1}^{N} f_n(x)$ jest ciągiem \textbf{sum częściowych}. Szereg $\sum_{n=1}^{\infty} f_n(x)$ jest na zbiorze $D$:
+    \begin{itemize}
+        \item \textbf{zbieżny punktowo} do funkcji $S$, jeśli $S_N \to S$ punktowo na $D$ (tzn. $\forall\, x \in D:\; \sum_{n=1}^\infty f_n(x) = S(x)$);
+        \item \textbf{zbieżny jednostajnie} do $S$, jeśli $S_N \rightrightarrows S$ na $D$, tj. $\lim_{N \to \infty} \sup_{x \in D} \abs{S(x) - S_N(x)} = 0$;
+        \item \textbf{zbieżny bezwzględnie} na $D$, jeśli dla każdego $x \in D$ zbiega szereg liczbowy $\sum_{n=1}^{\infty} \abs{f_n(x)}$.
+    \end{itemize}
+\end{defi}
+
+\begin{tw}[Kryterium Weierstrassa zbieżności jednostajnej (M-test)]
+    Niech $\fun{f_n}{D}{\R}$ (lub $\C$) dla $n \in \N_+$. Jeśli istnieje ciąg liczb nieujemnych $(M_n)_{n=1}^\infty$ (tzw. \textbf{majoranta liczbowa}) taki, że:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\forall\, n \in \N_+\;\forall\, x \in D:\quad \abs{f_n(x)} \mlr M_n$ \quad (równoważnie: $\norm{f_n}_\infty = \sup_{x \in D} \abs{f_n(x)} \mlr M_n$),
+        \item szereg liczbowy $\sum_{n=1}^{\infty} M_n$ jest zbieżny,
+    \end{enumerate}
+    to szereg funkcyjny $\sum_{n=1}^{\infty} f_n(x)$ jest zbieżny \textbf{jednostajnie i bezwzględnie} na zbiorze $D$.
+\end{tw}
+
+\begin{dow}[Dowód (przez jednostajny warunek Cauchy'ego)]
+    Z warunku Cauchy'ego dla zbieżnego szeregu $\sum_{n=1}^\infty M_n$: dla każdego $\eps > 0$ istnieje $N_0 \in \N_+$ takie, że dla wszystkich $m > k \wlr N_0$ mamy $\sum_{n=k+1}^{m} M_n < \eps$. Wówczas dla każdego $x \in D$ i każdych $m > k \wlr N_0$:
+    \begin{equation*}
+        \abs{S_m(x) - S_k(x)} = \abs{\sum_{n=k+1}^{m} f_n(x)} \mlr \sum_{n=k+1}^{m} \abs{f_n(x)} \mlr \sum_{n=k+1}^{m} M_n < \eps.
+    \end{equation*}
+    Dla ustalonego $x \in D$ ciąg $(S_m(x))$ spełnia więc warunek Cauchy'ego, skąd (z zupełności $\R$ lub $\C$) istnieje granica $S(x) = \lim_{m\to\infty} S_m(x)$. Przechodząc z $m \to \infty$, dostajemy $\abs{S(x) - S_k(x)} \mlr \eps$ dla wszystkich $x \in D$ i $k \wlr N_0$, czyli $S_k \rightrightarrows S$ na $D$. Zbieżność bezwzględna wynika wprost z kryterium porównawczego.
+\end{dow}
+
+\begin{uwaga}[Konsekwencje i brak konieczności kryterium]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Jeśli $f_n \in C(D)$ oraz $\sum f_n$ zbiega jednostajnie na $D$, to suma $S$ jest ciągła na $D$; ponadto na przedziale zwartym $[a, b]$ wolno całkować wyraz po wyrazie: $\int_a^b \bigl(\sum_{n=1}^\infty f_n(x)\bigr)\dd x = \sum_{n=1}^\infty \int_a^b f_n(x)\dd x$.
+        \item Kryterium Weierstrassa jest warunkiem \textbf{wystarczającym}, lecz nie koniecznym: szereg $\sum_{n=1}^\infty \frac{(-1)^n}{n + x^2}$ zbiega jednostajnie na $\R$ (z kryterium Leibniza $\abs{R_N(x)} \mlr \frac{1}{N+1+x^2} \mlr \frac{1}{N+1} \to 0$), mimo że $\sup_{x \in \R} \abs{f_n(x)} = \frac{1}{n}$ i $\sum \frac{1}{n} = \infty$.
+    \end{enumerate}
+\end{uwaga}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.61\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\sum_{n=1}^{\infty} \frac{\sin(nx)}{n^2}$ na $\R$: zachodzi $\abs{\frac{\sin(nx)}{n^2}} \mlr \frac{1}{n^2} =: M_n$, a szereg $\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6} < \infty$. Z kryterium Weierstrassa szereg zbiega jednostajnie i bezwzględnie na $\R$, więc jego suma jest ciągła na $\R$.
+        \item $\sum_{n=1}^{\infty} \frac{1}{n^2 + x^2}$ na $\R$: majoranta $M_n = \frac{1}{n^2}$ daje zbieżność jednostajną na całym $\R$ (mimo nieograniczoności dziedziny).
+        \item \textbf{Szereg geometryczny $\sum_{n=0}^{\infty} x^n$:} dla każdego $r \in (0, 1)$ na $[-r, r]$ mamy $\abs{x^n} \mlr r^n$ i $\sum r^n < \infty \implies$ zbieżność \textbf{jednostajna} na $[-r, r]$ (tzw. \emph{niemal jednostajna} na $(-1, 1)$). Na całym $(-1, 1)$ \textbf{nie ma} zbieżności jednostajnej, gdyż $\sup_{x \in (-1, 1)} \abs{\frac{x^{N+1}}{1-x}} = +\infty$.
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.37\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.76, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-2.2, 0) -- (2.45, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -0.25) -- (0, 3.4) node[above, font=\scriptsize] {$y$};
+            \fill[green!12] (-1.35, 0) rectangle (1.35, 3.1);
+            \draw[green!50!black, dashed] (-1.35, 0) -- (-1.35, 3.1);
+            \draw[green!50!black, dashed] (1.35, 0) -- (1.35, 3.1);
+            \node[below, font=\scriptsize, green!50!black] at (-1.35, 0) {$-r$};
+            \node[below, font=\scriptsize, green!50!black] at (1.35, 0) {$r$};
+            \draw[red!75!black, dotted, thick] (2.0, 0) -- (2.0, 3.2);
+            \node[below, font=\scriptsize, red!75!black] at (2.0, 0) {$1$};
+            \node[below, font=\scriptsize, gray!70!black] at (-2.0, 0) {$-1$};
+            \draw[blue!70!black, very thick] plot[domain=-1.95:1.54, samples=70] (\x, {0.72/(1 - \x/2.0)});
+            \draw[orange!80!black, thick] plot[domain=-1.95:1.95, samples=60] (\x, {0.72*(1 + \x/2.0 + (\x/2.0)^2)});
+            \draw[red!75!black, thick] plot[domain=-1.95:1.78, samples=70] (\x, {0.72*(1 - (\x/2.0)^6)/(1 - \x/2.0)});
+            \node[blue!70!black, font=\scriptsize\bfseries] at (0.85, 2.75) {$\frac{1}{1-x}$};
+            \node[red!75!black, font=\tiny] at (1.76, 2.12) {$S_5$};
+            \node[orange!80!black, font=\tiny] at (1.84, 1.45) {$S_2$};
+            \node[font=\scriptsize, green!50!black] at (0, 3.25) {jednost. na $[-r, r]$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

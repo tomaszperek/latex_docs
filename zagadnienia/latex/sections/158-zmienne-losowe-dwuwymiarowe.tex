@@ -1,0 +1,96 @@
+\zagadnienie{158}{Zmienne losowe dwuwymiarowe i dystrybuanta}{Zmienne losowe dwuwymiarowe. Dystrybuanta. Przykłady.}
+
+\begin{defi}[Dwuwymiarowa zmienna losowa i dystrybuanta łączna]
+    Niech $(\Omega, \F, \PP)$ będzie przestrzenią probabilistyczną. \textbf{Dwuwymiarową zmienną losową} (wektorem losowym) nazywamy odwzorowanie $\fun{(X, Y)}{\Omega}{\R^2}$ mierzalne względem $\B(\R^2)$, co jest równoważne mierzalności obu współrzędnych $X, Y$. Rozkładem łącznym wektora $(X, Y)$ jest miara probabilistyczna $\mu_{X,Y}(B) = \PP((X, Y) \in B)$ na $\B(\R^2)$, a jego \textbf{dystrybuantą łączną} funkcja $\fun{F_{X,Y}}{\R^2}{[0,1]}$ dana wzorem:
+    \[
+        F_{X,Y}(x, y) \;:=\; \PP(X \mlr x,\; Y \mlr y), \qquad (x, y) \in \R^2.
+    \]
+\end{defi}
+
+\begin{tw}[Charakteryzacja dystrybuanty dwuwymiarowej]
+    Funkcja $\fun{F}{\R^2}{[0,1]}$ jest dystrybuantą pewnego wektora losowego $(X, Y)$ wtedy i tylko wtedy, gdy spełnia trzy warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Granice w nieskończoności:} $\lim_{x\to-\infty} F(x, y) = 0$ (dla każdego $y$), $\lim_{y\to-\infty} F(x, y) = 0$ (dla każdego $x$) oraz $\lim_{x,y\to+\infty} F(x, y) = 1$.
+        \item \textbf{Prawostronna ciągłość po obu zmiennych:} $\lim_{x\to x_0^+,\; y\to y_0^+} F(x, y) = F(x_0, y_0)$ dla każdego $(x_0, y_0) \in \R^2$.
+        \item \textbf{Warunek prostokątowy (2-monotoniczność):} dla każdych $a < b$ i $c < d$:
+        \[
+            \Delta_{a,b}\Delta_{c,d} F \;:=\; F(b, d) - F(a, d) - F(b, c) + F(a, c) \;\wlr\; 0.
+        \]
+        (Gdy $F = F_{X,Y}$, przyrost ten równa się $\PP(a < X \mlr b,\; c < Y \mlr d)$.)
+    \end{enumerate}
+    \emph{Uwaga:} sama niemalejącość $F$ po $x$ i po $y$ oddzielnie \textbf{nie wystarcza}: funkcja $F(x, y) = \mathbf{1}_{\{x+y \wlr 0\}}$ jest niemalejąca po każdej zmiennej, lecz na $(-1,1] \times (-1,1]$ daje $\Delta_{-1,1}\Delta_{-1,1}F = 1 - 1 - 1 + 0 = -1 < 0$.
+\end{tw}
+
+\begin{fakt}[Rozkłady brzegowe, gęstość łączna i niezależność]\leavevmode
+    \begin{itemize}
+        \item \textbf{Dystrybuanty brzegowe:} $F_X(x) = \lim_{y\to+\infty} F_{X,Y}(x, y)$ oraz $F_Y(y) = \lim_{x\to+\infty} F_{X,Y}(x, y)$.
+        \item \textbf{Wektor dyskretny:} $p_{ij} = \PP(X = x_i, Y = y_j) \wlr 0$, $\sum_{i,j} p_{ij} = 1$; rozkłady brzegowe $p_{i\cdot} = \sum_j p_{ij}$, $p_{\cdot j} = \sum_i p_{ij}$.
+        \item \textbf{Wektor ciągły:} istnieje nieujemna \textbf{gęstość łączna} $f_{X,Y}$ o całce $\iint_{\R^2} f_{X,Y}(u,v)\dd u\dd v = 1$, dla której $F_{X,Y}(x,y) = \int_{-\infty}^x\!\int_{-\infty}^y f_{X,Y}(u,v)\dd v\dd u$ (w punktach ciągłości $f_{X,Y}$ zachodzi $f_{X,Y} = \frac{\partial^2 F_{X,Y}}{\partial x\,\partial y}$). Gęstości brzegowe wynoszą $f_X(x) = \int_\R f_{X,Y}(x, y)\dd y$ oraz $f_Y(y) = \int_\R f_{X,Y}(x, y)\dd x$.
+        \item \textbf{Niezależność:} $X$ i $Y$ są niezależne wtedy i tylko wtedy, gdy $F_{X,Y}(x,y) = F_X(x)F_Y(y)$ dla wszystkich $x, y \in \R$ (dla dyskretnych: $p_{ij} = p_{i\cdot}p_{\cdot j}$; dla ciągłych: $f_{X,Y}(x,y) = f_X(x)f_Y(y)$ prawie wszędzie).
+    \end{itemize}
+\end{fakt}
+
+\begin{przyklad}[Przykłady wektorów losowych: dyskretny i ciągły]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.50\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Rozkład dyskretny ($2 \times 2$):} niech $(X, Y) \in \{0, 1\}^2$:
+            \begin{center}
+            \vspace{-5pt}\small\renewcommand{\arraystretch}{0.88}
+            \begin{tabular}{c|cc|c}
+                \toprule
+                $X \backslash Y$ & $0$ & $1$ & $p_{i\cdot}$ \\
+                \midrule
+                $0$ & $0{,}1$ & $0{,}4$ & $0{,}5$ \\
+                $1$ & $0{,}3$ & $0{,}2$ & $0{,}5$ \\
+                \midrule
+                $p_{\cdot j}$ & $0{,}4$ & $0{,}6$ & $1$ \\
+                \bottomrule
+            \end{tabular}
+            \vspace{-5pt}
+            \end{center}
+            $X, Y$ są \textbf{zależne}, bo $p_{00} = 0{,}1 \neq 0{,}5 \cdot 0{,}4 = 0{,}2$; przykładowo $F_{X,Y}(0,0)=0{,}1$, $F_{X,Y}(0,1)=0{,}5$, $F_{X,Y}(1,1)=1$.
+            \item \textbf{Rozkład jednostajny na trójkącie} $T = \{(x,y)\colon x,y \wlr 0,\; x+y \mlr 1\}$: $|T| = \frac{1}{2}$, więc $f_{X,Y}(x,y) = 2\,\mathbf{1}_T(x,y)$. Gęstość brzegowa to $f_X(x) = \int_0^{1-x} 2\dd y = 2(1-x)$ dla $x \in [0, 1]$ oraz $0$ poza $[0,1]$ (symetrycznie $f_Y(y) = 2(1-y)\mathbf{1}_{[0,1]}(y)$); dla $(x,y) \in T$ mamy $F_{X,Y}(x,y) = 2xy$. Zmienne są zależne, gdyż na zbiorze dodatniej miary $[0,1]^2 \setminus T$ (np.\ w otoczeniu $(\frac{3}{4}, \frac{3}{4})$) zachodzi $f_{X,Y} = 0 < f_X f_Y$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.46\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, >=Stealth]
+            % PANEL A (góra): prostokąt (a,b] x (c,d]
+            \begin{scope}[yshift=0cm]
+                \draw[->, gray!75] (-0.25,0) -- (4.3,0) node[right, black, font=\scriptsize] {$x$};
+                \draw[->, gray!75] (0,-0.25) -- (0,2.75) node[above, black, font=\scriptsize] {$y$};
+                \fill[blue!18] (1.35,0.8) rectangle (3.15,2.15);
+                \draw[dashed, blue!70!black] (1.35,0.8) -- (1.35,2.15) (1.35,0.8) -- (3.15,0.8);
+                \draw[very thick, blue!70!black] (3.15,0.8) -- (3.15,2.15) -- (1.35,2.15);
+                \draw[dotted, gray!70] (1.35,0) -- (1.35,0.8) (3.15,0) -- (3.15,0.8) (0,0.8) -- (1.35,0.8) (0,2.15) -- (1.35,2.15);
+                \node[font=\scriptsize, below] at (1.35,0) {$a$};
+                \node[font=\scriptsize, below] at (3.15,0) {$b$};
+                \node[font=\scriptsize, left] at (0,0.8) {$c$};
+                \node[font=\scriptsize, left] at (0,2.15) {$d$};
+                \fill[green!50!black] (3.15,2.15) circle (2pt) node[above right, font=\tiny\bfseries, inner sep=1.5pt] {$+F(b,d)$};
+                \fill[green!50!black] (1.35,0.8) circle (2pt) node[below left, font=\tiny\bfseries, inner sep=1.5pt] {$+F(a,c)$};
+                \fill[red!75!black] (1.35,2.15) circle (2pt) node[above left, font=\tiny\bfseries, inner sep=1.5pt] {$-F(a,d)$};
+                \fill[red!75!black] (3.15,0.8) circle (2pt) node[below right, font=\tiny\bfseries, inner sep=1.5pt] {$-F(b,c)$};
+                \node[blue!75!black, font=\tiny] at (2.25,1.48) {$(a,b]\times(c,d]$};
+                \node[font=\scriptsize] at (2.1,-0.65) {Reguła prostokąta dla dystrybuanty};
+            \end{scope}
+            % PANEL B (dół): trójkąt T
+            \begin{scope}[yshift=-4.35cm]
+                \draw[->, gray!75] (-0.25,0) -- (4.0,0) node[right, black, font=\scriptsize] {$x$};
+                \draw[->, gray!75] (0,-0.25) -- (0,2.75) node[above, black, font=\scriptsize] {$y$};
+                \fill[orange!22] (0,0) -- (2.25,0) -- (0,2.25) -- cycle;
+                \draw[thick, orange!80!black] (0,0) -- (2.25,0) -- (0,2.25) -- cycle;
+                \draw[dashed, gray!65] (2.25,0) -- (2.25,2.25) -- (0,2.25);
+                \draw[very thick, blue!70!black] (0.78,0) -- (0.78,1.47);
+                \node[blue!70!black, font=\scriptsize, below] at (0.78,0) {$x$};
+                \node[blue!70!black, font=\tiny, right] at (0.81,0.68) {$1-x$};
+                \fill[red!75!black] (1.69,1.69) circle (2pt) node[above right, font=\scriptsize, inner sep=1.5pt] {$(\frac{3}{4},\frac{3}{4})\notin T$};
+                \node[orange!70!black, font=\scriptsize\bfseries] at (0.38,0.42) {$T$};
+                \node[font=\scriptsize, below] at (2.25,0) {$1$};
+                \node[font=\scriptsize, left] at (0,2.25) {$1$};
+                \node[font=\scriptsize] at (1.95,-0.65) {Nośnik $T$ gęstości $f_{X,Y}=2\,\mathbf{1}_T$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

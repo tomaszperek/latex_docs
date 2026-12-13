@@ -1,0 +1,81 @@
+\zagadnienie{129}{Homeomorfizm i przestrzenie homeomorficzne}{Definicja homeomorfizmu, przykłady. Przestrzenie metryczne homeomorficzne, przykłady.}
+
+\begin{defi}[Homeomorfizm i przestrzenie homeomorficzne]
+    Niech $(X, d_X)$ oraz $(Y, d_Y)$ będą przestrzeniami metrycznymi. Odwzorowanie $\fun{h}{X}{Y}$ nazywamy \textbf{homeomorfizmem}, jeżeli spełnia trzy warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $h$ jest \textbf{bijekcją} (jest różnowartościowe i ,,na''),
+        \item $h$ jest \textbf{ciągłe} na $X$,
+        \item odwzorowanie odwrotne $\fun{h^{-1}}{Y}{X}$ jest \textbf{ciągłe} na $Y$.
+    \end{enumerate}
+    Przestrzenie metryczne $(X, d_X)$ i $(Y, d_Y)$ nazywamy \textbf{homeomorficznymi} (zapis: $X \cong Y$), jeśli istnieje homeomorfizm $\fun{h}{X}{Y}$.
+\end{defi}
+
+\begin{fakt}[Charakteryzacje, relacja równoważności i niezmienniki topologiczne]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item Bijekcja ciągła $\fun{h}{X}{Y}$ jest homeomorfizmem $\iff$ $h$ jest odwzorowaniem \textbf{otwartym} (dla każdego otwartego $U \subs X$ obraz $h(U)$ jest otwarty w $Y$) $\iff$ $h$ jest odwzorowaniem \textbf{domkniętym} ($h(F)$ domknięte dla $F$ domkniętego). Homeomorfizm ustanawia więc bijekcję między rodzinami zbiorów otwartych (topologiami) obu przestrzeni.
+        \item \textbf{Kryterium zwartości:} jeżeli $(X, d_X)$ jest przestrzenią \textbf{zwartą}, a $(Y, d_Y)$ dowolną przestrzenią metryczną, to każda ciągła bijekcja $\fun{h}{X}{Y}$ jest homeomorfizmem (każdy domknięty $F \subs X$ jest zwarty, więc $h(F)$ jest zwarty, a stąd domknięty w $Y$, zatem $h$ jest domknięte).
+        \item Relacja $\cong$ jest \textbf{relacją równoważności} w klasie przestrzeni metrycznych ($\id_X$ jest homeomorfizmem; jeśli $h$ i $g$ są homeomorfizmami, to $h^{-1}$ oraz $g \circ h$ też nimi są).
+        \item Własności zachowywane przez homeomorfizmy nazywamy \textbf{niezmiennikami topologicznymi} --- należą do nich m.in. \emph{zwartość, spójność, ośrodkowość, posiadanie przeliczalnej bazy, moc przestrzeni, liczba składowych spójnych} oraz \emph{liczba punktów rozspajających}. Nie są nimi własności czysto metryczne, takie jak \emph{ograniczoność, średnica} czy \emph{zupełność}.
+    \end{enumerate}
+\end{fakt}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    % Lewy rysunek: rzut stereograficzny S^1 \ {N} -> R
+    \begin{scope}[xshift=0cm]
+        \draw[thick, blue!70!black] (0,1.0) circle (1.0cm);
+        \draw[->, gray!80, thick] (-2.7,0) -- (2.9,0) node[right, black, font=\scriptsize] {$\R$};
+        % Biegun N=(0,2) w przesunietym okregu o promieniu 1 i srodku (0,1)
+        \draw[thick, blue!70!black, fill=white] (0,2.0) circle (2.1pt);
+        \node[above, font=\scriptsize] at (0,2.05) {$N$};
+        % Punkt P na okregu i jego rzut na R
+        % Promien z (0,2) do (2.0,0): przecina okrag x^2+(y-1)^2=1 w (1,1)
+        \draw[red!75!black, thick, -{Stealth[scale=0.75]}] (0,2.0) -- (2.15,-0.15);
+        \fill[red!75!black] (1.0,1.0) circle (2pt) node[above right, font=\scriptsize] {$P$};
+        \fill[red!75!black] (2.0,0) circle (2pt) node[below, font=\scriptsize] {$h(P)$};
+        % Drugi punkt po lewej: (0,2) do (-1.65,0) -> dokladne przeciecie w (-0.982, 0.810)
+        \draw[green!50!black, dashed, -{Stealth[scale=0.7]}] (0,2.0) -- (-1.65,0);
+        \fill[green!50!black] (-0.982,0.810) circle (1.8pt) node[above left, font=\tiny] {$Q$};
+        \fill[green!50!black] (-1.65,0) circle (1.8pt) node[below, font=\tiny] {$h(Q)$};
+        \node[blue!70!black, font=\scriptsize] at (-1.55,1.72) {$S^1 \setminus \{N\}$};
+        \node[font=\scriptsize] at (0,-0.65) {(a) Rzut stereograficzny: $S^1 \setminus \{N\} \cong \R$};
+    \end{scope}
+
+    % Prawy rysunek: [0, 2pi) -> S^1 nie jest homeomorfizmem
+    \begin{scope}[xshift=7.4cm]
+        % Odcinek [0, 2pi)
+        \draw[very thick, blue!70!black] (-2.2,1.65) -- (0.2,1.65);
+        \draw[very thick, red!75!black] (-2.2,1.65) -- (-1.85,1.65);
+        \draw[very thick, red!75!black] (-0.15,1.65) -- (0.2,1.65);
+        \fill[red!75!black] (-2.2,1.65) circle (2.1pt) node[above, font=\scriptsize] {$0$};
+        \draw[thick, red!75!black, fill=white] (0.2,1.65) circle (2.1pt) node[above, font=\scriptsize] {$2\pi$};
+        \node[font=\tiny, red!75!black] at (-1.0,1.25) {$f^{-1}(V)$ rozrywa się na dwa końce};
+        \node[font=\scriptsize] at (-1.0,2.15) {$[0, 2\pi)$};
+
+        % Strzalka f
+        \draw[-{Stealth[scale=0.75]}, thick, green!50!black] (0.55,1.58) to[bend left=22] node[above, font=\scriptsize, xshift=4pt] {$f(t) = (\cos t, \sin t)$} (1.78,1.52);
+
+        % Okrag S^1
+        \begin{scope}[xshift=2.85cm, yshift=0.95cm]
+            \draw[very thick, blue!70!black] (0,0) circle (0.85cm);
+            % Otoczenie V punktu (1,0)
+            \draw[very thick, red!75!black] (0.85,0) arc (0:34:0.85cm);
+            \draw[very thick, red!75!black] (0.85,0) arc (0:-34:0.85cm);
+            \fill[red!75!black] (0.85,0) circle (2.1pt) node[right, font=\scriptsize] {$(1,0)$};
+            \node[red!75!black, font=\tiny] at (0.95,0.52) {$V$};
+            \node[blue!70!black, font=\scriptsize] at (-0.98,0.65) {$S^1$};
+        \end{scope}
+        \node[font=\scriptsize] at (0.6,-0.65) {(b) Ciągła bijekcja $[0,2\pi) \to S^1$ ($\not\cong$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Przestrzenie homeomorficzne i kontrprzykłady]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Przedziały otwarte i prosta:} dla dowolnych $a < b$ mamy $(a, b) \cong (0, 1) \cong \R$. Homeomorfizmem $(0,1) \to (a,b)$ jest przekształcenie afiniczne $x \mapsto a + (b-a)x$, zaś homeomorfizmem $(0,1) \to \R$ jest $h(x) = \tan\bigl(\pi(x - \tfrac{1}{2})\bigr)$ o odwrotności $h^{-1}(y) = \tfrac{1}{2} + \tfrac{1}{\pi}\arctan y$ (obie ciągłe). Pokazuje to, że ograniczoność i zupełność nie są niezmiennikami topologicznymi.
+        \item \textbf{Rzut stereograficzny:} okrąg bez bieguna północnego $S^1 \setminus \{(0,1)\} \subs \R^2$ jest homeomorficzny z $\R$ poprzez $h(x, y) = \frac{x}{1 - y}$, o ciągłej odwrotności $h^{-1}(t) = \bigl(\frac{2t}{t^2+1}, \frac{t^2-1}{t^2+1}\bigr)$. Ogólniej, $S^n \setminus \{N\} \cong \Rn$.
+        \item \textbf{Kula otwarta i $\Rn$, kwadrat i koło:} kula otwarta $B(0, 1) \subs \Rn$ jest homeomorficzna z $\Rn$ poprzez $h(x) = \frac{x}{1 - \norm{x}}$ ($h^{-1}(y) = \frac{y}{1 + \norm{y}}$). Kwadrat $[-1,1]^2$ i koło domknięte $\overline{B}(0,1) \subs \R^2$ są homeomorficzne przez skalowanie radialne $h(x) = \frac{\norm{x}_\infty}{\norm{x}_2} x$ dla $x \neq 0$, $h(0) = 0$.
+        \item \textbf{Kontrprzykład (ciągła bijekcja niebędąca homeomorfizmem):} $\fun{f}{[0, 2\pi)}{S^1}$ dane wzorem $f(t) = (\cos t, \sin t)$ jest ciągłą bijekcją, lecz $f^{-1}$ jest nieciągłe w $(1,0) = f(0)$: dla $t_n = 2\pi - \frac{1}{n}$ mamy $f(t_n) \to (1,0)$, lecz $t_n \to 2\pi \neq 0 = f^{-1}(1,0)$ (ponadto $f([0, \pi))$ nie jest otwarte w $S^1$).
+        \item \textbf{Przestrzenie niehomeomorficzne:} $[0, 1] \not\cong (0, 1)$ (zwartość jest niezmiennikiem topologicznym); $[0, 1] \not\cong S^1$ (usunięcie dowolnego punktu $p \in (0, 1)$ rozspaja $[0, 1]$, podczas gdy usunięcie dowolnego punktu z $S^1$ daje przestrzeń spójną); $\R \not\cong \R^2$ (punkt rozspaja $\R$, a nie rozspaja $\R^2$).
+    \end{enumerate}
+\end{przyklad}

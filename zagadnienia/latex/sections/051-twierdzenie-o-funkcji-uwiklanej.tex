@@ -1,0 +1,79 @@
+\zagadnienie{51}{Twierdzenie o funkcji uwikłanej}{Sformułować twierdzenie o funkcji uwikłanej. Przykład zastosowania.}
+
+Twierdzenie o funkcji uwikłanej podaje warunek dostateczny na to, by układ równań $F(x,y) = 0$ lokalnie wokół punktu $(x_0, y_0)$ jednoznacznie wyznaczał zmienne $y$ jako gładką funkcję zmiennych $x$, bez konieczności znajdowania jawnego wzoru algebraicznego.
+
+\begin{tw}[Twierdzenie o funkcji uwikłanej]
+    Niech $U \subs \Rn \times \R^m$ będzie zbiorem otwartym, $k \in \N \cup \{\infty\}$, a odwzorowanie $\fun{F}{U}{\R^m}$ będzie klasy $C^k(U, \R^m)$. Załóżmy, że punkt $(x_0, y_0) \in U$ spełnia:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $F(x_0, y_0) = 0$,
+        \item macierz cząstkowa Jacobiego względem zmiennej $y$:
+        \[
+            D_y F(x_0, y_0) \coloneqq \left[\frac{\partial F_i}{\partial y_j}(x_0, y_0)\right]_{1 \mlr i,j \mlr m} \quad \text{jest nieosobliwa, tj. } \det D_y F(x_0, y_0) \neq 0.
+        \]
+    \end{enumerate}
+    Wówczas istnieją otoczenia otwarte $V \subs \Rn$ punktu $x_0$ oraz $W \subs \R^m$ punktu $y_0$ takie, że $V \times W \subs U$, oraz istnieje \textbf{dokładnie jedno} odwzorowanie $\fun{\varphi}{V}{W}$ spełniające warunek:
+    \[
+        \forall (x, y) \in V \times W \quad \bigl(F(x, y) = 0 \iff y = \varphi(x)\bigr).
+    \]
+    Ponadto $\varphi \in C^k(V, \R^m)$, $\varphi(x_0) = y_0$, a jego różniczka w każdym punkcie $x \in V$ wyraża się wzorem:
+    \[
+        D\varphi(x) = -\bigl(D_y F(x, \varphi(x))\bigr)^{-1} \circ D_x F(x, \varphi(x)).
+    \]
+\end{tw}
+
+\begin{wn}[Przypadek skalarny $n = m = 1$]
+    Jeśli $F \in C^k(U, \R)$ ($U \subs \R^2$ otwarty), $F(x_0, y_0) = 0$ oraz $\frac{\partial F}{\partial y}(x_0, y_0) \neq 0$, to w pewnym prostokącie $V \times W \ni (x_0, y_0)$ równanie $F(x,y) = 0$ wyznacza jednoznacznie funkcję $y = \varphi(x)$ klasy $C^k(V)$ z $\varphi(x_0) = y_0$ oraz
+    \[
+        \varphi'(x) = -\frac{\frac{\partial F}{\partial x}(x, \varphi(x))}{\frac{\partial F}{\partial y}(x, \varphi(x))} \qquad (x \in V).
+    \]
+\end{wn}
+
+\begin{uwaga}[Związek z regułą łańcucha i dyfeomorfizmem lokalnym]
+    Wzór na $D\varphi(x)$ wynika z różniczkowania tożsamości $F(x, \varphi(x)) = 0$: z reguły łańcucha $D_x F(x,\varphi(x)) + D_y F(x,\varphi(x)) \circ D\varphi(x) = 0$. Samo twierdzenie dowodzi się, stosując twierdzenie o dyfeomorfizmie lokalnym do odwzorowania pomocniczego $\Phi(x,y) \coloneqq (x, F(x,y))$, którego jakobian wynosi $\det D\Phi(x_0, y_0) = \det D_y F(x_0, y_0) \neq 0$.
+\end{uwaga}
+
+\noindent\begin{minipage}[t]{0.56\textwidth}
+    \vspace{0pt}
+    \begin{przyklad}[Okrąg $x^2 + y^2 - 1 = 0$]
+        Niech $F(x,y) = x^2 + y^2 - 1 \in C^\infty(\R^2)$. Mamy $F_x(x,y) = 2x$ oraz $F_y(x,y) = 2y$.
+        \begin{itemize}
+            \item W każdym punkcie $(x_0, y_0)$ okręgu z $y_0 \neq 0$ jest $F_y(x_0,y_0) = 2y_0 \neq 0$, więc lokalnie istnieje dokładnie jedno rozwikłanie $y = \varphi(x)$ (dla $y_0 > 0$: $\varphi(x) = \sqrt{1-x^2}$), przy czym $\varphi'(x) = -\frac{2x}{2y} = -\frac{x}{\sqrt{1-x^2}}$.
+            \item W punktach osobliwych $(\pm 1, 0)$ mamy $F_y = 0$ (styczna pionowa) --- w żadnym otoczeniu nie istnieje funkcja $y = \varphi(x)$ opisująca cały fragment okręgu (ale $F_x(\pm 1,0) = \pm 2 \neq 0$, więc można rozwikłać $x = \psi(y)$).
+        \end{itemize}
+    \end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}
+    \vspace{2pt}
+    \centering
+    \begin{tikzpicture}[scale=0.86, transform shape]
+        % Osie
+        \draw[->, >=Stealth] (-2.05,0) -- (2.15,0) node[right] {\scriptsize $x$};
+        \draw[->, >=Stealth] (0,-1.75) -- (0,1.95) node[above] {\scriptsize $y$};
+        % Prostokąt V x W wokół (x0, y0)
+        \fill[blue!10, opacity=0.75] (0.25,0.40) rectangle (1.25,1.50);
+        \draw[blue!60!black, dashed] (0.25,0.40) rectangle (1.25,1.50);
+        \node[blue!60!black, font=\tiny] at (0.80,1.67) {$V \times W$};
+        % Okrąg r = 1.35
+        \draw[gray!75!black, thick] (0,0) circle (1.35);
+        % Pogrubiony lokalny wykres y = \varphi(x) wewnątrz V x W
+        \draw[blue!75!black, line width=1.6pt] (0.25,{sqrt(1.35*1.35-0.25*0.25)}) arc[start angle=79.3, end angle=22.2, radius=1.35];
+        % Punkt (x0,y0) = (1.35*cos 50, 1.35*sin 50) ~ (0.868, 1.034)
+        \coordinate (P0) at (0.868,1.034);
+        \fill[blue!75!black] (P0) circle (1.8pt);
+        \node[blue!75!black, font=\tiny, right=1pt] at (1.15,1.25) {$y\!=\!\varphi(x)$};
+        \node[black, font=\tiny, below left=-1pt] at (P0) {$(x_0,y_0)$};
+        % Punkty osobliwe (+-1, 0) z pionowymi stycznymi
+        \draw[red!75!black, dashed] (1.35,-0.75) -- (1.35,0.75);
+        \draw[red!75!black, dashed] (-1.35,-0.75) -- (-1.35,0.75);
+        \fill[red!75!black] (1.35,0) circle (2pt) node[below right=-2pt, font=\tiny] {$(1,0)$};
+        \fill[red!75!black] (-1.35,0) circle (2pt) node[below left=-2pt, font=\tiny] {$(-1,0)$};
+        \node[red!75!black, font=\tiny] at (1.55,-0.92) {$F_y\!=\!0$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Równanie uwikłane bez jawnego rozwiązania]
+    Rozważmy równanie $F(x,y) = y^3 + y + x e^y - 2 = 0$ w otoczeniu punktu $(0,1)$. Ponieważ $F \in C^\infty(\R^2)$, $F(0,1) = 1 + 1 + 0 - 2 = 0$ oraz $F_y(0,1) = \left.(3y^2 + 1 + xe^y)\right|_{(0,1)} = 4 \neq 0$, na mocy twierdzenia o funkcji uwikłanej w pewnym otoczeniu $x_0 = 0$ istnieje dokładnie jedna funkcja $y = \varphi(x)$ klasy $C^\infty$ spełniająca $F(x,\varphi(x)) = 0$ i $\varphi(0) = 1$. Jej pochodna w zerze wynosi:
+    \[
+        \varphi'(0) = -\frac{F_x(0,1)}{F_y(0,1)} = -\frac{e^1}{4} = -\frac{e}{4}.
+    \]
+\end{przyklad}

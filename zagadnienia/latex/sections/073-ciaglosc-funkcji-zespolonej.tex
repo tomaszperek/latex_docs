@@ -1,0 +1,68 @@
+\zagadnienie{73}{Ciągłość funkcji zespolonej}{Definicja ciągłości w punkcie i ciągłości funkcji zespolonej. Ciągłość działań arytmetycznych. Przykłady.}
+
+\begin{defi}[Ciągłość funkcji zespolonej w punkcie i na zbiorze]
+    Niech $\fun{f}{D}{\C}$, gdzie $D \subs \C$, oraz $z_0 \in D$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item Funkcję $f$ nazywamy \textbf{ciągłą w punkcie $z_0$}, jeśli spełniony jest jeden z dwóch równoważnych warunków:
+        \begin{itemize}
+            \item \textbf{(Cauchy'ego)} $\forall\,\eps > 0\;\exists\,\delta > 0\;\forall\, z \in D:\quad \big(\abs{z - z_0} < \delta \implies \abs{f(z) - f(z_0)} < \eps\big)$;
+            \item \textbf{(Heinego)} dla każdego ciągu $(z_n)_{n=1}^\infty \subs D$ zbieżnego do $z_0$ zachodzi $\lim_{n\to\infty} f(z_n) = f(z_0)$.
+        \end{itemize}
+        Jeśli $z_0$ jest punktem skupienia $D$, to ciągłość w $z_0$ jest równoważna warunkowi $\lim_{z\to z_0} f(z) = f(z_0)$. W każdym punkcie izolowanym zbioru $D$ dowolna funkcja jest ciągła.
+        \item Funkcję $f$ nazywamy \textbf{ciągłą na zbiorze $D$} (krótko: \textbf{ciągłą}), jeśli jest ciągła w każdym punkcie $z_0 \in D$.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Ciągłość a części rzeczywista i urojona]
+    Niech $f(z) = u(z) + i v(z)$, gdzie $\fun{u, v}{D}{\R}$ ($u = \re f$, $v = \im f$). Funkcja $f$ jest ciągła w punkcie $z_0 \in D$ (odpowiednio: na $D$) wtedy i tylko wtedy, gdy obie funkcje rzeczywiste $u$ i $v$ są ciągłe w $z_0$ (odpowiednio: na $D$).
+\end{tw}
+\begin{zarys}
+    Teza wynika bezpośrednio z definicji Heinego oraz charakteryzacji zbieżności ciągu zespolonego przez jego części rzeczywistą i urojoną (równoważnie: z oszacowań $\abs{u(z)-u(z_0)}, \abs{v(z)-v(z_0)} \mlr \abs{f(z)-f(z_0)} \mlr \abs{u(z)-u(z_0)} + \abs{v(z)-v(z_0)}$).
+\end{zarys}
+
+\begin{tw}[Ciągłość działań arytmetycznych i złożenia]
+    Niech $\fun{f, g}{D}{\C}$ będą ciągłe w punkcie $z_0 \in D$ oraz $c \in \C$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item funkcje $f + g$, $f - g$, $f \cdot g$ oraz $c f$ są ciągłe w $z_0$;
+        \item jeśli $g(z_0) \neq 0$, to funkcja $f/g$ (określona na $D_0 = \setof{z \in D}{g(z) \neq 0}$) jest ciągła w $z_0$;
+        \item jeśli ponadto $f(D) \subs E \subs \C$ oraz funkcja $\fun{h}{E}{\C}$ jest ciągła w punkcie $w_0 = f(z_0)$, to złożenie $\fun{h \circ f}{D}{\C}$ jest ciągłe w punkcie $z_0$.
+    \end{enumerate}
+    W konsekwencji, jeśli $f, g$ są ciągłe na $D$ (a $h$ na $E$), to $f \pm g$, $fg$, $f/g$ (na $D_0$) oraz $h \circ f$ są ciągłe na swoich dziedzinach.
+\end{tw}
+\begin{dow}
+    Punkty (1) i (2) wynikają natychmiast z definicji Heinego oraz arytmetyki granic ciągów zespolonych: dla dowolnego ciągu $(z_n) \subs D$ z $z_n \to z_0$ mamy $f(z_n) \to f(z_0)$ i $g(z_n) \to g(z_0)$, skąd $f(z_n)\pm g(z_n) \to f(z_0)\pm g(z_0)$, $f(z_n)g(z_n) \to f(z_0)g(z_0)$, a gdy $g(z_0) \neq 0$ (i $z_n \in D_0$), także $\frac{f(z_n)}{g(z_n)} \to \frac{f(z_0)}{g(z_0)}$. Dla złożenia (3): jeśli $(z_n) \subs D$ i $z_n \to z_0$, to z ciągłości $f$ mamy $f(z_n) \to f(z_0) = w_0$, a następnie z ciągłości $h$ w $w_0$ otrzymujemy $h(f(z_n)) \to h(f(z_0))$.
+\end{dow}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.59\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Wielomiany i funkcje wymierne:} Funkcje stałe oraz identyczność $z \mapsto z$ są ciągłe na $\C$. Z ciągłości sumy i iloczynu każdy wielomian $P(z) = \sum_{k=0}^n a_k z^k$ jest ciągły na $\C$, a każda funkcja wymierna $P(z)/Q(z)$ jest ciągła w zbiorze $\setof{z \in \C}{Q(z) \neq 0}$.
+            \item \textbf{Sprzężenie, moduł i eksponens:} Funkcje $z \mapsto \bar{z}$ oraz $z \mapsto \abs{z}$ są ciągłe na $\C$ (wręcz $1$-lipschitzowskie: $\abs{\bar{z}-\bar{w}} = \abs{z-w}$ oraz $\abs{\abs{z}-\abs{w}} \mlr \abs{z-w}$). Funkcja $e^z = e^x\cos y + i e^x\sin y$ jest ciągła na $\C$, gdyż jej części rzeczywista i urojona są ciągłe na $\R^2$.
+            \item \textbf{Nieciągłość argumentu głównego:} Funkcja $\fun{\Arg}{\C \setminus \{0\}}{(-\pi, \pi]}$ jest ciągła na $\C \setminus (-\infty, 0]$, lecz \textbf{nieciągła w każdym punkcie ujemnej półosi rzeczywistej} $x_0 < 0$: dla $z_n^+ = x_0 + \frac{i}{n} \to x_0$ zachodzi $\Arg(z_n^+) \to \pi = \Arg(x_0)$, natomiast dla $z_n^- = x_0 - \frac{i}{n} \to x_0$ mamy $\Arg(z_n^-) \to -\pi \neq \Arg(x_0)$ (skok o $2\pi$).
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.38\textwidth}
+        \vspace{4pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape]
+            \draw[->, >=Stealth, thick] (-2.5, 0) -- (2.1, 0) node[right] {\scriptsize $\re z$};
+            \draw[->, >=Stealth, thick] (0, -1.9) -- (0, 2.0) node[above] {\scriptsize $\im z$};
+            % Półoś nieciągłości
+            \draw[red!75!black, line width=2pt] (-2.4, 0) -- (0, 0);
+            \draw[black, thick, fill=white] (0,0) circle (2.3pt);
+            \node[below right, font=\scriptsize] at (0.04, -0.04) {$0$};
+            % Punkt x_0 < 0
+            \fill[red!75!black] (-1.35, 0) circle (2.2pt);
+            \node[below right, font=\scriptsize, red!75!black] at (-1.32, -0.05) {$x_0$};
+            % Zbliżanie z góry i z dołu
+            \draw[blue!70!black, very thick, ->, >=Stealth] (-1.35, 1.35) -- (-1.35, 0.16);
+            \node[above, font=\scriptsize, blue!70!black] at (-1.35, 1.38) {$z_n^+ \to x_0$};
+            \node[right, font=\scriptsize, blue!70!black] at (-1.28, 0.78) {$\Arg \to +\pi$};
+            \draw[green!50!black, very thick, ->, >=Stealth] (-1.35, -1.35) -- (-1.35, -0.16);
+            \node[below, font=\scriptsize, green!50!black] at (-1.35, -1.38) {$z_n^- \to x_0$};
+            \node[right, font=\scriptsize, green!50!black] at (-1.28, -0.82) {$\Arg \to -\pi$};
+            % Podpis
+            \node[font=\scriptsize, red!75!black, align=center] at (-0.15, -2.25) {Zbiór nieciągłości $\Arg z$: $(-\infty, 0)$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

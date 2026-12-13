@@ -1,0 +1,66 @@
+\zagadnienie{88}{Powłoka liniowa i baza przestrzeni liniowej}{Definicja generowania oraz powłoki liniowej zbioru. Udowodnić, że powłoka liniowa zbioru jest podprzestrzenią liniową. Definicja bazy przestrzeni liniowej. Przykłady. Bazy standardowe podstawowych przestrzeni liniowych.}
+
+\begin{defi}[Powłoka liniowa i generowanie]
+    Niech $V$ będzie przestrzenią liniową nad ciałem $\mathbb{K}$ oraz $S \subs V$. \textbf{Powłoką liniową} zbioru $S$ nazywamy zbiór wszystkich skończonych kombinacji liniowych elementów z $S$:
+    \[
+        \lin(S) := \setof{\sum_{i=1}^{k} \alpha_i v_i}{k \in \N,\; \alpha_1, \dots, \alpha_k \in \mathbb{K},\; v_1, \dots, v_k \in S},
+    \]
+    przy czym przyjmujemy konwencję $\lin(\emptyset) := \{0_V\}$. Mówimy, że zbiór $S$ \textbf{generuje} (rozpina) podprzestrzeń $W \subs V$, jeśli $\lin(S) = W$; w szczególności $S$ jest zbiorem generatorów przestrzeni $V$, gdy $\lin(S) = V$.
+\end{defi}
+
+\begin{tw}[Powłoka liniowa jako najmniejsza podprzestrzeń]
+    Dla dowolnego podzbioru $S \subs V$ powłoka liniowa $\lin(S)$ jest podprzestrzenią liniową przestrzeni $V$. Ponadto jest ona najmniejszą (w sensie inkluzji) podprzestrzenią zawierającą $S$:
+    \[
+        \lin(S) = \bigcap \setof{W \subs V}{W \text{ jest podprzestrzenią liniową } V \text{ oraz } S \subs W}.
+    \]
+\end{tw}
+
+\begin{dow}
+    Jeśli $S = \emptyset$, to $\lin(\emptyset) = \{0_V\}$ jest podprzestrzenią zerową (najmniejszą podprzestrzenią $V$). Niech teraz $S \neq \emptyset$. Sprawdzamy kryterium podprzestrzeni dla $\lin(S)$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \emph{Niepustość:} ustalając dowolny $v \in S$, mamy $0_V = 0_{\mathbb{K}} \cdot v \in \lin(S)$, więc $\lin(S) \neq \emptyset$.
+        \item \emph{Zamkniętość na kombinacje liniowe:} niech $x = \sum_{i=1}^{k} \alpha_i u_i$ oraz $y = \sum_{j=1}^{m} \beta_j w_j$ należą do $\lin(S)$ ($u_i, w_j \in S$, $\alpha_i, \beta_j \in \mathbb{K}$) i niech $\lambda, \mu \in \mathbb{K}$. Na mocy aksjomatów (L5) i (L7) mamy $\lambda x + \mu y = \sum_{i=1}^{k} (\lambda \alpha_i) u_i + \sum_{j=1}^{m} (\mu \beta_j) w_j \in \lin(S)$, co kończy dowód.
+    \end{enumerate}
+    Ponadto dla każdego $v \in S$ mamy $v = 1_{\mathbb{K}} \cdot v \in \lin(S)$, więc $S \subs \lin(S)$. Z kolei jeśli $W$ jest dowolną podprzestrzenią $V$ zawierającą $S$, to (przez indukcję z zamkniętości $W$ na dodawanie i mnożenie przez skalar) każda skończona kombinacja liniowa elementów z $S$ należy do $W$, czyli $\lin(S) \subs W$. Stąd $\lin(S)$ równa się przekrojowi wszystkich podprzestrzeni zawierających $S$.
+\end{dow}
+
+\noindent\begin{minipage}[t]{0.60\textwidth}
+    \vspace{0pt}
+    \begin{defi}[Baza przestrzeni liniowej]
+        Podzbiór $\B \subs V$ (lub układ wektorów) nazywamy \textbf{bazą} (bazą Hamela) przestrzeni liniowej $V$ nad $\mathbb{K}$, jeśli:
+        \begin{enumerate}[label=(\arabic*)]
+            \item $\B$ jest liniowo niezależny,
+            \item $\B$ generuje przestrzeń $V$, tj. $\lin(\B) = V$.
+        \end{enumerate}
+        Równoważnie: każdy wektor $v \in V$ zapisuje się \textbf{jednoznacznie} (z dokładnością do kolejności składników; dla $v=0_V$ suma pusta $k=0$) jako skończona kombinacja $v = \sum_{i=1}^k \alpha_i b_i$ parami różnych $b_i \in \B$ ze współczynnikami $\alpha_i \in \mathbb{K} \setminus \{0\}$. Współczynniki te nazywamy \textbf{współrzędnymi} wektora $v$ w bazie $\B$. (Bazą $\{0_V\}$ jest $\emptyset$).
+    \end{defi}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.72, transform shape]
+        % Płaszczyzna lin(v1, v2) w R^3 z siatką współrzędnych
+        \fill[blue!8] (-1.6,-0.75) -- (2.1,-0.25) -- (2.9,1.25) -- (-0.8,0.75) -- cycle;
+        \draw[blue!35, thin] (-1.6,-0.75) -- (2.1,-0.25) -- (2.9,1.25) -- (-0.8,0.75) -- cycle;
+        % Siatka bazowa równoległa do b_2 = (0.45, 0.85)
+        \foreach \t in {-0.5, 0.5, 1.0} {
+            \draw[blue!22, very thin] ({1.3*\t - 0.55*0.45}, {0.18*\t - 0.55*0.85}) -- ({1.3*\t + 0.95*0.45}, {0.18*\t + 0.95*0.85});
+        }
+        \draw[->, >=Stealth, gray!65] (0,-0.65) -- (0,1.9) node[above] {\scriptsize $z$};
+        \draw[->, >=Stealth, very thick, blue!70!black] (0,0) -- (1.3,0.18) node[below] {\scriptsize $b_1$};
+        \draw[->, >=Stealth, very thick, green!50!black] (0,0) -- (0.45,0.85) node[left] {\scriptsize $b_2$};
+        \draw[dashed, gray!70] (1.3,0.18) -- (1.75,1.03) -- (0.45,0.85);
+        \draw[->, >=Stealth, very thick, red!75!black] (0,0) -- (1.75,1.03) node[right=-1pt] {\scriptsize $b_1{+}b_2$};
+        \fill[black] (0,0) circle (1.5pt) node[below left=-2pt] {\scriptsize $0$};
+        \node[blue!70!black, font=\scriptsize] at (0.65,-0.98) {$W = \lin(b_1,b_2)$, baza $(b_1,b_2)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Bazy standardowe (kanoniczne) i niestandardowe]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{$\mathbb{K}^n$:} baza standardowa $\B_{\text{st}} = (e_1, \dots, e_n)$, gdzie $e_i = (0,\dots,0,\underbrace{1}_{i},0,\dots,0)$. Przykładem bazy niestandardowej w $\R^2$ jest $((1,1), (1,-1))$, bo $\det\begin{bmatrix}1&1\\1&-1\end{bmatrix} = -2 \neq 0$.
+        \item \textbf{$M_{m\times n}(\mathbb{K})$:} baza standardowa $\setof{E_{ij}}{1 \mlr i \mlr m,\; 1 \mlr j \mlr n}$, gdzie $E_{ij}$ ma $1$ w pozycji $(i,j)$ oraz $0$ w pozostałych.
+        \item \textbf{$\mathbb{K}_n[x]$ i $\mathbb{K}[x]$:} baza standardowa w $\mathbb{K}_n[x]$ to $(1, x, x^2, \dots, x^n)$, zaś w $\mathbb{K}[x]$ --- przeliczalna baza $\{1, x, x^2, \dots\}$. Przykładem innej bazy $\R_2[x]$ jest $(1,\; x-1,\; (x-1)^2)$ (rozwinięcie Taylora).
+        \item \textbf{$\C$ nad różnymi ciałami:} baza standardowa $\C$ nad $\C$ to $(1)$, natomiast baza standardowa $\C$ nad $\R$ to $(1, i)$.
+    \end{enumerate}
+\end{przyklad}

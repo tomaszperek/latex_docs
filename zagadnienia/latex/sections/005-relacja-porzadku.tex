@@ -1,0 +1,63 @@
+\zagadnienie{5}{Relacja porządku i elementy wyróżnione w zbiorze częściowo uporządkowanym}{Definicja relacji porządku. Definicje elementu maksymalnego, minimalnego, największego i najmniejszego w zbiorze częściowo uporządkowanym. Przykłady.}
+
+\begin{defi}[Relacja porządku częściowego, liniowego i ostrego]
+    Relację dwuargumentową $\mlr \, \subs X \times X$ nazywamy \textbf{relacją porządku częściowego} (krótko: \textbf{porządkiem}) w zbiorze $X$, jeśli dla dowolnych $x, y, z \in X$ jest:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{zwrotna:} $x \mlr x$,
+        \item \textbf{słabo antysymetryczna:} $(x \mlr y \;\wedge\; y \mlr x) \implies x = y$,
+        \item \textbf{przechodnia:} $(x \mlr y \;\wedge\; y \mlr z) \implies x \mlr z$.
+    \end{enumerate}
+    Parę $(X, \mlr)$ nazywamy \textbf{zbiorem częściowo uporządkowanym}. Jeśli dodatkowo spełniony jest warunek \textbf{spójności (liniowości)}: $\forall\, x, y \in X\;(x \mlr y \vee y \mlr x)$, to $\mlr$ nazywamy \textbf{porządkiem liniowym}, a $(X, \mlr)$ \textbf{łańcuchem}. Odpowiadający \emph{porządek ostry} (silny) $x < y :\iff (x \mlr y \wedge x \neq y)$ jest relacją przeciwzwrotną i przechodnią.
+\end{defi}
+
+\begin{defi}[Elementy wyróżnione w zbiorze częściowo uporządkowanym]
+    Niech $(X, \mlr)$ będzie zbiorem częściowo uporządkowanym, a $A \subs X$ jego podzbiorem (w szczególności $A = X$). Element $a \in A$ nazywamy:
+    \begin{itemize}
+        \item \textbf{największym} w $A$, jeśli $\forall\, x \in A:\; x \mlr a$ \quad (każdy element $A$ jest od $a$ nie większy),
+        \item \textbf{najmniejszym} w $A$, jeśli $\forall\, x \in A:\; a \mlr x$ \quad (każdy element $A$ jest od $a$ nie mniejszy),
+        \item \textbf{maksymalnym} w $A$, jeśli $\forall\, x \in A:\; (a \mlr x \implies x = a)$ \quad (nie istnieje w $A$ element ostro większy od $a$),
+        \item \textbf{minimalnym} w $A$, jeśli $\forall\, x \in A:\; (x \mlr a \implies x = a)$ \quad (nie istnieje w $A$ element ostro mniejszy od $a$).
+    \end{itemize}
+\end{defi}
+
+\begin{fakt}[Związki między elementami wyróżnionymi]
+    Niech $(X, \mlr)$ będzie zbiorem częściowo uporządkowanym.
+    \begin{enumerate}[label=(\arabic*)]
+        \item Jeśli istnieje element największy (najmniejszy), to jest on \textbf{jedyny} (ze słabej antysymetrii).
+        \item Element największy jest jedynym elementem maksymalnym; element najmniejszy jest jedynym elementem minimalnym. Implikacje odwrotne w ogólności \textbf{nie zachodzą} (nawet gdy element maksymalny jest jedyny w zbiorze nieskończonym!).
+        \item W porządku \textbf{liniowym} pojęcia elementu maksymalnego i największego (oraz minimalnego i najmniejszego) pokrywają się.
+        \item W każdym niepustym \textbf{skończonym} zbiorze częściowo uporządkowanym istnieje przynajmniej jeden element maksymalny i jeden minimalny.
+    \end{enumerate}
+\end{fakt}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.66\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Podzielność na $A = \{2, 3, 4, 6, 12\}$:} para $(A, \mid)$ jest porządkiem częściowym (diagram Hassego po prawej). Elementem \textbf{największym} (i jedynym maksymalnym) jest $12$. Elementu \textbf{najmniejszego brak} (bo $2 \nmid 3$ i $3 \nmid 2$), natomiast istnieją dwa elementy \textbf{minimalne}: $2$ oraz $3$.
+        \item \textbf{Usunięcie $12$:} w $B = \{2, 3, 4, 6\}$ z relacją $\mid$ brak zarówno elementu najmniejszego, jak i największego; elementy minimalne to $2, 3$, a maksymalne to $4, 6$.
+        \item \textbf{Inkluzja na zbiorze potęgowym:} w $(\Pow(X), \subs)$ najmniejszym elementem jest $\emptyset$, a największym $X$. W rodzinie $\Pow(X) \setminus \{\emptyset, X\}$ (dla $|X| \wlr 2$) brak elementu największego i najmniejszego; minimalne są singletony $\{x\}$, a maksymalne zbiory $X \setminus \{x\}$.
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.82, transform shape,
+            v/.style={circle, draw=blue!70!black, fill=blue!8, thick, inner sep=2pt, font=\scriptsize\bfseries},
+            vm/.style={circle, draw=red!75!black, fill=red!10, thick, inner sep=2pt, font=\scriptsize\bfseries},
+            vg/.style={circle, draw=green!50!black, fill=green!12, thick, inner sep=2pt, font=\scriptsize\bfseries}]
+            \node[vg, label=right:{\tiny najw. i maks.}] (n12) at (0, 2.2) {$12$};
+            \node[v] (n4) at (-0.9, 1.1) {$4$};
+            \node[v] (n6) at (0.9, 1.1) {$6$};
+            \node[vm, label=below:{\tiny min.}] (n2) at (-0.9, 0) {$2$};
+            \node[vm, label=below:{\tiny min.}] (n3) at (0.9, 0) {$3$};
+            \draw[thick] (n2) -- (n4) -- (n12);
+            \draw[thick] (n2) -- (n6) -- (n12);
+            \draw[thick] (n3) -- (n6);
+            \node[font=\scriptsize] at (0, -0.78) {Diagram Hassego $(A, \mid)$};
+        \end{tikzpicture}
+    \end{minipage}
+    \begin{enumerate}[label=(\arabic*),start=4]
+        \item \textbf{Jedyny element maksymalny niebędący największym:} w zbiorze $Y = \Z \cup \{*\}$ (gdzie $* \notin \Z$) z naturalnym porządkiem na $\Z$ i elementem $*$ nieporównywalnym z żadną liczbą całkowitą jedynym elementem maksymalnym (i zarazem minimalnym) jest $*$, ale nie jest on największy ani najmniejszy.
+        \item \textbf{Porządki liniowe bez elementów skrajnych:} w $(\R, \mlr)$ i $((0, 1), \mlr)$ nie istnieje żaden element maksymalny ani minimalny; w $(\N, \mlr)$ elementem najmniejszym jest $0$, a największego brak.
+    \end{enumerate}
+\end{przyklad}

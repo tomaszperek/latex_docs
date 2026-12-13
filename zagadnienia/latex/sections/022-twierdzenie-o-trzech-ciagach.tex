@@ -1,0 +1,85 @@
+\zagadnienie{22}{Twierdzenie o trzech ciągach}{Twierdzenie o trzech ciągach i jego dowód.}
+
+\begin{tw}[O trzech ciągach]
+    Niech $(a_n)$, $(b_n)$ i $(c_n)$ będą ciągami liczb rzeczywistych takimi, że:
+    \begin{enumerate}[label=(\arabic*)]
+        \item istnieje indeks $n_0 \in \N_+$, dla którego $\forall\, n \wlr n_0:\; a_n \mlr b_n \mlr c_n$,
+        \item ciągi $(a_n)$ oraz $(c_n)$ są zbieżne do tej samej granicy właściwej: $\lim_{n\to\infty} a_n = \lim_{n\to\infty} c_n = g \in \R$.
+    \end{enumerate}
+    Wówczas ciąg $(b_n)$ jest zbieżny i spełnia $\lim_{n\to\infty} b_n = g$.
+\end{tw}
+
+\begin{dow}
+    Ustalmy dowolne $\eps > 0$. Ponieważ $\lim_{n\to\infty} a_n = g$ oraz $\lim_{n\to\infty} c_n = g$, z definicji granicy istnieją indeksy $N_1, N_2 \in \N_+$ takie, że:
+    \begin{align*}
+        \forall\, n \wlr N_1:&\quad \abs{a_n - g} < \eps \iff g - \eps < a_n < g + \eps, \\
+        \forall\, n \wlr N_2:&\quad \abs{c_n - g} < \eps \iff g - \eps < c_n < g + \eps.
+    \end{align*}
+    Połóżmy $N = \max\{n_0, N_1, N_2\}$. Wówczas dla każdego $n \wlr N$ zachodzą jednocześnie nierówności $g - \eps < a_n$, $a_n \mlr b_n \mlr c_n$ oraz $c_n < g + \eps$, skąd otrzymujemy łańcuch:
+    \[
+        g - \eps < a_n \mlr b_n \mlr c_n < g + \eps.
+    \]
+    Zatem $\abs{b_n - g} < \eps$ dla każdego $n \wlr N$. Wobec dowolności $\eps > 0$ dowodzi to, że $\lim_{n\to\infty} b_n = g$.
+\end{dow}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.88, transform shape]
+        % Pas (g-eps, g+eps)
+        \fill[blue!9] (0, 1.45) rectangle (9.8, 2.35);
+        \draw[blue!60!black, dashed] (0, 1.45) -- (9.8, 1.45);
+        \draw[blue!60!black, dashed] (0, 2.35) -- (9.8, 2.35);
+        \draw[blue!75!black, thick] (0, 1.9) -- (9.8, 1.9);
+        % Osie
+        \draw[->, >=Stealth, thick] (-0.15, 0) -- (10.0, 0) node[right] {\scriptsize $n$};
+        \draw[->, >=Stealth, thick] (0, -0.15) -- (0, 3.45) node[above] {\scriptsize wartości};
+        \node[left, font=\scriptsize\bfseries, blue!75!black] at (0, 1.9) {$g$};
+        \node[left, font=\scriptsize, blue!60!black] at (0, 2.35) {$g+\eps$};
+        \node[left, font=\scriptsize, blue!60!black] at (0, 1.45) {$g-\eps$};
+        % Pionowe linie n_0 oraz N
+        \draw[gray!75, dashed] (1.7, 0) -- (1.7, 3.2);
+        \node[below, font=\scriptsize, gray!70!black] at (1.7, 0) {$n_0$};
+        \draw[orange!80!black, dotted, thick] (4.3, 0) -- (4.3, 3.2);
+        \node[below, font=\scriptsize, orange!80!black] at (4.3, 0) {$N$};
+        % Punkty trzech ciągów
+        \foreach \k in {1,...,15} {
+            \pgfmathsetmacro{\x}{0.6*\k}
+            % c_n (górny, zielony)
+            \pgfmathsetmacro{\yc}{1.9 + 2.2/(\k + 0.5)}
+            % a_n (dolny, czerwony)
+            \pgfmathsetmacro{\ya}{1.9 - 2.0/(\k + 0.5)}
+            % b_n (środkowy, niebieski; dla k < 3 może wyskoczyć poza przedział!)
+            \pgfmathsetmacro{\yb}{\k<3 ? 3.15 - 0.5*\k : 1.9 + 1.4*sin(110*\k)/(\k + 0.8)}
+            \fill[green!50!black] (\x, \yc) circle (1.7pt);
+            \fill[red!75!black] (\x, \ya) circle (1.7pt);
+            \fill[blue!70!black] (\x, \yb) circle (2.0pt);
+        }
+        % Etykiety ciągów
+        \node[font=\scriptsize\bfseries, green!50!black] at (2.8, 3.05) {$c_n \to g$};
+        \node[font=\scriptsize\bfseries, red!75!black] at (2.8, 0.78) {$a_n \to g$};
+        \node[font=\scriptsize\bfseries, blue!70!black] at (7.6, 2.65) {$a_n \mlr b_n \mlr c_n \implies b_n \to g$};
+    \end{tikzpicture}
+\end{center}
+
+\begin{uwaga}[Twierdzenie o dwóch ciągach i ważne wnioski]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Granice niewłaściwe (twierdzenie o dwóch ciągach):} Jeśli $a_n \mlr b_n$ dla $n \wlr n_0$ oraz $\lim_{n\to\infty} a_n = +\infty$, to $\lim_{n\to\infty} b_n = +\infty$. Analogicznie, jeśli $\lim_{n\to\infty} b_n = -\infty$, to $\lim_{n\to\infty} a_n = -\infty$.
+        \item \textbf{Ciąg zbieżny do zera razy ograniczony:} Jeśli $a_n \to 0$, a $(b_n)$ jest ograniczony ($\abs{b_n} \mlr M$), to $-M\abs{a_n} \mlr a_n b_n \mlr M\abs{a_n}$, skąd na mocy twierdzenia o trzech ciągach $\lim_{n\to\infty} (a_n b_n) = 0$.
+        \item Nierówności w założeniu (1) wystarczy sprawdzać od pewnego $n_0$ i nie muszą być ostre; nawet gdy $a_n < b_n < c_n$, granica może być wspólna (przy przejściu do granicy nierówność ostra słabnie do nieostrej).
+    \end{enumerate}
+\end{uwaga}
+
+\begin{przyklad}
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\displaystyle\lim_{n\to\infty} \sqrt[n]{2^n + 3^n} = 3$. Dla każdego $n \in \N_+$ mamy oszacowanie:
+        \[
+            3 = \sqrt[n]{3^n} \mlr \sqrt[n]{2^n + 3^n} \mlr \sqrt[n]{3^n + 3^n} = 3\sqrt[n]{2}.
+        \]
+        Ponieważ $\lim_{n\to\infty} 3 = 3$ oraz $\lim_{n\to\infty} 3\sqrt[n]{2} = 3 \cdot 1 = 3$, z twierdzenia o trzech ciągach szukana granica wynosi $3$.
+        \item $\displaystyle\lim_{n\to\infty} \frac{\sin(n^2)}{n} = 0$, ponieważ dla każdego $n \in \N_+$ zachodzi $-\frac{1}{n} \mlr \frac{\sin(n^2)}{n} \mlr \frac{1}{n}$, a oba skrajne ciągi dążą do $0$.
+        \item $\displaystyle\lim_{n\to\infty} \sum_{k=1}^n \frac{1}{\sqrt{n^2 + k}} = 1$. Zastępując wszystkie $n$ składników najmniejszym i największym, otrzymujemy:
+        \[
+            \frac{n}{\sqrt{n^2 + n}} = \frac{1}{\sqrt{1 + 1/n}} \mlr \sum_{k=1}^n \frac{1}{\sqrt{n^2 + k}} \mlr \frac{n}{\sqrt{n^2 + 1}} = \frac{1}{\sqrt{1 + 1/n^2}}.
+        \]
+        Oba skrajne ciągi dążą do $1$, zatem suma dąży do $1$.
+    \end{enumerate}
+\end{przyklad}

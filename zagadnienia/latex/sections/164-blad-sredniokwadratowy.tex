@@ -1,0 +1,91 @@
+\zagadnienie{164}{Błąd średniokwadratowy (MSE)}{Błąd średniokwadratowy. Własności i przykłady.}
+
+\begin{defi}[Błąd średniokwadratowy]
+    Niech $\hat{\theta}$ będzie estymatorem parametru skalarnego $g(\theta) \in \R$ (często $g(\theta) = \theta$) w modelu $\{P_\theta\}_{\theta\in\Theta}$, spełniającym $\EE_\theta[\hat{\theta}^2] < \infty$ dla każdego $\theta \in \Theta$. \textbf{Błędem średniokwadratowym} (ang.\ \textit{Mean Squared Error}) estymatora $\hat{\theta}$ nazywamy wielkość:
+    \begin{equation*}
+        \MSE_\theta(\hat{\theta}) := \EE_\theta\bigl[\bigl(\hat{\theta} - g(\theta)\bigr)^2\bigr].
+    \end{equation*}
+\end{defi}
+
+\begin{tw}[Dekompozycja obciążenie--wariancja]
+    Dla każdego estymatora $\hat{\theta}$ z $\EE_\theta[\hat{\theta}^2] < \infty$ zachodzi tożsamość:
+    \begin{equation*}
+        \MSE_\theta(\hat{\theta}) = \Var_\theta(\hat{\theta}) + \bigl(b_\theta(\hat{\theta})\bigr)^2, \qquad \text{gdzie } b_\theta(\hat{\theta}) := \EE_\theta[\hat{\theta}] - g(\theta).
+    \end{equation*}
+\end{tw}
+
+\begin{dow}
+    Dla ustalonego $\theta \in \Theta$ oznaczmy stałe $m := \EE_\theta[\hat{\theta}]$ oraz $b := m - g(\theta) = b_\theta(\hat{\theta})$. Wówczas $\hat{\theta} - g(\theta) = (\hat{\theta} - m) + b$, skąd z liniowości wartości oczekiwanej:
+    \begin{align*}
+        \MSE_\theta(\hat{\theta})
+        &= \EE_\theta\bigl[\bigl((\hat{\theta} - m) + b\bigr)^2\bigr]
+        = \EE_\theta\bigl[(\hat{\theta} - m)^2\bigr] + 2b\,\underbrace{\EE_\theta[\hat{\theta} - m]}_{=\,0} + b^2
+        = \Var_\theta(\hat{\theta}) + \bigl(b_\theta(\hat{\theta})\bigr)^2. \qedhere
+    \end{align*}
+\end{dow}
+
+\begin{fakt}[Własności błędu średniokwadratowego]
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\MSE_\theta(\hat{\theta}) \wlr 0$, przy czym $\MSE_\theta(\hat{\theta}) = 0 \iff \hat{\theta} = g(\theta)$ $P_\theta$-p.n.
+        \item Jeśli $\hat{\theta}$ jest nieobciążony ($b_\theta(\hat{\theta}) = 0$), to $\MSE_\theta(\hat{\theta}) = \Var_\theta(\hat{\theta})$.
+        \item \textbf{Zgodność:} Z nierówności Czebyszewa dla dowolnego $\eps > 0$ mamy $\PP_\theta(|\hat{\theta}_n - g(\theta)| \wlr \eps) \mlr \frac{\MSE_\theta(\hat{\theta}_n)}{\eps^2}$, zatem $\MSE_\theta(\hat{\theta}_n) \to 0$ (zbieżność w $L^2$, równoważna $\Var_\theta(\hat{\theta}_n) \to 0$ i $b_\theta(\hat{\theta}_n) \to 0$) implikuje słabą zgodność $\hat{\theta}_n \xrightarrow{\PP_\theta} g(\theta)$.
+        \item \textbf{Kompromis obciążenie--wariancja (\textit{bias--variance trade-off}):} Estymator obciążony może mieć ściśle mniejszy $\MSE$ niż estymator nieobciążony, jeśli wprowadzenie małego obciążenia silniej zmniejsza wariancję.
+    \end{enumerate}
+\end{fakt}
+
+\begin{przyklad}[Porównanie estymatorów wariancji $c\sum_{i=1}^n (X_i - \bar{X})^2$ w $N(\mu, \sigma^2)$]
+    Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} N(\mu, \sigma^2)$ ($n \wlr 2$, $\sigma > 0$) oraz $W := \sum_{i=1}^n (X_i - \bar{X})^2$. Na mocy tw.\ Fishera $W/\sigma^2 \sim \chi^2(n-1)$, więc $\EE[W] = (n-1)\sigma^2$ oraz $\Var(W) = 2(n-1)\sigma^4$. Dla rodziny estymatorów $\hat{\sigma}_c^2 := cW$ ($c > 0$) mamy $\Var(\hat{\sigma}_c^2) = 2(n-1)c^2\sigma^4$ oraz $b(\hat{\sigma}_c^2) = \bigl((n-1)c - 1\bigr)\sigma^2$, skąd:
+    \begin{equation*}
+        \MSE(\hat{\sigma}_c^2) = \sigma^4\Bigl[2(n-1)c^2 + \bigl((n-1)c - 1\bigr)^2\Bigr] = \sigma^4\Bigl[(n-1)(n+1)c^2 - 2(n-1)c + 1\Bigr].
+    \end{equation*}
+    Jest to funkcja kwadratowa zmiennej $c$ o minimum w $c^* = \frac{2(n-1)}{2(n-1)(n+1)} = \frac{1}{n+1}$ (niezależnym od $\sigma^2$!).
+    \leavevmode\par\vspace{2pt}\noindent
+    \begin{minipage}[c]{0.52\textwidth}
+        Porównanie trzech estymatorów dla każdego $n \wlr 2$:
+        \begin{itemize}
+            \item nieobciążony $S^2$ ($c = \frac{1}{n-1}$): $\MSE = \dfrac{2}{n-1}\sigma^4$;
+            \item ENW $S_n^2$ ($c = \frac{1}{n}$): $\MSE = \dfrac{2n-1}{n^2}\sigma^4$;
+            \item optymalny $\hat{\sigma}_{\mathrm{opt}}^2$ ($c^* = \frac{1}{n+1}$): $\MSE = \dfrac{2}{n+1}\sigma^4$.
+        \end{itemize}
+        Zachodzą ostre nierówności dla wszystkich $n \wlr 2$:
+        \begin{equation*}
+            \MSE(\hat{\sigma}_{\mathrm{opt}}^2) \;<\; \MSE(S_n^2) \;<\; \MSE(S^2),
+        \end{equation*}
+        ponieważ $(2n-1)(n-1) = 2n^2 - 3n + 1 < 2n^2$. Zatem obciążony ENW $S_n^2$ ma ściśle mniejszy $\MSE$ niż nieobciążony $S^2$, a najlepszy w tej klasie dzieli $W$ przez $n+1$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[>=Stealth, xscale=19.5, yscale=3.2]
+            \draw[->, gray!70] (0.04,0) -- (0.315,0) node[right, black, font=\scriptsize] {$c$};
+            \draw[->, gray!70] (0.05,-0.05) -- (0.05,0.88) node[above, black, font=\scriptsize] {$/\sigma^4$};
+            % n = 5: Var = 8c^2, b^2 = (4c-1)^2, MSE = 24c^2 - 8c + 1
+            \draw[green!50!black, thick, dashed, domain=0.055:0.30, samples=70, smooth]
+                plot (\x, {8*\x*\x});
+            \draw[orange!85!black, thick, densely dotted, domain=0.055:0.30, samples=70, smooth]
+                plot (\x, {(4*\x - 1)*(4*\x - 1)});
+            \draw[blue!75!black, very thick, domain=0.055:0.30, samples=70, smooth]
+                plot (\x, {24*\x*\x - 8*\x + 1});
+            % Trzy punkty: c*=1/6=0.1667 (1/3), 1/5=0.2 (0.36), 1/4=0.25 (0.5)
+            \foreach \xc/\yc/\col in {0.1667/0.3333/red!75!black, 0.20/0.36/blue!75!black, 0.25/0.50/black}{
+                \draw[dotted, \col] (\xc,0) -- (\xc,\yc);
+            }
+            % Kropki prawdziwe w nieprzeskalowanych wspolrzednych
+            \fill[red!75!black] (0.1667,0.3333) node[circle, fill=red!75!black, inner sep=1.4pt] {};
+            \fill[blue!75!black] (0.20,0.36) node[circle, fill=blue!75!black, inner sep=1.3pt] {};
+            \fill[black] (0.25,0.50) node[circle, fill=black, inner sep=1.3pt] {};
+            % Podpisy osi x
+            \node[below, red!75!black, font=\tiny] at (0.160,-0.01) {$\frac{1}{n+1}$};
+            \node[below, blue!75!black, font=\tiny] at (0.202,-0.01) {$\frac{1}{n}$};
+            \node[below, black, font=\tiny] at (0.252,-0.01) {$\frac{1}{n-1}$};
+            % Legenda krzywych
+            \node[blue!75!black, font=\scriptsize] at (0.115, 0.72) {$\MSE$};
+            \node[green!45!black, font=\scriptsize] at (0.295, 0.50) {$\Var$};
+            \node[orange!80!black, font=\scriptsize] at (0.085, 0.34) {$b^2$};
+            \node[gray!60!black, font=\tiny] at (0.175, 0.82) {($n = 5$)};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{uwaga}
+    Na ogół nie istnieje estymator o jednostajnie najmniejszym $\MSE$ dla wszystkich $\theta \in \Theta$ (np.\ stały estymator $\hat{\theta} \equiv \theta_0$ ma $\MSE_{\theta_0} = 0$, ale duże błędy dla $\theta \neq \theta_0$). Dlatego $\MSE$ minimalizuje się w naturalnych podklasach estymatorów (nieobciążonych, niezmienniczych lub liniowych).
+\end{uwaga}

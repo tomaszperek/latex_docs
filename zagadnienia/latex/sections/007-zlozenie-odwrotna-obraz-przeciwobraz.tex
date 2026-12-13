@@ -1,0 +1,66 @@
+\zagadnienie{7}{Złożenie funkcji, funkcja odwrotna, obraz i przeciwobraz zbioru}{Definicje funkcji odwrotnej i złożenia funkcji. Definicja obrazu i przeciwobrazu zbioru dla funkcji. Własności. Przykłady.}
+
+\begin{defi}[Złożenie funkcji i funkcja odwrotna]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla funkcji $\fun{f}{X}{Y}$ oraz $\fun{g}{Y}{Z}$ ich \textbf{złożeniem} (superpozycją) nazywamy funkcję $\fun{g \circ f}{X}{Z}$ określoną wzorem
+        \begin{equation*}
+            (g \circ f)(x) := g(f(x)) \qquad \text{dla każdego } x \in X.
+        \end{equation*}
+        \item Dla bijekcji $\fun{f}{X}{Y}$ \textbf{funkcją odwrotną} nazywamy jedyną funkcję $\fun{f^{-1}}{Y}{X}$ spełniającą dla wszystkich $x \in X$ i $y \in Y$ równoważność $f^{-1}(y) = x \iff f(x) = y$ (jako relacja jest to relacja odwrotna $f^{-1} \subs Y \times X$). Ogólniej: relacja odwrotna $f^{-1}$ jest funkcją z $\rng(f)$ w $X$ wtedy i tylko wtedy, gdy $f$ jest iniekcją, a funkcją z całego $Y$ w $X$ wtedy i tylko wtedy, gdy $f$ jest bijekcją.
+    \end{enumerate}
+\end{defi}
+
+\begin{fakt}[Własności złożenia i funkcji odwrotnej]
+    Niech $\fun{f}{X}{Y}$, $\fun{g}{Y}{Z}$ oraz $\fun{h}{Z}{W}$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Łączność:} $(h \circ g) \circ f = h \circ (g \circ f)$; w ogólności brak przemienności ($g \circ f \neq f \circ g$).
+        \item \textbf{Zachowywanie własności:} złożenie dwóch iniekcji (suriekcji, bijekcji) jest odpowiednio iniekcją (suriekcją, bijekcją). Ponadto: $g \circ f$ iniekcja $\implies f$ iniekcja; $g \circ f$ suriekcja $\implies g$ suriekcja.
+        \item \textbf{Odwracalność:} dla bijekcji $f, g$ funkcja $f^{-1}$ jest bijekcją, $f^{-1} \circ f = \id_X$, $f \circ f^{-1} = \id_Y$, $(f^{-1})^{-1} = f$ oraz $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{defi}[Obraz i przeciwobraz zbioru]
+    Dla \textbf{dowolnej} funkcji $\fun{f}{X}{Y}$ (nie musi być odwracalna!) oraz podzbiorów $A \subs X$ i $B \subs Y$ definiujemy:
+    \begin{align*}
+        \text{\textbf{obraz zbioru $A$:}} \qquad f[A] &:= \setof{f(x) \in Y}{x \in A} = \setof{y \in Y}{\exists\, x \in A:\; f(x) = y} \subs Y, \\
+        \text{\textbf{przeciwobraz zbioru $B$:}} \qquad f^{-1}[B] &:= \setof{x \in X}{f(x) \in B} \subs X.
+    \end{align*}
+\end{defi}
+
+\begin{tw}[Własności obrazu i przeciwobrazu]
+    Niech $\fun{f}{X}{Y}$, niech $A, A_1, A_2 \subs X$, $B, B_1, B_2 \subs Y$ oraz niech $(A_t)_{t \in T}$, $(B_t)_{t \in T}$ będą niepustymi rodzinami podzbiorów odpowiednio $X$ i $Y$. Wówczas:
+    \begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}l@{\quad}l@{}}
+        \toprule
+        \textbf{Własności przeciwobrazu (zachowuje wszystkie działania)} & \textbf{Własności obrazu (słabsze dla $\cap$ i $\setminus$)} \\
+        \midrule
+        $B_1 \subs B_2 \implies f^{-1}[B_1] \subs f^{-1}[B_2]$ & $A_1 \subs A_2 \implies f[A_1] \subs f[A_2]$ \\
+        $f^{-1}\!\left[\bigcup_{t \in T} B_t\right] = \bigcup_{t \in T} f^{-1}[B_t]$ & $f\!\left[\bigcup_{t \in T} A_t\right] = \bigcup_{t \in T} f[A_t]$ \\
+        $f^{-1}\!\left[\bigcap_{t \in T} B_t\right] = \bigcap_{t \in T} f^{-1}[B_t]$ & $f\!\left[\bigcap_{t \in T} A_t\right] \subs \bigcap_{t \in T} f[A_t]$ \,(równość dla iniekcji) \\
+        $f^{-1}[B_1 \setminus B_2] = f^{-1}[B_1] \setminus f^{-1}[B_2]$ & $f[A_1] \setminus f[A_2] \subs f[A_1 \setminus A_2]$ \,(równość dla iniekcji) \\
+        $f^{-1}[Y \setminus B] = X \setminus f^{-1}[B]$, \, $f^{-1}[\emptyset] = \emptyset$, \, $f^{-1}[Y] = X$ & $f[\emptyset] = \emptyset$, \, $f[A \cap f^{-1}[B]] = f[A] \cap B$ \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+    Ponadto dla dowolnych $A \subs X$ i $B \subs Y$ zachodzą inkluzje charakteryzujące iniekcję i suriekcję:
+    \begin{align*}
+        A \subs f^{-1}\bigl[f[A]\bigr] &\quad (\text{równość dla każdego } A \subs X \iff f \text{ jest iniekcją}), \\
+        f\bigl[f^{-1}[B]\bigr] \subs B &\quad (\text{równość dla każdego } B \subs Y \iff f \text{ jest suriekcją}).
+    \end{align*}
+\end{tw}
+
+\begin{przyklad}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Złożenie i brak przemienności:} dla $f(x) = x + 1$ oraz $g(x) = x^2$ (na $\R$) mamy $(g \circ f)(x) = (x+1)^2$, natomiast $(f \circ g)(x) = x^2 + 1 \neq (g \circ f)(x)$.
+        \item \textbf{Funkcja odwrotna:} dla bijekcji $\fun{f}{\R}{(0, \infty)}$, $f(x) = e^{2x-1}$ funkcją odwrotną jest $\fun{f^{-1}}{(0, \infty)}{\R}$, $f^{-1}(y) = \frac{1 + \ln y}{2}$; istotnie $f(f^{-1}(y)) = y$ oraz $f^{-1}(f(x)) = x$.
+        \item \textbf{Obraz, przeciwobraz i brak równości dla przekroju/różnicy:} rozważmy $\fun{f}{\R}{\R}$, $f(x) = x^2$. Dla $A_1 = [-2, 0]$ i $A_2 = [0, 2]$ mamy:
+        \begin{itemize}
+            \item $f[A_1] = [0, 4]$, $f[A_2] = [0, 4]$, więc $f[A_1 \cap A_2] = f[\{0\}] = \{0\} \subsetneq [0, 4] = f[A_1] \cap f[A_2]$;
+            \item $f[A_1] \setminus f[A_2] = \emptyset \subsetneq (0, 4] = f\bigl[[-2, 0)\bigr] = f[A_1 \setminus A_2]$;
+            \item $f^{-1}\bigl[f[[0, 2]]\bigr] = f^{-1}[[0, 4]] = [-2, 2] \supsetneq [0, 2]$ ($f$ nie jest iniekcją);
+            \item $f\bigl[f^{-1}[[-1, 4]]\bigr] = f[[-2, 2]] = [0, 4] \subsetneq [-1, 4]$ ($f$ nie jest suriekcją).
+        \end{itemize}
+    \end{enumerate}
+\end{przyklad}

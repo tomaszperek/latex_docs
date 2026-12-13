@@ -1,0 +1,73 @@
+\zagadnienie{112}{Twierdzenie Lagrange'a i zastosowania}{Sformułować twierdzenie Lagrange'a. Przykłady zastosowań.}
+
+\begin{tw}[Twierdzenie Lagrange'a]
+    Jeśli $G$ jest grupą skończoną, a $H \mlr G$ jest jej podgrupą, to rząd podgrupy $H$ dzieli rząd grupy $G$, a dokładniej:
+    \[
+        |G| = |H| \cdot [G : H] \qquad (\text{w szczególności } |H| \mid |G| \text{ oraz } [G : H] \mid |G|).
+    \]
+    Ogólniej, dla łańcucha podgrup $K \mlr H \mlr G$ (także w grupach nieskończonych) zachodzi $[G : K] = [G : H][H : K]$.
+\end{tw}
+
+\begin{dow}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.57\textwidth}
+        Ponieważ $G$ jest skończona, liczba warstw lewostronnych $k := [G : H]$ jest skończona. Niech $G/H = \{g_1 H, g_2 H, \dots, g_k H\}$ ($g_1 = e$). Warstwy lewostronne tworzą podział zbioru $G$ na parami rozłączne podzbiory:
+        \[
+            G = \bigsqcup_{i=1}^{k} g_i H.
+        \]
+        Dla każdego $i \in \{1, \dots, k\}$ odwzorowanie $H \ni h \mapsto g_i h \in g_i H$ jest bijekcją (odwrotne: $x \mapsto g_i^{-1} x$), skąd $|g_i H| = |H|$. Sumując moce rozłącznych warstw, otrzymujemy:
+        \[
+            |G| = \sum_{i=1}^{k} |g_i H| = \sum_{i=1}^{k} |H| = k \cdot |H| = [G : H] \cdot |H|. \qedhere
+        \]
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.41\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.88, transform shape]
+            % Blokowy podział G na k warstw równolicznych z H
+            \fill[blue!14] (0, 0) rectangle (0.85, 1.85);
+            \fill[blue!7] (0.85, 0) rectangle (1.70, 1.85);
+            \fill[blue!14] (1.70, 0) rectangle (2.55, 1.85);
+            \fill[gray!10] (2.55, 0) rectangle (3.35, 1.85);
+            \fill[blue!7] (3.35, 0) rectangle (4.20, 1.85);
+            \draw[thick, blue!70!black] (0, 0) rectangle (4.20, 1.85);
+            \draw[thick, blue!70!black] (0.85, 0) -- (0.85, 1.85);
+            \draw[thick, blue!70!black] (1.70, 0) -- (1.70, 1.85);
+            \draw[thick, blue!70!black] (2.55, 0) -- (2.55, 1.85);
+            \draw[thick, blue!70!black] (3.35, 0) -- (3.35, 1.85);
+            % Etykiety warstw
+            \node[font=\scriptsize\bfseries, blue!70!black] at (0.425, 0.95) {$H$};
+            \node[font=\scriptsize, blue!70!black] at (1.275, 0.95) {$g_2 H$};
+            \node[font=\scriptsize, blue!70!black] at (2.125, 0.95) {$g_3 H$};
+            \node[font=\scriptsize, gray!70!black] at (2.95, 0.95) {$\cdots$};
+            \node[font=\scriptsize, blue!70!black] at (3.775, 0.95) {$g_k H$};
+            % Klamry wymiarów
+            \draw[decorate, decoration={brace, amplitude=4pt}, thick, red!75!black] (0, 1.98) -- (4.20, 1.98) node[midway, above=4pt, font=\scriptsize\bfseries, red!75!black] {$k = [G : H]$ rozłącznych warstw};
+            \draw[decorate, decoration={brace, amplitude=4pt}, thick, green!50!black] (-0.12, 0) -- (-0.12, 1.85) node[midway, left=4pt, font=\scriptsize\bfseries, green!45!black] {$|H|$};
+            \node[font=\scriptsize] at (2.10, -0.38) {Łącznie: $|G| = |H| \cdot [G : H]$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{dow}
+
+\begin{wn}[Najważniejsze zastosowania twierdzenia Lagrange'a]
+    \leavevmode\par\vspace{1pt}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Rząd elementu dzieli rząd grupy:} dla każdego elementu $g$ skończonej grupy $G$ mamy $\operatorname{ord}(g) = |\langle g \rangle| \mid |G|$, a zatem
+        \[
+            g^{|G|} = e.
+        \]
+        \item \textbf{Grupy rzędu pierwszego są cykliczne:} jeśli $|G| = p$ ($p$ pierwsze), to jedynymi podgrupami $G$ są $\{e\}$ oraz $G$. Dla dowolnego $g \in G \setminus \{e\}$ mamy $1 < |\langle g \rangle| \mid p$, skąd $|\langle g \rangle| = p$, czyli $G = \langle g \rangle \cong \Z_p$.
+        \item \textbf{Twierdzenie Eulera:} dla dowolnych $a \in \Z$ i $n \in \N_+$ takich, że $\NWD(a, n) = 1$, zachodzi
+        \[
+            a^{\varphi(n)} \equiv 1 \pmod{n}.
+        \]
+        \emph{Dowód:} klasa $[a]_n$ należy do grupy multiplikatywnej $(\Z_n^*, \cdot_n)$ rzędu $\varphi(n)$, więc na mocy (1) mamy $[a]_n^{\varphi(n)} = [1]_n$.
+        \item \textbf{Małe twierdzenie Fermata:} dla liczby pierwszej $p$ oraz $a \in \Z$ z $p \nmid a$ zachodzi $a^{p-1} \equiv 1 \pmod{p}$ (przypadek (3) dla $n = p$, gdyż $\varphi(p) = p - 1$); stąd dla każdego $a \in \Z$ mamy $a^p \equiv a \pmod{p}$.
+    \end{enumerate}
+\end{wn}
+
+\begin{uwaga}[Brak twierdzenia odwrotnego --- kontrprzykład $A_4$]
+    Twierdzenie odwrotne do twierdzenia Lagrange'a \textbf{nie zachodzi}: dzielnik $d \mid |G|$ nie gwarantuje istnienia podgrupy rzędu $d$. Klasycznym kontrprzykładem jest grupa alternująca $A_4$ rzędu $|A_4| = 12$: mimo że $6 \mid 12$, \textbf{$A_4$ nie ma podgrupy rzędu $6$}.
+
+    \emph{Uzasadnienie:} przypuśćmy, że $H \mlr A_4$ i $|H| = 6$; wówczas $[A_4 : H] = 2$. Dla dowolnego $3$-cyklu $\sigma \in A_4$ wśród trzech warstw $H, \sigma H, \sigma^2 H$ co najmniej dwie muszą być równe, skąd $\sigma \in H$ lub $\sigma^2 \in H$. W drugim przypadku także $\sigma = (\sigma^2)^2 \in H$. Zatem $H$ musiałaby zawierać wszystkie osiem $3$-cykli w $A_4$, co przeczy $|H| = 6$.
+
+    \emph{Częściowe odwrócenia:} istnieją dla liczb pierwszych (twierdzenie Cauchy'ego: $p \mid |G| \implies$ istnieje element rzędu $p$) oraz potęg liczb pierwszych (twierdzenia Sylowa); pełne odwrócenie zachodzi m.in. dla skończonych grup abelowych.
+\end{uwaga}

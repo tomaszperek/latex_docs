@@ -1,0 +1,61 @@
+\zagadnienie{1}{Prawa rachunku zbiorów i dowód prawa rozdzielności}{Wymienić prawa rachunku zbiorów. Udowodnić jedno z praw rozdzielności.}
+
+Niech $X$ będzie ustalonym zbiorem (przestrzenią), a $A, B, C \subs X$ jego podzbiorami. Przy zasadzie ekstensjonalności ($A = B \iff \forall\, x\;(x \in A \iff x \in B)$) działania na zbiorach definiujemy przez:
+$x \in A \cup B \iff (x \in A \vee x \in B)$, \;
+$x \in A \cap B \iff (x \in A \wedge x \in B)$, \;
+$x \in A \setminus B \iff (x \in A \wedge x \notin B)$, \;
+$A' := X \setminus A$ oraz różnicę symetryczną $A \symdiff B := (A \setminus B) \cup (B \setminus A) = (A \cup B) \setminus (A \cap B)$.
+
+\begin{tw}[Prawa rachunku zbiorów]\label{tw:prawa_zbiorow}
+    Dla dowolnych zbiorów $A, B, C \subs X$ zachodzą następujące tożsamości:
+    \begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabular}{@{}l@{\;\;}l@{\quad}l@{}}
+        \toprule
+        \textbf{Nazwa prawa} & \textbf{Wersja dla sumy $\cup$} & \textbf{Wersja dla przekroju $\cap$} \\
+        \midrule
+        Idempotentności & $A \cup A = A$ & $A \cap A = A$ \\
+        Przemienności & $A \cup B = B \cup A$ & $A \cap B = B \cap A$ \\
+        Łączności & $(A \cup B) \cup C = A \cup (B \cup C)$ & $(A \cap B) \cap C = A \cap (B \cap C)$ \\
+        Rozdzielności & $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ & $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ \\
+        Pochłaniania (absorpcji) & $A \cup (A \cap B) = A$ & $A \cap (A \cup B) = A$ \\
+        Elementu neutralnego & $A \cup \emptyset = A$ & $A \cap X = A$ \\
+        Elementu pochłaniającego & $A \cup X = X$ & $A \cap \emptyset = \emptyset$ \\
+        Dopełnienia & $A \cup A' = X$ & $A \cap A' = \emptyset$ \\
+        De Morgana & $(A \cup B)' = A' \cap B'$ & $(A \cap B)' = A' \cup B'$ \\
+        Podwójnego dopełnienia & \multicolumn{2}{l}{$(A')' = A$, \quad $\emptyset' = X$, \quad $X' = \emptyset$} \\
+        Różnicy i różn. symetr. & \multicolumn{2}{l}{$A \setminus B = A \cap B'$, \; $A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C)$, \; $A \setminus (B \cap C) = (A \setminus B) \cup (A \setminus C)$} \\
+        & \multicolumn{2}{l}{$A \symdiff B = B \symdiff A$, \; $(A \symdiff B) \symdiff C = A \symdiff (B \symdiff C)$, \; $A \symdiff A = \emptyset$, \; $A \symdiff \emptyset = A$} \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{tw}
+
+\begin{uwaga}[Uogólnienia na rodziny zbiorów i związek z inkluzją]
+    Dla indeksowanej rodziny podzbiorów $(A_t)_{t \in T}$ zbioru $X$ ($T \neq \emptyset$) oraz dowolnych $A, B \subs X$ zachodzą uogólnione prawa rozdzielności i De Morgana:
+    \begin{align*}
+        B \cap \bigcup_{t \in T} A_t &= \bigcup_{t \in T} (B \cap A_t), &
+        B \cup \bigcap_{t \in T} A_t &= \bigcap_{t \in T} (B \cup A_t), \\
+        X \setminus \bigcup_{t \in T} A_t &= \bigcap_{t \in T} (X \setminus A_t), &
+        X \setminus \bigcap_{t \in T} A_t &= \bigcup_{t \in T} (X \setminus A_t),
+    \end{align*}
+    a ponadto równoważności: $A \subs B \iff A \cap B = A \iff A \cup B = B \iff A \setminus B = \emptyset \iff B' \subs A'$.
+\end{uwaga}
+
+\begin{tw}[Prawo rozdzielności przekroju względem sumy]
+    Dla dowolnych zbiorów $A, B, C$ zachodzi równość $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$.
+\end{tw}
+
+\begin{dow}
+    Na mocy zasady ekstensjonalności wystarczy wykazać, że dla każdego elementu $x$ zachodzi równoważność $x \in A \cap (B \cup C) \iff x \in (A \cap B) \cup (A \cap C)$. Korzystając z definicji działań na zbiorach oraz tautologii rachunku zdań $p \wedge (q \vee r) \iff (p \wedge q) \vee (p \wedge r)$ (rozdzielność koniunkcji względem alternatywy), otrzymujemy:
+    \begin{align*}
+        x \in A \cap (B \cup C)
+        &\iff x \in A \wedge x \in B \cup C && \text{(definicja przekroju)} \\
+        &\iff x \in A \wedge (x \in B \vee x \in C) && \text{(definicja sumy)} \\
+        &\iff (x \in A \wedge x \in B) \vee (x \in A \wedge x \in C) && \text{(rozdzielność $\wedge$ wzgl. $\vee$)} \\
+        &\iff (x \in A \cap B) \vee (x \in A \cap C) && \text{(definicja przekroju)} \\
+        &\iff x \in (A \cap B) \cup (A \cap C) && \text{(definicja sumy).}
+    \end{align*}
+    Wobec dowolności $x$ zasada ekstensjonalności daje $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$. Analogicznie dowodzi się $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$, używając tautologii $p \vee (q \wedge r) \iff (p \vee q) \wedge (p \vee r)$.
+\end{dow}

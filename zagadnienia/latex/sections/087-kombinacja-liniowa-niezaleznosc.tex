@@ -1,0 +1,74 @@
+\zagadnienie{87}{Kombinacja liniowa i liniowa niezależność}{Definicja kombinacji liniowej wektorów, definicja liniowej niezależności. Przykłady.}
+
+\begin{defi}[Kombinacja liniowa]
+    Niech $V$ będzie przestrzenią liniową nad ciałem $\mathbb{K}$.
+    \begin{itemize}
+        \item \textbf{Kombinacją liniową} skończonego układu wektorów $(v_1, \dots, v_k)$ w $V$ o współczynnikach $\alpha_1, \dots, \alpha_k \in \mathbb{K}$ nazywamy wektor
+        \[
+            \sum_{i=1}^{k} \alpha_i v_i = \alpha_1 v_1 + \alpha_2 v_2 + \dots + \alpha_k v_k \in V.
+        \]
+        Jeśli $\alpha_1 = \dots = \alpha_k = 0$, kombinację nazywamy \textbf{trywialną} (w przeciwnym razie \textbf{nietrywialną}).
+        \item \textbf{Kombinacją liniową elementów dowolnego zbioru $S \subs V$} nazywamy każdą \emph{skończoną} sumę postaci $\sum_{i=1}^{k} \alpha_i v_i$, gdzie $k \in \N$, $v_1, \dots, v_k \in S$, $\alpha_1, \dots, \alpha_k \in \mathbb{K}$ (dla $k=0$ przyjmujemy sumę pustą równą $0_V$).
+    \end{itemize}
+\end{defi}
+
+\begin{defi}[Liniowa niezależność i zależność]
+    \begin{itemize}
+        \item Skończony układ wektorów $(v_1, \dots, v_k)$ w $V$ nazywamy \textbf{liniowo niezależnym} (LN), jeśli jedyną jego kombinacją liniową równą $0_V$ jest kombinacja trywialna, tzn.:
+        \[
+            \forall_{\alpha_1, \dots, \alpha_k \in \mathbb{K}} \quad \left(\sum_{i=1}^{k} \alpha_i v_i = 0_V \;\implies\; \alpha_1 = \alpha_2 = \dots = \alpha_k = 0\right).
+        \]
+        Układ, który nie jest liniowo niezależny (istnieją $\alpha_1, \dots, \alpha_k \in \mathbb{K}$ nie wszystkie równe $0$ takie, że $\sum_{i=1}^k \alpha_i v_i = 0_V$), nazywamy \textbf{liniowo zależnym} (LZ).
+        \item Dowolny zbiór $S \subs V$ (w tym nieskończony) nazywamy \textbf{liniowo niezależnym}, jeśli każdy jego skończony podzbiór $\{v_1,\dots,v_k\} \subs S$ tworzy układ liniowo niezależny. W szczególności zbiór pusty $\emptyset$ jest liniowo niezależny.
+    \end{itemize}
+\end{defi}
+
+\noindent\begin{minipage}[t]{0.57\textwidth}
+    \vspace{0pt}
+    \begin{fakt}[Własności i charakteryzacje liniowej niezależności]
+        \begin{enumerate}[label=(\arabic*)]
+            \item Jeśli $0_V \in S$ (lub wektor powtarza się w układzie), to układ jest LZ. Układ $(v)$ jest LN $\iff v \neq 0_V$.
+            \item Układ $(v_1,\dots,v_k)$ ($k \wlr 2$) jest LZ $\iff$ pewien wektor $v_j$ jest kombinacją liniową pozostałych.
+            \item Podzbiór zbioru LN jest LN; nadzbiór zbioru LZ jest LZ.
+            \item \textbf{Jednoznaczność rozkładu:} $(v_1,\dots,v_k)$ jest LN $\iff$ każdy wektor będący jego kombinacją liniową ma \emph{dokładnie jeden} ciąg współczynników $(\alpha_1,\dots,\alpha_k)$.
+            \item \textbf{Kryterium w $\mathbb{K}^n$:} wektory $v_1,\dots,v_k \in \mathbb{K}^n$ (kolumny macierzy $A \in M_{n\times k}(\mathbb{K})$) są LN $\iff \rz A = k$ (dla $k=n$: $\iff \det A \neq 0$).
+        \end{enumerate}
+    \end{fakt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape]
+        % Górny panel: LN w R^2
+        \begin{scope}[yshift=1.45cm]
+            \draw[->, >=Stealth, gray!65] (-0.3,0) -- (3.7,0);
+            \draw[->, >=Stealth, gray!65] (0,-0.3) -- (0,1.7);
+            \draw[->, >=Stealth, thick, blue!70!black] (0,0) -- (1.3,0.35) node[below right=-2pt] {\scriptsize $v_1$};
+            \draw[->, >=Stealth, thick, green!50!black] (0,0) -- (0.6,1.1) node[left] {\scriptsize $v_2$};
+            \draw[dashed, gray!65] (2.6,0.7) -- (3.2,1.8) -- (0.6,1.1);
+            \draw[->, >=Stealth, thick, blue!70!black, dotted] (1.3,0.35) -- (2.6,0.7);
+            \draw[->, >=Stealth, very thick, red!75!black] (0,0) -- (3.2,1.8) node[right=-1pt] {\scriptsize $2v_1{+}v_2$};
+            \node[font=\scriptsize, blue!70!black] at (2.15,-0.35) {LN w $\R^2$ (niewspółliniowe)};
+        \end{scope}
+        % Dolny panel: LZ w R^2
+        \begin{scope}[yshift=-1.15cm]
+            \draw[->, >=Stealth, gray!65] (-1.1,0) -- (2.9,0);
+            \draw[->, >=Stealth, gray!65] (0,-0.4) -- (0,1.35);
+            \draw[gray!40, thin] (-1.0,-0.45) -- (2.5,1.125);
+            \draw[->, >=Stealth, very thick, blue!70!black] (0,0) -- (2.0,0.9) node[above left=-2pt] {\scriptsize $v_1$};
+            \draw[->, >=Stealth, very thick, orange!80!black] (0,0) -- (-0.8,-0.36) node[below] {\scriptsize $v_2 = -\tfrac{2}{5}v_1$};
+            \node[font=\scriptsize, red!75!black] at (1.05,-0.55) {LZ w $\R^2$ ($2v_1 + 5v_2 = 0$)};
+        \end{scope}
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{W $\R^3$:} wektory $v_1=(1,0,1)$, $v_2=(0,1,1)$, $v_3=(1,1,0)$ są \textbf{LN}, gdyż
+        $\det\begin{bmatrix}1&0&1\\0&1&1\\1&1&0\end{bmatrix} = -2 \neq 0$.
+        Natomiast $u_1=(1,2,3)$, $u_2=(2,4,6)$, $u_3=(0,1,0)$ są \textbf{LZ}, bo $2u_1 - u_2 + 0\cdot u_3 = 0$.
+        \item \textbf{W $\R[x]$:} nieskończony zbiór jednomianów $\{1, x, x^2, \dots\}$ jest \textbf{LN} --- dla dowolnego skończonego podzbioru równość $\sum_{j=0}^n \alpha_j x^j = 0$ (jako wielomian) oznacza z definicji $\alpha_0 = \dots = \alpha_n = 0$.
+        \item \textbf{W $C(\R)$:} funkcje $e^{\lambda_1 x}, \dots, e^{\lambda_k x}$ dla parami różnych $\lambda_1, \dots, \lambda_k \in \R$ są \textbf{LN} (można to wykazać np. przez wielokrotne różniczkowanie w $x=0$, co daje wyznacznik Vandermonde'a $\prod_{i<j}(\lambda_j-\lambda_i) \neq 0$). Z kolei układ $(\sin^2 x, \cos^2 x, 1)$ jest \textbf{LZ}, gdyż $1\cdot\sin^2 x + 1\cdot\cos^2 x + (-1)\cdot 1 = 0$.
+        \item \textbf{Rola ciała skalarów:} w przestrzeni $\C$ układ $(1, i)$ jest \textbf{LZ nad $\C$} (bo $i \cdot 1 + (-1) \cdot i = 0$), lecz jest \textbf{LN nad $\R$} (równość $a\cdot 1 + b\cdot i = 0$ dla $a,b \in \R$ implikuje $a = b = 0$).
+    \end{enumerate}
+\end{przyklad}

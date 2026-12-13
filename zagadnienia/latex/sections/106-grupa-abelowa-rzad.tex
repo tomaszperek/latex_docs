@@ -1,0 +1,68 @@
+\zagadnienie{106}{Grupa, grupa abelowa i rząd grupy}{Definicja grupy oraz grupy abelowej, rzędu grupy. Przykłady.}
+
+\begin{defi}[Grupa, grupa abelowa i rząd grupy]
+    \textbf{Grupą} nazywamy parę $(G, \cdot)$ złożoną z niepustego zbioru $G$ oraz działania dwuargumentowego (wewnętrznego) $\fun{\cdot}{G \times G}{G}$, $(a, b) \mapsto a \cdot b$ (zwykle zapisywanego $ab$), spełniającego trzy aksjomaty:
+    \begin{enumerate}[label=(G\arabic*)]
+        \item \textbf{łączność:} $\forall a, b, c \in G:\; (ab)c = a(bc)$;
+        \item \textbf{istnienie elementu neutralnego:} $\exists e \in G\; \forall a \in G:\; ae = ea = a$;
+        \item \textbf{istnienie elementu odwrotnego:} $\forall a \in G\; \exists b \in G:\; ab = ba = e$ (gdzie $e$ to element neutralny z (G2)).
+    \end{enumerate}
+    Grupę $(G, \cdot)$ nazywamy \textbf{abelową} (lub \textbf{przemienną}), jeśli spełnia dodatkowo aksjomat:
+    \begin{enumerate}[label=(G4)]
+        \item \textbf{przemienność:} $\forall a, b \in G:\; ab = ba$.
+    \end{enumerate}
+    \textbf{Rzędem grupy} $G$ (ozn. $|G|$ lub $\operatorname{ord}(G)$) nazywamy moc zbioru $G$. Jeśli $|G| = n \in \N_+$, mówimy o \textbf{grupie skończonej} rzędu $n$; w przeciwnym razie o \textbf{grupie nieskończonej}.
+\end{defi}
+
+\begin{fakt}[Jednoznaczność $e$ i $a^{-1}$ oraz elementarne własności]
+    W dowolnej grupie $(G, \cdot)$ zachodzą:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Jednoznaczność elementu neutralnego:} jeśli $e, e' \in G$ spełniają (G2), to $e = e e' = e'$.
+        \item \textbf{Jednoznaczność elementu odwrotnego:} jeśli $ba = e$ oraz $ac = e$, to $b = be = b(ac) = (ba)c = ec = c$. Jedyny element odwrotny do $a$ oznaczamy $a^{-1}$.
+        \item \textbf{Prawa skracania i odwrotność iloczynu:} dla $a, b, c \in G$ mamy $ab = ac \implies b = c$, $ba = ca \implies b = c$, ponadto $(a^{-1})^{-1} = a$ oraz $(ab)^{-1} = b^{-1}a^{-1}$ (z odwróceniem kolejności!).
+    \end{enumerate}
+    Dla grup abelowych stosuje się często \textbf{notację addytywną} $(G, +)$, w której element neutralny oznacza się przez $0$, a element przeciwny do $a$ przez $-a$.
+\end{fakt}
+
+\begin{przyklad}[Grupy abelowe i nieabelowe]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.60\textwidth}
+        \textbf{Grupy abelowe:}
+        \begin{itemize}
+            \item $(\Z, +)$, $(\Q, +)$, $(\R, +)$, $(\C, +)$ --- grupy nieskończone ($e = 0$, element odwrotny $-a$).
+            \item $(\R^*, \cdot)$, gdzie $\R^* = \R \setminus \{0\}$ (analogicznie $\Q^*, \C^*$ oraz $(\R_+, \cdot)$) --- grupy nieskończone ($e = 1$, element odwrotny $a^{-1}$).
+            \item $(\Z_n, +_n)$ ($n \in \N_+$) --- grupa klas reszt modulo $n$ z dodawaniem, $|\Z_n| = n$; oraz $(\Z_n^*, \cdot_n)$ reszt względnie pierwszych z $n$, $|\Z_n^*| = \varphi(n)$.
+        \end{itemize}
+        \textbf{Grupy nieabelowe:}
+        \begin{itemize}
+            \item \textbf{Grupa symetryczna} $(S_n, \circ)$ wszystkich bijekcji zbioru $\{1, \dots, n\}$: $|S_n| = n!$; dla $n \wlr 3$ nieabelowa, np. $(12)\circ(13) = (132) \neq (123) = (13)\circ(12)$.
+            \item \textbf{Ogólna grupa liniowa} $GL_n(\R) = \setof{A \in M_n(\R)}{\det A \neq 0}$ z mnożeniem macierzy ($e = I_n$): nieskończona, nieabelowa dla $n \wlr 2$.
+            \item \textbf{Grupa diedralna} $D_n$ izometrii $n$-kąta foremnego ($n \wlr 3$): $|D_n| = 2n$ ($n$ obrotów i $n$ symetrii osiowych), nieabelowa.
+        \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.38\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.92, transform shape]
+            \coordinate (A) at (90:1.55);
+            \coordinate (B) at (210:1.55);
+            \coordinate (C) at (330:1.55);
+            \coordinate (O) at (0,0);
+            % Osie symetrii
+            \draw[red!75!black, dashed, thick] (90:1.9) -- (270:1.35) node[below, font=\scriptsize] {$s_1$};
+            \draw[red!75!black, dashed, thick] (210:1.85) -- (30:1.35) node[above right, font=\scriptsize] {$s_2$};
+            \draw[red!75!black, dashed, thick] (330:1.85) -- (150:1.35) node[above left, font=\scriptsize] {$s_3$};
+            % Trójkąt
+            \fill[blue!8, opacity=0.75] (A) -- (B) -- (C) -- cycle;
+            \draw[blue!70!black, very thick] (A) -- (B) -- (C) -- cycle;
+            % Wierzchołki
+            \fill[blue!70!black] (A) circle (2.2pt) node[above right, font=\scriptsize\bfseries] {$1$};
+            \fill[blue!70!black] (B) circle (2.2pt) node[below, font=\scriptsize\bfseries] {$2$};
+            \fill[blue!70!black] (C) circle (2.2pt) node[below, font=\scriptsize\bfseries] {$3$};
+            \fill[black] (O) circle (1.5pt);
+            % Strzałka obrotu r
+            \draw[-{Stealth[length=4pt]}, green!50!black, thick] (105:0.55) arc (105:225:0.55);
+            \node[green!45!black, font=\scriptsize\bfseries] at (168:0.86) {$r$};
+            % Podpis
+            \node[font=\scriptsize, align=center] at (0, -2.15) {Grupa diedralna $D_3 \cong S_3$ ($|D_3| = 6$):\\ obrót $r$ ($120^\circ$) i symetrie $s_1, s_2, s_3$;\\ {\color{red!75!black}$r \circ s_1 = s_3 \neq s_2 = s_1 \circ r$}};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

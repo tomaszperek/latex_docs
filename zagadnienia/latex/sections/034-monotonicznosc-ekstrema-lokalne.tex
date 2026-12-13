@@ -1,0 +1,76 @@
+\zagadnienie{34}{Monotoniczność i ekstrema lokalne funkcji}{Monotoniczność i ekstrema lokalne funkcji --- definicje. Warunki konieczne i dostateczne dla funkcji różniczkowalnych, przykłady i kontrprzykłady.}
+
+\begin{defi}[Monotoniczność na zbiorze oraz ekstrema lokalne]
+    Niech $\fun{f}{X}{\R}$ ($X \subs \R$).
+    \begin{enumerate}[label=(\arabic*)]
+        \item Funkcja $f$ jest na $X$ \textbf{niemalejąca} (odp. \textbf{nierosnąca}), jeśli dla dowolnych $x_1 < x_2$ z $X$ zachodzi $f(x_1) \mlr f(x_2)$ (odp. $f(x_1) \wlr f(x_2)$). Przy nierówności ostrej $f(x_1) < f(x_2)$ (odp. $>$) mówimy, że $f$ jest \textbf{ściśle rosnąca} (odp. \textbf{ściśle malejąca}).
+        \item Funkcja $f$ osiąga w punkcie wewnętrznym $x_0 \in \Int X$ \textbf{maksimum lokalne} (odp. \textbf{minimum lokalne}), jeśli istnieje $\delta > 0$ takie, że $(x_0-\delta, x_0+\delta) \subs X$ oraz $\forall\,x \in (x_0-\delta, x_0+\delta): f(x) \mlr f(x_0)$ (odp. $f(x) \wlr f(x_0)$). Gdy dla $x \neq x_0$ zachodzi nierówność ostra ($<$ lub $>$), ekstremum nazywamy \textbf{właściwym (ścisłym)}.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Charakteryzacja monotoniczności przez pierwszą pochodną]
+    Niech $I \subs \R$ będzie \textbf{przedziałem}, a funkcja $\fun{f}{I}{\R}$ niech będzie ciągła na $I$ i różniczkowalna na $\Int I$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $f$ jest niemalejąca (odp. nierosnąca) na $I$ $\iff$ $f'(x) \wlr 0$ (odp. $f'(x) \mlr 0$) dla każdego $x \in \Int I$;
+        \item $f$ jest ściśle rosnąca (odp. ściśle malejąca) na $I$ $\iff$ $f'(x) \wlr 0$ (odp. $f'(x) \mlr 0$) na $\Int I$ oraz $f'$ nie znika tożsamościowo na żadnym niezdegenerowanym podprzedziale przedziału $I$.
+    \end{enumerate}
+    W szczególności warunek $f'(x) > 0$ (odp. $f'(x) < 0$) na $\Int I$ jest warunkiem \textbf{dostatecznym}, ale nie koniecznym ścisłej monotoniczności na $I$. (Dowód opiera się na twierdzeniu Lagrange'a.)
+\end{tw}
+
+\begin{tw}[Warunek konieczny ekstremum lokalnego --- Twierdzenie Fermata]
+    Jeżeli funkcja $f$ jest określona w otoczeniu punktu $x_0$, różniczkowalna w $x_0$ i osiąga w $x_0$ ekstremum lokalne, to $f'(x_0) = 0$ (punkt $x_0$ nazywamy wówczas \textbf{punktem stacjonarnym}).
+\end{tw}
+
+\begin{tw}[Warunki dostateczne istnienia ekstremum lokalnego]
+    Niech $x_0 \in \Int X$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Metoda I (zmiana znaku $f'$):} niech $f$ będzie ciągła na $(x_0-\delta, x_0+\delta)$ i różniczkowalna na $(x_0-\delta, x_0) \cup (x_0, x_0+\delta)$ (istnienie $f'(x_0)$ nie jest wymagane!). Jeśli $f'$ zmienia znak przy przejściu przez $x_0$ z ,,$+$'' na ,,$-$'', to w $x_0$ jest \textbf{maksimum lokalne właściwe}; jeśli z ,,$-$'' na ,,$+$'' --- \textbf{minimum lokalne właściwe}; jeśli $f'$ ma stały znak po obu stronach $x_0$ --- brak ekstremum.
+        \item \textbf{Metoda II (druga pochodna):} jeśli $f$ jest różniczkowalna w otoczeniu $x_0$, $f'(x_0) = 0$ oraz istnieje $f''(x_0)$, to przy $f''(x_0) > 0$ w $x_0$ jest \textbf{minimum lokalne właściwe}, a przy $f''(x_0) < 0$ --- \textbf{maksimum lokalne właściwe}.
+        \item \textbf{Metoda III (wyższe pochodne):} jeśli $f'(x_0) = \dots = f^{(n-1)}(x_0) = 0$ oraz $f^{(n)}(x_0) \neq 0$ ($n \wlr 2$), to dla $n$ nieparzystego brak ekstremum, a dla $n$ parzystego w $x_0$ jest minimum właściwe ($f^{(n)}(x_0) > 0$) lub maksimum właściwe ($f^{(n)}(x_0) < 0$).
+    \end{enumerate}
+\end{tw}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.76]
+    \begin{scope}[xshift=0cm]
+        \draw[->, gray] (-1.4,0) -- (1.5,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.25) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!70!black, domain=-1.15:1.15, samples=50] plot (\x, {1.3 - 0.75*\x*\x});
+        \draw[dashed, red!75!black] (-0.75,1.3) -- (0.75,1.3);
+        \fill[red!75!black] (0,1.3) circle (2pt);
+        \node[font=\scriptsize, green!50!black] at (-0.85,1.5) {$f' > 0$};
+        \node[font=\scriptsize, red!75!black] at (0.85,1.5) {$f' < 0$};
+        \node[font=\scriptsize] at (0,-0.58) {Maksimum ($+ \to -$)};
+    \end{scope}
+    \begin{scope}[xshift=5.1cm]
+        \draw[->, gray] (-1.4,0) -- (1.5,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.25) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!70!black, domain=-1.15:1.15, samples=50] plot (\x, {0.35 + 0.75*\x*\x});
+        \draw[dashed, red!75!black] (-0.75,0.35) -- (0.75,0.35);
+        \fill[red!75!black] (0,0.35) circle (2pt);
+        \node[font=\scriptsize, red!75!black] at (-0.65,1.42) {$f' < 0$};
+        \node[font=\scriptsize, green!50!black] at (0.65,1.42) {$f' > 0$};
+        \node[font=\scriptsize] at (0,-0.58) {Minimum ($- \to +$)};
+    \end{scope}
+    \begin{scope}[xshift=10.2cm]
+        \draw[->, gray] (-1.4,0) -- (1.5,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.25) -- (0,1.75) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!70!black, domain=-1.0:1.0, samples=50] plot (\x, {0.82 + 0.68*\x*\x*\x});
+        \draw[dashed, red!75!black] (-0.75,0.82) -- (0.75,0.82);
+        \fill[red!75!black] (0,0.82) circle (2pt);
+        \node[font=\scriptsize, green!50!black] at (-0.82,1.4) {$f' > 0$};
+        \node[font=\scriptsize, green!50!black] at (0.88,0.42) {$f' > 0$};
+        \node[font=\scriptsize] at (0,-0.58) {Brak ekstremum: $x^3$ ($+ \to +$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Przykłady i kluczowe kontrprzykłady]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Badanie wielomianu:} dla $f(x) = x^3 - 3x$ mamy $f'(x) = 3(x-1)(x+1)$ i $f''(x) = 6x$. Funkcja rośnie na $(-\infty, -1]$ i $[1, +\infty)$, maleje na $[-1, 1]$; w $x = -1$ jest maksimum lokalne ($f''(-1) = -6 < 0$), a w $x = 1$ minimum lokalne ($f''(1) = 6 > 0$).
+        \item \textbf{Kontrprzykład $f(x) = x^3$:} $f'(0) = 0$, lecz funkcja jest ściśle rosnąca na $\R$ i nie ma w $0$ ekstremum (warunek $f' > 0$ nie jest konieczny do ścisłej monotoniczności, a warunek Fermata $f'(x_0) = 0$ nie jest dostateczny do ekstremum).
+        \item \textbf{Ekstremum bez pochodnej:} $f(x) = |x|$ osiąga ścisłe minimum lokalne w $x = 0$ (Metoda I działa: $f' < 0$ dla $x < 0$, $f' > 0$ dla $x > 0$), mimo że $f'(0)$ nie istnieje.
+        \item \textbf{Nierozstrzygnięcie Metody II:} dla $f(x) = x^4$ mamy $f'(0) = f''(0) = f'''(0) = 0$, ale $f^{(4)}(0) = 24 > 0$ ($n = 4$ parzyste $\implies$ minimum właściwe z Metody III; to samo daje Metoda I).
+        \item \textbf{Istotność założenia o przedziale:} dla $f(x) = -\frac{1}{x}$ na $\R \setminus \{0\}$ zachodzi $f'(x) = \frac{1}{x^2} > 0$ w całej dziedzinie, ale $f$ nie jest rosnąca na $\R \setminus \{0\}$, bo $-1 < 1$, a $f(-1) = 1 > -1 = f(1)$.
+    \end{enumerate}
+\end{przyklad}

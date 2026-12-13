@@ -1,0 +1,67 @@
+\zagadnienie{65}{Liczba zespolona i działania w \texorpdfstring{$\C$}{C}}{Definicja liczby zespolonej, zbiór liczb zespolonych oraz określenie na nim działań --- przykłady.}
+
+\begin{defi}[Zbiór liczb zespolonych i działania]
+    \textbf{Zbiorem liczb zespolonych} nazywamy zbiór par uporządkowanych liczb rzeczywistych $\C := \R^2 = \setof{(a, b)}{a, b \in \R}$ (z równością $(a, b) = (c, d) \iff a = c \wedge b = d$) wyposażony w dwa działania wewnętrzne --- \textbf{dodawanie} i \textbf{mnożenie}:
+    \[
+        (a, b) + (c, d) := (a + c,\; b + d), \qquad (a, b) \cdot (c, d) := (ac - bd,\; ad + bc).
+    \]
+    Elementy zbioru $\C$ nazywamy \textbf{liczbami zespolonymi}.
+\end{defi}
+
+\begin{tw}[Struktura ciała przemiennego]
+    Trójka $(\C, +, \cdot)$ jest \textbf{ciałem przemiennym}, tzn. dodawanie i mnożenie są łączne i przemienne, mnożenie jest rozdzielne względem dodawania, oraz istnieją:
+    \begin{enumerate}[label=(\arabic*)]
+        \item element neutralny dodawania (zero): $0_{\C} = (0, 0)$ oraz mnożenia (jedność): $1_{\C} = (1, 0) \neq 0_{\C}$;
+        \item element przeciwny do $z = (a, b)$: $-z = (-a, -b)$ (spełniający $z + (-z) = 0_{\C}$);
+        \item element odwrotny do każdego $z = (a, b) \neq (0, 0)$ (wówczas $a^2 + b^2 > 0$):
+        \[
+            z^{-1} = \left(\frac{a}{a^2 + b^2},\; \frac{-b}{a^2 + b^2}\right) \qquad \text{(gdyż } (a,b)\cdot z^{-1} = \left(\frac{a^2+b^2}{a^2+b^2},\, \frac{-ab+ba}{a^2+b^2}\right) = (1,0)\text{)}.
+        \]
+    \end{enumerate}
+    Odejmowanie i dzielenie definiuje się jako $z - w := z + (-w)$ oraz $\frac{z}{w} := z \cdot w^{-1}$ (dla $w \neq 0_{\C}$).
+\end{tw}
+
+\begin{uwaga}[Zanurzenie $\R \hookrightarrow \C$, jednostka urojona $i$ i brak porządku]
+    \leavevmode\par\vspace{1pt}
+    \begin{enumerate}[label=(\arabic*)]
+        \item Odwzorowanie $\fun{\iota}{\R}{\C}$, $\iota(a) = (a, 0)$, jest iniektywnym homomorfizmem ciał: $\iota(a+c)=\iota(a)+\iota(c)$ i $\iota(ac)=\iota(a)\iota(c)$. Pozwala to utożsamić $a \in \R$ z parą $(a, 0) \in \C$ i traktować $\R$ jako podciało ciała $\C$.
+        \item Liczbę $i := (0, 1) \in \C$ nazywamy \textbf{jednostką urojoną}. Spełnia ona równość $i^2 = (0,1)\cdot(0,1) = (-1, 0) = -1$. Każdą liczbę zespoloną $(a, b) \in \C$ zapisuje się jednoznacznie jako $(a, b) = (a, 0) + (b, 0)\cdot(0, 1) = a + bi$.
+        \item \textbf{Brak porządku zgodnego z działaniami:} w $\C$ nie istnieje relacja porządku liniowego $\mlr$ czyniąca $\C$ ciałem uporządkowanym. Gdyby istniała, kwadrat każdego elementu niezerowego byłby dodatni, skąd jednocześnie $1 = 1^2 > 0$ oraz $-1 = i^2 > 0$; dodając stronami, otrzymalibyśmy sprzeczność $0 = 1 + (-1) > 0$.
+    \end{enumerate}
+\end{uwaga}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.57\textwidth}
+        Niech $z_1 = (2, 1) = 2 + i$ oraz $z_2 = (-1, 3) = -1 + 3i$. Wówczas:
+        \begin{itemize}
+            \item $z_1 + z_2 = (2 - 1,\, 1 + 3) = (1, 4) = 1 + 4i$,
+            \item $z_1 - z_2 = (2 - (-1),\, 1 - 3) = (3, -2) = 3 - 2i$,
+            \item $z_1 \cdot z_2 = (2(-1) - 1\cdot 3,\; 2\cdot 3 + 1(-1)) = (-5, 5) = -5 + 5i$,
+            \item $z_2^{-1} = \left(\frac{-1}{(-1)^2 + 3^2},\; \frac{-3}{(-1)^2 + 3^2}\right) = \left(-\frac{1}{10},\; -\frac{3}{10}\right)$,
+            \item $\frac{z_1}{z_2} = (2, 1)\cdot\left(-\frac{1}{10}, -\frac{3}{10}\right) = \left(\frac{1}{10},\; -\frac{7}{10}\right) = \frac{1}{10} - \frac{7}{10}i$.
+        \end{itemize}
+        Geometrycznie liczby zespolone przedstawiamy jako punkty lub wektory na \textbf{płaszczyźnie Gaussa} ($\re$ --- oś pozioma, $\im$ --- pionowa); dodawanie odpowiada regule równoległoboku.
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.40\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.68, transform shape]
+            \draw[gray!25, very thin] (-2.2, -0.6) grid (3.2, 4.6);
+            \draw[->, >=Stealth, thick] (-2.3, 0) -- (3.4, 0) node[right] {\scriptsize $\re z$};
+            \draw[->, >=Stealth, thick] (0, -0.7) -- (0, 4.8) node[above] {\scriptsize $\im z$};
+            % Równoległobok
+            \fill[blue!8] (0,0) -- (2,1) -- (1,4) -- (-1,3) -- cycle;
+            \draw[gray!70, dashed] (2,1) -- (1,4) -- (-1,3);
+            % Wektory
+            \draw[->, >=Stealth, blue!70!black, very thick] (0,0) -- (2,1) node[right, font=\scriptsize] {$z_1 = (2,1)$};
+            \draw[->, >=Stealth, green!50!black, very thick] (0,0) -- (-1,3) node[left, font=\scriptsize] {$z_2 = (-1,3)$};
+            \draw[->, >=Stealth, red!75!black, very thick] (0,0) -- (1,4) node[above right, font=\scriptsize] {$z_1+z_2 = (1,4)$};
+            % Punkty i jednostka i
+            \fill[blue!70!black] (2,1) circle (2pt);
+            \fill[green!50!black] (-1,3) circle (2pt);
+            \fill[red!75!black] (1,4) circle (2pt);
+            \fill[black] (0,1) circle (1.8pt) node[left, font=\scriptsize] {$i$};
+            \fill[black] (1,0) circle (1.8pt) node[below, font=\scriptsize] {$1$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

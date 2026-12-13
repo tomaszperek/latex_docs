@@ -1,0 +1,87 @@
+\zagadnienie{165}{Przedział ufności i metoda funkcji centralnej}{Przedział ufności, przykłady.}
+
+\begin{defi}[Przedział ufności]
+    Niech $X = (X_1,\dots,X_n)$ będzie próbą prostą z modelu $\{P_\theta\}_{\theta\in\Theta}$, $g(\theta) \in \R$ szacowanym parametrem, a $\alpha \in (0,1)$ ustalonym poziomem istotności. \textbf{Przedziałem ufności} dla $g(\theta)$ na \textbf{poziomie ufności} $1-\alpha$ nazywamy losowy przedział $[L(X), U(X)]$ (gdzie $L(X) \mlr U(X)$ są statystykami) spełniający warunek:
+    \begin{equation*}
+        \forall_{\theta \in \Theta}\quad \PP_\theta\bigl(g(\theta) \in [L(X), U(X)]\bigr) \wlr 1 - \alpha
+    \end{equation*}
+    (dla rozkładów ciągłych dążymy do równości $= 1-\alpha$; analogicznie określa się przedziały jednostronne $(-\infty, U(X)]$ i $[L(X), \infty)$).
+\end{defi}
+
+\begin{uwaga}[Interpretacja częstościowa]
+    W statystyce klasycznej parametr $\theta$ jest \textbf{ustaloną, nielosową} liczbą, a losowy jest przedział $[L(X), U(X)]$. Dla konkretnej realizacji próby $x$ liczbowy przedział $[L(x), U(x)]$ albo zawiera $\theta$, albo nie --- niepoprawne jest zdanie, że „$\theta$ należy do $[L(x), U(x)]$ z prawdopodobieństwem $1-\alpha$”. Poprawnie: przy wielokrotnym niezależnym powtarzaniu procedury ok.\ $100(1-\alpha)\%$ wyznaczonych przedziałów pokryje prawdziwą wartość $\theta$.
+\end{uwaga}
+
+\begin{fakt}[Metoda funkcji centralnej]
+    Aby skonstruować przedział ufności, szukamy \textbf{funkcji centralnej} (ang.\ \textit{pivotal quantity}) $Q(X, \theta)$, której rozkład pod $P_\theta$ \textbf{nie zależy od nieznanych parametrów} (w tym parametrów zakłócających). Dobieramy kwantyle $q_1 < q_2$ tego rozkładu tak, aby $\PP_\theta(q_1 \mlr Q(X, \theta) \mlr q_2) = 1 - \alpha$ (najczęściej po $\alpha/2$ w każdym ogonie), po czym (korzystając z monotoniczności $Q$) rozwiązujemy nierówność względem szacowanego parametru, otrzymując $\theta \in [L(X), U(X)]$.
+\end{fakt}
+
+\begin{przyklad}[Trzy klasyczne przedziały ufności w modelu $N(\mu, \sigma^2)$]
+    Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} N(\mu, \sigma^2)$ ($n \wlr 2$, $\sigma > 0$), $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$, $S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2$. Kwantyle rzędu $p$ rozkładów $N(0,1)$, $t(k)$ i $\chi^2(k)$ oznaczamy przez $u_p$, $t_{k,p}$ oraz $\chi^2_{k,p}$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Dla $\mu$ przy znanym $\sigma$:} Funkcja centralna $Q = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \sim N(0,1)$. Z $\PP(|Q| \mlr u_{1-\alpha/2}) = 1-\alpha$:
+              \begin{equation*}
+                  \mu \in \left[\bar{X} - u_{1-\alpha/2}\frac{\sigma}{\sqrt{n}},\;\; \bar{X} + u_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}\right].
+              \end{equation*}
+              \emph{Przykład liczbowy:} dla $n=25$, $\bar{x}=10$, $\sigma=2$ i $1-\alpha=0{,}95$ ($u_{0{,}975} \approx 1{,}96$) otrzymujemy $[10 - 1{,}96\cdot\frac{2}{5},\, 10 + 1{,}96\cdot\frac{2}{5}] = [9{,}216;\, 10{,}784]$.
+        \item \textbf{Dla $\mu$ przy nieznanym $\sigma$:} Na mocy tw.\ Fishera $Q = \frac{\bar{X}-\mu}{S/\sqrt{n}} \sim t(n-1)$. Z symetrii $t(n-1)$:
+              \begin{equation*}
+                  \mu \in \left[\bar{X} - t_{n-1,\,1-\alpha/2}\frac{S}{\sqrt{n}},\;\; \bar{X} + t_{n-1,\,1-\alpha/2}\frac{S}{\sqrt{n}}\right].
+              \end{equation*}
+              Przy małym $n$ mnożnik kwantylowy jest wyraźnie większy niż w (1) ($t_{n-1, 1-\alpha/2} > u_{1-\alpha/2}$), więc przeciętnie (oraz dla $S = \sigma$) przedział jest szerszy; przy $n\to\infty$ różnica zanika.
+        \item \textbf{Dla $\sigma^2$ przy nieznanym $\mu$:} Z tw.\ Fishera $Q = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1)$. Z $\PP(\chi^2_{n-1,\alpha/2} \mlr Q \mlr \chi^2_{n-1,1-\alpha/2}) = 1-\alpha$ po odwróceniu nierówności otrzymujemy przedział niesymetryczny:
+              \begin{equation*}
+                  \sigma^2 \in \left[\frac{(n-1)S^2}{\chi^2_{n-1,\,1-\alpha/2}},\;\; \frac{(n-1)S^2}{\chi^2_{n-1,\,\alpha/2}}\right]
+              \end{equation*}
+              (dla $\sigma$ bierzemy pierwiastki końców; przy znanym $\mu$ zastępujemy $(n-1)S^2$ przez $\sum(X_i-\mu)^2$ i $n-1$ przez $n$).
+    \end{enumerate}
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    % Lewy panel: gestosc funkcji centralnej Q ~ N(0,1) i ogony alpha/2
+    \begin{scope}[shift={(0,0)}, xscale=0.92, yscale=4.3]
+        % Cieniowanie srodka 1-alpha
+        \fill[blue!16, domain=-1.96:1.96, samples=60]
+            (-1.96,0) -- plot (\x, {0.39894*exp(-0.5*\x*\x)}) -- (1.96,0) -- cycle;
+        % Cieniowanie ogonow alpha/2
+        \fill[red!35, domain=-3.3:-1.96, samples=30]
+            (-3.3,0) -- plot (\x, {0.39894*exp(-0.5*\x*\x)}) -- (-1.96,0) -- cycle;
+        \fill[red!35, domain=1.96:3.3, samples=30]
+            (1.96,0) -- plot (\x, {0.39894*exp(-0.5*\x*\x)}) -- (3.3,0) -- cycle;
+        \draw[->, gray!70] (-3.5,0) -- (3.6,0) node[right, black, font=\scriptsize] {$q$};
+        \draw[->, gray!70] (0,-0.02) -- (0,0.47) node[above, black, font=\scriptsize] {$f_Q(q)$};
+        \draw[blue!75!black, thick, domain=-3.3:3.3, samples=80, smooth] plot (\x, {0.39894*exp(-0.5*\x*\x)});
+        \draw[red!75!black, dashed] (-1.96,0) -- (-1.96,0.0584);
+        \draw[red!75!black, dashed] (1.96,0) -- (1.96,0.0584);
+        \node[below, font=\tiny] at (-1.96,-0.005) {$-u_{1-\alpha/2}$};
+        \node[below, font=\tiny] at (1.96,-0.005) {$u_{1-\alpha/2}$};
+        \node[blue!65!black, font=\scriptsize] at (0, 0.17) {$1-\alpha$};
+        \node[red!75!black, font=\scriptsize] at (-2.6, 0.12) {$\alpha/2$};
+        \node[red!75!black, font=\scriptsize] at (2.6, 0.12) {$\alpha/2$};
+        \draw[->, red!75!black, thin] (-2.5,0.09) -- (-2.28,0.025);
+        \draw[->, red!75!black, thin] (2.5,0.09) -- (2.28,0.025);
+    \end{scope}
+    % Prawy panel: interpretacja czestosciowa (realizacja losowych przedzialow)
+    \begin{scope}[shift={(6.85,0.05)}]
+        \draw[->, gray!70] (-2.1,0) -- (2.35,0) node[right, black, font=\scriptsize] {parametr};
+        \draw[red!75!black, dashed, thick] (0,0) -- (0,2.05) node[above, font=\scriptsize] {$\theta$ (ustalone)};
+        % 6 przedzialow pokrywajacych theta i 1 mijajacy (lacznie 7)
+        \foreach \y/\a/\b/\col in {
+            0.25/-0.95/0.85/blue!75!black,
+            0.50/-0.45/1.30/blue!75!black,
+            0.75/-1.35/0.35/blue!75!black,
+            1.00/0.35/1.95/red!75!black,
+            1.25/-0.80/0.90/blue!75!black,
+            1.50/-0.75/0.95/blue!75!black,
+            1.75/-0.25/1.45/blue!75!black%
+        }{
+            \draw[\col, thick] (\a,\y) -- (\b,\y);
+            \draw[\col, thick] (\a,\y-0.06) -- (\a,\y+0.06) (\b,\y-0.06) -- (\b,\y+0.06);
+            \fill[\col] ({(\a+\b)/2},\y) circle (1.3pt);
+        }
+        \node[red!75!black, font=\tiny, right] at (1.98, 1.00) {nie pokrywa $\theta$};
+        \node[blue!65!black, font=\tiny, align=center] at (-1.55, 1.66) {ok.\ $1-\alpha$\\pokrywa $\theta$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}

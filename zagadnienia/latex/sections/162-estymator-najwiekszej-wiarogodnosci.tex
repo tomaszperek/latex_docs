@@ -1,0 +1,69 @@
+\zagadnienie{162}{Estymator największej wiarogodności (ENW)}{Estymator największej wiarogodności. Przykłady.}
+
+\begin{defi}[Funkcja wiarogodności i ENW]
+    Niech $X = (X_1,\dots,X_n)$ będzie próbą prostą z rozkładu $P_\theta$ ($\theta \in \Theta \subs \R^k$) o gęstości (rozkład ciągły) lub funkcji prawdopodobieństwa (rozkład dyskretny) $f_\theta(x)$. Dla ustalonej realizacji próby $x = (x_1,\dots,x_n)$ \textbf{funkcją wiarogodności} oraz \textbf{funkcją log-wiarogodności} nazywamy funkcje parametru $\theta$:
+    \begin{equation*}
+        L(\theta; x) := \prod_{i=1}^n f_\theta(x_i), \qquad \ell(\theta; x) := \ln L(\theta; x) = \sum_{i=1}^n \ln f_\theta(x_i) \quad (\text{dla } L(\theta; x) > 0).
+    \end{equation*}
+    \textbf{Estymatorem największej wiarogodności} (ENW, ang.\ \textit{MLE}) parametru $\theta$ nazywamy statystykę $\hat{\theta}_{\mathrm{MLE}} = \hat{\theta}(X)$ o wartościach w $\Theta$ taką, że dla każdej realizacji $x$:
+    \begin{equation*}
+        L\bigl(\hat{\theta}(x); x\bigr) = \sup_{\theta \in \Theta} L(\theta; x) \qquad \text{(tj.\ } \hat{\theta}(x) \in \operatorname*{arg\,max}_{\theta \in \Theta} L(\theta; x)\text{)}.
+    \end{equation*}
+    Ponieważ $\ln$ jest ściśle rosnący, maksymalizujemy równoważnie $\ell$. Gdy $\Theta$ jest otwarte, a $\ell$ różniczkowalna, rozwiązujemy \textbf{równanie wiarogodności} $\nabla_\theta \ell(\theta; x) = 0$ (sprawdzając globalność maksimum).
+\end{defi}
+
+\begin{tw}[Własności ENW]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zasada niezmienniczości:} Jeżeli $\hat{\theta}$ jest ENW parametru $\theta$, a $\fun{g}{\Theta}{\Gamma}$ jest dowolną funkcją (niekoniecznie różnowartościową), to $g(\hat{\theta})$ jest ENW parametru $\eta = g(\theta)$ (maksymalizującym profilową wiarogodność $\tilde{L}(\eta) := \sup_{\theta\colon g(\theta)=\eta} L(\theta)$).
+        \item \textbf{Własności asymptotyczne:} Przy standardowych warunkach regularności (m.in.\ $\theta \in \Int\Theta$, identyfikowalność, niezależność nośnika $f_\theta$ od $\theta$, gładkość w $\theta$, skończona i dodatnio określona macierz informacji Fishera $I(\theta) = \EE_\theta[\nabla_\theta \ln f_\theta(X_1)\,\nabla_\theta \ln f_\theta(X_1)^T]$; dla $k=1$: $I(\theta) = \EE_\theta[(\partial_\theta \ln f_\theta(X_1))^2] > 0$) ciąg ENW $(\hat{\theta}_n)$ jest:
+              \textbf{zgodny} ($\hat{\theta}_n \xrightarrow{\PP_\theta} \theta$), \textbf{asymptotycznie normalny} i \textbf{asymptotycznie efektywny}:
+              \begin{equation*}
+                  \sqrt{n}\,(\hat{\theta}_n - \theta) \xrightarrow{\;d\;} N_k\bigl(0,\, I(\theta)^{-1}\bigr) \qquad (n \to \infty).
+              \end{equation*}
+    \end{enumerate}
+\end{tw}
+
+\begin{przyklad}[Rozkład Poissona $\mathrm{Pois}(\lambda)$ --- równanie wiarogodności]
+    Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Pois}(\lambda)$, $\lambda \in \Theta = [0,\infty)$ (gdzie $\mathrm{Pois}(0)=\delta_0$), $f_\lambda(k) = e^{-\lambda}\frac{\lambda^k}{k!}$ ($k \in \N$). Dla realizacji $x = (x_1,\dots,x_n)$ z $S := \sum_{i=1}^n x_i > 0$ mamy:
+    \begin{equation*}
+        L(\lambda; x) = e^{-n\lambda}\frac{\lambda^S}{\prod_{i=1}^n x_i!}, \qquad \ell(\lambda; x) = -n\lambda + S\ln\lambda - \sum_{i=1}^n \ln(x_i!).
+    \end{equation*}
+    Różniczkując po $\lambda$: $\ell'(\lambda) = -n + \frac{S}{\lambda} = 0 \iff \lambda = \frac{S}{n} = \bar{x}$. Ponieważ $\ell''(\lambda) = -\frac{S}{\lambda^2} < 0$ na $(0,\infty)$, jest to jedyne maksimum globalne; dla $S = 0$ funkcja $L(\lambda) = e^{-n\lambda}$ osiąga maksimum na $\Theta = [0,\infty)$ w $\lambda = 0 = \bar{x}$ (przy otwartym $\Theta=(0,\infty)$ dla $S=0$ ENW nie istnieje). Zatem $\hat{\lambda}_{\mathrm{MLE}} = \bar{X}$. Z zasady niezmienniczości ENW parametru $\PP_\lambda(X_1 = 0) = e^{-\lambda}$ wynosi $\widehat{e^{-\lambda}} = e^{-\bar{X}}$.
+\end{przyklad}
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{przyklad}[Rozkład $U(0,\theta)$ --- maksimum na brzegu]
+    Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} U(0,\theta)$, $\theta > 0$. Gęstość $f_\theta(t) = \frac{1}{\theta}\mathbf{1}_{[0,\theta]}(t)$ zależy nośnikiem od $\theta$. Dla realizacji $x_1,\dots,x_n \wlr 0$ i $x_{(n)} := \max_{1\mlr i \mlr n} x_i > 0$:
+    \begin{equation*}
+        L(\theta; x) = \frac{1}{\theta^n}\prod_{i=1}^n \mathbf{1}_{[0,\theta]}(x_i) = \frac{1}{\theta^n}\,\mathbf{1}_{[x_{(n)},\,\infty)}(\theta).
+    \end{equation*}
+    Równanie $\ell'(\theta) = -\frac{n}{\theta} = 0$ nie ma rozwiązań! Funkcja $L(\theta)$ wynosi $0$ dla $\theta < x_{(n)}$, a na $[x_{(n)}, \infty)$ ściśle maleje, więc maksimum globalne przypada na lewym brzegu: $\hat{\theta}_{\mathrm{MLE}} = X_{(n)} = \max_{1\mlr i \mlr n} X_i$. Estymator ten jest obciążony ($\EE_\theta[X_{(n)}] = \frac{n}{n+1}\theta$), ale zgodny i zbiega szybciej ($O_{\PP}(n^{-1})$ zamiast $O_{\PP}(n^{-1/2})$).
+\end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=0.80]
+        \draw[->, gray!70] (-0.2,0) -- (5.1,0) node[right, black, font=\scriptsize] {$\theta$};
+        \draw[->, gray!70] (0,-0.2) -- (0,3.15) node[above, black, font=\scriptsize] {$L(\theta; x)$};
+        % Zero dla theta < x_(n) = 1.65
+        \draw[blue!75!black, very thick] (0,0) -- (1.65,0);
+        \filldraw[fill=white, draw=blue!75!black, thick] (1.65,0) circle (2.1pt);
+        % Krzywa theta^{-n} przeskalowana: dla theta >= 1.65, f(t) = 2.55 * (1.65/t)^3
+        \draw[blue!75!black, very thick, domain=1.65:4.85, samples=80, smooth]
+            plot (\x, {2.55*(1.65/\x)^3});
+        \fill[red!75!black] (1.65,2.55) circle (2.5pt);
+        % Linie pomocnicze
+        \draw[dashed, red!75!black] (1.65,0) -- (1.65,2.55);
+        \draw[dashed, gray!65] (0,2.55) -- (1.65,2.55);
+        \node[below, red!75!black, font=\scriptsize] at (1.65,-0.05) {$\hat{\theta}_{\mathrm{MLE}} = x_{(n)}$};
+        \node[left, font=\scriptsize] at (0,2.55) {$x_{(n)}^{-n}$};
+        \node[blue!75!black, font=\scriptsize] at (3.35, 1.05) {$L(\theta) = \theta^{-n}$};
+        \node[gray!65!black, font=\tiny] at (0.82, 0.25) {$L(\theta)=0$};
+        \node[red!75!black, font=\scriptsize, anchor=west] at (1.92, 2.72) {maksimum na brzegu};
+        \draw[->, red!75!black, thin] (1.90, 2.68) -- (1.71, 2.58);
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}
+    W ogólnym przypadku ENW nie musi być nieobciążony (np.\ $S_n^2 = \frac{1}{n}\sum (X_i-\bar{X})^2$ dla $\sigma^2$ w $N(\mu,\sigma^2)$), jedyny ani w ogóle istnieć (gdy supremum $L$ nie jest osiągane na $\Theta$).
+\end{uwaga}

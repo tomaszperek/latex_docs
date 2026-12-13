@@ -1,0 +1,82 @@
+\zagadnienie{108}{Rząd elementu grupy i inwolucje}{Definicja rzędu elementu grupy. Inwolucje. Przykłady.}
+
+\begin{defi}[Rząd elementu grupy]
+    Niech $(G, \cdot)$ będzie grupą i $g \in G$. \textbf{Rzędem elementu} $g$ (ozn. $\operatorname{ord}(g)$ lub $|g|$) nazywamy najmniejszą liczbę naturalną dodatnią $k$ taką, że $g^k = e$, o ile taka istnieje; w przeciwnym razie mówimy, że $g$ ma \textbf{rząd nieskończony}:
+    \[
+        \operatorname{ord}(g) := \begin{cases}
+            \min\setof{k \in \N_+}{g^k = e}, & \text{jeśli } \exists k \in \N_+:\; g^k = e, \\
+            \infty, & \text{jeśli } \forall k \in \N_+:\; g^k \neq e.
+        \end{cases}
+    \]
+    Jedynym elementem rzędu $1$ w grupie $G$ jest element neutralny $e$.
+\end{defi}
+
+\begin{tw}[Własności rzędu elementu]
+    Dla dowolnych elementów $g, x, a, b$ grupy $G$ zachodzą:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\operatorname{ord}(g) = |\langle g \rangle|$ (rząd elementu równa się rzędowi generowanej przezeń podgrupy cyklicznej); stąd w grupie skończonej każdy element ma rząd skończony i $\operatorname{ord}(g) \mid |G|$.
+        \item Jeśli $\operatorname{ord}(g) = n < \infty$, to dla dowolnych $m, r, s \in \Z$:
+        \[
+            g^m = e \iff n \mid m, \qquad g^r = g^s \iff r \equiv s \pmod{n}.
+        \]
+        \item Jeśli $\operatorname{ord}(g) = n < \infty$ oraz $k \in \Z$, to $\operatorname{ord}(g^k) = \dfrac{n}{\NWD(n, k)}$.
+        \item $\operatorname{ord}(g^{-1}) = \operatorname{ord}(g)$ oraz $\operatorname{ord}(xgx^{-1}) = \operatorname{ord}(g)$ (rząd jest niezmiennikiem sprzężenia).
+        \item Jeśli $ab = ba$, elementy $a, b$ mają rzędy skończone oraz $\NWD(\operatorname{ord}(a), \operatorname{ord}(b)) = 1$, to $\operatorname{ord}(ab) = \operatorname{ord}(a)\operatorname{ord}(b)$.
+    \end{enumerate}
+\end{tw}
+
+\begin{defi}[Inwolucja]
+    Element $g \in G$ nazywamy \textbf{inwolucją}, jeśli $\operatorname{ord}(g) = 2$, tzn. $g \neq e$ oraz $g^2 = e$ (równoważnie: $g \neq e$ oraz $g = g^{-1}$).
+\end{defi}
+
+\begin{fakt}[Istnienie inwolucji w grupie parzystego rzędu]
+    Każda skończona grupa $G$ parzystego rzędu ma nieparzystą liczbę inwolucji (w szczególności co najmniej jedną).
+\end{fakt}
+\begin{dow}
+    Zbiór $G \setminus \{e\}$ ma nieparzystą moc $|G| - 1$. Elementy spełniające $g \neq g^{-1}$ rozpadają się na parami rozłączne pary $\{g, g^{-1}\}$, dając łącznie parzystą liczbę elementów. Pozostałe elementy zbioru $G \setminus \{e\}$ spełniają $g = g^{-1}$, są więc inwolucjami; ich liczba jest zatem nieparzysta, czyli co najmniej $1$.
+\end{dow}
+
+\begin{przyklad}[Rzędy elementów i inwolucje]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.58\textwidth}
+        \begin{itemize}
+            \item W $(\Z, +)$: $\operatorname{ord}(0) = 1$, każdy $k \neq 0$ ma rząd $\infty$ (brak inwolucji).
+            \item W $(\Z_{12}, +_{12})$: $\operatorname{ord}(4) = \frac{12}{\NWD(12, 4)} = 3$, $\operatorname{ord}(5) = 12$; jedyną inwolucją jest $6$.
+            \item W $S_n$: rząd permutacji jest równy $\operatorname{NWW}$ długości jej rozłącznych cykli, np. $\operatorname{ord}\bigl((123)(45)\bigr) = \operatorname{NWW}(3, 2) = 6$. Inwolucjami w $S_n$ są dokładnie transpozycje i iloczyny rozłącznych transpozycji, np. $(12)$ oraz $(12)(34)$.
+            \item W $D_n$: wszystkie $n$ symetrii osiowych są inwolucjami; dla $n$ parzystego inwolucją jest także półobrót $r^{n/2}$.
+            \item Sprzężenie $z \mapsto \bar{z}$ w $\operatorname{Aut}(\C)$ oraz macierze odbić w $GL_2(\R)$ (np. $\diag(1, -1)$) są inwolucjami.
+            \item \emph{Uwaga o braku przemienności:} w $GL_2(\R)$ macierze $A = \bigl(\begin{smallmatrix}1 & 1 \\ 0 & -1\end{smallmatrix}\bigr)$ i $B = \bigl(\begin{smallmatrix}1 & 0 \\ 0 & -1\end{smallmatrix}\bigr)$ są inwolucjami, lecz $AB = \bigl(\begin{smallmatrix}1 & -1 \\ 0 & 1\end{smallmatrix}\bigr)$ ma rząd $\infty$.
+        \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.40\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.86, transform shape]
+            % Górny schemat: parowanie g <-> g^{-1} w grupie parzystego rzędu (np. Z_6)
+            \draw[rounded corners=5pt, fill=gray!6, draw=gray!55] (-2.25, 0.75) rectangle (2.25, 2.75);
+            \node[font=\scriptsize\bfseries, gray!70!black] at (0, 2.52) {Parowanie $g \leftrightarrow g^{-1}$ ($|G|=6$ parzyste)};
+            \node[circle, draw=black, fill=white, inner sep=1.5pt, font=\scriptsize] (e) at (-1.55, 1.55) {$e$};
+            \node[circle, draw=red!75!black, fill=red!12, thick, inner sep=1.5pt, font=\scriptsize\bfseries] (inv) at (-0.65, 1.55) {$s$};
+            \node[circle, draw=blue!70!black, fill=blue!10, inner sep=1.2pt, font=\scriptsize] (a1) at (0.35, 1.95) {$a$};
+            \node[circle, draw=blue!70!black, fill=blue!10, inner sep=1pt, font=\tiny] (a2) at (0.35, 1.15) {$a^{-1}$};
+            \node[circle, draw=blue!70!black, fill=blue!10, inner sep=1.2pt, font=\scriptsize] (b1) at (1.55, 1.95) {$b$};
+            \node[circle, draw=blue!70!black, fill=blue!10, inner sep=1pt, font=\tiny] (b2) at (1.55, 1.15) {$b^{-1}$};
+            \draw[<->, >=Stealth, blue!70!black, thick] (a1) -- (a2);
+            \draw[<->, >=Stealth, blue!70!black, thick] (b1) -- (b2);
+            \draw[->, >=Stealth, red!75!black, thick] (inv) edge[loop above, looseness=6] (inv);
+            \node[font=\tiny, red!75!black] at (-0.65, 0.96) {$s^2=e$};
+            % Dolny schemat: rozkład inwolucji (12)(34)(5) w S_5
+            \draw[rounded corners=5pt, fill=blue!4, draw=blue!35] (-2.25, -1.25) rectangle (2.25, 0.45);
+            \node[font=\scriptsize\bfseries, blue!65!black] at (0, 0.22) {Inwolucja $\sigma = (1\,2)(3\,4) \in S_5$};
+            \node[circle, draw=red!75!black, fill=red!10, inner sep=1.5pt, font=\scriptsize] (p1) at (-1.7, -0.55) {$1$};
+            \node[circle, draw=red!75!black, fill=red!10, inner sep=1.5pt, font=\scriptsize] (p2) at (-0.65, -0.55) {$2$};
+            \node[circle, draw=red!75!black, fill=red!10, inner sep=1.5pt, font=\scriptsize] (p3) at (0.25, -0.55) {$3$};
+            \node[circle, draw=red!75!black, fill=red!10, inner sep=1.5pt, font=\scriptsize] (p4) at (1.3, -0.55) {$4$};
+            \node[circle, draw=green!50!black, fill=green!10, inner sep=1.5pt, font=\scriptsize] (p5) at (1.92, -0.55) {$5$};
+            \draw[->, >=Stealth, red!75!black, thick, bend left=28] (p1) to (p2);
+            \draw[->, >=Stealth, red!75!black, thick, bend left=28] (p2) to (p1);
+            \draw[->, >=Stealth, red!75!black, thick, bend left=28] (p3) to (p4);
+            \draw[->, >=Stealth, red!75!black, thick, bend left=28] (p4) to (p3);
+            \draw[->, >=Stealth, green!50!black, thick] (p5) edge[loop above, looseness=6] (p5);
+            \node[font=\tiny, gray!70!black] at (0, -1.08) {cykle długości $\mlr 2$ (co najmniej jeden długości $2$)};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

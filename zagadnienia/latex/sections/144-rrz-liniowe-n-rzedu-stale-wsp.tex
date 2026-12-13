@@ -1,0 +1,70 @@
+\zagadnienie{144}{RRZ liniowe \texorpdfstring{$n$}{n}-tego rzędu o stałych współczynnikach}{Definicja równania różniczkowego zwyczajnego liniowego n-tego rzędu o stałych współczynnikach -- równanie jednorodne i niejednorodne. Równanie i wielomian charakterystyczny. Układ fundamentalny.}
+
+\begin{defi}[Równanie liniowe $n$-tego rzędu o stałych współczynnikach]
+    \textbf{Równaniem różniczkowym zwyczajnym liniowym $n$-tego rzędu o stałych współczynnikach} nazywamy równanie:
+    \begin{equation*}
+        L[y] := a_n y^{(n)} + a_{n-1} y^{(n-1)} + \dots + a_1 y' + a_0 y = f(x),
+    \end{equation*}
+    gdzie $a_0, a_1, \dots, a_n \in \R$, $a_n \neq 0$, a $f \in C(I)$ na przedziale otwartym $I \subs \R$. Jeśli $f(x) \equiv 0$, równanie $L[y] = 0$ nazywamy \textbf{jednorodnym}, w przeciwnym przypadku --- \textbf{niejednorodnym}.
+\end{defi}
+
+\begin{defi}[Wielomian charakterystyczny, układ fundamentalny i wrońskian]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Wielomianem charakterystycznym} równania $L[y] = 0$ nazywamy wielomian stopnia $n$:
+        \begin{equation*}
+            P(\lambda) := a_n \lambda^n + a_{n-1}\lambda^{n-1} + \dots + a_1 \lambda + a_0,
+        \end{equation*}
+        a równanie algebraiczne $P(\lambda) = 0$ --- \textbf{równaniem charakterystycznym} (wynika z tożsamości $L[e^{\lambda x}] = P(\lambda)\,e^{\lambda x}$).
+        \item Zbiór $\ker L$ wszystkich rozwiązań równania jednorodnego $L[y] = 0$ na $\R$ tworzy $n$-wymiarową przestrzeń liniową (odwzorowanie $y \mapsto (y(x_0), y'(x_0), \dots, y^{(n-1)}(x_0))^T$ jest izomorfizmem $\ker L \cong \R^n$). Dowolną bazę $(y_1, \dots, y_n)$ tej przestrzeni nazywamy \textbf{układem fundamentalnym rozwiązań}.
+        \item \textbf{Wrońskianem} (wyznacznikiem Wrońskiego) funkcji $y_1, \dots, y_n \in C^{n-1}(I)$ nazywamy funkcję:
+        \begin{equation*}
+            W(y_1, \dots, y_n)(x) := \det\bigl(y_j^{(i-1)}(x)\bigr)_{i,j=1}^{n} = \begin{vmatrix} y_1(x) & \dots & y_n(x) \\[-2pt] \vdots & \ddots & \vdots \\[-2pt] y_1^{(n-1)}(x) & \dots & y_n^{(n-1)}(x) \end{vmatrix}.
+        \end{equation*}
+        Rozwiązania $y_1, \dots, y_n$ równania $L[y] = 0$ tworzą układ fundamentalny $\iff$ są liniowo niezależne na $I$ $\iff$ $W(x_0) \neq 0$ w pewnym $x_0 \in I$ $\iff$ $W(x) \neq 0$ dla każdego $x \in I$ (ze wzoru Liouville'a--Ostrogradskiego: $W(x) = W(x_0)\,e^{-\frac{a_{n-1}}{a_n}(x - x_0)}$).
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Konstrukcja układu fundamentalnego z pierwiastków $P(\lambda)$]
+    Na mocy zasadniczego twierdzenia algebry wielomian $P(\lambda) \in \R[\lambda]$ ma dokładnie $n$ pierwiastków zespolonych (liczonych z krotnościami), przy czym pierwiastki nierzeczywiste występują parami sprzężonymi. Rzeczywisty układ fundamentalny równania $L[y] = 0$ tworzą funkcje przyporządkowane wszystkim pierwiastkom $P(\lambda) = 0$:
+    \begin{itemize}
+        \item każdemu \textbf{pierwiastkowi rzeczywistemu} $\lambda_0 \in \R$ krotności $k$ odpowiada $k$ funkcji:
+        $e^{\lambda_0 x},\; x e^{\lambda_0 x},\; \dots,\; x^{k-1} e^{\lambda_0 x}$;
+        \item każdej parze \textbf{pierwiastków zespolonych sprzężonych} $\alpha \pm i\beta$ ($\beta > 0$) krotności $k$ odpowiada $2k$ funkcji:
+        $e^{\alpha x}\cos(\beta x),\; e^{\alpha x}\sin(\beta x),\; x e^{\alpha x}\cos(\beta x),\; x e^{\alpha x}\sin(\beta x),\; \dots,\; x^{k-1} e^{\alpha x}\cos(\beta x),\; x^{k-1} e^{\alpha x}\sin(\beta x)$.
+    \end{itemize}
+    Rozwiązanie ogólne równania jednorodnego ma postać $y_0(x) = \sum_{j=1}^n C_j y_j(x)$ ($C_j \in \R$), a równania niejednorodnego --- $y(x) = y_0(x) + y_s(x)$, gdzie $y_s$ jest dowolnym rozwiązaniem szczególnym równania $L[y] = f(x)$.
+\end{tw}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.55\textwidth}
+        \textbf{1. Równanie III rzędu:} $y''' - 3y'' + 4y' - 2y = 0$.\\
+        Wielomian charakterystyczny: $P(\lambda) = \lambda^3 - 3\lambda^2 + 4\lambda - 2 = (\lambda - 1)(\lambda^2 - 2\lambda + 2)$. Pierwiastki: $\lambda_1 = 1$ (jednokrotny) oraz $\lambda_{2,3} = 1 \pm i$ ($\alpha = 1, \beta = 1$). Układ fundamentalny: $(e^x,\; e^x\cos x,\; e^x\sin x)$, rozwiązanie ogólne: $y(x) = e^x(C_1 + C_2\cos x + C_3\sin x)$.\\[2pt]
+        \textbf{2. Oscylator tłumiony II rzędu:} $y'' + 2\gamma y' + y = 0$ z $y(0) = 1$, $y'(0) = 0$; tutaj $P(\lambda) = \lambda^2 + 2\gamma\lambda + 1$, $\Delta = 4(\gamma^2 - 1)$:
+        \begin{itemize}
+            \item $\gamma = 1{,}25$ ($\Delta > 0$): $\lambda = -\frac{1}{2}, -2$, $y = \frac{4}{3}e^{-x/2} - \frac{1}{3}e^{-2x}$;
+            \item $\gamma = 1$ ($\Delta = 0$): $\lambda = -1$ (podwójny), $y = (1 + x)e^{-x}$;
+            \item $\gamma = 0{,}25$ ($\Delta < 0$): $\lambda = -\frac{1}{4} \pm i\omega$ ($\omega = \frac{\sqrt{15}}{4}$), drgania tłumione $y = e^{-x/4}\bigl(\cos\omega x + \frac{1}{4\omega}\sin\omega x\bigr)$.
+        \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.43\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.72, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-0.25, 0) -- (6.0, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -1.35) -- (0, 2.35) node[above, font=\scriptsize] {$y$};
+            % Skala: 1 jednostka x = 0.8 cm, 1 jednostka y = 1.8 cm
+            % Delta > 0 (gamma = 1.25): y = (4/3)e^{-x/2} - (1/3)e^{-2x}
+            \draw[blue!70!black, very thick, domain=0:7.0, samples=70] plot ({0.8*\x}, {1.8*((4/3)*exp(-0.5*\x) - (1/3)*exp(-2*\x))});
+            % Delta = 0 (gamma = 1): y = (1 + x)e^{-x}
+            \draw[green!50!black, very thick, dashed, domain=0:7.0, samples=70] plot ({0.8*\x}, {1.8*(1 + \x)*exp(-\x)});
+            % Delta < 0 (gamma = 0.25): omega = sqrt(15)/4 = 0.96825
+            \draw[red!75!black, very thick, domain=0:7.0, samples=100] plot ({0.8*\x}, {1.8*exp(-0.25*\x)*(cos(deg(0.96825*\x)) + 0.2582*sin(deg(0.96825*\x)))});
+            % Punkt (0, 1)
+            \fill[black] (0, 1.8) circle (2.2pt) node[left, font=\scriptsize] {$1$};
+            % Legenda w prawym górnym rogu
+            \draw[blue!70!black, very thick] (3.0, 2.05) -- (3.5, 2.05) node[right, font=\scriptsize, black] {$\Delta > 0$};
+            \draw[green!50!black, very thick, dashed] (3.0, 1.60) -- (3.5, 1.60) node[right, font=\scriptsize, black] {$\Delta = 0$};
+            \draw[red!75!black, very thick] (3.0, 1.15) -- (3.5, 1.15) node[right, font=\scriptsize, black] {$\Delta < 0$};
+            \node[font=\scriptsize] at (2.8, -1.6) {Rozwiązania $y'' + 2\gamma y' + y = 0$ ($y(0)=1, y'(0)=0$)};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

@@ -1,0 +1,78 @@
+\zagadnienie{30}{Jednostajna ciągłość a ciągłość i warunek Lipschitza}{Definicja funkcji jednostajnie ciągłej. Czy jednostajna ciągłość implikuje ciągłość funkcji, i na odwrót? Warunek Lipschitza i jego związek z jednostajną ciągłością. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Jednostajna ciągłość]
+    Funkcję $\fun{f}{D}{\R}$ ($D \subs \R$) nazywamy \textbf{jednostajnie ciągłą na zbiorze $D$}, jeżeli
+    \begin{equation*}
+        \forall\,\eps > 0\;\exists\,\delta > 0\;\forall\,x, y \in D:\quad |x - y| < \delta \implies |f(x) - f(y)| < \eps.
+    \end{equation*}
+    Kluczowa różnica wobec zwykłej ciągłości na $D$ polega na kolejności kwantyfikatorów: w jednostajnej ciągłości liczba $\delta = \delta(\eps)$ jest \textbf{wspólna dla całego zbioru $D$} (nie zależy od wyboru punktu $x$), podczas gdy w zwykłej ciągłości dobieramy $\delta = \delta(\eps, x_0)$ lokalnie w każdym punkcie $x_0 \in D$.
+\end{defi}
+
+\begin{defi}[Warunek Lipschitza]
+    Mówimy, że funkcja $\fun{f}{D}{\R}$ spełnia na $D$ \textbf{warunek Lipschitza} (jest \textbf{lipschitzowska}) ze stałą $L \wlr 0$, jeżeli
+    \begin{equation*}
+        \forall\,x, y \in D:\qquad |f(x) - f(y)| \mlr L\,|x - y|.
+    \end{equation*}
+\end{defi}
+
+\begin{tw}[Związki między warunkiem Lipschitza, jednostajną ciągłością i ciągłością]
+    Dla funkcji $\fun{f}{D}{\R}$ zachodzi łańcuch implikacji:
+    \begin{equation*}
+        \text{$f$ lipschitzowska na $D$} \;\;\Longrightarrow\;\; \text{$f$ jednostajnie ciągła na $D$} \;\;\Longrightarrow\;\; \text{$f$ ciągła na $D$}.
+    \end{equation*}
+    Żadna z implikacji odwrotnych w ogólności \textbf{nie zachodzi}. Jednak:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Twierdzenie Cantora (Heinego--Cantora):} jeśli $D = [a, b]$ jest przedziałem domkniętym i ograniczonym (ogólniej: zbiorem zwartym), to każda funkcja ciągła na $[a, b]$ jest na nim \textbf{jednostajnie ciągła}.
+        \item \textbf{Kryterium pochodnej dla warunku Lipschitza:} jeśli $I \subs \R$ jest przedziałem, a $f$ jest różniczkowalna na $I$ z ograniczoną pochodną $|f'(x)| \mlr M$ dla $x \in I$, to $f$ jest lipschitzowska na $I$ ze stałą $L = M$ (wprost z twierdzenia Lagrange'a: $|f(x) - f(y)| = |f'(c)|\,|x - y| \mlr M|x - y|$).
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}[Dowód obu implikacji]
+    \textbf{Lipschitz $\implies$ jedn. ciągła:} niech $|f(x)-f(y)| \mlr L|x-y|$ z $L \wlr 0$. Dla ustalonego $\eps > 0$ połóżmy $\delta := \frac{\eps}{L+1} > 0$. Wówczas dla każdych $x, y \in D$ z $|x-y| < \delta$ mamy $|f(x)-f(y)| \mlr L|x-y| \mlr \frac{L}{L+1}\eps < \eps$.
+
+    \textbf{Jedn. ciągła $\implies$ ciągła:} ustalmy dowolny punkt $x_0 \in D$ oraz $\eps > 0$. Dobierając $\delta > 0$ z definicji jednostajnej ciągłości i kładąc $y = x_0$, dostajemy $\forall\,x\in D:\; |x-x_0|<\delta \implies |f(x)-f(x_0)|<\eps$, czyli ciągłość w $x_0$.
+\end{dow}
+
+\vspace{2pt}
+\noindent\begin{minipage}[c]{0.51\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.82]
+        \node[draw=green!50!black, fill=green!8, rounded corners=3pt, font=\scriptsize\bfseries, align=center, inner sep=4pt] (L) at (0,2.2) {Lipschitzowska};
+        \node[draw=blue!70!black, fill=blue!8, rounded corners=3pt, font=\scriptsize\bfseries, align=center, inner sep=4pt] (U) at (0,1.1) {Jednostajnie ciągła};
+        \node[draw=orange!80!black, fill=orange!8, rounded corners=3pt, font=\scriptsize\bfseries, align=center, inner sep=4pt] (C) at (0,0.0) {Ciągła na $D$};
+        \draw[-{Stealth[scale=0.8]}, thick, green!50!black] (L) -- (U);
+        \draw[-{Stealth[scale=0.8]}, thick, blue!70!black] (U) -- (C);
+        \draw[-{Stealth[scale=0.8]}, thick, red!75!black, dashed] (U.east) to[bend right=35] node[right, font=\tiny, align=left] {$\not\Longrightarrow$ np. $\sqrt{x}$\\na $[0,1]$} (L.east);
+        \draw[-{Stealth[scale=0.8]}, thick, red!75!black, dashed] (C.east) to[bend right=35] node[right, font=\tiny, align=left] {$\not\Longrightarrow$ np. $x^2$ na $\R$,\\$1/x$ na $(0,1)$} (U.east);
+        \draw[-{Stealth[scale=0.8]}, thick, blue!70!black] (C.west) to[bend left=40] node[left, font=\tiny, align=right] {tw. Cantora\\dla $D=[a,b]$} (U.west);
+    \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.82]
+        \draw[->, gray] (-0.25,0) -- (3.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.25) -- (0,2.75) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!70!black, domain=0.33:3.5, samples=80] plot (\x, {0.85/\x});
+        \node[blue!70!black, font=\scriptsize] at (2.85,1.05) {$f(x) = \frac{1}{x}$};
+        % Pasek pionowy eps=0.55 blisko 0 (x w [0.36, 0.48]) -> waskie delta1
+        \fill[red!18] (0,1.8) rectangle (0.472,2.35);
+        \draw[red!75!black, dotted] (0.362,0) -- (0.362,2.35) (0.472,0) -- (0.472,1.8);
+        \draw[red!75!black, thick] (0.362,-0.12) -- (0.472,-0.12) node[midway, below, font=\tiny] {$\delta_1$};
+        \draw[red!75!black, <->] (-0.12,1.8) -- (-0.12,2.35) node[midway, left, font=\tiny] {$\eps$};
+        % Pasek pionowy eps=0.55 dalej (y w [0.4, 0.95]) -> szerokie delta2
+        \fill[green!18] (0,0.4) rectangle (2.125,0.95);
+        \draw[green!50!black, dotted] (0.895,0) -- (0.895,0.95) (2.125,0) -- (2.125,0.4);
+        \draw[green!50!black, thick] (0.895,-0.12) -- (2.125,-0.12) node[midway, below, font=\tiny] {$\delta_2 \gg \delta_1$};
+        \draw[green!50!black, <->] (-0.12,0.4) -- (-0.12,0.95) node[midway, left, font=\tiny] {$\eps$};
+        \node[font=\tiny, align=center] at (2.15,2.15) {Przy $x \to 0^+$ dla stałego $\eps$\\potrzeba $\delta \to 0$};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Przykłady i kontrprzykłady]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Funkcje lipschitzowskie (więc jednostajnie ciągłe):} $f(x) = ax + b$ ($L = |a|$), $f(x) = |x|$ ($L = 1$), $\sin x$ i $\cos x$ na $\R$ ($|\sin' x| \mlr 1 \implies L = 1$), każda funkcja klasy $C^1$ na przedziale domkniętym $[a, b]$.
+        \item \textbf{Jednostajnie ciągła, ale NIE lipschitzowska:} $f(x) = \sqrt{x}$ na $[0, 1]$ (a nawet na $[0, \infty)$). Jest ciągła na zwartym $[0, 1]$, więc jednostajnie ciągła (dla $[0, \infty)$: $|\sqrt{x}-\sqrt{y}| \mlr \sqrt{|x-y|} < \eps$ dla $|x-y| < \eps^2$). Nie spełnia jednak warunku Lipschitza, ponieważ dla $y = 0$ i $x > 0$ iloraz $\frac{|\sqrt{x}-\sqrt{0}|}{|x-0|} = \frac{1}{\sqrt{x}} \xrightarrow{x \to 0^+} +\infty$.
+        \item \textbf{Ciągła, ale NIE jednostajnie ciągła (dziedzina nieograniczona):} $f(x) = x^2$ na $\R$. Dla ciągów $x_n = n + \frac{1}{n}$ oraz $y_n = n$ zachodzi $|x_n - y_n| = \frac{1}{n} \to 0$, lecz $|f(x_n) - f(y_n)| = 2 + \frac{1}{n^2} > 2$, co przeczy definicji jednostajnej ciągłości (dla $\eps = 1$ nie istnieje żadna wspólna $\delta > 0$).
+        \item \textbf{Ciągła na przedziale ograniczonym otwartym, ale NIE jednostajnie ciągła:} $f(x) = \frac{1}{x}$ na $(0, 1)$. Dla $x_n = \frac{1}{n}$ i $y_n = \frac{1}{n+1}$ ($n \wlr 2$) mamy $|x_n - y_n| = \frac{1}{n(n+1)} \to 0$, natomiast $|f(x_n) - f(y_n)| = |n - (n+1)| = 1$. (Podobnie $g(x) = \sin\frac{1}{x}$ na $(0, 1)$ jest ograniczona i ciągła, lecz nie jest jednostajnie ciągła.)
+    \end{enumerate}
+\end{przyklad}

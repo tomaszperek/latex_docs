@@ -1,0 +1,75 @@
+\zagadnienie{60}{Charakteryzacja zbiorów mierzalnych i własności miary Lebesgue'a}{Charakteryzacja zbiorów mierzalnych w sensie Lebesgue'a i własności miary Lebesgue'a.}
+
+\begin{tw}[Topologiczna charakteryzacja zbiorów mierzalnych w sensie Lebesgue'a]
+    Dla dowolnego podzbioru $A \subs \Rn$ następujące warunki są parami równoważne:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $A \in \mathcal{L}(\Rn)$ (zbiór $A$ jest mierzalny w sensie Lebesgue'a);
+        \item $\forall_{\eps > 0}\,\exists$ zbiór otwarty $G \subs \Rn$ taki, że $A \subs G$ oraz $\lambda_n^*(G \setminus A) < \eps$;
+        \item $\exists B \in G_\delta$ (przeliczalny przekrój otwartych) oraz $\exists Z \subs \Rn$ o $\lambda_n(Z) = 0$ takie, że $A = B \setminus Z$;
+        \item $\forall_{\eps > 0}\,\exists$ zbiór domknięty $F \subs \Rn$ taki, że $F \subs A$ oraz $\lambda_n^*(A \setminus F) < \eps$;
+        \item $\exists B \in F_\sigma$ (przeliczalna suma domkniętych, równoważnie $\sigma$-zwarty) oraz $\exists Z \subs \Rn$ o $\lambda_n(Z) = 0$ takie, że $A = B \cup Z$;
+        \item $\exists B \in \B(\Rn)$ oraz $\exists Z \subs \Rn$ z $\lambda_n(Z) = 0$ takie, że $A = B \symdiff Z$ (tj.\ $\mathcal{L}(\Rn)$ jest \textbf{uzupełnieniem} $\B(\Rn)$ względem $\lambda_n|_{\B(\Rn)}$).
+    \end{enumerate}
+\end{tw}
+
+\begin{zarys}
+    $(1) \Rightarrow (2)$: dla $\lambda_n(A) < \infty$ bierzemy $G = \bigcup_k Q_k$ z definicji infimum; dla $\lambda_n(A) = \infty$ pokrywamy $A$ zbiorami skończonej miary $A_j := A \cap [-j,j]^n$ ($j \in \N_+$), dobieramy $G_j \sups A_j$ z $\lambda_n^*(G_j \setminus A_j) < \eps 2^{-j}$ i kładziemy $G := \bigcup_{j=1}^\infty G_j$. $(2) \Rightarrow (3)$: dla $\eps = 1/k$ dobieramy $G_k \sups A$ i kładziemy $B := \bigcap_k G_k \in G_\delta$, wówczas $\lambda_n^*(B \setminus A) = 0$. $(3) \Rightarrow (1)$ wynika z $G_\delta \subs \B(\Rn) \subs \mathcal{L}(\Rn)$ i zupełności $\lambda_n$. Warunki $(4)$–$(5)$ dostajemy z $(2)$–$(3)$ przez przejście do dopełnienia $A^c$.
+\end{zarys}
+
+\begin{tw}[Kluczowe własności miary Lebesgue'a $\lambda_n$ w $\Rn$]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zupełność i zbiory miary zero:} każdy podzbiór zbioru miary zero jest mierzalny i ma miarę $0$. Każdy zbiór przeliczalny (np.\ $\Q^n$) oraz trójkowy zbiór Cantora $C \subs [0,1]$ w $\R$ (a w $\Rn$ np.\ $C^n$) mają miarę zero; stąd $\#\B(\Rn) = \continuum < 2^\continuum = \#\mathcal{L}(\Rn)$.
+        \item \textbf{Regularność:} dla każdego $A \in \mathcal{L}(\Rn)$ miara $\lambda_n$ jest zewnętrznie i wewnętrznie regularna:
+              \begin{equation*}
+                  \lambda_n(A) \;=\; \inf\setof{\lambda_n(G)}{G \text{ otwarty},\, A \subs G} \;=\; \sup\setof{\lambda_n(K)}{K \text{ zwarty},\, K \subs A}.
+              \end{equation*}
+        \item \textbf{Niezmienniczość i przekształcenia liniowe:} dla $A \in \mathcal{L}(\Rn)$, wektora $x_0 \in \Rn$ i przekształcenia liniowego $\fun{T}{\Rn}{\Rn}$ zbiory $x_0 + A$ oraz $T(A)$ należą do $\mathcal{L}(\Rn)$ oraz:
+              \begin{equation*}
+                  \lambda_n(x_0 + A) = \lambda_n(A), \qquad \lambda_n(T(A)) = |\det T|\,\lambda_n(A) \quad (0\cdot\infty := 0).
+              \end{equation*}
+              W szczególności dla skalowania $\lambda_n(sA) = |s|^n\lambda_n(A)$ ($s \in \R$), a dla każdej izometrii $\Phi(x) = Ox + x_0$ ($O \in \mathrm{O}(n)$, $|\det O| = 1$) zachodzi $\lambda_n(\Phi(A)) = \lambda_n(A)$ (niezmienniczość na obroty i symetrie).
+        \item \textbf{Jednoznaczność:} $\lambda_n|_{\B(\Rn)}$ jest jedyną miarą borelowską w $\Rn$ niezmienniczą na translacje z $\mu([0,1)^n) = 1$.
+        \item \textbf{Bezatomowość (własność Darboux):} dla $A \in \mathcal{L}(\Rn)$ i każdego $c \in [0, \lambda_n(A)]$ istnieje $B \in \mathcal{L}(\Rn)$, $B \subs A$ z $\lambda_n(B) = c$.
+    \end{enumerate}
+\end{tw}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80]
+    % Panel 1: Regularnosc K \subs A \subs G
+    \begin{scope}[shift={(0,0)}]
+        \draw[gray!35, rounded corners=3pt] (-0.1,-0.1) rectangle (5.6,2.45);
+        \node[font=\scriptsize\bfseries] at (2.75,2.22) {Aproksymacja regularna ($K \subs A \subs G$)};
+        % Zbior otwarty G
+        \filldraw[fill=green!14, draw=green!50!black, dashed, thick]
+            plot[smooth cycle, tension=0.7] coordinates {(0.7,0.5) (2.6,0.22) (4.85,0.48) (5.1,1.35) (4.2,1.92) (1.7,1.88) (0.45,1.25)};
+        % Zbior mierzalny A
+        \filldraw[fill=blue!22, draw=blue!70!black, thick]
+            plot[smooth cycle, tension=0.7] coordinates {(1.1,0.62) (2.65,0.42) (4.45,0.65) (4.65,1.28) (3.95,1.68) (1.9,1.65) (0.85,1.18)};
+        % Zbior zwarty K
+        \filldraw[fill=orange!35, draw=orange!80!black, thick]
+            plot[smooth cycle, tension=0.7] coordinates {(1.55,0.78) (2.7,0.64) (3.95,0.82) (4.1,1.18) (3.55,1.45) (2.1,1.42) (1.35,1.1)};
+        \node[green!45!black, font=\scriptsize] at (4.85,1.68) {$G$};
+        \node[blue!65!black, font=\scriptsize] at (4.35,1.12) {$A$};
+        \node[orange!70!black, font=\scriptsize] at (2.75,1.05) {$K$};
+        \node[font=\scriptsize] at (2.75,-0.35) {$\lambda_n(G \setminus A) < \eps$; dla $\lambda_n(A)<\infty$: $\lambda_n(A \setminus K) < \eps$};
+    \end{scope}
+    % Panel 2: Przeksztalcenie liniowe (scinanie + skalowanie)
+    \begin{scope}[shift={(6.4,0)}]
+        \draw[gray!35, rounded corners=3pt] (-0.1,-0.1) rectangle (6.2,2.45);
+        \node[font=\scriptsize\bfseries] at (3.05,2.22) {Przekształcenie liniowe: $\lambda_n(T(A)) = |\det T|\,\lambda_n(A)$};
+        % Kwadrat A
+        \filldraw[fill=blue!24, draw=blue!70!black, thick] (0.55,0.45) rectangle (1.75,1.65);
+        \node[blue!65!black, font=\scriptsize] at (1.15,1.05) {$A$};
+        % Strzalka T
+        \draw[->, very thick, red!75!black] (2.05,1.05) -- (2.95,1.05) node[midway, above, font=\scriptsize] {$T$};
+        % Rownoleglobok T(A)
+        \filldraw[fill=orange!30, draw=orange!80!black, thick] (3.25,0.45) -- (5.05,0.45) -- (5.75,1.75) -- (3.95,1.75) -- cycle;
+        \node[orange!70!black, font=\scriptsize] at (4.5,1.1) {$T(A)$};
+        \node[font=\scriptsize] at (3.05,-0.35) {skalowanie ($|s|^n$), obrót/ścinanie ($|\det T|=1$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{uwaga}[Granice mierzalności --- zbiór Vitalego]
+    Przy założeniu aksjomatu wyboru zachodzą inkluzje właściwe $\B(\Rn) \subsetneq \mathcal{L}(\Rn) \subsetneq \Pow(\Rn)$. W $\R$ definiujemy relację równoważności $x \sim y \iff x - y \in \Q$ na $[0,1]$ i za pomocą aksjomatu wyboru wybieramy zbiór $V \subs [0,1]$ zawierający po jednym reprezentancie z każdej klasy (tzw.\ \textbf{zbiór Vitalego}). Niech $\{r_k\}_{k=1}^\infty$ będzie ciągiem wszystkich liczb wymiernych w $[-1,1]$. Zbiory $V_k := V + r_k$ są parami rozłączne (gdyż $v_1 + r_j = v_2 + r_k \implies v_1 \sim v_2 \implies v_1 = v_2 \implies j = k$) oraz spełniają $[0,1] \subs \bigcup_{k=1}^\infty V_k \subs [-1,2]$. Gdyby $V \in \mathcal{L}(\R)$, to z niezmienniczości na translacje i $\sigma$-addytywności dostalibyśmy $1 \mlr \sum_{k=1}^\infty \lambda_1(V) \mlr 3$, co jest sprzeczne zarówno dla $\lambda_1(V) = 0$ (suma $= 0$), jak i dla $\lambda_1(V) > 0$ (suma $= +\infty$). Zatem $V \notin \mathcal{L}(\R)$ (w $\Rn$ analogicznie z relacją $x - y \in \Q^n$ na $[0,1]^n$).
+\end{uwaga}

@@ -1,0 +1,62 @@
+\zagadnienie{3}{Relacja dwuargumentowa, dziedzina, przeciwdziedzina, relacja odwrotna}{Definicja relacji dwuargumentowej. Definicja dziedziny, przeciwdziedziny relacji dwuargumentowej. Definicja relacji odwrotnej. Przykłady.}
+
+\begin{defi}[Relacja dwuargumentowa]
+    \textbf{Relacją dwuargumentową} między zbiorami $X$ i $Y$ (lub z $X$ do $Y$) nazywamy dowolny podzbiór produktu kartezjańskiego:
+    \begin{equation*}
+        R \subs X \times Y.
+    \end{equation*}
+    Jeśli $(x, y) \in R$, piszemy często $x\, R\, y$ i mówimy, że element $x$ pozostaje w relacji $R$ z elementem $y$. Gdy $X = Y$, mówimy o \textbf{relacji w zbiorze $X$} (lub na zbiorze $X$).
+\end{defi}
+
+\begin{defi}[Dziedzina i przeciwdziedzina relacji]
+    Dla relacji dwuargumentowej $R \subs X \times Y$ definiujemy:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{dziedzinę relacji} $R$ (zbiór poprzedników):
+        \begin{equation*}
+            \dom(R) := \setof{x \in X}{\exists\, y \in Y:\; (x, y) \in R} \subs X,
+        \end{equation*}
+        \item \textbf{przeciwdziedzinę} (obraz, zbiór następników) relacji $R$:
+        \begin{equation*}
+            \rng(R) := \setof{y \in Y}{\exists\, x \in X:\; (x, y) \in R} \subs Y.
+        \end{equation*}
+    \end{enumerate}
+    (Uwaga terminologiczna: w części literatury zbiór $Y$ nazywa się przeciwdziedziną, a $\rng(R)$ obrazem relacji; w notatkach UKSW $\rng(R)$ nazywane jest przeciwdziedziną.)
+\end{defi}
+
+\begin{defi}[Relacja odwrotna]
+    \textbf{Relacją odwrotną} do relacji $R \subs X \times Y$ nazywamy relację $R^{-1} \subs Y \times X$ określoną wzorem
+    \begin{equation*}
+        R^{-1} := \setof{(y, x) \in Y \times X}{(x, y) \in R},
+    \end{equation*}
+    czyli dla każdych $y \in Y$ i $x \in X$ zachodzi $y\, R^{-1}\, x \iff x\, R\, y$.
+\end{defi}
+
+\begin{fakt}[Podstawowe własności relacji odwrotnej i złożenia]
+    Niech $R, S \subs X \times Y$ oraz $T \subs Y \times Z$, gdzie złożenie określamy jako $T \circ R := \setof{(x, z) \in X \times Z}{\exists\, y \in Y:\; (x, y) \in R \wedge (y, z) \in T}$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\dom(R^{-1}) = \rng(R)$ oraz $\rng(R^{-1}) = \dom(R)$;
+        \item $(R^{-1})^{-1} = R$ (inwolutywność odwracania);
+        \item $(R \cup S)^{-1} = R^{-1} \cup S^{-1}$, \quad $(R \cap S)^{-1} = R^{-1} \cap S^{-1}$, \quad $(R \setminus S)^{-1} = R^{-1} \setminus S^{-1}$;
+        \item $(T \circ R)^{-1} = R^{-1} \circ T^{-1}$ (odwrócenie kolejności przy złożeniu);
+        \item $R \subs S \implies R^{-1} \subs S^{-1}$.
+    \end{enumerate}
+    Ponadto dla relacji w zbiorze $X$: relacja $R$ jest symetryczna wtedy i tylko wtedy, gdy $R^{-1} = R$.
+\end{fakt}
+
+\begin{uwaga}[Relacje szczególne]
+    Dla dowolnych zbiorów $X, Y$ zbiór pusty $\emptyset \subs X \times Y$ jest \emph{relacją pustą} ($\dom(\emptyset) = \rng(\emptyset) = \emptyset$, $\emptyset^{-1} = \emptyset$), a cały zbiór $X \times Y$ jest \emph{relacją pełną}. W zbiorze $X$ \emph{relacja identycznościowa} (przekątna) to $\id_X := \setof{(x, x)}{x \in X}$; spełnia ona $\dom(\id_X) = \rng(\id_X) = X$ oraz $\id_X^{-1} = \id_X$.
+\end{uwaga}
+
+\begin{przyklad}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Relacja skończona:} niech $X = \{1, 2, 3\}$, $Y = \{a, b, c, d\}$ oraz $R = \{(1, a), (1, b), (2, b)\}$. Wówczas:
+        \begin{equation*}
+            \dom(R) = \{1, 2\} \subsetneq X, \qquad \rng(R) = \{a, b\} \subsetneq Y, \qquad R^{-1} = \{(a, 1), (b, 1), (b, 2)\}.
+        \end{equation*}
+        Zauważmy, że $3 \notin \dom(R)$ oraz $c, d \notin \rng(R)$, mimo że elementy te należą do $X$ i $Y$.
+        \item \textbf{Relacja nierówności w $\R$:} dla $R = \setof{(x, y) \in \R^2}{x < y}$ mamy $\dom(R) = \R$, $\rng(R) = \R$, a relacją odwrotną jest $R^{-1} = \setof{(y, x) \in \R^2}{y > x}$, czyli relacja większości $>$.
+        \item \textbf{Relacja podzielności w $\N_+ = \{1, 2, \dots\}$:} niech $m \mid n \iff \exists\, k \in \N_+:\; n = k m$. Wtedy $\dom(\mid) = \rng(\mid) = \N_+$ (bo $n \mid n$), a relacją odwrotną jest relacja „bycia wielokrotnością”: $(n, m) \in (\mid)^{-1} \iff m \mid n$.
+        \item \textbf{Relacja kwadratu w $\R$:} niech $R = \setof{(x, y) \in \R^2}{y = x^2}$. Wówczas $\dom(R) = \R$, $\rng(R) = [0, \infty)$, a relacja odwrotna $R^{-1} = \setof{(y, x) \in \R^2}{y = x^2}$ ma dziedzinę $[0, \infty)$ i przeciwdziedzinę $\R$ (nie jest funkcją, bo np. $(4, 2) \in R^{-1}$ i $(4, -2) \in R^{-1}$).
+        \item \textbf{Relacja mniejszości w $\N = \{0, 1, 2, \dots\}$:} dla $R = \setof{(m, n) \in \N^2}{m < n}$ mamy $\dom(R) = \N$, ale $\rng(R) = \N \setminus \{0\}$ (zero nie jest większe od żadnej liczby naturalnej).
+    \end{enumerate}
+\end{przyklad}

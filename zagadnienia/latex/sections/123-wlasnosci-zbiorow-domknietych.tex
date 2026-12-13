@@ -1,0 +1,71 @@
+\zagadnienie{123}{Własności rodziny zbiorów domkniętych}{Własności rodziny wszystkich zbiorów domkniętych w przestrzeni metrycznej i ich dowody.}
+
+\begin{tw}[Własności rodziny zbiorów domkniętych]
+    Niech $(X, d)$ będzie przestrzenią metryczną, $\mathcal{T}$ rodziną wszystkich jej zbiorów otwartych, a $\mathcal{F} := \setof{F \subs X}{X \setminus F \in \mathcal{T}}$ rodziną wszystkich podzbiorów domkniętych w $(X, d)$. Wówczas:
+    \begin{enumerate}[label=(D\arabic*)]
+        \item Zbiór pusty i cała przestrzeń są domknięte: $\emptyset \in \mathcal{F}$ oraz $X \in \mathcal{F}$.
+        \item \textbf{Dowolny przekrój} zbiorów domkniętych jest zbiorem domkniętym: jeśli $\setof{F_i}{i \in I} \subs \mathcal{F}$, to $\bigcap_{i \in I} F_i \in \mathcal{F}$ (dla $I = \emptyset$ przyjmujemy konwencję $\bigcap \emptyset = X \in \mathcal{F}$).
+        \item \textbf{Skończona suma} zbiorów domkniętych jest zbiorem domkniętym: jeśli $F_1, \dots, F_n \in \mathcal{F}$ ($n \in \N_+$), to $\bigcup_{k=1}^{n} F_k \in \mathcal{F}$.
+    \end{enumerate}
+\end{tw}
+
+\begin{dow}
+    Wykorzystamy definicję zbioru domkniętego ($F \in \mathcal{F} \iff X \setminus F \in \mathcal{T}$), własności (O1)--(O3) rodziny zbiorów otwartych oraz uogólnione prawa De Morgana.
+
+    \textbf{(D1)} Ponieważ $X \setminus \emptyset = X \in \mathcal{T}$ oraz $X \setminus X = \emptyset \in \mathcal{T}$ na mocy (O1), z definicji mamy $\emptyset \in \mathcal{F}$ i $X \in \mathcal{F}$.
+
+    \textbf{(D2)} Niech $\setof{F_i}{i \in I} \subs \mathcal{F}$ ($I \neq \emptyset$). Wówczas dla każdego $i \in I$ zbiór $U_i := X \setminus F_i$ należy do $\mathcal{T}$. Na mocy uogólnionego prawa De Morgana dla przekroju zachodzi
+    \[
+        X \setminus \bigcap_{i \in I} F_i = \bigcup_{i \in I} (X \setminus F_i) = \bigcup_{i \in I} U_i \in \mathcal{T},
+    \]
+    gdyż prawa strona jest dowolną sumą zbiorów otwartych (własność (O2)). Stąd $\bigcap_{i \in I} F_i \in \mathcal{F}$.
+
+    \textbf{(D3)} Niech $F_1, \dots, F_n \in \mathcal{F}$. Wówczas $U_k := X \setminus F_k \in \mathcal{T}$ dla $k \in \{1, \dots, n\}$. Z prawa De Morgana dla sumy mamy
+    \[
+        X \setminus \bigcup_{k=1}^{n} F_k = \bigcap_{k=1}^{n} (X \setminus F_k) = \bigcap_{k=1}^{n} U_k \in \mathcal{T},
+    \]
+    gdyż prawa strona jest skończonym przekrojem zbiorów otwartych (własność (O3)). Zatem $\bigcup_{k=1}^{n} F_k \in \mathcal{F}$.
+\end{dow}
+
+\begin{uwaga}[Zbiory skończone i interpretacja ciągowa]
+    W dowolnej przestrzeni metrycznej każdy \textbf{singleton} $\{x\}$ jest domknięty (dla $y \neq x$ mamy $B(y, d(x,y)) \subs X \setminus \{x\}$). Na mocy (D3) każdy \textbf{podzbiór skończony} $\{x_1, \dots, x_n\} = \bigcup_{k=1}^n \{x_k\}$ jest domknięty. Własności (D2)--(D3) wynikają też wprost z charakteryzacji ciągowej: w (D3), jeśli ciąg $(x_m)$ w $\bigcup_{k=1}^n F_k$ zbiega do $x$, to z zasady szufladkowej nieskończenie wiele wyrazów leży w pewnym $F_{k_0}$, tworząc podciąg zbieżny do $x$, skąd $x \in F_{k_0} \subs \bigcup_{k=1}^n F_k$.
+\end{uwaga}
+
+\begin{przyklad}[Nieskończona suma zbiorów domkniętych nie musi być domknięta]
+    W $(\R, |\cdot|)$ przedziały $F_n = \bigl[\tfrac{1}{n}, 1\bigr]$ ($n \in \N_+$) są domknięte, lecz ich przeliczalna suma $\bigcup_{n=1}^{\infty} \bigl[\tfrac{1}{n}, 1\bigr] = (0, 1] \notin \mathcal{F}$ nie jest domknięta (ciąg $x_n = \frac{1}{n} \in (0,1]$ zbiega do $0 \notin (0,1]$). Podobnie $\Q = \bigcup_{q \in \Q} \{q\}$ jest przeliczalną sumą domkniętych singletonów, lecz nie jest zbiorem domkniętym w $\R$. (Przeliczalne sumy zbiorów domkniętych nazywa się zbiorami typu $F_\sigma$.)
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82, transform shape]
+    % Panel 1: Kontrprzykład \bigcup [1/n, 1] = (0, 1]
+    \begin{scope}[xshift=0cm]
+        \draw[->, >=Stealth, thick] (-0.5, 0) -- (4.9, 0) node[right, font=\scriptsize] {$\R$};
+        \draw[thick, red!75!black, fill=white] (0, 0) circle (2.3pt);
+        \node[below=3pt, font=\scriptsize, red!75!black] at (0, 0) {$0$};
+        \fill[red!75!black] (3.6, 0) circle (2.3pt);
+        \node[below=3pt, font=\scriptsize] at (3.6, 0) {$1$};
+        \draw[very thick, red!75!black] (0.08, 0) -- (3.6, 0);
+        % Przedziały [1/n, 1] z etykietami po prawej (czysto, bez kolizji z osią x=0)
+        \fill[blue!70!black] (3.6, 1.20) circle (2.1pt);
+        \node[right, font=\tiny, blue!70!black] at (3.72, 1.20) {$F_1 = \{1\}$};
+        \foreach \n/\x/\y/\col in {2/1.80/0.88/blue!65!black, 3/1.20/0.58/blue!55!black, 5/0.72/0.28/blue!45!black} {
+            \draw[very thick, \col] (\x, \y) -- (3.6, \y);
+            \fill[\col] (\x, \y) circle (1.9pt);
+            \fill[\col] (3.6, \y) circle (1.9pt);
+            \node[right, font=\tiny, \col] at (3.72, \y) {$F_{\n} = [\frac{1}{\n}, 1]$};
+        }
+        \draw[dashed, gray!70] (0, 0.1) -- (0, 1.30);
+        \node[font=\tiny, red!75!black] at (1.85, -0.45) {$\bigcup_{n=1}^\infty F_n = (0, 1] \notin \mathcal{F}$};
+        \node[font=\scriptsize] at (2.2, -1.02) {(a) przeliczalna suma zbiorów domkniętych};
+    \end{scope}
+
+    % Panel 2: Schemat dualności De Morgana
+    \begin{scope}[xshift=7.8cm]
+        \node[draw=blue!70!black, fill=blue!7, rounded corners=4pt, thick, minimum width=2.8cm, align=center, font=\scriptsize] (O) at (0, 0.62) {\textbf{Otwarte $\mathcal{T}$}\\$\emptyset, X \in \mathcal{T}$\\dowolna $\bigcup$\\skończony $\bigcap$};
+        \node[draw=orange!80!black, fill=orange!9, rounded corners=4pt, thick, minimum width=2.8cm, align=center, font=\scriptsize] (F) at (4.4, 0.62) {\textbf{Domknięte $\mathcal{F}$}\\$\emptyset, X \in \mathcal{F}$\\dowolny $\bigcap$\\skończona $\bigcup$};
+        \draw[-{Stealth[length=4pt]}, thick, green!50!black, bend left=20] (O.north east) to node[above, font=\tiny, green!45!black] {$A \mapsto X \setminus A$} (F.north west);
+        \draw[-{Stealth[length=4pt]}, thick, green!50!black, bend left=20] (F.south west) to node[below, font=\tiny, green!45!black] {prawa De Morgana} (O.south east);
+        \node[font=\scriptsize] at (2.2, -1.02) {(b) dualność rodzin $\mathcal{T}$ i $\mathcal{F}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}

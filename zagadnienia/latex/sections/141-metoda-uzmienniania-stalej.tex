@@ -1,0 +1,64 @@
+\zagadnienie{141}{Metoda uzmienniania stałej (Lagrange'a)}{Metody rozwiązywania niejednorodnych równań różniczkowych liniowych I-go rzędu: metoda uzmienniania stałej (tzw. metoda Lagrange’a). Przykład.}
+
+Rozważamy niejednorodne równanie różniczkowe zwyczajne liniowe I rzędu $y' + p(x)\,y = q(x)$, gdzie $p, q \in C(I)$ na przedziale otwartym $I \subs \R$.
+
+\begin{tw}[Wzór na rozwiązanie ogólne --- metoda uzmienniania stałej Lagrange'a]
+    Niech $P(x) = \int p(x)\dd x$ będzie ustaloną funkcją pierwotną dla $p$ na $I$. Wówczas rozwiązanie ogólne równania $y' + p(x)y = q(x)$ na całym przedziale $I$ ma postać:
+    \begin{equation*}
+        y(x) = e^{-P(x)}\left(C + \int q(x)\,e^{P(x)}\dd x\right), \qquad C \in \R.
+    \end{equation*}
+    Dla zagadnienia Cauchy'ego $y(x_0) = y_0$ ($x_0 \in I$) istnieje dokładnie jedno rozwiązanie, określone na całym $I$ ($I_{\max} = I$) i dane wzorem:
+    \begin{equation*}
+        y(x) = y_0\, e^{-\int_{x_0}^{x} p(s)\dd s} + \int_{x_0}^{x} q(t)\,e^{-\int_{t}^{x} p(s)\dd s}\dd t.
+    \end{equation*}
+\end{tw}
+
+\textbf{Wyprowadzenie i algorytm metody Lagrange'a:}
+\begin{enumerate}[label=\textbf{Krok \arabic*.}, leftmargin=4.2em]
+    \item \textbf{Równanie jednorodne stowarzyszone:} rozwiązujemy $y' + p(x)y = 0$, uzyskując rozwiązanie ogólne $y_0(x) = C e^{-P(x)}$ ($C \in \R$).
+    \item \textbf{Uzmiennienie stałej:} zastępujemy stałą $C$ nieznaną funkcją różniczkowalną $C \in C^1(I)$, zapisując $y(x) = C(x)\,e^{-P(x)}$ (podstawienie jest równoważne i nie traci rozwiązań, bo dla każdego $y \in C^1(I)$ funkcja $C(x) := y(x)e^{P(x)}$ należy do $C^1(I)$).
+    \item \textbf{Podstawienie do równania niejednorodnego:} różniczkujemy $y'(x) = \bigl(C'(x) - C(x)p(x)\bigr)e^{-P(x)}$ i wstawiamy do $y' + p(x)y = q(x)$:
+    \begin{equation*}
+        C'(x)\,e^{-P(x)} - \cancel{C(x)p(x)e^{-P(x)}} + \cancel{p(x)C(x)e^{-P(x)}} = q(x) \quad \Longleftrightarrow \quad C'(x) = q(x)\,e^{P(x)}.
+    \end{equation*}
+    (Redukcja składników z $C(x)$ zachodzi zawsze i stanowi praktyczny test poprawności rachunków!)
+    \item \textbf{Całkowanie i powrót do $y(x)$:} obliczamy $C(x) = \int q(x)e^{P(x)}\dd x + C_0$ ($C_0 \in \R$) i wstawiamy do $y(x) = C(x)e^{-P(x)}$, otrzymując rozwiązanie ogólne.
+\end{enumerate}
+
+\begin{uwaga}
+    Metoda Lagrange'a jest uniwersalna: działa dla dowolnych ciągłych $p, q$ (również zmiennych współczynników i dowolnego wymuszenia $q$), sprowadzając problem do dwóch kwadratur, a ponadto uogólnia się na układy i równania liniowe rzędu $n$.
+\end{uwaga}
+
+\begin{przyklad}[Rozwiązanie $x y' - 2y = x^3 e^x$ z warunkiem $y(1) = 0$ na $I = (0, +\infty)$]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.57\textwidth}
+        Dzieląc przez $x > 0$, dostajemy postać normalną $y' - \frac{2}{x}y = x^2 e^x$ ($p(x) = -\frac{2}{x}$, $q(x) = x^2 e^x$).\\[2pt]
+        \textbf{Krok 1.} Równanie jednorodne $y' - \frac{2}{x}y = 0$: $P(x) = \int \bigl(-\frac{2}{x}\bigr)\dd x = -2\ln x$, stąd $e^{-P(x)} = x^2$ oraz $y_0(x) = C x^2$.\\[2pt]
+        \textbf{Krok 2--3.} Podstawiamy $y(x) = C(x)x^2$, więc $y'(x) = C'(x)x^2 + 2x C(x)$. Wstawiając do równania:
+        \begin{equation*}
+            C'(x)x^2 + \cancel{2xC(x)} - \cancel{\tfrac{2}{x}C(x)x^2} = x^2 e^x \implies C'(x) = e^x.
+        \end{equation*}
+        \textbf{Krok 4.} Całkujemy: $C(x) = e^x + C_0$, więc rozwiązanie ogólne na $(0, +\infty)$ wynosi:
+        \begin{equation*}
+            y(x) = x^2(e^x + C_0) = x^2 e^x + C_0 x^2, \qquad C_0 \in \R.
+        \end{equation*}
+        \textbf{Warunek początkowy i sprawdzenie:} $y(1) = 0 \implies e + C_0 = 0 \implies C_0 = -e$, tj.\ $y(x) = x^2(e^x - e)$. Sprawdzenie: $x y' - 2y = x\bigl(2x(e^x-e) + x^2 e^x\bigr) - 2x^2(e^x-e) = x^3 e^x$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.41\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.69, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-0.2, 0) -- (4.2, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -1.9) -- (0, 2.9) node[above, font=\scriptsize] {$y$};
+            % Skala: 1 jedn. x = 2.2 cm, 1 jedn. y = 0.65 cm
+            \draw[blue!55!gray, thick, domain=0.02:1.16, samples=50] plot ({2.2*\x}, {0.65*\x*\x*exp(\x)});
+            \draw[blue!55!gray, thick, domain=0.02:1.33, samples=50] plot ({2.2*\x}, {0.65*\x*\x*(exp(\x) - 1.5)});
+            \draw[blue!55!gray, thick, domain=0.02:1.68, samples=50] plot ({2.2*\x}, {0.65*\x*\x*(exp(\x) - 4)});
+            \draw[red!75!black, very thick, domain=0.02:1.50, samples=60] plot ({2.2*\x}, {0.65*\x*\x*(exp(\x) - 2.71828)});
+            \fill[red!75!black] (2.2, 0) circle (2.3pt);
+            \node[below right, red!75!black, font=\scriptsize\bfseries] at (2.18, -0.05) {$(1, 0)$};
+            \node[left, blue!55!gray, font=\tiny] at (2.35, 2.55) {$C=0$};
+            \node[right, red!75!black, font=\tiny\bfseries] at (3.36, 2.5) {$C=-e$};
+            \node[right, blue!55!gray, font=\tiny] at (3.55, 0.85) {$C=-4$};
+            \node[font=\scriptsize] at (2.1, -2.18) {$y(x) = x^2(e^x + C)$ na $(0, +\infty)$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

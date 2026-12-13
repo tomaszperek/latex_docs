@@ -1,0 +1,78 @@
+\zagadnienie{103}{Izometrie liniowe i ich postać kanoniczna}{Izometrie liniowe, definicja i przykłady. Twierdzenie o postaci macierzy izometrii liniowej w pewnej bazie ortonormalnej.}
+
+\begin{defi}[Izometria liniowa]
+    Niech $(V, \inner{\cdot}{\cdot})$ będzie skończenie wymiarową liniową przestrzenią euklidesową nad $\R$. Endomorfizm $\fun{F}{V}{V}$ nazywamy \textbf{izometrią liniową} (lub \textbf{endomorfizmem ortogonalnym}), jeśli zachowuje normę każdego wektora: $\norm{F(v)} = \norm{v}$ dla każdego $v \in V$.
+\end{defi}
+
+\begin{fakt}[Równoważne charakteryzacje i własności izometrii liniowych]
+    Dla endomorfizmu $\fun{F}{V}{V}$ przestrzeni skończenie wymiarowej następujące warunki są równoważne:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $F$ jest izometrią liniową ($\norm{F(v)} = \norm{v}$ dla wszystkich $v \in V$);
+        \item $F$ zachowuje iloczyn skalarny: $\inner{F(u)}{F(v)} = \inner{u}{v}$ dla wszystkich $u, v \in V$ (wynika z tożsamości polaryzacyjnej $\inner{u}{v} = \frac{1}{4}(\norm{u+v}^2 - \norm{u-v}^2)$);
+        \item $F$ przeprowadza pewną (równoważnie: każdą) bazę ortonormalną przestrzeni $V$ w bazę ortonormalną;
+        \item $F^* = F^{-1}$, czyli w dowolnej bazie ortonormalnej $B$ macierz $Q = M(F)_B$ jest \textbf{ortogonalna}: $Q^T Q = Q Q^T = I_n$.
+    \end{enumerate}
+    Ponadto każda izometria liniowa jest \textbf{automorfizmem} ($\ker F = \{0\}$), jej wyznacznik spełnia $\det F = \det Q \in \{1, -1\}$ (izometrie tworzą grupę ortogonalną $O(n)$, a te z $\det F = 1$ podgrupę izometrii parzystych/własnych $SO(n)$), a każda zespolona wartość własna $\lambda \in \C$ spełnia $\abs{\lambda} = 1$.
+\end{fakt}
+
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \vspace{0pt}
+    \begin{przyklad}[Przykłady izometrii liniowych]
+        \leavevmode
+        \begin{enumerate}[label=(\arabic*)]
+            \item \emph{Obrót w $\R^2$ o kąt $\varphi$:} $R_\varphi = \bigl(\begin{smallmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{smallmatrix}\bigr)$ ($\det R_\varphi = 1$).
+            \item \emph{Symetria osiowa względem $Ox$:} $S = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$ ($\det S = -1$; odwraca orientację).
+            \item \emph{Odbicie Householdera w $\Rn$:} dla $u \neq 0$, $H_u(v) = v - 2\frac{\inner{v}{u}}{\norm{u}^2}u$ (symetria względem hiperpłaszczyzny $u^\perp$, $\det H_u = -1$).
+            \item \emph{Obrót wokół osi w $\R^3$:} macierz $\diag(1, R_\varphi)$ w bazie o.n. z osią $e_1$.
+        \end{enumerate}
+    \end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{4pt}
+    \centering
+    \begin{tikzpicture}[scale=0.62, transform shape]
+        % Lewy panel: obrót R_phi
+        \begin{scope}[shift={(0,0)}]
+            \draw[->, >=Stealth, gray!65] (-1.2,0) -- (1.45,0);
+            \draw[->, >=Stealth, gray!65] (0,-1.1) -- (0,1.45);
+            \draw[gray!50, dashed] (0,0) circle (1.05);
+            \draw[->, >=Stealth, very thick, blue!70!black] (0,0) -- (1.05,0) node[below, font=\scriptsize] {$e_1$};
+            \draw[->, >=Stealth, very thick, blue!70!black] (0,0) -- (0,1.05) node[left, font=\scriptsize] {$e_2$};
+            \draw[->, >=Stealth, very thick, red!75!black] (0,0) -- ({1.05*cos(40)},{1.05*sin(40)}) node[right, font=\scriptsize] {$R_\varphi e_1$};
+            \draw[->, >=Stealth, very thick, red!75!black] (0,0) -- ({-1.05*sin(40)},{1.05*cos(40)}) node[above left, font=\scriptsize] {$R_\varphi e_2$};
+            \draw[->, >=Stealth, orange!80!black] (0.5,0) arc (0:40:0.5) node[midway, right=1pt, font=\scriptsize] {$\varphi$};
+            \node[font=\scriptsize] at (0.1,-1.45) {Obrót ($\det = 1$)};
+        \end{scope}
+        % Prawy panel: symetria osiowa
+        \begin{scope}[shift={(3.55,0)}]
+            \draw[->, >=Stealth, gray!65] (-1.1,0) -- (1.45,0);
+            \draw[->, >=Stealth, gray!65] (0,-1.1) -- (0,1.45);
+            \draw[green!50!black, thick, dashed] (-0.9,-0.52) -- (1.25,0.72) node[right, font=\scriptsize] {$\ell$};
+            \draw[->, >=Stealth, very thick, blue!70!black] (0,0) -- (0.3,1.0) node[above, font=\scriptsize] {$v$};
+            \draw[->, >=Stealth, very thick, red!75!black] (0,0) -- (1.01,-0.24) node[below right, font=\scriptsize] {$S_\ell v$};
+            \draw[gray!75, dotted, thick] (0.3,1.0) -- (1.01,-0.24);
+            \node[font=\scriptsize] at (0.1,-1.45) {Symetria ($\det = -1$)};
+        \end{scope}
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{tw}[Postać kanoniczna macierzy izometrii liniowej]
+    Dla każdej izometrii liniowej $\fun{F}{V}{V}$ skończenie wymiarowej przestrzeni euklidesowej $(V, \inner{\cdot}{\cdot})$ istnieje \textbf{baza ortonormalna} $B$ przestrzeni $V$, w której macierz przekształcenia $F$ ma postać blokowo-diagonalną:
+    {\small\[
+        M(F)_B = \diag\bigl(I_p,\; -I_q,\; R_{\varphi_1},\; \dots,\; R_{\varphi_r}\bigr),
+        \qquad R_{\varphi_j} = \bigl(\begin{smallmatrix} \cos\varphi_j & -\sin\varphi_j \\ \sin\varphi_j & \cos\varphi_j \end{smallmatrix}\bigr),
+    \]}
+    dla pewnych liczb całkowitych $p, q, r \wlr 0$ spełniających $p + q + 2r = \dim V$ oraz kątów $\varphi_j \in (0, \pi)$ (wszystkie niewypisane bloki są zerowe).
+\end{tw}
+\begin{zarys}
+    Każda izometria ma podprzestrzeń niezmienniczą $W \subs V$ wymiaru $1$ lub $2$. Istotnie, $p_F$ ma nad $\C$ pierwiastek $\lambda$:
+    \begin{itemize}
+        \item jeśli $\lambda \in \R$, to z $\abs{\lambda} = 1$ mamy $\lambda \in \{1, -1\}$, a $W = \lin(e)$ dla unormowanego wektora własnego $e$ daje blok $1$ lub $-1$;
+        \item jeśli $\lambda = e^{i\varphi} \notin \R$ ($\varphi \in (0, \pi)$) z wektorem własnym $z = u + iw \in \C^n$ ($u, w \in \Rn$, po utożsamieniu $V \cong \Rn$ w bazie o.n.), to $F(u) = u\cos\varphi - w\sin\varphi$ i $F(w) = u\sin\varphi + w\cos\varphi$, więc $W = \lin(u, w)$ jest $F$-niezmiennicza; z ortogonalności wektorów własnych dla $e^{\pm i\varphi}$ mamy $\inner{z}{\bar{z}} = (\norm{u}^2 - \norm{w}^2) + 2i\inner{u}{w} = 0$, więc $u \perp w$ i $\norm{u} = \norm{w}$, a w bazie o.n.\ $(u/\norm{u}, -w/\norm{w})$ macierz $F|_W$ wynosi $R_\varphi$.
+    \end{itemize}
+    Ponieważ $F$ jest izometrią i $F(W) = W$, dla $x \in W^\perp$ i $y = F(w) \in W$ mamy $\inner{F(x)}{y} = \inner{F(x)}{F(w)} = \inner{x}{w} = 0$, więc $W^\perp$ też jest $F$-niezmiennicza; indukcja po $\dim V$ daje żądaną bazę o.n.
+\end{zarys}
+
+\begin{wn}[Klasyfikacja izometrii liniowych w $\R^2$ i $\R^3$]
+    W $\R^2$ każda izometria liniowa jest albo \textbf{obrotem} ($\det = 1$, blok $R_\varphi$ lub $\pm I_2$), albo \textbf{symetrią osiową} ($\det = -1$, bloki $1, -1$). W $\R^3$ każda izometria z $\det = 1$ jest \textbf{obrotem wokół pewnej osi} (bloki $1, R_\varphi$, $\varphi \in [0, \pi]$ --- twierdzenie Eulera), a z $\det = -1$ jest złożeniem obrotu i symetrii względem płaszczyzny prostopadłej do osi (bloki $-1, R_\varphi$, $\varphi \in [0, \pi]$, w tym symetria płaszczyznowa i środkowa $-I_3$).
+\end{wn}

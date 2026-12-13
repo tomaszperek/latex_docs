@@ -1,0 +1,73 @@
+\zagadnienie{94}{Twierdzenie Kroneckera--Capellego i wnioski}{Sformułować twierdzenie Kroneckera-Capellego i uzasadnić wnioski z niego wynikające. Przykłady zastosowań.}
+
+Rozważamy układ $m$ równań liniowych z $n$ niewiadomymi nad ciałem $\mathbb{K}$ w postaci macierzowej
+\[
+    Ax = b, \qquad A = [a_1 \mid \dots \mid a_n] \in M_{m\times n}(\mathbb{K}), \quad x = (x_1,\dots,x_n)^T \in \mathbb{K}^n, \quad b \in \mathbb{K}^m.
+\]
+Macierz $A$ nazywamy \textbf{macierzą główną}, a $[A \mid b] \in M_{m\times(n+1)}(\mathbb{K})$ --- \textbf{macierzą rozszerzoną} układu.
+
+\begin{tw}[Twierdzenie Kroneckera--Capellego]
+    Układ równań liniowych $Ax = b$ posiada co najmniej jedno rozwiązanie (jest \textbf{niesprzeczny}) wtedy i tylko wtedy, gdy rząd macierzy głównej jest równy rzędowi macierzy rozszerzonej:
+    \[
+        \exists_{x \in \mathbb{K}^n}\; Ax = b \;\iff\; \rz A = \rz [A \mid b].
+    \]
+\end{tw}
+
+\begin{dow}
+    Układ $Ax = b$ można zapisać w postaci wektorowej $\sum_{j=1}^n x_j a_j = b$. Istnienie rozwiązania $x \in \mathbb{K}^n$ oznacza więc dokładnie przynależność $b \in \lin(a_1, \dots, a_n)$, co jest równoważne równości podprzestrzeni $\lin(a_1,\dots,a_n, b) = \lin(a_1,\dots,a_n)$. Ponieważ zawsze $\lin(a_1,\dots,a_n) \subs \lin(a_1,\dots,a_n, b)$ i podprzestrzenie te są skończenie wymiarowe, ich równość zachodzi wtedy i tylko wtedy, gdy mają równe wymiary, czyli $\rz[A \mid b] = \rz A$.
+\end{dow}
+
+\begin{wn}[Klasyfikacja układów i struktura zbioru rozwiązań --- z uzasadnieniem]
+    Oznaczmy $r := \rz A$, $r' := \rz[A \mid b]$ (zawsze $r \mlr r' \mlr r + 1$ oraz $r \mlr \min(m, n)$) i niech $S := \setof{x \in \mathbb{K}^n}{Ax = b}$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Układ sprzeczny ($r < r'$):} brak rozwiązań ($S = \emptyset$) --- bezpośrednio z twierdzenia.
+        \item \textbf{Układ oznaczony ($r = r' = n$):} istnieje \emph{dokładnie jedno} rozwiązanie. \emph{Uzasadnienie:} z twierdzenia istnieje $x_0 \in S$; ponieważ $r = n$, kolumny $a_1,\dots,a_n$ są LN, więc $\ker A = \{0\}$. Jeśli $Ax = b$, to $A(x - x_0) = 0$, skąd $x = x_0$.
+        \item \textbf{Układ nieoznaczony ($r = r' < n$):} zbiór rozwiązań jest podprzestrzenią afiniczną $S = x_0 + \ker A$ wymiaru $n - r$ (rozwiązanie zależy od $n - r$ parametrów swobodnych; nad ciałem nieskończonym, np. $\R, \C$, układ ma nieskończenie wiele rozwiązań). \emph{Uzasadnienie:} dla ustalonego $x_0 \in S$ mamy $Ax = b \iff A(x - x_0) = 0 \iff x - x_0 \in \ker A$, a z twierdzenia o rzędzie $\dim(\ker A) = n - \rz A = n - r$.
+        \item \textbf{Układ jednorodny ($Ax = 0$):} zawsze $\rz[A \mid 0] = \rz A = r$, więc układ jest zawsze niesprzeczny ($0 \in S = \ker A$); ma rozwiązanie niezerowe $\iff r < n$ (w szczególności, gdy $m < n$).
+    \end{enumerate}
+\end{wn}
+
+\begin{center}
+    \begin{tikzpicture}[scale=0.77, transform shape]
+        % Panel 1: Oznaczony (p=0: x=1, y=1)
+        \begin{scope}[xshift=-4.7cm]
+            \draw[->, >=Stealth, gray!65] (-0.5,0) -- (2.5,0);
+            \draw[->, >=Stealth, gray!65] (0,-0.4) -- (0,2.1);
+            \draw[blue!70!black, very thick] (1.1,-0.3) -- (1.1,1.9);
+            \draw[green!50!black, very thick] (-0.4,1.1) -- (2.3,1.1);
+            \fill[red!75!black] (1.1,1.1) circle (2.2pt) node[above right=-1pt] {\scriptsize $(1,1)$};
+            \node[font=\scriptsize, align=center] at (1.0,-0.8) {\textbf{Oznaczony} ($p=0$)\\$r = r' = 2 = n$};
+        \end{scope}
+        % Panel 2: Nieoznaczony (p=1: x+y=1)
+        \begin{scope}[xshift=0cm]
+            \draw[->, >=Stealth, gray!65] (-0.5,0) -- (2.5,0);
+            \draw[->, >=Stealth, gray!65] (0,-0.4) -- (0,2.1);
+            \draw[blue!70!black, line width=2.4pt] (-0.2,1.6) -- (1.8,-0.4);
+            \draw[green!60!black, thick, dashed] (-0.2,1.6) -- (1.8,-0.4);
+            \node[font=\scriptsize, align=center] at (1.0,-0.8) {\textbf{Nieoznaczony} ($p=1$)\\$r = r' = 1 < 2$ ($1$ parametr)};
+        \end{scope}
+        % Panel 3: Sprzeczny (p=-1: x-y=1, -x+y=1)
+        \begin{scope}[xshift=4.7cm]
+            \draw[->, >=Stealth, gray!65] (-0.5,0) -- (2.5,0);
+            \draw[->, >=Stealth, gray!65] (0,-0.4) -- (0,2.1);
+            \draw[blue!70!black, very thick] (0.5,-0.3) -- (2.2,1.4);
+            \draw[red!75!black, very thick] (-0.3,0.5) -- (1.4,2.2);
+            \node[font=\scriptsize, align=center] at (1.0,-0.8) {\textbf{Sprzeczny} ($p=-1$)\\$r = 1 < 2 = r'$};
+        \end{scope}
+    \end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Dyskusja rozwiązalności układu z parametrem $p \in \R$]
+    Rozważmy układ równań $\begin{cases} x + py = 1, \\ px + y = 1 \end{cases}$ ($m = n = 2$). Sprowadzamy macierz rozszerzoną do postaci schodkowej:
+    \[
+        [A \mid b] = \left[\begin{array}{cc|c} 1 & p & 1 \\ p & 1 & 1 \end{array}\right]
+        \xrightarrow{\;w_2 - p w_1\;}
+        \left[\begin{array}{cc|c} 1 & p & 1 \\ 0 & 1 - p^2 & 1 - p \end{array}\right].
+    \]
+    Analizujemy przypadki (zilustrowane geometrycznie powyżej):
+    \begin{itemize}
+        \item \textbf{$p \notin \{-1, 1\}$:} $1 - p^2 \neq 0$, więc $r = r' = 2 = n$ --- układ \textbf{oznaczony}, jedyne rozwiązanie $(x, y) = \bigl(\tfrac{1}{1+p}, \tfrac{1}{1+p}\bigr)$.
+        \item \textbf{$p = 1$:} drugi wiersz zeruje się $[0\; 0 \mid 0]$, więc $r = r' = 1 < 2$ --- układ \textbf{nieoznaczony} z $2 - 1 = 1$ parametrem: $S = \setof{(1 - t, t)}{t \in \R} = (1,0) + \lin(-1,1)$.
+        \item \textbf{$p = -1$:} drugi wiersz ma postać $[0\; 0 \mid 2]$, więc $r = 1 < 2 = r'$ --- układ \textbf{sprzeczny} ($S = \emptyset$).
+    \end{itemize}
+\end{przyklad}

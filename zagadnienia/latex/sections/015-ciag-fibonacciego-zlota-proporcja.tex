@@ -1,0 +1,110 @@
+\zagadnienie{15}{Ciąg Fibonacciego i złota proporcja}{Ciąg Fibonacciego i ciąg ilorazów ciągu Fibonacciego, jego granica. Interpretacja geometryczna. Złota proporcja.}
+
+\begin{defi}[Ciąg Fibonacciego i złota liczba]
+    \textbf{Ciągiem Fibonacciego} nazywamy ciąg $(F_n)_{n \wlr 0}$ zdefiniowany rekurencyjnie warunkami:
+    \begin{equation*}
+        F_0 = 0, \qquad F_1 = 1, \qquad F_{n+2} = F_{n+1} + F_n \quad (n \in \N).
+    \end{equation*}
+    Początkowe wyrazy to: $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \dots$ \textbf{Złotą liczbą} (współczynnikiem złotej proporcji) nazywamy dodatni pierwiastek równania kwadratowego $x^2 - x - 1 = 0$:
+    \begin{equation*}
+        \varphi := \frac{1 + \sqrt{5}}{2} \approx 1{,}61803, \qquad \text{natomiast drugi pierwiastek to} \qquad \psi := \frac{1 - \sqrt{5}}{2} = 1 - \varphi = -\frac{1}{\varphi}.
+    \end{equation*}
+    Zachodzą użyteczne tożsamości: $\varphi^2 = \varphi + 1$, $\frac{1}{\varphi} = \varphi - 1$, $\varphi + \psi = 1$ oraz $\varphi\psi = -1$.
+\end{defi}
+
+\begin{fakt}[Wzór Bineta]
+    Rozwiązaniem równania rekurencyjnego $F_{n+2} = F_{n+1} + F_n$ o równaniu charakterystycznym $r^2 - r - 1 = 0$ (z warunkami $F_0 = 0$, $F_1 = 1$) jest jawny \textbf{wzór Bineta} (łatwy do weryfikacji przez indukcję zupełną):
+    \begin{equation*}
+        F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}} \qquad \text{dla każdego } n \in \N.
+    \end{equation*}
+\end{fakt}
+
+\begin{tw}[Granica ciągu ilorazów ciągu Fibonacciego]
+    Ciąg ilorazów kolejnych wyrazów $q_n := \dfrac{F_{n+1}}{F_n}$ ($n \wlr 1$) jest zbieżny i spełnia
+    \begin{equation*}
+        \lim_{n \to \infty} \frac{F_{n+1}}{F_n} = \varphi = \frac{1 + \sqrt{5}}{2}.
+    \end{equation*}
+\end{tw}
+
+\begin{dow}
+    \textbf{Metoda I (ze wzoru Bineta):} Ponieważ $|\psi/\varphi| = \varphi^{-2} < 1$, zachodzi $(\psi/\varphi)^n \to 0$ przy $n \to \infty$, skąd
+    \begin{equation*}
+        \frac{F_{n+1}}{F_n} = \frac{\varphi^{n+1} - \psi^{n+1}}{\varphi^n - \psi^n}
+        = \varphi \cdot \frac{1 - (\psi/\varphi)^{n+1}}{1 - (\psi/\varphi)^n} \xrightarrow[n \to \infty]{} \varphi.
+    \end{equation*}
+    \textbf{Metoda II (elementarna, bez wzoru Bineta):} Z rekurencji dla $n \wlr 1$ mamy $q_{n+1} = \frac{F_{n+2}}{F_{n+1}} = \frac{F_{n+1} + F_n}{F_{n+1}} = 1 + \frac{1}{q_n}$ oraz $q_n \wlr 1$ (bo $F_{n+1} \wlr F_n > 0$). Korzystając z $\varphi = 1 + \frac{1}{\varphi}$, obliczamy
+    \begin{equation*}
+        q_{n+1} - \varphi = \frac{1}{q_n} - \frac{1}{\varphi} = \frac{\varphi - q_n}{\varphi\, q_n}
+        \implies |q_{n+1} - \varphi| \mlr \frac{1}{\varphi}\,|q_n - \varphi|.
+    \end{equation*}
+    Indukcyjnie $|q_n - \varphi| \mlr \varphi^{-(n-1)} |q_1 - \varphi| \to 0$ (ponieważ $\varphi > 1$), a więc $q_n \to \varphi$. Ze zmiany znaku różnicy $q_{n+1} - \varphi$ oraz ścisłego malenia $|q_n - \varphi|$ (gdyż $\varphi q_n > 1$) wynika oscylacja wokół granicy: $1 = q_1 < q_3 < q_5 < \dots < \varphi < \dots < q_4 < q_2 = 2$.
+\end{dow}
+
+\begin{defi}[Złota proporcja i interpretacja geometryczna]
+    \leavevmode
+    \begin{itemize}
+        \item \textbf{Złoty podział odcinka:} odcinek długości $a + b$ ($a > b > 0$) jest podzielony w złotym stosunku, gdy stosunek całości do dłuższej części równa się stosunkowi dłuższej części do krótszej: $\frac{a + b}{a} = \frac{a}{b} =: x$. Wówczas $1 + \frac{1}{x} = x$, czyli $x^2 - x - 1 = 0$, skąd $x = \varphi$.
+        \item \textbf{Złoty prostokąt i spirala Fibonacciego:} prostokąt o stosunku boków $\varphi : 1$ ma tę własność, że po odcięciu kwadratu o boku równym krótszemu bokowi pozostaje mniejszy prostokąt podobny do wyjściowego ($\frac{1}{\varphi - 1} = \varphi$). Doklejając kolejno kwadraty o bokach $F_1, F_2, F_3, \dots$, budujemy prostokąty o wymiarach $F_n \times F_{n+1}$, których kształt dąży do złotego prostokąta; wpisane ćwierćokręgi tworzą \emph{spiralę Fibonacciego}.
+    \end{itemize}
+\end{defi}
+
+\begin{center}
+    \noindent\begin{minipage}[c]{0.44\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.88, transform shape]
+            % Odcinek długości a+b = 3.236 + 2.0 = 5.236
+            \draw[very thick, blue!70!black] (0, 0) -- (3.24, 0);
+            \draw[very thick, orange!80!black] (3.24, 0) -- (5.24, 0);
+            \fill[blue!70!black] (0,0) circle (2pt) (3.24,0) circle (2pt);
+            \fill[orange!80!black] (5.24,0) circle (2pt);
+            \draw[decorate, decoration={brace, amplitude=4pt, raise=4pt}] (0,0) -- (5.24,0) node[midway, above=8pt, font=\scriptsize]{$a + b$};
+            \draw[decorate, decoration={brace, amplitude=4pt, raise=4pt, mirror}] (0,0) -- (3.24,0) node[midway, below=8pt, font=\scriptsize, blue!70!black]{$a$};
+            \draw[decorate, decoration={brace, amplitude=4pt, raise=4pt, mirror}] (3.24,0) -- (5.24,0) node[midway, below=8pt, font=\scriptsize, orange!80!black]{$b$};
+            \node[font=\scriptsize, align=center] at (2.62, -1.05) {$\dfrac{a + b}{a} = \dfrac{a}{b} = \varphi = \dfrac{1+\sqrt{5}}{2}$};
+            % Oscylacja q_n na osi (czytelne rozmieszczenie bez kolizji)
+            \draw[->, gray!75!black] (0.0, -2.35) -- (5.35, -2.35);
+            \draw[red!75!black, thick] (2.75, -2.18) -- (2.75, -2.52);
+            \node[font=\scriptsize\bfseries, red!75!black, above] at (2.75, -2.18) {$\varphi$};
+            \fill[blue!70!black] (0.5, -2.35) circle (1.6pt) (4.85, -2.35) circle (1.6pt) (1.95, -2.35) circle (1.6pt) (3.45, -2.35) circle (1.6pt);
+            \node[font=\tiny, below=2pt] at (0.5, -2.35) {$q_1{=}1$};
+            \node[font=\tiny, below=2pt] at (1.95, -2.35) {$q_3{=}1{,}5$};
+            \node[font=\tiny, above=2pt] at (3.65, -2.35) {$q_4{\approx}1{,}67$};
+            \node[font=\tiny, below=2pt] at (4.85, -2.35) {$q_2{=}2$};
+            \draw[-{Latex[length=3pt]}, blue!65!black] (0.5,-2.28) to[bend left=18] (4.82,-2.28);
+            \draw[-{Latex[length=3pt]}, blue!65!black] (4.85,-2.42) to[bend left=18] (1.98,-2.42);
+            \draw[-{Latex[length=3pt]}, blue!65!black] (1.95,-2.28) to[bend left=20] (3.42,-2.28);
+        \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.53\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.39, transform shape]
+            % Prostokąt Fibonacciego 13 x 8 z kwadratami 8, 5, 3, 2, 1, 1
+            \fill[blue!7] (0,0) rectangle (8,8);
+            \fill[green!8] (8,3) rectangle (13,8);
+            \fill[orange!10] (10,0) rectangle (13,3);
+            \fill[blue!13] (8,0) rectangle (10,2);
+            \fill[green!16] (8,2) rectangle (9,3);
+            \fill[orange!18] (9,2) rectangle (10,3);
+            \draw[thick, blue!70!black] (0,0) rectangle (13,8);
+            \draw[thick, blue!70!black] (8,0)--(8,8) (8,3)--(13,3) (10,0)--(10,3) (8,2)--(10,2) (9,2)--(9,3);
+            % Etykiety boków kwadratów
+            \node[font=\footnotesize\bfseries, blue!70!black] at (4,4) {$8$};
+            \node[font=\footnotesize\bfseries, green!50!black] at (10.5,5.5) {$5$};
+            \node[font=\scriptsize\bfseries, orange!80!black] at (11.5,1.5) {$3$};
+            \node[font=\scriptsize\bfseries, blue!70!black] at (9,1) {$2$};
+            \node[font=\tiny\bfseries] at (8.5,2.5) {$1$};
+            \node[font=\tiny\bfseries] at (9.5,2.5) {$1$};
+            % Spirala Fibonacciego (gładkie ćwierćokręgi C^1)
+            \draw[very thick, red!75!black]
+                (0,0) arc[start angle=180, end angle=90, radius=8]
+                arc[start angle=90, end angle=0, radius=5]
+                arc[start angle=0, end angle=-90, radius=3]
+                arc[start angle=-90, end angle=-180, radius=2]
+                arc[start angle=180, end angle=90, radius=1]
+                arc[start angle=90, end angle=0, radius=1];
+            % Wymiary zewnętrzne
+            \node[font=\scriptsize, below] at (6.5, -0.25) {$F_7 = 13 \quad (\tfrac{13}{8} = 1{,}625 \approx \varphi)$};
+            \node[font=\scriptsize, left] at (-0.25, 4) {$F_6 = 8$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{center}

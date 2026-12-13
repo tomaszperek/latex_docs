@@ -1,0 +1,77 @@
+\zagadnienie{116}{Pierścień, dzielniki zera i dziedzina całkowitości}{Definicje pierścienia, pierścienia przemiennego, pierścienia z jedynką, dzielników zera i dziedziny całkowitości. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Pierścień, pierścień przemienny, pierścień z jedynką]
+    \textbf{Pierścieniem} nazywamy strukturę algebraiczną $(R, +, \cdot)$ z dwoma działaniami wewnętrznymi $+, \cdot \colon R \times R \to R$ (dodawaniem i mnożeniem), spełniającą aksjomaty:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $(R, +)$ jest \textbf{grupą abelową} (element neutralny oznaczamy $0$, a element przeciwny do $a$ przez $-a$);
+        \item mnożenie $\cdot$ jest \textbf{łączne}: $\forall a, b, c \in R:\; (ab)c = a(bc)$;
+        \item mnożenie jest \textbf{obustronnie rozdzielne} względem dodawania: $\forall a, b, c \in R:\; a(b+c) = ab + ac$ oraz $(a+b)c = ac + bc$.
+    \end{enumerate}
+    Ponadto pierścień $(R, +, \cdot)$ nazywamy:
+    \begin{itemize}
+        \item \textbf{pierścieniem przemiennym}, jeśli $\forall a, b \in R:\; ab = ba$;
+        \item \textbf{pierścieniem z jedynką} (unitalnym), jeśli istnieje element $1 \in R$ taki, że $\forall a \in R:\; 1 \cdot a = a \cdot 1 = a$. (W pierścieniu zerowym $\{0\}$ zachodzi $1 = 0$; w nietrywialnych pierścieniach z jedynką oraz zawsze w dziedzinach całkowitości i ciałach wymaga się warunku $1 \neq 0$.)
+    \end{itemize}
+\end{defi}
+
+\begin{defi}[Dzielniki zera i dziedzina całkowitości]
+    Niech $(R, +, \cdot)$ będzie pierścieniem.
+    \begin{itemize}
+        \item Element $a \in R \setminus \{0\}$ nazywamy \textbf{lewym (prawym) dzielnikiem zera}, jeżeli istnieje $b \in R \setminus \{0\}$ takie, że $ab = 0$ (odp. $ba = 0$). Element będący lewym lub prawym dzielnikiem zera nazywamy \textbf{(właściwym) dzielnikiem zera} (w pierścieniu przemiennym oba pojęcia pokrywają się).
+        \item \textbf{Dziedziną całkowitości} (pierścieniem całkowitym) nazywamy pierścień przemienny z jedynką $1 \neq 0$, który nie posiada dzielników zera, tj. spełnia warunek:
+        \[
+            \forall a, b \in R:\quad (ab = 0 \implies a = 0 \;\vee\; b = 0).
+        \]
+    \end{itemize}
+\end{defi}
+
+\begin{fakt}[Własność skracania i własności elementarne]
+    W dowolnym pierścieniu $R$ dla każdego $a \in R$ zachodzi $a \cdot 0 = 0 \cdot a = 0$ (bo $a\cdot 0 = a(0+0) = a\cdot 0 + a\cdot 0$). Ponadto pierścień przemienny z jedynką $1 \neq 0$ jest dziedziną całkowitości \textbf{wtedy i tylko wtedy}, gdy zachodzi w nim \textbf{prawo skracania}:
+    \[
+        \forall a \in R \setminus \{0\}\; \forall b, c \in R:\quad (ab = ac \implies b = c).
+    \]
+    Istotnie: $ab = ac \iff a(b-c) = 0$; przy braku dzielników zera oraz $a \neq 0$ jest to równoważne $b - c = 0$, czyli $b = c$.
+\end{fakt}
+
+\begin{przyklad}[Przykłady, kontrprzykłady i hierarchia struktur]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item $(\Z, +, \cdot)$ oraz pierścień wielomianów $K[x]$ nad ciałem $K$: \textbf{dziedziny całkowitości} (niebędące ciałami, np. $2^{-1} \notin \Z$).
+            \item $\Z_n = (\{0,\dots,n-1\}, +_n, \cdot_n)$ ($n \wlr 2$): pierścień przemienny z $1$. Jeśli $n = ab$ ($1 < a, b < n$) jest \textbf{złożone}, to $a, b$ są dzielnikami zera (np. w $\Z_6$: $2 \cdot 3 = 0$), więc $\Z_n$ \emph{nie jest} dziedziną całkowitości. Dla $n = p$ pierwszego $\Z_p$ jest dziedziną całkowitości (a nawet ciałem).
+            \item $M_n(\R)$ ($n \wlr 2$): pierścień z jedynką $I_n$, lecz \textbf{nieprzemienny} i z dzielnikami zera, np. $\bigl(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\bigr)\bigl(\begin{smallmatrix}0&0\\0&1\end{smallmatrix}\bigr) = \bigl(\begin{smallmatrix}0&0\\0&0\end{smallmatrix}\bigr)$.
+            \item $2\Z$: pierścień przemienny bez dzielników zera, lecz \textbf{bez jedynki}.
+            \item $C([0,1])$ (funkcje ciągłe z działaniami punktowymi): pierścień przemienny z $1$, ale \textbf{z dzielnikami zera}: dla $f(x) = \max(0, \frac{1}{2}-x)$ i $g(x) = \max(0, x-\frac{1}{2})$ mamy $f, g \neq 0$, a $f \cdot g \equiv 0$.
+            \item $\Z \times \Z$ (działania po współrzędnych): przemienny z $(1,1)$, ale $(1,0)\cdot(0,1)=(0,0)$ --- ma dzielniki zera.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.43\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape]
+            % Pierścienie
+            \draw[rounded corners=8pt, thick, gray!70!black, fill=gray!6] (-0.2,-0.1) rectangle (6.2,5.3);
+            \node[font=\scriptsize\bfseries, gray!60!black, anchor=north west] at (-0.05,5.25) {Pierścienie $(R,+,\cdot)$};
+            \node[font=\tiny, gray!65!black, anchor=north east] at (6.05,5.20) {np. $M_2(2\Z)$};
+            % Pierścienie z jedynką (lewa-góra)
+            \draw[rounded corners=8pt, thick, blue!70!black, fill=blue!7, fill opacity=0.75] (0.1,1.75) rectangle (4.55,4.75);
+            \node[font=\scriptsize\bfseries, blue!70!black, anchor=north west] at (0.2,4.7) {z jedynką};
+            \node[font=\tiny, blue!60!black, anchor=north west] at (0.2,4.35) {$M_2(\R),\; \mathbb{H}$};
+            % Pierścienie przemienne (prawa-dół)
+            \draw[rounded corners=8pt, thick, green!50!black, fill=green!7, fill opacity=0.65] (1.35,0.15) rectangle (5.95,3.95);
+            \node[font=\scriptsize\bfseries, green!50!black, anchor=south east] at (5.85,0.2) {przemienne};
+            \node[font=\tiny, green!45!black, anchor=south east] at (5.85,0.55) {$2\Z$};
+            % Przekrój (przemienne z 1 != 0)
+            \node[font=\tiny\bfseries, blue!50!black] at (2.95,3.72) {przemienne z $1\neq 0$: $\Z_6,\, C([0,1])$};
+            % Dziedziny całkowitości
+            \draw[rounded corners=7pt, thick, orange!80!black, fill=orange!12] (1.6,1.95) rectangle (4.35,3.45);
+            \node[font=\scriptsize\bfseries, orange!80!black] at (2.98,3.22) {Dziedziny całkowitości};
+            \node[font=\tiny, orange!70!black] at (2.98,2.92) {$\Z,\; \R[x],\; \Z[i]$};
+            % Ciała
+            \draw[rounded corners=5pt, thick, red!75!black, fill=red!12] (1.9,2.08) rectangle (4.05,2.75);
+            \node[font=\scriptsize\bfseries, red!75!black] at (2.98,2.52) {Ciała};
+            \node[font=\tiny, red!70!black] at (2.98,2.24) {$\Q,\; \R,\; \C,\; \Z_p$};
+            % Podpis pod spodem
+            \node[font=\tiny, align=center, gray!65!black] at (3.0, -0.35) {Hierarchia klas pierścieni z przykładowymi reprezentantami};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

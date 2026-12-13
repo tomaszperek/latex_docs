@@ -1,0 +1,71 @@
+\zagadnienie{135}{Przekształcenie zwężające i twierdzenie Banacha}{Definicja przekształcenia zwężającego. Sformułować twierdzenie Banacha o punkcie stałym dla przestrzeni metrycznych.}
+
+\begin{defi}[Przekształcenie zwężające (kontrakcja) i punkt stały]
+    Niech $(X, d)$ będzie przestrzenią metryczną. Odwzorowanie $\fun{T}{X}{X}$ nazywamy \textbf{przekształceniem zwężającym} (\textbf{kontrakcją}), jeżeli istnieje stała $L \in [0, 1)$ taka, że $\forall\,x, y \in X:\; d\bigl(T(x), T(y)\bigr) \mlr L\,d(x, y)$.
+    \emph{(Uwaga terminologiczna:} w części podręczników --- m.in. w notatkach UKSW --- warunek z $L < 1$ nazywa się przekształceniem \emph{ściśle zwężającym}, zaś ,,zwężającym'' przypadek $L \mlr 1$; w tw. Banacha niezbędne jest $L < 1$.\emph{)}
+    Każde przekształcenie zwężające jest lipschitzowskie, więc jednostajnie ciągłe. Punkt $x^* \in X$ spełniający $T(x^*) = x^*$ nazywamy \textbf{punktem stałym} odwzorowania $T$.
+\end{defi}
+
+\begin{tw}[Twierdzenie Banacha o punkcie stałym (zasada odwzorowań zwężających)]
+    Niech $(X, d)$ będzie \textbf{niepustą, zupełną} przestrzenią metryczną, a $\fun{T}{X}{X}$ przekształceniem zwężającym ze stałą $L \in [0, 1)$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item odwzorowanie $T$ posiada \textbf{dokładnie jeden} punkt stały $x^* \in X$ (tzn. $T(x^*) = x^*$);
+        \item dla \textbf{dowolnego} punktu startowego $x_0 \in X$ ciąg kolejnych iteracji określony rekurencyjnie wzorem $x_{n+1} := T(x_n)$ ($n = 0, 1, 2, \dots$) jest zbieżny do tego punktu stałego: $\lim_{n\to\infty} x_n = x^*$;
+        \item dla każdego $n \wlr 1$ zachodzą następujące oszacowania błędu przybliżenia:
+        \begin{equation*}
+            \underbrace{d(x_n, x^*) \mlr \frac{L^n}{1 - L}\,d(x_1, x_0)}_{\text{oszacowanie \emph{a priori}}}
+            \qquad\text{oraz}\qquad
+            \underbrace{d(x_n, x^*) \mlr \frac{L}{1 - L}\,d(x_n, x_{n-1})}_{\text{oszacowanie \emph{a posteriori}}}.
+        \end{equation*}
+    \end{enumerate}
+\end{tw}
+
+\noindent\begin{minipage}[c]{0.56\textwidth}
+\begin{zarys}[Idea dowodu]
+    Dla dowolnego $x_0 \in X$ połóżmy $x_{n+1} = T(x_n)$. Indukcyjnie mamy $d(x_{k+1}, x_k) \mlr L^k d(x_1, x_0)$. Z nierówności trójkąta dla $m > n$:
+    \begin{align*}
+        d(x_m, x_n) &\mlr \sum_{k=n}^{m-1} d(x_{k+1}, x_k) \\
+                    &\mlr d(x_1, x_0)\sum_{k=n}^{m-1} L^k \mlr \frac{L^n}{1 - L}\,d(x_1, x_0).
+    \end{align*}
+    Skoro $L < 1$, to $L^n \to 0$, więc $(x_n)$ jest ciągiem Cauchy'ego. Z \textbf{zupełności} $X$ istnieje $x^* = \lim_{n\to\infty} x_n \in X$, a z ciągłości $T$ mamy $T(x^*) = T(\lim x_n) = \lim T(x_n) = \lim x_{n+1} = x^*$.
+    \emph{Jedyność:} z $T(x^*) = x^*$ i $T(y^*) = y^*$ wynika $d(x^*, y^*) \mlr L\,d(x^*, y^*)$, czyli $(1 - L)d(x^*, y^*) \mlr 0$, więc $x^* = y^*$. Przejście $m \to \infty$ w szacowaniu $d(x_m, x_n)$ (oraz z $d(x_{k+1}, x_k) \mlr L^{k-n+1} d(x_n, x_{n-1})$) daje oba oszacowania błędu.
+\end{zarys}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.92]
+        \draw[->, gray!80] (-0.15,0) -- (2.95,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!80] (0,-0.15) -- (0,2.75) node[above, black, font=\scriptsize] {$y$};
+        % Prosta y = x
+        \draw[thick, gray!70, dashed] (0,0) -- (2.55,2.55) node[above left, font=\tiny, black] {$y = x$};
+        % Kontrakcja T(x) = 1.45 - 0.45*(x-1.45) - 0.07*(x-1.45)^2, punkt staly x* = 1.45
+        \draw[very thick, blue!70!black, domain=0.1:2.75, samples=60] plot (\x, {1.45 - 0.45*(\x-1.45) - 0.07*(\x-1.45)*(\x-1.45)});
+        \node[blue!70!black, font=\scriptsize] at (2.42,0.52) {$y = T(x)$};
+
+        % Wykres pajeczynowy: x0=0.30, x1=1.875, x2=1.246, x3=1.539, x4=1.409
+        \draw[thick, red!75!black] (0.30,0) -- (0.30,1.875) -- (1.875,1.875) -- (1.875,1.246) -- (1.246,1.246) -- (1.246,1.539) -- (1.539,1.539) -- (1.539,1.409) -- (1.409,1.409);
+        % Strzalki kierunkowe na pierwszych krokach
+        \draw[-{Stealth[scale=0.6]}, red!75!black] (0.30,0.8) -- (0.30,1.15);
+        \draw[-{Stealth[scale=0.6]}, red!75!black] (0.9,1.875) -- (1.25,1.875);
+        \draw[-{Stealth[scale=0.6]}, red!75!black] (1.875,1.65) -- (1.875,1.45);
+
+        % Rzutowania x0, x1, x* na os OX
+        \fill[red!75!black] (0.30,0) circle (1.5pt) node[below, font=\tiny] {$x_0$};
+        \draw[dotted, gray] (1.875,1.246) -- (1.875,0);
+        \fill[red!75!black] (1.875,0) circle (1.5pt) node[below, font=\tiny, xshift=3pt] {$x_1$};
+        \draw[dotted, green!50!black] (1.45,1.45) -- (1.45,0);
+        \fill[green!50!black] (1.45,1.45) circle (2.0pt);
+        \fill[green!50!black] (1.45,0) circle (1.6pt) node[below, font=\tiny, xshift=-2pt] {$x^*$};
+        \draw[green!50!black, -{Stealth[scale=0.5]}] (2.35,1.98) -- (1.55,1.51);
+        \node[green!45!black, font=\tiny, right] at (2.30,2.04) {$(x^*, x^*)$};
+        \node[font=\tiny, align=center] at (1.45,-0.55) {Iteracje $x_{n+1} = T(x_n) \to x^*$ (wykres pajęczynowy)};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}[Konieczność założeń --- kontrprzykłady oraz zastosowania]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Brak zupełności przestrzeni:} na przestrzeni niezupełnej $X = (0, 1]$ z metryką euklidesową odwzorowanie $T(x) = \tfrac{1}{2}x$ jest zwężające ($L = \tfrac{1}{2}$), lecz nie ma punktu stałego w $(0, 1]$ (ciąg iteracji $x_n = x_0/2^n$ dąży do $0 \notin (0, 1]$).
+        \item \textbf{Nie wystarcza słabszy warunek $d(T(x), T(y)) < d(x, y)$ bez stałej $L < 1$:} na zupełnej przestrzeni $X = [1, \infty)$ odwzorowanie $T(x) = x + \frac{1}{x}$ spełnia dla $x \neq y$ nierówność $|T(x) - T(y)| = |x - y|\bigl(1 - \frac{1}{xy}\bigr) < |x - y|$, jednak brak stałej $L < 1$ (bo $T'(x) = 1 - x^{-2} \to 1$) i $T$ nie ma punktu stałego ($x + \tfrac{1}{x} = x$ jest sprzeczne). Dla $L = 1$ kontrprzykładem jest też translacja $T(x) = x + 1$ na $\R$.
+        \item \textbf{Przykłady i zastosowania:} na $\R$ równanie $\cos x = x$ ma na $[0, 1]$ dokładnie jedno rozwiązanie (gdyż $\cos([0, 1]) \subs [0, 1]$ i $|(\cos x)'| = \sin x \mlr \sin 1 < 1$, więc $L = \sin 1 \approx 0{,}841$). Twierdzenie Banacha jest fundamentem dowodu \textbf{twierdzenia Picarda--Lindelöfa} o istnieniu i jedyności rozwiązań równań różniczkowych zwyczajnych, rozwiązywania równań całkowych oraz dowodu twierdzenia o odwzorowaniu odwrotnym.
+    \end{enumerate}
+\end{uwaga}

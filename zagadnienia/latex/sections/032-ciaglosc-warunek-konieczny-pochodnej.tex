@@ -1,0 +1,77 @@
+\zagadnienie{32}{Ciągłość jako warunek konieczny istnienia pochodnej}{Ciągłość jako warunek konieczny istnienia pochodnej --- dowód. Przykłady funkcji ciągłych a nie różniczkowalnych.}
+
+\begin{tw}[Ciągłość jako warunek konieczny różniczkowalności]
+    Niech funkcja $f$ będzie określona w pewnym otoczeniu punktu $x_0 \in \R$. Jeżeli w punkcie $x_0$ istnieje skończona pochodna $f'(x_0) \in \R$, to funkcja $f$ jest ciągła w punkcie $x_0$.
+\end{tw}
+
+\begin{dow}
+    Aby wykazać ciągłość funkcji $f$ w punkcie $x_0$, wystarczy udowodnić, że $\lim_{x \to x_0} f(x) = f(x_0)$, czyli równoważnie $\lim_{x \to x_0} \bigl(f(x) - f(x_0)\bigr) = 0$. Dla każdego $x \neq x_0$ z rozważanego otoczenia punktu $x_0$ zachodzi algebraiczna tożsamość
+    \begin{equation*}
+        f(x) - f(x_0) = \frac{f(x) - f(x_0)}{x - x_0} \cdot (x - x_0).
+    \end{equation*}
+    Z założenia istnieje skończona granica pierwszego czynnika: $\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0) \in \R$, a drugi czynnik zbiega do zera: $\lim_{x \to x_0} (x - x_0) = 0$. Na mocy twierdzenia o granicy iloczynu dwóch funkcji mających skończone granice otrzymujemy
+    \begin{equation*}
+        \lim_{x \to x_0} \bigl(f(x) - f(x_0)\bigr) = \left(\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}\right) \cdot \left(\lim_{x \to x_0} (x - x_0)\right) = f'(x_0) \cdot 0 = 0.
+    \end{equation*}
+    Stąd $\lim_{x \to x_0} f(x) = f(x_0)$, co oznacza ciągłość funkcji $f$ w punkcie $x_0$.
+\end{dow}
+
+\begin{uwaga}[Kontrapozycja, istotność skończoności pochodnej i brak implikacji odwrotnej]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item Przez kontrapozycję: jeśli funkcja $f$ \textbf{nie jest ciągła} w $x_0$, to \textbf{nie posiada} w $x_0$ skończonej pochodnej.
+        \item W dowodzie istotna jest \emph{skończoność} $f'(x_0) \in \R$: pochodna niewłaściwa nie gwarantuje ciągłości (np. dla $f(x) = \sgn x$ mamy $\lim_{h \to 0} \frac{\sgn h - 0}{h} = +\infty$, mimo że $\sgn$ jest nieciągła w $0$).
+        \item Twierdzenie odwrotne \textbf{nie zachodzi}: ciągłość w punkcie $x_0$ jest warunkiem koniecznym, lecz \textbf{nie dostatecznym} różniczkowalności. Co więcej, w przestrzeni $C([a, b])$ funkcje nigdzie nieróżniczkowalne są typowe (twierdzenie Banacha--Mazurkiewicza).
+    \end{enumerate}
+\end{uwaga}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    % 1. |x|
+    \begin{scope}[xshift=0cm]
+        \draw[->, gray] (-1.7,0) -- (1.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.35) -- (0,1.95) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!70!black] (-1.45,1.45) -- (0,0) -- (1.45,1.45);
+        \fill[red!75!black] (0,0) circle (2pt);
+        \node[font=\tiny, red!75!black] at (-0.95,0.45) {$f'_-(0)=-1$};
+        \node[font=\tiny, red!75!black] at (0.98,0.45) {$f'_+(0)=1$};
+        \node[font=\scriptsize] at (0,-0.7) {(a) załamanie: $f(x)=|x|$};
+    \end{scope}
+    % 2. x^(1/3)
+    \begin{scope}[xshift=5.6cm]
+        \draw[->, gray] (-1.7,0) -- (1.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-1.3) -- (0,1.65) node[above, black, font=\scriptsize] {$y$};
+        \draw[dashed, red!75!black] (0,-1.15) -- (0,1.25);
+        % parametrycznie: x = t^3, y = t dla t in [-1.1, 1.1]
+        \draw[very thick, blue!70!black, domain=-1.12:1.12, samples=80] plot ({\x*\x*\x}, {\x});
+        \fill[red!75!black] (0,0) circle (2pt);
+        \node[font=\tiny, red!75!black, right] at (0.08,1.18) {styczna pion.};
+        \node[font=\scriptsize] at (0,-1.65) {(b) pionowa styczna: $\sqrt[3]{x}$};
+    \end{scope}
+    % 3. x sin(1/x)
+    \begin{scope}[xshift=11.3cm]
+        \draw[->, gray] (-1.7,0) -- (1.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-1.3) -- (0,1.65) node[above, black, font=\scriptsize] {$y$};
+        \draw[dashed, gray!65] (-1.35,-1.35) -- (1.35,1.35);
+        \draw[dashed, gray!65] (-1.35,1.35) -- (1.35,-1.35);
+        \draw[thick, blue!70!black, domain=0.07:1.45, samples=200] plot (\x, {\x*sin(deg(1/\x))});
+        \draw[thick, blue!70!black, domain=-1.45:-0.07, samples=200] plot (\x, {\x*sin(deg(1/\x))});
+        \fill[red!75!black] (0,0) circle (2pt);
+        \node[font=\tiny, gray!75!black] at (1.35,1.48) {$\pm x$};
+        \node[font=\scriptsize] at (0,-1.65) {(c) oscylacja: $x\sin(1/x)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Funkcje ciągłe, lecz nieróżniczkowalne]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Załamanie wykresu (różne pochodne jednostronne):} $f(x) = |x|$ jest ciągła na $\R$, lecz nie ma pochodnej w $x_0 = 0$, gdyż $f'_-(0) = -1 \neq 1 = f'_+(0)$.
+        \item \textbf{Styczna pionowa (pochodne niewłaściwe):} $f(x) = \sqrt[3]{x}$ jest ciągła na $\R$, ale $\lim_{h \to 0} \frac{\sqrt[3]{h}}{h} = \lim_{h \to 0} h^{-2/3} = +\infty$, więc brak skończonej pochodnej w $0$. Podobnie $g(x) = \sqrt[3]{x^2}$ tworzy w $0$ ostrze ($g'_-(0) = -\infty$, $g'_+(0) = +\infty$).
+        \item \textbf{Oscylacja ilorazu różnicowego:} funkcja $f(x) = x\sin\frac{1}{x}$ dla $x \neq 0$, $f(0) = 0$ jest ciągła w $0$ (bo $|f(x)| \mlr |x| \to 0$), lecz jej iloraz różnicowy $\frac{f(h) - f(0)}{h} = \sin\frac{1}{h}$ przy $h \to 0$ oscyluje między $-1$ i $1$, więc nie ma ani granicy właściwej, ani niewłaściwej.
+        \item \textbf{Funkcja ciągła wszędzie, lecz nigdzie nieróżniczkowalna (funkcja Weierstrassa, 1872):}
+        \begin{equation*}
+            W(x) = \sum_{n=0}^{\infty} a^n \cos(b^n \pi x), \qquad \text{gdzie } 0 < a < 1,\; b \in 2\N+1,\; ab > 1 + \frac{3}{2}\pi.
+        \end{equation*}
+        Ponieważ $|a^n \cos(b^n \pi x)| \mlr a^n$ i $\sum a^n < \infty$, szereg zbiega jednostajnie na $\R$ (kryterium Weierstrassa), więc $W$ jest ciągła na całym $\R$; szybko rosnące częstości $b^n$ sprawiają jednak, że $W$ nie ma pochodnej w żadnym punkcie $x \in \R$.
+    \end{enumerate}
+\end{przyklad}

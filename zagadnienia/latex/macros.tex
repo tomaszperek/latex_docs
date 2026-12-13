@@ -1,0 +1,94 @@
+% Makra i środowiska dla opracowania zagadnień egzaminu licencjackiego (UKSW)
+
+%% Skróty i zbiory liczbowe:
+\newcommand{\mlr}{\leqslant}
+\newcommand{\wlr}{\geqslant}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Real}[1]{\R^{#1}}
+\newcommand{\Rn}{\Real{n}}
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\alef}{\aleph_0}
+\newcommand{\continuum}{\mathfrak{c}}
+
+%% Makra teorii mnogości, logiki i analizy:
+\renewcommand{\abs}[1]{\left| #1 \right|}
+\renewcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\fun}[3]{#1 \colon #2 \to #3}
+\newcommand{\subs}{\subseteq}
+\newcommand{\sups}{\supseteq}
+\newcommand{\setof}[2]{\left\{#1 \colon #2 \right\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\rng}{\operatorname{rng}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\NWD}{\operatorname{NWD}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\symdiff}{\triangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\rz}{\operatorname{rz}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\MSE}{\operatorname{MSE}}
+
+% Środowiska twierdzeniowe (numerowane względem numeru zagadnienia)
+\newtheorem{tw}{Twierdzenie}[section]
+\newtheorem{lem}[tw]{Lemat}
+\newtheorem{wn}[tw]{Wniosek}
+\theoremstyle{definition}
+\newtheorem{defi}[tw]{Definicja}
+\newtheorem{uwaga}[tw]{Uwaga}
+\newtheorem{fakt}[tw]{Fakt}
+\newtheorem{przyklad}[tw]{Przykład}
+
+\renewcommand\thetw{\thesection.\arabic{tw}}
+\renewcommand\thedefi{\thesection.\arabic{defi}}
+\renewcommand\theuwaga{\thesection.\arabic{uwaga}}
+\renewcommand\thelem{\thesection.\arabic{lem}}
+\renewcommand\thewn{\thesection.\arabic{wn}}
+\renewcommand\thefakt{\thesection.\arabic{fakt}}
+\renewcommand\theprzyklad{\thesection.\arabic{przyklad}}
+
+\newenvironment{dow}[1][Dowód]{\begin{proof}[\textbf{#1}]}{\end{proof}}
+\newenvironment{zarys}[1][Zarys dowodu]{\begin{proof}[\textbf{#1}]}{\end{proof}}
+
+% Nagłówek działu (bez wymuszania pustej strony)
+\newcommand{\dzial}[1]{%
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  \noindent\colorbox{blue!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \centering\small\bfseries\color{blue!60!black}\MakeUppercase{#1}%
+    }%
+  }\par\vspace{5pt}%
+}
+
+% Nagłówek pojedynczego zagadnienia (każde zagadnienie ma własny numer sekcji)
+\newcommand{\zagadnienie}[3]{%
+  \setcounter{section}{#1}%
+  \setcounter{tw}{0}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{\textbf{#1.} #2}%
+  \noindent{\large\bfseries\color{blue!65!black}Zagadnienie #1.}\hspace{0.4em}{\bfseries #3}\par
+  \vspace{2pt}\noindent{\color{blue!35!black}\rule{\linewidth}{0.5pt}}\par\vspace{5pt}%
+}

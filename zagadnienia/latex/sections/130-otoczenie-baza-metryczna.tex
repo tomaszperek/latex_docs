@@ -1,0 +1,80 @@
+\zagadnienie{130}{Otoczenie punktu i baza przestrzeni metrycznej}{Definicje otoczenia punktu, bazy przestrzeni metrycznej. Przykłady.}
+
+\begin{defi}[Otoczenie punktu i baza otoczeń]
+    Niech $(X, d)$ będzie przestrzenią metryczną oraz $x_0 \in X$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item Podzbiór $U \subs X$ nazywamy \textbf{otoczeniem} punktu $x_0$ (w sensie ogólnym), jeżeli istnieje zbiór otwarty $V \subs X$ taki, że $x_0 \in V \subs U$ --- równoważnie: $x_0 \in \Int U$, czyli istnieje $r > 0$ takie, że $B(x_0, r) \subs U$. Jeżeli samo $U$ jest zbiorem otwartym, nazywamy je \textbf{otoczeniem otwartym} punktu $x_0$.
+        \item Rodzinę $\mathcal{B}(x_0)$ otoczeń punktu $x_0$ nazywamy \textbf{bazą otoczeń} (lokalną bazą) w punkcie $x_0$, jeżeli dla każdego otoczenia $U$ punktu $x_0$ istnieje $W \in \mathcal{B}(x_0)$ takie, że $x_0 \in W \subs U$.
+    \end{enumerate}
+\end{defi}
+
+\begin{uwaga}[Konwencja terminologiczna]
+    W części podręczników (m.in. w niektórych wykładach z topologii) przez ,,otoczenie punktu $x_0$'' rozumie się wyłącznie otoczenie \emph{otwarte}. Obie definicje prowadzą do tych samych pojęć ciągłości, granicy i punktu skupienia, ponieważ każde otoczenie w sensie ogólnym zawiera otoczenie otwarte.
+\end{uwaga}
+
+\begin{defi}[Baza przestrzeni metrycznej]
+    Niech $\mathcal{T}_d$ oznacza rodzinę wszystkich zbiorów otwartych przestrzeni metrycznej $(X, d)$ (topologię generowaną przez metrykę $d$). Rodzinę $\B \subs \mathcal{T}_d$ zbiorów otwartych nazywamy \textbf{bazą} przestrzeni metrycznej $(X, d)$ (bazą topologii $\mathcal{T}_d$), jeżeli każdy zbiór otwarty $U \in \mathcal{T}_d$ można przedstawić jako sumę pewnej podrodziny $\B' \subs \B$:
+    \begin{equation*}
+        \forall\,U \in \mathcal{T}_d\;\exists\,\B' \subs \B:\quad U = \bigcup \B'
+        \qquad (\text{z konwencją } \bigcup \emptyset = \emptyset).
+    \end{equation*}
+\end{defi}
+
+\begin{fakt}[Charakteryzacja bazy i aksjomaty przeliczalności]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Kryterium bycia bazą:} rodzina zbiorów otwartych $\B \subs \mathcal{T}_d$ jest bazą przestrzeni $(X, d)$ wtedy i tylko wtedy, gdy dla każdego zbioru otwartego $U \subs X$ i każdego punktu $x \in U$ istnieje zbiór bazowy $W \in \B$ taki, że $x \in W \subs U$.
+        \item \textbf{I aksjomat przeliczalności:} każda przestrzeń metryczna $(X, d)$ posiada w każdym punkcie $x_0 \in X$ przeliczalną bazę otoczeń, np. $\mathcal{B}(x_0) = \setof{B(x_0, 1/n)}{n \in \N}$.
+        \item \textbf{II aksjomat przeliczalności:} mówimy, że przestrzeń metryczna spełnia II aksjomat przeliczalności, jeśli posiada \emph{przeliczalną} bazę $\B$. W przestrzeniach metrycznych jest to równoważne ośrodkowości (pyt. 131).
+        \item \textbf{Ciągłość przez bazę:} odwzorowanie $\fun{f}{X}{Y}$ jest ciągłe $\iff$ dla każdego zbioru $W$ z ustalonej bazy $\B_Y$ przestrzeni $Y$ przeciwobraz $f^{-1}(W)$ jest otwarty w $X$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80]
+    % Lewy: otoczenie ogolne, otoczenie otwarte i kula bazowa
+    \begin{scope}[xshift=0cm]
+        % Otoczenie ogolne U (ciagly brzeg)
+        \draw[thick, orange!80!black, fill=orange!10] plot[smooth cycle, tension=0.7] coordinates {(-2.0,-0.4) (-1.3,1.15) (0.7,1.25) (2.05,0.45) (1.7,-0.95) (-0.5,-1.15)};
+        \node[orange!70!black, font=\scriptsize] at (1.55,0.95) {$U$};
+        % Otoczenie otwarte V (przerywany brzeg)
+        \draw[thick, dashed, blue!70!black, fill=blue!10] plot[smooth cycle, tension=0.75] coordinates {(-1.35,-0.2) (-0.8,0.8) (0.55,0.85) (1.25,0.1) (0.75,-0.75) (-0.65,-0.75)};
+        \node[blue!70!black, font=\scriptsize] at (0.85,0.65) {$V$};
+        % Kula B(x0, r)
+        \draw[thick, dashed, red!75!black, fill=red!10] (-0.15,0.0) circle (0.55cm);
+        \fill[red!75!black] (-0.15,0.0) circle (1.8pt) node[below left, font=\scriptsize] {$x_0$};
+        \draw[red!75!black, -{Stealth[scale=0.6]}] (-0.15,0.0) -- (0.24,0.39) node[midway, above left, font=\tiny, inner sep=1pt] {$r$};
+        \node[red!75!black, font=\tiny] at (-0.1,-0.78) {$B(x_0, r)$};
+        \node[font=\scriptsize] at (0,-1.52) {(a) $x_0 \in B(x_0,r) \subs V \subs U$};
+    \end{scope}
+
+    % Prawy: przeliczalna baza B_Q w R^2
+    \begin{scope}[xshift=6.8cm]
+        % Siatka punktow z Q^2
+        \foreach \x in {-1.8,-1.2,-0.6,0,0.6,1.2,1.8} {
+            \foreach \y in {-0.9,-0.3,0.3,0.9} {
+                \fill[gray!55] (\x,\y) circle (1.0pt);
+            }
+        }
+        % Zbior otwarty U
+        \draw[thick, dashed, blue!70!black, fill=blue!8, fill opacity=0.7] plot[smooth cycle, tension=0.7] coordinates {(-1.9,-0.2) (-1.1,1.05) (0.9,1.15) (1.9,0.2) (1.1,-0.95) (-0.8,-0.9)};
+        \node[blue!70!black, font=\scriptsize] at (1.55,0.85) {$U$ otwarty};
+        % Kula B(x, eps) w U
+        \draw[dotted, thick, gray!80!black] (0.25,0.12) circle (0.88cm);
+        \fill[blue!70!black] (0.25,0.12) circle (1.8pt) node[below right, font=\scriptsize, inner sep=1pt] {$x$};
+        % Kula wymierna B(q, r) zawierajaca x i zawarta w B(x, eps)
+        \draw[thick, dashed, green!50!black, fill=green!16, fill opacity=0.65] (0.0,0.3) circle (0.45cm);
+        \fill[green!50!black] (0.0,0.3) circle (1.8pt) node[above left, font=\tiny, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] {$q \in \Q^2$};
+        \node[green!45!black, font=\tiny, fill=white, fill opacity=0.75, text opacity=1, inner sep=1pt] at (-0.75,-0.32) {$B(q,r) \in \B_{\Q}$};
+        \node[font=\scriptsize] at (0,-1.52) {(b) Przeliczalna baza $\B_{\Q}$ w $\R^2$: $x \in B(q,r) \subs U$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Przykłady otoczeń i baz przestrzeni metrycznych]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Otoczenia w $\R$ i w podprzestrzeni:} przedział $[0, 2]$ jest otoczeniem (nieotwartym) punktu $1$ w $(\R, |\cdot|)$, gdyż $1 \in (0, 2) \subs [0, 2]$, natomiast nie jest otoczeniem punktu $0$. W podprzestrzeni $[0, 1]$ zbiór $[0, \tfrac{1}{2}) = (-\tfrac{1}{2}, \tfrac{1}{2}) \cap [0, 1]$ \emph{jest} otoczeniem otwartym punktu $0$.
+        \item \textbf{Baza wszystkich kul otwartych:} w każdej przestrzeni metrycznej $(X, d)$ rodzina $\B = \{B(x, r) \colon x \in X,\, r > 0\}$ jest bazą (wprost z definicji zbioru otwartego). Bazą jest też mniejsza rodzina $\{B(x, 1/n) \colon x \in X,\, n \in \N\}$ (oraz rodzina kul o promieniach wymiernych $r \in \Q_+$).
+        \item \textbf{Przeliczalna baza w $(\Rn, d_e)$:} rodzina $\B_{\Q} = \setof{B(q, r)}{q \in \Q^n,\, r \in \Q_+}$ jest przeliczalną bazą $\Rn$. Istotnie, dla otwartego $U \subs \Rn$ i $x \in U$ istnieje $\eps > 0$ z $B(x, \eps) \subs U$. Z gęstości $\Q^n$ istnieje $q \in \Q^n$ takie, że $d_e(x, q) < \eps/3$; dobierając $r \in \Q \cap (\eps/3, \eps/2)$, mamy $x \in B(q, r)$, a dla $y \in B(q, r)$ zachodzi $d_e(y, x) \mlr d_e(y, q) + d_e(q, x) < \eps/2 + \eps/3 < \eps$, więc $B(q, r) \subs B(x, \eps) \subs U$. Inną przeliczalną bazą $\Rn$ są kostki otwarte $\prod_{i=1}^n (p_i, q_i)$ ($p_i, q_i \in \Q$, $p_i < q_i$).
+        \item \textbf{Przestrzeń dyskretna $(X, d_{\mathrm{dysk}})$:} rodzina singletonów $\B = \setof{\{x\}}{x \in X}$ jest bazą (każdy $A \subs X$ spełnia $A = \bigcup_{x \in A} \{x\}$) i zawiera się w każdej innej bazie tej przestrzeni. Dla nieprzeliczalnego $X$ przestrzeń $(X, d_{\mathrm{dysk}})$ spełnia I aksjomat przeliczalności (bo $\mathcal{B}(x) = \{\{x\}\}$), ale \emph{nie} ma przeliczalnej bazy.
+    \end{enumerate}
+\end{przyklad}

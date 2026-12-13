@@ -1,0 +1,88 @@
+\zagadnienie{125}{Domknięcie zbioru w przestrzeni metrycznej}{Definicja domknięcia zbioru w przestrzeni metrycznej. Przykłady. Własności.}
+
+\begin{defi}[Domknięcie zbioru]
+    Niech $(X, d)$ będzie przestrzenią metryczną oraz $A \subs X$. \textbf{Domknięciem zbioru $A$} w przestrzeni $X$ (ozn. $\cl(A)$ lub $\overline{A}$) nazywamy najmniejszy (w sensie inkluzji) zbiór domknięty zawierający $A$:
+    \[
+        \cl(A) := \bigcap \setof{F \subs X}{F \text{ jest domknięty w } X \;\wedge\; A \subs F}.
+    \]
+    Jako przekrój rodziny zbiorów domkniętych (niepustej, bo $X$ jest domknięty i $A \subs X$), zbiór $\cl(A)$ jest domknięty.
+\end{defi}
+
+\begin{tw}[Równoważne charakteryzacje domknięcia]
+    Dla dowolnego podzbioru $A \subs X$ w przestrzeni metrycznej $(X, d)$ oraz punktu $x \in X$ następujące warunki są równoważne:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $x \in \cl(A)$ (tj. $x$ należy do każdego domkniętego nadzbioru zbioru $A$);
+        \item $\forall\, r > 0:\; B(x, r) \cap A \neq \emptyset$ \quad (równoważnie: każde otoczenie otwarte $U$ punktu $x$ spełnia $U \cap A \neq \emptyset$);
+        \item istnieje ciąg $(x_n)_{n=1}^{\infty}$ punktów zbioru $A$ zbieżny do $x$ (tj. $\lim_{n\to\infty} x_n = x$);
+        \item $A \neq \emptyset$ oraz $\dist(x, A) := \inf\setof{d(x, a)}{a \in A} = 0$ (przy konwencji $\inf\emptyset = +\infty$: krótko $\dist(x,A) = 0$);
+        \item $x \in A \cup A^d$, gdzie $A^d := \setof{y \in X}{\forall\, r > 0:\; (B(y, r) \setminus \{y\}) \cap A \neq \emptyset}$ jest zbiorem \textbf{punktów skupienia} zbioru $A$.
+    \end{enumerate}
+\end{tw}
+
+\begin{zarys}
+    $(1) \iff (2)$: $x \notin \cl(A) \iff$ istnieje domknięty $F \sups A$ z $x \notin F \iff$ istnieje otwarte otoczenie $U = X \setminus F$ punktu $x$ rozłączne z $A \iff \exists\, r>0:\; B(x,r) \cap A = \emptyset$. $(2) \implies (3)$: dla każdego $n \in \N_+$ wybieramy $x_n \in B(x, 1/n) \cap A$, skąd $d(x_n, x) < 1/n \to 0$. $(3) \implies (4) \implies (2)$ wynikają bezpośrednio z definicji granicy i kresu dolnego, zaś $(2) \iff (5)$ z podziału przypadków $x \in A$ i $x \notin A$.
+\end{zarys}
+
+\begin{fakt}[Własności domknięcia --- aksjomaty Kuratowskiego i dualność]
+    Dla dowolnych zbiorów $A, B \subs X$ w przestrzeni metrycznej $(X, d)$ zachodzą:
+    \begin{enumerate}[label=(K\arabic*)]
+        \item $\cl(\emptyset) = \emptyset$ \quad (oraz $\cl(X) = X$); \qquad (K2)\; $A \subs \cl(A)$; \qquad (K3)\; $\cl(\cl(A)) = \cl(A)$;
+        \setcounter{enumi}{3}
+        \item $\cl(A \cup B) = \cl(A) \cup \cl(B)$.
+    \end{enumerate}
+    Ponadto: $A$ jest domknięty $\iff \cl(A) = A$; z $A \subs B$ wynika $\cl(A) \subs \cl(B)$; dla przekroju mamy jedynie $\cl(A \cap B) \subs \cl(A) \cap \cl(B)$; zachodzi \textbf{dualność z wnętrzem}:
+    \[
+        \cl(A) = X \setminus \Int(X \setminus A) \qquad \text{oraz} \qquad \Int(A) = X \setminus \cl(X \setminus A).
+    \]
+\end{fakt}
+
+\begin{przyklad}[Przykłady i ważny kontrprzykład dla kul]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item W $(\R, |\cdot|)$: $\cl((a, b)) = [a, b]$ ($a < b$); $\cl(\Q) = \R$; dla $A = \setof{\frac{1}{n}}{n \in \N_+}$ mamy $\cl(A) = A \cup \{0\}$.
+            \item \textbf{Ostra inkluzja dla przekroju:} dla $A = (0, 1)$ i $B = (1, 2)$ mamy $\cl(A \cap B) = \cl(\emptyset) = \emptyset \subsetneq \{1\} = [0,1] \cap [1,2] = \cl(A) \cap \cl(B)$.
+            \item \textbf{Domknięcie kuli otwartej vs kula domknięta:} zawsze zachodzi inkluzja $\cl(B(x, r)) \subs \overline{B}(x, r)$ (bo $\overline{B}(x,r)$ jest domknięta i zawiera $B(x,r)$). W $(\Rn, d_2)$ (i w każdej przestrzeni unormowanej) zachodzi równość, lecz \textbf{w ogólności równość nie musi zachodzić!} W przestrzeni \textbf{dyskretnej} $(X, d_{\mathrm{dysk}})$ z $|X| \wlr 2$ mamy $B(x, 1) = \{x\}$, a każdy singleton jest domknięty, więc
+            \[
+                \cl(B(x, 1)) = \cl(\{x\}) = \{x\} \subsetneq X = \overline{B}(x, 1).
+            \]
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.43\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.83, transform shape]
+            % Górny panel: charakteryzacja przez kule i ciągi
+            \draw[thick, dashed, blue!70!black, fill=blue!10]
+                plot[smooth cycle, tension=0.8] coordinates {(-1.3,2.2) (-0.2,1.45) (1.25,1.8) (1.45,2.85) (0.15,3.3) (-1.15,3.0)};
+            \node[font=\scriptsize\bfseries, blue!70!black] at (-0.4, 2.55) {$A$};
+            % Punkt x na brzegu (w cl A)
+            \coordinate (X) at (1.37, 2.35);
+            \draw[thick, dashed, green!50!black] (X) circle (0.48);
+            \fill[green!45!black] (X) circle (2pt);
+            \node[font=\scriptsize, green!45!black] at (2.22, 1.80) {$x \in \cl A$};
+            \draw[->, >=Stealth, green!45!black] (1.82, 1.92) -- (1.46, 2.26);
+            % Ciąg x_n -> x wewnątrz A
+            \foreach \px/\py in {0.55/2.05, 0.85/2.15, 1.08/2.24, 1.24/2.30} {
+                \fill[red!75!black] (\px, \py) circle (1.5pt);
+            }
+            \node[font=\tiny, red!75!black] at (0.62, 1.76) {$x_n \to x$};
+            % Punkt y poza cl A
+            \coordinate (Y) at (2.82, 2.95);
+            \draw[thick, dashed, gray!70!black] (Y) circle (0.34);
+            \fill[gray!70!black] (Y) circle (1.8pt);
+            \node[font=\tiny, gray!70!black] at (2.82, 2.42) {$y \notin \cl A$};
+
+            % Dolny panel: metryka dyskretna cl(B(x,1)) != \overline{B}(x,1)
+            \draw[rounded corners=6pt, thick, orange!80!black, fill=orange!6] (-1.45, -0.75) rectangle (3.35, 0.98);
+            \node[font=\tiny\bfseries, orange!80!black, anchor=north east] at (3.28, 0.92) {$\overline{B}(x,1) = X$};
+            \draw[thick, blue!70!black, fill=blue!12] (-0.35, 0.08) circle (0.44);
+            \fill[blue!70!black] (-0.35, 0.08) circle (2.2pt) node[below=1pt, font=\scriptsize] {$x$};
+            \node[font=\tiny, blue!70!black] at (-0.35, 0.72) {$\cl(B(x,1))=\{x\}$};
+            \foreach \px/\py/\lbl in {1.15/0.32/{$y_1$}, 1.9/-0.25/{$y_2$}, 2.75/0.25/{$y_3$}} {
+                \fill[red!75!black] (\px, \py) circle (2pt) node[below=2pt, font=\tiny] {\lbl};
+            }
+            \draw[dotted, gray!70] (-0.35,0.08) -- (1.15,0.32) node[midway, above, font=\tiny] {$d=1$};
+            \node[font=\tiny, gray!65!black] at (1.05, -0.98) {Metryka dyskretna: $\cl(B(x,1)) \subsetneq \overline{B}(x,1)$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

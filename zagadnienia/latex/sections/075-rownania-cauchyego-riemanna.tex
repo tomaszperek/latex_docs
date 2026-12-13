@@ -1,0 +1,62 @@
+\zagadnienie{75}{Równania Cauchy'ego--Riemanna i różniczkowalność zespolona}{Równania Cauchy'ego--Riemanna. Warunek konieczny różniczkowalności funkcji w sensie zespolonym wraz z dowodem. Warunek dostateczny różniczkowalności funkcji w sensie zespolonym. Czy spełnienie równań Cauchy'ego--Riemanna w punkcie wystarcza do istnienia pochodnej (przykłady)?}
+
+Niech $U \subs \C$ będzie zbiorem otwartym, $z_0 = x_0 + i y_0 \in U$, a $\fun{f}{U}{\C}$ funkcją postaci $f(x+iy) = u(x,y) + i\,v(x,y)$, gdzie $\fun{u,v}{U}{\R}$ (przy utożsamieniu $\C \cong \R^2$). Funkcja $f$ jest \textbf{różniczkowalna w sensie zespolonym} w punkcie $z_0$, gdy istnieje granica skończona $f'(z_0) := \lim_{h \to 0} \frac{f(z_0 + h) - f(z_0)}{h} \in \C$ ($h \in \C \setminus \{0\}$).
+
+\begin{tw}[Warunek konieczny --- równania Cauchy'ego--Riemanna]
+    Jeśli $f = u + iv$ jest różniczkowalna w sensie zespolonym w punkcie $z_0 = x_0 + i y_0$, to w punkcie $(x_0, y_0)$ istnieją pochodne cząstkowe $u_x, u_y, v_x, v_y$ i spełniają \textbf{równania Cauchy'ego--Riemanna (C--R)}:
+    \begin{equation*}
+        \frac{\partial u}{\partial x}(x_0, y_0) = \frac{\partial v}{\partial y}(x_0, y_0), \qquad
+        \frac{\partial u}{\partial y}(x_0, y_0) = -\frac{\partial v}{\partial x}(x_0, y_0).
+    \end{equation*}
+    Ponadto $f'(z_0) = u_x(x_0, y_0) + i\,v_x(x_0, y_0) = v_y(x_0, y_0) - i\,u_y(x_0, y_0)$.
+\end{tw}
+\begin{dow}
+    Niech $f'(z_0) = a + ib$ ($a, b \in \R$). Ponieważ granica ilorazu różnicowego istnieje dla $h \to 0$ w $\C$, jest taka sama przy zbieganiu wzdłuż obu osi:
+    \begin{enumerate}[label=(\arabic*)]
+        \item Wzdłuż osi rzeczywistej ($h = t \in \R \setminus \{0\}$, $t \to 0$):
+        \begin{equation*}
+            a + ib = \lim_{t \to 0} \frac{f(z_0 + t) - f(z_0)}{t}
+            = \lim_{t \to 0} \left(\frac{u(x_0 + t, y_0) - u(x_0, y_0)}{t} + i\,\frac{v(x_0 + t, y_0) - v(x_0, y_0)}{t}\right),
+        \end{equation*}
+        skąd z równoważności zbieżności w $\C$ ze zbieżnością składowych mamy $u_x(x_0, y_0) = a$ oraz $v_x(x_0, y_0) = b$.
+        \item Wzdłuż osi urojonej ($h = it$, $t \in \R \setminus \{0\}$, $t \to 0$), korzystając z $\frac{1}{i} = -i$:
+        \begin{equation*}
+            a + ib = \lim_{t \to 0} \frac{f(z_0 + it) - f(z_0)}{it}
+            = \lim_{t \to 0} \left(\frac{v(x_0, y_0 + t) - v(x_0, y_0)}{t} - i\,\frac{u(x_0, y_0 + t) - u(x_0, y_0)}{t}\right),
+        \end{equation*}
+        skąd $v_y(x_0, y_0) = a$ oraz $-u_y(x_0, y_0) = b$.
+    \end{enumerate}
+    Porównując części rzeczywiste i urojone, dostajemy $u_x(x_0, y_0) = v_y(x_0, y_0)$ oraz $u_y(x_0, y_0) = -v_x(x_0, y_0)$.
+\end{dow}
+
+\begin{tw}[Warunek dostateczny różniczkowalności zespolonej]
+    Jeśli odwzorowanie $(u, v) \colon U \to \R^2$ jest różniczkowalne (w sensie $\R^2$, tzn. Frécheta) w punkcie $(x_0, y_0)$ i spełnia w nim równania C--R, to $f = u + iv$ jest różniczkowalna w sensie zespolonym w $z_0$. W szczególności wystarcza, aby $u_x, u_y, v_x, v_y$ istniały w otoczeniu $(x_0, y_0)$, były ciągłe w $(x_0, y_0)$ i spełniały tam równania C--R.
+\end{tw}
+\begin{zarys}
+    Niech $a := u_x = v_y$, $b := v_x = -u_y$ w $(x_0, y_0)$. Z różniczkowalności w $\R^2$ dla $h = s + it$ mamy $\Delta u = as - bt + o(\abs{h})$ i $\Delta v = bs + at + o(\abs{h})$, więc $f(z_0+h)-f(z_0) = \Delta u + i\Delta v = (a+ib)(s+it) + o(\abs{h}) = (a+ib)h + o(\abs{h})$, skąd $f'(z_0) = a + ib$.
+\end{zarys}
+
+\begin{uwaga}[Czy równania C--R w punkcie wystarczają?]\leavevmode\par\vspace{1pt}
+    \noindent\begin{minipage}[c]{0.66\textwidth}
+        \textbf{Nie.} Samo istnienie pochodnych cząstkowych i spełnienie równań C--R w punkcie $z_0$ \textbf{nie wystarcza} do istnienia $f'(z_0)$ (nie gwarantuje różniczkowalności w $\R^2$ ani nawet ciągłości).
+        \begin{itemize}
+            \item \textbf{Przykład 1:} $f(x+iy) := \sqrt{\abs{xy}}$ (ciągła na $\C$). Ponieważ $f(x) = f(iy) = 0$ dla $x, y \in \R$, mamy $u_x = u_y = v_x = v_y = 0$ w $(0,0)$ (równania C--R spełnione). Jednak dla $h = t(1+i)$ ($t > 0$) zachodzi $\frac{f(h) - f(0)}{h} = \frac{t}{t(1+i)} = \frac{1}{1+i} \neq 0 = \lim_{t\to 0}\frac{f(t)-f(0)}{t}$, więc $f'(0)$ nie istnieje.
+            \item \textbf{Przykład 2:} $g(z) := \frac{z^5}{\abs{z}^4}$ dla $z \neq 0$, $g(0) := 0$. Funkcja jest ciągła w $0$, $g(t) = t$ i $g(it) = it$, skąd $u_x = v_y = 1$, $u_y = v_x = 0$ w $0$ (C--R spełnione). Natomiast dla $z = t e^{i\pi/4}$ ($t > 0$) mamy $\frac{g(z)}{z} = e^{i\pi} = -1 \neq 1$, więc $g'(0)$ nie istnieje.
+        \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.76, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-1.5, 0) -- (2.0, 0) node[right, font=\scriptsize] {$\re$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -1.1) -- (0, 1.9) node[above, font=\scriptsize] {$\im$};
+            \fill[blue!70!black] (0, 0) circle (2.2pt) node[below left, font=\scriptsize] {$z_0$};
+            \draw[-{Stealth[length=4.5pt]}, blue!70!black, very thick] (1.6, 0) -- (0.14, 0);
+            \node[below, blue!70!black, font=\scriptsize] at (1.0, -0.05) {$h = t$};
+            \draw[-{Stealth[length=4.5pt]}, green!50!black, very thick] (0, 1.5) -- (0, 0.14);
+            \node[left, green!50!black, font=\scriptsize] at (-0.05, 0.92) {$h = it$};
+            \draw[-{Stealth[length=4.5pt]}, red!75!black, very thick, dashed] (1.32, 1.32) -- (0.12, 0.12);
+            \node[above right, red!75!black, font=\scriptsize] at (0.72, 1.0) {$h = t(1{+}i)$};
+            \node[font=\tiny, gray!70!black, align=center] at (0.25, -0.85) {C--R bada tylko\\kierunki osiowe};
+        \end{tikzpicture}
+    \end{minipage}
+\end{uwaga}

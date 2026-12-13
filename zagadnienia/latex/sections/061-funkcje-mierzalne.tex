@@ -1,0 +1,92 @@
+\zagadnienie{61}{Funkcje mierzalne --- definicja, własności i przykłady}{Definicja funkcji mierzalnych, własności, przykłady.}
+
+Niech $(X, \M)$ będzie przestrzenią mierzalną, a $\overline{\R} := [-\infty, +\infty]$ rozszerzoną prostą rzeczywistą.
+
+\begin{defi}[Funkcja mierzalna]
+    Funkcję $\fun{f}{X}{\overline{\R}}$ nazywamy \textbf{$\M$-mierzalną}, jeżeli dla każdego $a \in \R$ zbiór $\{f > a\} := \setof{x \in X}{f(x) > a} \in \M$. Dla $(\Rn, \mathcal{L}(\Rn))$ mówimy o \textbf{mierzalności w sensie Lebesgue'a}, a dla $(\Rn, \B(\Rn))$ --- o \textbf{funkcjach borelowskich}. Ogólniej, $\fun{f}{(X,\M)}{(Y,\mathcal{N})}$ jest mierzalna, gdy $\forall_{B \in \mathcal{N}}\; f^{-1}(B) \in \M$; dla $\fun{f}{X}{\R}$ powyższa definicja jest równoważna warunkowi $\forall_{B \in \B(\R)}\; f^{-1}(B) \in \M$ (półproste $(a,+\infty)$ generują $\B(\R)$).
+\end{defi}
+
+\begin{fakt}[Warunki równoważne mierzalności]
+    Dla funkcji $\fun{f}{X}{\overline{\R}}$ następujące warunki są równoważne:
+    (1) $\forall_{a\in\R}\; \{f > a\} \in \M$; \quad
+    (2) $\forall_{a\in\R}\; \{f \wlr a\} \in \M$; \quad
+    (3) $\forall_{a\in\R}\; \{f < a\} \in \M$; \quad
+    (4) $\forall_{a\in\R}\; \{f \mlr a\} \in \M$.
+    W szczególności dla $f$ mierzalnej zbiory $\{f = c\}$ ($c \in \overline{\R}$) oraz $\{a < f \mlr b\}$ należą do $\M$.
+\end{fakt}
+\begin{zarys}
+    Równoważność wynika z tożsamości $\{f \wlr a\} = \bigcap_{n=1}^\infty \{f > a - \frac{1}{n}\}$, $\{f < a\} = X \setminus \{f \wlr a\}$, $\{f \mlr a\} = X \setminus \{f > a\}$ oraz $\{f > a\} = \bigcup_{n=1}^\infty \{f \wlr a + \frac{1}{n}\}$ i własności $\sigma$-ciała $\M$.
+\end{zarys}
+
+\begin{tw}[Własności algebraiczne i graniczne funkcji mierzalnych]
+    Niech $f, g, f_1, f_2, \dots \colon X \to \overline{\R}$ będą funkcjami $\M$-mierzalnymi oraz $c \in \R$. Wówczas mierzalne są funkcje:
+    \begin{enumerate}[label=(\arabic*)]
+        \item przy konwencji $0\cdot(\pm\infty) = 0$: $cf$, $f \cdot g$, $f + g$ (o ile symbol $\infty - \infty$ nie występuje), $f/g$ (gdy $g \neq 0$ i nie występuje $\infty/\infty$), $|f|$, część dodatnia $f^+ := \max(f, 0)$ i część ujemna $f^- := \max(-f, 0)$ (przy czym $f = f^+ - f^-$, $|f| = f^+ + f^-$);
+        \item $\sup_{n\wlr 1} f_n$, $\inf_{n\wlr 1} f_n$, $\limsup_{n\to\infty} f_n = \inf_{k\wlr 1}\sup_{n\wlr k} f_n$, $\liminf_{n\to\infty} f_n = \sup_{k\wlr 1}\inf_{n\wlr k} f_n$, a w konsekwencji także granica punktowa $\lim_{n\to\infty} f_n$ (o ile istnieje w $\overline{\R}$);
+        \item złożenie $\varphi \circ f$, jeśli $\fun{f}{X}{\R}$ jest $\M$-mierzalna, a $\fun{\varphi}{\R}{\R}$ jest borelowska (w szczególności ciągła).
+    \end{enumerate}
+\end{tw}
+\begin{zarys}
+    Dla sumy (przy $f, g$ skończonych): $\{f + g > a\} = \bigcup_{q \in \Q} (\{f > q\} \cap \{g > a - q\}) \in \M$. Dla iloczynu: $f^2$ jest mierzalna, bo $\{f^2 > a\} = \{f > \sqrt{a}\} \cup \{f < -\sqrt{a}\}$ dla $a \wlr 0$, a $fg = \frac{1}{4}[(f+g)^2 - (f-g)^2]$. Dla kresu górnego: $\{\sup_n f_n > a\} = \bigcup_{n=1}^\infty \{f_n > a\} \in \M$; dla $\inf_n f_n = -\sup_n(-f_n)$ analogicznie.
+\end{zarys}
+
+\noindent\begin{minipage}[c]{0.57\textwidth}
+\begin{defi}[Funkcja prosta]
+    \textbf{Funkcją prostą} nazywamy funkcję mierzalną przyjmującą skończenie wiele wartości: $s(x) = \sum_{i=1}^k c_i \mathbf{1}_{A_i}(x)$, gdzie $c_i \in \R$, a $A_i \in \M$ są parami rozłączne.
+\end{defi}
+\begin{tw}[Aproksymacja funkcjami prostymi]
+    Dla każdej funkcji $\M$-mierzalnej $\fun{f}{X}{[0, +\infty]}$ istnieje niemalejący ciąg nieujemnych funkcji prostych $0 \mlr s_1 \mlr s_2 \mlr \dots \mlr f$ zbieżny punktowo do $f$, np.:
+    \begin{equation*}
+        s_n(x) := \sum_{k=0}^{n 2^n - 1} \frac{k}{2^n} \mathbf{1}_{\{k 2^{-n} \mlr f < (k+1)2^{-n}\}}(x) + n\mathbf{1}_{\{f \wlr n\}}(x).
+    \end{equation*}
+    Jeżeli $f$ jest ograniczona, zbieżność $s_n \to f$ jest jednostajna.
+\end{tw}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.75, >=Stealth]
+        \draw[->, gray!70] (-0.2,0) -- (4.7,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!70] (0,-0.2) -- (0,3.25) node[above, black, font=\scriptsize] {$y$};
+        % Poziome linie siatki y = k * 0.5
+        \foreach \k in {1,2,3,4,5} {
+            \draw[gray!30, dashed] (0,0.5*\k) -- (4.4,0.5*\k);
+            \node[left, font=\tiny, gray!65!black] at (0,0.5*\k) {$\frac{\k}{2^n}$};
+        }
+        % Funkcja ciagla f(x) = 0.25 + 2.35 * sin(0.75*x) + ... gładka krzywa
+        % Uzyjmy f(x) = 0.25 + 2.45 * exp(-0.45*(x-2.15)^2)
+        \draw[very thick, blue!70!black, domain=0.2:4.3, samples=70, smooth]
+            plot (\x, {0.25 + 2.45*exp(-0.45*(\x-2.15)^2)});
+        \node[blue!70!black, font=\scriptsize] at (3.35,2.55) {$f(x)$};
+        % Schodki funkcji prostej s_n (poziomy 0.5, 1.0, 1.5, 2.0, 2.5)
+        % f(x)=0.5 -> 2.45*exp(-0.45*d^2)=0.25 -> d=sqrt(ln(9.8)/0.45)=2.25 (poza [0.2,4.3])
+        % f(x)=1.0 -> 2.45*exp(-0.45*d^2)=0.75 -> d=sqrt(ln(3.267)/0.45)=1.62 -> x in [0.53, 3.77]
+        % f(x)=1.5 -> 2.45*exp(-0.45*d^2)=1.25 -> d=sqrt(ln(1.96)/0.45)=1.22 -> x in [0.93, 3.37]
+        % f(x)=2.0 -> 2.45*exp(-0.45*d^2)=1.75 -> d=sqrt(ln(1.4)/0.45)=0.86 -> x in [1.29, 3.01]
+        % f(x)=2.5 -> 2.45*exp(-0.45*d^2)=2.25 -> d=sqrt(ln(1.089)/0.45)=0.43 -> x in [1.72, 2.58]
+        \fill[orange!30, opacity=0.7] (0.2,0) rectangle (0.53,0.5);
+        \fill[orange!30, opacity=0.7] (0.53,0) rectangle (0.93,1.0);
+        \fill[orange!30, opacity=0.7] (0.93,0) rectangle (1.29,1.5);
+        \fill[orange!30, opacity=0.7] (1.29,0) rectangle (1.72,2.0);
+        \fill[orange!30, opacity=0.7] (1.72,0) rectangle (2.58,2.5);
+        \fill[orange!30, opacity=0.7] (2.58,0) rectangle (3.01,2.0);
+        \fill[orange!30, opacity=0.7] (3.01,0) rectangle (3.37,1.5);
+        \fill[orange!30, opacity=0.7] (3.37,0) rectangle (3.77,1.0);
+        \fill[orange!30, opacity=0.7] (3.77,0) rectangle (4.3,0.5);
+        \draw[thick, red!75!black]
+            (0.2,0.5) -- (0.53,0.5) (0.53,1.0) -- (0.93,1.0) (0.93,1.5) -- (1.29,1.5)
+            (1.29,2.0) -- (1.72,2.0) (1.72,2.5) -- (2.58,2.5) (2.58,2.0) -- (3.01,2.0)
+            (3.01,1.5) -- (3.37,1.5) (3.37,1.0) -- (3.77,1.0) (3.77,0.5) -- (4.3,0.5);
+        \node[red!75!black, font=\scriptsize] at (2.15,1.2) {$s_n(x)$};
+        \node[font=\scriptsize] at (2.3,-0.45) {$0 \mlr s_n(x) \uparrow f(x)$};
+    \end{tikzpicture}
+\end{minipage}
+
+\vspace{2pt}
+\begin{przyklad}[Funkcje mierzalne i niemierzalne]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Funkcja charakterystyczna (indykator)} $\mathbf{1}_A$ jest $\M$-mierzalna wtedy i tylko wtedy, gdy $A \in \M$. W szczególności indykator zbioru Vitalego $\mathbf{1}_V$ nie jest mierzalny w sensie Lebesgue'a.
+        \item \textbf{Funkcje ciągłe i monotoniczne:} każda funkcja ciągła $\fun{f}{\Rn}{\R}$ jest borelowska (przeciwobraz $\{f > a\} = f^{-1}((a,+\infty))$ jest otwarty); każda funkcja monotoniczna $\fun{f}{\R}{\R}$ jest borelowska (zbiory $\{f > a\}$ są półprostymi otwartymi lub domkniętymi, ewentualnie $\emptyset$ albo $\R$).
+        \item \textbf{Funkcja Dirichleta} $D(x) = \mathbf{1}_\Q(x)$ jest borelowska (a więc Lebesgue'owsko mierzalna), bo $\Q \in F_\sigma \subs \B(\R)$, mimo że jest nigdzie nieciągła.
+        \item \textbf{Pochodna:} jeżeli $\fun{f}{\R}{\R}$ jest różniczkowalna wszędzie, to $f'(x) = \lim_{n\to\infty} n\bigl(f(x + \frac{1}{n}) - f(x)\bigr)$ jest borelowska jako granica punktowa funkcji ciągłych.
+    \end{enumerate}
+\end{przyklad}

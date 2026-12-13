@@ -1,0 +1,79 @@
+\zagadnienie{11}{Zbiór potęgowy i jego moc \texorpdfstring{$|\Pow(X)| = 2^n$}{|P(X)| = 2\textasciicircum n}}{Podać definicję zbioru potęgowego. Udowodnić, że moc zbioru potęgowego dowolnego zbioru $n$-elementowego wynosi $2^n$.}
+
+\begin{defi}[Zbiór potęgowy]
+    \textbf{Zbiorem potęgowym} dowolnego zbioru $X$ nazywamy rodzinę wszystkich jego podzbiorów i oznaczamy przez $\Pow(X)$ (lub $2^X$):
+    \begin{equation*}
+        \Pow(X) := \setof{A}{A \subs X}, \qquad \text{czyli} \qquad A \in \Pow(X) \iff A \subs X.
+    \end{equation*}
+    Dla każdego zbioru $X$ mamy $\emptyset \in \Pow(X)$ oraz $X \in \Pow(X)$. W szczególności $\Pow(\emptyset) = \{\emptyset\}$ jest zbiorem jednoelementowym, zatem $|\Pow(\emptyset)| = 1 = 2^0$.
+\end{defi}
+
+\begin{tw}[Moc zbioru potęgowego zbioru skończonego]
+    Jeżeli $X$ jest zbiorem skończonym o mocy $|X| = n$ (gdzie $n \in \N$, przyjmujemy $0 \in \N$), to jego zbiór potęgowy jest skończony i ma moc
+    \begin{equation*}
+        |\Pow(X)| = 2^n.
+    \end{equation*}
+\end{tw}
+
+\begin{dow}[Dowód I --- przez indukcję matematyczną względem $n = |X|$]
+    \leavevmode
+    \begin{itemize}
+        \item \textbf{Baza ($n = 0$):} jedynym zbiorem $0$-elementowym jest $X = \emptyset$. Jego zbiór potęgowy to $\Pow(\emptyset) = \{\emptyset\}$, więc $|\Pow(\emptyset)| = 1 = 2^0$.
+        \item \textbf{Krok indukcyjny:} ustalmy $n \in \N$ i załóżmy, że dla każdego zbioru $Y$ o mocy $|Y| = n$ zachodzi $|\Pow(Y)| = 2^n$. Niech $X$ będzie dowolnym zbiorem o mocy $|X| = n + 1$. Ponieważ $n + 1 \wlr 1$, istnieje element $x_0 \in X$. Połóżmy $Y := X \setminus \{x_0\}$; wówczas $|Y| = n$. Rozbijmy $\Pow(X)$ na dwie rodziny podzbiorów:
+        \begin{equation*}
+            \mathcal{A}_0 := \setof{A \in \Pow(X)}{x_0 \notin A} = \Pow(Y), \qquad
+            \mathcal{A}_1 := \setof{A \in \Pow(X)}{x_0 \in A}.
+        \end{equation*}
+        Rodziny $\mathcal{A}_0$ i $\mathcal{A}_1$ są rozłączne ($\mathcal{A}_0 \cap \mathcal{A}_1 = \emptyset$) oraz spełniają $\Pow(X) = \mathcal{A}_0 \cup \mathcal{A}_1$. Odwzorowanie $\fun{\Phi}{\Pow(Y)}{\mathcal{A}_1}$ dane wzorem $\Phi(B) = B \cup \{x_0\}$ jest bijekcją, ponieważ ma funkcję odwrotną $\Phi^{-1}(A) = A \setminus \{x_0\}$. Zatem z założenia indukcyjnego $|\mathcal{A}_0| = |\Pow(Y)| = 2^n$ oraz $|\mathcal{A}_1| = |\Pow(Y)| = 2^n$, skąd
+        \begin{equation*}
+            |\Pow(X)| = |\mathcal{A}_0| + |\mathcal{A}_1| = 2^n + 2^n = 2^{n+1}.
+        \end{equation*}
+    \end{itemize}
+    Na mocy zasady indukcji matematycznej teza zachodzi dla każdego $n \in \N$.
+\end{dow}
+
+\begin{dow}[Dowód II --- kombinatoryczny, przez funkcje charakterystyczne]
+    Każdemu podzbiorowi $A \subs X$ przyporządkujmy jego funkcję charakterystyczną $\fun{\chi_A}{X}{\{0, 1\}}$ określoną wzorem $\chi_A(x) = 1$ dla $x \in A$ oraz $\chi_A(x) = 0$ dla $x \notin A$. Odwzorowanie $A \mapsto \chi_A$ jest bijekcją między $\Pow(X)$ a zbiorem $\{0, 1\}^X$ wszystkich funkcji z $X$ w $\{0, 1\}$ (funkcją odwrotną jest $f \mapsto f^{-1}(\{1\})$). Jeśli $X = \{x_1, \dots, x_n\}$, to każda funkcja $f \in \{0, 1\}^X$ utożsamia się z ciągiem binarnym $(f(x_1), \dots, f(x_n)) \in \{0, 1\}^n$. Z reguły mnożenia (po $2$ niezależne wybory dla każdego z $n$ elementów) otrzymujemy $|\Pow(X)| = |\{0, 1\}^n| = 2^n$.
+\end{dow}
+
+\begin{przyklad}[Krata $(\Pow(\{a, b, c\}), \subs)$ i kodowanie binarne]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.44\textwidth}
+        Dla $X = \{a, b, c\}$ ($n = 3$) mamy $|\Pow(X)| = 2^3 = 8$. Podzbiory grupują się według mocy $k \in \{0, 1, 2, 3\}$:
+        \begin{equation*}
+            \sum_{k=0}^{3} \binom{3}{k} = 1 + 3 + 3 + 1 = 8.
+        \end{equation*}
+        Na diagramie Hassego obok każdemu podzbiorowi $A$ przypisano ciąg bitów $\chi_A(a)\,\chi_A(b)\,\chi_A(c) \in \{0,1\}^3$; krok w górę zamienia jedno $0$ na $1$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.54\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape,
+            nd/.style={rounded corners=2pt, draw=blue!70!black, fill=blue!7, inner sep=2.2pt, font=\scriptsize, align=center},
+            topbot/.style={rounded corners=2pt, draw=green!50!black, fill=green!10, inner sep=2.2pt, font=\scriptsize, align=center}]
+            % Poziom 0
+            \node[topbot] (e) at (0, 0) {$\emptyset$\\[-2pt]{\tiny\color{gray!80!black}$000$}};
+            % Poziom 1
+            \node[nd] (a) at (-1.8, 1.15) {$\{a\}$\\[-2pt]{\tiny\color{gray!80!black}$100$}};
+            \node[nd] (b) at (0, 1.15) {$\{b\}$\\[-2pt]{\tiny\color{gray!80!black}$010$}};
+            \node[nd] (c) at (1.8, 1.15) {$\{c\}$\\[-2pt]{\tiny\color{gray!80!black}$001$}};
+            % Poziom 2
+            \node[nd] (ab) at (-1.8, 2.35) {$\{a,b\}$\\[-2pt]{\tiny\color{gray!80!black}$110$}};
+            \node[nd] (ac) at (0, 2.35) {$\{a,c\}$\\[-2pt]{\tiny\color{gray!80!black}$101$}};
+            \node[nd] (bc) at (1.8, 2.35) {$\{b,c\}$\\[-2pt]{\tiny\color{gray!80!black}$011$}};
+            % Poziom 3
+            \node[topbot] (abc) at (0, 3.5) {$\{a,b,c\}$\\[-2pt]{\tiny\color{gray!80!black}$111$}};
+            % Krawędzie
+            \draw[gray!75!black] (e)--(a) (e)--(b) (e)--(c);
+            \draw[gray!75!black] (a)--(ab) (a)--(ac) (b)--(ab) (b)--(bc) (c)--(ac) (c)--(bc);
+            \draw[gray!75!black] (ab)--(abc) (ac)--(abc) (bc)--(abc);
+            % Etykiety poziomów
+            \node[font=\tiny, color=red!75!black, right] at (2.45, 0) {$k=0:\;\binom{3}{0}=1$};
+            \node[font=\tiny, color=red!75!black, right] at (2.45, 1.15) {$k=1:\;\binom{3}{1}=3$};
+            \node[font=\tiny, color=red!75!black, right] at (2.45, 2.35) {$k=2:\;\binom{3}{2}=3$};
+            \node[font=\tiny, color=red!75!black, right] at (2.45, 3.5) {$k=3:\;\binom{3}{3}=1$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{uwaga}[Przypadek zbiorów nieskończonych --- twierdzenie Cantora]
+    Bijekcja $\Pow(X) \cong \{0, 1\}^X$ z Dowodu~II zachodzi dla \emph{dowolnego} zbioru $X$ (stąd notacja $2^X$). Na mocy twierdzenia Cantora zawsze zachodzi ostra nierówność $|X| < |\Pow(X)|$ (w szczególności $|\Pow(\N)| = 2^{\alef} = \continuum > \alef$).
+\end{uwaga}

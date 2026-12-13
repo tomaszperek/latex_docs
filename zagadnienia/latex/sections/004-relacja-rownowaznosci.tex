@@ -1,0 +1,52 @@
+\zagadnienie{4}{Relacja równoważności, klasy abstrakcji i zbiór ilorazowy}{Definicja relacji równoważności i zbioru ilorazowego, klasy abstrakcji. Przykłady.}
+
+\begin{defi}[Relacja równoważności]
+    Relację dwuargumentową $R \subs X \times X$ w zbiorze $X$ nazywamy \textbf{relacją równoważności}, jeśli dla dowolnych $x, y, z \in X$ spełnia trzy warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{zwrotność:} $x\, R\, x$,
+        \item \textbf{symetria:} $x\, R\, y \implies y\, R\, x$,
+        \item \textbf{przechodniość:} $(x\, R\, y \;\wedge\; y\, R\, z) \implies x\, R\, z$.
+    \end{enumerate}
+    Relację równoważności oznacza się często symbolem $\sim$ lub $\equiv$.
+\end{defi}
+
+\begin{defi}[Klasa abstrakcji i zbiór ilorazowy]
+    Niech $R$ będzie relacją równoważności w zbiorze $X$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Klasą abstrakcji} elementu $x \in X$ względem relacji $R$ nazywamy zbiór wszystkich elementów równoważnych z $x$:
+        \begin{equation*}
+            [x]_R := \setof{y \in X}{y\, R\, x} = \setof{y \in X}{x\, R\, y} \subs X.
+        \end{equation*}
+        Każdy element $y \in [x]_R$ nazywamy \textbf{reprezentantem} tej klasy.
+        \item \textbf{Zbiorem ilorazowym} zbioru $X$ przez relację $R$ nazywamy rodzinę wszystkich klas abstrakcji:
+        \begin{equation*}
+            X / R := \setof{[x]_R}{x \in X} \subs \Pow(X).
+        \end{equation*}
+        Naturalne odwzorowanie $\fun{q_R}{X}{X/R}$ dane wzorem $q_R(x) = [x]_R$ nazywamy \emph{odwzorowaniem kanonicznym} (jest ono suriekcją).
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Własności klas abstrakcji i związek z podziałem zbioru]\label{tw:klasy_podzial}
+    Niech $R$ będzie relacją równoważności w zbiorze $X$. Wówczas dla dowolnych $x, y \in X$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $x \in [x]_R$, w szczególności każda klasa abstrakcji jest niepusta;
+        \item $x\, R\, y \iff [x]_R = [y]_R$;
+        \item jeśli $[x]_R \cap [y]_R \neq \emptyset$, to $[x]_R = [y]_R$ (dwie klasy abstrakcji są równe albo rozłączne);
+        \item $\bigcup_{x \in X} [x]_R = X$.
+    \end{enumerate}
+    Zatem zbiór ilorazowy $X / R$ jest \textbf{podziałem} (rozbiciem) zbioru $X$ na niepuste, parami rozłączne podzbiory sumujące się do $X$. Odwrotnie, każdy podział $\mathcal{A}$ zbioru $X$ wyznacza dokładnie jedną relację równoważności $R_{\mathcal{A}}$ określoną warunkiem $x\, R_{\mathcal{A}}\, y \iff \exists\, A \in \mathcal{A}:\; (x \in A \wedge y \in A)$, dla której $X / R_{\mathcal{A}} = \mathcal{A}$.
+\end{tw}
+
+\begin{zarys}
+    (1) wynika ze zwrotności. Dla (3): jeśli $z \in [x]_R \cap [y]_R$, to dla każdego $u \in [x]_R$ mamy $u\, R\, x$, z symetrii $x\, R\, z$, oraz $z\, R\, y$, więc z przechodniości $u\, R\, y$, czyli $[x]_R \subs [y]_R$; symetrycznie $[y]_R \subs [x]_R$. Punkt (2) wynika z (1) i (3), a (4) z (1). Dla odwrotności: rozłączność elementów podziału $\mathcal{A}$ zapewnia przechodniość $R_{\mathcal{A}}$ oraz równość $[x]_{R_{\mathcal{A}}} = A$ dla $x \in A \in \mathcal{A}$.
+\end{zarys}
+
+\begin{przyklad}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Przystawanie modulo $n$ w $\Z$:} dla ustalonego $n \in \N_+$ określmy $a \equiv b \pmod{n} \iff n \mid (a - b)$. Jest to relacja równoważności. Klasy abstrakcji to reszty z dzielenia przez $n$: $[r] = \setof{kn + r}{k \in \Z}$ dla $r \in \{0, 1, \dots, n-1\}$. Zbiór ilorazowy $\Z / {\equiv_n} = \Z_n = \{[0], [1], \dots, [n-1]\}$ ma dokładnie $n$ elementów (np. dla $n=2$: klasy liczb parzystych i nieparzystych).
+        \item \textbf{Konstrukcja liczb wymiernych $\Q$:} w zbiorze $\Z \times (\Z \setminus \{0\})$ relacja $(m, n) \sim (k, l) \iff ml = nk$ jest relacją równoważności. Klasa abstrakcji $[(m, n)]_\sim$ reprezentuje ułamek $\frac{m}{n}$ (wszystkie ułamki równe po skróceniu/rozszerzeniu), a zbiór ilorazowy $\bigl(\Z \times (\Z \setminus \{0\})\bigr)/{\sim}$ to zbiór $\Q$.
+        \item \textbf{Równoległość prostych na płaszczyźnie:} w zbiorze $\mathcal{L}$ wszystkich prostych na płaszczyźnie relacja $l_1 \parallel l_2$ (przyjmując $l \parallel l$) jest relacją równoważności; klasami abstrakcji są pęki prostych równoległych (kierunki na płaszczyźnie).
+        \item \textbf{Jądro równoważnościowe funkcji:} dla dowolnej funkcji $\fun{f}{X}{Y}$ relacja $x\, R_f\, y \iff f(x) = f(y)$ jest relacją równoważności w $X$, a klasami abstrakcji są niepuste przeciwobrazy jednoelementowych zbiorów $[x]_{R_f} = f^{-1}[\{f(x)\}]$. (Np. dla $f(x) = x^2$ na $\R$: $[a]_{R_f} = \{-a, a\}$ dla $a \neq 0$ oraz $[0]_{R_f} = \{0\}$.)
+        \item \textbf{Skrajne relacje w $X$:} relacja równości $\id_X$ daje podział na singletony $X/\id_X = \setof{\{x\}}{x \in X}$, zaś relacja pełna $X \times X$ daje dla $X \neq \emptyset$ jedną klasę $X/(X \times X) = \{X\}$.
+    \end{enumerate}
+\end{przyklad}

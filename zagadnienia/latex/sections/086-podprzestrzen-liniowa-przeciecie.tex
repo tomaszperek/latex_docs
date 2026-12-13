@@ -1,0 +1,82 @@
+\zagadnienie{86}{Podprzestrzeń liniowa i przecięcie podprzestrzeni}{Definicja podprzestrzeni liniowej. Przykłady. Udowodnić, że przecięcie podprzestrzeni liniowych jest podprzestrzenią liniową.}
+
+\begin{defi}[Podprzestrzeń liniowa]
+    Niech $V$ będzie przestrzenią liniową nad ciałem $\mathbb{K}$. Niepusty podzbiór $W \subs V$ nazywamy \textbf{podprzestrzenią liniową} przestrzeni $V$ (piszemy $W \mlr V$), jeśli $W$ wraz z działaniami dodawania i mnożenia przez skalar obciętymi z $V$ jest przestrzenią liniową nad tym samym ciałem $\mathbb{K}$.
+\end{defi}
+
+\begin{fakt}[Kryterium podprzestrzeni liniowej]
+    Podzbiór $W \subs V$ jest podprzestrzenią liniową przestrzeni $V$ wtedy i tylko wtedy, gdy spełnia warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $W \neq \emptyset$ (w połączeniu z (2) równoważnie: $0_V \in W$),
+        \item $\forall_{u, v \in W}\; u + v \in W$ \quad oraz \quad $\forall_{\alpha \in \mathbb{K}}\,\forall_{v \in W}\; \alpha v \in W$.
+    \end{enumerate}
+    Warunek (2) jest równoważny pojedynczemu warunkowi zamkniętości na kombinacje liniowe:
+    \[
+        \forall_{u, v \in W}\,\forall_{\alpha, \beta \in \mathbb{K}}\; \alpha u + \beta v \in W.
+    \]
+\end{fakt}
+
+\begin{przyklad}[Podprzestrzenie i kontrprzykłady]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.55\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item W każdej przestrzeni $V$: podprzestrzenie trywialne $\{0_V\}$ i $V$.
+            \item W $\R^2$ i $\R^3$: dokładnie $\{0\}$, proste i płaszczyzny przechodzące przez $0$ oraz cała przestrzeń.
+            \item Dla $A \in M_{m\times n}(\mathbb{K})$ zbiór rozwiązań $Ax = 0$ ($\ker A \subs \mathbb{K}^n$); dla $b \neq 0$ zbiór rozwiązań $S$ układu $Ax = b$ \textbf{nie jest} podprzestrzenią ($0 \notin S$).
+            \item Łańcuch podprzestrzeni (dla $a<b$): $\R_n[x] \subs \R[x] \subs C^1([a,b]) \subs C([a,b]) \subs \R^{[a,b]}$.
+            \item W $M_n(\R)$: macierze symetryczne ($A^T=A$) oraz macierze o zerowym śladzie ($\tr A = 0$).
+            \item \emph{Kontrprzykłady w $\R^2$:} prosta $x + y = 1$ (brak $0$), ćwiartka $\setof{(x,y)}{x,y \wlr 0}$ (brak $(-1)v$), a także suma mnogościowa dwóch prostych $W_1 \cup W_2$ (rysunek obok).
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.43\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.76, transform shape]
+            % Lewy panel: przecięcie dwóch płaszczyzn w R^3
+            \begin{scope}[xshift=-2.1cm]
+                \fill[blue!14, opacity=0.8] (-1.3,-0.6) -- (0.3,-1.0) -- (0.3,1.2) -- (-1.3,1.6) -- cycle;
+                \draw[blue!70!black, thin] (-1.3,-0.6) -- (0.3,-1.0) -- (0.3,1.2) -- (-1.3,1.6) -- cycle;
+                \fill[green!16, opacity=0.75] (-0.2,-0.8) -- (1.4,-0.3) -- (1.4,1.7) -- (-0.2,1.2) -- cycle;
+                \draw[green!50!black, thin] (-0.2,-0.8) -- (1.4,-0.3) -- (1.4,1.7) -- (-0.2,1.2) -- cycle;
+                \draw[red!75!black, very thick] (0.05,-1.1) -- (0.05,1.65);
+                \fill[black] (0.05,0.25) circle (1.6pt) node[right=1pt] {\scriptsize $0$};
+                \node[blue!70!black, font=\scriptsize] at (-0.85,1.25) {$W_1$};
+                \node[green!45!black, font=\scriptsize] at (1.05,1.35) {$W_2$};
+                \node[red!75!black, font=\scriptsize] at (0.1,-1.42) {$W_1 \cap W_2$ (podprz.)};
+            \end{scope}
+            % Prawy panel: suma mnogościowa nie jest podprzestrzenią
+            \begin{scope}[xshift=1.9cm, yshift=0.1cm]
+                \draw[blue!70!black, thick] (-1.2,0) -- (1.4,0) node[below] {\scriptsize $W_1$};
+                \draw[green!50!black, thick] (0,-1.0) -- (0,1.4) node[left] {\scriptsize $W_2$};
+                \draw[->, >=Stealth, blue!70!black, thick] (0,0) -- (0.95,0) node[below] {\scriptsize $u$};
+                \draw[->, >=Stealth, green!50!black, thick] (0,0) -- (0,0.95) node[left] {\scriptsize $v$};
+                \draw[dashed, gray!70] (0.95,0) -- (0.95,0.95) -- (0,0.95);
+                \draw[->, >=Stealth, red!75!black, thick] (0,0) -- (0.95,0.95) node[right=-1pt] {\scriptsize $u+v$};
+                \fill[red!75!black] (0.95,0.95) circle (1.5pt);
+                \node[red!75!black, font=\scriptsize] at (0.1,-1.52) {$u+v \notin W_1 \cup W_2$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{tw}[Przecięcie podprzestrzeni liniowych]
+    Niech $\{W_i\}_{i \in I}$ będzie dowolną niepustą ($I \neq \emptyset$) rodziną podprzestrzeni liniowych przestrzeni $V$ nad ciałem $\mathbb{K}$. Wówczas jej przecięcie
+    \[
+        W := \bigcap_{i \in I} W_i
+    \]
+    jest podprzestrzenią liniową przestrzeni $V$.
+\end{tw}
+
+\begin{dow}
+    Skorzystamy z kryterium podprzestrzeni liniowej.
+    \begin{enumerate}[label=(\arabic*)]
+        \item \emph{Niepustość ($0_V \in W$):} ponieważ każdy zbiór $W_i$ ($i \in I$) jest podprzestrzenią liniową przestrzeni $V$, dla każdego $i \in I$ zachodzi $0_V \in W_i$. Z definicji przekroju uogólnionego (przy $I \neq \emptyset$) wynika stąd, że $0_V \in \bigcap_{i \in I} W_i = W$. Zatem $W \neq \emptyset$.
+        \item \emph{Zamkniętość na kombinacje liniowe:} ustalmy dowolne wektory $u, v \in W$ oraz skalary $\alpha, \beta \in \mathbb{K}$. Ponieważ $u, v \in \bigcap_{i \in I} W_i$, dla każdego indeksu $i \in I$ mamy $u \in W_i$ oraz $v \in W_i$. Z faktu, że każde $W_i$ jest podprzestrzenią liniową, wynika, że $\alpha u + \beta v \in W_i$ dla każdego $i \in I$. Ponownie z definicji przekroju otrzymujemy
+        \[
+            \alpha u + \beta v \in \bigcap_{i \in I} W_i = W.
+        \]
+    \end{enumerate}
+    Oba warunki kryterium są spełnione, więc $W = \bigcap_{i \in I} W_i$ jest podprzestrzenią liniową przestrzeni $V$.
+\end{dow}
+
+\begin{uwaga}[Suma mnogościowa a suma algebraiczna podprzestrzeni]
+    Suma mnogościowa $W_1 \cup W_2$ dwóch podprzestrzeni jest podprzestrzenią wtedy i tylko wtedy, gdy $W_1 \subs W_2$ lub $W_2 \subs W_1$. Najmniejszą podprzestrzenią zawierającą $W_1 \cup W_2$ jest \textbf{suma algebraiczna} $W_1 + W_2 := \setof{w_1 + w_2}{w_1 \in W_1,\; w_2 \in W_2}$ (równa przecięciu wszystkich podprzestrzeni zawierających $W_1 \cup W_2$). Jeśli dodatkowo $W_1 \cap W_2 = \{0_V\}$, piszemy $W_1 \oplus W_2$ (suma prosta).
+\end{uwaga}

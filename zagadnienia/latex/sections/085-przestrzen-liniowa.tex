@@ -1,0 +1,67 @@
+\zagadnienie{85}{Przestrzeń liniowa --- definicja i przykłady}{Definicja przestrzeni liniowej. Przykłady.}
+
+\begin{defi}[Przestrzeń liniowa]
+    Niech $(\mathbb{K}, +, \cdot)$ będzie ciałem (w zastosowaniach zwykle $\mathbb{K} = \R$ lub $\mathbb{K} = \C$). \textbf{Przestrzenią liniową} (wektorową) nad ciałem $\mathbb{K}$ nazywamy zbiór niepusty $V$ wraz z dwoma działaniami:
+    \begin{itemize}
+        \item \emph{dodawaniem wektorów} $\fun{+}{V \times V}{V}$, $(u, v) \mapsto u + v$,
+        \item \emph{mnożeniem przez skalar} $\fun{\cdot}{\mathbb{K} \times V}{V}$, $(\alpha, v) \mapsto \alpha v$,
+    \end{itemize}
+    spełniającymi dla wszystkich $u, v, w \in V$ oraz $\alpha, \beta \in \mathbb{K}$ osiem aksjomatów:
+    \begin{enumerate}[label=(L\arabic*), leftmargin=2.4em]
+        \item $(u + v) + w = u + (v + w)$ \hfill (łączność dodawania),
+        \item $u + v = v + u$ \hfill (przemienność dodawania),
+        \item $\exists_{0_V \in V}\,\forall_{v \in V}\; v + 0_V = v$ \hfill (istnienie wektora zerowego),
+        \item $\forall_{v \in V}\,\exists_{v' \in V}\; v + v' = 0_V$ \hfill (istnienie wektora przeciwnego $-v$),
+        \item $\alpha(u + v) = \alpha u + \alpha v$ \hfill (rozdzielność względem dodawania wektorów),
+        \item $(\alpha + \beta)v = \alpha v + \beta v$ \hfill (rozdzielność względem dodawania skalarów),
+        \item $(\alpha\beta)v = \alpha(\beta v)$ \hfill (łączność mnożenia przez skalary),
+        \item $1_{\mathbb{K}} \cdot v = v$ \hfill (jedynka ciała działa identycznościowo).
+    \end{enumerate}
+    Aksjomaty (L1)--(L4) oznaczają, że $(V, +)$ jest grupą abelową. Elementy zbioru $V$ nazywamy \textbf{wektorami}, a elementy ciała $\mathbb{K}$ --- \textbf{skalarami}.
+\end{defi}
+
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \vspace{0pt}
+    \begin{fakt}[Własności wynikające z aksjomatów]
+        W dowolnej przestrzeni liniowej $V$ nad $\mathbb{K}$:
+        \begin{enumerate}[label=(\arabic*)]
+            \item wektor zerowy $0_V$ oraz wektor przeciwny $-v$ dla każdego $v \in V$ są wyznaczone jednoznacznie;
+            \item $0_{\mathbb{K}} \cdot v = 0_V$ oraz $\alpha \cdot 0_V = 0_V$ dla $v \in V$, $\alpha \in \mathbb{K}$;
+            \item $(-1_{\mathbb{K}}) \cdot v = -v$;
+            \item $\alpha v = 0_V \iff \alpha = 0_{\mathbb{K}} \;\lor\; v = 0_V$.
+        \end{enumerate}
+    \end{fakt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.82, transform shape]
+        \draw[->, >=Stealth, gray!70] (-1.3,0) -- (3.8,0) node[right, black] {\scriptsize $x$};
+        \draw[->, >=Stealth, gray!70] (0,-0.55) -- (0,2.5) node[above, black] {\scriptsize $y$};
+        % Równoległobok dla u + v
+        \fill[blue!7] (0,0) -- (2.1,0.5) -- (3.1,2.0) -- (1.0,1.5) -- cycle;
+        \draw[dashed, gray!70] (2.1,0.5) -- (3.1,2.0) -- (1.0,1.5);
+        \draw[->, >=Stealth, thick, blue!70!black] (0,0) -- (2.1,0.5) node[midway, below right=-1pt] {\scriptsize $u$};
+        \draw[->, >=Stealth, thick, green!50!black] (0,0) -- (1.0,1.5) node[midway, left=1pt] {\scriptsize $v$};
+        \draw[->, >=Stealth, very thick, red!75!black] (0,0) -- (3.1,2.0) node[right] {\scriptsize $u+v$};
+        % Skalowanie -0.5 u
+        \draw[->, >=Stealth, thick, orange!80!black] (0,0) -- (-1.05,-0.25) node[below] {\scriptsize $-\tfrac{1}{2}u$};
+        \fill[black] (0,0) circle (1.5pt) node[below right=-1pt] {\scriptsize $0_V$};
+        \node[font=\scriptsize, gray!70!black] at (1.3,-0.82) {Działania w $\R^2$ (reguła równoległoboku)};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{przyklad}[Podstawowe przykłady przestrzeni liniowych]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Przestrzeń współrzędnych $\mathbb{K}^n$ ($n \wlr 1$):} zbiór $n$-tek $(x_1, \dots, x_n)$ z działaniami po współrzędnych: $(x_1,\dots,x_n) + (y_1,\dots,y_n) = (x_1+y_1,\dots,x_n+y_n)$ oraz $\alpha(x_1,\dots,x_n) = (\alpha x_1,\dots,\alpha x_n)$. W szczególności $\R^n$, $\C^n$ oraz przestrzeń trywialna (zerowa) $\{0_V\}$.
+        \item \textbf{Zależność od ciała skalarów:} zbiór $\C$ ze zwykłym dodawaniem i mnożeniem jest przestrzenią liniową nad $\C$, a także (po ograniczeniu skalarów) przestrzenią liniową nad $\R$ lub $\Q$ --- są to różne przestrzenie liniowe (np. nad $\C$ wektory $1$ i $i$ są proporcjonalne, nad $\R$ nie).
+        \item \textbf{Przestrzeń macierzy $M_{m\times n}(\mathbb{K})$:} macierze o $m$ wierszach i $n$ kolumnach o wyrazach z $\mathbb{K}$ z dodawaniem i mnożeniem przez skalar wykonywanymi po wyrazach.
+        \item \textbf{Przestrzenie wielomianów:} $\mathbb{K}[x]$ (wszystkie wielomiany o współczynnikach z $\mathbb{K}$) oraz $\mathbb{K}_n[x] = \{p \in \mathbb{K}[x] \colon \deg p \mlr n\}$ (wielomiany stopnia co najwyżej $n$, wraz z wielomianem zerowym).
+        \item \textbf{Przestrzenie funkcyjne i ciągowe:} zbiór $\mathbb{K}^X$ wszystkich funkcji $\fun{f}{X}{\mathbb{K}}$ ($X \neq \emptyset$) z działaniami punktowymi $(f+g)(x)=f(x)+g(x)$ i $(\alpha f)(x)=\alpha f(x)$, oraz przestrzeń $\mathbb{K}^\N$ wszystkich ciągów; nad $\mathbb{K} \in \{\R, \C\}$ także przestrzeń funkcji ciągłych $C([a,b])$ ($a<b$) oraz przestrzenie ciągowe $c_0$, $\ell^p$ ($p \wlr 1$).
+        \item \textbf{Przykład niestandardowy:} zbiór $V = (0, \infty)$ nad $\R$ z działaniami $x \oplus y := xy$ oraz $\alpha \odot x := x^\alpha$ jest przestrzenią liniową (wektorem zerowym jest $1$, a przeciwnym do $x$ jest $x^{-1}$; logarytm $\ln \colon V \to \R$ jest izomorfizmem).
+    \end{enumerate}
+\end{przyklad}
+
+\begin{uwaga}[Konieczność wszystkich aksjomatów]
+    Zbiór $\R^2$ ze zwykłym dodawaniem i mnożeniem $\alpha \odot (x, y) := (\alpha x, 0)$ spełnia (L1)--(L7), ale \textbf{nie jest} przestrzenią liniową nad $\R$, ponieważ $1 \odot (0,1) = (0,0) \neq (0,1)$ (narusza aksjomat (L8)).
+\end{uwaga}

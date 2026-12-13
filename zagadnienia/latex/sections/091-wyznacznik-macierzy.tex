@@ -1,0 +1,72 @@
+\zagadnienie{91}{Wyznacznik macierzy --- definicja, własności i metody}{Definicja wyznacznika macierzy, własności wyznaczników, metody obliczania wyznaczników macierzy kwadratowych dowolnego wymiaru.}
+
+\begin{defi}[Wyznacznik macierzy --- wzór Leibniza]
+    \textbf{Wyznacznikiem} macierzy kwadratowej $A = [a_{ij}] \in M_n(\mathbb{K})$ nazywamy skalar
+    \[
+        \det A = \abs{A} := \sum_{\sigma \in S_n} \sgn(\sigma) \prod_{i=1}^{n} a_{i, \sigma(i)},
+    \]
+    gdzie $S_n$ jest zbiorem wszystkich permutacji zbioru $\{1, \dots, n\}$, a $\sgn(\sigma) = (-1)^{I(\sigma)} \in \{-1, 1\}$ oznacza znak permutacji ($I(\sigma)$ --- liczba inwersji permutacji $\sigma$).
+\end{defi}
+
+\begin{tw}[Charakteryzacja aksjomatyczna wyznacznika]
+    Odwzorowanie $\fun{\det}{M_n(\mathbb{K})}{\mathbb{K}}$, traktowane jako funkcja $n$ kolumn (lub $n$ wierszy) macierzy, jest \textbf{jedynym} odwzorowaniem spełniającym warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \emph{wieloliniowość:} jest liniowe względem każdej kolumny (przy ustalonych pozostałych),
+        \item \emph{alternacyjność:} jeśli dwie kolumny są równe, to $\det A = 0$ (implikuje antysymetrię przy zamianie kolumn),
+        \item \emph{unormowanie:} $\det I_n = 1$.
+    \end{enumerate}
+\end{tw}
+
+\noindent\begin{minipage}[t]{0.60\textwidth}
+    \vspace{0pt}
+    \begin{fakt}[Podstawowe własności wyznaczników]
+        Dla dowolnych $A, B \in M_n(\mathbb{K})$ oraz $\alpha \in \mathbb{K}$ zachodzą:
+        \begin{enumerate}[label=(\arabic*)]
+            \item $\det(A^T) = \det A$ (własności dla kolumn działają dla wierszy);
+            \item \textbf{twierdzenie Cauchy'ego:} $\det(AB) = \det A \cdot \det B$;
+            \item \textbf{operacje elementarne na wierszach (kolumnach):}
+            \begin{itemize}
+                \item zamiana $w_i \leftrightarrow w_j$ ($i \neq j$) zmienia znak wyznacznika ($\det \mapsto -\det$);
+                \item $w_i \leftarrow \alpha w_i$ mnoży $\det$ przez $\alpha$ (stąd $\det(\alpha A) = \alpha^n \det A$);
+                \item $w_i \leftarrow w_i + \alpha w_j$ ($i \neq j$) \textbf{nie zmienia} wyznacznika;
+            \end{itemize}
+            \item dla macierzy trójkątnej (w tym diagonalnej): $\det A = \prod_{i=1}^n a_{ii}$;
+            \item $\det A = 0 \iff$ wiersze (kolumny) $A$ są LZ $\iff \rz A < n$;
+            \item \textbf{macierz blokowo trójkątna:} dla $A \in M_p(\mathbb{K})$, $B \in M_q(\mathbb{K})$: $\det\begin{bmatrix} A & C \\ 0 & B \end{bmatrix} = \det A \cdot \det B$.
+        \end{enumerate}
+    \end{fakt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape]
+        \draw[->, >=Stealth, gray!65] (-0.3,0) -- (4.0,0) node[right, black] {\scriptsize $x$};
+        \draw[->, >=Stealth, gray!65] (0,-0.3) -- (0,3.1) node[above, black] {\scriptsize $y$};
+        % Równoległobok rozpięty na kolumnach a1, a2
+        \fill[blue!13] (0,0) -- (2.4,0.6) -- (3.3,2.5) -- (0.9,1.9) -- cycle;
+        \draw[blue!60, dashed] (2.4,0.6) -- (3.3,2.5) -- (0.9,1.9);
+        \draw[->, >=Stealth, very thick, blue!70!black] (0,0) -- (2.4,0.6) node[below right=-2pt] {\scriptsize $a_1$};
+        \draw[->, >=Stealth, very thick, green!50!black] (0,0) -- (0.9,1.9) node[left] {\scriptsize $a_2$};
+        % Łuk orientacji
+        \draw[->, >=Stealth, red!75!black, thick] (0.85,0.22) arc[start angle=14, end angle=62, radius=0.88];
+        \node[red!75!black, font=\scriptsize] at (1.05,0.68) {$+$};
+        \node[blue!70!black, font=\scriptsize, align=center] at (1.75,1.45) {Pole $= \abs{\det[a_1\,|\,a_2]}$};
+        \node[font=\scriptsize, gray!70!black, align=center] at (1.85,-0.55) {W $\R^n$: $\abs{\det A} =$ objętość\\równoległościanu, $\sgn(\det A)$ --- orientacja};
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{fakt}[Metody obliczania wyznaczników dowolnego wymiaru $n$]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Rozwinięcie Laplace'a:} dla ustalonego $i$-tego wiersza (lub analogicznie $j$-tej kolumny) zachodzi
+        \[
+            \det A = \sum_{j=1}^{n} a_{ij} D_{ij} = \sum_{j=1}^{n} (-1)^{i+j} a_{ij} M_{ij},
+        \]
+        gdzie $M_{ij} = \det A_{ij}$ jest \emph{minorem} powstałym przez wykreślenie $i$-tego wiersza i $j$-tej kolumny, a $D_{ij} = (-1)^{i+j} M_{ij}$ jest \emph{dopełnieniem algebraicznym}. Praktycznie: najpierw zeruje się operacjami (E3) wszystkie wyrazy wybranego wiersza/kolumny oprócz jednego, a potem rozwija względem tego wiersza/kolumny. (Bezpośrednie rozwinięcie ma złożoność $O(n!)$).
+        \item \textbf{Eliminacja Gaussa (sprowadzenie do postaci trójkątnej):} za pomocą operacji wierszowych sprowadzamy $A$ do macierzy górnotrójkątnej $U = [u_{ij}]$. Jeśli wykonano $s$ zamian wierszy (E1) oraz skalowania wierszy (E2) przez $\alpha_1, \dots, \alpha_k \neq 0$, to
+        \[
+            \det A = \frac{(-1)^s}{\alpha_1 \cdots \alpha_k} \prod_{i=1}^{n} u_{ii} \qquad (\text{bez skalowań (E2): } \det A = (-1)^s \prod_{i=1}^{n} u_{ii}).
+        \]
+        Metoda ma złożoność $O(n^3)$ i jest podstawowym algorytmem dla dużych $n$ (analogicznie rozkład $PA = LU$).
+        \item \textbf{Wzory szczególne dla małych $n$:} dla $n=1$: $\det[a] = a$; dla $n=2$: $\det\begin{bmatrix}a&b\\c&d\end{bmatrix} = ad - bc$; dla $n=3$: \emph{reguła Sarrusa} ($\det A = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}$). \textbf{Uwaga:} reguła Sarrusa \emph{nie działa} dla $n \wlr 4$ (dla $n=4$ wzór Leibniza ma $4! = 24$ składniki, a nie $8$).
+    \end{enumerate}
+\end{fakt}

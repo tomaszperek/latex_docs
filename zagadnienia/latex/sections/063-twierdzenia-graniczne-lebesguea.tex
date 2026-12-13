@@ -1,0 +1,72 @@
+\zagadnienie{63}{Twierdzenia graniczne dla całki Lebesgue'a}{Przejścia graniczne pod znakiem całki --- sformułować lemat Fatou i twierdzenia Lebesgue'a. Przykłady zastosowań.}
+
+Niech $(X, \M, \mu)$ będzie przestrzenią z miarą. Twierdzenia graniczne pozwalają zamieniać kolejność granicy i całki Lebesgue'a bez założenia zbieżności jednostajnej.
+
+\begin{tw}[Twierdzenie Beppo Leviego o zbieżności monotonicznej, MCT]
+    Niech $\{f_n\}_{n=1}^\infty$ będzie niemalejącym ciągiem nieujemnych funkcji $\M$-mierzalnych ($0 \mlr f_1 \mlr f_2 \mlr \dots$ $\mu$-p.w.), zbieżnym $\mu$-p.w.\ do funkcji $\M$-mierzalnej $f$. Wówczas:
+    \begin{equation*}
+        \lim_{n\to\infty} \int_X f_n \dd\mu \;=\; \int_X \lim_{n\to\infty} f_n \dd\mu \;=\; \int_X f \dd\mu \in [0, +\infty].
+    \end{equation*}
+    W szczególności dla nieujemnych funkcji mierzalnych $u_n$ zachodzi $\int_X \sum_{n=1}^\infty u_n \dd\mu = \sum_{n=1}^\infty \int_X u_n \dd\mu$.
+\end{tw}
+
+\begin{lem}[Lemat Fatou]
+    Dla każdego ciągu nieujemnych funkcji $\M$-mierzalnych $\fun{f_n}{X}{[0, +\infty]}$ zachodzi:
+    \begin{equation*}
+        \int_X \liminf_{n\to\infty} f_n \dd\mu \;\mlr\; \liminf_{n\to\infty} \int_X f_n \dd\mu.
+    \end{equation*}
+\end{lem}
+\begin{dow}
+    Kładziemy $g_k := \inf_{n \wlr k} f_n \wlr 0$. Wówczas $0 \mlr g_1 \mlr g_2 \mlr \dots \uparrow \liminf_{n\to\infty} f_n$ oraz $\int_X g_k \dd\mu \mlr \inf_{n \wlr k} \int_X f_n \dd\mu$. Przechodząc z $k \to \infty$ i stosując MCT po lewej stronie, otrzymujemy tezę.
+\end{dow}
+
+\begin{tw}[Twierdzenie Lebesgue'a o zbieżności zmajoryzowanej, DCT]
+    Niech $\{f_n\}_{n=1}^\infty$ będzie ciągiem funkcji $\M$-mierzalnych o wartościach w $\R$ (lub $\C$), zbieżnym $\mu$-p.w.\ do funkcji mierzalnej $f$. Jeżeli istnieje nieujemna \textbf{majoranta całkowalna} $g \in L^1(X, \mu)$ ($\int_X g\dd\mu < +\infty$) taka, że $|f_n(x)| \mlr g(x)$ $\mu$-p.w.\ dla każdego $n \in \N$, to $f_n, f \in L^1(X, \mu)$ oraz:
+    \begin{equation*}
+        \lim_{n\to\infty} \int_X f_n \dd\mu \;=\; \int_X f \dd\mu, \qquad \text{a nawet} \qquad \lim_{n\to\infty} \int_X |f_n - f| \dd\mu \;=\; 0.
+    \end{equation*}
+\end{tw}
+\begin{zarys}[Dowód DCT z lematu Fatou]
+    Po wyzerowaniu na zbiorze miary zero (bez zmiany całek) mamy $h_n := 2g - |f_n - f| \wlr 0$ wszędzie oraz $h_n \to 2g$ $\mu$-p.w. Z lematu Fatou: $\int_X 2g \dd\mu \mlr \liminf_{n\to\infty} \int_X (2g - |f_n - f|)\dd\mu = \int_X 2g\dd\mu - \limsup_{n\to\infty} \int_X |f_n - f|\dd\mu$. Odejmując skończoną liczbę $\int_X 2g\dd\mu$, dostajemy $\limsup_{n\to\infty} \int_X |f_n - f|\dd\mu \mlr 0$.
+\end{zarys}
+
+\noindent\begin{minipage}[c]{0.58\textwidth}
+\begin{przyklad}[Zastosowania i kontrprzykład]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zastosowanie DCT:} dla $f_n(x) := \mathbf{1}_{[0,n]}(x)\bigl(1 - \frac{x}{n}\bigr)^n e^{x/2}$ na $[0,\infty)$ mamy $f_n(x) \to e^{-x/2}$ punktowo oraz (z $1-t \mlr e^{-t}$) majorantę $0 \mlr f_n(x) \mlr e^{-x/2} \in L^1([0,\infty))$, skąd z DCT:
+              \begin{equation*}
+                  \lim_{n\to\infty} \int_0^n \!\left(1 - \frac{x}{n}\right)^{\!n} e^{x/2}\dd x = \int_0^\infty e^{-x/2}\dd x = 2.
+              \end{equation*}
+        \item \textbf{Zastosowanie MCT:} dla $x \in (0,1)$ mamy $\frac{-\ln(1-x)}{x} = \sum_{n=1}^\infty \frac{x^{n-1}}{n}$ (wyrazy $\wlr 0$), skąd:
+              \begin{equation*}
+                  \int_0^1 \frac{-\ln(1-x)}{x}\dd x = \sum_{n=1}^\infty \int_0^1 \frac{x^{n-1}}{n}\dd x = \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}.
+              \end{equation*}
+        \item \textbf{Ostra nierówność w lemacie Fatou:} dla $f_n = n\mathbf{1}_{(0, 1/n)}$ na $(0,1)$ mamy $f_n(x) \to 0$ dla każdego $x > 0$, lecz $\int_0^1 f_n \dd x = 1$, więc $0 = \int \liminf f_n < \liminf \int f_n = 1$ (brak majoranty w $L^1$).
+    \end{enumerate}
+\end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.39\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.76, >=Stealth]
+        \draw[->, gray!70] (-0.2,0) -- (4.3,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!70] (0,-0.2) -- (0,3.8) node[above, black, font=\scriptsize] {$y$};
+        % Skala: x=1 to 3.6 cm, y=1 to 0.75 cm
+        % f_1: (0,1) wys 1 -> (0, 3.6) x (0, 0.75)
+        \filldraw[fill=blue!22, draw=blue!70!black, thick] (0,0) rectangle (3.6,0.75);
+        \node[blue!65!black, font=\scriptsize] at (2.8,0.38) {$f_1$};
+        % f_2: (0, 1/2) wys 2 -> (0, 1.8) x (0, 1.5)
+        \filldraw[fill=orange!28, draw=orange!80!black, thick, opacity=0.85] (0,0) rectangle (1.8,1.5);
+        \node[orange!70!black, font=\scriptsize] at (1.35,1.15) {$f_2$};
+        % f_4: (0, 1/4) wys 4 -> (0, 0.9) x (0, 3.0)
+        \filldraw[fill=red!28, draw=red!75!black, thick, opacity=0.85] (0,0) rectangle (0.9,3.0);
+        \node[red!75!black, font=\scriptsize] at (0.45,2.45) {$f_4$};
+        % Podzialki
+        \draw[gray] (3.6,0.08) -- (3.6,-0.08) node[below, black, font=\scriptsize] {$1$};
+        \draw[gray] (1.8,0.08) -- (1.8,-0.08) node[below, black, font=\scriptsize] {$\frac{1}{2}$};
+        \draw[gray] (0.9,0.08) -- (0.9,-0.08) node[below, black, font=\scriptsize] {$\frac{1}{4}$};
+        \draw[gray] (0.08,0.75) -- (-0.08,0.75) node[left, black, font=\scriptsize] {$1$};
+        \draw[gray] (0.08,1.5) -- (-0.08,1.5) node[left, black, font=\scriptsize] {$2$};
+        \draw[gray] (0.08,3.0) -- (-0.08,3.0) node[left, black, font=\scriptsize] {$4$};
+        \node[font=\scriptsize, align=center] at (2.15,-0.75) {$f_n = n\mathbf{1}_{(0,1/n)} \to 0$,\\[-1pt] ale $\int_0^1 f_n = 1$ (brak majoranty $g \in L^1$)};
+    \end{tikzpicture}
+\end{minipage}

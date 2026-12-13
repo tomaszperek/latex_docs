@@ -1,0 +1,83 @@
+\zagadnienie{120}{Przestrzeń metryczna}{Definicja przestrzeni metrycznej. Przykłady.}
+
+\begin{defi}[Przestrzeń metryczna i metryka]
+    \textbf{Przestrzenią metryczną} nazywamy parę $(X, d)$, gdzie $X$ jest zbiorem niepustym, a funkcja $\fun{d}{X \times X}{[0, +\infty)}$ (zwana \textbf{metryką} lub \emph{odległością} w $X$) spełnia dla wszystkich $x, y, z \in X$ trzy aksjomaty:
+    \begin{enumerate}[label=(M\arabic*)]
+        \item $d(x, y) = 0 \iff x = y$ \hfill (\textbf{identyczność elementów nierozróżnialnych});
+        \item $d(x, y) = d(y, x)$ \hfill (\textbf{symetria});
+        \item $d(x, z) \mlr d(x, y) + d(y, z)$ \hfill (\textbf{nierówność trójkąta}).
+    \end{enumerate}
+    Nieujemność $d(x, y) \wlr 0$ wynika z (M1)--(M3), bo $0 = d(x,x) \mlr d(x,y) + d(y,x) = 2d(x,y)$. Z (M2)--(M3) wynika również \textbf{odwrotna nierówność trójkąta}: $\abs{d(x,z) - d(y,z)} \mlr d(x,y)$. Jeśli $\emptyset \neq Y \subs X$, to zawężenie $d|_{Y \times Y}$ jest metryką na $Y$, a $(Y, d|_{Y\times Y})$ nazywamy \textbf{podprzestrzenią metryczną} przestrzeni $(X,d)$.
+\end{defi}
+
+\begin{przyklad}[Najważniejsze przykłady przestrzeni metrycznych]
+    \leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Metryka wyznaczona przez normę:} jeśli $(V, \norm{\cdot})$ jest przestrzenią unormowaną (nad $\R$ lub $\C$), to $d(x, y) := \norm{x - y}$ jest metryką. W szczególności w $\Rn$ definiujemy trzy klasyczne metryki dla $x=(x_1,\dots,x_n)$, $y=(y_1,\dots,y_n)$:
+        \begin{itemize}
+            \item \textbf{euklidesową:} $d_2(x, y) = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}$ (dla $n=1$: prosta rzeczywista $d(x,y)=\abs{x-y}$);
+            \item \textbf{miejską (taksówkową):} $d_1(x, y) = \sum_{i=1}^n \abs{x_i - y_i}$;
+            \item \textbf{maksimum (Czebyszewa):} $d_\infty(x, y) = \max_{1 \mlr i \mlr n} \abs{x_i - y_i}$.
+        \end{itemize}
+        \item \textbf{Metryka dyskretna:} na dowolnym niepustym zbiorze $X$ określona wzorem
+        \[
+            d_{\mathrm{dysk}}(x, y) = \begin{cases} 0, & x = y, \\ 1, & x \neq y. \end{cases}
+        \]
+        \item \textbf{Przestrzeń funkcji ciągłych $C([a,b])$ ($a < b$):} na zbiorze funkcji ciągłych $\fun{f}{[a,b]}{\R}$ określamy \textbf{metrykę supremum} $d_\infty(f, g) = \sup_{t \in [a,b]} \abs{f(t) - g(t)}$ (a także metrykę całkową $d_1(f,g) = \int_a^b \abs{f(t)-g(t)}\dd t$).
+        \item \textbf{Metryki geometryczne na $\R^2$:}
+        \begin{itemize}
+            \item \textbf{metryka kolejowa (centrum w $0$):} $d_{\mathrm{kol}}(x, y) = \norm{x - y}_2$, gdy $0, x, y$ są współliniowe, oraz $\norm{x}_2 + \norm{y}_2$ w przeciwnym razie;
+            \item \textbf{metryka rzeka (oś $Ox$):} dla $x=(x_1,x_2)$, $y=(y_1,y_2)$ przyjmujemy $d_{\mathrm{rz}}(x,y) = \abs{x_2 - y_2}$, gdy $x_1 = y_1$, oraz $\abs{x_2} + \abs{x_1 - y_1} + \abs{y_2}$, gdy $x_1 \neq y_1$.
+        \end{itemize}
+    \end{enumerate}
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84, transform shape]
+    % Panel 1: Kule jednostkowe d_1, d_2, d_inf w R^2
+    \begin{scope}[xshift=0cm]
+        \draw[->, >=Stealth, gray!70] (-1.65,0) -- (1.75,0) node[right, black, font=\scriptsize] {$x_1$};
+        \draw[->, >=Stealth, gray!70] (0,-1.55) -- (0,1.65) node[above, black, font=\scriptsize] {$x_2$};
+        % d_infty (kwadrat)
+        \draw[thick, green!50!black, fill=green!8] (-1.15,-1.15) rectangle (1.15,1.15);
+        % d_2 (kolo)
+        \draw[thick, blue!70!black, fill=blue!10] (0,0) circle (1.15);
+        % d_1 (romb)
+        \draw[thick, red!75!black, fill=red!12] (1.15,0) -- (0,1.15) -- (-1.15,0) -- (0,-1.15) -- cycle;
+        \node[font=\tiny, green!45!black] at (1.0,1.33) {$d_\infty$};
+        \node[font=\tiny, blue!70!black] at (-0.68,0.68) {$d_2$};
+        \node[font=\tiny, red!75!black] at (0.42,0.34) {$d_1$};
+        \node[font=\tiny, below right] at (1.15,0) {$1$};
+        \node[font=\scriptsize] at (0,-1.92) {(a) kule jednostkowe $d_1, d_2, d_\infty$};
+    \end{scope}
+
+    % Panel 2: Metryka kolejowa
+    \begin{scope}[xshift=5.6cm]
+        \draw[->, >=Stealth, gray!70] (-1.65,0) -- (1.75,0) node[right, black, font=\scriptsize] {$x_1$};
+        \draw[->, >=Stealth, gray!70] (0,-1.55) -- (0,1.65) node[above, black, font=\scriptsize] {$x_2$};
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (-1.05, 0.95);
+        \coordinate (B) at (1.2, 0.65);
+        \draw[very thick, red!75!black] (A) -- (O) -- (B);
+        \draw[dashed, gray!70] (A) -- (B);
+        \fill[black] (O) circle (2.2pt) node[below right, font=\tiny] {$0$};
+        \fill[blue!70!black] (A) circle (2pt) node[above left, font=\scriptsize] {$x$};
+        \fill[blue!70!black] (B) circle (2pt) node[above right, font=\scriptsize] {$y$};
+        \node[font=\tiny, red!75!black] at (0.1,-0.95) {$d_{\mathrm{kol}}(x,y)=\norm{x}_2+\norm{y}_2$};
+        \node[font=\scriptsize] at (0,-1.92) {(b) metryka kolejowa};
+    \end{scope}
+
+    % Panel 3: Metryka rzeka
+    \begin{scope}[xshift=11.2cm]
+        \draw[->, >=Stealth, blue!60!black, very thick] (-1.65,0) -- (1.75,0) node[right, black, font=\scriptsize] {rzeka};
+        \draw[->, >=Stealth, gray!70] (0,-1.55) -- (0,1.65) node[above, black, font=\scriptsize] {$x_2$};
+        \coordinate (P) at (-1.1, 1.05);
+        \coordinate (Q) at (1.15, -0.8);
+        \draw[very thick, orange!85!black] (P) -- (-1.1,0) -- (1.15,0) -- (Q);
+        \fill[blue!70!black] (P) circle (2pt) node[above left, font=\scriptsize] {$x$};
+        \fill[blue!70!black] (Q) circle (2pt) node[below, font=\scriptsize] {$y$};
+        \node[font=\tiny, orange!75!black, fill=white, inner sep=1pt] at (0.55, 0.62) {$\abs{x_2}+\abs{x_1-y_1}+\abs{y_2}$};
+        \node[font=\scriptsize] at (0,-1.92) {(c) metryka rzeka};
+    \end{scope}
+\end{tikzpicture}
+\end{center}

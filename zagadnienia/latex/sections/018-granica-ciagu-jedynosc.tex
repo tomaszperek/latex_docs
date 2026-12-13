@@ -1,0 +1,79 @@
+\zagadnienie{18}{Granica ciągu i jej jedyność}{Definicje ciągu zbieżnego, rozbieżnego do $\pm\infty$, rozbieżnego. Przykłady. Udowodnić, że każdy ciąg zbieżny ma dokładnie jedną granicę.}
+
+\begin{defi}[Ciąg liczbowy, zbieżność i rozbieżność]
+    \textbf{Ciągiem liczb rzeczywistych} nazywamy funkcję $\fun{a}{\N_+}{\R}$, zapisywaną jako $(a_n)_{n=1}^\infty$ (gdzie $a_n = a(n)$).
+    \begin{enumerate}[label=(\arabic*)]
+        \item Ciąg $(a_n)$ nazywamy \textbf{zbieżnym do granicy (właściwej)} $g \in \R$ (piszemy $\lim_{n\to\infty} a_n = g$ lub $a_n \to g$), jeśli
+        \[
+            \forall\,\eps > 0\;\exists\, N \in \N_+\;\forall\, n \wlr N:\quad \abs{a_n - g} < \eps.
+        \]
+        \item Ciąg $(a_n)$ nazywamy \textbf{rozbieżnym do $+\infty$} ($\lim_{n\to\infty} a_n = +\infty$), jeśli
+        \[
+            \forall\, M \in \R\;\exists\, N \in \N_+\;\forall\, n \wlr N:\quad a_n > M.
+        \]
+        \item Ciąg $(a_n)$ nazywamy \textbf{rozbieżnym do $-\infty$} ($\lim_{n\to\infty} a_n = -\infty$), jeśli
+        \[
+            \forall\, M \in \R\;\exists\, N \in \N_+\;\forall\, n \wlr N:\quad a_n < M.
+        \]
+        \item Ciąg $(a_n)$ nazywamy \textbf{rozbieżnym}, jeśli nie jest zbieżny (nie istnieje granica właściwa $g \in \R$). Wśród ciągów rozbieżnych wyróżniamy ciągi mające granicę niewłaściwą ($\pm\infty$) oraz ciągi niemające granicy właściwej ani niewłaściwej.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Jedyność granicy ciągu zbieżnego]
+    Każdy ciąg zbieżny $(a_n)$ ma dokładnie jedną granicę.
+\end{tw}
+\begin{dow}
+    Załóżmy nie wprost, że ciąg $(a_n)$ ma dwie różne granice $g_1, g_2 \in \R$, tzn. $g_1 \neq g_2$. Wówczas liczba $\eps = \frac{1}{2}\abs{g_1 - g_2}$ jest dodatnia. Z definicji zbieżności do $g_1$ i $g_2$ istnieją $N_1, N_2 \in \N_+$ takie, że
+    \[
+        \forall\, n \wlr N_1:\; \abs{a_n - g_1} < \eps \qquad \text{oraz} \qquad \forall\, n \wlr N_2:\; \abs{a_n - g_2} < \eps.
+    \]
+    Niech $N = \max\{N_1, N_2\}$. Korzystając z nierówności trójkąta dla wyrazu $a_N$, otrzymujemy:
+    \[
+        \abs{g_1 - g_2} = \abs{(g_1 - a_N) + (a_N - g_2)} \mlr \abs{a_N - g_1} + \abs{a_N - g_2} < \eps + \eps = 2\eps = \abs{g_1 - g_2},
+    \]
+    co prowadzi do sprzeczności $\abs{g_1 - g_2} < \abs{g_1 - g_2}$. Zatem $g_1 = g_2$.
+\end{dow}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.56\textwidth}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Zbieżny:} $a_n = 1 + \frac{(-1)^n}{n} \to 1$. Dla dowolnego $\eps > 0$ zachodzi $\abs{a_n - 1} = \frac{1}{n} < \eps$ dla wszystkich $n \wlr N := \lfloor 1/\eps \rfloor + 1$.
+        \item \textbf{Rozbieżny do $+\infty$:} $b_n = n^2 \to +\infty$ (dla dowolnego $M \in \R$ wystarczy $N = \lfloor \sqrt{\max\{M, 0\}} \rfloor + 1$). Analogicznie $c_n = -2^n \to -\infty$.
+        \item \textbf{Rozbieżny bez granicy:} $d_n = (-1)^n$ jest ograniczony, lecz oscyluje między $-1$ a $1$; z kolei $e_n = (-1)^n n$ jest nieograniczony z góry i z dołu, więc nie ma granicy ani właściwej, ani niewłaściwej.
+    \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.82, transform shape]
+            % Pas epsilon-otoczenia
+            \fill[blue!10] (0, 1.35) rectangle (6.2, 2.25);
+            \draw[blue!60!black, dashed] (0, 1.35) -- (6.2, 1.35);
+            \draw[blue!60!black, dashed] (0, 2.25) -- (6.2, 2.25);
+            \draw[blue!75!black, thick] (0, 1.8) -- (6.2, 1.8);
+            % Osie
+            \draw[->, >=Stealth, thick] (-0.15, 0) -- (6.35, 0) node[right] {\scriptsize $n$};
+            \draw[->, >=Stealth, thick] (0, -0.15) -- (0, 3.05) node[above] {\scriptsize $a_n$};
+            % Etykiety na osi y
+            \node[left, font=\scriptsize] at (0, 1.8) {$g$};
+            \node[left, font=\scriptsize, blue!70!black] at (0, 2.25) {$g+\eps$};
+            \node[left, font=\scriptsize, blue!70!black] at (0, 1.35) {$g-\eps$};
+            % Pionowa linia N (przechodzi przez pierwszy niebieski punkt x = 2.55)
+            \draw[red!70!black, dotted, thick] (2.55, 0) -- (2.55, 2.75);
+            \node[below, font=\scriptsize, red!75!black] at (2.55, 0) {$N$};
+            % Punkty n < N (poza lub przed pasem)
+            \foreach \x/\y in {0.45/0.35, 0.9/2.85, 1.35/0.95, 1.8/2.48, 2.15/1.15} {
+                \fill[red!75!black] (\x, \y) circle (1.8pt);
+            }
+            % Punkty n >= N (wszystkie w pasie)
+            \foreach \x/\y in {2.55/2.16, 2.95/1.48, 3.35/2.08, 3.75/1.58, 4.15/2.00, 4.55/1.64, 4.95/1.94, 5.35/1.69, 5.75/1.90} {
+                \fill[blue!70!black] (\x, \y) circle (1.8pt);
+            }
+            \node[font=\scriptsize, blue!70!black] at (4.5, 2.55) {$\forall\, n \wlr N:\; a_n \in (g-\eps, g+\eps)$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{uwaga}
+    Zmiana lub odrzucenie skończenie wielu początkowych wyrazów ciągu nie wpływa na jego zbieżność ani na wartość granicy (wystarczy przesunąć indeks $N$). Każdy ciąg zbieżny jest \textbf{ograniczony} (dla $\eps = 1$ wyrazy od $N$ leżą w $(g-1, g+1)$, więc $\abs{a_n} \mlr \max\{\abs{a_1},\dots,\abs{a_N}, \abs{g}+1\}$); implikacja odwrotna nie zachodzi, np. dla $(-1)^n$.
+\end{uwaga}

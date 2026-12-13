@@ -1,0 +1,87 @@
+\zagadnienie{33}{Twierdzenie Rolle'a i twierdzenie Lagrange'a o wartości średniej}{Sformułować twierdzenia Rolle'a i twierdzenie Lagrange'a. Interpretacja geometryczna. Przykład zastosowania.}
+
+\begin{tw}[Twierdzenie Rolle'a]
+    Jeżeli funkcja $\fun{f}{[a, b]}{\R}$ ($a < b$) spełnia trzy założenia:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $f$ jest ciągła na przedziale domkniętym $[a, b]$,
+        \item $f$ jest różniczkowalna na przedziale otwartym $(a, b)$,
+        \item $f(a) = f(b)$,
+    \end{enumerate}
+    to istnieje punkt $c \in (a, b)$ taki, że $f'(c) = 0$.
+\end{tw}
+
+\begin{zarys}[Idea dowodu twierdzenia Rolle'a]
+    Z twierdzenia Weierstrassa $f$ osiąga na $[a, b]$ wartość najmniejszą $m$ i największą $M$. Jeśli $m = M$, to $f$ jest stała i $f'(c) = 0$ dla każdego $c \in (a, b)$. Jeśli $m < M$, to wobec $f(a) = f(b)$ przynajmniej jedna z wartości $m, M$ jest przyjmowana w punkcie wewnętrznym $c \in (a, b)$, więc $f$ ma tam ekstremum lokalne i z twierdzenia Fermata $f'(c) = 0$.
+\end{zarys}
+
+\begin{tw}[Twierdzenie Lagrange'a o wartości średniej]
+    Jeżeli funkcja $\fun{f}{[a, b]}{\R}$ ($a < b$) jest ciągła na przedziale domkniętym $[a, b]$ oraz różniczkowalna na przedziale otwartym $(a, b)$, to istnieje punkt $c \in (a, b)$ taki, że
+    \begin{equation*}
+        f'(c) = \frac{f(b) - f(a)}{b - a}, \qquad \text{czyli równoważnie} \qquad f(b) - f(a) = f'(c)(b - a).
+    \end{equation*}
+\end{tw}
+
+\begin{dow}[Dowód twierdzenia Lagrange'a z twierdzenia Rolle'a]
+    Rozważmy funkcję pomocniczą $\fun{g}{[a, b]}{\R}$ określoną wzorem
+    \begin{equation*}
+        g(x) := f(x) - f(a) - \frac{f(b) - f(a)}{b - a}(x - a)
+    \end{equation*}
+    (odległość pionowa wykresu $f$ od siecznej). Funkcja $g$ jest ciągła na $[a, b]$, różniczkowalna na $(a, b)$ oraz spełnia $g(a) = 0 = g(b)$. Na mocy twierdzenia Rolle'a istnieje punkt $c \in (a, b)$ taki, że $g'(c) = 0$, czyli $f'(c) - \frac{f(b) - f(a)}{b - a} = 0$, co daje tezę.
+\end{dow}
+
+\textbf{Interpretacja geometryczna.}
+W twierdzeniu Rolle'a (dla $f(a)=f(b)$) istnieje punkt $c \in (a,b)$, w którym styczna do wykresu jest \textbf{pozioma} (równoległa do osi $Ox$). W twierdzeniu Lagrange'a istnieje punkt $c \in (a,b)$, w którym styczna do wykresu jest \textbf{równoległa do siecznej} łączącej punkty końcowe $A = (a, f(a))$ i $B = (b, f(b))$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+    % Lewy: Rolle
+    \begin{scope}[xshift=0cm]
+        \draw[->, gray] (-0.3,0) -- (5.0,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.3) -- (0,2.6) node[above, black, font=\scriptsize] {$y$};
+        \draw[very thick, blue!70!black, domain=0.65:4.25, samples=60] plot (\x, {2.05 - 0.35*(\x-2.45)*(\x-2.45)});
+        % Sieczna pozioma f(a)=f(b)=2.05-0.35*1.8^2 = 0.916
+        \draw[thick, green!50!black, dashed] (0.65,0.916) -- (4.25,0.916);
+        % Styczna pozioma w c=2.45
+        \draw[thick, red!75!black] (1.35,2.05) -- (3.55,2.05) node[right, font=\scriptsize] {$f'(c)=0$};
+        \draw[dotted, gray] (0.65,0) node[below, black, font=\scriptsize] {$a$} -- (0.65,0.916);
+        \draw[dotted, gray] (4.25,0) node[below, black, font=\scriptsize] {$b$} -- (4.25,0.916);
+        \draw[dotted, red!75!black] (2.45,0) node[below, font=\scriptsize] {$c$} -- (2.45,2.05);
+        \fill[blue!70!black] (0.65,0.916) circle (1.8pt) (4.25,0.916) circle (1.8pt);
+        \fill[red!75!black] (2.45,2.05) circle (2.2pt);
+        \node[font=\scriptsize] at (2.45,-0.62) {Twierdzenie Rolle'a ($f(a)=f(b)$)};
+    \end{scope}
+    % Prawy: Lagrange
+    \begin{scope}[xshift=7.3cm]
+        \draw[->, gray] (-0.3,0) -- (5.0,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray] (0,-0.3) -- (0,2.6) node[above, black, font=\scriptsize] {$y$};
+        % Krzywa: f(x) = 0.4 + 0.35*x + 0.55*sin(deg((x-0.6)*0.85)) -> prosciej: parabola odwrocona + nachylenie
+        % f(x) = -0.3*(x-2.4)^2 + 0.32*(x-2.4) + 1.85; na [0.6, 4.2]: f(0.6)=0.302, f(4.2)=1.454, nachylenie siecznej = 0.32
+        % f'(x) = -0.6*(x-2.4) + 0.32 = 0.32 => c = 2.4! Dokladnie i analitycznie!
+        \draw[very thick, blue!70!black, domain=0.6:4.2, samples=60] plot (\x, {-0.3*(\x-2.4)*(\x-2.4) + 0.32*(\x-2.4) + 1.85});
+        % Sieczna przez (0.6, 0.302) i (4.2, 1.454)
+        \draw[thick, green!50!black, dashed] (0.6,0.302) -- (4.2,1.454) node[pos=0.72, below right, font=\scriptsize] {sieczna};
+        % Styczna w c=2.4: y = 1.85 + 0.32*(x-2.4)
+        \draw[thick, red!75!black, domain=1.2:3.6] plot (\x, {1.85 + 0.32*(\x-2.4)});
+        \node[red!75!black, font=\scriptsize, above] at (3.35,2.18) {styczna $\parallel$ siecznej};
+        \draw[dotted, gray] (0.6,0) node[below, black, font=\scriptsize] {$a$} -- (0.6,0.302);
+        \draw[dotted, gray] (4.2,0) node[below, black, font=\scriptsize] {$b$} -- (4.2,1.454);
+        \draw[dotted, red!75!black] (2.4,0) node[below, font=\scriptsize] {$c$} -- (2.4,1.85);
+        \fill[blue!70!black] (0.6,0.302) circle (1.8pt) node[left, font=\scriptsize] {$A$};
+        \fill[blue!70!black] (4.2,1.454) circle (1.8pt) node[right, font=\scriptsize] {$B$};
+        \fill[red!75!black] (2.4,1.85) circle (2.2pt);
+        \node[font=\scriptsize] at (2.4,-0.62) {Twierdzenie Lagrange'a};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Zastosowania twierdzenia Lagrange'a i istotność założeń]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Dowód nierówności $|\sin x - \sin y| \mlr |x - y|$ dla $x, y \in \R$:} dla $x = y$ nierówność jest trywialna; dla $x \neq y$ stosujemy twierdzenie Lagrange'a do funkcji $\sin$ na przedziale o końcach $x, y$, otrzymując $c$ między $x$ i $y$ takie, że $|\sin x - \sin y| = |\cos c| \cdot |x - y| \mlr 1 \cdot |x - y|$.
+        \item \textbf{Oszacowanie logarytmu:} dla każdego $x > 0$ stosujemy twierdzenie Lagrange'a do $f(t) = \ln(1 + t)$ na $[0, x]$. Istnieje $c \in (0, x)$ takie, że $\ln(1 + x) - \ln 1 = \frac{1}{1 + c}\cdot x$, a ponieważ $1 < 1 + c < 1 + x$, dostajemy
+        \begin{equation*}
+            \frac{x}{1 + x} < \ln(1 + x) < x \qquad (\forall\,x > 0).
+        \end{equation*}
+        \item \textbf{Funkcje stałe i monotoniczność:} jeśli $f'(x) = 0$ na $(a, b)$ i $f$ jest ciągła na $[a, b]$, to dla każdych $x_1 < x_2$ w $[a, b]$ zachodzi $f(x_2) - f(x_1) = f'(c)(x_2 - x_1) = 0$, więc $f$ jest stała. Analogicznie $f' \wlr 0$ daje niemalejącość $f$.
+        \item \textbf{Istotność założeń:} dla $f(x) = |x|$ na $[-1, 1]$ mamy $f(-1) = f(1) = 1$, lecz nie istnieje $c \in (-1, 1)$ z $f'(c) = 0$ (brak różniczkowalności w $0$). Dla $g(x) = x$ na $[0, 1)$, $g(1) = 0$ mamy $g(0) = g(1) = 0$ i $g'(x) = 1 \neq 0$ na $(0, 1)$ (brak ciągłości w $1$).
+    \end{enumerate}
+\end{przyklad}

@@ -1,0 +1,81 @@
+\zagadnienie{72}{Granica funkcji zespolonej i arytmetyka granic}{Definicja granicy funkcji zespolonej. Granica właściwa funkcji zespolonej a granica jej części rzeczywistej i urojonej. Przykłady. Sformułować i udowodnić twierdzenie o arytmetyce granic.}
+
+\begin{defi}[Granica właściwa funkcji zespolonej]
+    Niech $\fun{f}{D}{\C}$ ($D \subs \C$), a $z_0 \in \C$ będzie \textbf{punktem skupienia} zbioru $D$, tzn. $\forall\,\delta > 0:\; \big(B(z_0, \delta) \setminus \{z_0\}\big) \cap D \neq \emptyset$. Liczbę $w_0 \in \C$ nazywamy \textbf{granicą (właściwą) funkcji $f$ w punkcie $z_0$} ($\lim_{z\to z_0} f(z) = w_0$), gdy spełniony jest jeden z dwóch równoważnych warunków:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{(Cauchy'ego)} $\forall\,\eps > 0\;\exists\,\delta > 0\;\forall\, z \in D:\quad \big(0 < \abs{z - z_0} < \delta \implies \abs{f(z) - w_0} < \eps\big)$;
+        \item \textbf{(Heinego)} dla każdego ciągu $(z_n)_{n=1}^\infty \subs D \setminus \{z_0\}$ spełniającego $z_n \to z_0$ zachodzi $\lim_{n\to\infty} f(z_n) = w_0$.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Związek z granicą części rzeczywistej i urojonej]
+    Niech $z_0 \in \C$ będzie punktem skupienia $D \subs \C$, $f(z) = u(z) + i v(z)$ ($u = \re f$, $v = \im f$ na $D$) oraz $w_0 = a + ib$ ($a, b \in \R$). Wówczas
+    \[
+        \lim_{z\to z_0} f(z) = a + ib \iff \Big(\lim_{z\to z_0} u(z) = a \;\wedge\; \lim_{z\to z_0} v(z) = b\Big).
+    \]
+\end{tw}
+\begin{zarys}
+    Wynika natychmiast z definicji Heinego oraz odpowiedniej charakteryzacji dla ciągów zespolonych (albo z definicji Cauchy'ego poprzez nierówności $\max\{\abs{u(z)-a},\,\abs{v(z)-b}\} \mlr \abs{f(z)-w_0} \mlr \abs{u(z)-a}+\abs{v(z)-b}$).
+\end{zarys}
+
+\begin{tw}[O arytmetyce granic funkcji zespolonych]
+    Niech $z_0$ będzie punktem skupienia $D \subs \C$, a funkcje $\fun{f, g}{D}{\C}$ spełniają $\lim_{z\to z_0} f(z) = A \in \C$ oraz $\lim_{z\to z_0} g(z) = B \in \C$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $\lim_{z\to z_0} \big(f(z) \pm g(z)\big) = A \pm B$;
+        \item $\lim_{z\to z_0} \big(f(z) g(z)\big) = AB$ (w szczególności $\lim_{z\to z_0} c f(z) = cA$ dla $c \in \C$);
+        \item jeśli $B \neq 0$, to istnieje $\delta_0 > 0$ takie, że $g(z) \neq 0$ dla $z \in D$ z $0 < \abs{z - z_0} < \delta_0$, oraz $\lim_{z\to z_0} \frac{f(z)}{g(z)} = \frac{A}{B}$.
+    \end{enumerate}
+\end{tw}
+\begin{dow}
+    Ustalmy dowolne $\eps > 0$ i zastosujmy definicję Cauchy'ego (dla $z \in D$).
+    \begin{enumerate}[label=(\arabic*)]
+        \item Istnieją $\delta_1, \delta_2 > 0$ takie, że $0 < \abs{z - z_0} < \delta_1 \implies \abs{f(z) - A} < \frac{\eps}{2}$ oraz $0 < \abs{z - z_0} < \delta_2 \implies \abs{g(z) - B} < \frac{\eps}{2}$. Dla $\delta := \min\{\delta_1, \delta_2\}$ i $0 < \abs{z - z_0} < \delta$ mamy
+        \[
+            \abs{\big(f(z) \pm g(z)\big) - (A \pm B)} \mlr \abs{f(z) - A} + \abs{g(z) - B} < \frac{\eps}{2} + \frac{\eps}{2} = \eps.
+        \]
+        \item Najpierw dobieramy $\delta_0 > 0$ tak, by $0 < \abs{z - z_0} < \delta_0 \implies \abs{f(z) - A} < 1$, skąd $\abs{f(z)} \mlr \abs{A} + 1 =: M > 0$. Następnie dobieramy $\delta_1, \delta_2 > 0$ tak, by $\abs{f(z) - A} < \frac{\eps}{2(\abs{B}+1)}$ dla $0 < \abs{z-z_0} < \delta_1$ oraz $\abs{g(z) - B} < \frac{\eps}{2M}$ dla $0 < \abs{z-z_0} < \delta_2$. Dla $\delta := \min\{\delta_0, \delta_1, \delta_2\}$ i $0 < \abs{z - z_0} < \delta$ otrzymujemy:
+        \[
+            \abs{f(z)g(z) - AB} = \abs{f(z)(g(z)-B) + (f(z)-A)B} \mlr M\abs{g(z)-B} + \abs{B}\abs{f(z)-A} < \frac{\eps}{2} + \frac{\eps}{2} = \eps.
+        \]
+        \item Niech $B \neq 0$. Istnieje $\delta_0 > 0$ takie, że dla $0 < \abs{z - z_0} < \delta_0$ mamy $\abs{g(z) - B} < \frac{\abs{B}}{2}$, skąd $\abs{g(z)} \wlr \abs{B} - \abs{g(z) - B} > \frac{\abs{B}}{2} > 0$ (zatem $g(z) \neq 0$). Dobierając $\delta \in (0, \delta_0]$ tak, by $\abs{g(z) - B} < \frac{\abs{B}^2}{2}\eps$, dostajemy
+        \[
+            \abs{\frac{1}{g(z)} - \frac{1}{B}} = \frac{\abs{B - g(z)}}{\abs{g(z)}\abs{B}} < \frac{2}{\abs{B}^2}\cdot\frac{\abs{B}^2}{2}\eps = \eps, \qquad \text{czyli } \lim_{z\to z_0} \frac{1}{g(z)} = \frac{1}{B}.
+        \]
+        Stosując (2) do iloczynu $f(z)\cdot\frac{1}{g(z)}$, uzyskujemy $\lim_{z\to z_0} \frac{f(z)}{g(z)} = A\cdot\frac{1}{B} = \frac{A}{B}$. \qedhere
+    \end{enumerate}
+\end{dow}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.60\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Istnienie granicy:} Dla $z \neq i$ mamy $\frac{z^2+1}{z-i} = \frac{(z-i)(z+i)}{z-i} = z + i$, więc $\lim_{z\to i} \frac{z^2+1}{z-i} = 2i$.
+            \item \textbf{Brak granicy (zależność od drogi):} Rozważmy $f(z) = \frac{\bar{z}}{z}$ ($z \neq 0$) przy $z \to 0$.
+            \begin{itemize}
+                \item Wzdłuż osi rzeczywistej ($z_n = \frac{1}{n} \to 0$): $f(z_n) = \frac{1/n}{1/n} = 1 \to 1$.
+                \item Wzdłuż osi urojonej ($w_n = \frac{i}{n} \to 0$): $f(w_n) = \frac{-i/n}{i/n} = -1 \to -1$.
+            \end{itemize}
+            Ponieważ $1 \neq -1$, z definicji Heinego granica $\lim_{z\to 0} \frac{\bar{z}}{z}$ nie istnieje.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.37\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.78, transform shape]
+            \draw[->, >=Stealth, thick] (-2.1, 0) -- (2.2, 0) node[right] {\scriptsize $\re z$};
+            \draw[->, >=Stealth, thick] (0, -1.65) -- (0, 1.8) node[above] {\scriptsize $\im z$};
+            \draw[gray!55, dashed] (0,0) circle (1.2);
+            \node[below right, font=\tiny, gray!70!black] at (0.85, -0.85) {$B(0,\delta)$};
+            % Droga rzeczywista (niebieska)
+            \draw[blue!70!black, very thick, ->, >=Stealth] (1.85, 0) -- (0.22, 0);
+            \draw[blue!70!black, very thick, ->, >=Stealth] (-1.85, 0) -- (-0.22, 0);
+            \node[above, font=\scriptsize, blue!70!black] at (1.35, 0.08) {$f(x) = 1$};
+            % Droga urojona (czerwona)
+            \draw[red!75!black, very thick, ->, >=Stealth] (0, 1.5) -- (0, 0.22);
+            \draw[red!75!black, very thick, ->, >=Stealth] (0, -1.5) -- (0, -0.22);
+            \node[left, font=\scriptsize, red!75!black] at (-0.08, 1.25) {$f(iy) = -1$};
+            % Punkt 0
+            \draw[black, thick, fill=white] (0,0) circle (2.2pt);
+            \node[below left, font=\scriptsize] at (-0.05, -0.05) {$0$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

@@ -1,0 +1,69 @@
+\zagadnienie{114}{Grupa ilorazowa i twierdzenie o izomorfizmie}{Definicja grupy ilorazowej. Przykłady. Twierdzenie o izomorfizmie.}
+
+\begin{defi}[Grupa ilorazowa]
+    Niech $G$ będzie grupą, a $N \trianglelefteq G$ jej podgrupą normalną. W zbiorze warstw $G/N := \setof{gN}{g \in G}$ (lewostronnych, równych prawostronnym) określamy działanie mnożenia warstw wzorem:
+    \[
+        (aN) \cdot (bN) := (ab)N \qquad (a, b \in G).
+    \]
+    Zbiór $G/N$ wraz z tym działaniem nazywamy \textbf{grupą ilorazową} grupy $G$ przez podgrupę normalną $N$.
+\end{defi}
+
+\begin{fakt}[Poprawność definicji i struktura grupy ilorazowej]
+    Dla $N \trianglelefteq G$ działanie w $G/N$ jest \textbf{dobrze określone} (nie zależy od wyboru reprezentantów): jeżeli $a'N = aN$ i $b'N = bN$, to $a' = an_1$, $b' = bn_2$ dla pewnych $n_1, n_2 \in N$. Z normalności $N$ istnieje $n_1' \in N$ takie, że $n_1 b = b n_1'$, skąd $a'b' = a n_1 b n_2 = ab(n_1' n_2) \in (ab)N$, a więc $(a'b')N = (ab)N$.
+    Ponadto $(G/N, \cdot)$ jest grupą, w której:
+    \begin{itemize}
+        \item łączność dziedziczy się z $G$: $((aN)(bN))(cN) = ((ab)c)N = (a(bc))N = (aN)((bN)(cN))$;
+        \item elementem neutralnym jest $e_{G/N} = e_G N = N$, a elementem odwrotnym do $aN$ jest $(aN)^{-1} = a^{-1}N$;
+        \item rząd grupy ilorazowej wynosi $|G/N| = [G:N]$ (dla skończonej grupy $G$, z tw. Lagrange'a, $|G/N| = |G|/|N|$);
+        \item projekcja kanoniczna $\fun{\pi}{G}{G/N}$, $\pi(g) = gN$, jest suriektywnym homomorfizmem z jądrem $\ker\pi = N$.
+    \end{itemize}
+    Jeśli $G$ jest abelowa (lub cykliczna), to $G/N$ także jest abelowa (odp. cykliczna). Gdy $N \ntrianglelefteq G$, działanie na warstwach nie jest dobrze określone.
+\end{fakt}
+
+\begin{tw}[Pierwsze Twierdzenie o Izomorfizmie dla grup]
+    Niech $\fun{\varphi}{G}{H}$ będzie homomorfizmem grup. Wówczas $\ker\varphi \trianglelefteq G$, obraz $\im\varphi = \varphi(G)$ jest podgrupą grupy $H$, a odwzorowanie
+    \[
+        \fun{\bar{\varphi}}{G/\ker\varphi}{\im\varphi}, \qquad \bar{\varphi}(g\ker\varphi) := \varphi(g),
+    \]
+    jest izomorfizmem grup. W szczególności zachodzi izomorfizm $G/\ker\varphi \cong \im\varphi$ (a dla epimorfizmu $G/\ker\varphi \cong H$).
+\end{tw}
+
+\begin{dow}\leavevmode\par\vspace{1pt}
+    \noindent\begin{minipage}[c]{0.61\textwidth}
+        Oznaczmy $K := \ker\varphi \trianglelefteq G$. Sprawdzamy kolejno:
+        \begin{enumerate}[label=(\arabic*)]
+            \item \emph{Poprawność i iniektywność:} dla dowolnych $a, b \in G$ mamy $aK = bK \iff a^{-1}b \in K \iff \varphi(a^{-1}b) = e_H \iff \varphi(a) = \varphi(b)$. Implikacja ($\Rightarrow$) gwarantuje niezależność $\bar{\varphi}$ od reprezentanta, a ($\Leftarrow$) różnowartościowość $\bar{\varphi}$.
+            \item \emph{Homomorfizm:} $\bar{\varphi}((aK)(bK)) = \bar{\varphi}((ab)K) = \varphi(ab) = \varphi(a)\varphi(b) = \bar{\varphi}(aK)\bar{\varphi}(bK)$.
+            \item \emph{Suriektywność:} każdy $y \in \im\varphi$ ma postać $y = \varphi(g) = \bar{\varphi}(gK)$ dla pewnego $g \in G$.
+        \end{enumerate}
+        Zatem $\bar{\varphi}$ jest izomorfizmem oraz $\varphi = \iota \circ \bar{\varphi} \circ \pi$ (diagram obok przemienny).
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.37\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape,
+            grp/.style={font=\normalsize, inner sep=3pt}]
+            \node[grp, blue!70!black] (G) at (0, 2.2) {$G$};
+            \node[grp, green!50!black] (H) at (3.5, 2.2) {$H$};
+            \node[grp, red!75!black] (Q) at (0, 0) {$G/\ker\varphi$};
+            \node[grp, orange!80!black] (Im) at (3.5, 0) {$\im\varphi$};
+            \draw[-{Latex[length=4.5pt]}, thick] (G) -- node[above, font=\small] {$\varphi$} (H);
+            \draw[-{Latex[length=4.5pt]}, thick, blue!70!black] (G) -- node[left, font=\small] {$\pi$} node[right, font=\tiny, gray!70!black] {epi} (Q);
+            \draw[-{Latex[length=4.5pt]}, thick, red!75!black] (Q) -- node[above, font=\small] {$\bar{\varphi}$} node[below, font=\scriptsize] {$\cong$} (Im);
+            \draw[{Hooks[right]}-{Latex[length=4.5pt]}, thick, green!50!black] (Im) -- node[right, font=\small] {$\iota$} (H);
+            \node[font=\scriptsize, gray!70!black] at (1.75, 1.1) {$\varphi = \iota \circ \bar{\varphi} \circ \pi$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{dow}
+
+\begin{przyklad}[Zastosowania Pierwszego Twierdzenia o Izomorfizmie]
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Reszty modulo $n$:} dla $n \wlr 1$ odwzorowanie $\fun{\varphi}{\Z}{\Z_n}$, $\varphi(k) = k \bmod n$, jest epimorfizmem grup addytywnych o jądrze $\ker\varphi = n\Z$, skąd $\Z/n\Z \cong (\Z_n, +_n)$.
+        \item \textbf{Wyznacznik macierzy:} $\fun{\det}{GL_n(\R)}{(\R^*, \cdot)}$ jest epimorfizmem z jądrem $SL_n(\R)$, więc $GL_n(\R)/SL_n(\R) \cong \R^*$.
+        \item \textbf{Okrąg jednostkowy:} $\fun{\varphi}{(\R, +)}{(S^1, \cdot)}$, $\varphi(x) = e^{2\pi i x}$, jest epimorfizmem na okrąg $S^1 = \setof{z \in \C}{|z|=1}$ z jądrem $\ker\varphi = \Z$, co daje izomorfizm $\R/\Z \cong S^1$ (geometrycznie: nawinięcie prostej $\R$ na okrąg).
+        \item \textbf{Grupa symetryczna:} dla $n \wlr 2$ epimorfizm $\fun{\sgn}{S_n}{\{-1, 1\}}$ ma jądro $A_n$, zatem $S_n / A_n \cong (\{-1, 1\}, \cdot) \cong \Z_2$.
+    \end{enumerate}
+\end{przyklad}
+
+\begin{uwaga}[II i III Twierdzenie o izomorfizmie]
+    Bezpośrednimi konsekwencjami powyższego twierdzenia są: \emph{II Tw. o izomorfizmie} (dla $H \mlr G$, $N \trianglelefteq G$: $H/(H \cap N) \cong HN/N$) oraz \emph{III Tw. o izomorfizmie} (dla $N, K \trianglelefteq G$, $N \subs K$: $(G/N)/(K/N) \cong G/K$).
+\end{uwaga}

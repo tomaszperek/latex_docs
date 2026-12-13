@@ -1,0 +1,73 @@
+\zagadnienie{155}{Wariancja zmiennej losowej}{Wariancja zmiennej losowej ciągłej/dyskretnej: definicje, własności, przykłady.}
+
+Niech $(\Omega, \F, \PP)$ będzie przestrzenią probabilistyczną, a $\fun{X}{\Omega}{\R}$ zmienną losową.
+
+\begin{defi}[Wariancja i odchylenie standardowe]
+    Dla zmiennej losowej $X \in L^2(\Omega, \F, \PP)$ (tzn.\ $\EE[X^2] < \infty$, co implikuje $X \in L^1$, bo $|X| \mlr 1 + X^2$) \textbf{wariancją} nazywamy drugi moment centralny:
+    \[
+        \Var(X) \;:=\; \EE\!\left[(X - \EE X)^2\right] \;=\; \int_\Omega (X - \EE X)^2\dd\PP \;\in\; [0, +\infty).
+    \]
+    Wielkość $\sigma_X := \sqrt{\Var(X)}$ nazywamy \textbf{odchyleniem standardowym} (ma tę samą jednostkę co $X$ i mierzy rozproszenie wokół $\mu := \EE X$). W szczególności:
+    \begin{itemize}
+        \item \textbf{zmienna dyskretna} ($p_k = \PP(X = x_k)$): $\Var(X) = \sum_{k\in I} (x_k - \mu)^2 p_k$;
+        \item \textbf{zmienna ciągła} o gęstości $f_X$: $\Var(X) = \int_{-\infty}^{+\infty} (x - \mu)^2 f_X(x)\dd x$.
+    \end{itemize}
+\end{defi}
+
+\begin{fakt}[Wzór obliczeniowy na wariancję]
+    Dla każdej zmiennej losowej $X \in L^2(\Omega, \F, \PP)$ zachodzi $\Var(X) = \EE[X^2] - (\EE X)^2$.
+\end{fakt}
+\begin{dow}
+    Niech $\mu := \EE X \in \R$. Korzystając z liniowości wartości oczekiwanej oraz $\EE\mu = \mu$, otrzymujemy:
+    \[
+        \Var(X) = \EE\bigl[(X - \mu)^2\bigr] = \EE\bigl[X^2 - 2\mu X + \mu^2\bigr] = \EE[X^2] - 2\mu\,\EE X + \mu^2 = \EE[X^2] - \mu^2. \qedhere
+    \]
+\end{dow}
+
+\begin{tw}[Własności wariancji]
+    Niech $X, Y, X_1, \dots, X_n \in L^2(\Omega, \F, \PP)$ oraz $a, b \in \R$. Wówczas:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Nieujemność i degeneracja:} $\Var(X) \wlr 0$, przy czym $\Var(X) = 0 \iff \exists\, c \in \R:\; \PP(X = c) = 1$ (wtedy $c = \EE X$).
+        \item \textbf{Przesunięcie i skalowanie:} $\Var(aX + b) = a^2\Var(X)$ (niezmienniczość na przesunięcia; w szczególności $\Var(b) = 0$).
+        \item \textbf{Wariancja sumy i kowariancja:} $\Var(X + Y) = \Var(X) + \Var(Y) + 2\Cov(X, Y)$, gdzie \textbf{kowariancja} wynosi $\Cov(X, Y) := \EE\bigl[(X - \EE X)(Y - \EE Y)\bigr] = \EE[XY] - \EE X\,\EE Y$.
+        \item \textbf{Addytywność dla nieskorelowanych:} jeśli $X_1, \dots, X_n$ są parami nieskorelowane ($\Cov(X_i, X_j) = 0$ dla $i \neq j$; w szczególności gdy są niezależne), to $\Var\!\bigl(\sum_{i=1}^n X_i\bigr) = \sum_{i=1}^n \Var(X_i)$.
+        \item \textbf{Własność minimalności:} dla każdego $c \in \R$ zachodzi $\EE[(X - c)^2] = \Var(X) + (\EE X - c)^2 \wlr \Var(X)$ (równość dokładnie dla $c = \EE X$).
+        \item \textbf{Nierówność Czebyszewa:} dla każdego $\eps > 0$ mamy $\PP(|X - \EE X| \wlr \eps) \mlr \frac{\Var(X)}{\eps^2}$ (wniosek z nierówności Markowa dla nieujemnej zmiennej $(X - \EE X)^2$ i progu $t = \eps^2$).
+    \end{enumerate}
+\end{tw}
+
+\begin{przyklad}[Obliczanie wariancji i interpretacja rozproszenia]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.55\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \textbf{Rozkład jednostajny} $X \sim U(a, b)$ ($a < b$): $\EE X = \frac{a+b}{2}$ oraz $\EE[X^2] = \frac{1}{b-a}\int_a^b x^2\dd x = \frac{a^2 + ab + b^2}{3}$, stąd
+            \[
+                \Var(X) = \frac{a^2 + ab + b^2}{3} - \frac{(a+b)^2}{4} = \frac{(b-a)^2}{12}.
+            \]
+            \item \textbf{Rozkład wykładniczy} $X \sim \mathrm{Exp}(\lambda)$ ($\lambda > 0$): $\EE X = \frac{1}{\lambda}$, zaś całkując dwukrotnie przez części $\EE[X^2] = \int_0^\infty x^2\lambda e^{-\lambda x}\dd x = \frac{2}{\lambda^2}$, skąd $\Var(X) = \frac{2}{\lambda^2} - \frac{1}{\lambda^2} = \frac{1}{\lambda^2}$.
+            \item \textbf{Rozkład Poissona} $X \sim \mathrm{Poiss}(\lambda)$ ($\lambda > 0$): $\EE X = \lambda$ oraz
+            \[
+                \EE[X(X-1)] = \sum_{k=2}^\infty k(k-1)e^{-\lambda}\frac{\lambda^k}{k!} = \lambda^2,
+            \]
+            więc $\EE[X^2] = \lambda^2 + \lambda$, skąd $\Var(X) = \lambda$.
+        \end{enumerate}
+        \textbf{Uwaga:} skończoność $\EE X$ nie implikuje skończoności wariancji (np.\ rozkład Pareto $f(x) = \alpha x^{-\alpha-1}\mathbf{1}_{[1,\infty)}(x)$ dla $\alpha \in (1, 2]$ ma $\EE X = \frac{\alpha}{\alpha-1} < \infty$, lecz $\EE[(X-\EE X)^2] = +\infty$).
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{2pt}
+        \centering
+        \begin{tikzpicture}[scale=0.78, >=Stealth]
+            \draw[->, gray!75] (-3.2,0) -- (3.3,0) node[right, black, font=\scriptsize] {$x$};
+            \draw[->, gray!75] (0,-0.25) -- (0,3.10) node[above, black, font=\scriptsize] {$f(x)$};
+            % Skala y: *3.4
+            \fill[blue!10, domain=-2.2:2.2, samples=70] (-2.2,0) -- plot (\x, {2.713*exp(-\x*\x/0.5)}) -- (2.2,0) -- cycle;
+            \draw[very thick, blue!70!black, domain=-2.2:2.2, samples=70, smooth] plot (\x, {2.713*exp(-\x*\x/0.5)});
+            \draw[very thick, green!50!black, domain=-3.05:3.05, samples=80, smooth] plot (\x, {1.356*exp(-\x*\x/2)});
+            \draw[very thick, red!75!black, densely dashed, domain=-3.05:3.05, samples=80, smooth] plot (\x, {0.678*exp(-\x*\x/8)});
+            \node[blue!70!black, font=\scriptsize, anchor=west] at (0.55,2.45) {$\sigma = 0{,}5\; (\sigma^2 = 0{,}25)$};
+            \node[green!50!black, font=\scriptsize, anchor=west] at (1.08,1.32) {$\sigma = 1\; (\sigma^2 = 1)$};
+            \node[red!75!black, font=\scriptsize, anchor=west] at (1.58,0.74) {$\sigma = 2\; (\sigma^2 = 4)$};
+            \node[font=\scriptsize, below] at (0,-0.05) {$\mu = 0$};
+            \node[font=\scriptsize, align=center] at (0,-1.05) {Gęstości $N(0,\sigma^2)$ o tej samej średniej\\[-1pt] i różnym rozproszeniu wokół $\mu$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

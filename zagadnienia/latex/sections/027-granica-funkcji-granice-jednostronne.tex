@@ -1,0 +1,75 @@
+\zagadnienie{27}{Granica funkcji w punkcie i granice jednostronne}{Definicja granicy funkcji w punkcie. Granice jednostronne. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Punkt skupienia dziedziny i granica funkcji w punkcie]
+    Niech $\fun{f}{D}{\R}$, gdzie $D \subs \R$. Punkt $x_0 \in \R$ nazywamy \textbf{punktem skupienia} zbioru $D$, jeśli dla każdego $\delta > 0$ zachodzi $\big((x_0-\delta, x_0+\delta)\setminus\{x_0\}\big) \cap D \neq \emptyset$. Liczbę $g \in \R$ nazywamy \textbf{granicą (właściwą) funkcji $f$ w punkcie $x_0$} i piszemy $\lim_{x\to x_0} f(x) = g$, jeśli spełniony jest jeden z dwóch równoważnych warunków:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{(Definicja Cauchy'ego)}
+        \[
+            \forall\,\eps > 0\;\exists\,\delta > 0\;\forall\, x \in D:\qquad \big(0 < \abs{x - x_0} < \delta \implies \abs{f(x) - g} < \eps\big).
+        \]
+        \item \textbf{(Definicja Heinego)} Dla każdego ciągu $(x_n)_{n=1}^\infty$ o wyrazach w $D \setminus \{x_0\}$ takiego, że $\lim_{n\to\infty} x_n = x_0$, zachodzi $\lim_{n\to\infty} f(x_n) = g$.
+    \end{enumerate}
+\end{defi}
+
+\begin{uwaga}
+    Warunek $0 < \abs{x - x_0}$ oznacza, że wartość $f(x_0)$ nie ma wpływu na istnienie ani wartość granicy — punkt $x_0$ nie musi nawet należeć do dziedziny $D$. Analogicznie definiuje się granice niewłaściwe ($\pm\infty$, zastępując $\abs{f(x)-g}<\eps$ przez $f(x) > M$ lub $f(x) < M$) oraz granice w $\pm\infty$.
+\end{uwaga}
+
+\begin{defi}[Granice jednostronne]
+    Niech $\fun{f}{D}{\R}$ i $x_0 \in \R$.
+    \begin{itemize}
+        \item Jeśli $x_0$ jest \textbf{prawostronnym punktem skupienia} $D$ (tzn. $\forall\,\delta>0:\; (x_0, x_0+\delta)\cap D \neq \emptyset$), to $g^+ \in \R$ jest \textbf{granicą prawostronną} funkcji $f$ w $x_0$ ($\lim_{x\to x_0^+} f(x) = g^+$), gdy:
+        \[
+            \forall\,\eps > 0\;\exists\,\delta > 0\;\forall\, x \in D:\qquad \big(x_0 < x < x_0 + \delta \implies \abs{f(x) - g^+} < \eps\big).
+        \]
+        \item Jeśli $x_0$ jest \textbf{lewostronnym punktem skupienia} $D$ (tzn. $\forall\,\delta>0:\; (x_0-\delta, x_0)\cap D \neq \emptyset$), to $g^- \in \R$ jest \textbf{granicą lewostronną} funkcji $f$ w $x_0$ ($\lim_{x\to x_0^-} f(x) = g^-$), gdy:
+        \[
+            \forall\,\eps > 0\;\exists\,\delta > 0\;\forall\, x \in D:\qquad \big(x_0 - \delta < x < x_0 \implies \abs{f(x) - g^-} < \eps\big).
+        \]
+    \end{itemize}
+    Równoważnie w sensie Heinego: $\lim_{x\to x_0^\pm} f(x) = g^\pm$ wtedy i tylko wtedy, gdy dla każdego ciągu $(x_n) \subs D$ z $x_n \to x_0$ oraz $x_n > x_0$ (odp. $x_n < x_0$) zachodzi $f(x_n) \to g^\pm$.
+\end{defi}
+
+\begin{tw}[Związek granicy z granicami jednostronnymi]
+    Jeśli $x_0$ jest jednocześnie lewostronnym i prawostronnym punktem skupienia dziedziny $D$, to granica $\lim_{x\to x_0} f(x) = g$ istnieje wtedy i tylko wtedy, gdy istnieją obie granice jednostronne i są sobie równe:
+    \[
+        \lim_{x\to x_0} f(x) = g \iff \lim_{x\to x_0^-} f(x) = \lim_{x\to x_0^+} f(x) = g.
+    \]
+\end{tw}
+
+\begin{przyklad}\leavevmode\par\vspace{1pt}
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Granica mimo braku wartości w $x_0$:} dla $f(x) = \frac{\sin x}{x}$ ($D = \R\setminus\{0\}$) istnieje $\lim_{x\to 0} \frac{\sin x}{x} = 1$; dla $h(x) = \frac{x^2-1}{x-1}$ ($x \neq 1$) mamy $\lim_{x\to 1} h(x) = \lim_{x\to 1} (x+1) = 2$.
+        \item \textbf{Skok --- różne granice jednostronne:} dla $f(x) = \sgn(x)$ zachodzą równości $\lim_{x\to 0^-} \sgn(x) = -1$ oraz $\lim_{x\to 0^+} \sgn(x) = 1$, więc granica $\lim_{x\to 0} \sgn(x)$ nie istnieje (mimo że $\sgn(0) = 0$).
+        \item \textbf{Oscylacje --- brak granic jednostronnych:} dla $f(x) = \sin\frac{1}{x}$ ($x \neq 0$) dobieramy ciągi $x_n = \frac{1}{\pi n} \to 0^+$ oraz $y_n = \frac{1}{\frac{\pi}{2} + 2\pi n} \to 0^+$; wówczas $f(x_n) = 0 \to 0$, ale $f(y_n) = 1 \to 1$. Z definicji Heinego nie istnieje nawet granica prawostronna $\lim_{x\to 0^+} \sin\frac{1}{x}$.
+    \end{enumerate}
+    \leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.47\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.78, transform shape]
+            \draw[->, >=Stealth, thick] (-2.6, 0) -- (2.7, 0) node[right] {\scriptsize $x$};
+            \draw[->, >=Stealth, thick] (0, -1.45) -- (0, 1.55) node[above] {\scriptsize $y = \sgn(x)$};
+            \draw[blue!70!black, very thick] (-2.4, -0.95) -- (-0.06, -0.95);
+            \draw[blue!70!black, very thick] (0.06, 0.95) -- (2.4, 0.95);
+            \draw[blue!70!black, thick, fill=white] (0, -0.95) circle (2.2pt);
+            \draw[blue!70!black, thick, fill=white] (0, 0.95) circle (2.2pt);
+            \fill[blue!70!black] (0, 0) circle (2.2pt);
+            \node[above right, font=\scriptsize, red!75!black] at (0.14, 1.00) {$g^+ = 1$};
+            \node[below left, font=\scriptsize, red!75!black] at (-0.14, -1.00) {$g^- = -1$};
+            \node[font=\scriptsize] at (0, -1.78) {(a) Skok: $g^- \neq g^+ \implies$ brak granicy};
+        \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.50\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.78, transform shape]
+            \draw[->, >=Stealth, thick] (-2.7, 0) -- (2.8, 0) node[right] {\scriptsize $x$};
+            \draw[->, >=Stealth, thick] (0, -1.45) -- (0, 1.55) node[above] {\scriptsize $y = \sin\frac{1}{x}$};
+            \draw[gray!65, dashed] (-2.5, 0.95) -- (2.5, 0.95) node[right, font=\tiny, gray!70!black] {$1$};
+            \draw[gray!65, dashed] (-2.5, -0.95) -- (2.5, -0.95) node[right, font=\tiny, gray!70!black] {$-1$};
+            % Parametryczne rysowanie sin(1/x): x = 2.6/t, y = 0.95*sin(t)
+            \draw[red!75!black, thick, domain=1.05:32, samples=220, smooth] plot ({2.6/\x}, {0.95*sin(\x r)});
+            \draw[red!75!black, thick, domain=1.05:32, samples=220, smooth] plot ({-2.6/\x}, {-0.95*sin(\x r)});
+            \node[font=\scriptsize] at (0, -1.78) {(b) Oscylacje: brak granic $g^-$ i $g^+$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

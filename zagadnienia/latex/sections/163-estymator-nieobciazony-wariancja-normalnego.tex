@@ -1,0 +1,73 @@
+\zagadnienie{163}{Estymator nieobciążony i estymatory wariancji w \texorpdfstring{$N(\mu,\sigma^2)$}{N(mu,sigma2)}}{Estymator nieobciążony. Przykłady. Estymatory wariancji rozkładu normalnego.}
+
+\begin{defi}[Nieobciążoność i obciążenie estymatora]
+    Niech $\hat{\theta} = T(X_1,\dots,X_n)$ będzie estymatorem parametru $g(\theta) \in \R$ w modelu $\{P_\theta\}_{\theta\in\Theta}$ spełniającym $\EE_\theta|\hat{\theta}| < \infty$ dla każdego $\theta \in \Theta$. \textbf{Obciążeniem} nazywamy funkcję $b_\theta(\hat{\theta}) := \EE_\theta[\hat{\theta}] - g(\theta)$. Estymator $\hat{\theta}$ jest \textbf{nieobciążony}, jeśli $\forall_{\theta\in\Theta}\; \EE_\theta[\hat{\theta}] = g(\theta)$ (tj.\ $b_\theta(\hat{\theta}) \equiv 0$), a ciąg $(\hat{\theta}_n)$ jest \textbf{asymptotycznie nieobciążony}, jeśli $\forall_{\theta\in\Theta}\; \lim_{n\to\infty}\EE_\theta[\hat{\theta}_n] = g(\theta)$.
+\end{defi}
+
+\begin{uwaga}[UMVUE i nierówność Rao--Craméra]
+    W klasie estymatorów nieobciążonych poszukuje się estymatora o jednostajnie minimalnej wariancji (\textbf{UMVUE}). Przy warunkach regularności dla próby prostej rozmiaru $n$ każdy nieobciążony estymator $\hat{\theta}$ (o skończonej wariancji) parametru skalarnego $\theta$ spełnia \textbf{nierówność Rao--Craméra}: $\Var_\theta(\hat{\theta}) \wlr \frac{1}{n I(\theta)}$, gdzie $I(\theta) = \EE_\theta[(\partial_\theta \ln f_\theta(X_1))^2] > 0$ jest informacją Fishera jednej obserwacji.
+\end{uwaga}
+
+\begin{przyklad}[Przykłady estymatorów nieobciążonych i obciążonych]
+    (1) Średnia z próby $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$ jest nieobciążonym estymatorem $\mu = \EE X_1$ w dowolnym modelu z $\EE|X_1| < \infty$ (z liniowości $\EE$).
+    (2) Dla próby z $U(0,\theta)$ estymator ENW $X_{(n)}$ ma $\EE_\theta[X_{(n)}] = \frac{n}{n+1}\theta$ (obciążony, lecz asymptotycznie nieobciążony), a estymator skorygowany $\tilde{\theta} = \frac{n+1}{n}X_{(n)}$ jest nieobciążony (co więcej, jest UMVUE).
+\end{przyklad}
+
+\begin{tw}[Estymatory wariancji rozkładu normalnego $N(\mu, \sigma^2)$]
+    Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} N(\mu, \sigma^2)$ ($n \wlr 2$, $\sigma > 0$). Rozważmy estymatory wariancji $\sigma^2$:
+    \begin{equation*}
+        \hat{\sigma}_0^2 := \frac{1}{n}\sum_{i=1}^n (X_i - \mu)^2 \;\; (\text{przy znanym }\mu), \qquad
+        S_n^2 := \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2, \qquad
+        S^2 := \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2.
+    \end{equation*}
+    Wówczas $\hat{\sigma}_0^2$ oraz $S^2$ są \textbf{nieobciążonymi} estymatorami $\sigma^2$, natomiast estymator ENW $S_n^2$ jest \textbf{obciążony} (z obciążeniem $-\frac{\sigma^2}{n}$, więc asymptotycznie nieobciążony):
+    \begin{equation*}
+        \EE[\hat{\sigma}_0^2] = \sigma^2, \qquad \EE[S_n^2] = \frac{n-1}{n}\sigma^2, \qquad \EE[S^2] = \sigma^2.
+    \end{equation*}
+\end{tw}
+
+\begin{dow}
+    Dla znanego $\mu$ z liniowości $\EE$ od razu $\EE[\hat{\sigma}_0^2] = \frac{1}{n}\sum_{i=1}^n \EE[(X_i - \mu)^2] = \frac{1}{n}\cdot n\sigma^2 = \sigma^2$.
+    Dla nieznanego $\mu$ korzystamy z tożsamości algebraicznej:
+    \begin{equation*}
+        \sum_{i=1}^n (X_i - \mu)^2 = \sum_{i=1}^n \bigl((X_i - \bar{X}) + (\bar{X} - \mu)\bigr)^2 = \sum_{i=1}^n (X_i - \bar{X})^2 + 2(\bar{X}-\mu)\underbrace{\sum_{i=1}^n (X_i - \bar{X})}_{=\,0} + n(\bar{X} - \mu)^2.
+    \end{equation*}
+    Stąd $\sum_{i=1}^n (X_i - \bar{X})^2 = \sum_{i=1}^n (X_i - \mu)^2 - n(\bar{X} - \mu)^2$. Ponieważ $\EE[(X_i - \mu)^2] = \Var(X_i) = \sigma^2$ oraz $\EE[(\bar{X} - \mu)^2] = \Var(\bar{X}) = \frac{\sigma^2}{n}$, biorąc wartość oczekiwaną otrzymujemy:
+    \begin{equation*}
+        \EE\Bigl[\sum_{i=1}^n (X_i - \bar{X})^2\Bigr] = n\sigma^2 - n\cdot\frac{\sigma^2}{n} = (n-1)\sigma^2.
+    \end{equation*}
+    Dzieląc obie strony przez $n$, a następnie przez $n-1$, dostajemy $\EE[S_n^2] = \frac{n-1}{n}\sigma^2$ oraz $\EE[S^2] = \sigma^2$.
+    (Zauważmy, że dowód wykorzystuje jedynie nieskorelowaność oraz wspólną średnią i skończoną wariancję, a w modelu normalnym teza wynika też z tw.\ Fishera: $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1)$ ma wartość oczekiwaną $n-1$.)
+\end{dow}
+
+\noindent\begin{minipage}[c]{0.60\textwidth}
+\begin{uwaga}[Obciążoność $S$ dla $\sigma$ --- nierówność Jensena]
+    Mimo że $S^2$ jest nieobciążony dla $\sigma^2$, odchylenie standardowe z próby $S = \sqrt{S^2}$ jest \textbf{obciążone w dół} dla $\sigma$. Funkcja $\varphi(t) = \sqrt{t}$ jest ściśle wklęsła na $[0,\infty)$, a zmienna $S^2$ nie jest stała p.n., więc z ostrej nierówności Jensena:
+    \begin{equation*}
+        \EE[S] = \EE\bigl[\sqrt{S^2}\bigr] \;<\; \sqrt{\EE[S^2]} = \sqrt{\sigma^2} = \sigma.
+    \end{equation*}
+    Dokładniej, w $N(\mu,\sigma^2)$ zachodzi $\EE[S] = c_n\sigma$, gdzie $c_n = \sqrt{\frac{2}{n-1}}\frac{\Gamma(n/2)}{\Gamma((n-1)/2)} < 1$ oraz $c_n \to 1$ przy $n\to\infty$.
+\end{uwaga}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=0.76]
+        \draw[->, gray!70] (-0.2,0) -- (4.8,0) node[right, black, font=\scriptsize] {$t$};
+        \draw[->, gray!70] (0,-0.2) -- (0,2.75) node[above, black, font=\scriptsize] {$y$};
+        % Krzywa y = sqrt(t)
+        \draw[blue!75!black, very thick, domain=0:4.5, samples=80, smooth] plot (\x, {sqrt(\x)});
+        \node[blue!75!black, font=\scriptsize, below right] at (3.65, 1.90) {$y=\sqrt{t}$};
+        % Styczna w t0 = 2.25 (sqrt = 1.5): y = 1.5 + (t - 2.25)/3
+        \draw[orange!85!black, dashed, thick, domain=0.2:4.4] plot (\x, {1.5 + (\x - 2.25)/3});
+        % Sieczna miedzy t1 = 0.64 (0.8) i t2 = 3.86 (1.965), srodek 2.25 -> y_mid = 1.382
+        \draw[red!75!black, thick] (0.64,0.8) -- (3.86,1.965);
+        \fill[blue!75!black] (2.25,1.5) circle (2pt);
+        \fill[red!75!black] (2.25,1.382) circle (2pt);
+        \draw[dotted, gray!70] (2.25,0) -- (2.25,1.5);
+        \draw[dotted, blue!75!black] (0,1.5) -- (2.25,1.5);
+        \draw[dotted, red!75!black] (0,1.382) -- (2.25,1.382);
+        \node[below, font=\scriptsize] at (2.25,0) {$\sigma^2 = \EE[S^2]$};
+        \node[left, blue!75!black, font=\scriptsize] at (0,1.62) {$\sigma$};
+        \node[left, red!75!black, font=\scriptsize] at (0,1.25) {$\EE[S]$};
+    \end{tikzpicture}
+\end{minipage}

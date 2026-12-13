@@ -1,0 +1,85 @@
+\zagadnienie{90}{Macierze, działania i rząd macierzy}{Definicja macierzy oraz własności działań na macierzach. Definicja rzędu macierzy. Operacje na wierszach/kolumnach nie zmieniające rzędu macierzy. Przykłady.}
+
+\begin{defi}[Macierz i działania na macierzach]
+    \textbf{Macierzą} wymiaru $m \times n$ ($m, n \wlr 1$) nad ciałem $\mathbb{K}$ nazywamy odwzorowanie $\fun{A}{\{1,\dots,m\}\times\{1,\dots,n\}}{\mathbb{K}}$, zapisywane w postaci prostokątnej tablicy $A = [a_{ij}]_{m\times n} \in M_{m\times n}(\mathbb{K})$ ($a_{ij} := A(i,j)$). Określamy następujące działania:
+    \begin{itemize}
+        \item \textbf{dodawanie i mnożenie przez skalar} ($A, B \in M_{m\times n}(\mathbb{K})$, $\alpha \in \mathbb{K}$): $(A+B)_{ij} := a_{ij} + b_{ij}$, $(\alpha A)_{ij} := \alpha a_{ij}$;
+        \item \textbf{mnożenie macierzy} ($A \in M_{m\times p}(\mathbb{K})$, $B \in M_{p\times n}(\mathbb{K})$): $AB \in M_{m\times n}(\mathbb{K})$, gdzie $(AB)_{ij} := \sum_{k=1}^{p} a_{ik} b_{kj}$;
+        \item \textbf{transpozycja}: $A^T \in M_{n\times m}(\mathbb{K})$, gdzie $(A^T)_{ij} := a_{ji}$.
+    \end{itemize}
+\end{defi}
+
+\begin{fakt}[Własności działań na macierzach]
+    Dla macierzy o zgodnych wymiarach oraz $\alpha \in \mathbb{K}$:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $(M_{m\times n}(\mathbb{K}), +, \cdot)$ jest przestrzenią liniową nad $\mathbb{K}$ (element zerowy $0_{m\times n}$).
+        \item Mnożenie jest \textbf{łączne}: $(AB)C = A(BC)$, \textbf{rozdzielne} względem dodawania: $A(B+C)=AB+AC$, $(A+B)C=AC+BC$, jednorodne: $\alpha(AB) = (\alpha A)B = A(\alpha B)$, z macierzą jednostkową $I_n = [\delta_{ij}]$ ($I_m A = A I_n = A$).
+        \item Mnożenie \textbf{nie jest przemienne} ($AB \neq BA$ w ogólności) i dla $n \wlr 2$ w $M_n(\mathbb{K})$ istnieją \textbf{dzielniki zera} ($AB = 0$ nie implikuje $A = 0$ lub $B = 0$).
+        \item \textbf{Transpozycja:} $(A^T)^T = A$, $(A+B)^T = A^T + B^T$, $(\alpha A)^T = \alpha A^T$, $(AB)^T = B^T A^T$.
+    \end{enumerate}
+\end{fakt}
+
+\begin{defi}[Rząd macierzy]
+    \textbf{Rzędem macierzy} $A \in M_{m\times n}(\mathbb{K})$ (ozn. $\rz A$) nazywamy wymiar podprzestrzeni $\mathbb{K}^n$ rozpiętej przez wiersze macierzy $A$ (\emph{rząd wierszowy}). Zachodzi podstawowe twierdzenie:
+    \[
+        \rz A = \dim\lin(\text{wiersze } A) = \dim\lin(\text{kolumny } A) = \max\setof{k \in \N}{\exists\text{ niezerowy minor st.\ } k\text{ macierzy } A},
+    \]
+    przy konwencji $\rz 0 = 0$. Stąd $0 \mlr \rz A \mlr \min(m, n)$, $\rz(A^T) = \rz A$ oraz $\rz(AB) \mlr \min(\rz A, \rz B)$.
+\end{defi}
+
+\begin{tw}[Operacje elementarne zachowujące rząd macierzy]
+    Następujące \textbf{operacje elementarne na wierszach} (i analogicznie na kolumnach) nie zmieniają rzędu macierzy $A \in M_{m\times n}(\mathbb{K})$:
+    \begin{enumerate}[label=(E\arabic*), leftmargin=2.4em]
+        \item zamiana miejscami dwóch wierszy ($w_i \leftrightarrow w_j$),
+        \item pomnożenie wiersza przez niezerowy skalar ($w_i \leftarrow \alpha w_i$, $\alpha \in \mathbb{K} \setminus \{0\}$),
+        \item dodanie do wiersza wielokrotności innego wiersza ($w_i \leftarrow w_i + \alpha w_j$, $i \neq j$, $\alpha \in \mathbb{K}$).
+    \end{enumerate}
+    Każda operacja wierszowa odpowiada lewostronnemu mnożeniu $A \mapsto EA$ przez odwracalną \emph{macierz elementarną} $E$ (kolumnowa --- prawostronnemu $A \mapsto AE$), co nie zmienia powłoki wierszy (odp. kolumn). Rząd macierzy w \textbf{postaci schodkowej} jest równy liczbie jej niezerowych wierszy (elementów wiodących).
+\end{tw}
+
+\begin{przyklad}[Nieprzemienność i wyznaczanie rzędu metodą eliminacji Gaussa]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.58\textwidth}
+        \begin{enumerate}[label=(\arabic*)]
+            \item \emph{Nieprzemienność i dzielniki zera w $M_2(\R)$:} dla $A = \begin{bmatrix}0&1\\0&0\end{bmatrix}$, $B = \begin{bmatrix}1&0\\0&0\end{bmatrix}$ mamy $AB = \begin{bmatrix}0&0\\0&0\end{bmatrix}$, lecz $BA = \begin{bmatrix}0&1\\0&0\end{bmatrix} \neq AB$.
+            \item \emph{Obliczanie rzędu:} sprowadzamy macierz $C \in M_{3\times 4}(\R)$ operacjami wierszowymi do postaci schodkowej:
+            {\small\begin{align*}
+                C &= \begin{bmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 3 \\ -1 & -2 & 4 & -6 \end{bmatrix}
+                \xrightarrow{\substack{w_2-2w_1\\w_3+w_1}}
+                \begin{bmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -3 \\ 0 & 0 & 3 & -3 \end{bmatrix} \\
+                &\xrightarrow{w_3-w_2}
+                \begin{bmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -3 \\ 0 & 0 & 0 & 0 \end{bmatrix}.
+            \end{align*}}
+            Macierz schodkowa ma $2$ niezerowe wiersze, zatem $\rz C = 2$.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.39\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.84, transform shape]
+            % Schemat postaci schodkowej z pivotami
+            \fill[blue!8] (0,1.2) rectangle (0.65,1.75);
+            \fill[blue!8] (1.3,0.65) rectangle (1.95,1.2);
+            \draw[thick, black] (-0.08,0.05) -- (-0.22,0.05) -- (-0.22,1.82) -- (-0.08,1.82);
+            \draw[thick, black] (2.68,0.05) -- (2.82,0.05) -- (2.82,1.82) -- (2.68,1.82);
+            % Wpisy macierzy
+            \node[font=\small\bfseries, blue!70!black] at (0.32,1.48) {$1$};
+            \node[font=\small] at (0.98,1.48) {$2$};
+            \node[font=\small] at (1.62,1.48) {$-1$};
+            \node[font=\small] at (2.28,1.48) {$3$};
+            \node[font=\small, gray!70] at (0.32,0.92) {$0$};
+            \node[font=\small, gray!70] at (0.98,0.92) {$0$};
+            \node[font=\small\bfseries, blue!70!black] at (1.62,0.92) {$3$};
+            \node[font=\small] at (2.28,0.92) {$-3$};
+            \node[font=\small, gray!70] at (0.32,0.38) {$0$};
+            \node[font=\small, gray!70] at (0.98,0.38) {$0$};
+            \node[font=\small, gray!70] at (1.62,0.38) {$0$};
+            \node[font=\small, gray!70] at (2.28,0.38) {$0$};
+            % Linia schodkowa
+            \draw[red!75!black, very thick] (0,1.75) -- (0,1.2) -- (1.3,1.2) -- (1.3,0.65) -- (2.6,0.65);
+            % Opis pivotów (strzałki omijają wpisy macierzy)
+            \draw[->, >=Stealth, blue!70!black] (0.32,2.12) -- (0.32,1.78);
+            \draw[->, >=Stealth, blue!70!black] (2.05,2.12) -- (2.98,1.88) -- (2.98,0.92) -- (1.98,0.92);
+            \node[font=\scriptsize, blue!70!black] at (1.18,2.28) {elementy wiodące (2)};
+            \node[font=\scriptsize, red!75!black] at (1.3,-0.25) {postać schodkowa $\implies \rz C = 2$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

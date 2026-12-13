@@ -1,0 +1,64 @@
+\zagadnienie{142}{Metoda czynnika całkującego (Eulera)}{Metody rozwiązywania niejednorodnych równań różniczkowych liniowych I-go rzędu: metoda czynnika całkującego (tzw. metoda Eulera). Przykład.}
+
+\begin{defi}[Czynnik całkujący]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla ogólnego równania I rzędu $P(x, y)\dd x + Q(x, y)\dd y = 0$ ($P, Q \in C^1(\Omega)$ na obszarze jednospójnym $\Omega \subs \R^2$) \textbf{czynnikiem całkującym} nazywamy funkcję $\mu \in C^1(\Omega)$ ($\mu \neq 0$ w $\Omega$) taką, że $\mu P\dd x + \mu Q\dd y$ jest różniczką zupełną, tj.\ zachodzi warunek $\frac{\partial(\mu P)}{\partial y} = \frac{\partial(\mu Q)}{\partial x}$ w $\Omega$.
+        \item Dla równania liniowego $y' + p(x)\,y = q(x)$ ($p, q \in C(I)$), czyli $\bigl(p(x)y - q(x)\bigr)\dd x + 1\cdot\dd y = 0$, szukamy czynnika całkującego $\mu = \mu(x) > 0$ zależnego wyłącznie od $x$, aby lewa strona stała się pochodną iloczynu $\bigl(\mu(x)y\bigr)'$.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Metoda czynnika całkującego Eulera dla równania liniowego]
+    Niech $p, q \in C(I)$ na przedziale otwartym $I \subs \R$. Funkcja $\mu(x) := \exp\bigl(\int p(x)\dd x\bigr) > 0$ (dla ustalonej pierwotnej funkcji $p$) jest czynnikiem całkującym równania $y' + p(x)y = q(x)$. Po obustronnym pomnożeniu przez $\mu(x)$ równanie przyjmuje postać $\bigl(\mu(x)\,y(x)\bigr)' = \mu(x)\,q(x)$, skąd rozwiązanie ogólne na $I$ wynosi:
+    \begin{equation*}
+        y(x) = \frac{1}{\mu(x)}\left(\int \mu(x)\,q(x)\dd x + C\right), \qquad C \in \R.
+    \end{equation*}
+\end{tw}
+
+\begin{dow}
+    Żądamy, aby $\mu(x)\bigl(y' + p(x)y\bigr) = \bigl(\mu(x)y\bigr)' = \mu(x)y' + \mu'(x)y$, co jest równoważne równaniu $\mu'(x) = \mu(x)p(x)$ (ten sam warunek wynika z zupełności $\frac{\partial(\mu P)}{\partial y} = \frac{\partial(\mu Q)}{\partial x}$ dla $P = p(x)y - q(x)$, $Q = 1$). Funkcja $\mu(x) = \exp\bigl(\int p(x)\dd x\bigr) \in C^1(I)$ jest ściśle dodatnia i spełnia $\mu' = \mu p$. Ponieważ $\mu(x) \neq 0$, mnożenie przez $\mu(x)$ jest równoważne:
+    \begin{equation*}
+        y' + p(x)y = q(x) \iff \bigl(\mu(x)\,y\bigr)' = \mu(x)\,q(x) \iff \mu(x)\,y(x) = \int \mu(x)\,q(x)\dd x + C,
+    \end{equation*}
+    co po podzieleniu przez $\mu(x)$ daje tezę. (Stała addytywna w $\int p$ mnoży $\mu$ przez niezerową stałą i skraca się.)
+\end{dow}
+
+\begin{przyklad}[Rozwiązanie $y' + (\tg x)\,y = \cos x$, $y(0) = 1$, na $I = \bigl(-\frac{\pi}{2}, \frac{\pi}{2}\bigr)$]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.57\textwidth}
+        Funkcje $p(x) = \tg x$ i $q(x) = \cos x$ są ciągłe na $I$, a $\cos x > 0$ na $I$.\\[2pt]
+        \textbf{1. Czynnik całkujący:} $\int \tg x \dd x = \int \frac{\sin x}{\cos x}\dd x = -\ln(\cos x)$, skąd
+        \begin{equation*}
+            \mu(x) = e^{-\ln(\cos x)} = \frac{1}{\cos x} > 0.
+        \end{equation*}
+        \textbf{2. Pomnożenie przez $\mu(x)$ i całkowanie:}
+        \begin{equation*}
+            \frac{1}{\cos x}y' + \frac{\sin x}{\cos^2 x}y = 1 \iff \left(\frac{y}{\cos x}\right)' = 1.
+        \end{equation*}
+        Całkując obustronnie, dostajemy $\frac{y(x)}{\cos x} = x + C$, więc rozwiązanie ogólne na $\bigl(-\frac{\pi}{2}, \frac{\pi}{2}\bigr)$ wynosi $y(x) = (x + C)\cos x$ ($C \in \R$).\\[2pt]
+        \textbf{3. Warunek początkowy i sprawdzenie:} $y(0) = C = 1 \implies y(x) = (x + 1)\cos x$. Sprawdzenie: $y' + (\tg x)y = \cos x - (x+1)\sin x + \frac{\sin x}{\cos x}(x+1)\cos x = \cos x$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.41\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.70, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-2.1, 0) -- (2.1, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -1.55) -- (0, 2.5) node[above, font=\scriptsize] {$y$};
+            \draw[gray!55, dashed] (-1.571, -1.4) -- (-1.571, 2.25);
+            \draw[gray!55, dashed] (1.571, -1.4) -- (1.571, 2.25);
+            \node[below, font=\tiny, gray!60!black] at (-1.571, -1.4) {$-\frac{\pi}{2}$};
+            \node[below, font=\tiny, gray!60!black] at (1.571, -1.4) {$\frac{\pi}{2}$};
+            \foreach \c in {-1, 0, 2}{
+                \draw[blue!55!gray, thick, domain=-1.56:1.56, samples=60] plot (\x, {(\x + \c)*cos(deg(\x))});
+            }
+            \draw[red!75!black, very thick, domain=-1.56:1.56, samples=70] plot (\x, {(\x + 1)*cos(deg(\x))});
+            \fill[red!75!black] (0, 1) circle (2.3pt) node[above left, red!75!black, font=\scriptsize\bfseries] {$(0,1)$};
+            \node[above right, blue!55!gray, font=\tiny] at (0.48, 2.24) {$C=2$};
+            \node[above right, red!75!black, font=\tiny\bfseries] at (0.62, 1.32) {$C=1$};
+            \node[below right, blue!55!gray, font=\tiny] at (0.65, 0.52) {$C=0$};
+            \node[below, blue!55!gray, font=\tiny] at (-0.65, -1.32) {$C=-1$};
+            \node[font=\scriptsize] at (0, -1.88) {$y(x) = (x+C)\cos x$ na $(-\frac{\pi}{2}, \frac{\pi}{2})$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{uwaga}[Porównanie metod Eulera i Lagrange'a]
+    Obie metody dają identyczny wzór końcowy i wymagają obliczenia tych samych dwóch całek ($\int p$ i $\int q e^{\int p}$). Metoda Eulera jest jednak krótsza dla równań I rzędu, bo omija rozwiązywanie równania jednorodnego i od razu zwija lewą stronę do $(\mu y)'$. Różnią się też kierunkiem uogólnień: metoda Eulera przenosi się na równania nieliniowe $P\dd x + Q\dd y = 0$, a metoda Lagrange'a --- na równania i układy liniowe wyższych rzędów.
+\end{uwaga}

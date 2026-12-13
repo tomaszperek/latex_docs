@@ -1,0 +1,75 @@
+\zagadnienie{143}{Metoda przewidywań dla RRZ liniowych I rzędu}{Metody rozwiązywania niejednorodnych równań różniczkowych liniowych I-go rzędu: metoda przewidywań. Przykład.}
+
+Metoda przewidywań (współczynników nieoznaczonych) stosuje się do \textbf{równań liniowych o stałych współczynnikach} $y' + a\,y = b(x)$ ($a \in \R$), gdy prawa strona $b(x)$ jest \textbf{quasi-wielomianem} (lub skończoną sumą quasi-wielomianów):
+\begin{equation*}
+    b(x) = e^{\alpha x}\bigl(P_m(x)\cos(\beta x) + Q_k(x)\sin(\beta x)\bigr), \qquad \alpha, \beta \in \R,\;\; \beta \wlr 0,
+\end{equation*}
+gdzie $P_m, Q_k$ są wielomianami (dla $\beta = 0$ człon z $\sin$ znika i przyjmujemy $Q_k \equiv 0$, $d = \deg P_m$; dla $\beta > 0$ jeden z wielomianów może być zerowy z konwencją $\deg 0 = -\infty$ w $d := \max(\deg P_m, \deg Q_k)$).
+
+\begin{tw}[Postać przewidywana rozwiązania szczególnego i zasada superpozycji]
+    Rozwiązanie ogólne równania $y' + ay = b(x)$ na $\R$ ma postać $y(x) = C e^{-ax} + y_s(x)$, gdzie równanie charakterystyczne $W(\lambda) = \lambda + a = 0$ ma jedyny pierwiastek rzeczywisty $\lambda_0 = -a$.
+    \begin{enumerate}[label=(\arabic*)]
+        \item Dla quasi-wielomianu $b(x)$ jak wyżej istnieje rozwiązanie szczególne postaci:
+        \begin{equation*}
+            y_s(x) = x^r\,e^{\alpha x}\bigl(\widetilde{P}_d(x)\cos(\beta x) + \widetilde{Q}_d(x)\sin(\beta x)\bigr),
+        \end{equation*}
+        gdzie $\widetilde{P}_d, \widetilde{Q}_d$ są \textbf{pełnymi} wielomianami stopnia $d = \max(m, k)$ o nieoznaczonych współczynnikach (wyznaczanych przez podstawienie $y_s$ do równania i porównanie współczynników), a wykładnik $r \in \{0, 1\}$ to krotność liczby $\alpha + i\beta$ jako pierwiastka wielomianu $W(\lambda) = \lambda + a$:
+        \begin{itemize}
+            \item $r = 0$ (\textbf{brak rezonansu}), gdy $\alpha + i\beta \neq -a$ (w szczególności \textbf{zawsze}, gdy $\beta > 0$, gdyż $-a \in \R$);
+            \item $r = 1$ (\textbf{rezonans}), gdy $\beta = 0$ oraz $\alpha = -a$.
+        \end{itemize}
+        \item \textbf{Zasada superpozycji:} jeśli $b(x) = b_1(x) + \dots + b_s(x)$, a $y_{s,j}$ jest rozwiązaniem szczególnym dla $y' + ay = b_j(x)$, to $y_s = y_{s,1} + \dots + y_{s,s}$ jest rozwiązaniem szczególnym dla $y' + ay = b(x)$.
+    \end{enumerate}
+\end{tw}
+
+\begin{center}
+\vspace{-2pt}
+\renewcommand{\arraystretch}{1.1}
+\small
+\begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Prawa strona $b(x)$} & \textbf{Brak rezonansu ($r=0$)} & \textbf{Rezonans ($r=1$)} \\
+    \midrule
+    $P_d(x)$ ($\alpha=0, \beta=0$) & $\widetilde{P}_d(x)$ \;\;(gdy $a \neq 0$) & $x\,\widetilde{P}_d(x)$ \;\;(gdy $a = 0$) \\
+    $P_d(x)\,e^{\alpha x}$ ($\beta=0$) & $\widetilde{P}_d(x)\,e^{\alpha x}$ \;\;(gdy $\alpha \neq -a$) & $x\,\widetilde{P}_d(x)\,e^{\alpha x}$ \;\;(gdy $\alpha = -a$) \\
+    $P_m(x)\cos\beta x + Q_k(x)\sin\beta x$ ($\beta > 0$) & $\widetilde{P}_d(x)\cos\beta x + \widetilde{Q}_d(x)\sin\beta x$ & nie występuje (bo $\lambda_0 \in \R$) \\
+    $e^{\alpha x}\bigl(P_m(x)\cos\beta x + Q_k(x)\sin\beta x\bigr)$ ($\beta > 0$) & $e^{\alpha x}\bigl(\widetilde{P}_d(x)\cos\beta x + \widetilde{Q}_d(x)\sin\beta x\bigr)$ & nie występuje (bo $\lambda_0 \in \R$) \\
+    \bottomrule
+\end{tabular}
+\vspace{-2pt}
+\end{center}
+
+\begin{przyklad}[Przypadek bez rezonansu oraz z rezonansem i superpozycją]\leavevmode\par\vspace{1pt}
+    \noindent\begin{minipage}[c]{0.59\textwidth}
+        \textbf{1. Brak rezonansu:} $y' + 2y = 5\cos x$.\\
+        Równanie jednorodne: $y_0(x) = Ce^{-2x}$ ($\lambda_0 = -2$). Dla $b(x) = 5\cos x$ mamy $\alpha = 0$, $\beta = 1 > 0$, więc $r = 0$ i przewidujemy $y_s(x) = A\cos x + B\sin x$ (obecne są oba wyrazy $\cos$ i $\sin$!). Podstawiając do równania: $(-A\sin x + B\cos x) + 2(A\cos x + B\sin x) = 5\cos x$, czyli $(2A + B)\cos x + (2B - A)\sin x = 5\cos x$. Układ $2A + B = 5$, $-A + 2B = 0$ daje $A = 2$, $B = 1$. Rozwiązanie ogólne:
+        \begin{equation*}
+            y(x) = C e^{-2x} + 2\cos x + \sin x, \qquad C \in \R.
+        \end{equation*}
+        \textbf{2. Rezonans i superpozycja:} $y' - 3y = 4e^{3x} + 6x$ ($\lambda_0 = 3$).\\
+        Rozbijamy prawą stronę na $b_1(x) = 4e^{3x}$ oraz $b_2(x) = 6x$:
+        \begin{itemize}
+            \item Dla $b_1$: $\alpha = 3 = \lambda_0$ (\textbf{rezonans}, $r=1$) $\implies$ $y_{s,1}(x) = A x e^{3x}$; stąd $y'_{s,1} - 3y_{s,1} = A e^{3x} = 4e^{3x} \implies A = 4$.
+            \item Dla $b_2$: $\alpha = 0 \neq 3$ ($r=0$) $\implies$ $y_{s,2}(x) = Bx + D$; stąd $B - 3(Bx+D) = 6x \implies B = -2$, $D = -\frac{2}{3}$.
+        \end{itemize}
+        Z zasady superpozycji: $y(x) = C e^{3x} + 4x e^{3x} - 2x - \frac{2}{3}$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.39\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.66, transform shape]
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (-0.25, 0) -- (5.5, 0) node[right, font=\scriptsize] {$x$};
+            \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -2.5) -- (0, 3.85) node[above, font=\scriptsize] {$y$};
+            \draw[red!75!black, very thick, domain=0:5.2, samples=80] plot (\x, {2*cos(deg(\x)) + sin(deg(\x))});
+            \draw[blue!70!black, thick, domain=0:5.2, samples=80] plot (\x, {1.6*exp(-2*\x) + 2*cos(deg(\x)) + sin(deg(\x))});
+            \draw[green!50!black, thick, domain=0:5.2, samples=80] plot (\x, {-2.2*exp(-2*\x) + 2*cos(deg(\x)) + sin(deg(\x))});
+            \node[right, blue!70!black, font=\tiny] at (0.08, 3.55) {$C=1{,}6$};
+            \node[above right, red!75!black, font=\tiny\bfseries] at (0.75, 2.38) {$y_s(x)=2\cos x+\sin x$};
+            \node[right, green!50!black, font=\tiny] at (0.12, -0.35) {$C=-2{,}2$};
+            \node[font=\scriptsize, align=center] at (2.6, -2.75) {Zbieżność rozwiązań $y'+2y=5\cos x$\\ do drgań wymuszonych $y_s$ ($Ce^{-2x}\to 0$)};
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}
+
+\begin{uwaga}
+    Metoda przewidywań pozwala uniknąć całkowania, ale działa wyłącznie dla stałych współczynników i quasi-wielomianów. Dla prawych stron takich jak $b(x) = \frac{1}{x}$, $\ln x$ czy $\tg x$ należy zastosować metodę Lagrange'a lub Eulera.
+\end{uwaga}

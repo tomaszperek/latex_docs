@@ -1,0 +1,73 @@
+\zagadnienie{128}{Przekształcenie ciągłe przestrzeni metrycznych}{Definicja przekształcenia ciągłego przestrzeni metrycznych. Przykłady. Jaki jest związek z definicją funkcji ciągłej (pytanie nr 28 z Analizy Matematycznej I i II)?}
+
+\begin{defi}[Przekształcenie ciągłe przestrzeni metrycznych --- definicja Cauchy'ego]
+    Niech $(X, d_X)$ i $(Y, d_Y)$ będą przestrzeniami metrycznymi. Odwzorowanie $\fun{f}{X}{Y}$ nazywamy \textbf{ciągłym w punkcie $x_0 \in X$}, jeżeli dla każdego $\eps > 0$ istnieje $\delta > 0$ takie, że
+    \begin{equation*}
+        \forall\,x \in X:\quad d_X(x, x_0) < \delta \implies d_Y\bigl(f(x), f(x_0)\bigr) < \eps
+        \qquad\text{(równoważnie: } f\bigl(B_X(x_0, \delta)\bigr) \subs B_Y\bigl(f(x_0), \eps\bigr)\text{)},
+    \end{equation*}
+    gdzie $B_X(x_0, r) := \setof{x \in X}{d_X(x, x_0) < r}$. Odwzorowanie $\fun{f}{X}{Y}$ jest \textbf{ciągłe} (na $X$), jeśli jest ciągłe w każdym $x_0 \in X$.
+\end{defi}
+
+\begin{tw}[Równoważne charakteryzacje ciągłości]
+    Dla odwzorowania $\fun{f}{(X, d_X)}{(Y, d_Y)}$ następujące warunki są równoważne:
+    \begin{enumerate}[label=(\arabic*)]
+        \item $f$ jest ciągłe na $X$ (w sensie Cauchy'ego);
+        \item \textbf{(definicja Heinego)} dla każdego $x_0 \in X$ i każdego ciągu $(x_n)_{n=1}^{\infty} \subs X$ zbieżnego do $x_0$ w $(X, d_X)$ zachodzi $\lim_{n\to\infty} f(x_n) = f(x_0)$ w $(Y, d_Y)$ (tj. $d_X(x_n, x_0) \to 0 \implies d_Y(f(x_n), f(x_0)) \to 0$);
+        \item dla każdego zbioru otwartego $V \subs Y$ jego przeciwobraz $f^{-1}(V)$ jest zbiorem otwartym w $X$;
+        \item dla każdego zbioru domkniętego $F \subs Y$ jego przeciwobraz $f^{-1}(F)$ jest zbiorem domkniętym w $X$;
+        \item dla każdego podzbioru $A \subs X$ zachodzi inkluzja $f(\cl A) \subs \cl\bigl(f(A)\bigr)$.
+    \end{enumerate}
+\end{tw}
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{zarys}
+    \emph{(1)$\iff$(2):} z definicji zbieżności ciągu w metryce (implikacja (2)$\Rightarrow$(1) przez kontrapozycję, dobierając $x_n \in B_X(x_0, 1/n)$ z $d_Y(f(x_n), f(x_0)) \wlr \eps_0$).
+    \emph{(1)$\Rightarrow$(3):} dla $V$ otwartego i $x_0 \in f^{-1}(V)$ istnieje $\eps > 0$ z $B_Y(f(x_0), \eps) \subs V$; z (1) istnieje $\delta > 0$ takie, że $B_X(x_0, \delta) \subs f^{-1}(V)$, więc $f^{-1}(V)$ jest otwarty.
+    \emph{(3)$\Rightarrow$(1):} dla $V = B_Y(f(x_0), \eps)$ przeciwobraz $f^{-1}(V)$ jest otwarty i zawiera $x_0$, więc zawiera pewną kulę $B_X(x_0, \delta)$.
+    \emph{(3)$\iff$(4):} wynika z tożsamości $f^{-1}(Y \setminus A) = X \setminus f^{-1}(A)$.
+    \emph{(4)$\iff$(5):} z (4) zbiór $f^{-1}(\cl f(A))$ jest domknięty i zawiera $A$, więc zawiera $\cl A$, skąd $f(\cl A) \subs \cl f(A)$; odwrotnie, dla domkniętego $F \subs Y$ z (5) mamy $f(\cl f^{-1}(F)) \subs \cl F = F$, czyli $\cl f^{-1}(F) \subs f^{-1}(F)$.
+\end{zarys}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.43\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.72]
+        % Przestrzen X
+        \draw[thick, gray!70, fill=gray!5] (0,0) ellipse (1.65cm and 1.35cm);
+        \node[font=\scriptsize\bfseries] at (-1.15,1.28) {$(X, d_X)$};
+        \draw[thick, dashed, blue!70!black, fill=blue!10] (0.05,-0.05) circle (0.85cm);
+        \fill[blue!70!black] (0.05,-0.05) circle (1.8pt) node[below left, font=\scriptsize] {$x_0$};
+        \draw[blue!70!black, -{Stealth[scale=0.65]}] (0.05,-0.05) -- (0.65,0.55) node[midway, above left, font=\tiny, inner sep=1pt] {$\delta$};
+        \node[blue!70!black, font=\tiny] at (0.05,-1.05) {$B_X(x_0,\delta)$};
+
+        % Strzalka f
+        \draw[-{Stealth[scale=0.8]}, thick, green!50!black] (1.35,0.65) to[bend left=25] node[above, font=\scriptsize\bfseries] {$f$} (3.15,0.65);
+
+        % Przestrzen Y
+        \begin{scope}[xshift=4.6cm]
+            \draw[thick, gray!70, fill=gray!5] (0,0) ellipse (1.75cm and 1.35cm);
+            \node[font=\scriptsize\bfseries] at (1.15,1.28) {$(Y, d_Y)$};
+            \draw[thick, dashed, red!75!black, fill=red!8] (0,-0.05) circle (1.05cm);
+            % Obraz kuli
+            \draw[thick, green!50!black, fill=green!18] plot[smooth cycle, tension=0.75] coordinates {(-0.58,0.12) (-0.12,0.58) (0.55,0.25) (0.42,-0.48) (-0.32,-0.52)};
+            \fill[red!75!black] (0,-0.05) circle (1.8pt);
+            \node[red!75!black, font=\tiny, below] at (0,-0.12) {$f(x_0)$};
+            \draw[red!75!black, -{Stealth[scale=0.65]}] (0,-0.05) -- (0.74,0.69) node[pos=0.78, left, font=\tiny, inner sep=1pt] {$\eps$};
+            \node[green!45!black, font=\tiny] at (-0.22,0.28) {$f(B_X)$};
+            \node[red!75!black, font=\tiny] at (0.05,-1.25) {$B_Y(f(x_0),\eps)$};
+        \end{scope}
+    \end{tikzpicture}
+\end{minipage}
+
+\begin{uwaga}[Związek z definicją funkcji ciągłej z Analizy Matematycznej I i II (pytanie nr 28)]
+    Definicja funkcji ciągłej $\fun{f}{D}{\R}$ ($D \subs \R$) z pytania nr 28 jest \textbf{szczególnym przypadkiem} powyższej definicji dla $(X, d_X) = (D, d_e)$ (z metryką euklidesową $d_e(x, y) = |x - y|$) oraz $(Y, d_Y) = (\R, d_e)$. Warunek $d_X(x, x_0) < \delta \implies d_Y(f(x), f(x_0)) < \eps$ przyjmuje wówczas dokładnie postać $|x - x_0| < \delta \implies |f(x) - f(x_0)| < \eps$, a warunek (2) sprowadza się do definicji Heinego z analizy. W punkcie izolowanym $x_0 \in D$ każda funkcja jest ciągła, zaś w punkcie skupienia ciągłość oznacza $\lim_{x\to x_0} f(x) = f(x_0)$. Złożenie odwzorowań ciągłych jest ciągłe, gdyż $(g \circ f)^{-1}(W) = f^{-1}(g^{-1}(W))$.
+\end{uwaga}
+
+\begin{przyklad}[Przykłady i kontrprzykłady]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Odwzorowania lipschitzowskie i izometrie:} jeśli $d_Y(f(x), f(y)) \mlr L\,d_X(x, y)$ dla pewnego $L \wlr 0$, to $f$ jest ciągłe (a nawet jednostajnie ciągłe, wystarczy $\delta = \eps/(L+1)$). W szczególności każda izometria ($d_Y(f(x), f(y)) = d_X(x, y)$), funkcja stała oraz rzutowanie $\pi_i \colon \Rn \to \R$ są ciągłe.
+        \item \textbf{Funkcja odległości od zbioru:} dla niepustego $A \subs X$ odwzorowanie $x \mapsto \dist(x, A) := \inf_{a \in A} d_X(x, a)$ z $(X, d_X)$ w $(\R, |\cdot|)$ jest lipschitzowskie ze stałą $L = 1$ (bo $|\dist(x, A) - \dist(y, A)| \mlr d_X(x, y)$), a więc ciągłe.
+        \item \textbf{Rola metryki (metryka dyskretna $d_{\mathrm{dysk}}$):} \emph{każde} odwzorowanie $\fun{f}{(X, d_{\mathrm{dysk}})}{(Y, d_Y)}$ jest ciągłe (dla $\delta = \tfrac{1}{2}$ mamy $B_X(x_0, \tfrac{1}{2}) = \{x_0\}$, stąd $f(B_X(x_0, \tfrac{1}{2})) = \{f(x_0)\} \subs B_Y(f(x_0), \eps)$).
+        \item \textbf{Kontrprzykład (nieciągłość identyczności przy zmianie metryki):} odwzorowanie $\fun{\id}{(\R, |\cdot|)}{(\R, d_{\mathrm{dysk}})}$ nie jest ciągłe w żadnym punkcie $x_0 \in \R$, bo przeciwobraz kuli $B_{\mathrm{dysk}}(x_0, 1)$, równy $\{x_0\}$, nie zawiera żadnej kuli $(x_0 - \delta, x_0 + \delta)$ ($\delta > 0$). Podobnie funkcja $\fun{\sgn}{(\R, |\cdot|)}{(\R, |\cdot|)}$ jest nieciągła w $0$.
+    \end{enumerate}
+\end{przyklad}

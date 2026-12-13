@@ -1,0 +1,63 @@
+\zagadnienie{10}{Zasada indukcji matematycznej i indukcji zupełnej}{Sformułować zasadę indukcji i indukcji zupełnej. Podać przykład zastosowania.}
+
+Zasada indukcji matematycznej jest podstawowym narzędziem dowodzenia własności prawdziwych dla wszystkich liczb naturalnych (od pewnej liczby początkowej $n_0 \in \Z$ wzwyż) i stanowi jeden z aksjomatów Peano zbioru $\N$.
+
+\begin{tw}[Zasada indukcji matematycznej (zwykłej)]
+    Niech $n_0 \in \Z$ oraz niech $T(n)$ będzie funkcją zdaniową określoną dla wszystkich liczb całkowitych $n \wlr n_0$. Jeśli spełnione są dwa warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Baza (krok początkowy):} zdanie $T(n_0)$ jest prawdziwe;
+        \item \textbf{Krok indukcyjny:} dla każdego $n \wlr n_0$ zachodzi implikacja $T(n) \implies T(n + 1)$,
+    \end{enumerate}
+    to zdanie $T(n)$ jest prawdziwe dla \textbf{każdej} liczby całkowitej $n \wlr n_0$.
+
+    \emph{Wersja mnogościowa (dla $n_0 = 0$):} jeśli $A \subs \N$ spełnia $0 \in A$ oraz $\forall\, n \in \N\;(n \in A \implies n + 1 \in A)$, to $A = \N$.
+\end{tw}
+
+\begin{tw}[Zasada indukcji zupełnej (silnej)]
+    Niech $n_0 \in \Z$ oraz niech $T(n)$ będzie funkcją zdaniową określoną dla $n \wlr n_0$. Jeśli spełnione są dwa warunki:
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Baza:} zdanie $T(n_0)$ jest prawdziwe;
+        \item \textbf{Krok indukcji zupełnej:} dla każdego $n \wlr n_0$ zachodzi implikacja
+        \begin{equation*}
+            \bigl(\forall\, k \in \Z:\; n_0 \mlr k \mlr n \implies T(k)\bigr) \implies T(n + 1),
+        \end{equation*}
+    \end{enumerate}
+    to zdanie $T(n)$ jest prawdziwe dla \textbf{każdej} liczby całkowitej $n \wlr n_0$.
+
+    \emph{Wersja równoważna (bez wyodrębnionej bazy):} jeśli dla każdego $n \wlr n_0$ zachodzi $\bigl(\forall\, k \in [n_0, n) \cap \Z:\; T(k)\bigr) \implies T(n)$, to $T(n)$ zachodzi dla wszystkich $n \wlr n_0$ (dla $n = n_0$ poprzednik jest pusto prawdziwy, więc wymusza $T(n_0)$).
+\end{tw}
+
+\begin{uwaga}[Równoważność obu zasad i związek z zasadą minimum]
+    Zasada indukcji zwykłej, zasada indukcji zupełnej oraz \emph{zasada minimum} (każdy niepusty podzbiór zbioru $\setof{n \in \Z}{n \wlr n_0}$ ma element najmniejszy) są równoważne. Aby wyprowadzić indukcję zupełną ze zwykłej, stosuje się indukcję zwykłą do pomocniczej własności $S(n) :\equiv \forall\, k \in [n_0, n] \cap \Z:\; T(k)$. Indukcja zupełna jest szczególnie wygodna tam, gdzie krok dla $n + 1$ zależy od \emph{wcześniejszych} wartości niż samo $n$ (np. rozkłady na czynniki, ciągi rekurencyjne rzędu $\wlr 2$).
+\end{uwaga}
+
+\begin{przyklad}[Zastosowanie indukcji zwykłej --- wzór na sumę pierwszych $n$ liczb naturalnych dodatnich]
+    Wykażemy, że dla każdej liczby naturalnej $n \wlr 1$ zachodzi tożsamość
+    \begin{equation*}
+        T(n):\qquad 1 + 2 + \dots + n = \frac{n(n + 1)}{2}.
+    \end{equation*}
+    \begin{itemize}
+        \item \textbf{Baza ($n_0 = 1$):} lewa strona wynosi $1$, a prawa $\frac{1 \cdot 2}{2} = 1$, więc $T(1)$ jest prawdziwe.
+        \item \textbf{Krok indukcyjny:} ustalmy $n \wlr 1$ i załóżmy prawdziwość $T(n)$ (założenie indukcyjne). Wówczas dla $n + 1$:
+        \begin{equation*}
+            1 + 2 + \dots + n + (n + 1)
+            \stackrel{\text{zał.}}{=} \frac{n(n + 1)}{2} + (n + 1)
+            = (n + 1)\left(\frac{n}{2} + 1\right)
+            = \frac{(n + 1)(n + 2)}{2},
+        \end{equation*}
+        co dowodzi $T(n + 1)$. Na mocy zasady indukcji zwykłej wzór zachodzi dla każdego $n \wlr 1$.
+    \end{itemize}
+\end{przyklad}
+
+\begin{przyklad}[Zastosowanie indukcji zupełnej --- istnienie rozkładu na czynniki pierwsze]
+    Wykażemy, że dla każdej liczby całkowitej $n \wlr 2$ zachodzi własność $T(n)$: \emph{liczba $n$ jest liczbą pierwszą albo iloczynem skończenie wielu liczb pierwszych}.
+    \begin{itemize}
+        \item \textbf{Baza ($n_0 = 2$):} liczba $2$ jest pierwsza, więc $T(2)$ jest prawdziwe.
+        \item \textbf{Krok indukcji zupełnej:} ustalmy $n \wlr 2$ i załóżmy, że $T(k)$ zachodzi dla \emph{wszystkich} $2 \mlr k \mlr n$. Rozważmy liczbę $n + 1$:
+        \begin{itemize}
+            \item jeśli $n + 1$ jest liczbą pierwszą, to $T(n + 1)$ zachodzi natychmiast;
+            \item jeśli $n + 1$ jest liczbą złożoną, to istnieją liczby całkowite $a, b$ takie, że $n + 1 = a \cdot b$ oraz $2 \mlr a, b \mlr n$. Na mocy założenia indukcji zupełnej (zastosowanego jednocześnie do $a$ i $b$, z których żadna nie musi być równa $n$!) zarówno $a$, jak i $b$ są liczbami pierwszymi lub iloczynami liczb pierwszych. Zatem ich iloczyn $n + 1 = a \cdot b$ również jest iloczynem liczb pierwszych.
+        \end{itemize}
+        Na mocy zasady indukcji zupełnej własność $T(n)$ zachodzi dla każdego $n \wlr 2$.
+    \end{itemize}
+\end{przyklad}

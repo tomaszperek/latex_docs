@@ -1,0 +1,88 @@
+\zagadnienie{52}{Ekstrema warunkowe --- metoda mnożników Lagrange'a}{Ekstrema warunkowe funkcji: metoda mnożników Lagrange'a.}
+
+\begin{defi}[Ekstremum warunkowe / związane]
+    Niech $U \subs \Rn$ będzie zbiorem otwartym, $\fun{f}{U}{\R}$ oraz $\fun{g = (g_1, \dots, g_m)}{U}{\R^m}$ ($1 \mlr m < n$). Zbiór $M \coloneqq \setof{x \in U}{g(x) = 0}$ nazywamy \textbf{zbiorem więzów} (warunkiem). Mówimy, że funkcja $f$ ma w punkcie $x_0 \in M$ \textbf{lokalne maksimum (odp. minimum) warunkowe} przy warunku $g(x) = 0$, jeśli istnieje otoczenie otwarte $V \subs U$ punktu $x_0$ takie, że
+    \[
+        \forall x \in M \cap V \quad f(x) \mlr f(x_0) \qquad \bigl(\text{odp. } f(x) \wlr f(x_0)\bigr).
+    \]
+\end{defi}
+
+\begin{tw}[Metoda mnożników Lagrange'a]
+    Niech $f \in C^1(U, \R)$ oraz $g = (g_1, \dots, g_m) \in C^1(U, \R^m)$ ($1 \mlr m < n$). Załóżmy, że $f$ osiąga w punkcie $x_0 \in M = \{g=0\}$ ekstremum lokalne warunkowe oraz spełniony jest \textbf{warunek regularności}:
+    \[
+        \rz J_g(x_0) = m \qquad \bigl(\text{wektory } \nabla g_1(x_0), \dots, \nabla g_m(x_0) \text{ są liniowo niezależne}\bigr).
+    \]
+    Wówczas istnieją jednoznacznie wyznaczone skalary $\lambda_1, \dots, \lambda_m \in \R$ (\textbf{mnożniki Lagrange'a}) takie, że
+    \[
+        \nabla f(x_0) = \sum_{j=1}^m \lambda_j \nabla g_j(x_0).
+    \]
+    Równoważnie, wprowadzając \textbf{funkcję Lagrange'a} $L(x, \lambda) \coloneqq f(x) - \sum_{j=1}^m \lambda_j g_j(x)$ ($\lambda = (\lambda_1, \dots, \lambda_m)$), punkt $(x_0, \lambda)$ jest punktem stacjonarnym funkcji $L$:
+    \[
+        \nabla_x L(x_0, \lambda) = 0 \qquad \text{oraz} \qquad \nabla_\lambda L(x_0, \lambda) = -g(x_0) = 0.
+    \]
+\end{tw}
+\begin{zarys}
+    Warunek $\rz J_g(x_0) = m$ oznacza, że po ewentualnej zmianie numeracji zmiennych $x = (u, v) \in \R^{n-m} \times \R^m$ ($x_0 = (u_0, v_0)$) zachodzi $\det D_v g(x_0) \neq 0$. Na mocy twierdzenia o funkcji uwikłanej zbiór $M$ lokalnie jest wykresem $v = \varphi(u)$ klasy $C^1$. Funkcja złożona $\psi(u) = f(u, \varphi(u))$ ma w $u_0$ zwykłe ekstremum lokalne, więc $0 = D\psi(u_0) = D_u f(x_0) + D_v f(x_0) D\varphi(u_0)$. Podstawiając $D\varphi(u_0) = -(D_v g(x_0))^{-1} D_u g(x_0)$ i kładąc $\lambda^T = D_v f(x_0)(D_v g(x_0))^{-1}$, dostajemy $Df(x_0) = \lambda^T Dg(x_0)$.
+\end{zarys}
+
+\begin{uwaga}[Interpretacja geometryczna i ograniczenia]
+    Dla $m = 1$ warunek $\nabla f(x_0) = \lambda \nabla g(x_0)$ oznacza równoległość gradientów: poziomica funkcji $f$ (gdy $\nabla f(x_0) \neq 0$) jest w punkcie $x_0$ \textbf{styczna} do zbioru więzów $g(x) = 0$.
+    Metoda podaje wyłącznie \emph{warunek konieczny} w punktach regularnych:
+    (1) punkty osobliwe ($\rz J_g(x_0) < m$) trzeba zbadać osobno;
+    (2) gdy $M$ jest zwarty, z twierdzenia Weierstrassa $f|_M$ osiąga kresy, więc wystarczy porównać wartości $f$ w wyznaczonych punktach (w przeciwnym razie bada się określoność hesjanu $D^2_{xx} L(x_0,\lambda)$ obciętego do przestrzeni stycznej $T_{x_0}M = \ker Dg(x_0)$).
+\end{uwaga}
+
+\noindent\begin{minipage}[t]{0.55\textwidth}
+    \vspace{0pt}
+    \begin{przyklad}
+        Wyznaczyć ekstrema funkcji $f(x,y) = x + y$ na okręgu $M = \setof{(x,y) \in \R^2}{g(x,y) = x^2 + y^2 - 2 = 0}$.
+        Zbiór $M$ jest zwarty, a $\nabla g(x,y) = (2x, 2y) \neq (0,0)$ na całym $M$, więc każdy punkt jest regularny. Funkcja Lagrange'a:
+        \[
+            L(x,y,\lambda) = x + y - \lambda(x^2 + y^2 - 2).
+        \]
+        Układ równań stacjonarności:
+        \[
+            \begin{cases}
+                L_x = 1 - 2\lambda x = 0, \\
+                L_y = 1 - 2\lambda y = 0, \\
+                x^2 + y^2 = 2.
+            \end{cases}
+        \]
+        Z pierwszych dwóch równań $\lambda \neq 0$ oraz $x = y = \frac{1}{2\lambda}$. Podstawiając do więzu: $2x^2 = 2 \implies x = y = \pm 1$ ($\lambda = \pm\frac{1}{2}$). Stąd $f$ osiąga na $M$:
+        \begin{itemize}
+            \item maksimum warunkowe $f(1,1) = 2$,
+            \item minimum warunkowe $f(-1,-1) = -2$.
+        \end{itemize}
+    \end{przyklad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{2pt}
+    \centering
+    \begin{tikzpicture}[scale=0.80, transform shape]
+        % Osie
+        \draw[->, >=Stealth] (-2.4,0) -- (2.65,0) node[right] {\scriptsize $x$};
+        \draw[->, >=Stealth] (0,-2.35) -- (0,2.55) node[above] {\scriptsize $y$};
+        % Poziomice x + y = c (dla c = -2, -1, 0, 1, 2)
+        \draw[blue!35, dashed] (-2.1,1.1) -- (1.1,-2.1);
+        \draw[blue!35, dashed] (-1.9,1.9) -- (1.9,-1.9);
+        \draw[blue!35, dashed] (-1.1,2.1) -- (2.1,-1.1);
+        % Styczne poziomice c = 2 i c = -2
+        \draw[blue!75!black, thick] (-0.25,2.25) -- (2.25,-0.25);
+        \draw[blue!75!black, thick] (-2.25,0.25) -- (0.25,-2.25);
+        \node[blue!75!black, font=\tiny] at (2.1,-0.48) {$x\!+\!y\!=\!2$};
+        \node[blue!75!black, font=\tiny] at (-1.85,-1.55) {$x\!+\!y\!=\!-2$};
+        % Okrąg więzów x^2 + y^2 = 2 (r = sqrt(2) = 1.414)
+        \draw[red!75!black, very thick] (0,0) circle (1.414);
+        \node[red!75!black, font=\scriptsize] at (-1.52,1.28) {$g\!=\!0$};
+        % Punkt (1,1): \nabla f = (1,1), \nabla g = (2,2)
+        \coordinate (P1) at (1,1);
+        \draw[->, >=Stealth, red!75!black, thick] (P1) -- (2.1,2.1) node[right=0pt, font=\scriptsize] {$\nabla g$};
+        \draw[->, >=Stealth, blue!75!black, very thick] (P1) -- (1.65,1.65) node[above left=-1pt, font=\scriptsize] {$\nabla f$};
+        \fill[black] (P1) circle (2pt) node[below right=-1pt, font=\scriptsize, fill=white, fill opacity=0.75, text opacity=1, inner sep=0.5pt] {$(1,1)$};
+        % Punkt (-1,-1): \nabla f = (1,1), \nabla g = (-2,-2)
+        \coordinate (P2) at (-1,-1);
+        \draw[->, >=Stealth, red!75!black, thick] (P2) -- (-2.05,-2.05) node[left=0pt, font=\scriptsize] {$\nabla g$};
+        \draw[->, >=Stealth, blue!75!black, very thick] (P2) -- (-0.35,-0.35) node[right=1pt, font=\scriptsize, fill=white, fill opacity=0.8, text opacity=1, inner sep=0.5pt] {$\nabla f$};
+        \fill[black] (P2) circle (2pt) node[below right=0pt, font=\scriptsize, fill=white, fill opacity=0.75, text opacity=1, inner sep=0.5pt] {$(-1,-1)$};
+    \end{tikzpicture}
+\end{minipage}

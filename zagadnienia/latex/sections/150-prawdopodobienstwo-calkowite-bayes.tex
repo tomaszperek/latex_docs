@@ -1,0 +1,75 @@
+\zagadnienie{150}{Prawdopodobieństwo całkowite i wzór Bayesa}{Definicja prawdopodobieństwa całkowitego. Wzór Bayesa. Przykłady.}
+
+Niech $(\Omega, \F, \PP)$ będzie przestrzenią probabilistyczną, a $I$ zbiorem indeksów skończonym ($I = \{1,\dots,n\}$) lub przeliczalnym ($I = \N$).
+
+\begin{defi}[Układ zupełny zdarzeń]
+    Rodzinę zdarzeń $\{H_i\}_{i \in I} \subs \F$ nazywamy \textbf{układem zupełnym zdarzeń} (\textbf{rozbiciem przestrzeni $\Omega$ na hipotezy}), jeżeli spełnia trzy warunki:
+    (1) $H_i \cap H_j = \emptyset$ dla $i \neq j$ (parami rozłączne);
+    (2) $\bigcup_{i \in I} H_i = \Omega$ (wystarczy $\PP(\bigcup_{i \in I} H_i) = 1$);
+    (3) $\PP(H_i) > 0$ dla każdego $i \in I$.
+\end{defi}
+
+\begin{tw}[Twierdzenie o prawdopodobieństwie całkowitym]
+    Jeżeli $\{H_i\}_{i \in I}$ jest układem zupełnym zdarzeń, to dla każdego zdarzenia $A \in \F$ zachodzi \textbf{wzór na prawdopodobieństwo całkowite}:
+    \[
+        \PP(A) = \sum_{i \in I} \PP(A \mid H_i)\,\PP(H_i).
+    \]
+\end{tw}
+
+\begin{tw}[Wzór Bayesa]
+    Jeżeli $\{H_i\}_{i \in I}$ jest układem zupełnym zdarzeń oraz $A \in \F$ spełnia $\PP(A) > 0$, to dla każdego $k \in I$ zachodzi \textbf{wzór Bayesa}:
+    \[
+        \PP(H_k \mid A) = \frac{\PP(A \mid H_k)\,\PP(H_k)}{\PP(A)} = \frac{\PP(A \mid H_k)\,\PP(H_k)}{\sum_{i \in I} \PP(A \mid H_i)\,\PP(H_i)}.
+    \]
+    Wielkość $\PP(H_k)$ nazywamy prawdopodobieństwem \emph{a priori} hipotezy $H_k$, liczbę $\PP(A \mid H_k)$ --- \emph{wiarygodnością} obserwacji $A$ przy hipotezie $H_k$, zaś $\PP(H_k \mid A)$ --- prawdopodobieństwem \emph{a posteriori} po zajściu $A$.
+\end{tw}
+
+\begin{dow}[Dowód obu twierdzeń]
+    Ponieważ $\PP(\Omega \setminus \bigsqcup_{i \in I} H_i) = 0$, zdarzenie $A$ różni się co najwyżej o zbiór prawdopodobieństwa $0$ od co najwyżej przeliczalnej sumy rozłącznej $\bigsqcup_{i \in I} (A \cap H_i)$. Z $\sigma$-addytywności prawdopodobieństwa oraz definicji prawdopodobieństwa warunkowego ($\PP(A \cap H_i) = \PP(A \mid H_i)\,\PP(H_i)$, bo $\PP(H_i) > 0$) wynika wzór na prawdopodobieństwo całkowite:
+    \[
+        \PP(A) = \sum_{i \in I} \PP(A \cap H_i) = \sum_{i \in I} \PP(A \mid H_i)\,\PP(H_i).
+    \]
+    Jeżeli ponadto $\PP(A) > 0$, to wprost z definicji prawdopodobieństwa warunkowego i udowodnionego wzoru otrzymujemy:
+    \[
+        \PP(H_k \mid A) = \frac{\PP(H_k \cap A)}{\PP(A)} = \frac{\PP(A \mid H_k)\,\PP(H_k)}{\sum_{i \in I} \PP(A \mid H_i)\,\PP(H_i)}. \qedhere
+    \]
+\end{dow}
+
+\begin{przyklad}[Test diagnostyczny oraz produkcja w fabrykach]\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[c]{0.55\textwidth}
+        \textbf{(1) Test diagnostyczny:} Choroba występuje w populacji z częstością $\PP(H_1) = 0{,}01$ ($H_1$ --- chory, $H_2 = H_1^c$ --- zdrowy, $\PP(H_2)=0{,}99$). Test ma czułość $\PP(+\mid H_1)=0{,}98$ oraz odsetek wyników fałszywie dodatnich $\PP(+\mid H_2)=0{,}05$.
+        Z tw.\ o prawdopodobieństwie całkowitym:
+        \[
+            \PP(+) = 0{,}98 \cdot 0{,}01 + 0{,}05 \cdot 0{,}99 = 0{,}0593.
+        \]
+        Ze wzoru Bayesa szansa choroby przy dodatnim wyniku to:
+        \[
+            \PP(H_1 \mid +) = \frac{0{,}0098}{0{,}0593} = \frac{98}{593} \approx 0{,}1653 \;\;(16{,}5\%).
+        \]
+        Mimo wysokiej dokładności testu większość wyników dodatnich jest fałszywa z powodu niskiej częstości bazowej $\PP(H_1)$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.78, transform shape]
+            \node[circle, draw=gray!70, fill=gray!10, inner sep=1.5pt, font=\scriptsize] (root) at (0, 0) {$\Omega$};
+            \node[draw=blue!70!black, fill=blue!10, rounded corners=2pt, inner sep=2.5pt, font=\scriptsize\bfseries] (H1) at (1.65, 1.05) {$H_1$};
+            \node[draw=gray!75!black, fill=gray!12, rounded corners=2pt, inner sep=2.5pt, font=\scriptsize\bfseries] (H2) at (1.65, -1.05) {$H_2$};
+            \node[draw=red!75!black, fill=red!12, rounded corners=2pt, inner sep=2pt, font=\scriptsize\bfseries] (H1p) at (3.55, 1.62) {$+$};
+            \node[draw=gray!60, fill=gray!6, rounded corners=2pt, inner sep=2pt, font=\scriptsize] (H1m) at (3.55, 0.50) {$-$};
+            \node[draw=orange!80!black, fill=orange!15, rounded corners=2pt, inner sep=2pt, font=\scriptsize\bfseries] (H2p) at (3.55, -0.50) {$+$};
+            \node[draw=gray!60, fill=gray!6, rounded corners=2pt, inner sep=2pt, font=\scriptsize] (H2m) at (3.55, -1.62) {$-$};
+            \draw[->, >=Stealth, thick, red!75!black] (root) -- node[above, sloped, font=\tiny] {$0{,}01$} (H1);
+            \draw[->, >=Stealth, thick, orange!80!black] (root) -- node[below, sloped, font=\tiny] {$0{,}99$} (H2);
+            \draw[->, >=Stealth, thick, red!75!black] (H1) -- node[above, sloped, font=\tiny] {$0{,}98$} (H1p);
+            \draw[->, >=Stealth, gray!65] (H1) -- node[below, sloped, font=\tiny] {$0{,}02$} (H1m);
+            \draw[->, >=Stealth, thick, orange!80!black] (H2) -- node[above, sloped, font=\tiny] {$0{,}05$} (H2p);
+            \draw[->, >=Stealth, gray!65] (H2) -- node[below, sloped, font=\tiny] {$0{,}95$} (H2m);
+            \node[right, font=\tiny, red!75!black] at (3.85, 1.62) {$\mathbf{0{,}0098}$};
+            \node[right, font=\tiny, gray!70] at (3.85, 0.50) {$0{,}0002$};
+            \node[right, font=\tiny, orange!80!black] at (3.85, -0.50) {$\mathbf{0{,}0495}$};
+            \node[right, font=\tiny, gray!70] at (3.85, -1.62) {$0{,}9405$};
+            \node[font=\tiny, gray!75!black] at (2.15, -2.18) {Drzewo dla (1): $\PP(+) = 0{,}0098 + 0{,}0495$};
+        \end{tikzpicture}
+    \end{minipage}\par\vspace{3pt}
+    \textbf{(2) Fabryki:} Dwa zakłady dostarczają odpowiednio $60\%$ i $40\%$ żarówek ($\PP(Z_1)=0{,}6$, $\PP(Z_2)=0{,}4$) przy odsetkach wadliwych $2\%$ i $5\%$. Wówczas $\PP(W) = 0{,}6\cdot 0{,}02 + 0{,}4\cdot 0{,}05 = 0{,}032$, zaś prawdopodobieństwo, że wylosowana wadliwa żarówka pochodzi z drugiego zakładu, wynosi $\PP(Z_2 \mid W) = \frac{0{,}020}{0{,}032} = \frac{5}{8} = 62{,}5\%$.
+\end{przyklad}

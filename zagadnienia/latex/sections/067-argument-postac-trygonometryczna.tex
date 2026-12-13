@@ -1,0 +1,83 @@
+\zagadnienie{67}{Argument i postać trygonometryczna liczby zespolonej}{Definicje argumentu oraz argumentu głównego liczby zespolonej. Postać trygonometryczna liczby zespolonej. Wzory i ich dowody na mnożenie i dzielenie liczb zespolonych w postaci trygonometrycznej. Przykłady.}
+
+\begin{defi}[Argument, argument główny i postać trygonometryczna]
+    Niech $z = x + iy \in \C \setminus \{0\}$ oraz $r = \abs{z} = \sqrt{x^2 + y^2} > 0$. Ponieważ $\left(\frac{x}{r}\right)^2 + \left(\frac{y}{r}\right)^2 = 1$, istnieje kąt $\varphi \in \R$ spełniający układ
+    \[
+        \cos\varphi = \frac{x}{r} = \frac{\re z}{\abs{z}}, \qquad \sin\varphi = \frac{y}{r} = \frac{\im z}{\abs{z}}.
+    \]
+    \begin{enumerate}[label=(\arabic*)]
+        \item Każdą liczbę $\varphi \in \R$ spełniającą ten układ nazywamy \textbf{argumentem} liczby $z$. Zbiór wszystkich argumentów oznaczamy przez $\arg z = \setof{\varphi_0 + 2k\pi}{k \in \Z}$, gdzie $\varphi_0$ jest dowolnym ustalonym argumentem liczby $z$ (dla $z = 0$ argument nie jest określony).
+        \item \textbf{Argumentem głównym} $\Arg z$ nazywamy jedyny argument liczby $z$ należący do przedziału $(-\pi, \pi]$ (uwaga: część autorów przyjmuje konwencję $[0, 2\pi)$).
+        \item \textbf{Postacią trygonometryczną} liczby $z \neq 0$ nazywamy przedstawienie $z = r(\cos\varphi + i\sin\varphi)$, gdzie $r = \abs{z} > 0$ i $\varphi \in \arg z$.
+    \end{enumerate}
+\end{defi}
+
+\begin{tw}[Mnożenie i dzielenie w postaci trygonometrycznej]
+    Dla liczb $z_1 = r_1(\cos\varphi_1 + i\sin\varphi_1)$ oraz $z_2 = r_2(\cos\varphi_2 + i\sin\varphi_2)$ ($r_1, r_2 > 0$, $\varphi_1, \varphi_2 \in \R$) zachodzą wzory:
+    \[
+        z_1 z_2 = r_1 r_2 \big(\cos(\varphi_1 + \varphi_2) + i\sin(\varphi_1 + \varphi_2)\big), \qquad
+        \frac{z_1}{z_2} = \frac{r_1}{r_2}\big(\cos(\varphi_1 - \varphi_2) + i\sin(\varphi_1 - \varphi_2)\big).
+    \]
+    W szczególności $z_2^{-1} = \frac{1}{r_2}\big(\cos(-\varphi_2) + i\sin(-\varphi_2)\big) = \frac{1}{r_2}(\cos\varphi_2 - i\sin\varphi_2)$.
+\end{tw}
+
+\begin{dow}
+    Wykonujemy mnożenie w postaci algebraicznej i korzystamy ze wzorów na cosinus i sinus sumy kątów:
+    \begin{align*}
+        z_1 z_2 &= r_1 r_2 (\cos\varphi_1 + i\sin\varphi_1)(\cos\varphi_2 + i\sin\varphi_2) \\
+        &= r_1 r_2 \big[(\cos\varphi_1\cos\varphi_2 - \sin\varphi_1\sin\varphi_2) + i(\sin\varphi_1\cos\varphi_2 + \cos\varphi_1\sin\varphi_2)\big] \\
+        &= r_1 r_2 \big(\cos(\varphi_1 + \varphi_2) + i\sin(\varphi_1 + \varphi_2)\big).
+    \end{align*}
+    W przypadku dzielenia mnożymy licznik i mianownik przez sprzężenie $\cos\varphi_2 - i\sin\varphi_2$, wykorzystując tożsamość $\cos^2\varphi_2 + \sin^2\varphi_2 = 1$ oraz wzory na cosinus i sinus różnicy kątów:
+    \begin{align*}
+        \frac{z_1}{z_2} &= \frac{r_1}{r_2} \cdot \frac{(\cos\varphi_1 + i\sin\varphi_1)(\cos\varphi_2 - i\sin\varphi_2)}{\cos^2\varphi_2 + \sin^2\varphi_2} \\
+        &= \frac{r_1}{r_2} \big[(\cos\varphi_1\cos\varphi_2 + \sin\varphi_1\sin\varphi_2) + i(\sin\varphi_1\cos\varphi_2 - \cos\varphi_1\sin\varphi_2)\big] \\
+        &= \frac{r_1}{r_2} \big(\cos(\varphi_1 - \varphi_2) + i\sin(\varphi_1 - \varphi_2)\big). \qedhere
+    \end{align*}
+\end{dow}
+
+\begin{uwaga}
+    Mnożąc dwie liczby zespolone, mnożymy ich moduły i dodajemy argumenty: $\arg(z_1 z_2) = \arg z_1 + \arg z_2$ (jako suma algebraiczna zbiorów). Dla argumentu głównego może nastąpić wyjście poza $(-\pi, \pi]$, więc $\Arg(z_1 z_2) = \Arg z_1 + \Arg z_2 + 2k\pi$ dla jedynego $k \in \{-1, 0, 1\}$. Geometrycznie mnożenie przez $z_2$ to złożenie jednokładności o skali $r_2$ i obrotu wokół $0$ o kąt $\varphi_2$.
+\end{uwaga}
+
+\begin{przyklad}\leavevmode\par\vspace{2pt}
+    \noindent\begin{minipage}[t]{0.57\textwidth}
+        Niech $z_1 = 1 + i\sqrt{3}$ oraz $z_2 = -1 + i$.
+        \begin{itemize}
+            \item $r_1 = \sqrt{1+3} = 2$, $\cos\varphi_1 = \frac{1}{2}$, $\sin\varphi_1 = \frac{\sqrt{3}}{2} \implies \Arg z_1 = \frac{\pi}{3}$, skąd $z_1 = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)$.
+            \item $r_2 = \sqrt{2}$, $\cos\varphi_2 = -\frac{\sqrt{2}}{2}$, $\sin\varphi_2 = \frac{\sqrt{2}}{2} \implies \Arg z_2 = \frac{3\pi}{4}$, skąd $z_2 = \sqrt{2}\left(\cos\frac{3\pi}{4} + i\sin\frac{3\pi}{4}\right)$.
+            \item Iloczyn: $z_1 z_2 = 2\sqrt{2}\left(\cos\frac{13\pi}{12} + i\sin\frac{13\pi}{12}\right)$, przy czym $\Arg(z_1 z_2) = \frac{13\pi}{12} - 2\pi = -\frac{11\pi}{12}$.
+            \item Iloraz: $\frac{z_1}{z_2} = \sqrt{2}\left(\cos\left(-\frac{5\pi}{12}\right) + i\sin\left(-\frac{5\pi}{12}\right)\right)$.
+        \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.40\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.80, transform shape]
+            \draw[->, >=Stealth, thick] (-1.9, 0) -- (2.9, 0) node[right] {\scriptsize $\re z$};
+            \draw[->, >=Stealth, thick] (0, -0.5) -- (0, 3.1) node[above] {\scriptsize $\im z$};
+            % z1: r=1.5, phi1=25 deg
+            \coordinate (Z1) at (25:1.55);
+            % z2: r=1.6, phi2=50 deg
+            \coordinate (Z2) at (50:1.65);
+            % z1*z2: r=2.55, phi1+phi2=75 deg
+            \coordinate (Z12) at (75:2.65);
+            % Łuki kątów
+            \draw[blue!70!black, ->, >=Stealth] (0.55, 0) arc (0:25:0.55);
+            \node[font=\scriptsize, blue!70!black] at (12:0.82) {$\varphi_1$};
+            \draw[green!50!black, ->, >=Stealth] (0.95, 0) arc (0:50:0.95);
+            \node[font=\scriptsize, green!50!black] at (38:1.18) {$\varphi_2$};
+            \draw[red!75!black, ->, >=Stealth] (1.35, 0) arc (0:75:1.35);
+            \node[font=\scriptsize, red!75!black] at (64:1.62) {$\varphi_1{+}\varphi_2$};
+            % Wektory
+            \draw[->, >=Stealth, blue!70!black, very thick] (0,0) -- (Z1) node[right, font=\scriptsize] {$z_1\;(r_1)$};
+            \draw[->, >=Stealth, green!50!black, very thick] (0,0) -- (Z2) node[above right, font=\scriptsize] {$z_2\;(r_2)$};
+            \draw[->, >=Stealth, red!75!black, very thick] (0,0) -- (Z12) node[above right, font=\scriptsize] {$z_1 z_2\;(r_1 r_2)$};
+            % Strzałka obrotu+skalowania
+            \draw[orange!80!black, dashed, ->, >=Stealth, bend right=18] (Z1) to node[right, font=\tiny] {obrót $+\varphi_2$, skala $r_2$} (Z12);
+            \fill[blue!70!black] (Z1) circle (1.8pt);
+            \fill[green!50!black] (Z2) circle (1.8pt);
+            \fill[red!75!black] (Z12) circle (1.8pt);
+        \end{tikzpicture}
+    \end{minipage}
+\end{przyklad}

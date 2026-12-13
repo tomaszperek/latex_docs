@@ -1,0 +1,71 @@
+\zagadnienie{136}{Zbiór spójny i składowe spójne}{Definicja zbioru spójnego, składowe spójne. Przykłady i kontrprzykłady.}
+
+\begin{defi}[Przestrzeń spójna i zbiór spójny]
+    Przestrzeń metryczną $(X, d)$ nazywamy \textbf{spójną}, jeżeli nie można jej przedstawić jako sumy dwóch niepustych, rozłącznych zbiorów otwartych w $(X, d)$ (tj. jeśli $X = U \cup V$ dla $U, V$ otwartych i $U \cap V = \emptyset$, to $U = \emptyset$ lub $V = \emptyset$).
+
+    Podzbiór $A \subs X$ nazywamy \textbf{zbiorem spójnym}, jeśli podprzestrzeń $(A, d|_{A\times A})$ jest spójna --- równoważnie: nie istnieją zbiory $U, V \subs X$ otwarte w $X$ takie, że $A \subs U \cup V$, $A \cap U \cap V = \emptyset$ oraz $A \cap U \neq \emptyset$ i $A \cap V \neq \emptyset$.
+\end{defi}
+
+\begin{fakt}[Charakteryzacje i kluczowe własności spójności]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Równoważne definicje:} przestrzeń $(X, d)$ jest spójna $\iff$ nie jest sumą dwóch niepustych, rozłącznych zbiorów domkniętych $\iff$ jedynymi zbiorami jednocześnie otwartymi i domkniętymi w $X$ są $\emptyset$ i $X$ $\iff$ każde odwzorowanie ciągłe $\fun{f}{X}{\{0, 1\}}$ (z metryką dyskretną) jest stałe.
+        \item \textbf{Ciągły obraz zbioru spójnego jest spójny:} jeśli $\fun{f}{X}{Y}$ jest ciągłe i $A \subs X$ jest spójny, to $f(A)$ jest spójny w $Y$ (gdyby $f(A) = U \cup V$ było rozbiciem na otwarte w $f(A)$, to $A \cap f^{-1}(U), A \cap f^{-1}(V)$ rozbijałyby $A$). W szczególności spójność jest niezmiennikiem topologicznym.
+        \item \textbf{Spójne podzbiory $\R$ i własność Darboux:} podzbiór $A \subs \R$ (z metryką euklidesową) jest spójny wtedy i tylko wtedy, gdy $A$ jest \textbf{przedziałem} (wliczając $\emptyset$, $\{a\}$ i $\R$). Stąd i z (2) wynika uogólnione twierdzenie Darboux: jeśli $\fun{f}{X}{\R}$ jest ciągła na przestrzeni spójnej $X$, to $f(X)$ jest przedziałem (funkcja przyjmuje wszystkie wartości pośrednie).
+        \item \textbf{Sumy i domknięcia:} suma rodziny zbiorów spójnych o niepustym przekroju jest zbiorem spójnym. Ponadto jeśli $A \subs X$ jest spójny oraz $A \subs B \subs \cl A$, to $B$ jest spójny (w szczególności $\cl A$ jest spójne).
+    \end{enumerate}
+\end{fakt}
+
+\begin{defi}[Składowe spójne]
+    W przestrzeni metrycznej $(X, d)$ określamy relację: $x \sim y \iff$ istnieje zbiór spójny $S \subs X$ taki, że $x, y \in S$. Relacja $\sim$ jest \textbf{relacją równoważności} (zwrotność daje $\{x\}$, symetria jest oczywista, a przechodniość wynika z faktu, że jeśli $x, y \in S_1$ i $y, z \in S_2$, to $S_1 \cup S_2$ jest spójny jako suma zbiorów spójnych o wspólnym punkcie $y$).
+
+    Klasy abstrakcji $C(x) := [x]_\sim$ nazywamy \textbf{składowymi spójnymi} przestrzeni $X$. Równoważnie: składowa spójna to \textbf{maksymalny} (względem inkluzji) niepusty podzbiór spójny przestrzeni $X$. Składowe tworzą podział $X$ na podzbiory parami rozłączne i \textbf{domknięte} (bo $\cl C(x)$ jest spójne, więc z maksymalności $\cl C(x) = C(x)$), lecz w ogólności \emph{nie} muszą być otwarte.
+\end{defi}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+    % Lewy: R\{0} (niespojne, 2 skladowe) vs R^2\{0} (spojne)
+    \begin{scope}[xshift=0cm]
+        % R \ {0} na gorze
+        \draw[very thick, blue!70!black, -{Stealth[scale=0.7]}] (-0.12,1.82) -- (-2.1,1.82);
+        \draw[very thick, red!75!black, -{Stealth[scale=0.7]}] (0.12,1.82) -- (2.1,1.82);
+        \draw[thick, gray!80, fill=white] (0,1.82) circle (2.2pt) node[below=2pt, font=\tiny, black] {$0$};
+        \node[blue!70!black, font=\tiny, above] at (-1.15,1.88) {$(-\infty,0)$};
+        \node[red!75!black, font=\tiny, above] at (1.15,1.88) {$(0,\infty)$};
+        \node[font=\tiny] at (0,1.05) {$\R \setminus \{0\}$: niespójna (2 składowe)};
+
+        % R^2 \ {0} na dole
+        \draw[thick, gray!65, fill=blue!7, rounded corners=6pt] (-2.1,-1.15) rectangle (2.1,0.75);
+        \draw[thick, red!75!black, fill=white] (0,-0.2) circle (2.4pt);
+        \node[red!75!black, font=\tiny, below right] at (0.03,-0.22) {$0$};
+        \fill[blue!70!black] (-1.35,-0.2) circle (1.8pt) node[left, font=\tiny] {$a$};
+        \fill[blue!70!black] (1.35,-0.2) circle (1.8pt) node[right, font=\tiny] {$b$};
+        \draw[thick, green!50!black] (-1.35,-0.2) to[out=55, in=125] (1.35,-0.2);
+        \node[font=\scriptsize] at (0,-1.52) {(a) $\R \setminus \{0\}$ (niesp.) vs $\R^2 \setminus \{0\}$ (spójna)};
+    \end{scope}
+
+    % Prawy: sinusoida topologa (spojna, lecz nie lukowo spojna)
+    \begin{scope}[xshift=7.4cm, yshift=-0.15cm]
+        \draw[->, gray!80] (-0.5,0) -- (3.9,0) node[right, black, font=\scriptsize] {$x$};
+        \draw[->, gray!80] (0,-1.25) -- (0,1.45) node[above, black, font=\scriptsize] {$y$};
+        % Odcinek graniczny {0} x [-1, 1]
+        \draw[ultra thick, red!75!black] (0,-0.95) -- (0,0.95);
+        \fill[red!75!black] (0,-0.95) circle (1.5pt) (0,0.95) circle (1.5pt);
+        \node[red!75!black, font=\tiny, left] at (-0.05,0.95) {$1$};
+        \node[red!75!black, font=\tiny, left] at (-0.05,-0.95) {$-1$};
+        % Wykres sin(1/x) dla x in (0, 1] z wyraźnymi, zagęszczającymi się oscylacjami
+        \fill[blue!70!black, opacity=0.22] (0.04,-0.95) rectangle (0.48,0.95);
+        \draw[thick, blue!70!black, domain=0.48:3.4, samples=340] plot (\x, {0.95*sin(deg(15.5/\x))});
+        \node[blue!70!black, font=\tiny] at (2.45,1.22) {$S = \{(x, \sin\frac{1}{x}) : x \in (0,1]\}$};
+        \node[font=\scriptsize] at (1.55,-1.37) {(b) Sinusoida topologa $\overline{S} = \cl S$ (spójna)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Przykłady i kontrprzykłady]\leavevmode
+    \begin{enumerate}[label=(\arabic*)]
+        \item \textbf{Przestrzenie spójne (jedna składowa spójna):} dowolne niepuste przedziały w $\R$, przestrzenie $\Rn$, nakłute przestrzenie $\Rn \setminus \{0\}$ dla $n \wlr 2$ (dowolne dwa punkty można połączyć łamaną omijającą $0$), sfery $S^n$ ($n \wlr 1$), kule w $\Rn$, a także skończone produkty przestrzeni spójnych.
+        \item \textbf{Sinusoida topologa:} $S = \setof{(x, \sin\tfrac{1}{x})}{x \in (0, 1]} \subs \R^2$ jest spójna jako ciągły obraz przedziału $(0, 1]$. Z Faktu~136.2(4) jej domknięcie $\overline{S} = S \cup (\{0\} \times [-1, 1])$ również jest \textbf{zbiorem spójnym}, mimo że nie jest łukowo spójne (punktu $(0, 0)$ nie da się połączyć ciągłą drogą w $\overline{S}$ z żadnym punktem ze zbioru $S$).
+        \item \textbf{Zbiory niespójne o skończenie wielu składowych:} $\R \setminus \{0\} = (-\infty, 0) \cup (0, \infty)$ ma dwie składowe $(-\infty, 0)$ i $(0, \infty)$; podprzestrzeń $[0, 1] \cup (2, 3) \subs \R$ ma dwie składowe $[0, 1]$ oraz $(2, 3)$ (w obu przypadkach składowe są jednocześnie domknięte i otwarte w rozważanej przestrzeni).
+        \item \textbf{Przestrzenie całkowicie niespójne (składowe jednopunktowe):} w przestrzeni $(\Q, |\cdot|)$ żaden zbiór zawierający dwa różne punkty $q_1 < q_2$ nie jest spójny (wybierając niewymierną liczbę $r \in (q_1, q_2)$, rozbijamy go na $(-\infty, r) \cap A$ i $(r, \infty) \cap A$). Składowymi $\Q$ są więc wyłącznie singletony $\{q\}$ --- są one domknięte, ale \emph{nie} są otwarte w $\Q$. Podobnie jest w $\R \setminus \Q$ i w zbiorze Cantora $\mathcal{C}$. W przestrzeni dyskretnej $(X, d_{\mathrm{dysk}})$ ($|X| \wlr 2$) składowymi są singletony $\{x\}$ (tu otwarto-domknięte).
+    \end{enumerate}
+\end{przyklad}
