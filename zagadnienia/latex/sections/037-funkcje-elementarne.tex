@@ -64,12 +64,14 @@ Wszystkie omawiane funkcje są \textbf{ciągłe} i klasy $C^\infty$ na swoich dz
         \node[font=\scriptsize] at (0,-2.52) {(c) $\tg x$ i $\operatorname{arctg} x$};
     \end{scope}
 \end{tikzpicture}
+\par\vspace{1pt}
+{\scriptsize Wykresy $\cos, \arccos$ oraz $\ctg, \operatorname{arcctg}$ wynikają z powyższych przez przesunięcia i odbicia: $\cos x = \sin(x+\tfrac{\pi}{2})$, $\arccos y = \tfrac{\pi}{2}-\arcsin y$, $\ctg x = -\tg(x-\tfrac{\pi}{2})$, $\operatorname{arcctg} y = \tfrac{\pi}{2}-\operatorname{arctg} y$.}
 \end{center}
 
-\vspace{-2pt}
+\vspace{-3pt}
 \begingroup
-\setlength{\tabcolsep}{2.3pt}
-\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.18}
 \scriptsize
 \noindent\begin{tabular}{@{}l l l l l l@{}}
 \toprule
@@ -80,10 +82,10 @@ $a^x\;(0<a<1)$ & $\R$ & $(0,\infty)$ & $\searrow$ na $\R$ & ściśle wypukła na
 $\log_a x\;(a>1)$ & $(0,\infty)$ & $\R$ & $\nearrow$ na $(0,\infty)$ & ściśle wklęsła na $(0,\infty)$ & $\frac{1}{x\ln a}\;\; ((\ln x)'=\frac{1}{x})$ \\
 $\log_a x\;(0<a<1)$ & $(0,\infty)$ & $\R$ & $\searrow$ na $(0,\infty)$ & ściśle wypukła na $(0,\infty)$ & $\frac{1}{x\ln a} < 0$ \\
 \midrule
-$\sin x$ & $\R$ & $[-1,1]$ & $\nearrow$ $[-\frac{\pi}{2}\!+\!2k\pi,\frac{\pi}{2}\!+\!2k\pi]$, $\searrow$ obok & wkl. $(2k\pi,(2k\!+\!1)\pi)$, wyp. $((2k\!-\!1)\pi,2k\pi)$ & $\cos x$ \\
-$\cos x$ & $\R$ & $[-1,1]$ & $\searrow$ $[2k\pi,\pi\!+\!2k\pi]$, $\nearrow$ obok & wkl. $(-\frac{\pi}{2}\!+\!2k\pi,\frac{\pi}{2}\!+\!2k\pi)$, wyp. $(\frac{\pi}{2}\!+\!2k\pi,\frac{3\pi}{2}\!+\!2k\pi)$ & $-\sin x$ \\
-$\tg x$ & $\R\setminus\{\frac{\pi}{2}\!+\!k\pi\}$ & $\R$ & $\nearrow$ na składowych & wkl. $(-\frac{\pi}{2}\!+\!k\pi,k\pi)$, wyp. $(k\pi,\frac{\pi}{2}\!+\!k\pi)$ & $\frac{1}{\cos^2 x}$ \\
-$\ctg x$ & $\R\setminus\{k\pi\}$ & $\R$ & $\searrow$ na składowych & wyp. $(k\pi,\frac{\pi}{2}\!+\!k\pi)$, wkl. $(\frac{\pi}{2}\!+\!k\pi,(k\!+\!1)\pi)$ & $-\frac{1}{\sin^2 x}$ \\
+$\sin x$ & $\R$ & $[-1,1]$ & $\nearrow$ $[-\frac{\pi}{2},\frac{\pi}{2}]+2k\pi$, $\searrow$ obok & wkl. $(0,\pi)+2k\pi$, wyp. $(-\pi,0)+2k\pi$ & $\cos x$ \\
+$\cos x$ & $\R$ & $[-1,1]$ & $\searrow$ $[0,\pi]+2k\pi$, $\nearrow$ obok & wkl. $(-\frac{\pi}{2},\frac{\pi}{2})+2k\pi$, wyp. $(\frac{\pi}{2},\frac{3\pi}{2})+2k\pi$ & $-\sin x$ \\
+$\tg x$ & $\R\setminus\{\frac{\pi}{2}\!+\!k\pi\}$ & $\R$ & $\nearrow$ na składowych & wkl. $(-\frac{\pi}{2},0)+k\pi$, wyp. $(0,\frac{\pi}{2})+k\pi$ & $\frac{1}{\cos^2 x}$ \\
+$\ctg x$ & $\R\setminus\{k\pi\}$ & $\R$ & $\searrow$ na składowych & wyp. $(0,\frac{\pi}{2})+k\pi$, wkl. $(\frac{\pi}{2},\pi)+k\pi$ & $-\frac{1}{\sin^2 x}$ \\
 \midrule
 $\arcsin x$ & $[-1,1]$ & $[-\frac{\pi}{2},\frac{\pi}{2}]$ & $\nearrow$ na $[-1,1]$ & wklęsła na $[-1,0]$, wypukła na $[0,1]$ & $\frac{1}{\sqrt{1-x^2}}\;(|x|<1)$ \\
 $\arccos x$ & $[-1,1]$ & $[0,\pi]$ & $\searrow$ na $[-1,1]$ & wypukła na $[-1,0]$, wklęsła na $[0,1]$ & $-\frac{1}{\sqrt{1-x^2}}\;(|x|<1)$ \\

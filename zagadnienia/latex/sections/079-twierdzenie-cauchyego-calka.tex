@@ -63,5 +63,5 @@ Dla przedziałami gładkiej krzywej $\gamma \colon [a, b] \to U$ (o długości $
 \end{zarys}
 
 \begin{uwaga}
-    Założenie jednospójności $U$ jest istotne: $f(z) = \frac{1}{z}$ jest holomorficzna na $\C \setminus \{0\}$, lecz $\int_{\abs{z}=1} \frac{\dd z}{z} = 2\pi i \neq 0$. Ponadto dowód Goursata \textbf{nie wymaga} założenia ciągłości $f'$ (wystarcza sama różniczkowalność zespolona w każdym punkcie $U$).
+    \emph{Przejście na obszar gwiaździsty względem $a \in U$:} kładziemy $F(z) := \int_{[a,z]} f(\zeta)\dd\zeta$. Z twierdzenia Goursata dla trójkąta o wierzchołkach $a, z, z+h$ otrzymujemy $F(z+h) - F(z) = \int_{[z, z+h]} f(\zeta)\dd\zeta$, skąd z ciągłości $f$ i oszacowania ML wynika $F'(z) = f(z)$ w $U$. Zatem $\int_\gamma f = F(\gamma(b)) - F(\gamma(a)) = 0$ dla każdej zamkniętej, przedziałami gładkiej krzywej $\gamma \subs U$. Założenie jednospójności $U$ jest istotne: $f(z) = \frac{1}{z}$ jest holomorficzna na $\C \setminus \{0\}$, lecz $\int_{\abs{z}=1} \frac{\dd z}{z} = 2\pi i \neq 0$. (Dowód Goursata nie wymaga ciągłości $f'$.)
 \end{uwaga}

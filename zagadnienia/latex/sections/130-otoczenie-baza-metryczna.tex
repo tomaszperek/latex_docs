@@ -23,7 +23,7 @@
 \begin{fakt}[Charakteryzacja bazy i aksjomaty przeliczalności]\leavevmode
     \begin{enumerate}[label=(\arabic*)]
         \item \textbf{Kryterium bycia bazą:} rodzina zbiorów otwartych $\B \subs \mathcal{T}_d$ jest bazą przestrzeni $(X, d)$ wtedy i tylko wtedy, gdy dla każdego zbioru otwartego $U \subs X$ i każdego punktu $x \in U$ istnieje zbiór bazowy $W \in \B$ taki, że $x \in W \subs U$.
-        \item \textbf{I aksjomat przeliczalności:} każda przestrzeń metryczna $(X, d)$ posiada w każdym punkcie $x_0 \in X$ przeliczalną bazę otoczeń, np. $\mathcal{B}(x_0) = \setof{B(x_0, 1/n)}{n \in \N}$.
+        \item \textbf{I aksjomat przeliczalności:} każda przestrzeń metryczna $(X, d)$ posiada w każdym punkcie $x_0 \in X$ przeliczalną bazę otoczeń, np. $\mathcal{B}(x_0) = \setof{B(x_0, 1/n)}{n \in \N_+}$.
         \item \textbf{II aksjomat przeliczalności:} mówimy, że przestrzeń metryczna spełnia II aksjomat przeliczalności, jeśli posiada \emph{przeliczalną} bazę $\B$. W przestrzeniach metrycznych jest to równoważne ośrodkowości (pyt. 131).
         \item \textbf{Ciągłość przez bazę:} odwzorowanie $\fun{f}{X}{Y}$ jest ciągłe $\iff$ dla każdego zbioru $W$ z ustalonej bazy $\B_Y$ przestrzeni $Y$ przeciwobraz $f^{-1}(W)$ jest otwarty w $X$.
     \end{enumerate}
@@ -73,7 +73,7 @@
 \begin{przyklad}[Przykłady otoczeń i baz przestrzeni metrycznych]\leavevmode
     \begin{enumerate}[label=(\arabic*)]
         \item \textbf{Otoczenia w $\R$ i w podprzestrzeni:} przedział $[0, 2]$ jest otoczeniem (nieotwartym) punktu $1$ w $(\R, |\cdot|)$, gdyż $1 \in (0, 2) \subs [0, 2]$, natomiast nie jest otoczeniem punktu $0$. W podprzestrzeni $[0, 1]$ zbiór $[0, \tfrac{1}{2}) = (-\tfrac{1}{2}, \tfrac{1}{2}) \cap [0, 1]$ \emph{jest} otoczeniem otwartym punktu $0$.
-        \item \textbf{Baza wszystkich kul otwartych:} w każdej przestrzeni metrycznej $(X, d)$ rodzina $\B = \{B(x, r) \colon x \in X,\, r > 0\}$ jest bazą (wprost z definicji zbioru otwartego). Bazą jest też mniejsza rodzina $\{B(x, 1/n) \colon x \in X,\, n \in \N\}$ (oraz rodzina kul o promieniach wymiernych $r \in \Q_+$).
+        \item \textbf{Baza wszystkich kul otwartych:} w każdej przestrzeni metrycznej $(X, d)$ rodzina $\B = \{B(x, r) \colon x \in X,\, r > 0\}$ jest bazą (wprost z definicji zbioru otwartego). Bazą jest też mniejsza rodzina $\{B(x, 1/n) \colon x \in X,\, n \in \N_+\}$ (oraz rodzina kul o promieniach wymiernych $r \in \Q_+$).
         \item \textbf{Przeliczalna baza w $(\Rn, d_e)$:} rodzina $\B_{\Q} = \setof{B(q, r)}{q \in \Q^n,\, r \in \Q_+}$ jest przeliczalną bazą $\Rn$. Istotnie, dla otwartego $U \subs \Rn$ i $x \in U$ istnieje $\eps > 0$ z $B(x, \eps) \subs U$. Z gęstości $\Q^n$ istnieje $q \in \Q^n$ takie, że $d_e(x, q) < \eps/3$; dobierając $r \in \Q \cap (\eps/3, \eps/2)$, mamy $x \in B(q, r)$, a dla $y \in B(q, r)$ zachodzi $d_e(y, x) \mlr d_e(y, q) + d_e(q, x) < \eps/2 + \eps/3 < \eps$, więc $B(q, r) \subs B(x, \eps) \subs U$. Inną przeliczalną bazą $\Rn$ są kostki otwarte $\prod_{i=1}^n (p_i, q_i)$ ($p_i, q_i \in \Q$, $p_i < q_i$).
         \item \textbf{Przestrzeń dyskretna $(X, d_{\mathrm{dysk}})$:} rodzina singletonów $\B = \setof{\{x\}}{x \in X}$ jest bazą (każdy $A \subs X$ spełnia $A = \bigcup_{x \in A} \{x\}$) i zawiera się w każdej innej bazie tej przestrzeni. Dla nieprzeliczalnego $X$ przestrzeń $(X, d_{\mathrm{dysk}})$ spełnia I aksjomat przeliczalności (bo $\mathcal{B}(x) = \{\{x\}\}$), ale \emph{nie} ma przeliczalnej bazy.
     \end{enumerate}

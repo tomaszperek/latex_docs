@@ -9,14 +9,14 @@
 \end{defi}
 
 \begin{uwaga}[Interpretacja częstościowa]
-    W statystyce klasycznej parametr $\theta$ jest \textbf{ustaloną, nielosową} liczbą, a losowy jest przedział $[L(X), U(X)]$. Dla konkretnej realizacji próby $x$ liczbowy przedział $[L(x), U(x)]$ albo zawiera $\theta$, albo nie --- niepoprawne jest zdanie, że „$\theta$ należy do $[L(x), U(x)]$ z prawdopodobieństwem $1-\alpha$”. Poprawnie: przy wielokrotnym niezależnym powtarzaniu procedury ok.\ $100(1-\alpha)\%$ wyznaczonych przedziałów pokryje prawdziwą wartość $\theta$.
+    Parametr $\theta$ jest \textbf{ustaloną, nielosową} liczbą, a losowy jest przedział $[L(X), U(X)]$: przy wielokrotnym powtarzaniu procedury ok.\ $100(1-\alpha)\%$ zrealizowanych przedziałów pokryje $\theta$ (niepoprawne jest zdanie, że „$\theta$ należy do konkretnego $[L(x), U(x)]$ z prawd.\ $1-\alpha$”).
 \end{uwaga}
 
 \begin{fakt}[Metoda funkcji centralnej]
     Aby skonstruować przedział ufności, szukamy \textbf{funkcji centralnej} (ang.\ \textit{pivotal quantity}) $Q(X, \theta)$, której rozkład pod $P_\theta$ \textbf{nie zależy od nieznanych parametrów} (w tym parametrów zakłócających). Dobieramy kwantyle $q_1 < q_2$ tego rozkładu tak, aby $\PP_\theta(q_1 \mlr Q(X, \theta) \mlr q_2) = 1 - \alpha$ (najczęściej po $\alpha/2$ w każdym ogonie), po czym (korzystając z monotoniczności $Q$) rozwiązujemy nierówność względem szacowanego parametru, otrzymując $\theta \in [L(X), U(X)]$.
 \end{fakt}
 
-\begin{przyklad}[Trzy klasyczne przedziały ufności w modelu $N(\mu, \sigma^2)$]
+\begin{przyklad}[Klasyczne przedziały ufności (model $N(\mu, \sigma^2)$ i frakcja)]
     Niech $X_1,\dots,X_n \stackrel{\mathrm{i.i.d.}}{\sim} N(\mu, \sigma^2)$ ($n \wlr 2$, $\sigma > 0$), $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$, $S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2$. Kwantyle rzędu $p$ rozkładów $N(0,1)$, $t(k)$ i $\chi^2(k)$ oznaczamy przez $u_p$, $t_{k,p}$ oraz $\chi^2_{k,p}$.
     \begin{enumerate}[label=(\arabic*)]
         \item \textbf{Dla $\mu$ przy znanym $\sigma$:} Funkcja centralna $Q = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \sim N(0,1)$. Z $\PP(|Q| \mlr u_{1-\alpha/2}) = 1-\alpha$:
@@ -28,12 +28,12 @@
               \begin{equation*}
                   \mu \in \left[\bar{X} - t_{n-1,\,1-\alpha/2}\frac{S}{\sqrt{n}},\;\; \bar{X} + t_{n-1,\,1-\alpha/2}\frac{S}{\sqrt{n}}\right].
               \end{equation*}
-              Przy małym $n$ mnożnik kwantylowy jest wyraźnie większy niż w (1) ($t_{n-1, 1-\alpha/2} > u_{1-\alpha/2}$), więc przeciętnie (oraz dla $S = \sigma$) przedział jest szerszy; przy $n\to\infty$ różnica zanika.
         \item \textbf{Dla $\sigma^2$ przy nieznanym $\mu$:} Z tw.\ Fishera $Q = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1)$. Z $\PP(\chi^2_{n-1,\alpha/2} \mlr Q \mlr \chi^2_{n-1,1-\alpha/2}) = 1-\alpha$ po odwróceniu nierówności otrzymujemy przedział niesymetryczny:
               \begin{equation*}
                   \sigma^2 \in \left[\frac{(n-1)S^2}{\chi^2_{n-1,\,1-\alpha/2}},\;\; \frac{(n-1)S^2}{\chi^2_{n-1,\,\alpha/2}}\right]
               \end{equation*}
               (dla $\sigma$ bierzemy pierwiastki końców; przy znanym $\mu$ zastępujemy $(n-1)S^2$ przez $\sum(X_i-\mu)^2$ i $n-1$ przez $n$).
+        \item \textbf{Asymptotyczny dla frakcji $p$ (model $B(1, p)$, duże $n$):} dla $\hat{p} = \bar{X}$ z CTG i lematu Słuckiego $\frac{\hat{p}-p}{\sqrt{\hat{p}(1-\hat{p})/n}} \xrightarrow{d} N(0,1)$, więc $p \in \bigl[\hat{p} - u_{1-\alpha/2}\sqrt{\hat{p}(1-\hat{p})/n},\; \hat{p} + u_{1-\alpha/2}\sqrt{\hat{p}(1-\hat{p})/n}\bigr]$ na poziomie $\approx 1-\alpha$.
     \end{enumerate}
 \end{przyklad}
 

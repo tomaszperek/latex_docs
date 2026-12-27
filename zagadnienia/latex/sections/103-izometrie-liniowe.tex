@@ -68,7 +68,7 @@
     Każda izometria ma podprzestrzeń niezmienniczą $W \subs V$ wymiaru $1$ lub $2$. Istotnie, $p_F$ ma nad $\C$ pierwiastek $\lambda$:
     \begin{itemize}
         \item jeśli $\lambda \in \R$, to z $\abs{\lambda} = 1$ mamy $\lambda \in \{1, -1\}$, a $W = \lin(e)$ dla unormowanego wektora własnego $e$ daje blok $1$ lub $-1$;
-        \item jeśli $\lambda = e^{i\varphi} \notin \R$ ($\varphi \in (0, \pi)$) z wektorem własnym $z = u + iw \in \C^n$ ($u, w \in \Rn$, po utożsamieniu $V \cong \Rn$ w bazie o.n.), to $F(u) = u\cos\varphi - w\sin\varphi$ i $F(w) = u\sin\varphi + w\cos\varphi$, więc $W = \lin(u, w)$ jest $F$-niezmiennicza; z ortogonalności wektorów własnych dla $e^{\pm i\varphi}$ mamy $\inner{z}{\bar{z}} = (\norm{u}^2 - \norm{w}^2) + 2i\inner{u}{w} = 0$, więc $u \perp w$ i $\norm{u} = \norm{w}$, a w bazie o.n.\ $(u/\norm{u}, -w/\norm{w})$ macierz $F|_W$ wynosi $R_\varphi$.
+        \item jeśli $\lambda = e^{i\varphi} \notin \R$ ($\varphi \in (0, \pi)$) z wektorem własnym $z = u + iw \in \C^n$ ($u, w \in \Rn$, po utożsamieniu $V \cong \Rn$ w bazie o.n.\ oraz $F$ z macierzą ortogonalną $Q$), to $F(u) = u\cos\varphi - w\sin\varphi$ i $F(w) = u\sin\varphi + w\cos\varphi$, więc $W = \lin(u, w)$ jest $F$-niezmiennicza; ponieważ $z^T z = (Qz)^T(Qz) = \lambda^2 z^T z$ i $\lambda^2 = e^{2i\varphi} \neq 1$, mamy $z^T z = (\norm{u}^2 - \norm{w}^2) + 2i\inner{u}{w} = 0$, więc $u \perp w$ i $\norm{u} = \norm{w}$, a w bazie o.n.\ $(u/\norm{u}, -w/\norm{w})$ macierz $F|_W$ wynosi $R_\varphi$.
     \end{itemize}
     Ponieważ $F$ jest izometrią i $F(W) = W$, dla $x \in W^\perp$ i $y = F(w) \in W$ mamy $\inner{F(x)}{y} = \inner{F(x)}{F(w)} = \inner{x}{w} = 0$, więc $W^\perp$ też jest $F$-niezmiennicza; indukcja po $\dim V$ daje żądaną bazę o.n.
 \end{zarys}

@@ -4,7 +4,7 @@
     Niech $X \neq \emptyset$.
     \begin{enumerate}[label=(\arabic*)]
         \item \textbf{Ciałem (algebrą)} podzbiorów $X$ nazywamy rodzinę $\F \subs \Pow(X)$ taką, że: (i) $\emptyset \in \F$; (ii) $\forall_{A \in \F}\; X \setminus A \in \F$; (iii) $\forall_{A, B \in \F}\; A \cup B \in \F$ (stąd $X \in \F$ i zamkniętość na skończone sumy, przekroje, różnice).
-        \item \textbf{$\sigma$-ciałem ($\sigma$-algebrą)} podzbiorów $X$ nazywamy rodzinę $\M \subs \Pow(X)$ spełniającą (i)--(ii) oraz: (iii) $\forall_{\{A_n\}_{n=1}^\infty \subs \M}\; \bigcup_{n=1}^\infty A_n \in \M$. Parę $(X, \M)$ nazywamy \textbf{przestrzenią mierzalną}, a elementy $\M$ --- zbiorami $\M$-mierzalnymi. Z praw De Morgana $\M$ jest też zamknięte na przeliczalne przekroje.
+        \item \textbf{$\sigma$-ciałem ($\sigma$-algebrą)} podzbiorów $X$ nazywamy rodzinę $\M \subs \Pow(X)$ spełniającą (i)--(ii) oraz: (iii) dla każdego ciągu $\{A_n\}_{n=1}^\infty \subs \M$ zachodzi $\bigcup_{n=1}^\infty A_n \in \M$. Parę $(X, \M)$ nazywamy \textbf{przestrzenią mierzalną}, a elementy $\M$ --- zbiorami $\M$-mierzalnymi. Z praw De Morgana $\M$ jest też zamknięte na przeliczalne przekroje.
     \end{enumerate}
     Każde $\sigma$-ciało jest ciałem ($A_n = \emptyset$ dla $n \wlr 3$). Najmniejsze $\sigma$-ciało zawierające $\mathcal{G} \subs \Pow(X)$ oznaczamy $\sigma(\mathcal{G})$; w szczególności \textbf{$\sigma$-ciało borelowskie} to $\B(\Rn) := \sigma(\mathrm{top}(\Rn))$.
 \end{defi}
@@ -56,7 +56,7 @@
 
 \begin{przyklad}[Ciała, $\sigma$-ciała i miary]\leavevmode
     \begin{enumerate}[label=(\arabic*)]
-        \item \textbf{Ciało niebędące $\sigma$-ciałem:} rodzina $\F$ podzbiorów $\N$ skończonych lub o skończonym dopełnieniu jest ciałem, ale nie $\sigma$-ciałem, bo $\{2n\} \in \F$, natomiast $\bigcup_{n=1}^\infty \{2n\} = 2\N \notin \F$.
+        \item \textbf{Ciało niebędące $\sigma$-ciałem:} rodzina $\F$ podzbiorów $\N$ skończonych lub o skończonym dopełnieniu jest ciałem, ale nie $\sigma$-ciałem, bo $\{2n\} \in \F$, natomiast $\bigcup_{n=0}^\infty \{2n\} = 2\N \notin \F$.
         \item \textbf{Trywialne $\sigma$-ciała:} $\{\emptyset, X\}$ (najmniejsze) oraz $\Pow(X)$ (największe); ponadto $\B(\Rn)$ i $\sigma$-ciało Lebesgue'a $\mathcal{L}(\Rn)$.
         \item \textbf{Miara Diraca} $\delta_{x_0}$ na $(X, \Pow(X))$ skupiona w $x_0 \in X$: $\delta_{x_0}(A) = 1$, gdy $x_0 \in A$, oraz $\delta_{x_0}(A) = 0$, gdy $x_0 \notin A$ (miara probabilistyczna).
         \item \textbf{Miara licząca} $\mu_{\#}$ na $(X, \Pow(X))$: $\mu_{\#}(A) = |A|$ dla $A$ skończonych oraz $\mu_{\#}(A) = +\infty$ dla $A$ nieskończonych ($\sigma$-skończona wtedy i tylko wtedy, gdy $X$ jest co najwyżej przeliczalny).

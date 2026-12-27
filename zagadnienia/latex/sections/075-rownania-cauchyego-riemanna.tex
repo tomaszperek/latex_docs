@@ -37,16 +37,17 @@ Niech $U \subs \C$ będzie zbiorem otwartym, $z_0 = x_0 + i y_0 \in U$, a $\fun{
 \end{zarys}
 
 \begin{uwaga}[Czy równania C--R w punkcie wystarczają?]\leavevmode\par\vspace{1pt}
-    \noindent\begin{minipage}[c]{0.66\textwidth}
-        \textbf{Nie.} Samo istnienie pochodnych cząstkowych i spełnienie równań C--R w punkcie $z_0$ \textbf{nie wystarcza} do istnienia $f'(z_0)$ (nie gwarantuje różniczkowalności w $\R^2$ ani nawet ciągłości).
+    \noindent\begin{minipage}[c]{0.69\textwidth}
+        \textbf{Nie.} Samo istnienie pochodnych cząstkowych i spełnienie równań C--R w $z_0$ \textbf{nie wystarcza} do istnienia $f'(z_0)$ (nie gwarantuje różniczkowalności w $\R^2$ ani nawet ciągłości).
         \begin{itemize}
-            \item \textbf{Przykład 1:} $f(x+iy) := \sqrt{\abs{xy}}$ (ciągła na $\C$). Ponieważ $f(x) = f(iy) = 0$ dla $x, y \in \R$, mamy $u_x = u_y = v_x = v_y = 0$ w $(0,0)$ (równania C--R spełnione). Jednak dla $h = t(1+i)$ ($t > 0$) zachodzi $\frac{f(h) - f(0)}{h} = \frac{t}{t(1+i)} = \frac{1}{1+i} \neq 0 = \lim_{t\to 0}\frac{f(t)-f(0)}{t}$, więc $f'(0)$ nie istnieje.
-            \item \textbf{Przykład 2:} $g(z) := \frac{z^5}{\abs{z}^4}$ dla $z \neq 0$, $g(0) := 0$. Funkcja jest ciągła w $0$, $g(t) = t$ i $g(it) = it$, skąd $u_x = v_y = 1$, $u_y = v_x = 0$ w $0$ (C--R spełnione). Natomiast dla $z = t e^{i\pi/4}$ ($t > 0$) mamy $\frac{g(z)}{z} = e^{i\pi} = -1 \neq 1$, więc $g'(0)$ nie istnieje.
+            \item \textbf{Przykład 1:} $f(x+iy) := \sqrt{\abs{xy}}$ (ciągła na $\C$). Ponieważ $f(x) = f(iy) = 0$ dla $x, y \in \R$, mamy $u_x = u_y = v_x = v_y = 0$ w $(0,0)$ (C--R spełnione). Jednak dla $h = t(1+i)$ ($t > 0$) zachodzi $\frac{f(h)}{h} = \frac{1}{1+i} \neq 0$, więc $f'(0)$ nie istnieje.
+            \item \textbf{Przykład 2:} $g(z) := \frac{z^5}{\abs{z}^4}$ ($z \neq 0$), $g(0) := 0$ (ciągła w $0$). Mamy $g(t) = t$, $g(it) = it$, skąd $u_x = v_y = 1$, $u_y = v_x = 0$ w $0$ (C--R spełnione), lecz dla $z = t e^{i\pi/4}$ ($t > 0$) jest $\frac{g(z)}{z} = -1 \neq 1$, więc $g'(0)$ nie istnieje.
+            \item \textbf{Przykład 3 (brak ciągłości):} $h(x+iy) := \frac{xy}{x^2+y^2}$ ($z \neq 0$), $h(0) := 0$ (lub $e^{-z^{-4}}$ z $0$ w $0$). Na osiach $h(t) = h(it) = 0$ (C--R w $0$), lecz $h(t+it) = \frac{1}{2} \not\to 0$, więc $h$ nie jest ciągła w $0$.
         \end{itemize}
     \end{minipage}\hfill
-    \begin{minipage}[c]{0.32\textwidth}
+    \begin{minipage}[c]{0.29\textwidth}
         \centering
-        \begin{tikzpicture}[scale=0.76, transform shape]
+        \begin{tikzpicture}[scale=0.70, transform shape]
             \draw[-{Stealth[length=4pt]}, gray!70!black] (-1.5, 0) -- (2.0, 0) node[right, font=\scriptsize] {$\re$};
             \draw[-{Stealth[length=4pt]}, gray!70!black] (0, -1.1) -- (0, 1.9) node[above, font=\scriptsize] {$\im$};
             \fill[blue!70!black] (0, 0) circle (2.2pt) node[below left, font=\scriptsize] {$z_0$};

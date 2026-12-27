@@ -13,9 +13,9 @@
     \begin{enumerate}[label=(\arabic*)]
         \item $(X, d)$ jest \textbf{zwarta} (każde pokrycie otwarte ma podpokrycie skończone);
         \item $(X, d)$ jest \textbf{ciągowo zwarta}: każdy ciąg $(x_n)_{n=1}^{\infty}$ elementów przestrzeni $X$ posiada podciąg $(x_{n_k})_{k=1}^{\infty}$ zbieżny do pewnego punktu $x \in X$;
-        \item $(X, d)$ jest \textbf{zupełna} i \textbf{całkowicie ograniczona} (tzn. dla każdego $\eps > 0$ istnieje skończona $\eps$-sieć --- skończone pokrycie $X$ kulami otwartymi o promieniu $\eps$);
-        \item każda niepusta rodzina scentrowana zbiorów domkniętych w $X$ (tzn. taka, której każdy skończony przekrój jest niepusty) ma niepusty przekrój.
+        \item $(X, d)$ jest \textbf{zupełna} i \textbf{całkowicie ograniczona} (tzn. dla każdego $\eps > 0$ istnieje skończona $\eps$-sieć --- skończone pokrycie $X$ kulami otwartymi o promieniu $\eps$).
     \end{enumerate}
+    \emph{Szkic $(1) \Rightarrow (2)$:} gdyby $(x_n)$ nie miał podciągu zbieżnego, to każdy $x \in X$ miałby kulę $B(x, r_x)$ zawierającą $x_n$ tylko dla skończenie wielu indeksów $n$; skończone podpokrycie $\{B(x_i, r_{x_i})\}_{i=1}^k$ zawierałoby wtedy $x_n$ tylko dla skończenie wielu $n$ --- sprzeczność.
 \end{tw}
 
 \begin{tw}[Twierdzenie Heinego--Borela]
@@ -60,9 +60,9 @@
 
 \begin{przyklad}[Przykłady przestrzeni zwartych i kontrprzykłady]\leavevmode
     \begin{enumerate}[label=(\arabic*)]
-        \item \textbf{Zwarte:} każda przestrzeń skończona; zbiór $K = \{0\} \cup \setof{1/n}{n \in \N} \subs \R$ (domknięty i ograniczony; zbiór pokrycia zawierający $0$ pokrywa wszystkie $1/n$ od pewnego $N$); przedział $[a, b]$, kostka $\prod_{i=1}^n [a_i, b_i]$, kula domknięta $\overline{B}(0, R)$, sfera $S^{n-1} \subs \Rn$ oraz trójkowy zbiór Cantora $\mathcal{C} \subs [0, 1]$.
+        \item \textbf{Zwarte:} każda przestrzeń skończona; zbiór $K = \{0\} \cup \setof{1/n}{n \in \N_+} \subs \R$ (domknięty i ograniczony; zbiór pokrycia zawierający $0$ pokrywa wszystkie $1/n$ od pewnego $N$); przedział $[a, b]$, kostka $\prod_{i=1}^n [a_i, b_i]$, kula domknięta $\overline{B}(0, R)$, sfera $S^{n-1} \subs \Rn$ oraz trójkowy zbiór Cantora $\mathcal{C} \subs [0, 1]$.
         \item \textbf{Niezwarte --- $(0, 1) \subs \R$:} pokrycie $\mathcal{U} = \setof{(1/n, 1)}{n \wlr 2}$ bez podpokrycia skończonego (rys.); ciąg $x_n = \frac{1}{n+1}$ zbiega w $\R$ do $0 \notin (0, 1)$, więc nie ma podciągu zbieżnego w $(0, 1)$.
-        \item \textbf{Niezwarte --- $(\R, |\cdot|)$:} pokrycie $\setof{(-n, n)}{n \in \N}$ bez podpokrycia skończonego; ciąg $x_n = n$ nie ma podciągu zbieżnego (brak ograniczoności).
+        \item \textbf{Niezwarte --- $(\R, |\cdot|)$:} pokrycie $\setof{(-n, n)}{n \in \N_+}$ bez podpokrycia skończonego; ciąg $x_n = n$ nie ma podciągu zbieżnego (brak ograniczoności).
         \item \textbf{Niezwarte --- nieskończona przestrzeń dyskretna $(X, d_{\mathrm{dysk}})$:} jest zupełna i ograniczona ($\diam X = 1$), ale pokrycie $\setof{\{x\}}{x \in X}$ nie ma podpokrycia skończonego (różnowartościowy ciąg ma $d(x_n, x_m) = 1$, brak podciągu zbieżnego).
         \item \textbf{Niezwarte --- kula domknięta $\overline{B}(0, 1)$ w $\ell^2$:} domknięta i ograniczona, lecz niezwarta --- ciąg wersorów bazy standardowej $e_n$ spełnia $\norm{e_n - e_m}_2 = \sqrt{2}$ ($n \neq m$), więc nie ma podciągu zbieżnego (brak całkowitej ograniczoności).
     \end{enumerate}

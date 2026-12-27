@@ -9,7 +9,7 @@ Niech $(\Omega, \F, \PP)$ będzie przestrzenią probabilistyczną, a $\fun{X}{\O
     \]
     gdzie $X^+ = \max(X, 0)$, $X^- = \max(-X, 0)$. (Dla $X \wlr 0$ wartość $\EE X \in [0, +\infty]$ istnieje zawsze; dopuszcza się też $\EE X = \pm\infty$, gdy dokładnie jedna z całek $\EE X^+, \EE X^-$ jest nieskończona.) W szczególności:
     \begin{itemize}
-        \item \textbf{zmienna dyskretna} o parami różnych wartościach $\{x_k\}_{k\in I}$ ($I$ przeliczalny) i prawdopodobieństwach $p_k = \PP(X = x_k)$ ($\sum_{k\in I} p_k = 1$): jeśli szereg jest \textbf{bezwzględnie zbieżny}, tj.\ $\sum_{k\in I} |x_k|\,p_k < \infty$ (co zapewnia niezależność sumy od kolejności składników), to $\EE X = \sum_{k\in I} x_k\,p_k$;
+        \item \textbf{zmienna dyskretna} o parami różnych wartościach $\{x_k\}_{k\in I}$ ($I$ co najwyżej przeliczalny) i prawdopodobieństwach $p_k = \PP(X = x_k)$ ($\sum_{k\in I} p_k = 1$): jeśli szereg jest \textbf{bezwzględnie zbieżny}, tj.\ $\sum_{k\in I} |x_k|\,p_k < \infty$ (co zapewnia niezależność sumy od kolejności składników), to $\EE X = \sum_{k\in I} x_k\,p_k$;
         \item \textbf{zmienna ciągła} o gęstości $f_X\colon \R \to [0, \infty)$: jeśli $\int_{-\infty}^{+\infty} |x|\,f_X(x)\dd x < \infty$, to $\EE X = \int_{-\infty}^{+\infty} x\,f_X(x)\dd x$.
     \end{itemize}
 \end{defi}

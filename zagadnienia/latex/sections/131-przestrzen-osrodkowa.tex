@@ -13,12 +13,12 @@
         \item \textbf{Charakteryzacja przez bazę:} przestrzeń metryczna $(X, d)$ jest ośrodkowa wtedy i tylko wtedy, gdy posiada \textbf{przeliczalną bazę} (spełnia II aksjomat przeliczalności).
         \item \textbf{Dziedziczność:} każda podprzestrzeń $(Y, d|_{Y\times Y})$ przestrzeni metrycznej ośrodkowej $(X, d)$ jest ośrodkowa. \emph{(Uwaga: w ogólnych przestrzeniach topologicznych ośrodkowość nie jest dziedziczna!)}
         \item \textbf{Ciągłe obrazy:} jeśli $\fun{f}{X}{Y}$ jest ciągłą surjekcją i $X$ jest ośrodkowa, to $Y$ jest ośrodkowa (bo dla gęstego $D \subs X$ zbiór $f(D)$ jest przeliczalny i spełnia $Y = f(\cl D) \subs \cl f(D)$). W szczególności ośrodkowość jest niezmiennikiem topologicznym.
-        \item \textbf{Zwartość a ośrodkowość:} każda przestrzeń metryczna zwarta jest ośrodkowa (dla każdego $n \in \N$ istnieje skończona $\tfrac{1}{n}$-sieć $F_n$, a wówczas $D = \bigcup_{n=1}^{\infty} F_n$ jest przeliczalny i gęsty).
+        \item \textbf{Zwartość a ośrodkowość:} każda przestrzeń metryczna zwarta jest ośrodkowa (dla każdego $n \in \N_+$ istnieje skończona $\tfrac{1}{n}$-sieć $F_n$, a wówczas $D = \bigcup_{n=1}^{\infty} F_n$ jest przeliczalny i gęsty).
     \end{enumerate}
 \end{tw}
 
 \begin{zarys}[Dowód (1) i (2)]
-    \emph{(1, $\Rightarrow$):} jeśli $D \subs X$ jest przeliczalny i gęsty, to rodzina $\B = \setof{B(a, 1/n)}{a \in D,\, n \in \N}$ jest przeliczalna i jest bazą: dla otwartego $U$ i $x \in U$ dobieramy $n \in \N$ z $B(x, 2/n) \subs U$ oraz $a \in D \cap B(x, 1/n)$, skąd $x \in B(a, 1/n) \subs B(x, 2/n) \subs U$.
+    \emph{(1, $\Rightarrow$):} jeśli $D \subs X$ jest przeliczalny i gęsty, to rodzina $\B = \setof{B(a, 1/n)}{a \in D,\, n \in \N_+}$ jest przeliczalna i jest bazą: dla otwartego $U$ i $x \in U$ dobieramy $n \in \N_+$ z $B(x, 2/n) \subs U$ oraz $a \in D \cap B(x, 1/n)$, skąd $x \in B(a, 1/n) \subs B(x, 2/n) \subs U$.
     \emph{(1, $\Leftarrow$):} mając przeliczalną bazę $\B$, wybieramy po jednym punkcie z każdego niepustego zbioru $W \in \B$; powstały zbiór jest przeliczalny i przecina każdy niepusty zbiór otwarty, więc jest gęsty.
     \emph{(2):} jeśli $\B$ jest przeliczalną bazą $X$, to $\B_Y = \setof{W \cap Y}{W \in \B}$ jest przeliczalną bazą podprzestrzeni $Y$, więc z (1) przestrzeń $Y$ jest ośrodkowa.
 \end{zarys}
@@ -26,7 +26,7 @@
 \begin{przyklad}[Przykłady przestrzeni metrycznych ośrodkowych]\leavevmode
     \begin{enumerate}[label=(\arabic*)]
         \item \textbf{Przestrzenie euklidesowe $\Rn$ i $\C^n$:} zbiór $\Q^n$ jest przeliczalny i gęsty w $(\Rn, d_e)$ (odpowiednio $(\Q + i\Q)^n$ w $\C^n$). Na mocy dziedziczności każda podprzestrzeń $\Rn$ (np. $\R \setminus \Q$, sfera $S^{n-1}$, zbiór Cantora) jest ośrodkowa.
-        \item \textbf{Przestrzeń rzeczywistych funkcji ciągłych $(C([a, b]), d_\infty)$} z metryką supremum $d_\infty(f, g) = \sup_{x \in [a,b]} |f(x) - g(x)|$: na mocy twierdzenia Weierstrassa każdą funkcję ciągłą na $[a, b]$ można przybliżać jednostajnie wielomianami, a każdy wielomian --- wielomianem o współczynnikach wymiernych. Zatem przeliczalny zbiór $\Q[x]$ jest gęsty w $C([a, b])$.
+        \item \textbf{Przestrzeń funkcji ciągłych $(C([a, b]), d_\infty)$} z metryką supremum $d_\infty(f, g) = \sup_{x \in [a,b]} |f(x) - g(x)|$: na mocy twierdzenia Weierstrassa każdą funkcję ciągłą na $[a, b]$ można przybliżać jednostajnie wielomianami, a każdy wielomian --- wielomianem o współczynnikach wymiernych. Zatem przeliczalny zbiór $\Q[x]$ jest gęsty w $C([a, b])$.
         \item \textbf{Rzeczywiste przestrzenie ciągowe $(\ell^p, d_p)$ dla $1 \mlr p < \infty$,} gdzie $\ell^p = \setof{(x_k)}{\sum_{k=1}^\infty |x_k|^p < \infty}$ i $d_p(x, y) = \bigl(\sum_{k=1}^\infty |x_k - y_k|^p\bigr)^{1/p}$: zbiór $D = \bigcup_{N=1}^\infty \setof{(q_1, \dots, q_N, 0, 0, \dots)}{q_j \in \Q}$ jest przeliczalny i gęsty (ogon szeregu $\sum_{k>N} |x_k|^p \to 0$ przy $N \to \infty$, a pierwsze $N$ współrzędnych aproksymujemy liczbami wymiernymi; nad $\C$ bierzemy $\Q + i\Q$).
     \end{enumerate}
 \end{przyklad}

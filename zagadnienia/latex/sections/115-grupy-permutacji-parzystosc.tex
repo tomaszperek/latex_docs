@@ -17,7 +17,7 @@
     \[
         (a_1\, a_2\, \dots\, a_k) = (a_1\, a_k)(a_1\, a_{k-1})\cdots(a_1\, a_3)(a_1\, a_2).
     \]
-    Istotnie: $a_1 \mapsto a_2$ (dalej $a_2$ stałe); dla $2 \mlr j \mlr k-1$ element $a_j$ przechodzi przez $(a_1\, a_j)$ na $a_1$, a w kolejnym kroku przez $(a_1\, a_{j+1})$ na $a_{j+1}$; wreszcie $a_k \mapsto a_1$ w ostatniej transpozycji. Dla $\sigma = \id$ mamy $\id = (1\,2)(1\,2)$ (lub złożenie $0$ transpozycji).
+    Istotnie: $a_1 \mapsto a_2$ (dalej $a_2$ stałe); dla $2 \mlr j \mlr k-1$ element $a_j$ przechodzi przez $(a_1\, a_j)$ na $a_1$, a w kolejnym kroku przez $(a_1\, a_{j+1})$ na $a_{j+1}$; wreszcie $a_k \mapsto a_1$ w ostatniej transpozycji. Dla $\sigma = \id$ mamy $\id = (1\,2)(1\,2)$.
 \end{dow}
 
 \begin{tw}[Parzystość i znak permutacji --- poprawność definicji]
@@ -27,6 +27,7 @@
         \item jeśli $\sigma = \tau_1 \circ \dots \circ \tau_m$ jest dowolnym rozkładem $\sigma$ na transpozycje, to $\sgn(\sigma) = (-1)^m$ --- w szczególności \textbf{parzystość liczby transpozycji nie zależy od rozkładu};
         \item równoważnie $\sgn(\sigma) = (-1)^{I(\sigma)}$, gdzie $I(\sigma) := |\setof{(i,j)}{1 \mlr i < j \mlr n \wedge \sigma(i) > \sigma(j)}|$ to \textbf{liczba inwersji} permutacji $\sigma$.
     \end{enumerate}
+    \emph{Szkic dowodu:} dla $i < j$ czynnik $x_{\sigma(i)} - x_{\sigma(j)}$ jest równy $\pm$ pewnemu czynnikowi $\Delta$, każdy czynnik $\Delta$ pojawia się raz, a znak ,,$-$'' dokładnie dla inwersji; stąd $\sigma \cdot \Delta = (-1)^{I(\sigma)}\Delta$, czyli (3). Z $(\sigma\tau)\cdot\Delta = \sigma\cdot(\tau\cdot\Delta)$ odwzorowanie $\sgn$ jest homomorfizmem; transpozycja $(a\,b)$ ($a < b$) ma $2(b-a)-1$ inwersji, więc $\sgn(a\,b) = -1$, co daje (1), a (2) wynika z (1).
 \end{tw}
 
 \begin{defi}[Permutacje parzyste, nieparzyste i grupa alternująca $A_n$]
@@ -41,12 +42,12 @@
         \]
         Liczba inwersji wynosi $I(\sigma) = 5$: pary $(1,3)$, $(1,4)$, $(2,3)$, $(2,4)$, $(3,4)$ (odpowiadają dokładnie $5$ przecięciom na diagramie strzałkowym). Zatem $\sgn(\sigma) = (-1)^3 = (-1)^5 = -1$, czyli $\sigma$ jest \textbf{nieparzysta}.
 
-        \emph{Inne przykłady grup permutacji:} $A_4$ ($|A_4|=12$), grupa czwórkowa Kleina $V_4 = \{\id, (12)(34), (13)(24), (14)(23)\} \trianglelefteq A_4$, grupa diedralna $D_4 \mlr S_4$ (izometrie kwadratu, $|D_4|=8$). Z tw. Cayleya każda grupa skończona $G$ jest izomorficzna z pewną podgrupą $S_{|G|}$.
+        \emph{Inne przykłady grup permutacji:} $A_4$ ($|A_4|=12$), grupa czwórkowa Kleina $V_4 = \{\id, (12)(34), (13)(24), (14)(23)\} \trianglelefteq A_4$, grupa diedralna $D_4 \mlr S_4$ (izometrie kwadratu, $|D_4|=8$).
     \end{minipage}\hfill
     \begin{minipage}[t]{0.43\textwidth}
         \vspace{0pt}
         \centering
-        \begin{tikzpicture}[scale=0.84, transform shape,
+        \begin{tikzpicture}[scale=0.78, transform shape,
             v/.style={circle, draw=blue!70!black, fill=blue!10, thick, minimum size=15pt, inner sep=1pt, font=\scriptsize\bfseries}]
             % Diagram dwudzielny (inwersje = przecięcia)
             \node[font=\scriptsize\bfseries, blue!70!black] at (0.85, 2.75) {Diagram $\sigma$ ($5$ przecięć)};

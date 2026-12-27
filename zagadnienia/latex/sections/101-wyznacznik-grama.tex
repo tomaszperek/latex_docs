@@ -20,22 +20,23 @@
     (4) Gdy układ jest liniowo zależny, z (3) mamy $\Gamma = 0 \mlr \prod_{i=1}^k \norm{v_i}^2$ (dla wektorów niezerowych nierówność jest ostra). Dla układu liniowo niezależnego z twierdzenia Pitagorasa $\norm{w_i}^2 \mlr \norm{v_i}^2$ (z równością $\iff v_i \perp \lin(v_1,\dots,v_{i-1})$), co po wymnożeniu daje nierówność Hadamarda.
 \end{zarys}
 
-\noindent\begin{minipage}[t]{0.57\textwidth}
+\noindent\begin{minipage}[t]{0.60\textwidth}
     \vspace{0pt}
     \begin{tw}[Odległość wektora od podprzestrzeni]
-        Niech $W = \lin(v_1, \dots, v_k) \subs V$, gdzie $(v_1, \dots, v_k)$ jest układem liniowo niezależnym, a $P = \operatorname{proj}_W$ rzutem ortogonalnym na $W$. Dla każdego $v \in V$ zachodzi
+        Dla liniowo niezależnego $(v_1, \dots, v_k)$, $W = \lin(v_1, \dots, v_k)$ i rzutu ortogonalnego $P = \operatorname{proj}_W$ zachodzi
         \[
             \dist(v, W) = \norm{v - P(v)} = \sqrt{\frac{\Gamma(v_1, \dots, v_k, v)}{\Gamma(v_1, \dots, v_k)}}.
         \]
+        {\small (Dowód: $v - Pv = v - \sum c_i v_i$, więc z (1) $\Gamma(v_1,\dots,v_k,v) = \Gamma(v_1,\dots,v_k, v-Pv)$; z $v-Pv \perp W$ macierz Grama jest blokowo-diagonalna, skąd $\Gamma(v_1,\dots,v_k,v) = \Gamma(v_1,\dots,v_k)\norm{v-Pv}^2$.)}
     \end{tw}
     \begin{fakt}[Interpretacja geometryczna --- objętość]
-        Objętość $k$-wymiarowa równoległościanu $R(v_1, \dots, v_k) = \setof{\sum_{i=1}^k t_i v_i}{t_i \in [0, 1]}$ wynosi $\operatorname{vol}_k(v_1, \dots, v_k) = \sqrt{\Gamma(v_1, \dots, v_k)}$ (spełnia rekurencję „podstawa $\times$ wysokość”: $\operatorname{vol}_k = \norm{v_k - P(v_k)}\operatorname{vol}_{k-1}$). Dla $k = 2$: $\sqrt{\Gamma(v_1, v_2)} = \norm{v_1}\norm{v_2}\sin\alpha$ (pole równoległoboku). W $(\Rn, \inner{\cdot}{\cdot}_{\mathrm{st}})$ dla macierzy $A = [v_1, \dots, v_n]$ mamy $G = A^T A$, skąd $\operatorname{vol}_n(v_1, \dots, v_n) = \abs{\det A}$.
+        Objętość $k$-wymiarowa równoległościanu $R(v_1, \dots, v_k) = \setof{\sum_{i=1}^k t_i v_i}{t_i \in [0, 1]}$ wynosi $\operatorname{vol}_k = \sqrt{\Gamma(v_1, \dots, v_k)}$. Dla $k = 2$: $\sqrt{\Gamma(v_1, v_2)} = \norm{v_1}\norm{v_2}\sin\alpha$ (pole równoległoboku). W $\Rn$ dla $A = [v_1, \dots, v_n]$ mamy $G = A^T A$, skąd $\operatorname{vol}_n = \abs{\det A}$.
     \end{fakt}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.40\textwidth}
+\begin{minipage}[t]{0.38\textwidth}
     \vspace{10pt}
     \centering
-    \begin{tikzpicture}[scale=0.74, transform shape]
+    \begin{tikzpicture}[scale=0.69, transform shape]
         \coordinate (O) at (0,0);
         \coordinate (V1) at (3.9,0);
         \coordinate (V2) at (1.1,2.2);
