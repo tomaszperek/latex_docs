@@ -1,0 +1,601 @@
+\subsection[Ćwiczenia (21.11.2026): Wzór Cauchy'ego, szeregi potęgowe, Taylora i Laurenta]{Ćwiczenia (21.11.2026): Wzór całkowy Cauchy'ego, szeregi funkcyjne, potęgowe, Taylora i Laurenta}\label{sec:zjazd4_cw}
+
+Na ćwiczeniach utrwalono stosowanie wzoru całkowego Cauchy'ego (wraz ze wzorem na pochodne), badanie jednostajnej zbieżności szeregów funkcyjnych metodą kryterium Weierstrassa, wyznaczanie promienia zbieżności szeregów potęgowych oraz rozwijanie funkcji analitycznych w szeregi Taylora i Laurenta w zadanych kołach i pierścieniach.
+
+% ======================================================================
+\subsubsection*{Wzór całkowy Cauchy'ego}
+% ======================================================================
+
+\begin{zadanie}\label{z4c:zad1}
+Korzystając ze wzoru całkowego Cauchy'ego, obliczyć całkę
+\[
+  I = \int_{C} \frac{e^{iz} z^2}{(z^2+1)(z-1)^2}\dz,
+\]
+gdzie kontur $C$ jest zorientowanym dodatnio okręgiem:
+\begin{enumerate}[label=\alph*)]
+  \item $C = \setof{z \in \C}{\abs{z-1} = 1}$,
+  \item $C = \setof{z \in \C}{\abs{z-(1+i)} = 1{,}5}$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{rozw}
+Rozkładamy mianownik funkcji podcałkowej na czynniki liniowe:
+\[
+  (z^2+1)(z-1)^2 = (z-i)(z+i)(z-1)^2.
+\]
+Funkcja podcałkowa jest więc holomorficzna w $\C \setminus \{1, i, -i\}$, a jej punktami osobliwymi są: $z_1 = 1$ (biegun rzędu~$2$) oraz $z_2 = i$, $z_3 = -i$ (bieguny proste).
+
+\medskip
+\noindent\textbf{Podpunkt a)}
+Sprawdzamy położenie punktów osobliwych względem okręgu $C = \setof{z \in \C}{\abs{z-1} = 1}$:
+\[
+  \abs{1-1} = 0 < 1, \qquad
+  \abs{i-1} = \sqrt{2} > 1, \qquad
+  \abs{-i-1} = \sqrt{2} > 1.
+\]
+Wewnątrz okręgu $C$ leży zatem wyłącznie punkt $z_1 = 1$, a żadna osobliwość nie leży na~$C$. Funkcja
+\[
+  f(z) = \frac{e^{iz} z^2}{z^2+1}
+\]
+jest holomorficzna w pewnym otoczeniu koła domkniętego $\abs{z-1} \mlr 1$. Na mocy uogólnionego wzoru całkowego Cauchy'ego (dla $n = 1$, tzn. czynnika $(z-1)^{n+1} = (z-1)^2$):
+\[
+  I = \int_{C} \frac{f(z)}{(z-1)^2}\dz = \frac{2\pi i}{1!}\, f'(1) = 2\pi i\, f'(1).
+\]
+Obliczamy pochodną $f'(z)$:
+\begin{align*}
+  f'(z) &= \frac{\bigl(e^{iz} z^2\bigr)'(z^2+1) - e^{iz} z^2 (z^2+1)'}{(z^2+1)^2} \\
+        &= \frac{\bigl(i e^{iz} z^2 + 2z e^{iz}\bigr)(z^2+1) - 2z^3 e^{iz}}{(z^2+1)^2}.
+\end{align*}
+Dla $z = 1$ otrzymujemy
+\[
+  f'(1) = \frac{(i e^i + 2 e^i)\cdot 2 - 2 e^i}{2^2}
+        = \frac{2i e^i + 4 e^i - 2 e^i}{4}
+        = \frac{2i e^i + 2 e^i}{4}
+        = \frac{(i+1)e^i}{2}.
+\]
+Stąd
+\[
+  I = 2\pi i \cdot \frac{(i+1)e^i}{2} = \pi i (i+1) e^i = \pi (i - 1) e^i.
+\]
+
+\medskip
+\noindent\textbf{Podpunkt b)}
+Sprawdzamy odległości punktów osobliwych od środka $1+i$ okręgu $C$ (o promieniu $1{,}5$):
+\begin{gather*}
+  \abs{1-(1+i)} = \abs{-i} = 1 < 1{,}5, \qquad
+  \abs{i-(1+i)} = \abs{-1} = 1 < 1{,}5, \\
+  \abs{-i-(1+i)} = \abs{-1-2i} = \sqrt{5} \approx 2{,}24 > 1{,}5.
+\end{gather*}
+Wewnątrz okręgu $C$ leżą zatem dwa punkty osobliwe: $z_1 = 1$ oraz $z_2 = i$, natomiast $z_3 = -i$ leży na zewnątrz.
+
+Aby zastosować wzór Cauchy'ego oddzielnie do każdego z tych punktów, przecinamy koło średnicą leżącą na prostej $y = x$ (przechodzącej przez $0$ i środek $1+i$, oddzielającej punkt $i$ od punktu $1$). Otrzymujemy dwa zorientowane dodatnio kontury zamknięte $\gamma_1$ (otaczający wyłącznie $z_2 = i$) oraz $\gamma_2$ (otaczający wyłącznie $z_1 = 1$), jak pokazano na rys.~\ref{z4c:rys_kontur}. Ponieważ odcinki średnicy są przebiegane przez $\gamma_1$ i $\gamma_2$ w przeciwnych kierunkach, całki po nich wzajemnie się znoszą i
+\[
+  I = \int_{\gamma_1} \frac{e^{iz} z^2}{(z^2+1)(z-1)^2}\dz
+    + \int_{\gamma_2} \frac{e^{iz} z^2}{(z^2+1)(z-1)^2}\dz
+    = I_1 + I_2.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  % --- Lewy rysunek: podpunkt a) ---
+  \begin{scope}[xshift=-4.0cm]
+    \draw[-{Stealth[length=2.2mm]}] (-0.7,0) -- (2.6,0) node[right] {$\re z$};
+    \draw[-{Stealth[length=2.2mm]}] (0,-1.5) -- (0,1.6) node[above] {$\im z$};
+    % Okrąg |z-1|=1 z orientacją dodatnią
+    \draw[thick, blue!70!black,
+      postaction={decorate},
+      decoration={markings,
+        mark=at position 0.15 with {\arrow{Stealth[length=2.3mm]}},
+        mark=at position 0.65 with {\arrow{Stealth[length=2.3mm]}}}]
+      (1,0) circle (1);
+    \node[blue!70!black] at (1.95,0.92) {$C$};
+    % Bieguny
+    \fill[red!75!black] (1,0) circle (1.8pt) node[below right] {$1$};
+    \fill[red!75!black] (0,1) circle (1.8pt) node[left] {$i$};
+    \fill[red!75!black] (0,-1) circle (1.8pt) node[left] {$-i$};
+    \node[below] at (0.9,-1.65) {\small a) $\abs{z-1}=1$};
+  \end{scope}
+
+  % --- Prawy rysunek: podpunkt b) ---
+  \begin{scope}[xshift=2.2cm]
+    \draw[-{Stealth[length=2.2mm]}] (-1.0,0) -- (3.1,0) node[right] {$\re z$};
+    \draw[-{Stealth[length=2.2mm]}] (0,-1.5) -- (0,3.0) node[above] {$\im z$};
+    % Punkty przecięcia prostej y=x z okręgiem (x-1)^2+(y-1)^2=1.5^2:
+    % t = 1.5 / sqrt(2) \approx 1.06066
+    \coordinate (Pminus) at (-0.0607,-0.0607);
+    \coordinate (Pplus)  at (2.0607,2.0607);
+    \coordinate (Center) at (1,1);
+
+    % Łuk gamma_1 (od 45 do 225 stopni)
+    \draw[thick, blue!70!black,
+      postaction={decorate},
+      decoration={markings,
+        mark=at position 0.35 with {\arrow{Stealth[length=2.3mm]}},
+        mark=at position 0.78 with {\arrow{Stealth[length=2.3mm]}}}]
+      (Pplus) arc[start angle=45, end angle=225, radius=1.5];
+    \node[blue!70!black] at (-0.35,2.25) {$\gamma_1$};
+
+    % Łuk gamma_2 (od 225 do 405 stopni)
+    \draw[thick, teal!75!black,
+      postaction={decorate},
+      decoration={markings,
+        mark=at position 0.35 with {\arrow{Stealth[length=2.3mm]}},
+        mark=at position 0.78 with {\arrow{Stealth[length=2.3mm]}}}]
+      (Pminus) arc[start angle=225, end angle=405, radius=1.5];
+    \node[teal!75!black] at (2.55,0.25) {$\gamma_2$};
+
+    % Cięciwa: dwa przeciwne przejścia (delikatnie rozsunięte)
+    \draw[blue!70!black, thick,
+      postaction={decorate},
+      decoration={markings, mark=at position 0.68 with {\arrow{Stealth[length=2.1mm]}}}]
+      ($(Pminus)+(-0.04,0.04)$) -- ($(Pplus)+(-0.04,0.04)$);
+    \draw[teal!75!black, thick,
+      postaction={decorate},
+      decoration={markings, mark=at position 0.68 with {\arrow{Stealth[length=2.1mm]}}}]
+      ($(Pplus)+(0.04,-0.04)$) -- ($(Pminus)+(0.04,-0.04)$);
+
+    % Środek i bieguny
+    \fill[black] (Center) circle (1.3pt) node[above left, xshift=1pt, yshift=-1pt] {\scriptsize $1+i$};
+    \fill[red!75!black] (1,0) circle (1.8pt) node[below] {$1$};
+    \fill[red!75!black] (0,1) circle (1.8pt) node[left] {$i$};
+    \fill[red!75!black] (0,-1) circle (1.8pt) node[left] {$-i$};
+    \node[below] at (1.0,-1.65) {\small b) $\abs{z-(1+i)}=1{,}5$ oraz podział $C = \gamma_1 + \gamma_2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Położenie biegunów $1, i, -i$ oraz konturów całkowania w zadaniu~\ref{z4c:zad1}.}
+\label{z4c:rys_kontur}
+\end{figure}
+
+Dla całki $I_2$ jedynym punktem osobliwym wewnątrz $\gamma_2$ jest $z_1 = 1$, więc identyczny rachunek jak w podpunkcie~a) daje
+\[
+  I_2 = \pi i(i+1)e^i = \pi(i-1)e^i.
+\]
+Dla całki $I_1$ jedyną osobliwością wewnątrz $\gamma_1$ jest biegun prosty $z_2 = i$. Zapisujemy
+\[
+  I_1 = \int_{\gamma_1} \frac{g(z)}{z-i}\dz, \qquad
+  \text{gdzie } g(z) = \frac{e^{iz} z^2}{(z+i)(z-1)^2}
+\]
+jest funkcją holomorficzną w otoczeniu obszaru ograniczonego krzywą $\gamma_1$. Ze wzoru całkowego Cauchy'ego otrzymujemy
+\[
+  I_1 = 2\pi i\, g(i)
+      = 2\pi i \cdot \frac{e^{i\cdot i}\cdot i^2}{(i+i)(i-1)^2}
+      = 2\pi i \cdot \frac{e^{-1}\cdot (-1)}{2i \cdot (i^2 - 2i + 1)}
+      = \pi \cdot \frac{-e^{-1}}{-2i}
+      = \frac{\pi}{2ei}.
+\]
+Ponieważ $\frac{1}{i} = -i$, ostatecznie
+\[
+  I_1 = -\frac{\pi i}{2e}.
+\]
+Sumując obie całki, dostajemy
+\[
+  I = I_1 + I_2 = -\frac{\pi i}{2e} + \pi(i-1)e^i
+    = \pi\left((i-1)e^i - \frac{i}{2e}\right).
+\]
+\end{rozw}
+
+\begin{rozszerzenie}[Weryfikacja zadania~\ref{z4c:zad1} z twierdzenia o residuach]
+Oba podpunkty można natychmiast zweryfikować za pomocą twierdzenia o residuach. Dla funkcji $h(z) = \frac{e^{iz} z^2}{(z^2+1)(z-1)^2}$:
+\begin{itemize}
+  \item W biegunie rzędu $2$ w punkcie $z_1 = 1$ mamy $\Res_{z=1} h(z) = \lim_{z\to 1}\frac{\mathrm{d}}{\mathrm{d}z}\bigl[(z-1)^2 h(z)\bigr] = f'(1) = \frac{(i+1)e^i}{2}$.
+  \item W biegunie prostym $z_2 = i$ mamy $\Res_{z=i} h(z) = \lim_{z\to i}(z-i)h(z) = g(i) = -\frac{1}{4e}$.
+\end{itemize}
+Stąd w podpunkcie~a) $I = 2\pi i \Res_{z=1} h = \pi(i-1)e^i$, a w podpunkcie~b) $I = 2\pi i\bigl(\Res_{z=1} h + \Res_{z=i} h\bigr) = \pi(i-1)e^i - \frac{\pi i}{2e}$. Zgodność potwierdza poprawność obu wyników.
+\end{rozszerzenie}
+
+% ======================================================================
+\subsubsection*{Jednostajna zbieżność szeregów funkcyjnych}
+% ======================================================================
+
+\begin{zadanie}\label{z4c:zad2}
+Pokazać, że szereg funkcyjny
+\[
+  \sum_{n=1}^{\infty} \sqrt{n}\, e^{-nz}
+\]
+jest jednostajnie zbieżny na zbiorze $E = \setof{z \in \C}{\re(z) \wlr \delta}$ dla ustalonej stałej $\delta > 0$.
+\end{zadanie}
+
+\begin{rozw}
+Skorzystamy z kryterium Weierstrassa jednostajnej zbieżności szeregów funkcyjnych: jeżeli dla każdego $n \wlr 1$ istnieje stała $a_n \wlr 0$ taka, że $\abs{f_n(z)} \mlr a_n$ dla wszystkich $z \in E$, oraz szereg liczbowy $\sum_{n=1}^{\infty} a_n$ jest zbieżny, to szereg $\sum_{n=1}^{\infty} f_n(z)$ jest jednostajnie (i bezwzględnie) zbieżny na~$E$.
+
+Zapiszmy $z = x + iy$ ($x, y \in \R$). Wówczas warunek $z \in E$ oznacza $x = \re(z) \wlr \delta > 0$ (rys.~\ref{z4c:rys_polpl}). Dla $n \wlr 1$ mamy
+\[
+  e^{-nz} = e^{-n(x+iy)} = e^{-nx} \cdot e^{-iny}.
+\]
+Ponieważ $\abs{e^{-iny}} = 1$ dla $y \in \R$ oraz funkcja $t \mapsto e^{-nt}$ jest malejąca na $\R$, dla każdego $z \in E$ zachodzi oszacowanie
+\[
+  \abs{\sqrt{n}\, e^{-nz}}
+  = \sqrt{n}\, e^{-nx} \cdot \abs{e^{-iny}}
+  = \sqrt{n}\, e^{-nx}
+  \mlr \sqrt{n}\, e^{-n\delta}
+  = \frac{\sqrt{n}}{e^{n\delta}} =: a_n.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[pattern=north east lines, pattern color=blue!55!black] (0.9,-1.5) rectangle (3.3,1.6);
+  \draw[-{Stealth[length=2.2mm]}] (-0.9,0) -- (3.7,0) node[right] {$\re z$};
+  \draw[-{Stealth[length=2.2mm]}] (0,-1.7) -- (0,1.9) node[above] {$\im z$};
+  \draw[thick, blue!70!black] (0.9,-1.5) -- (0.9,1.6);
+  \fill[blue!70!black] (0.9,0) circle (1.5pt) node[below left] {$\delta$};
+  \node[fill=white, inner sep=2pt, text=blue!70!black] at (2.15,0.85) {$E$};
+\end{tikzpicture}
+\caption{Zbiór $E = \setof{z \in \C}{\re(z) \wlr \delta}$ ($\delta > 0$) w zadaniu~\ref{z4c:zad2}.}
+\label{z4c:rys_polpl}
+\end{figure}
+
+Zbadajmy zbieżność szeregu liczbowego $\sum_{n=1}^{\infty} a_n = \sum_{n=1}^{\infty} \frac{\sqrt{n}}{e^{n\delta}}$ za pomocą kryterium d'Alemberta:
+\[
+  \lim_{n\to\infty} \frac{a_{n+1}}{a_n}
+  = \lim_{n\to\infty} \frac{\sqrt{n+1}}{e^{(n+1)\delta}} \cdot \frac{e^{n\delta}}{\sqrt{n}}
+  = \lim_{n\to\infty} \frac{1}{e^{\delta}} \sqrt{1 + \frac{1}{n}}
+  = \frac{1}{e^{\delta}}.
+\]
+Ponieważ $\delta > 0$, mamy $e^{\delta} > 1$, a zatem $e^{-\delta} < 1$. Na mocy kryterium d'Alemberta szereg $\sum_{n=1}^{\infty} a_n$ jest zbieżny. Z kryterium Weierstrassa wynika więc, że szereg $\sum_{n=1}^{\infty} \sqrt{n}\, e^{-nz}$ jest jednostajnie zbieżny na zbiorze~$E$.
+\end{rozw}
+
+\begin{rozszerzenie}[Istotność założenia $\re(z) \wlr \delta > 0$]
+Na otwartej półpłaszczyźnie $H = \setof{z \in \C}{\re(z) > 0}$ szereg $\sum_{n=1}^{\infty} \sqrt{n}\, e^{-nz}$ jest zbieżny punktowo (dla każdego ustalonego $z \in H$ wystarczy przyjąć $\delta = \re(z) > 0$), a nawet niemal jednostajnie (tj. jednostajnie na każdym zwartym podzbiorze $K \subs H$, bo wówczas $\min_{z\in K} \re(z) > 0$). Nie jest natomiast zbieżny jednostajnie na całej półpłaszczyźnie~$H$, gdyż
+\[
+  \sup_{z \in H} \abs{\sqrt{n}\, e^{-nz}} = \sqrt{n} \xrightarrow[n\to\infty]{} +\infty,
+\]
+więc nie spełnia warunku koniecznego jednostajnej zbieżności $\sup_{z\in H}\abs{f_n(z)} \to 0$.
+\end{rozszerzenie}
+
+% ======================================================================
+\subsubsection*{Promień zbieżności szeregów potęgowych}
+% ======================================================================
+
+\begin{zadanie}\label{z4c:zad3}
+Znaleźć promień zbieżności szeregu potęgowego:
+\begin{enumerate}[label=\arabic*)]
+  \item $\displaystyle\sum_{n=1}^{\infty} n^k z^n$ (dla ustalonego parametru $k \in \R$),
+  \item $\displaystyle\sum_{n=1}^{\infty} \frac{n^n}{n!}\, z^n$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{rozw}
+W obu podpunktach istnieje granica ilorazu kolejnych współczynników, można więc skorzystać ze wzoru d'Alemberta $R = \lim_{n\to\infty} \abs{\frac{a_n}{a_{n+1}}}$ (gdy ta granica istnieje w $[0, +\infty]$).
+
+\medskip
+\noindent\textbf{1)} Dla $a_n = n^k$ ($k \in \R$) mamy $a_n > 0$ dla wszystkich $n \wlr 1$, skąd
+\[
+  R = \lim_{n\to\infty} \abs{\frac{n^k}{(n+1)^k}}
+    = \lim_{n\to\infty} \frac{1}{\left(1 + \frac{1}{n}\right)^k}
+    = \frac{1}{1^k} = 1.
+\]
+
+\medskip
+\noindent\textbf{2)} Dla $a_n = \frac{n^n}{n!}$ obliczamy:
+\begin{align*}
+  R &= \lim_{n\to\infty} \frac{n^n}{n!} \cdot \frac{(n+1)!}{(n+1)^{n+1}}
+     = \lim_{n\to\infty} \frac{n^n}{\cancel{n!}} \cdot \frac{\cancel{(n+1)}\,\cancel{n!}}{(n+1)^n\,\cancel{(n+1)}} \\
+    &= \lim_{n\to\infty} \left(\frac{n}{n+1}\right)^n
+     = \lim_{n\to\infty} \frac{1}{\left(1 + \frac{1}{n}\right)^n}
+     = \frac{1}{e}.
+\end{align*}
+\end{rozw}
+
+\begin{rozszerzenie}[Uogólnienie podpunktu~1) i wzór Cauchy'ego--Hadamarda]
+Wynik $R = 1$ w podpunkcie~1) pozostaje prawdziwy również dla dowolnego zespolonego parametru $k \in \C$, gdyż $\abs{n^k} = \abs{e^{k\ln n}} = n^{\re k}$, a ponadto wynika bezpośrednio ze wzoru Cauchy'ego--Hadamarda:
+\[
+  \frac{1}{R} = \limsup_{n\to\infty} \sqrt[n]{\abs{n^k}}
+              = \lim_{n\to\infty} \bigl(\sqrt[n]{n}\bigr)^{\re k} = 1^{\re k} = 1.
+\]
+\end{rozszerzenie}
+
+% ======================================================================
+\subsubsection*{Podstawowe rozwinięcia i szeregi Taylora}
+% ======================================================================
+
+\begin{fakt}[Podstawowe rozwinięcia w szereg Maclaurina]\label{z4c:fakt_wzory}
+Dla wszystkich $z \in \C$ zachodzą rozwinięcia:
+\begin{align*}
+  e^z &= \sum_{n=0}^{\infty} \frac{z^n}{n!}, \\
+  \cos z &= \frac{e^{iz} + e^{-iz}}{2}
+          = \frac{1}{2}\sum_{n=0}^{\infty} \frac{\bigl(i^n + (-i)^n\bigr)z^n}{n!}
+          = \frac{1}{2}\sum_{k=0}^{\infty} \frac{2\,i^{2k} z^{2k}}{(2k)!}
+          = \sum_{k=0}^{\infty} (-1)^k \frac{z^{2k}}{(2k)!}, \\
+  \sin z &= \frac{e^{iz} - e^{-iz}}{2i}
+          = \frac{1}{2i}\sum_{n=0}^{\infty} \frac{\bigl(i^n - (-i)^n\bigr)z^n}{n!}
+          = \frac{1}{2i}\sum_{k=0}^{\infty} \frac{2\,i^{2k+1} z^{2k+1}}{(2k+1)!}
+          = \sum_{k=0}^{\infty} (-1)^k \frac{z^{2k+1}}{(2k+1)!}.
+\end{align*}
+Ponadto dla dowolnego $n \in \N_0$ i $z \in \C$ obowiązuje wzór dwumianowy Newtona
+\[
+  (1+z)^n = \sum_{k=0}^{n} \binom{n}{k} z^k,
+\]
+a dla dowolnego $\alpha \in \C$ oraz $\abs{z} < 1$ (przy wyborze gałęzi głównej $(1+z)^\alpha = e^{\alpha \Log(1+z)}$) zachodzi uogólnione rozwinięcie dwumianowe
+\[
+  (1+z)^\alpha = \sum_{n=0}^{\infty} \binom{\alpha}{n} z^n
+               = 1 + \alpha z + \frac{\alpha(\alpha-1)}{2!} z^2
+                 + \frac{\alpha(\alpha-1)(\alpha-2)}{3!} z^3 + \dots,
+\]
+gdzie uogólniony symbol Newtona definiuje się jako $\binom{\alpha}{0} = 1$ oraz
+\[
+  \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alpha-2)\cdots\bigl(\alpha-(n-1)\bigr)}{n!}
+  \qquad (n \wlr 1).
+\]
+\end{fakt}
+
+\begin{zadanie}\label{z4c:zad4}
+Rozwinąć podane funkcje w szereg Taylora w otoczeniu punktu $z_0 = 0$ i wyznaczyć koło zbieżności:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle f(z) = \frac{1}{(1-z)^2}$,
+  \item $\displaystyle f(z) = \frac{z(z+a)}{(a-z)^3}$ (dla ustalonej stałej $a \in \C \setminus \{0\}$),
+  \item $\displaystyle f(z) = \frac{1}{(1+z^2)^2}$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{rozw}
+W każdym podpunkcie wykorzystujemy szereg geometryczny $\frac{1}{1-w} = \sum_{n=0}^{\infty} w^n$ (zbieżny dla $\abs{w} < 1$) oraz twierdzenie o różniczkowaniu szeregu potęgowego wyraz po wyrazie wewnątrz koła zbieżności.
+
+\medskip
+\noindent\textbf{(a)} Dla $\abs{z} < 1$ mamy $\frac{1}{1-z} = \sum_{n=0}^{\infty} z^n$. Różniczkując obustronnie, otrzymujemy
+\[
+  f(z) = \frac{1}{(1-z)^2}
+       = \left(\frac{1}{1-z}\right)'
+       = \sum_{n=1}^{\infty} n z^{n-1}
+       = \sum_{k=0}^{\infty} (k+1) z^k \qquad (\abs{z} < 1).
+\]
+
+\medskip
+\noindent\textbf{(b)} Niech $a \in \C \setminus \{0\}$. Wyłączamy $a$ z licznika i mianownika:
+\[
+  f(z) = \frac{z(z+a)}{(a-z)^3}
+       = \frac{a^2 \cdot \frac{z}{a}\left(1 + \frac{z}{a}\right)}{a^3 \left(1 - \frac{z}{a}\right)^3}
+       = \frac{1}{a}\left(\frac{z}{a} + \left(\frac{z}{a}\right)^2\right) \cdot \frac{1}{\left(1 - \frac{z}{a}\right)^3}.
+\]
+Dla $\abs{z} < \abs{a}$ mamy $\abs{\frac{z}{a}} < 1$, więc rozwijamy i różniczkujemy dwukrotnie względem~$z$:
+\begin{align*}
+  \frac{1}{1 - \frac{z}{a}} &= \sum_{n=0}^{\infty} \left(\frac{z}{a}\right)^n, \\
+  \left(\frac{1}{1 - \frac{z}{a}}\right)' &= \frac{1}{a}\cdot \frac{1}{\left(1 - \frac{z}{a}\right)^2}
+     = \sum_{n=1}^{\infty} \frac{n}{a}\left(\frac{z}{a}\right)^{n-1}, \\
+  \left(\frac{1}{1 - \frac{z}{a}}\right)'' &= \frac{2}{a^2}\cdot \frac{1}{\left(1 - \frac{z}{a}\right)^3}
+     = \sum_{n=2}^{\infty} \frac{n(n-1)}{a^2}\left(\frac{z}{a}\right)^{n-2}.
+\end{align*}
+Dzieląc ostatnią równość przez $\frac{2}{a^2}$, otrzymujemy
+\[
+  \frac{1}{\left(1 - \frac{z}{a}\right)^3}
+  = \frac{1}{2}\sum_{n=2}^{\infty} n(n-1)\left(\frac{z}{a}\right)^{n-2}.
+\]
+Podstawiając to do wzoru na $f(z)$, dostajemy
+\begin{align*}
+  f(z) &= \frac{1}{2a}\left(\frac{z}{a} + \left(\frac{z}{a}\right)^2\right)
+          \sum_{n=2}^{\infty} n(n-1)\left(\frac{z}{a}\right)^{n-2} \\
+       &= \frac{1}{2a}\left(
+            \sum_{n=2}^{\infty} n(n-1)\left(\frac{z}{a}\right)^{n-1}
+          + \sum_{n=2}^{\infty} n(n-1)\left(\frac{z}{a}\right)^{n}
+          \right).
+\end{align*}
+W pierwszej sumie zmieniamy indeks na $m = n - 1$ (skąd $n = m + 1$, $m \wlr 1$), a następnie wydzielamy wyraz dla $m = 1$ i łączymy obie sumy od $n = 2$:
+\begin{align*}
+  f(z) &= \frac{1}{2a}\left(
+            \sum_{m=1}^{\infty} (m+1)m\left(\frac{z}{a}\right)^{m}
+          + \sum_{n=2}^{\infty} n(n-1)\left(\frac{z}{a}\right)^{n}
+          \right) \\
+       &= \frac{1}{2a}\cdot 2\left(\frac{z}{a}\right)
+          + \frac{1}{2a}\sum_{n=2}^{\infty} \bigl((n+1)n + n(n-1)\bigr)\left(\frac{z}{a}\right)^n \\
+       &= \frac{1}{a}\left(\frac{z}{a}\right)
+          + \frac{1}{2a}\sum_{n=2}^{\infty} 2n^2 \left(\frac{z}{a}\right)^n
+        = \frac{1}{a}\sum_{n=1}^{\infty} n^2 \left(\frac{z}{a}\right)^n
+        = \sum_{n=1}^{\infty} \frac{n^2}{a^{n+1}}\, z^n
+\end{align*}
+dla $\abs{z} < \abs{a}$.
+
+\medskip
+\noindent\textbf{(c)} Dla $\abs{z} < 1$ mamy $\abs{-z^2} < 1$, więc
+\[
+  \frac{1}{1+z^2} = \frac{1}{1-(-z^2)} = \sum_{n=0}^{\infty} (-z^2)^n = \sum_{n=0}^{\infty} (-1)^n z^{2n}.
+\]
+Różniczkujemy obie strony względem $z$:
+\[
+  \frac{-2z}{(1+z^2)^2}
+  = \left(\frac{1}{1+z^2}\right)'
+  = \sum_{n=1}^{\infty} (-2z)\cdot n(-z^2)^{n-1}
+  = -2z \sum_{n=1}^{\infty} (-1)^{n-1} n z^{2n-2}.
+\]
+Dzieląc obustronnie przez $-2z$ (dla $z \neq 0$; w punkcie $z = 0$ równość zachodzi przez ciągłość, gdyż obie strony przyjmują wartość~$1$), otrzymujemy
+\[
+  f(z) = \frac{1}{(1+z^2)^2}
+       = \sum_{n=1}^{\infty} n (-z^2)^{n-1}
+       = \sum_{n=1}^{\infty} (-1)^{n-1} n z^{2n-2}
+       = \sum_{k=0}^{\infty} (-1)^k (k+1) z^{2k}
+\]
+dla $\abs{z} < 1$. (Ten sam wynik uzyskuje się natychmiast przez podstawienie $w = -z^2$ do podpunktu~(a).)
+\end{rozw}
+
+% ======================================================================
+\subsubsection*{Szeregi Laurenta}
+% ======================================================================
+
+\begin{defi}[Szereg Laurenta i pierścień zbieżności]\label{z4c:def_laurent}
+\emph{Szeregiem Laurenta} o środku w punkcie $z_0 \in \C$ nazywamy szereg obustronnie nieskończony postaci
+\[
+  \sum_{n=-\infty}^{\infty} c_n (z-z_0)^n
+  = \underbrace{\sum_{n=-\infty}^{-1} c_n (z-z_0)^n}_{\text{część główna}}
+  + \underbrace{\sum_{n=0}^{\infty} c_n (z-z_0)^n}_{\text{część prawidłowa (Taylora)}},
+  \qquad c_n \in \C.
+\]
+Część prawidłowa jest zwykłym szeregiem potęgowym zbieżnym w kole $\abs{z-z_0} < R$, gdzie
+\[
+  R = \frac{1}{\limsup\limits_{n\to\infty} \sqrt[n]{\abs{c_n}}}.
+\]
+W części głównej podstawiamy $k = -n$ oraz $w = \frac{1}{z-z_0}$, otrzymując szereg potęgowy
+\[
+  \sum_{k=1}^{\infty} c_{-k} (z-z_0)^{-k}
+  = c_{-1}\frac{1}{z-z_0} + c_{-2}\frac{1}{(z-z_0)^2} + \dots
+  = \sum_{k=1}^{\infty} c_{-k} w^k,
+\]
+zbieżny dla $\abs{w} < R'$, gdzie $R' = \bigl(\limsup_{k\to\infty}\sqrt[k]{\abs{c_{-k}}}\bigr)^{-1}$. Warunek $\abs{w} < R'$ jest równoważny nierówności
+\[
+  \abs{z-z_0} > \frac{1}{R'} =: r = \limsup_{k\to\infty} \sqrt[k]{\abs{c_{-k}}}.
+\]
+Jeżeli $r < R$, to szereg Laurenta jest zbieżny (bezwzględnie) w każdym punkcie pierścienia otwartego
+\[
+  P = \setof{z \in \C}{r < \abs{z-z_0} < R}
+\]
+oraz jest jednostajnie zbieżny w każdym pierścieniu domkniętym $P' = \setof{z \in \C}{r_1 \mlr \abs{z-z_0} \mlr R_1} \subs P$ (dla $r < r_1 \mlr R_1 < R$, rys.~\ref{z4c:rys_pierscien}).
+\end{defi}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  % Pierścień otwarty P (r=0.7, R=2.0)
+  \fill[pattern=north east lines, pattern color=gray!65, even odd rule]
+    (0,0) circle (2.0) (0,0) circle (0.7);
+  % Pierścień domknięty P' (r1=1.05, R1=1.65)
+  \fill[pattern=north west lines, pattern color=blue!65!black, even odd rule]
+    (0,0) circle (1.65) (0,0) circle (1.05);
+  % Okręgi graniczne
+  \draw[dashed, gray!80!black, thick] (0,0) circle (2.0);
+  \draw[dashed, gray!80!black, thick] (0,0) circle (0.7);
+  \draw[thick, blue!70!black] (0,0) circle (1.65);
+  \draw[thick, blue!70!black] (0,0) circle (1.05);
+  % Środek i promienie
+  \fill (0,0) circle (1.5pt) node[below] {$z_0$};
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (30:0.7) node[midway, above left, inner sep=1pt] {\scriptsize $r$};
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (-30:2.0) node[pos=0.72, fill=white, inner sep=1pt, below left] {\scriptsize $R$};
+  % Etykiety obszarów
+  \node[fill=white, inner sep=1.5pt, text=blue!70!black] at (135:1.35) {\small $P'$};
+  \node[fill=white, inner sep=1.5pt, text=black] at (45:1.83) {\small $P$};
+\end{tikzpicture}
+\caption{Pierścień otwarty zbieżności $P = \setof{z \in \C}{r < \abs{z-z_0} < R}$ oraz zawarty w nim pierścień domknięty $P' \subs P$, na którym zbieżność szeregu Laurenta jest jednostajna.}
+\label{z4c:rys_pierscien}
+\end{figure}
+
+\begin{przyklad}[Rozwinięcie $\frac{1}{1-z}$ dla $\abs{z} > 1$]\label{z4c:przyk_laurent}
+Dla $\abs{z} > 1$ mamy $\abs{\frac{1}{z}} < 1$, więc
+\[
+  \frac{1}{1-z}
+  = \frac{1}{z}\cdot \frac{1}{\frac{1}{z} - 1}
+  = -\frac{1}{z}\cdot \frac{1}{1 - \frac{1}{z}}
+  = -\frac{1}{z}\sum_{n=0}^{\infty} \frac{1}{z^n}
+  = -\sum_{n=0}^{\infty} \frac{1}{z^{n+1}}.
+\]
+\end{przyklad}
+
+\begin{zadanie}\label{z4c:zad5}
+Rozwinąć w szereg Laurenta funkcję
+\[
+  f(z) = \frac{z^2 + 2}{z^2(z + 4)}
+\]
+w pierścieniu:
+\begin{enumerate}[label=\alph*)]
+  \item $0 < \abs{z} < 4$,
+  \item $4 < \abs{z+4} < \infty$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{rozw}
+Funkcja $f$ ma dwa punkty osobliwe: $z = 0$ (biegun rzędu~$2$) oraz $z = -4$ (biegun prosty).
+
+\medskip
+\noindent\textbf{Podpunkt a)}
+Rozkładamy funkcję $f(z)$ na ułamki proste:
+\[
+  \frac{z^2+2}{z^2(z+4)} = \frac{Az+B}{z^2} + \frac{C}{z+4}.
+\]
+Po pomnożeniu przez $z^2(z+4)$ otrzymujemy tożsamość wielomianów:
+\[
+  z^2 + 2 = (Az+B)(z+4) + Cz^2 = (A+C)z^2 + (4A+B)z + 4B.
+\]
+Porównując współczynniki przy odpowiednich potęgach $z$, wyznaczamy:
+\[
+  4B = 2 \implies B = \frac{1}{2}, \qquad
+  4A + B = 0 \implies A = -\frac{1}{8}, \qquad
+  A + C = 1 \implies C = \frac{9}{8}.
+\]
+Zatem
+\[
+  f(z) = \frac{1}{2z^2} - \frac{1}{8z} + \frac{9}{8}\cdot\frac{1}{z+4}.
+\]
+Pierwsze dwa składniki stanowią już gotową część główną szeregu Laurenta o środku $z_0 = 0$. W pierścieniu $0 < \abs{z} < 4$ mamy $\abs{-\frac{z}{4}} < 1$, więc
+\[
+  \frac{1}{z+4}
+  = \frac{1}{4}\cdot\frac{1}{1 - \left(-\frac{z}{4}\right)}
+  = \frac{1}{4}\sum_{n=0}^{\infty} \left(-\frac{z}{4}\right)^n
+  = \frac{1}{4}\sum_{n=0}^{\infty} \left(-\frac{1}{4}\right)^n z^n.
+\]
+Ostatecznie dla $0 < \abs{z} < 4$:
+\[
+  f(z) = \frac{1}{2z^2} - \frac{1}{8z} + \frac{9}{32}\sum_{n=0}^{\infty} \left(-\frac{1}{4}\right)^n z^n.
+\]
+
+\medskip
+\noindent\textbf{Podpunkt b)}
+Rozwijamy tę samą funkcję w pierścieniu o środku $z_0 = -4$ i promieniu wewnętrznym~$4$, tzn. dla $4 < \abs{z+4} < \infty$. Wprowadzamy zmienną pomocniczą $w = z + 4$ (czyli $z = w - 4$). Warunek $\abs{w} > 4$ jest równoważny $\abs{\frac{4}{w}} < 1$.
+
+Zapisujemy funkcję $f$ w prostszej postaci:
+\[
+  f(z) = \frac{1}{z+4}\cdot \frac{z^2+2}{z^2}
+       = \frac{1}{z+4}\left(1 + \frac{2}{z^2}\right)
+       = \frac{1}{w} + \frac{2}{w(w-4)^2}.
+\]
+Korzystając z rozwinięcia z zadania~\ref{z4c:zad4}(a) dla zmiennej $u = \frac{4}{w}$ ($\abs{u} < 1$), dostajemy
+\[
+  \frac{1}{(w-4)^2}
+  = \frac{1}{w^2}\cdot\frac{1}{\left(1 - \frac{4}{w}\right)^2}
+  = \frac{1}{w^2}\sum_{n=0}^{\infty} (n+1)\left(\frac{4}{w}\right)^n
+  = \sum_{n=0}^{\infty} \frac{(n+1)\,4^n}{w^{n+2}}.
+\]
+Po pomnożeniu przez $\frac{2}{w}$ i powrocie do zmiennej $w = z+4$ otrzymujemy szereg Laurenta funkcji $f$ w pierścieniu $4 < \abs{z+4} < \infty$:
+\[
+  f(z) = \frac{1}{z+4} + \sum_{n=0}^{\infty} \frac{2(n+1)\,4^n}{(z+4)^{n+3}}
+       = \frac{1}{z+4} + \frac{2}{(z+4)^3} + \frac{16}{(z+4)^4} + \frac{96}{(z+4)^5} + \dots
+\]
+(Zauważmy, że w tym pierścieniu część prawidłowa jest tożsamościowo równa zeru, ponieważ $\lim_{z\to\infty} f(z) = 0$, a współczynnik przy $(z+4)^{-2}$ również wynosi~$0$.)
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.52]
+  \fill[pattern=north east lines, pattern color=blue!55!black] (0,0) circle (4);
+  \draw[dashed, blue!70!black, thick] (0,0) circle (4);
+  \draw[-{Stealth[length=2.2mm]}] (-4.9,0) -- (4.9,0) node[right] {$\re z$};
+  \draw[-{Stealth[length=2.2mm]}] (0,-4.7) -- (0,4.7) node[above] {$\im z$};
+  \fill[white] (0,0) circle (3.5pt);
+  \draw[red!75!black, thick] (0,0) circle (3.5pt);
+  \node[below right] at (0.05,-0.05) {\small $0$};
+  \fill[red!75!black] (-4,0) circle (3.5pt) node[below left] {\small $-4$};
+  \node[fill=white, inner sep=1.8pt, text=blue!70!black] at (1.55,1.55) {\scriptsize $0 < \abs{z} < 4$};
+  \node[below] at (0,-4.9) {\small a) środek $z_0 = 0$};
+\end{tikzpicture}
+\hspace{1.0cm}
+\begin{tikzpicture}[scale=0.52]
+  % Obszar zewnętrzny |z+4| > 4
+  \begin{scope}
+    \clip (-8.8,-4.6) rectangle (1.4,4.6);
+    \fill[pattern=north east lines, pattern color=teal!65!black, even odd rule]
+      (-9,-5) rectangle (2,5) (-4,0) circle (4);
+  \end{scope}
+  % Obszar wewnętrzny 0 < |z+4| < 4 (do porównania z notatkami)
+  \fill[orange!12] (-4,0) circle (4);
+  \draw[dashed, teal!75!black, thick] (-4,0) circle (4);
+  \draw[-{Stealth[length=2.2mm]}] (-9.0,0) -- (1.8,0) node[right] {$\re z$};
+  \draw[-{Stealth[length=2.2mm]}] (0,-4.7) -- (0,4.7) node[above] {$\im z$};
+  \fill[white] (-4,0) circle (3.5pt);
+  \draw[red!75!black, thick] (-4,0) circle (3.5pt);
+  \node[below] at (-4,-0.25) {\small $-4$};
+  \fill[red!75!black] (0,0) circle (3.5pt) node[below right] {\small $0$};
+  \node[fill=white, inner sep=2pt, text=orange!75!black] at (-4,1.9) {\scriptsize $0 < \abs{z+4} < 4$};
+  \node[fill=white, inner sep=1.8pt, text=teal!75!black] at (-6.5,3.9) {\scriptsize $4 < \abs{z+4} < \infty$};
+  \node[below] at (-3.7,-4.9) {\small b) środek $z_0 = -4$};
+\end{tikzpicture}
+\caption{Pierścienie zbieżności wokół $z_0 = 0$ oraz $z_0 = -4$ dla funkcji $f(z) = \frac{z^2+2}{z^2(z+4)}$ z zadania~\ref{z4c:zad5}. Kolorem pomarańczowym zaznaczono pierścień wewnętrzny $0 < \abs{z+4} < 4$, a kreskowaniem --- pierścień zewnętrzny $4 < \abs{z+4} < \infty$.}
+\label{z4c:rys_zad5}
+\end{figure}
+\end{rozw}
+
+\begin{rozszerzenie}[Rozwinięcie z zadania~\ref{z4c:zad5} w pierścieniu wewnętrznym $0 < \abs{z+4} < 4$]
+Dla kompletności podajmy również rozwinięcie funkcji $f(z) = \frac{z^2+2}{z^2(z+4)}$ w pierścieniu wewnętrznym $0 < \abs{z+4} < 4$. Dla $w = z + 4$ zachodzi $\abs{\frac{w}{4}} < 1$, więc
+\begin{align*}
+  f(z) &= \frac{1}{w} + \frac{2}{w(w-4)^2}
+        = \frac{1}{w} + \frac{2}{16w}\cdot \frac{1}{\left(1 - \frac{w}{4}\right)^2}
+        = \frac{1}{w} + \frac{1}{8w}\sum_{n=0}^{\infty} (n+1)\left(\frac{w}{4}\right)^n \\
+       &= \frac{1}{w} + \frac{1}{8w} + \frac{1}{8}\sum_{n=1}^{\infty} \frac{n+1}{4^n}\, w^{n-1}
+        = \frac{9}{8(z+4)} + \sum_{k=0}^{\infty} \frac{k+2}{2\cdot 4^{k+2}}\,(z+4)^k.
+\end{align*}
+Zauważmy, że w tym pierścieniu współczynnik przy $(z+4)^{-1}$ (czyli $\Res_{z=-4} f$) wynosi $\frac{9}{8}$, podczas gdy w pierścieniu $4 < \abs{z+4} < \infty$ współczynnik przy $(z+4)^{-1}$ wynosi $1 = \Res_{z=-4} f + \Res_{z=0} f = \frac{9}{8} + \left(-\frac{1}{8}\right)$, zgodnie z teorią residuów.
+\end{rozszerzenie}

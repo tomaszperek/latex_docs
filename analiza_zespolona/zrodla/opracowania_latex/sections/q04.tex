@@ -1,0 +1,297 @@
+\pytanie{4}{Szeregi potęgowe, koło zbieżności, wzór Cauchy'ego--Hadamarda}{Szeregi potęgowe zmiennej zespolonej. Koło zbieżności oraz wzór Cauchy'ego--Hadamarda. Własności sumy szeregu potęgowego.}
+
+\subsection*{Szeregi funkcyjne w $\C$ --- pojęcia wstępne}
+
+Badanie szeregów potęgowych opiera się na ogólnych własnościach szeregów funkcyjnych o wyrazach zespolonych, w szczególności na pojęciu zbieżności niemal jednostajnej i twierdzeniu Weierstrassa.
+
+\begin{defi}[Szereg funkcyjny oraz rodzaje zbieżności]\label{q4:def:szereg-funkc}
+\emph{Szeregiem funkcyjnym} na zbiorze $D \subs \C$ nazywamy wyrażenie $\sum_{n=0}^{\infty} f_n(z)$, gdzie $\fun{f_n}{D}{\C}$ dla $n \in \N_0 = \{0, 1, 2, \dots\}$. Ciągiem sum częściowych tego szeregu nazywamy ciąg funkcji $F_n(z) = \sum_{k=0}^{n} f_k(z)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Szereg $\sum_{n=0}^{\infty} f_n(z)$ jest \emph{zbieżny punktowo} na $D$ do funkcji $\fun{f}{D}{\C}$, jeśli
+  \[
+    \forall_{z \in D}\; \forall_{\eps > 0}\; \exists_{N \in \N}\; \forall_{n > N}\qquad
+    \abs{f(z) - \sum_{k=0}^{n} f_k(z)} < \eps.
+  \]
+  \item Szereg $\sum_{n=0}^{\infty} f_n(z)$ jest \emph{zbieżny jednostajnie} na $D$ do funkcji $\fun{f}{D}{\C}$, jeśli
+  \[
+    \forall_{\eps > 0}\; \exists_{N \in \N}\; \forall_{n > N}\; \forall_{z \in D}\qquad
+    \abs{f(z) - \sum_{k=0}^{n} f_k(z)} < \eps.
+  \]
+  Funkcję $f$ nazywamy wówczas \emph{sumą szeregu} $\sum_{n=0}^{\infty} f_n(z)$.
+  \item Jeżeli $D \subs \C$ jest zbiorem otwartym, mówimy, że szereg $\sum_{n=0}^{\infty} f_n(z)$ jest \emph{zbieżny niemal jednostajnie} w $D$, jeśli jest zbieżny jednostajnie na każdym podzbiorze zwartym $K \subs D$.
+\end{enumerate}
+\end{defi}
+
+\begin{stw}[Kryterium jednostajnej zbieżności]\label{q4:stw:kryt-jedn}
+Szereg funkcyjny $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny jednostajnie na zbiorze $D$ do funkcji $\fun{f}{D}{\C}$ wtedy i tylko wtedy, gdy ciąg liczb
+\[
+  a_n = \sup_{z \in D} \abs{f(z) - \sum_{k=0}^{n} f_k(z)}
+\]
+spełnia warunek $\lim_{n \to \infty} a_n = 0$.
+\end{stw}
+
+W praktyce do wykazywania jednostajnej zbieżności najczęściej stosuje się kryterium majorantowe.
+
+\begin{tw}[Kryterium Weierstrassa]\label{q4:tw:kryt-weierstrassa}
+Niech $\fun{f_n}{D}{\C}$ ($n \in \N_0$). Jeżeli dla każdego $n \in \N_0$ istnieje stała $M_n \wlr 0$ taka, że
+\[
+  \abs{f_n(z)} \mlr M_n \qquad \text{dla wszystkich } z \in D,
+\]
+oraz szereg liczbowy $\sum_{n=0}^{\infty} M_n$ jest zbieżny, to szereg funkcyjny $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny bezwzględnie i jednostajnie na zbiorze $D$.
+\end{tw}
+
+\begin{dow}
+Ze zbieżności szeregu $\sum_{n=0}^{\infty} M_n$ i kryterium porównawczego wynika bezwzględna zbieżność szeregu $\sum_{n=0}^{\infty} f_n(z)$ w każdym punkcie $z \in D$, więc istnieje funkcja graniczna $f(z) = \sum_{n=0}^{\infty} f_n(z)$. Dla dowolnych $z \in D$ i $n \in \N_0$ mamy
+\[
+  \abs{f(z) - \sum_{k=0}^{n} f_k(z)}
+  = \abs{\sum_{k=n+1}^{\infty} f_k(z)}
+  \mlr \sum_{k=n+1}^{\infty} \abs{f_k(z)}
+  \mlr \sum_{k=n+1}^{\infty} M_k.
+\]
+Ponieważ ogon zbieżnego szeregu $\sum_{k=n+1}^{\infty} M_k \to 0$ przy $n \to \infty$, otrzymujemy $\sup_{z \in D}\abs{f(z) - F_n(z)} \to 0$, skąd na mocy stwierdzenia~\ref{q4:stw:kryt-jedn} wynika jednostajna zbieżność na $D$.
+\end{dow}
+
+\begin{tw}[Całkowanie szeregu jednostajnie zbieżnego wyraz po wyrazie]\label{q4:tw:calkowanie}
+Niech $\gamma \subs D$ będzie krzywą kawałkami gładką (o skończonej długości $L(\gamma) < \infty$). Jeżeli funkcje $f_n$ ($n \in \N_0$) są ciągłe na $\gamma$ oraz szereg $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny jednostajnie na $\gamma$ do funkcji $f$, to funkcja $f$ jest ciągła na $\gamma$, istnieje całka $\int_{\gamma} f(z)\dz$ oraz
+\[
+  \int_{\gamma} f(z)\dz = \sum_{n=0}^{\infty} \int_{\gamma} f_n(z)\dz.
+\]
+\end{tw}
+
+\begin{dow}
+Jako granica jednostajna ciągu funkcji ciągłych $F_n(z) = \sum_{k=0}^{n} f_k(z)$ funkcja $f$ jest ciągła na $\gamma$, więc całka $\int_{\gamma} f(z)\dz$ istnieje. Korzystając z liniowości całki oraz oszacowania modułu całki, dla każdego $n \in \N_0$ mamy
+\[
+  \abs{\int_{\gamma} f(z)\dz - \sum_{k=0}^{n} \int_{\gamma} f_k(z)\dz}
+  = \abs{\int_{\gamma} \bigl(f(z) - F_n(z)\bigr)\dz}
+  \mlr L(\gamma) \cdot \sup_{z \in \gamma} \abs{f(z) - F_n(z)} \xrightarrow[n\to\infty]{} 0. \qedhere
+\]
+\end{dow}
+
+W analizie rzeczywistej jednostajna zbieżność szeregu funkcji różniczkowalnych nie wystarcza do różniczkowania wyraz po wyrazie. W analizie zespolonej sytuacja jest znacznie mocniejsza:
+
+\begin{tw}[Twierdzenie Weierstrassa o szeregu funkcji holomorficznych]\label{q4:tw:weierstrass}
+Niech $D \subs \C$ będzie obszarem, a $f_n \in H(D)$ dla $n \in \N_0$. Jeżeli szereg $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny niemal jednostajnie w $D$ do funkcji $f$, to $f \in H(D)$ oraz dla każdego $k \in \N_+$ szereg pochodnych $\sum_{n=0}^{\infty} f_n^{(k)}(z)$ jest zbieżny niemal jednostajnie w $D$ do $f^{(k)}(z)$; w szczególności
+\[
+  f'(z) = \sum_{n=0}^{\infty} f_n'(z) \qquad \text{dla wszystkich } z \in D.
+\]
+\end{tw}
+
+\begin{rozszerzenie}[Idea dowodu twierdzenia Weierstrassa]
+Dla ustalonego $z_0 \in D$ dobieramy $R > 0$ tak, aby $\overline{K}(z_0, R) \subs D$, i oznaczamy dodatnio zorientowany okrąg $\gamma = \partial K(z_0, R)$. Sumy częściowe $F_N = \sum_{n=0}^{N} f_n \in H(D)$ spełniają wzór całkowy Cauchy'ego $F_N(z) = \frac{1}{2\pi i}\oint_{\gamma} \frac{F_N(\zeta)}{\zeta - z}\dxi$ dla $z \in K(z_0, R)$. Z jednostajnej zbieżności $F_N \to f$ na zwartym okręgu $\gamma$ i twierdzenia~\ref{q4:tw:calkowanie} przechodzimy do granicy, otrzymując $f(z) = \frac{1}{2\pi i}\oint_{\gamma} \frac{f(\zeta)}{\zeta - z}\dxi$. Bezpośrednie różniczkowanie ilorazu różnicowego pod znakiem całki pokazuje, że $f \in H(K(z_0, R))$ oraz $f'(z) = \frac{1}{2\pi i}\oint_{\gamma} \frac{f(\zeta)}{(\zeta - z)^2}\dxi$. Stąd na każdym kole domkniętym $\overline{K}(z_0, r)$ ($0 < r < R$) zachodzi oszacowanie
+\[
+  \sup_{z \in \overline{K}(z_0, r)} \abs{f'(z) - F_N'(z)}
+  \mlr \frac{R}{(R - r)^2} \sup_{\zeta \in \gamma} \abs{f(\zeta) - F_N(\zeta)} \xrightarrow[N\to\infty]{} 0,
+\]
+co przez pokrycie zbioru zwartego skończoną liczbą takich kół daje niemal jednostajną zbieżność $F_N' \to f'$ w $D$. Dla $k \wlr 2$ teza wynika przez indukcję.
+\end{rozszerzenie}
+
+\subsection*{Szereg potęgowy, koło zbieżności i wzór Cauchy'ego--Hadamarda}
+
+\begin{defi}[Szereg potęgowy, promień i koło zbieżności]\label{q4:def:szereg-potegowy}
+\emph{Szeregiem potęgowym} zmiennej zespolonej o środku w ustalonym punkcie $z_0 \in \C$ nazywamy szereg funkcyjny postaci
+\[
+  \sum_{n=0}^{\infty} c_n (z - z_0)^n, \qquad c_n \in \C \text{ dla } n \in \N_0
+\]
+(z konwencją $(z - z_0)^0 = 1$ również dla $z = z_0$).
+
+\emph{Promieniem zbieżności} tego szeregu nazywamy liczbę $R \in [0, +\infty]$ zdefiniowaną \emph{wzorem Cauchy'ego--Hadamarda}:
+\begin{equation}\label{q4:eq:cauchy-hadamard}
+  R = \frac{1}{\limsup\limits_{n \to \infty} \sqrt[n]{\abs{c_n}}},
+\end{equation}
+przyjmując konwencje $\frac{1}{0} = +\infty$ oraz $\frac{1}{+\infty} = 0$.
+
+Dla $R > 0$ zbiór otwarty
+\[
+  K(z_0, R) = \setof{z \in \C}{\abs{z - z_0} < R}
+\]
+nazywamy \emph{kołem zbieżności} szeregu potęgowego (dla $R = +\infty$ jest to cała płaszczyzna $\C$; dla $R = 0$ koło zbieżności jest puste, a szereg zbiega jedynie w punkcie $z = z_0$).
+\end{defi}
+
+\begin{tw}[Twierdzenie Cauchy'ego--Hadamarda]\label{q4:tw:cauchy-hadamard}
+Niech $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ będzie szeregiem potęgowym o promieniu zbieżności $R \in [0, +\infty]$ danym wzorem~\eqref{q4:eq:cauchy-hadamard}. Wówczas:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Dla każdego $z \in \C$ takiego, że $\abs{z - z_0} < R$, szereg jest zbieżny bezwzględnie.
+  \item Dla każdego $z \in \C$ takiego, że $\abs{z - z_0} > R$, szereg jest rozbieżny.
+  \item Jeżeli $R > 0$, to szereg jest zbieżny jednostajnie na każdym kole domkniętym $\overline{K}(z_0, r)$ o promieniu $r \in (0, R)$ (rys.~\ref{q4:fig:kolo}), a w konsekwencji jest zbieżny niemal jednostajnie w całym kole zbieżności $K(z_0, R)$.
+\end{enumerate}
+\end{tw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % Obszar zewnętrzny (rozbieżność) - opis
+  % Koło zbieżności K(z0, R)
+  \draw[thick,dashed,blue!70!black] (0,0) circle (2.05);
+  % Koło domknięte K_bar(z0, r)
+  \fill[blue!10] (0,0) circle (1.35);
+  \draw[thick,blue!70!black] (0,0) circle (1.35);
+  \fill (0,0) circle (1.6pt) node[below left,font=\small] {$z_0$};
+
+  % Promienie r i R
+  \draw[->,thin] (0,0) -- (28:1.35) node[midway,above,font=\small] {$r$};
+  \draw[->,thin] (0,0) -- (-32:2.05) node[pos=0.83,above right,font=\small] {$R$};
+
+  % Adnotacje
+  \draw[->,orange!80!black,thick] (2.8,1.35) -- (55:1.12);
+  \node[orange!80!black,font=\small,right,align=left] at (2.8,1.35)
+    {zbieżność jednostajna i bezwzględna\\na $\overline{K}(z_0, r)$ ($0 < r < R$)};
+
+  \draw[->,blue!70!black,thick] (2.8,-0.25) -- (-10:2.05);
+  \node[blue!70!black,font=\small,right,align=left] at (2.8,-0.25)
+    {brzeg $\abs{z - z_0} = R$\\(wymaga osobnego badania)};
+
+  \node[red!70!black,font=\small,right,align=left] at (2.8,-1.55)
+    {obszar rozbieżności: $\abs{z - z_0} > R$};
+\end{tikzpicture}
+\caption{Koło zbieżności $K(z_0, R)$ szeregu potęgowego oraz koło domknięte $\overline{K}(z_0, r)$ ($r < R$) zbieżności jednostajnej.}
+\label{q4:fig:kolo}
+\end{figure}
+
+\begin{dow}
+Oznaczmy $\lambda = \limsup_{n \to \infty} \sqrt[n]{\abs{c_n}} \in [0, +\infty]$, zatem $R = 1/\lambda$.
+
+\emph{Część (1) i (3): zbieżność bezwzględna i niemal jednostajna w $K(z_0, R)$.}
+Załóżmy, że $R > 0$, i ustalmy dowolny promień $r \in (0, R)$. Wybierzmy liczbę pomocniczą $\rho$ taką, że $r < \rho < R$. Wówczas $\lambda = \frac{1}{R} < \frac{1}{\rho}$ (również gdy $R = +\infty$ i $\lambda = 0$). Z definicji granicy górnej istnieje indeks $N \in \N$ taki, że dla każdego $n \wlr N$ zachodzi
+\[
+  \sqrt[n]{\abs{c_n}} \mlr \frac{1}{\rho}, \qquad \text{czyli} \qquad \abs{c_n} \mlr \frac{1}{\rho^n}.
+\]
+Zatem dla każdego punktu $z \in \overline{K}(z_0, r)$ oraz każdego $n \wlr N$ otrzymujemy oszacowanie
+\[
+  \abs{c_n (z - z_0)^n} \mlr \abs{c_n}\, r^n \mlr \left(\frac{r}{\rho}\right)^n.
+\]
+Ponieważ $q = \frac{r}{\rho} \in (0, 1)$, szereg geometryczny $\sum_{n=N}^{\infty} q^n$ jest zbieżny. Na mocy kryterium Weierstrassa (tw.~\ref{q4:tw:kryt-weierstrassa}) szereg $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ jest zbieżny bezwzględnie i jednostajnie na kole domkniętym $\overline{K}(z_0, r)$.
+
+Każdy punkt $z \in K(z_0, R)$ należy do pewnego koła $\overline{K}(z_0, r)$ o promieniu $r \in (\abs{z - z_0}, R)$, a każdy zbiór zwarty $K \subs K(z_0, R)$ jest zawarty w pewnym kole $\overline{K}(z_0, r)$ dla $r = \max_{z \in K} \abs{z - z_0} < R$. Stąd wynikają jednocześnie punkty (1) i (3).
+
+\emph{Część (2): rozbieżność poza kołem domkniętym.}
+Niech $R < +\infty$ oraz $\abs{z - z_0} > R$. Wówczas
+\[
+  \frac{1}{\abs{z - z_0}} < \frac{1}{R} = \lambda = \limsup_{n \to \infty} \sqrt[n]{\abs{c_n}}.
+\]
+Z definicji granicy górnej istnieje nieskończenie wiele indeksów $n$, dla których $\sqrt[n]{\abs{c_n}} > \frac{1}{\abs{z - z_0}}$, czyli
+\[
+  \abs{c_n (z - z_0)^n} > 1.
+\]
+Wyraz ogólny szeregu nie dąży więc do zera, a zatem szereg jest rozbieżny.
+\end{dow}
+
+\begin{uwaga}[Zachowanie na brzegu koła zbieżności $\abs{z - z_0} = R$]\label{q4:uw:brzeg}
+Twierdzenie Cauchy'ego--Hadamarda \emph{nie rozstrzyga} o zbieżności szeregu potęgowego na okręgu brzegowym $\abs{z - z_0} = R$ ($0 < R < \infty$) --- na brzegu mogą zachodzić wszystkie możliwe sytuacje. Dla trzech szeregów o tym samym promieniu zbieżności $R = 1$:
+\begin{itemize}
+  \item $\sum_{n=0}^{\infty} z^n$ jest rozbieżny w \emph{każdym} punkcie okręgu $\abs{z} = 1$ (wyraz ogólny ma moduł $1 \not\to 0$);
+  \item $\sum_{n=1}^{\infty} \frac{z^n}{n}$ jest rozbieżny w $z = 1$ (szereg harmoniczny), a zbieżny w pozostałych punktach okręgu $\abs{z} = 1$ (np.\ w $z = -1$ z kryterium Leibniza);
+  \item $\sum_{n=1}^{\infty} \frac{z^n}{n^2}$ jest zbieżny bezwzględnie i jednostajnie na całym domkniętym kole $\overline{K}(0, 1)$ (majoranta $\sum \frac{1}{n^2} < \infty$).
+\end{itemize}
+\end{uwaga}
+
+\begin{stw}[Wzór d'Alemberta na promień zbieżności]\label{q4:stw:dalembert}
+Jeżeli dla szeregu potęgowego $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ zachodzi $c_n \neq 0$ dla dostatecznie dużych $n$ oraz \textbf{istnieje zwykła granica} $\lim_{n \to \infty} \abs{\frac{c_{n+1}}{c_n}} \in [0, +\infty]$, to promień zbieżności wynosi
+\[
+  R = \frac{1}{\lim\limits_{n \to \infty} \abs{\frac{c_{n+1}}{c_n}}}
+    = \lim_{n \to \infty} \abs{\frac{c_n}{c_{n+1}}}.
+\]
+\end{stw}
+
+\begin{uwaga}[Konieczność istnienia zwykłej granicy we wzorze d'Alemberta]\label{q4:uw:dalembert}
+W ogólności (gdy $c_n \neq 0$) dla ilorazów kolejnych współczynników zachodzą jedynie nierówności
+\[
+  \liminf_{n \to \infty} \abs{\frac{c_n}{c_{n+1}}}
+  \mlr R \mlr
+  \limsup_{n \to \infty} \abs{\frac{c_n}{c_{n+1}}}.
+\]
+Nie wolno zatem zastępować granicy zwykłej we wzorze d'Alemberta przez $\limsup$ (ani $\liminf$). Na przykład dla szeregu $\sum_{k=0}^{\infty} (2^{-k} z^{2k} + 2^{-k} z^{2k+1})$ mamy $c_{2k} = c_{2k+1} = 2^{-k}$, więc ze wzoru Cauchy'ego--Hadamarda $R = \sqrt{2}$, podczas gdy $\liminf \abs{c_n/c_{n+1}} = 1 < \sqrt{2} < 2 = \limsup \abs{c_n/c_{n+1}}$. Wzór Cauchy'ego--Hadamarda~\eqref{q4:eq:cauchy-hadamard} działa natomiast zawsze (również gdy nieskończenie wiele $c_n$ jest równych zeru).
+\end{uwaga}
+
+\subsection*{Własności sumy szeregu potęgowego}
+
+\begin{tw}[Własności sumy szeregu potęgowego]\label{q4:tw:wlasnosci-sumy}
+Niech szereg potęgowy $f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n$ ma promień zbieżności $R > 0$. Wówczas:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Ciągłość i holomorficzność:} suma $f$ jest funkcją ciągłą, a nawet holomorficzną w całym kole zbieżności $K(z_0, R)$ (tj.\ $f \in H(K(z_0, R))$).
+  \item \textbf{Różniczkowanie wyraz po wyrazie bez zmiany promienia zbieżności:} szereg pochodnych
+  \[
+    \sum_{n=1}^{\infty} n c_n (z - z_0)^{n-1}
+  \]
+  ma ten sam promień zbieżności $R$ i jest zbieżny niemal jednostajnie w $K(z_0, R)$ do pochodnej $f'(z)$.
+  \item \textbf{Nieskończona różniczkowalność i wzór na współczynniki:} funkcja $f$ ma w $K(z_0, R)$ pochodne zespolone wszystkich rzędów $k \in \N_0$ (wszystkie są holomorficzne w $K(z_0, R)$), wyrażające się szeregami o tym samym promieniu zbieżności $R$:
+  \[
+    f^{(k)}(z) = \sum_{n=k}^{\infty} \frac{n!}{(n - k)!}\, c_n (z - z_0)^{n-k}
+    \qquad \bigl(z \in K(z_0, R)\bigr),
+  \]
+  a współczynniki szeregu są jednoznacznie wyznaczone przez pochodne w środku $z_0$:
+  \begin{equation}\label{q4:eq:wspolczynniki}
+    c_n = \frac{f^{(n)}(z_0)}{n!} \qquad \text{dla każdego } n \in \N_0.
+  \end{equation}
+  \item \textbf{Całkowanie wyraz po wyrazie bez zmiany promienia zbieżności:} dla każdej kawałkami gładkiej krzywej $\gamma \subs K(z_0, R)$ zachodzi
+  \[
+    \int_{\gamma} f(z)\dz = \sum_{n=0}^{\infty} c_n \int_{\gamma} (z - z_0)^n\dz.
+  \]
+  W szczególności szereg
+  \[
+    F(z) = \sum_{n=0}^{\infty} \frac{c_n}{n + 1} (z - z_0)^{n+1}
+  \]
+  ma ten sam promień zbieżności $R$ i określa funkcję pierwotną dla $f$ w $K(z_0, R)$ (tj.\ $F'(z) = f(z)$).
+\end{enumerate}
+\end{tw}
+
+\begin{dow}
+\textbf{(1)} Każdy wyraz $f_n(z) = c_n (z - z_0)^n$ jest wielomianem, więc należy do $H(K(z_0, R))$. Z twierdzenia Cauchy'ego--Hadamarda (tw.~\ref{q4:tw:cauchy-hadamard}(3)) szereg zbiega niemal jednostajnie w $K(z_0, R)$, zatem na mocy twierdzenia Weierstrassa (tw.~\ref{q4:tw:weierstrass}) jego suma $f$ jest holomorficzna (w szczególności ciągła) w $K(z_0, R)$.
+
+\textbf{(2)} Z tego samego twierdzenia Weierstrassa wynika, że w $K(z_0, R)$ zachodzi $f'(z) = \sum_{n=1}^{\infty} n c_n (z - z_0)^{n-1}$ ze zbieżnością niemal jednostajną. Aby pokazać, że promień zbieżności $R'$ szeregu pochodnych jest równy $R$, zauważmy, że $\lim_{n \to \infty} \sqrt[n]{n} = 1$, a ponadto dla każdego $n \wlr 1$ mamy $\sqrt[n-1]{n\abs{c_n}} = \bigl(\sqrt[n]{n}\,\sqrt[n]{\abs{c_n}}\bigr)^{\frac{n}{n-1}}$, skąd
+\[
+  \frac{1}{R'}
+  = \limsup_{n \to \infty} \sqrt[n-1]{n\abs{c_n}}
+  = \limsup_{n \to \infty} \sqrt[n]{\abs{c_n}}
+  = \frac{1}{R},
+\]
+czyli $R' = R$.
+
+\textbf{(3)} Stosując punkt~(2) indukcyjnie $k$ razy, otrzymujemy dla każdego $k \in \N_0$ i $z \in K(z_0, R)$:
+\[
+  f^{(k)}(z) = k!\, c_k + \sum_{n=k+1}^{\infty} \frac{n!}{(n - k)!}\, c_n (z - z_0)^{n-k}.
+\]
+Podstawiając $z = z_0$, wszystkie wyrazy o $n > k$ znikają, więc $f^{(k)}(z_0) = k!\, c_k$, czyli $c_k = \frac{f^{(k)}(z_0)}{k!}$. (W szczególności wynika stąd \emph{jednoznaczność} szeregu potęgowego: jeżeli $\sum_{n=0}^{\infty} c_n (z - z_0)^n = \sum_{n=0}^{\infty} b_n (z - z_0)^n$ w pewnym otoczeniu $z_0$, to $c_n = b_n$ dla wszystkich $n \in \N_0$.)
+
+\textbf{(4)} Ponieważ ślad krzywej $\gamma \subs K(z_0, R)$ jest zbiorem zwartym, szereg zbiega na $\gamma$ jednostajnie (tw.~\ref{q4:tw:cauchy-hadamard}(3)), więc wzór na całkę wynika wprost z twierdzenia~\ref{q4:tw:calkowanie}. Dla szeregu $F(z) = \sum_{n=0}^{\infty} \frac{c_n}{n+1}(z - z_0)^{n+1}$ mamy analogicznie $\lim_{n \to \infty} \sqrt[n+1]{n+1} = 1$, więc jego promień zbieżności wynosi $R$, a z punktu~(2) zachodzi $F'(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n = f(z)$ w $K(z_0, R)$.
+\end{dow}
+
+\subsection*{Przykłady (z ćwiczeń)}
+
+\begin{przyklad}[Wyznaczanie promienia zbieżności]\label{q4:przyk:promien}\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Dla szeregu $\sum_{n=1}^{\infty} n^k z^n$ ($k \in \R$) mamy $c_n = n^k > 0$, więc istnieje zwykła granica ilorazów:
+  \[
+    R = \lim_{n \to \infty} \abs{\frac{n^k}{(n+1)^k}}
+      = \lim_{n \to \infty} \frac{1}{\left(1 + \frac{1}{n}\right)^k} = 1.
+  \]
+  (Ten sam wynik dla każdego $k \in \C$ daje wzór Cauchy'ego--Hadamarda, gdyż $\limsup_{n\to\infty}\sqrt[n]{\abs{n^k}} = \lim_{n\to\infty}(\sqrt[n]{n})^{\re k} = 1$.)
+  \item Dla szeregu $\sum_{n=1}^{\infty} \frac{n^n}{n!}\, z^n$ ze wzoru d'Alemberta otrzymujemy
+  \[
+    R = \lim_{n \to \infty} \frac{n^n}{n!} \cdot \frac{(n+1)!}{(n+1)^{n+1}}
+      = \lim_{n \to \infty} \left(\frac{n}{n+1}\right)^n
+      = \lim_{n \to \infty} \frac{1}{\left(1 + \frac{1}{n}\right)^n} = \frac{1}{e}.
+  \]
+\end{enumerate}
+\end{przyklad}
+
+\begin{przyklad}[Różniczkowanie wyraz po wyrazie oraz kryterium Weierstrassa]\label{q4:przyk:zastosowania}\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Z szeregu geometrycznego $\frac{1}{1 - z} = \sum_{n=0}^{\infty} z^n$ ($\abs{z} < 1$) przez różniczkowanie wyraz po wyrazie (tw.~\ref{q4:tw:wlasnosci-sumy}(2)) dostajemy bez zmiany promienia zbieżności $R = 1$:
+  \[
+    \frac{1}{(1 - z)^2}
+    = \left(\frac{1}{1 - z}\right)'
+    = \sum_{n=1}^{\infty} n z^{n-1}
+    = \sum_{k=0}^{\infty} (k + 1) z^k \qquad (\abs{z} < 1).
+  \]
+  \item Dla każdego ustalonego $\delta > 0$ szereg funkcyjny $\sum_{n=1}^{\infty} \sqrt{n}\, e^{-nz}$ jest jednostajnie zbieżny na półpłaszczyźnie domkniętej $E = \setof{z \in \C}{\re z \wlr \delta}$. Istotnie, dla $z = x + iy \in E$ mamy $\abs{\sqrt{n}\, e^{-nz}} = \sqrt{n}\, e^{-nx} \mlr \sqrt{n}\, e^{-n\delta} =: M_n$, a szereg $\sum_{n=1}^{\infty} M_n$ jest zbieżny z kryterium d'Alemberta ($\frac{M_{n+1}}{M_n} \to e^{-\delta} < 1$), skąd teza wynika z kryterium Weierstrassa.
+\end{enumerate}
+\end{przyklad}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item \textbf{Zbieżność niemal jednostajna} w zbiorze otwartym $D$ to zbieżność jednostajna na każdym zwartym $K \subs D$. Z \textbf{twierdzenia Weierstrassa} granica niemal jednostajna szeregu funkcji holomorficznych jest holomorficzna i można ją różniczkować wyraz po wyrazie dowolną liczbę razy.
+  \item \textbf{Wzór Cauchy'ego--Hadamarda:} $R = \bigl(\limsup_{n\to\infty}\sqrt[n]{\abs{c_n}}\bigr)^{-1}$ (z konwencjami $1/0 = \infty$, $1/\infty = 0$). Szereg zbiega bezwzględnie dla $\abs{z-z_0} < R$, niemal jednostajnie w $K(z_0, R)$ (jednostajnie na każdym $\overline{K}(z_0, r)$, $r < R$) i jest rozbieżny dla $\abs{z-z_0} > R$. Na okręgu $\abs{z-z_0} = R$ trzeba badać zbieżność osobno.
+  \item \textbf{Wzór d'Alemberta} $R = \lim_{n\to\infty}\abs{c_n / c_{n+1}}$ działa \emph{wyłącznie}, gdy istnieje zwykła granica (nie wolno brać $\limsup$!).
+  \item \textbf{Suma szeregu potęgowego} $f(z) = \sum c_n (z-z_0)^n$ ($R > 0$) jest w $K(z_0, R)$ holomorficzna, klasy $C^\infty$, można ją różniczkować i całkować wyraz po wyrazie \emph{bez zmiany promienia zbieżności $R$}, a jej współczynniki spełniają $c_n = \frac{f^{(n)}(z_0)}{n!}$.
+\end{itemize}
+\end{zapamietaj}

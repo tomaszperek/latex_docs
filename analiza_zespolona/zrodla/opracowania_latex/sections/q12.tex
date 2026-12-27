@@ -1,0 +1,292 @@
+\pytanie{12}{Całki niewłaściwe metodą residuów i lemat Jordana}{Zastosowanie residuów do obliczenia całek niewłaściwych. Lemat Jordana.}
+
+\subsection*{Całka niewłaściwa i wartość główna Cauchy'ego}
+
+\begin{defi}[całka niewłaściwa i wartość główna Cauchy'ego]\label{q12:def-niewl}
+\begin{enumerate}
+  \item Niech funkcja $f \colon [a, +\infty) \to \C$ będzie całkowalna na każdym przedziale skończonym $[a, b]$ ($b > a$). \textbf{Całką niewłaściwą} na $[a, +\infty)$ nazywamy granicę
+  \[
+    \int_{a}^{+\infty} f(x)\dx := \lim_{b \to +\infty} \int_{a}^{b} f(x)\dx.
+  \]
+  Gdy granica ta istnieje i jest skończona, całkę nazywamy \textbf{zbieżną}, w przeciwnym razie --- \textbf{rozbieżną}. Analogicznie określamy $\int_{-\infty}^{a} f(x)\dx := \lim_{c \to -\infty} \int_{c}^{a} f(x)\dx$.
+  \item Dla funkcji $f$ całkowalnej na każdym przedziale domkniętym $[c, b] \subs \R$ \textbf{całkę niewłaściwą na całej osi rzeczywistej} definiujemy wzorem
+  \[
+    \int_{-\infty}^{+\infty} f(x)\dx := \int_{-\infty}^{a} f(x)\dx + \int_{a}^{+\infty} f(x)\dx,
+  \]
+  gdzie $a \in \R$ jest dowolnym ustalonym punktem. Całkę po lewej stronie uznajemy za zbieżną wtedy i tylko wtedy, gdy \emph{obie} całki po prawej stronie są zbieżne (wartość sumy nie zależy wówczas od wyboru $a$).
+  \item \textbf{Wartością główną w sensie Cauchy'ego} (fr.\ \emph{valeur principale}) nazywamy granicę symetryczną
+  \[
+    \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx := \lim_{R \to +\infty} \int_{-R}^{R} f(x)\dx,
+  \]
+  o ile istnieje i jest skończona.
+\end{enumerate}
+\end{defi}
+
+\begin{uwaga}[relacja między całką niewłaściwą a wartością główną]\label{q12:uw-vp}
+Jeżeli całka niewłaściwa $\int_{-\infty}^{+\infty} f(x)\dx$ jest zbieżna, to istnieje również jej wartość główna Cauchy'ego i obie liczby są równe:
+\[
+  \int_{-\infty}^{+\infty} f(x)\dx = \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx.
+\]
+Implikacja odwrotna \emph{nie zachodzi}: np.\ $\operatorname{v.p.}\int_{-\infty}^{+\infty} x\dx = \lim_{R\to+\infty}\int_{-R}^{R} x\dx = 0$, mimo że całka niewłaściwa $\int_{-\infty}^{+\infty} x\dx$ jest rozbieżna (bo $\int_0^{+\infty} x\dx = +\infty$). Do badania zbieżności bezwzględnej służy często porównanie z całką wzorcową $\int_{a}^{+\infty} \frac{\dx}{x^{1+\eps}} = \frac{1}{\eps a^\eps}$ ($a > 0$, $\eps > 0$).
+\end{uwaga}
+
+\subsection*{Metoda konturu półkolistego i warunek $f(z) = o(1/z)$}
+
+Aby obliczyć całkę $\int_{-\infty}^{+\infty} f(x)\dx$, przedłużamy $f$ do funkcji holomorficznej w otwartym otoczeniu domkniętej górnej półpłaszczyzny $\setof{z \in \C}{\im z \wlr 0}$ z wyjątkiem skończonej liczby punktów osobliwych $z_1, \dots, z_n$ o $\im z_k > 0$ (bez osobliwości na osi rzeczywistej $\R$). Dla $R > \max_{1 \mlr k \mlr n} \abs{z_k}$ tworzymy dodatnio zorientowany kontur zamknięty
+\[
+  C_R = [-R, R] \cup S_R, \qquad\text{gdzie } S_R = \setof{R e^{i\theta}}{\theta \in [0, \pi]}
+\]
+jest górnym półokręgiem (rys.~\ref{q12:fig-polokrag}a). Z twierdzenia Cauchy'ego o residuach mamy
+\begin{equation}\label{q12:eq-kontur-CR}
+  \int_{-R}^{R} f(x)\dx + \int_{S_R} f(z)\dz = \oint_{C_R} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f.
+\end{equation}
+Kluczowym krokiem jest wykazanie, że całka po łuku $S_R$ znika przy $R \to +\infty$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.92,
+  >=Stealth,
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5.5pt]}}}
+  }
+]
+  % (a) Ogólny kontur C_R = [-R, R] \cup S_R
+  \begin{scope}[xshift=-3.9cm]
+    \draw[->] (-2.7,0) -- (2.8,0) node[right] {$x$};
+    \draw[->] (0,-0.6) -- (0,2.65) node[above] {$y$};
+    \fill[blue!6] (-2.05,0) -- (2.05,0) arc (0:180:2.05) -- cycle;
+    \draw[very thick, blue!65!black, midarrow=0.35, midarrow=0.75] (-2.05,0) -- (2.05,0);
+    \draw[very thick, blue!65!black, midarrow=0.5] (2.05,0) arc (0:180:2.05);
+    \node[below] at (-2.05,0) {$-R$};
+    \node[below] at (2.05,0) {$R$};
+    \node[blue!65!black] at (45:2.38) {$S_R$};
+    \fill[red!70!black] (-0.8,0.85) circle (1.8pt) node[above] {$z_1$};
+    \fill[red!70!black] (0.75,1.15) circle (1.8pt) node[above] {$z_2$};
+    \node[below] at (0,-0.8) {\small (a) Kontur $C_R = [-R, R] \cup S_R$};
+  \end{scope}
+
+  % (b) Przykład 1/(x^2 + 2)
+  \begin{scope}[xshift=3.8cm]
+    \draw[->] (-2.7,0) -- (2.8,0) node[right] {$x$};
+    \draw[->] (0,-1.85) -- (0,2.65) node[above] {$y$};
+    \fill[blue!6] (-2.05,0) -- (2.05,0) arc (0:180:2.05) -- cycle;
+    \draw[very thick, blue!65!black, midarrow=0.5] (-2.05,0) -- (2.05,0);
+    \draw[very thick, blue!65!black, midarrow=0.5] (2.05,0) arc (0:180:2.05);
+    \node[below] at (-2.05,0) {$-R$};
+    \node[below] at (2.05,0) {$R$};
+    \fill[red!70!black] (0,1.22) circle (2pt) node[right=2pt] {$\sqrt{2}\,i$};
+    \draw[red!70!black, thick] (0,-1.22) circle (2pt) node[right=2pt] {$-\sqrt{2}\,i$};
+    \node[below] at (0,-2.0) {\small (b) Bieguny funkcji $\frac{1}{z^2+2}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Metoda konturu półkolistego w górnej półpłaszczyźnie: (a) kontur ogólny $C_R$, (b) położenie biegunów w przykładzie~\ref{q12:przyk-wymierna}(a).}
+\label{q12:fig-polokrag}
+\end{figure}
+
+\begin{tw}[znikanie całki po półokręgu przy warunku $f(z) = o(1/z)$]\label{q12:tw-male-o}
+Jeżeli funkcja $f$ jest ciągła na półokręgach $S_R$ dla dostatecznie dużych $R$ i spełnia warunek $f(z) = o(1/z)$ w górnej półpłaszczyźnie, tzn.
+\begin{equation}\label{q12:eq-war-o}
+  \max_{z \in S_R} \abs{z f(z)} \xrightarrow{R \to +\infty} 0
+  \qquad\Bigl(\text{w szczególności } \lim_{\substack{z \to \infty \\ \im z \wlr 0}} z f(z) = 0\Bigr),
+\end{equation}
+to
+\[
+  \lim_{R \to +\infty} \int_{S_R} f(z)\dz = 0.
+\]
+\end{tw}
+
+\begin{dow}
+Długość półokręgu $S_R$ wynosi $\pi R$, a dla każdego $z \in S_R$ zachodzi $\abs{z} = R$. Z podstawowego oszacowania całki krzywoliniowej otrzymujemy
+\[
+  \abs{\int_{S_R} f(z)\dz}
+  \mlr \max_{z \in S_R} \abs{f(z)} \cdot \pi R
+  = \pi \max_{z \in S_R} \abs{z f(z)} \xrightarrow{R \to +\infty} 0. \qedhere
+\]
+\end{dow}
+
+\begin{wn}\label{q12:wn-polokrag}
+Jeżeli $f$ jest holomorficzna na zbiorze otwartym zawierającym $\setof{z \in \C}{\im z \wlr 0}$ z wyjątkiem skończonej liczby punktów osobliwych $z_1, \dots, z_n$ o $\im z_k > 0$ oraz spełnia warunek~\eqref{q12:eq-war-o}, to
+\begin{equation}\label{q12:eq-vp-polokrag}
+  \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} f.
+\end{equation}
+Jeżeli ponadto całka niewłaściwa $\int_{-\infty}^{+\infty} f(x)\dx$ jest zbieżna, to równa się prawej stronie~\eqref{q12:eq-vp-polokrag}. W szczególności dla funkcji wymiernej $f(z) = \frac{P(z)}{Q(z)}$ bez zer wielomianu $Q$ na osi rzeczywistej $\R$, spełniającej $\deg Q \wlr \deg P + 2$, zachodzą jednocześnie warunek~\eqref{q12:eq-war-o} oraz bezwzględna zbieżność całki niewłaściwej, więc
+\[
+  \int_{-\infty}^{+\infty} \frac{P(x)}{Q(x)}\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} \frac{P}{Q}.
+\]
+\end{wn}
+
+\begin{dow}
+Przechodząc w równości~\eqref{q12:eq-kontur-CR} do granicy przy $R \to +\infty$ i stosując twierdzenie~\ref{q12:tw-male-o}, otrzymujemy natychmiast~\eqref{q12:eq-vp-polokrag}. Dla funkcji wymiernej $P/Q$ z $\deg Q \wlr \deg P + 2$ mamy $\abs{z P(z)/Q(z)} = O(1/\abs{z}) \to 0$ przy $z \to \infty$ oraz $\abs{P(x)/Q(x)} \mlr C/x^2$ dla dużych $\abs{x}$, co zapewnia bezwzględną zbieżność całki niewłaściwej (por.\ uwaga~\ref{q12:uw-vp}) i równość ze zwykłą całką niewłaściwą.
+\end{dow}
+
+\begin{przyklad}[całki z funkcji wymiernych]\label{q12:przyk-wymierna}
+\begin{enumerate}[label=\alph*)]
+  \item Obliczyć $\displaystyle\int_{-\infty}^{+\infty} \frac{\dx}{x^2 + 2}$.
+
+  Funkcja wymierna $f(z) = \frac{1}{z^2 + 2}$ nie ma biegunów na $\R$ i spełnia $\deg Q = 2 \wlr 0 + 2 = \deg P + 2$ (istotnie, $\lim_{z\to\infty}\frac{z}{z^2+2} = 0$, a $0 < \frac{1}{x^2+2} \mlr \frac{1}{x^2}$ dla $x \neq 0$). Jedynym biegunem w górnej półpłaszczyźnie $\im z > 0$ jest biegun prosty $z_1 = \sqrt{2}\,i$ (rys.~\ref{q12:fig-polokrag}b). Z wniosku~\ref{q12:wn-polokrag}:
+  \[
+    \int_{-\infty}^{+\infty} \frac{\dx}{x^2 + 2}
+    = 2\pi i \Res_{\sqrt{2}\,i} \frac{1}{z^2 + 2}
+    = 2\pi i \left.\frac{1}{z + \sqrt{2}\,i}\right|_{z=\sqrt{2}\,i}
+    = \frac{2\pi i}{2\sqrt{2}\,i}
+    = \frac{\pi}{\sqrt{2}}.
+  \]
+
+  \item Obliczyć $\displaystyle\int_{-\infty}^{+\infty} \frac{\dx}{(x^2 + 4)(x^2 + 9)}$.
+
+  Funkcja $f(z) = \frac{1}{(z^2+4)(z^2+9)}$ spełnia $\deg Q = 4 \wlr 2$ i ma w górnej półpłaszczyźnie dwa bieguny proste $z_1 = 2i$ oraz $z_2 = 3i$:
+  \begin{align*}
+    \Res_{2i} f &= \left.\frac{1}{(z+2i)(z^2+9)}\right|_{z=2i} = \frac{1}{4i \cdot 5} = \frac{1}{20i}, \\
+    \Res_{3i} f &= \left.\frac{1}{(z^2+4)(z+3i)}\right|_{z=3i} = \frac{1}{(-5)\cdot 6i} = -\frac{1}{30i}.
+  \end{align*}
+  Stąd $\displaystyle\int_{-\infty}^{+\infty} \frac{\dx}{(x^2 + 4)(x^2 + 9)} = 2\pi i \left(\frac{1}{20i} - \frac{1}{30i}\right) = \frac{\pi}{30}$.
+\end{enumerate}
+\end{przyklad}
+
+\subsection*{Lemat Jordana i całki z czynnikiem wykładniczym (Fouriera)}
+
+Gdy funkcja $f(z)$ dąży do $0$ wolniej niż $o(1/z)$ (np.\ jak $1/z$), ale pod całką pojawia się czynnik oscylujący $e^{i\lambda z}$ ($\lambda > 0$), oszacowanie z twierdzenia~\ref{q12:tw-male-o} zawodzi. Wówczas stosuje się \textbf{lemat Jordana}, wykorzystujący wykładnicze tłumienie $\abs{e^{i\lambda z}} = e^{-\lambda y}$ wewnątrz górnej półpłaszczyzny.
+
+\begin{lem}[lemat Jordana]\label{q12:lem-jordan}
+Niech $\lambda > 0$ oraz niech $S_R = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$ będzie górnym półokręgiem o promieniu $R > 0$. Załóżmy, że funkcja $f$ jest ciągła na $S_R$ dla wszystkich dostatecznie dużych $R \wlr R_0$ (w szczególności: holomorficzna w $\setof{z \in \C}{\im z \wlr 0,\; \abs{z} \wlr R_0}$) oraz spełnia warunek
+\[
+  M_R := \max_{z \in S_R} \abs{f(z)} \xrightarrow{R \to +\infty} 0.
+\]
+Wówczas
+\begin{equation}\label{q12:eq-jordan}
+  \lim_{R \to +\infty} \int_{S_R} f(z) e^{i\lambda z} \dz = 0.
+\end{equation}
+\end{lem}
+
+\begin{dow}
+Sparametryzujmy górny półokrąg $S_R$ wzorem $z(\theta) = R e^{i\theta} = R(\cos\theta + i\sin\theta)$ dla $\theta \in [0, \pi]$. Wówczas $\abs{\dz} = \abs{i R e^{i\theta}}\dd\theta = R\dd\theta$ oraz
+\[
+  \abs{e^{i\lambda z(\theta)}}
+  = \abs{e^{i\lambda R\cos\theta - \lambda R\sin\theta}}
+  = e^{-\lambda R\sin\theta}.
+\]
+Szacujemy moduł całki po $S_R$:
+\[
+  \abs{\int_{S_R} f(z) e^{i\lambda z}\dz}
+  \mlr \int_{0}^{\pi} \abs{f(R e^{i\theta})}\, e^{-\lambda R\sin\theta} R\dd\theta
+  \mlr M_R R \int_{0}^{\pi} e^{-\lambda R\sin\theta}\dd\theta.
+\]
+Ponieważ $\sin(\pi - \theta) = \sin\theta$, funkcja podcałkowa jest symetryczna względem $\theta = \frac{\pi}{2}$, więc
+\[
+  \int_{0}^{\pi} e^{-\lambda R\sin\theta}\dd\theta
+  = 2 \int_{0}^{\pi/2} e^{-\lambda R\sin\theta}\dd\theta.
+\]
+Na przedziale $\left[0, \frac{\pi}{2}\right]$ funkcja $\theta \mapsto \sin\theta$ jest wklęsła ($\sin''\theta = -\sin\theta \mlr 0$), zatem jej wykres leży powyżej siecznej łączącej punkty $(0, 0)$ i $\left(\frac{\pi}{2}, 1\right)$. Daje to \textbf{nierówność Jordana}:
+\[
+  \sin\theta \wlr \frac{2}{\pi}\theta \qquad \text{dla } \theta \in \left[0, \frac{\pi}{2}\right].
+\]
+Ponieważ $\lambda > 0$ i $R > 0$, wynika stąd $-\lambda R\sin\theta \mlr -\frac{2\lambda R}{\pi}\theta$, czyli $e^{-\lambda R\sin\theta} \mlr e^{-\frac{2\lambda R}{\pi}\theta}$. Zatem
+\begin{align*}
+  \abs{\int_{S_R} f(z) e^{i\lambda z}\dz}
+  &\mlr 2 M_R R \int_{0}^{\pi/2} e^{-\frac{2\lambda R}{\pi}\theta}\dd\theta
+   = 2 M_R R \left[-\frac{\pi}{2\lambda R} e^{-\frac{2\lambda R}{\pi}\theta}\right]_{0}^{\pi/2} \\
+  &= \frac{\pi M_R}{\lambda}\left(1 - e^{-\lambda R}\right)
+   < \frac{\pi M_R}{\lambda} \xrightarrow{R \to +\infty} 0,
+\end{align*}
+ponieważ $M_R \to 0$ przy $R \to +\infty$.
+\end{dow}
+
+\begin{wn}[zastosowanie lematu Jordana do całek Fouriera]\label{q12:wn-jordan}
+Załóżmy, że funkcja $f$ jest holomorficzna na zbiorze otwartym zawierającym domkniętą górną półpłaszczyznę $\setof{z \in \C}{\im z \wlr 0}$ z wyjątkiem skończonej liczby punktów osobliwych $z_1, \dots, z_n$ o $\im z_k > 0$ (brak osobliwości na $\R$) oraz spełnia $\max_{z \in S_R}\abs{f(z)} \xrightarrow{R\to+\infty} 0$. Wówczas dla każdego $\lambda > 0$:
+\begin{equation}\label{q12:eq-wn-jordan}
+  \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x) e^{i\lambda x}\dx
+  = 2\pi i \sum_{\im z_k > 0} \Res_{z_k}\!\bigl[f(z) e^{i\lambda z}\bigr].
+\end{equation}
+Jeżeli ponadto całka niewłaściwa $\int_{-\infty}^{+\infty} f(x) e^{i\lambda x}\dx$ jest zbieżna, to równa się prawej stronie~\eqref{q12:eq-wn-jordan}. (Należy pamiętać, że czynnik $e^{i\lambda z}$ występuje \emph{wewnątrz} residuum!)
+\end{wn}
+
+\begin{rozszerzenie}[przypadek $\lambda < 0$ oraz całki z $\cos(\lambda x)$ i $\sin(\lambda x)$]
+\textbf{Przypadek $\lambda < 0$.} Gdy $\lambda < 0$, czynnik $\abs{e^{i\lambda z}} = e^{-\lambda y}$ jest ograniczony przez $1$ i zanika wykładniczo w \emph{dolnej} półpłaszczyźnie $\im z \mlr 0$. Jeśli $\max_{z \in S_R^-} \abs{f(z)} \to 0$ na dolnym półokręgu $S_R^- = \setof{R e^{i\theta}}{\theta \in [-\pi, 0]}$, to $\lim_{R\to+\infty}\int_{S_R^-} f(z) e^{i\lambda z}\dz = 0$ (dowód przez zamianę $\tilde{\lambda} = -\lambda > 0$ i $\theta \mapsto -\theta$). Kontur zamknięty $[-R, R] \cup S_R^-$ (rys.~\ref{q12:fig-t-znak}) jest wówczas zorientowany \textbf{ujemnie}, skąd pojawia się znak minus:
+\[
+  \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x) e^{i\lambda x}\dx
+  = -2\pi i \sum_{\im z_k < 0} \Res_{z_k}\!\bigl[f(z) e^{i\lambda z}\bigr].
+\]
+
+\textbf{Całki trygonometryczne.} Jeżeli $f$ przyjmuje wartości rzeczywiste na $\R$, to ze wzoru Eulera $e^{i\lambda x} = \cos(\lambda x) + i\sin(\lambda x)$ dla $I(\lambda) := \int_{-\infty}^{+\infty} f(x) e^{i\lambda x}\dx$ otrzymujemy natychmiast
+\[
+  \int_{-\infty}^{+\infty} f(x)\cos(\lambda x)\dx = \re I(\lambda), \qquad
+  \int_{-\infty}^{+\infty} f(x)\sin(\lambda x)\dx = \im I(\lambda).
+\]
+\end{rozszerzenie}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.84,
+  >=Stealth,
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5pt]}}}
+  }
+]
+  % t > 0: górny półokrąg
+  \begin{scope}[xshift=-3.6cm]
+    \draw[->] (-2.2,0) -- (2.3,0) node[right] {$x$};
+    \fill[blue!6] (-1.65,0) -- (1.65,0) arc (0:180:1.65) -- cycle;
+    \draw[very thick, blue!65!black, midarrow=0.5] (-1.65,0) -- (1.65,0);
+    \draw[very thick, blue!65!black, midarrow=0.5] (1.65,0) arc (0:180:1.65);
+    \fill[red!70!black] (0,0.85) circle (2pt) node[right=2pt] {$i$};
+    \node[below] at (0,-0.32) {\small $\lambda > 0$ (górny półokrąg, orientacja $+$)};
+  \end{scope}
+
+  % t < 0: dolny półokrąg
+  \begin{scope}[xshift=3.6cm]
+    \draw[->] (-2.2,0) -- (2.3,0) node[right] {$x$};
+    \fill[orange!8] (-1.65,0) -- (1.65,0) arc (0:-180:1.65) -- cycle;
+    \draw[very thick, orange!75!black, midarrow=0.5] (-1.65,0) -- (1.65,0);
+    \draw[very thick, orange!75!black, midarrow=0.5] (1.65,0) arc (0:-180:1.65);
+    \fill[red!70!black] (0,-0.85) circle (2pt) node[right=2pt] {$-i$};
+    \node[above] at (0,0.32) {\small $\lambda < 0$ (dolny półokrąg, orientacja $-$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Dobór półokręgu w lemacie Jordana dla całki z czynnikiem $e^{i\lambda z}$ w zależności od znaku parametru $\lambda$ (na przykładzie biegunów $\pm i$ funkcji $\frac{1}{z^2+1}$).}
+\label{q12:fig-t-znak}
+\end{figure}
+
+\begin{przyklad}[całka Fouriera i całki trygonometryczne]\label{q12:przyk-fourier}
+Dla dowolnego $t \in \R$ obliczyć całkę $\displaystyle I(t) = \int_{-\infty}^{+\infty} \frac{e^{itx}}{x^2 + 1}\dx$ oraz wywnioskować wartości całek $\int_{-\infty}^{+\infty}\frac{\cos(tx)}{x^2+1}\dx$ i $\int_{-\infty}^{+\infty}\frac{\sin(tx)}{x^2+1}\dx$.
+\end{przyklad}
+
+\begin{dow}[Rozwiązanie]
+Ponieważ $\abs{\frac{e^{itx}}{x^2+1}} = \frac{1}{x^2+1}$, całka niewłaściwa jest bezwzględnie zbieżna dla każdego $t \in \R$ (i równa swojej wartości głównej). Dla $f(z) = \frac{1}{z^2 + 1}$ na półokręgach $\abs{z} = R > 1$ mamy $M_R = \max_{\abs{z}=R}\abs{f(z)} \mlr \frac{1}{R^2 - 1} \xrightarrow{R\to+\infty} 0$.
+\begin{itemize}
+  \item \textbf{Przypadek $t > 0$:} z wniosku~\ref{q12:wn-jordan} (lemat Jordana w górnej półpłaszczyźnie, jedyny biegun prosty $z_1 = i$):
+  \[
+    I(t) = 2\pi i \Res_i \!\left[\frac{e^{itz}}{z^2 + 1}\right]
+         = 2\pi i \left.\frac{e^{itz}}{z + i}\right|_{z=i}
+         = 2\pi i \cdot \frac{e^{-t}}{2i}
+         = \pi e^{-t}.
+  \]
+  (Uwaga: na końcach półokręgu $S_R$ zachodzi $y = 0$, więc $e^{-ty} = 1$ nie zbiega jednostajnie do $0$; zanikanie całki po $S_R$ zapewnia właśnie lemat Jordana lub oszacowanie $\abs{e^{itz}} \mlr 1$ razem z $\frac{\pi R}{R^2 - 1} \to 0$.)
+  \item \textbf{Przypadek $t < 0$:} domykamy kontur dolnym półokręgiem $S_R^-$ (orientacja ujemna, jedyny biegun prosty $z_2 = -i$):
+  \[
+    I(t) = -2\pi i \Res_{-i}\!\left[\frac{e^{itz}}{z^2 + 1}\right]
+         = -2\pi i \left.\frac{e^{itz}}{z - i}\right|_{z=-i}
+         = -2\pi i \cdot \frac{e^{t}}{-2i}
+         = \pi e^{t} = \pi e^{-\abs{t}}.
+  \]
+  \item \textbf{Przypadek $t = 0$:} $I(0) = \int_{-\infty}^{+\infty}\frac{\dx}{x^2+1} = 2\pi i \Res_i \frac{1}{z^2+1} = \pi = \pi e^0$.
+\end{itemize}
+Łącznie dla każdego $t \in \R$ mamy $I(t) = \pi e^{-\abs{t}}$. Porównując części rzeczywiste i urojone obu stron (ze wzoru Eulera $e^{itx} = \cos(tx) + i\sin(tx)$), otrzymujemy
+\[
+  \int_{-\infty}^{+\infty} \frac{\cos(tx)}{x^2 + 1}\dx = \pi e^{-\abs{t}}, \qquad
+  \int_{-\infty}^{+\infty} \frac{\sin(tx)}{x^2 + 1}\dx = 0
+\]
+(zerowanie się drugiej całki potwierdza nieparzystość funkcji podcałkowej).
+\end{dow}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item Metoda konturu półkolistego $C_R = [-R, R] \cup S_R$ daje bezpośrednio \textbf{wartość główną} $\operatorname{v.p.}\int_{-\infty}^{+\infty}$; równość ze zwykłą całką niewłaściwą wymaga osobnego sprawdzenia jej zbieżności.
+  \item \textbf{Warunek $f(z) = o(1/z)$:} $\max_{z\in S_R}\abs{z f(z)} \to 0 \implies \int_{S_R} f(z)\dz \to 0$ (dla funkcji wymiernej $P/Q$ bez zer $Q$ na $\R$: wystarczy $\deg Q \wlr \deg P + 2$).
+  \item \textbf{Lemat Jordana ($\lambda > 0$):} wystarczy $\max_{z\in S_R}\abs{f(z)} \to 0$, aby $\int_{S_R} f(z) e^{i\lambda z}\dz \to 0$. Kluczowe kroki dowodu: parametryzacja $R e^{i\theta}$, symetria sinusa wokół $\frac{\pi}{2}$ oraz \textbf{nierówność Jordana} $\sin\theta \wlr \frac{2}{\pi}\theta$ na $[0, \frac{\pi}{2}]$.
+  \item \textbf{Wniosek z lematu Jordana:} $\operatorname{v.p.}\int_{-\infty}^{+\infty} f(x) e^{i\lambda x}\dx = 2\pi i \sum_{\im z_k > 0}\Res_{z_k}\!\bigl[f(z) e^{i\lambda z}\bigr]$ ($\lambda > 0$; dla $\lambda < 0$ dolny półokrąg i znak minus). \textbf{Nie wolno zapominać o czynniku $e^{i\lambda z}$ wewnątrz residuum!}
+\end{itemize}
+\end{zapamietaj}

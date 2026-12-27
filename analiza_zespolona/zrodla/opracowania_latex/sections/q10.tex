@@ -1,0 +1,223 @@
+\pytanie{10}{Residua oraz metody ich obliczania}{Residua oraz metody ich obliczania.}
+
+\subsection*{Definicja residuum i związek z szeregiem Laurenta}
+
+Niech $z_0 \in \C$ będzie izolowanym punktem osobliwym funkcji $f$, tzn.\ niech istnieje promień $R > 0$ taki, że $f$ jest holomorficzna w pierścieniu nakłutym $P(z_0; 0, R) = \setof{z \in \C}{0 < \abs{z - z_0} < R}$.
+
+\begin{defi}[residuum w izolowanym punkcie osobliwym]\label{q10:def-res}
+\textbf{Residuum} (pozostałością) funkcji $f$ w izolowanym punkcie osobliwym $z_0 \in \C$ nazywamy liczbę zespoloną
+\begin{equation}\label{q10:eq-def-res}
+  \Res_{z_0} f = \Res_{z=z_0} f(z) := \frac{1}{2\pi i} \oint_{\gamma_r} f(z)\dz,
+\end{equation}
+gdzie $\gamma_r = \setof{z \in \C}{\abs{z - z_0} = r}$ jest dodatnio zorientowanym okręgiem o dowolnym promieniu $r \in (0, R)$.
+\end{defi}
+
+\begin{uwaga}[niezależność od promienia $r$]\label{q10:uw-niezal-r}
+Wartość całki we wzorze~\eqref{q10:eq-def-res} nie zależy od wyboru promienia $r \in (0, R)$. Rzeczywiście, dla dowolnych $0 < r < r' < R$ funkcja $f$ jest holomorficzna w otoczeniu domkniętego pierścienia $\overline{P} = \setof{z \in \C}{r \mlr \abs{z - z_0} \mlr r'}$ (rys.~\ref{q10:fig-res-r}). Dodatnio zorientowany brzeg tego pierścienia ma postać $\partial P = \gamma_{r'} - \gamma_r$, zatem z twierdzenia Cauchy'ego dla obszaru dwuspójnego otrzymujemy
+\[
+  0 = \int_{\partial P} f(z)\dz = \oint_{\gamma_{r'}} f(z)\dz - \oint_{\gamma_r} f(z)\dz,
+\]
+skąd $\oint_{\gamma_r} f(z)\dz = \oint_{\gamma_{r'}} f(z)\dz$. Z tego samego powodu okrąg $\gamma_r$ można zastąpić dowolną zamkniętą, kawałkami gładką krzywą Jordana zawartą w $P(z_0; 0, R)$ i zorientowaną dodatnio względem $z_0$.
+\end{uwaga}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.95,
+  >=Stealth,
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5pt]}}}
+  }
+]
+  \fill[blue!7, even odd rule] (0,0) circle (1.75) (0,0) circle (0.85);
+  \draw[thick, blue!60!black, midarrow=0.18, midarrow=0.68] (0,0) circle (1.75);
+  \draw[thick, red!65!black, postaction={decorate}, decoration={markings, mark=at position 0.35 with {\arrowreversed{Stealth[length=5pt]}}}] (0,0) circle (0.85);
+
+  \fill (0,0) circle (1.5pt) node[below left=1pt] {$z_0$};
+  \draw[->] (0,0) -- (70:0.85) node[midway, left] {$r$};
+  \draw[->] (0,0) -- (15:1.75) node[pos=0.72, below] {$r'$};
+
+  \node[blue!60!black] at (-135:2.02) {$\gamma_{r'}$};
+  \node[red!65!black] at (-55:1.18) {$-\gamma_r$};
+  \node at (130:1.30) {$P$};
+\end{tikzpicture}
+\caption{Pierścień $P = \setof{z \in \C}{r < \abs{z - z_0} < r'}$ o dodatnio zorientowanym brzegu $\partial P = \gamma_{r'} - \gamma_r$, uzasadniający niezależność $\Res_{z_0} f$ od promienia $r$.}
+\label{q10:fig-res-r}
+\end{figure}
+
+\begin{tw}[związek residuum z szeregiem Laurenta]\label{q10:tw-res-c1}
+Jeżeli funkcja $f$ jest holomorficzna w pierścieniu nakłutym $0 < \abs{z - z_0} < R$ i ma w nim rozwinięcie Laurenta
+\[
+  f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n,
+\]
+to
+\begin{equation}\label{q10:eq-res-c1}
+  \Res_{z_0} f = c_{-1}.
+\end{equation}
+\end{tw}
+
+\begin{dow}
+Ustalmy $r \in (0, R)$ i sparametryzujmy dodatnio zorientowany okrąg $\gamma_r$ wzorem $z(t) = z_0 + r e^{it}$, $t \in [0, 2\pi]$, skąd $\dz = i r e^{it}\dt$. Dla każdego $n \in \Z$ obliczamy całkę z jednomianu:
+\[
+  \oint_{\gamma_r} (z - z_0)^n \dz
+  = i r^{n+1} \int_{0}^{2\pi} e^{i(n+1)t}\dt
+  = \begin{cases}
+      i r^{n+1} \left.\dfrac{e^{i(n+1)t}}{i(n+1)}\right|_{0}^{2\pi} = 0, & \text{gdy } n \neq -1, \\[10pt]
+      i r^0 \cdot 2\pi = 2\pi i, & \text{gdy } n = -1.
+    \end{cases}
+\]
+Ponieważ szereg Laurenta jest zbieżny jednostajnie na zwartym okręgu $\gamma_r$, wolno go całkować wyraz po wyrazie:
+\[
+  \Res_{z_0} f
+  = \frac{1}{2\pi i} \oint_{\gamma_r} \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n \dz
+  = \frac{1}{2\pi i} \sum_{n=-\infty}^{\infty} c_n \oint_{\gamma_r} (z - z_0)^n \dz
+  = \frac{1}{2\pi i} \cdot c_{-1} \cdot 2\pi i = c_{-1}.
+\]
+(Równość~\eqref{q10:eq-res-c1} wynika także bezpośrednio ze wzoru całkowego na współczynniki szeregu Laurenta $c_n = \frac{1}{2\pi i}\oint_{\gamma_r} \frac{f(\zeta)\dxi}{(\zeta - z_0)^{n+1}}$ dla $n = -1$.)
+\end{dow}
+
+\subsection*{Metody obliczania residuum w punkcie skończonym $z_0 \in \C$}
+
+Dobór metody wyznaczania $\Res_{z_0} f$ zależy od charakteru izolowanego punktu osobliwego $z_0$.
+
+\paragraph{1. Osobliwość usuwalna (lub punkt holomorficzności).}
+Jeżeli $z_0$ jest osobliwością usuwalną funkcji $f$ (w szczególności, gdy $f$ jest holomorficzna w $z_0$), to część główna jej szeregu Laurenta znika ($c_n = 0$ dla wszystkich $n < 0$), skąd natychmiast
+\[
+  \Res_{z_0} f = c_{-1} = 0.
+\]
+(Można to też wywnioskować wprost z twierdzenia Cauchy'ego po holomorficznym dookreśleniu $f$ w punkcie $z_0$.)
+
+\paragraph{2--4. Bieguny: wzory graniczne i różniczkowe.}
+
+\begin{tw}[wzory na residua w biegunach]\label{q10:tw-wzory-res}
+Niech $z_0 \in \C$ będzie izolowanym punktem osobliwym funkcji $f$.
+\begin{enumerate}
+  \item \textbf{Biegun prosty (I rzędu).} Jeżeli $z_0$ jest biegunem I rzędu funkcji $f$, to
+  \begin{equation}\label{q10:eq-res-1}
+    \Res_{z_0} f = \lim_{z \to z_0} (z - z_0) f(z).
+  \end{equation}
+  \item \textbf{Iloraz $f = \varphi/\psi$ przy zerze prostym mianownika.} Jeżeli $f(z) = \dfrac{\varphi(z)}{\psi(z)}$, gdzie obie funkcje $\varphi, \psi$ są holomorficzne w pewnym otoczeniu punktu $z_0$, przy czym $\psi(z_0) = 0$, $\psi'(z_0) \neq 0$ oraz $\varphi(z_0) \neq 0$, to $z_0$ jest biegunem I rzędu funkcji $f$ oraz
+  \begin{equation}\label{q10:eq-res-iloraz}
+    \Res_{z_0} f = \frac{\varphi(z_0)}{\psi'(z_0)}.
+  \end{equation}
+  \item \textbf{Biegun $N$-tego rzędu.} Jeżeli $z_0$ jest biegunem rzędu $N \in \N_+$ (lub rzędu co najwyżej $N$) funkcji $f$, to po holomorficznym dookreśleniu funkcji $g(z) := (z - z_0)^N f(z)$ w punkcie $z_0$ zachodzi
+  \begin{equation}\label{q10:eq-res-N}
+    \Res_{z_0} f = \frac{g^{(N-1)}(z_0)}{(N-1)!}
+                 = \frac{1}{(N-1)!} \lim_{z \to z_0} \frac{\mathrm{d}^{N-1}}{\mathrm{d}z^{N-1}}\Bigl[(z - z_0)^N f(z)\Bigr].
+  \end{equation}
+\end{enumerate}
+\end{tw}
+
+\begin{dow}
+\textbf{(1)} Skoro $z_0$ jest biegunem I rzędu, funkcja $f$ ma w pewnym pierścieniu $0 < \abs{z - z_0} < r$ rozwinięcie Laurenta $f(z) = \frac{c_{-1}}{z - z_0} + c_0 + c_1(z - z_0) + \dots$ Mnożąc przez $(z - z_0)$, otrzymujemy
+\[
+  (z - z_0) f(z) = c_{-1} + c_0 (z - z_0) + c_1 (z - z_0)^2 + \dots,
+\]
+skąd po przejściu do granicy $\lim_{z \to z_0} (z - z_0) f(z) = c_{-1} = \Res_{z_0} f$.
+
+\textbf{(2)} Z założeń $\psi(z_0) = 0$ i $\psi'(z_0) \neq 0$ wynika, że $z_0$ jest zerem I rzędu funkcji $\psi$, a wobec $\varphi(z_0) \neq 0$ także zerem I rzędu funkcji $\psi/\varphi$. Z twierdzenia o związku zer i biegunów odwrotność $f = \varphi/\psi$ ma w $z_0$ biegun I rzędu. Korzystając z punktu~(1) i definicji pochodnej $\psi'(z_0)$, dostajemy
+\[
+  \Res_{z_0} f
+  = \lim_{z \to z_0} (z - z_0)\frac{\varphi(z)}{\psi(z)}
+  = \lim_{z \to z_0} \frac{\varphi(z)}{\dfrac{\psi(z) - \psi(z_0)}{z - z_0}}
+  = \frac{\varphi(z_0)}{\psi'(z_0)}.
+\]
+
+\textbf{(3)} Jeśli $z_0$ jest biegunem rzędu co najwyżej $N$, to w pierścieniu $0 < \abs{z - z_0} < r$ mamy $f(z) = \sum_{n=-N}^{\infty} c_n (z - z_0)^n$, zatem
+\[
+  g(z) = (z - z_0)^N f(z)
+       = c_{-N} + c_{-(N-1)}(z - z_0) + \dots + c_{-1}(z - z_0)^{N-1} + c_0 (z - z_0)^N + \dots
+\]
+Po dookreśleniu $g(z_0) := c_{-N}$ funkcja $g$ jest holomorficzna w kole $\abs{z - z_0} < r$. Ze wzoru Taylora współczynnik przy $(z - z_0)^{N-1}$ wynosi $c_{-1} = \frac{g^{(N-1)}(z_0)}{(N-1)!}$, co z ciągłości $g^{(N-1)}$ daje~\eqref{q10:eq-res-N}.
+\end{dow}
+
+\begin{rozszerzenie}[przypadek $\varphi(z_0) = 0$ we wzorze~\eqref{q10:eq-res-iloraz}]
+Jeżeli funkcje $\varphi, \psi$ są holomorficzne w otoczeniu $z_0$, $\psi(z_0) = 0$, $\psi'(z_0) \neq 0$, a ponadto $\varphi(z_0) = 0$, to punkt $z_0$ nie jest biegunem, lecz osobliwością usuwalną funkcji $f = \varphi/\psi$ (istnieje skończona granica $\lim_{z\to z_0}\frac{\varphi(z)}{\psi(z)} = \frac{\varphi'(z_0)}{\psi'(z_0)} \in \C$). Wówczas $\Res_{z_0} f = 0$, więc wzór $\frac{\varphi(z_0)}{\psi'(z_0)}$ formalnie nadal daje poprawną wartość $0$.
+\end{rozszerzenie}
+
+\paragraph{5. Istotny punkt osobliwy (oraz przypadek ogólny).}
+Jeżeli $z_0$ jest istotnym punktem osobliwym funkcji $f$, to dla żadnego $N \in \N_+$ iloczyn $(z - z_0)^N f(z)$ nie daje się przedłużyć do funkcji holomorficznej w $z_0$, więc wzory~\eqref{q10:eq-res-1}--\eqref{q10:eq-res-N} nie mają zastosowania. W takim przypadku (a często także dla biegunów wyższego rzędu, gdy różniczkowanie jest uciążliwe) należy wyznaczyć bezpośrednio współczynnik $c_{-1}$ w rozwinięciu Laurenta funkcji $f$ wokół $z_0$ --- wykorzystując znane rozwinięcia funkcji elementarnych, rozkład na ułamki proste lub iloczyn Cauchy'ego szeregów.
+
+\subsection*{Residuum w nieskończoności}
+
+\begin{defi}[residuum w nieskończoności]\label{q10:def-res-inf}
+Niech funkcja $f$ będzie holomorficzna w pewnym otoczeniu punktu $\infty$, tzn.\ dla $\abs{z} > R$ ($R \wlr 0$). \textbf{Residuum funkcji $f$ w nieskończoności} definiujemy wzorem
+\begin{equation}\label{q10:eq-def-res-inf}
+  \Res_{\infty} f := \frac{1}{2\pi i} \oint_{\gamma_{R'}^-} f(z)\dz
+                   = -\frac{1}{2\pi i} \oint_{\gamma_{R'}^+} f(z)\dz,
+\end{equation}
+gdzie $\gamma_{R'}^-$ jest okręgiem $\abs{z} = R'$ ($R' > R$) zorientowanym \textbf{ujemnie} (zgodnie z ruchem wskazówek zegara, czyli dodatnio względem otoczenia punktu $\infty$ na sferze Riemanna $\Cinf$), natomiast $\gamma_{R'}^+ = -\gamma_{R'}^-$ to ten sam okrąg zorientowany dodatnio.
+\end{defi}
+
+Wartość $\Res_\infty f$ nie zależy od wyboru promienia $R' > R$ (z twierdzenia Cauchy'ego, tak samo jak w uwadze~\ref{q10:uw-niezal-r}).
+
+\begin{stw}[wzory na residuum w nieskończoności]\label{q10:stw-res-inf}
+Niech $f$ będzie holomorficzna dla $\abs{z} > R$ i ma tam rozwinięcie Laurenta $f(z) = \sum_{n=-\infty}^{\infty} c_n z^n$. Wówczas:
+\begin{enumerate}
+  \item $\Res_{\infty} f = -c_{-1}$;
+  \item w ogólności zachodzi wzór redukujący residuum w $\infty$ do residuum w punkcie $w = 0$:
+  \begin{equation}\label{q10:eq-res-inf-gen}
+    \Res_{\infty} f(z) = -\Res_{w=0}\!\left[\frac{1}{w^2} f\!\left(\frac{1}{w}\right)\right];
+  \end{equation}
+  \item w szczególnym przypadku, gdy $h(w) := f(1/w)$ daje się przedłużyć do funkcji holomorficznej w otoczeniu $w = 0$ (w szczególności, gdy $f(\infty) := \lim_{z\to\infty} f(z) = 0$), mamy
+  \begin{equation}\label{q10:eq-res-inf-h}
+    \Res_{\infty} f = -h'(0).
+  \end{equation}
+\end{enumerate}
+\end{stw}
+
+\begin{dow}
+\textbf{(1)} Całkując jednostajnie zbieżny szereg Laurenta wyraz po wyrazie po dodatnio zorientowanym okręgu $\gamma_{R'}^+$, dostajemy $\frac{1}{2\pi i}\oint_{\gamma_{R'}^+} f(z)\dz = c_{-1}$, skąd $\Res_\infty f = -\frac{1}{2\pi i}\oint_{\gamma_{R'}^+} f(z)\dz = -c_{-1}$.
+
+\textbf{(2)} Wykonajmy podstawienie $z = \frac{1}{w}$ ($\dz = -\frac{\dd w}{w^2}$). Gdy $z = R' e^{-it}$ ($t \in [0, 2\pi]$) przebiega okrąg $\gamma_{R'}^-$ \emph{ujemnie}, obraz $w = \frac{1}{z} = \frac{1}{R'} e^{it}$ przebiega okrąg $\tilde{\gamma}_{1/R'}^+: \abs{w} = \frac{1}{R'}$ \emph{dodatnio}. Zatem
+\[
+  \Res_{\infty} f(z)
+  = \frac{1}{2\pi i} \oint_{\gamma_{R'}^-} f(z)\dz
+  = \frac{1}{2\pi i} \oint_{\tilde{\gamma}_{1/R'}^+} f\!\left(\frac{1}{w}\right)\!\left(-\frac{\dd w}{w^2}\right)
+  = -\Res_{w=0}\!\left[\frac{1}{w^2} f\!\left(\frac{1}{w}\right)\right].
+\]
+
+\textbf{(3)} Jeżeli $h(w) = f(1/w)$ jest holomorficzna w otoczeniu $w = 0$, to ma szereg Taylora $h(w) = h(0) + h'(0) w + \frac{h''(0)}{2} w^2 + \dots$ Wtedy dla $\abs{z} > R$ otrzymujemy $f(z) = h(1/z) = h(0) + \frac{h'(0)}{z} + \frac{h''(0)}{2 z^2} + \dots$, więc $c_{-1} = h'(0)$, skąd $\Res_\infty f = -c_{-1} = -h'(0)$ (ten sam wynik daje~\eqref{q10:eq-res-inf-gen}, bo $\frac{h(w)}{w^2} = \frac{h(0)}{w^2} + \frac{h'(0)}{w} + \dots$).
+\end{dow}
+
+\begin{rozszerzenie}[pułapka: funkcja holomorficzna w $\infty$ może mieć $\Res_\infty f \neq 0$]
+W przeciwieństwie do punktów skończonych, holomorficzność funkcji $f$ w nieskończoności (a nawet warunek $f(\infty) = 0$) \textbf{nie gwarantuje} zerowania się $\Res_\infty f$! Na przykład dla $f(z) = \frac{1}{z}$ mamy $h(w) = f(1/w) = w$ (funkcja holomorficzna w $w = 0$, $f(\infty) = 0$), a mimo to
+\[
+  \Res_{\infty} \frac{1}{z} = -h'(0) = -1 \neq 0.
+\]
+Dopiero warunek $f(z) = O(1/z^2)$ przy $z \to \infty$ (tzn.\ zero co najmniej II rzędu w $\infty$: $h(0) = h'(0) = 0$) gwarantuje $\Res_\infty f = 0$.
+\end{rozszerzenie}
+
+\subsection*{Przykłady rachunkowe}
+
+\begin{przyklad}[ilustracja wszystkich metod obliczania residuów]\label{q10:przyk-metody}
+\begin{enumerate}
+  \item \textbf{Osobliwość usuwalna:} $f(z) = \dfrac{\sin z}{z}$ w $z_0 = 0$. Ponieważ $f(z) = 1 - \frac{z^2}{3!} + \frac{z^4}{5!} - \dots$, brak części głównej daje $\Res_0 f = 0$.
+  \item \textbf{Biegun prosty (wzór~\eqref{q10:eq-res-1}):} $f(z) = \dfrac{1}{z^2 + 1} = \dfrac{1}{(z - i)(z + i)}$ w $z_1 = i$:
+  \[
+    \Res_i f = \lim_{z \to i} (z - i) \frac{1}{(z - i)(z + i)} = \frac{1}{2i} = -\frac{i}{2}.
+  \]
+  (Analogicznie $\Res_{-i} f = \frac{i}{2}$, co można też odczytać z rozkładu $\frac{1}{z^2+1} = \frac{-i/2}{z-i} + \frac{i/2}{z+i}$.)
+  \item \textbf{Iloraz $\varphi/\psi$ (wzór~\eqref{q10:eq-res-iloraz}):} $f(z) = \dfrac{1}{(e^z - 1)\cos z}$ w punktach $z_1 = 0$ oraz $z_2 = \frac{\pi}{2}$. Tutaj $\varphi(z) \equiv 1$, $\psi(z) = (e^z - 1)\cos z$, $\psi'(z) = e^z \cos z - (e^z - 1)\sin z$. Ponieważ $\psi'(0) = 1 \neq 0$ oraz $\psi'(\pi/2) = 1 - e^{\pi/2} \neq 0$, otrzymujemy
+  \[
+    \Res_0 f = \frac{1}{\psi'(0)} = 1, \qquad
+    \Res_{\pi/2} f = \frac{1}{\psi'(\pi/2)} = \frac{1}{1 - e^{\pi/2}}.
+  \]
+  \item \textbf{Biegun $N$-tego rzędu (wzór~\eqref{q10:eq-res-N}):} $f(z) = \dfrac{z^2 + 1}{z^2(z^2 + 4)}$ w biegunie II rzędu $z_0 = 0$. Kładziemy $g(z) = z^2 f(z) = \frac{z^2 + 1}{z^2 + 4}$; wtedy $g'(z) = \frac{6z}{(z^2+4)^2}$, więc $\Res_0 f = \frac{g'(0)}{1!} = 0$. Dla funkcji $f_1(z) = \frac{e^z}{z^2}$ (biegun II rzędu w $0$) mamy $g_1(z) = e^z$ oraz $\Res_0 f_1 = g_1'(0) = 1$.
+  \item \textbf{Istotny punkt osobliwy (szereg Laurenta):} $f(z) = e^{1/z}$ w $z_0 = 0$. Z rozwinięcia
+  \[
+    e^{1/z} = \sum_{n=0}^{\infty} \frac{1}{n!\, z^n} = 1 + \frac{1}{z} + \frac{1}{2!\, z^2} + \dots \qquad (z \neq 0)
+  \]
+  odczytujemy bezpośrednio $c_{-1} = 1$, zatem $\Res_0 e^{1/z} = 1$.
+  \item \textbf{Residuum w nieskończoności:} dla $f(z) = \dfrac{1}{z^8 (z + 1)}$ mamy $h(w) = f(1/w) = \dfrac{w^9}{1 + w}$ (holomorficzna w $w = 0$), skąd $\Res_\infty f = -h'(0) = 0$. Natomiast dla $e^{1/z} = 1 + \frac{1}{z} + \frac{1}{2z^2} + \dots$ zachodzi $\Res_\infty e^{1/z} = -c_{-1} = -1$.
+\end{enumerate}
+\end{przyklad}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item Definicja: $\Res_{z_0} f = \frac{1}{2\pi i}\oint_{\gamma_r} f(z)\dz$ ($\gamma_r$ zorientowany \textbf{dodatnio}); nie zależy od $r \in (0, R)$ na mocy twierdzenia Cauchy'ego i jest równe współczynnikowi $c_{-1}$ szeregu Laurenta wokół $z_0$.
+  \item Metody w punkcie skończonym $z_0$: osobliwość usuwalna $\Rightarrow 0$; biegun prosty $\Rightarrow \lim_{z\to z_0}(z-z_0)f(z)$ lub $\frac{\varphi(z_0)}{\psi'(z_0)}$; biegun rzędu $N \Rightarrow \frac{1}{(N-1)!}\lim_{z\to z_0}\frac{\mathrm{d}^{N-1}}{\mathrm{d}z^{N-1}}\bigl[(z-z_0)^N f(z)\bigr]$; osobliwość istotna $\Rightarrow$ bezpośrednio $c_{-1}$ z szeregu Laurenta.
+  \item W nieskończoności orientacja okręgu jest \textbf{ujemna}: $\Res_\infty f = \frac{1}{2\pi i}\oint_{\gamma^-} f(z)\dz = -c_{-1} = -\Res_{w=0}\bigl[w^{-2} f(1/w)\bigr]$, a dla $h(w) = f(1/w)$ holomorficznej w $0$ mamy $\Res_\infty f = -h'(0)$. Uwaga: $f(\infty) = 0$ \textbf{nie} implikuje $\Res_\infty f = 0$ (np.\ $\Res_\infty \frac{1}{z} = -1$).
+\end{itemize}
+\end{zapamietaj}

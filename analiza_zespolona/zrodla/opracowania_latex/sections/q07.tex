@@ -1,0 +1,302 @@
+\pytanie{7}{Szeregi Laurenta i twierdzenie o rozwinięciu w pierścieniu}{Szeregi Laurenta. Twierdzenie o rozwinięciu funkcji holomorficznej w szereg Laurenta w pierścieniu.}
+
+Szeregi potęgowe (Taylora) opisują funkcje holomorficzne w kołach otwartych. Aby badać funkcje holomorficzne w pierścieniach --- w szczególności w nakłutych otoczeniach izolowanych punktów osobliwych --- uogólnia się szeregi potęgowe, dopuszczając zarówno nieujemne, jak i ujemne potęgi zmiennej $(z - z_0)$.
+
+\subsection*{Szereg Laurenta i jego pierścień zbieżności}
+
+\begin{defi}[Szereg Laurenta]\label{q7:def:laurent}
+\emph{Szeregiem Laurenta} o środku w ustalonym punkcie $z_0 \in \C$ nazywamy szereg obustronnie nieskończony postaci
+\begin{equation}\label{q7:eq:def-laurent}
+  \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n
+  = \underbrace{\sum_{n=0}^{\infty} c_n (z - z_0)^n}_{\text{część regularna (prawidłowa)}}
+  + \underbrace{\sum_{n=-\infty}^{-1} c_n (z - z_0)^n}_{\text{część główna (osobliwa)}},
+  \qquad c_n \in \C \;\; (n \in \Z).
+\end{equation}
+\begin{itemize}
+  \item Szereg $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ nazywamy \textbf{częścią regularną} (albo \textbf{prawidłową}, \textbf{holomorficzną}, \textbf{częścią Taylora}) szeregu Laurenta.
+  \item Szereg $\sum_{n=-\infty}^{-1} c_n (z - z_0)^n = \sum_{k=1}^{\infty} c_{-k} (z - z_0)^{-k}$ nazywamy \textbf{częścią główną} (albo \textbf{osobliwą}) szeregu Laurenta.
+\end{itemize}
+Szereg Laurenta~\eqref{q7:eq:def-laurent} nazywamy \emph{zbieżnym} w punkcie $z \in \C \setminus \{z_0\}$, jeżeli zbieżne są jednocześnie oba szeregi: część regularna oraz część główna. Jego sumą jest wówczas suma sum obu tych szeregów.
+\end{defi}
+
+Obszar zbieżności szeregu Laurenta wyznacza się bezpośrednio z twierdzenia Cauchy'ego--Hadamarda zastosowanego osobno do obu części szeregu.
+
+\begin{stw}[Pierścień zbieżności szeregu Laurenta]\label{q7:stw:pierscien}
+Dla szeregu Laurenta $\sum_{n=-\infty}^{\infty} c_n (z - z_0)^n$ zdefiniujmy liczby $R, r \in [0, +\infty]$ wzorami Cauchy'ego--Hadamarda:
+\begin{equation}\label{q7:eq:promienie}
+  R = \frac{1}{\limsup\limits_{n \to \infty} \sqrt[n]{\abs{c_n}}},
+  \qquad
+  r = \limsup_{n \to \infty} \sqrt[n]{\abs{c_{-n}}}
+\end{equation}
+(przy konwencjach $\frac{1}{0} = +\infty$ oraz $\frac{1}{+\infty} = 0$). Wówczas:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Część regularna $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ jest zbieżna bezwzględnie w kole $\abs{z - z_0} < R$ (oraz jednostajnie na każdym kole domkniętym $\abs{z - z_0} \mlr R_1$ dla $R_1 < R$) i rozbieżna dla $\abs{z - z_0} > R$.
+  \item Część główna $\sum_{k=1}^{\infty} c_{-k} (z - z_0)^{-k}$ po podstawieniu $w = \frac{1}{z - z_0}$ staje się szeregiem potęgowym $\sum_{k=1}^{\infty} c_{-k} w^k$ o promieniu zbieżności $R' = \bigl(\limsup_{k\to\infty}\sqrt[k]{\abs{c_{-k}}}\bigr)^{-1} = \frac{1}{r}$. Warunek $\abs{w} < R'$ jest równoważny $\abs{z - z_0} > r$, zatem część główna jest zbieżna bezwzględnie w obszarze zewnętrznym $\abs{z - z_0} > r$ (oraz jednostajnie dla $\abs{z - z_0} \wlr r_1$ przy dowolnym $r_1 > r$) i rozbieżna dla $\abs{z - z_0} < r$.
+  \item Jeżeli spełniony jest warunek $r < R$, to szereg Laurenta jest zbieżny bezwzględnie w każdym punkcie pierścienia otwartego
+  \[
+    P(z_0; r, R) = \setof{z \in \C}{r < \abs{z - z_0} < R},
+  \]
+  nazywanego \textbf{pierścieniem zbieżności} szeregu Laurenta, a ponadto jest zbieżny \textbf{niemal jednostajnie} w $P(z_0; r, R)$ (tzn.\ jednostajnie na każdym podpierścieniu domkniętym $\setof{z \in \C}{r_1 \mlr \abs{z - z_0} \mlr R_1}$ dla $r < r_1 \mlr R_1 < R$). W konsekwencji (z twierdzenia Weierstrassa) suma szeregu Laurenta jest funkcją holomorficzną w $P(z_0; r, R)$ i można ją tam różniczkować wyraz po wyrazie dowolną liczbę razy.
+  \item Dla $\abs{z - z_0} < r$ lub $\abs{z - z_0} > R$ szereg Laurenta jest rozbieżny. Jeżeli $r > R$, to pierścień zbieżności jest pusty i szereg jest rozbieżny w całym $\C \setminus \{z_0\}$. Na okręgach granicznych $\abs{z - z_0} = r$ oraz $\abs{z - z_0} = R$ szereg może być zbieżny lub rozbieżny.
+\end{enumerate}
+\end{stw}
+
+\subsection*{Twierdzenie o rozwinięciu funkcji holomorficznej w szereg Laurenta}
+
+Zachodzi twierdzenie odwrotne do powyższej własności: każda funkcja holomorficzna w pierścieniu rozwija się w nim jednoznacznie w szereg Laurenta.
+
+\begin{tw}[Twierdzenie Laurenta]\label{q7:tw:laurent}
+Niech $z_0 \in \C$ oraz $0 \mlr r < R \mlr +\infty$. Załóżmy, że funkcja $f$ jest holomorficzna w pierścieniu otwartym
+\[
+  P = P(z_0; r, R) = \setof{z \in \C}{r < \abs{z - z_0} < R}.
+\]
+Wówczas dla każdego $z \in P$ funkcja $f$ posiada jednoznaczne rozwinięcie w szereg Laurenta
+\begin{equation}\label{q7:eq:laurent}
+  f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n
+       = \sum_{n=0}^{\infty} c_n (z - z_0)^n + \sum_{n=-\infty}^{-1} c_n (z - z_0)^n,
+\end{equation}
+zbieżne bezwzględnie oraz niemal jednostajnie w $P$ (tzn.\ jednostajnie na każdym zwartym podzbiorze $K \subs P$), przy czym współczynniki $c_n$ dane są wzorem całkowym
+\begin{equation}\label{q7:eq:laurent-cn}
+  c_n = \frac{1}{2\pi i} \oint_{\gamma} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi,
+  \qquad n \in \Z,
+\end{equation}
+gdzie $\gamma = \setof{\zeta \in \C}{\abs{\zeta - z_0} = \rho}$ jest dowolnym dodatnio zorientowanym okręgiem o promieniu $\rho \in (r, R)$ (lub ogólniej: dowolną zamkniętą, kawałkami gładką krzywą Jordana zawartą w $P$ i zorientowaną dodatnio względem $z_0$). Wartość całki~\eqref{q7:eq:laurent-cn} nie zależy od wyboru konturu $\gamma$.
+\end{tw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=1.05,
+  >=Stealth,
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5.5pt]}}}
+  }
+]
+  % Cieniowanie pierścienia P
+  \fill[blue!7, even odd rule] (0,0) circle (2.35) (0,0) circle (0.95);
+
+  % Okręgi graniczne pierścienia P (promienie r i R)
+  \draw[thick, dashed, blue!65!black] (0,0) circle (2.35);
+  \draw[thick, dashed, blue!65!black] (0,0) circle (0.95);
+
+  % Podpierścień pomocniczy P' (okręgi Gamma' i gamma' zorientowane dodatnio)
+  \draw[thick, orange!80!black, midarrow=0.07, midarrow=0.57] (0,0) circle (2.02);
+  \draw[thick, orange!80!black, midarrow=0.30] (0,0) circle (1.22);
+
+  % Okrąg całkowania gamma (promień rho)
+  \draw[very thick, green!50!black, midarrow=0.16, midarrow=0.66] (0,0) circle (1.62);
+
+  % Środek z_0 i ustalony punkt z \in P'
+  \fill (0,0) circle (1.6pt) node[below left=1pt] {$z_0$};
+  \fill[blue!70!black] (22:1.43) circle (1.8pt) node[below right=-2pt, blue!70!black] {$z$};
+
+  % Promienie r i R
+  \draw[->, thin] (0,0) -- (-90:0.95) node[midway, right=1pt, font=\small] {$r$};
+  \draw[->, thin] (0,0) -- (118:2.35) node[pos=0.90, left=1pt, fill=blue!7, inner sep=1pt, font=\small] {$R$};
+
+  % Etykiety konturów i pierścienia
+  \node[green!45!black, fill=blue!7, inner sep=1pt, font=\small] at (-136:1.80) {$\gamma$};
+  \node[orange!80!black, fill=blue!7, inner sep=1pt, font=\small] at (-34:2.18) {$\Gamma'$};
+  \node[orange!80!black, fill=blue!7, inner sep=1pt, font=\small] at (-36:1.09) {$\gamma'$};
+  \node[blue!70!black, font=\small, right] at (2.55, 1.35) {$P = \setof{w \in \C}{r < \abs{w - z_0} < R}$};
+  \node[orange!80!black, font=\small, right] at (2.55, 0.72) {$\partial P' = \Gamma' - \gamma'$ ($r < r' < \abs{z-z_0} < R' < R$)};
+\end{tikzpicture}
+\caption{Pierścień $P$, podpierścień pomocniczy $P'$ o dodatnio zorientowanym brzegu $\partial P' = \Gamma' - \gamma'$ oraz kontur $\gamma$ w dowodzie twierdzenia Laurenta.}
+\label{q7:fig:laurent}
+\end{figure}
+
+\begin{dow}
+Ustalmy dowolny zwarty podzbiór $K \subs P$. Istnieją promienie $r_1, R_1$ takie, że $r < r_1 < R_1 < R$ oraz $K$ zawiera się w domkniętym podpierścieniu $P_0 = \setof{w \in \C}{r_1 \mlr \abs{w - z_0} \mlr R_1} \subs P$. Dobierzmy następnie liczby $r', R'$ spełniające
+\[
+  r < r' < r_1 < R_1 < R' < R,
+\]
+i rozważmy obszar dwuspójny $P' = \setof{w \in \C}{r' < \abs{w - z_0} < R'}$, którego domknięcie $\overline{P'}$ zawiera się w $P$ (rys.~\ref{q7:fig:laurent}). Niech
+\[
+  \Gamma' = \setof{\zeta \in \C}{\abs{\zeta - z_0} = R'},
+  \qquad
+  \gamma' = \setof{\zeta \in \C}{\abs{\zeta - z_0} = r'}
+\]
+będą okręgami zorientowanymi \emph{dodatnio} (przeciwnie do ruchu wskazówek zegara). Dodatnio zorientowany brzeg obszaru $P'$ ma wówczas postać $\partial P' = \Gamma' - \gamma'$. Dla każdego punktu $z \in P_0 \subs P'$ ze wzoru całkowego Cauchy'ego dla obszaru dwuspójnego $P'$ otrzymujemy
+\begin{equation}\label{q7:eq:cauchy-pierscien}
+  f(z) = \frac{1}{2\pi i} \int_{\partial P'} \frac{f(\zeta)}{\zeta - z}\dxi
+       = \frac{1}{2\pi i} \oint_{\Gamma'} \frac{f(\zeta)}{\zeta - z}\dxi
+       - \frac{1}{2\pi i} \oint_{\gamma'} \frac{f(\zeta)}{\zeta - z}\dxi.
+\end{equation}
+Rozwiniemy każdą z dwóch całek po prawej stronie w szereg potęgowy zmiennej $(z - z_0)$ lub $(z - z_0)^{-1}$.
+
+\medskip
+\noindent\textbf{Część $1^\circ$ (całka po okręgu zewnętrznym $\Gamma'$ --- część regularna).}
+Dla dowolnych $z \in P_0$ oraz $\zeta \in \Gamma'$ zachodzi oszacowanie
+\[
+  \abs{\frac{z - z_0}{\zeta - z_0}} = \frac{\abs{z - z_0}}{R'} \mlr \frac{R_1}{R'} =: q_1 < 1.
+\]
+Rozwijając jądro Cauchy'ego w szereg geometryczny, dostajemy
+\begin{align*}
+  \frac{1}{\zeta - z}
+  &= \frac{1}{(\zeta - z_0) - (z - z_0)}
+   = \frac{1}{(\zeta - z_0)\left(1 - \dfrac{z - z_0}{\zeta - z_0}\right)} \\
+  &= \frac{1}{\zeta - z_0} \sum_{n=0}^{\infty} \left(\frac{z - z_0}{\zeta - z_0}\right)^n
+   = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}.
+\end{align*}
+Ponieważ $f$ jest ciągła na zwartym okręgu $\Gamma'$, istnieje $M_1 = \max_{\zeta \in \Gamma'} \abs{f(\zeta)} < \infty$. Dla każdego $\zeta \in \Gamma'$, $z \in P_0$ oraz $n \in \N_0$ mamy
+\[
+  \abs{\frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}} \mlr \frac{M_1}{R'}\, q_1^n.
+\]
+Ponieważ $0 < q_1 < 1$, szereg liczbowy $\sum_{n=0}^{\infty} \frac{M_1}{R'} q_1^n$ jest zbieżny. Z kryterium Weierstrassa szereg o wyrazie ogólnym $\frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}$ zbiega jednostajnie względem $\zeta \in \Gamma'$ (dla każdego ustalonego $z \in P_0$). Możemy więc zamienić kolejność całkowania i sumowania:
+\begin{equation}\label{q7:eq:czesc-reg}
+  \frac{1}{2\pi i} \oint_{\Gamma'} \frac{f(\zeta)}{\zeta - z}\dxi
+  = \sum_{n=0}^{\infty} \underbrace{\left(\frac{1}{2\pi i} \oint_{\Gamma'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi\right)}_{c_n} (z - z_0)^n.
+\end{equation}
+Co więcej, szacując współczynniki $\abs{c_n} \mlr \frac{1}{2\pi}\cdot \frac{M_1}{(R')^{n+1}}\cdot 2\pi R' = \frac{M_1}{(R')^n}$, otrzymujemy $\abs{c_n (z - z_0)^n} \mlr M_1 q_1^n$ dla wszystkich $z \in P_0$, co z kryterium Weierstrassa dowodzi bezwzględnej i jednostajnej zbieżności szeregu~\eqref{q7:eq:czesc-reg} na $P_0$.
+
+\medskip
+\noindent\textbf{Część $2^\circ$ (całka po okręgu wewnętrznym $\gamma'$ --- część główna).}
+Dla dowolnych $z \in P_0$ oraz $\zeta \in \gamma'$ mamy
+\[
+  \abs{\frac{\zeta - z_0}{z - z_0}} = \frac{r'}{\abs{z - z_0}} \mlr \frac{r'}{r_1} =: q_2 < 1.
+\]
+Rozwijamy wyrażenie $-\frac{1}{\zeta - z}$ w szereg geometryczny:
+\begin{align*}
+  -\frac{1}{\zeta - z}
+  &= \frac{1}{(z - z_0) - (\zeta - z_0)}
+   = \frac{1}{(z - z_0)\left(1 - \dfrac{\zeta - z_0}{z - z_0}\right)} \\
+  &= (z - z_0)^{-1} \sum_{k=0}^{\infty} \left(\frac{\zeta - z_0}{z - z_0}\right)^k
+   = \sum_{k=0}^{\infty} \frac{(\zeta - z_0)^k}{(z - z_0)^{k+1}}.
+\end{align*}
+Wprowadzając indeks $n = -k - 1$ (gdy $k$ przebiega $0, 1, 2, \dots$, indeks $n$ przebiega $-1, -2, -3, \dots$, przy czym $k = -n - 1$), zapisujemy tę równość w postaci
+\[
+  -\frac{1}{\zeta - z}
+  = \sum_{n=-\infty}^{-1} \frac{(\zeta - z_0)^{-n-1}}{(z - z_0)^{-n}}
+  = \sum_{n=-\infty}^{-1} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}.
+\]
+Niech $M_2 = \max_{\zeta \in \gamma'} \abs{f(\zeta)} < \infty$. Dla każdego $\zeta \in \gamma'$, $z \in P_0$ oraz $n \mlr -1$ zachodzi oszacowanie
+\[
+  \abs{\frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}}
+  = \abs{f(\zeta)} \frac{(r')^{-n-1}}{\abs{z - z_0}^{-n}}
+  \mlr \frac{M_2}{r_1} \left(\frac{r'}{r_1}\right)^{-n-1}
+  = \frac{M_2}{r_1}\, q_2^{-n-1}.
+\]
+Ponieważ $0 < q_2 < 1$, szereg ten zbiega jednostajnie względem $\zeta \in \gamma'$ (z kryterium Weierstrassa), więc całkowanie wyraz po wyrazie daje
+\begin{equation}\label{q7:eq:czesc-gl}
+  -\frac{1}{2\pi i} \oint_{\gamma'} \frac{f(\zeta)}{\zeta - z}\dxi
+  = \sum_{n=-\infty}^{-1} \underbrace{\left(\frac{1}{2\pi i} \oint_{\gamma'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi\right)}_{c_n} (z - z_0)^n.
+\end{equation}
+Podobnie jak wyżej, dla $n < 0$ mamy $\abs{c_n} \mlr \frac{1}{2\pi}\cdot \frac{M_2}{(r')^{n+1}}\cdot 2\pi r' = \frac{M_2}{(r')^n}$, skąd $\abs{c_n (z - z_0)^n} \mlr M_2 q_2^{-n}$ dla wszystkich $z \in P_0$; szereg~\eqref{q7:eq:czesc-gl} zbiega zatem bezwzględnie i jednostajnie na $P_0$.
+
+\medskip
+\noindent\textbf{Część $3^\circ$ (deformacja konturu całkowania i zbieżność niemal jednostajna).}
+Dla każdego $n \in \Z$ funkcja $\zeta \mapsto \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ jest holomorficzna w całym pierścieniu $P$. Jeżeli $\gamma = \setof{\zeta \in \C}{\abs{\zeta - z_0} = \rho}$ jest dowolnym dodatnio zorientowanym okręgiem o promieniu $\rho \in (r, R)$, to pierścień ograniczony przez $\gamma$ oraz $\Gamma'$ (odpowiednio przez $\gamma$ oraz $\gamma'$) leży wraz z domknięciem w $P$. Na mocy twierdzenia Cauchy'ego dla obszaru dwuspójnego obie całki w~\eqref{q7:eq:czesc-reg} oraz~\eqref{q7:eq:czesc-gl} są równe całce po okręgu $\gamma$:
+\[
+  c_n = \frac{1}{2\pi i} \oint_{\Gamma'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi
+      = \frac{1}{2\pi i} \oint_{\gamma'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi
+      = \frac{1}{2\pi i} \oint_{\gamma} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi
+  \qquad (n \in \Z).
+\]
+Współczynniki $c_n$ nie zależą więc od wyboru $r', R'$ ani od zbioru zwartego $K \subs P$. Dodając równości~\eqref{q7:eq:czesc-reg} i~\eqref{q7:eq:czesc-gl} w~\eqref{q7:eq:cauchy-pierscien}, otrzymujemy rozwinięcie~\eqref{q7:eq:laurent} ze wzorem~\eqref{q7:eq:laurent-cn}, zbieżne bezwzględnie w $P$ i jednostajnie na każdym zwartym podzbiorze $K \subs P$.
+
+\medskip
+\noindent\textbf{Część $4^\circ$ (jednoznaczność rozwinięcia).}
+Załóżmy, że $f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n$ dla każdego $z \in P$. Zgodnie ze stwierdzeniem~\ref{q7:stw:pierscien} szereg ten zbiega jednostajnie na dodatnio zorientowanym okręgu $\gamma = \partial K(z_0, \rho)$ o promieniu $\rho \in (r, R)$. Ustalmy dowolne $m \in \Z$, podzielmy równość przez $(\zeta - z_0)^{m+1}$ (wyrażenie ograniczone na $\gamma$, więc zbieżność pozostaje jednostajna na $\gamma$) i scałkujmy wyraz po wyrazie po $\gamma$:
+\[
+  \frac{1}{2\pi i} \oint_{\gamma} \frac{f(\zeta)}{(\zeta - z_0)^{m+1}}\dxi
+  = \sum_{n=-\infty}^{\infty} a_n \cdot \frac{1}{2\pi i} \oint_{\gamma} (\zeta - z_0)^{n - m - 1}\dxi.
+\]
+Korzystając z parametryzacji $\zeta(t) = z_0 + \rho e^{it}$ ($t \in [0, 2\pi]$), dla dowolnego $k \in \Z$ otrzymujemy
+\[
+  \oint_{\gamma} (\zeta - z_0)^k \dxi
+  = i\rho^{k+1} \int_0^{2\pi} e^{i(k+1)t}\dt
+  = \begin{cases}
+      2\pi i, & \text{gdy } k = -1, \\
+      0,      & \text{gdy } k \neq -1.
+    \end{cases}
+\]
+W sumie powyżej niezerowy jest wyłącznie wyraz dla $n - m - 1 = -1$, czyli $n = m$. Stąd dla każdego $m \in \Z$ otrzymujemy
+\[
+  a_m = \frac{1}{2\pi i}\oint_{\gamma} \frac{f(\zeta)}{(\zeta - z_0)^{m+1}}\dxi = c_m. \qedhere
+\]
+\end{dow}
+
+\begin{rozszerzenie}[Szereg Taylora jako przypadek szczególny i znaczenie jednoznaczności]
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Jeżeli $f$ jest holomorficzna w całym kole otwartym $K(z_0, R)$ (bez osobliwości w $z_0$), to dla każdego $n < 0$ wykładnik $-(n+1) \wlr 0$, więc funkcja podcałkowa $\zeta \mapsto f(\zeta)(\zeta - z_0)^{-n-1}$ jest holomorficzna w $K(z_0, R)$. Z twierdzenia Cauchy'ego wynika wówczas $c_n = 0$ dla wszystkich $n < 0$, a szereg Laurenta redukuje się do szeregu Taylora o współczynnikach $c_n = \frac{f^{(n)}(z_0)}{n!}$.
+  \item Jednoznaczność w twierdzeniu Laurenta dotyczy \emph{ustalonego pierścienia} $P(z_0; r, R)$: ta sama funkcja holomorficzna posiada różne rozwinięcia Laurenta w różnych pierścieniach współśrodkowych rozdzielonych punktami osobliwymi.
+  \item Dzięki jednoznaczności w praktyce rachunkowej współczynników $c_n$ niemal nigdy nie oblicza się ze wzoru całkowego~\eqref{q7:eq:laurent-cn}: dowolne poprawne przedstawienie funkcji $f$ w zadanym pierścieniu za pomocą zbieżnego szeregu potęg całkowitych $(z - z_0)^n$ (uzyskane np.\ przez rozkład na ułamki proste i rozwinięcie geometryczne) jest automatycznie jedynym szeregiem Laurenta funkcji $f$ w tym pierścieniu.
+\end{enumerate}
+\end{rozszerzenie}
+
+\subsection*{Praktyczne przykłady rozwijania w szereg Laurenta}
+
+\begin{przyklad}[Funkcja $\frac{1}{1-z}$ w dwóch obszarach wokół $z_0 = 0$]\label{q7:przyk:geo}
+Funkcja $f(z) = \frac{1}{1-z}$ jest holomorficzna w $\C \setminus \{1\}$, więc wokół środka $z_0 = 0$ ma dwa różne rozwinięcia:
+\begin{itemize}
+  \item w kole $\abs{z} < 1$ (szereg Taylora): $\displaystyle\frac{1}{1-z} = \sum_{n=0}^{\infty} z^n$;
+  \item w pierścieniu zewnętrznym $1 < \abs{z} < \infty$ (tu $\abs{\frac{1}{z}} < 1$):
+  \[
+    \frac{1}{1-z}
+    = -\frac{1}{z}\cdot \frac{1}{1 - \frac{1}{z}}
+    = -\frac{1}{z} \sum_{n=0}^{\infty} \frac{1}{z^n}
+    = -\sum_{n=0}^{\infty} \frac{1}{z^{n+1}}
+    = \sum_{k=-\infty}^{-1} (-1)\, z^k.
+  \]
+\end{itemize}
+\end{przyklad}
+
+\begin{przyklad}[Funkcja wymierna $f(z) = \frac{z^2 + 2}{z^2(z + 4)}$ w różnych pierścieniach]\label{q7:przyk:wymierna}
+Rozwińmy funkcję
+\[
+  f(z) = \frac{z^2 + 2}{z^2(z + 4)}
+\]
+(mającą punkty osobliwe $z = 0$ oraz $z = -4$) w szereg Laurenta w dwóch pierścieniach z ćwiczeń:
+
+\medskip
+\noindent\textbf{(a) Pierścień $0 < \abs{z} < 4$ (środek $z_0 = 0$).}
+Rozkładamy funkcję na ułamki proste:
+\[
+  \frac{z^2 + 2}{z^2(z + 4)} = \frac{Az + B}{z^2} + \frac{C}{z + 4}
+  \implies z^2 + 2 = (A + C)z^2 + (4A + B)z + 4B.
+\]
+Porównując współczynniki, dostajemy $B = \frac{1}{2}$, $A = -\frac{1}{8}$, $C = \frac{9}{8}$, skąd
+\[
+  f(z) = \frac{1}{2z^2} - \frac{1}{8z} + \frac{9}{8}\cdot\frac{1}{z + 4}.
+\]
+Dwa pierwsze składniki tworzą już część główną wokół $z_0 = 0$. Dla $0 < \abs{z} < 4$ mamy $\abs{-\frac{z}{4}} < 1$, więc
+\[
+  \frac{1}{z + 4}
+  = \frac{1}{4}\cdot\frac{1}{1 - \left(-\frac{z}{4}\right)}
+  = \frac{1}{4}\sum_{n=0}^{\infty} \left(-\frac{1}{4}\right)^n z^n.
+\]
+Ostatecznie w pierścieniu $0 < \abs{z} < 4$:
+\[
+  f(z) = \frac{1}{2z^2} - \frac{1}{8z} + \frac{9}{32}\sum_{n=0}^{\infty} \left(-\frac{1}{4}\right)^n z^n.
+\]
+(Dla porównania, w pierścieniu zewnętrznym $4 < \abs{z} < \infty$ mamy $\abs{\frac{4}{z}} < 1$, więc $\frac{1}{z+4} = \frac{1}{z}\sum_{n=0}^{\infty}(-4)^n z^{-n}$, co daje rozwinięcie złożone wyłącznie z potęg ujemnych.)
+
+\medskip
+\noindent\textbf{(b) Pierścień $4 < \abs{z + 4} < \infty$ (środek $z_0 = -4$).}
+Wprowadzamy zmienną pomocniczą $w = z + 4$ (tzn.\ $z = w - 4$). Warunek $\abs{w} > 4$ oznacza $\abs{\frac{4}{w}} < 1$. Zapisujemy
+\[
+  f(z) = \frac{1}{z + 4}\left(1 + \frac{2}{z^2}\right) = \frac{1}{w} + \frac{2}{w(w - 4)^2}.
+\]
+Korzystając ze zróżniczkowanego szeregu geometrycznego $\frac{1}{(1-u)^2} = \sum_{n=0}^{\infty} (n+1) u^n$ dla $u = \frac{4}{w}$ ($\abs{u} < 1$), dostajemy
+\[
+  \frac{1}{(w - 4)^2}
+  = \frac{1}{w^2}\cdot \frac{1}{\left(1 - \frac{4}{w}\right)^2}
+  = \frac{1}{w^2}\sum_{n=0}^{\infty} (n+1)\left(\frac{4}{w}\right)^n
+  = \sum_{n=0}^{\infty} \frac{(n+1)\,4^n}{w^{n+2}}.
+\]
+Mnożąc przez $\frac{2}{w}$ i wracając do zmiennej $w = z + 4$, otrzymujemy rozwinięcie Laurenta w pierścieniu $4 < \abs{z + 4} < \infty$:
+\[
+  f(z) = \frac{1}{z + 4} + \sum_{n=0}^{\infty} \frac{2(n+1)\,4^n}{(z + 4)^{n+3}}
+       = \frac{1}{z + 4} + \frac{2}{(z + 4)^3} + \frac{16}{(z + 4)^4} + \dots
+\]
+\end{przyklad}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item \textbf{Budowa szeregu Laurenta:} $\sum_{n=-\infty}^{\infty} c_n(z-z_0)^n = \sum_{n=0}^{\infty} c_n(z-z_0)^n$ (część regularna) $+$ $\sum_{n=-\infty}^{-1} c_n(z-z_0)^n$ (część główna).
+  \item \textbf{Pierścień zbieżności $P(z_0; r, R)$:} $R = \bigl(\limsup \sqrt[n]{\abs{c_n}}\bigr)^{-1}$, $r = \limsup \sqrt[n]{\abs{c_{-n}}}$; zbieżność wymaga $r < R$ i jest wówczas bezwzględna oraz niemal jednostajna w $P(z_0; r, R)$.
+  \item \textbf{Twierdzenie Laurenta:} każda $f \in H(P(z_0; r, R))$ rozwija się jednoznacznie w szereg Laurenta ze współczynnikami $c_n = \frac{1}{2\pi i}\oint_{\gamma} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi$ (dla dowolnego dodatnio zorientowanego okręgu $\gamma \subs P$ o środku $z_0$).
+  \item \textbf{Schemat dowodu:} podpierścień $P'$ o brzegu $\partial P' = \Gamma' - \gamma'$ $\to$ wzór całkowy Cauchy'ego dla obszaru dwuspójnego $\to$ rozwinięcie $\frac{1}{\zeta - z}$ w szereg geometryczny w potęgach $\frac{z-z_0}{\zeta-z_0}$ na $\Gamma'$ oraz $\frac{\zeta-z_0}{z-z_0}$ na $\gamma'$ $\to$ całkowanie wyraz po wyrazie (kryterium Weierstrassa) $\to$ deformacja $\Gamma', \gamma' \to \gamma$ z twierdzenia Cauchy'ego $\to$ jednoznaczność przez całkowanie $\oint_\gamma (\zeta-z_0)^{n-m-1}\dxi$.
+\end{itemize}
+\end{zapamietaj}

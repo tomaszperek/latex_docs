@@ -1,0 +1,500 @@
+\section[Zjazd 2 (24.10.2026): Warunki C--R, funkcje elementarne i całka zespolona]{Zjazd 2 (24.10.2026): Warunki Cauchy'ego--Riemanna, elementarne funkcje holomorficzne i całka zespolona}\label{sec:zjazd2}
+
+\subsection{Wykład: Warunki Cauchy'ego--Riemanna a różniczkowalność zespolona}\label{z2w:cr}
+
+Rozważmy funkcję $\fun{f}{D}{\C}$ określoną na zbiorze otwartym $D \subs \C$ oraz jej rozkład na część rzeczywistą i urojoną:
+\[
+  f(z) = f(x,y) = u(x,y) + i\,v(x,y), \qquad z = x + i y \in D,
+\]
+gdzie $\fun{u,v}{D}{\R}$ (utożsamiając $\C$ z $\R^2$ poprzez $(x,y) \leftrightarrow x+iy$).
+
+Załóżmy, że funkcja $f$ jest różniczkowalna w sensie $\R^2$ w punkcie $z_0 = (x_0, y_0) \in D$. Oznacza to istnienie macierzy $A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix} \in M_{2\times 2}(\R)$ (macierzy Jacobiego $Df(x_0,y_0)$) takiej, że dla przyrostów $\Delta z = \Delta x + i\Delta y$ dostatecznie bliskich zeru zachodzi rozwinięcie
+\begin{equation}\label{z2w:eq:rozw}
+  \begin{bmatrix}
+    u(x_0 + \Delta x,\, y_0 + \Delta y) \\
+    v(x_0 + \Delta x,\, y_0 + \Delta y)
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    u(x_0, y_0) \\
+    v(x_0, y_0)
+  \end{bmatrix}
+  +
+  \begin{bmatrix}
+    a_{11} & a_{12} \\
+    a_{21} & a_{22}
+  \end{bmatrix}
+  \begin{bmatrix}
+    \Delta x \\
+    \Delta y
+  \end{bmatrix}
+  + R(z_0, \Delta z),
+\end{equation}
+gdzie reszta $R(z_0, \Delta z) = \begin{bmatrix} R_1 \\ R_2 \end{bmatrix}$ spełnia warunek
+\[
+  \lim_{\Delta z \to 0} \frac{\abs{R(z_0, \Delta z)}}{\abs{\Delta z}} = 0,
+\]
+przy czym $a_{11} = \pdv{u}{x}(z_0)$, $a_{12} = \pdv{u}{y}(z_0)$, $a_{21} = \pdv{v}{x}(z_0)$ oraz $a_{22} = \pdv{v}{y}(z_0)$, a wektor reszty utożsamiamy z liczbą zespoloną $R(z_0, \Delta z) = R_1 + i R_2$ o module $\abs{R(z_0,\Delta z)} = \sqrt{R_1^2 + R_2^2}$.
+
+Jeżeli w punkcie $z_0$ spełnione są \emph{warunki Cauchy'ego--Riemanna}, tj.
+\begin{equation}\label{z2w:eq:cr_mat}
+  a_{11} = a_{22} \quad \text{oraz} \quad a_{21} = -a_{12}
+  \qquad\text{(czyli }\pdv{u}{x}(z_0) = \pdv{v}{y}(z_0),\ \pdv{v}{x}(z_0) = -\pdv{u}{y}(z_0)\text{)},
+\end{equation}
+to macierz $Df(x_0,y_0)$ przyjmuje szczególną postać $\begin{bmatrix} a_{11} & -a_{21} \\ a_{21} & a_{11} \end{bmatrix}$.
+
+\begin{stw}[Reprezentacja macierzowa mnożenia w $\C$]\label{z2w:stw:mnozenie}
+Operator liniowy zadany macierzą
+\[
+  \begin{bmatrix}
+    a_{11} & -a_{21} \\
+    a_{21} & a_{11}
+  \end{bmatrix},
+  \qquad a_{11}, a_{21} \in \R,
+\]
+jest przy utożsamieniu $\R^2 \cong \C$ operatorem mnożenia przez liczbę zespoloną $a_{11} + i a_{21}$.
+\end{stw}
+
+\begin{dow}
+Istotnie, dla dowolnego przyrostu $\Delta z = \Delta x + i\Delta y$ mamy
+\[
+  \begin{bmatrix}
+    a_{11} & -a_{21} \\
+    a_{21} & a_{11}
+  \end{bmatrix}
+  \begin{bmatrix}
+    \Delta x \\
+    \Delta y
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    a_{11}\,\Delta x - a_{21}\,\Delta y \\
+    a_{21}\,\Delta x + a_{11}\,\Delta y
+  \end{bmatrix},
+\]
+co odpowiada dokładnie iloczynowi w $\C$:
+\[
+  (a_{11} + i a_{21})(\Delta x + i\Delta y)
+  = (a_{11}\,\Delta x - a_{21}\,\Delta y) + i\,(a_{21}\,\Delta x + a_{11}\,\Delta y). \qedhere
+\]
+\end{dow}
+
+Powyższa obserwacja pozwala udowodnić fundamentalną charakteryzację istnienia pochodnej zespolonej (zapowiedzianą na poprzednim wykładzie).
+
+\begin{tw}[Równoważność $\C$-różniczkowalności i warunków Cauchy'ego--Riemanna]\label{z2w:tw:cr}
+Niech $D \subs \C$ będzie zbiorem otwartym, $z_0 = x_0 + i y_0 \in D$, oraz $\fun{f = u + iv}{D}{\C}$. Następujące warunki są równoważne:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item funkcja $f$ jest różniczkowalna w sensie zespolonym w punkcie $z_0$, tzn. istnieje skończona granica
+  \[
+    f'(z_0) = \lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} \in \C;
+  \]
+  \item funkcja $f$ (traktowana jako odwzorowanie $D \to \R^2$) jest różniczkowalna w sensie $\R^2$ w punkcie $(x_0, y_0)$ oraz spełnia w tym punkcie warunki Cauchy'ego--Riemanna~\eqref{z2w:eq:cr_mat}.
+\end{enumerate}
+Ponadto, gdy warunki te zachodzą, mamy
+\[
+  f'(z_0) = a_{11} + i a_{21} = \left.\pdv{u}{x}\right|_{z_0} + i\left.\pdv{v}{x}\right|_{z_0}
+  = \left.\pdv{v}{y}\right|_{z_0} - i\left.\pdv{u}{y}\right|_{z_0}.
+\]
+\end{tw}
+
+\begin{dow}[Dowód implikacji $\textup{(ii)} \Rightarrow \textup{(i)}$ (z wykładu)]
+Z rozwinięcia~\eqref{z2w:eq:rozw}, warunków Cauchy'ego--Riemanna~\eqref{z2w:eq:cr_mat} oraz Stwierdzenia~\ref{z2w:stw:mnozenie} otrzymujemy
+\[
+  f(z_0 + \Delta z) - f(z_0) = (a_{11} + i a_{21})\,\Delta z + R(z_0, \Delta z),
+  \qquad\text{przy czym}\quad
+  \lim_{\Delta z \to 0} \frac{\abs{R(z_0, \Delta z)}}{\abs{\Delta z}} = 0.
+\]
+Dzieląc obie strony przez $\Delta z \neq 0$ i przechodząc do granicy przy $\Delta z \to 0$, dostajemy
+\[
+  \lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z}
+  = \lim_{\Delta z \to 0} \left[ (a_{11} + i a_{21}) + \frac{R(z_0, \Delta z)}{\Delta z} \right]
+  = a_{11} + i a_{21},
+\]
+ponieważ zgodnie z definicją zbieżności na płaszczyźnie zespolonej $\C$ zachodzi równoważność
+\[
+  \frac{R(z_0, \Delta z)}{\Delta z} \xrightarrow{\Delta z \to 0} 0
+  \iff
+  \abs{\frac{R(z_0, \Delta z)}{\Delta z}} = \frac{\abs{R(z_0, \Delta z)}}{\abs{\Delta z}} \xrightarrow{\Delta z \to 0} 0. \qedhere
+\]
+\end{dow}
+
+\begin{rozszerzenie}[Dowód implikacji odwrotnej oraz warunek wystarczający klasy $C^1$]
+Dla kompletności dowodu Twierdzenia~\ref{z2w:tw:cr} wykażmy implikację $\textup{(i)} \Rightarrow \textup{(ii)}$. Jeśli istnieje $w = \alpha + i\beta = f'(z_0) \in \C$, to kładąc
+\[
+  R(z_0, \Delta z) \coloneqq f(z_0 + \Delta z) - f(z_0) - w\,\Delta z,
+\]
+otrzymujemy $\lim_{\Delta z \to 0} \frac{\abs{R(z_0,\Delta z)}}{\abs{\Delta z}} = \lim_{\Delta z \to 0}\abs{\frac{f(z_0+\Delta z)-f(z_0)}{\Delta z} - w} = 0$. Z Stwierdzenia~\ref{z2w:stw:mnozenie} część liniowa $w\,\Delta z$ ma macierz $\begin{bmatrix} \alpha & -\beta \\ \beta & \alpha \end{bmatrix}$, zatem $f$ jest różniczkowalna w sensie $\R^2$ w $(x_0,y_0)$ z pochodnymi cząstkowymi $\pdv{u}{x}(z_0) = \pdv{v}{y}(z_0) = \alpha$ oraz $\pdv{v}{x}(z_0) = -\pdv{u}{y}(z_0) = \beta$.
+
+\medskip
+\noindent\textbf{Praktyczny warunek wystarczający.} W zadaniach zamiast sprawdzać bezpośrednio różniczkowalność w sensie $\R^2$, najczęściej korzysta się z twierdzenia analizy wielu zmiennych: jeśli $u$ i $v$ mają \emph{ciągłe} pochodne cząstkowe pierwszego rzędu w otoczeniu $z_0$ (tzn. $u,v \in C^1$) i spełniają w $z_0$ równania Cauchy'ego--Riemanna, to $f$ jest $\C$-różniczkowalna w $z_0$. Samo spełnienie równań Cauchy'ego--Riemanna (bez różniczkowalności w sensie $\R^2$) \emph{nie wystarcza}! Na przykład funkcja $f(x+iy) = \sqrt{\abs{xy}}$ (tj. $u(x,y) = \sqrt{\abs{xy}}$, $v \equiv 0$) jest ciągła w $\C$ i spełnia w $z_0 = 0$ równania CR ($u_x(0,0)=u_y(0,0)=v_x(0,0)=v_y(0,0)=0$), lecz nie ma pochodnej zespolonej w $0$, bo dla $\Delta z = t(1+i)$ ($t>0$) mamy $\frac{f(\Delta z)-f(0)}{\Delta z} = \frac{t}{t(1+i)} = \frac{1}{1+i} \neq 0$, podczas gdy wzdłuż osi rzeczywistej iloraz różnicowy wynosi $0$.
+\end{rozszerzenie}
+
+\paragraph{Operatory Wirtingera.}
+Dla funkcji różniczkowalnej w sensie $\R^2$ definiuje się operatory różniczkowe Wirtingera:
+\begin{equation}\label{z2w:eq:wirtinger}
+  \pdv{}{z} \coloneqq \frac{1}{2}\left(\pdv{}{x} - i\,\pdv{}{y}\right),
+  \qquad
+  \pdv{}{\conj{z}} \coloneqq \frac{1}{2}\left(\pdv{}{x} + i\,\pdv{}{y}\right).
+\end{equation}
+Jeżeli w punkcie $z_0$ spełnione są warunki Cauchy'ego--Riemanna~\eqref{z2w:eq:cr_mat}, tj. $a_{11} = \left.\pdv{u}{x}\right|_{z_0} = \left.\pdv{v}{y}\right|_{z_0}$ oraz $a_{21} = \left.\pdv{v}{x}\right|_{z_0} = -\left.\pdv{u}{y}\right|_{z_0}$, to działanie operatora $\pdv{}{z}$ na $f = u + iv$ daje pochodną zespoloną $f'(z_0)$:
+\begin{align*}
+  \left.\pdv{f(z)}{z}\right|_{z_0}
+  &= \frac{1}{2}\left(\pdv{}{x} - i\,\pdv{}{y}\right)\Big|_{z_0}\bigl(u(z) + i v(z)\bigr) \\
+  &= \frac{1}{2}\left[\left.\pdv{u}{x}\right|_{z_0} + \left.\pdv{v}{y}\right|_{z_0}
+    + i\left(-\left.\pdv{u}{y}\right|_{z_0} + \left.\pdv{v}{x}\right|_{z_0}\right)\right] \\
+  &= \frac{1}{2}\bigl[2a_{11} + i\cdot 2a_{21}\bigr]
+  = a_{11} + i a_{21} = f'(z_0).
+\end{align*}
+
+\begin{rozszerzenie}[Zapis warunków Cauchy'ego--Riemanna za pomocą operatora $\pdv{}{\conj{z}}$]
+Analogiczne obliczenie dla operatora $\pdv{}{\conj{z}}$ daje
+\[
+  \pdv{f}{\conj{z}}
+  = \frac{1}{2}\left(\pdv{}{x} + i\,\pdv{}{y}\right)(u + iv)
+  = \frac{1}{2}\left[\left(\pdv{u}{x} - \pdv{v}{y}\right)
+    + i\left(\pdv{v}{x} + \pdv{u}{y}\right)\right].
+\]
+Zatem dla funkcji $f$ różniczkowalnej w sensie $\R^2$ w punkcie $z_0$ warunki Cauchy'ego--Riemanna w $z_0$ są równoważne jednemu równaniu zespolonemu:
+\[
+  \left.\pdv{f}{\conj{z}}\right|_{z_0} = 0.
+\]
+\end{rozszerzenie}
+
+\subsection{Wykład: Elementarne funkcje holomorficzne}\label{z2w:elem}
+
+\begin{tw}[Działania algebraiczne i złożenie funkcji holomorficznych]\label{z2w:tw:dzialania}
+Niech $D, G \subs \C$ będą zbiorami otwartymi.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Jeżeli funkcje $\fun{f,g}{D}{\C}$ są holomorficzne w $D$ oraz $\alpha,\beta \in \C$, to funkcje $\alpha f + \beta g$ oraz $f \cdot g$ są holomorficzne w $D$, a funkcja $f/g$ jest holomorficzna w zbiorze otwartym $D_0 = \setof{z \in D}{g(z) \neq 0}$. Ponadto zachodzą klasyczne reguły różniczkowania:
+  \[
+    (\alpha f + \beta g)' = \alpha f' + \beta g',
+    \qquad
+    (fg)' = f'g + fg'\ \text{(reguła Leibniza)},
+    \qquad
+    \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}.
+  \]
+  \item Jeżeli $\fun{f}{D}{\C}$ jest holomorficzna w $D$, $\fun{h}{G}{\C}$ jest holomorficzna w $G$ oraz $f(D) \subs G$, to złożenie $h \circ f$ jest holomorficzne w $D$ i zachodzi reguła łańcuchowa:
+  \[
+    (h \circ f)'(z) = h'\bigl(f(z)\bigr)\cdot f'(z), \qquad z \in D.
+  \]
+\end{enumerate}
+\end{tw}
+
+\begin{rozszerzenie}[Pełny dowód Twierdzenia~\ref{z2w:tw:dzialania}]
+Ponieważ $\C$ jest ciałem z normą multiplikatywną $\abs{zw} = \abs{z}\abs{w}$, dowody z analizy rzeczywistej przenoszą się dosłownie. Niech $z_0 \in D$.
+\begin{itemize}
+  \item \textbf{Liniowość:}
+  \begin{align*}
+    \frac{(\alpha f + \beta g)(z_0+\Delta z) - (\alpha f + \beta g)(z_0)}{\Delta z}
+    &= \alpha\frac{f(z_0+\Delta z)-f(z_0)}{\Delta z}
+     + \beta\frac{g(z_0+\Delta z)-g(z_0)}{\Delta z} \\
+    &\xrightarrow{\Delta z \to 0} \alpha f'(z_0) + \beta g'(z_0).
+  \end{align*}
+  \item \textbf{Iloczyn (reguła Leibniza):} Z istnienia $f'(z_0)$ wynika ciągłość $f$ w $z_0$ (bo $f(z_0+\Delta z)-f(z_0) = \frac{f(z_0+\Delta z)-f(z_0)}{\Delta z}\cdot \Delta z \to f'(z_0)\cdot 0 = 0$), zatem
+  \begin{align*}
+    &\frac{f(z_0+\Delta z)g(z_0+\Delta z) - f(z_0)g(z_0)}{\Delta z} \\
+    &\qquad= \frac{f(z_0+\Delta z)-f(z_0)}{\Delta z}\,g(z_0)
+     + f(z_0+\Delta z)\,\frac{g(z_0+\Delta z)-g(z_0)}{\Delta z} \\
+    &\qquad\xrightarrow{\Delta z \to 0} f'(z_0)g(z_0) + f(z_0)g'(z_0).
+  \end{align*}
+  \item \textbf{Iloraz:} Jeżeli $g(z_0) \neq 0$, to z ciągłości $g$ mamy $g(z_0+\Delta z) \neq 0$ dla małych $\abs{\Delta z}$ (więc zbiór $D_0$ jest otwarty). Wystarczy pokazać $(1/g)'(z_0) = -g'(z_0)/g(z_0)^2$ i zastosować regułę iloczynu:
+  \[
+    \frac{\frac{1}{g(z_0+\Delta z)} - \frac{1}{g(z_0)}}{\Delta z}
+    = -\frac{1}{g(z_0+\Delta z)\,g(z_0)}\cdot\frac{g(z_0+\Delta z)-g(z_0)}{\Delta z}
+    \xrightarrow{\Delta z \to 0} -\frac{g'(z_0)}{g(z_0)^2}.
+  \]
+  \item \textbf{Złożenie:} Niech $w_0 = f(z_0) \in G$. Ponieważ $h$ jest $\C$-różniczkowalna w $w_0$, funkcja
+  \[
+    \eta(w) \coloneqq \begin{cases}
+      \frac{h(w)-h(w_0)}{w-w_0} - h'(w_0), & w \neq w_0,\\
+      0, & w = w_0,
+    \end{cases}
+  \]
+  jest ciągła w $w_0$ oraz spełnia $h(w) - h(w_0) = \bigl(h'(w_0) + \eta(w)\bigr)(w - w_0)$ dla wszystkich $w \in G$. Podstawiając $w = f(z_0+\Delta z)$ i dzieląc przez $\Delta z \neq 0$, mamy
+  \begin{align*}
+    \frac{h\bigl(f(z_0+\Delta z)\bigr) - h\bigl(f(z_0)\bigr)}{\Delta z}
+    &= \Bigl(h'(w_0) + \eta\bigl(f(z_0+\Delta z)\bigr)\Bigr)\,\frac{f(z_0+\Delta z)-f(z_0)}{\Delta z} \\
+    &\xrightarrow{\Delta z \to 0} h'\bigl(f(z_0)\bigr)\,f'(z_0),
+  \end{align*}
+  gdyż $\lim_{\Delta z \to 0} f(z_0+\Delta z) = w_0$, skąd $\lim_{\Delta z \to 0} \eta(f(z_0+\Delta z)) = \eta(w_0) = 0$.
+\end{itemize}
+\end{rozszerzenie}
+
+Przejdźmy do przeglądu najważniejszych elementarnych funkcji holomorficznych.
+
+\begin{przyklad}[Przegląd funkcji elementarnych]\label{z2w:przyk:elem}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Wielomiany zmiennej zespolonej:}
+  \[
+    f(z) = a_0 + a_1 z + a_2 z^2 + \dots + a_n z^n, \qquad a_0, a_1, \dots, a_n \in \C.
+  \]
+  Funkcja stała jest oczywiście holomorficzna w $\C$ (z pochodną równą $0$). Funkcja $f(z) = z = x + iy$ ma składowe klasy $C^\infty(\R^2)$ i spełnia warunek Cauchy'ego--Riemanna:
+  \[
+    \pdv{}{\conj{z}}\,z
+    = \frac{1}{2}\left(\pdv{}{x} + i\,\pdv{}{y}\right)(x + iy)
+    = \frac{1}{2}\left(\pdv{x}{x} - \pdv{y}{y}\right) + i\cdot 0
+    = \frac{1}{2}(1 - 1) = 0,
+  \]
+  zatem jest holomorficzna na całej płaszczyźnie $\C$ (z pochodną $z' = 1$). Na mocy Twierdzenia~\ref{z2w:tw:dzialania} każdy wielomian jest funkcją holomorficzną na $\C$ (tzw. \emph{funkcją całkowitą}).
+
+  \item \textbf{Funkcje wymierne:}
+  \[
+    R(z) = \frac{p(z)}{q(z)},
+  \]
+  gdzie $p, q$ są wielomianami zmiennej zespolonej ($q \not\equiv 0$). Funkcja $R$ jest holomorficzna w otwartym zbiorze $\setof{z \in \C}{q(z) \neq 0}$.
+
+  W szczególności \emph{homografie} (przekształcenia M\"obiusa) mają postać
+  \[
+    h(z) = \frac{az + b}{cz + d}, \qquad a,b,c,d \in \C,\quad ad - bc \neq 0,
+  \]
+  i są holomorficzne w $\C \setminus \{-d/c\}$ (dla $c \neq 0$) lub w całym $\C$ (dla $c = 0$, wtedy $d \neq 0$).
+
+  \item \textbf{Funkcja wykładnicza:}
+  \[
+    e^z \coloneqq e^{x+iy} = e^x \cdot e^{iy} = e^x(\cos y + i\sin y)
+    = \underbrace{e^x \cos y}_{u(x,y)} + i\,\underbrace{e^x \sin y}_{v(x,y)}.
+  \]
+  Funkcje $u, v$ są klasy $C^\infty(\R^2)$ (w szczególności różniczkowalne w sensie $\R^2$ w każdym punkcie) i spełniają w całym $\R^2$ warunki Cauchy'ego--Riemanna:
+  \[
+    \pdv{u}{x} = e^x \cos y = \pdv{v}{y},
+    \qquad
+    \pdv{u}{y} = -e^x \sin y = -\pdv{v}{x}.
+  \]
+  Zatem funkcja $z \mapsto e^z$ jest holomorficzna na całej płaszczyźnie $\C$. Jej pochodna wynosi
+  \begin{align*}
+    \left.\frac{\dd}{\dz}\right|_{z_0} e^z
+    &= \left.\pdv{u}{x}\right|_{z_0} + i\left.\pdv{v}{x}\right|_{z_0}
+     = e^{x_0}\cos y_0 + i\,e^{x_0}\sin y_0 \\
+    &= e^{x_0}(\cos y_0 + i\sin y_0) = e^{x_0 + iy_0} = e^{z_0} \neq 0
+  \end{align*}
+  dla każdego $z_0 = x_0 + iy_0 \in \C$.
+
+  \item \textbf{Funkcje trygonometryczne:} Korzystając ze wzorów Eulera, definiujemy dla $z \in \C$:
+  \[
+    \cos z \coloneqq \frac{e^{iz} + e^{-iz}}{2},
+    \qquad
+    \sin z \coloneqq \frac{e^{iz} - e^{-iz}}{2i},
+  \]
+  a ponadto
+  \[
+    \tg z \coloneqq \frac{\sin z}{\cos z} \quad (\text{tam, gdzie }\cos z \neq 0),
+    \qquad
+    \ctg z \coloneqq \frac{\cos z}{\sin z} = i\,\frac{e^{iz} + e^{-iz}}{e^{iz} - e^{-iz}}
+    \quad (\text{tam, gdzie }\sin z \neq 0).
+  \]
+  Jako złożenia i kombinacje liniowe funkcji wykładniczej oraz wielomianów, funkcje $\sin z$ i $\cos z$ są holomorficzne w całym $\C$, natomiast $\tg z$ i $\ctg z$ są holomorficzne poza miejscami zerowymi swoich mianowników.
+
+  Wyznaczmy wszystkie miejsca zerowe funkcji $\sin z$ w $\C$. Dla $z = x + iy$ mamy (korzystając z faktu, że $e^{-iz} \neq 0$):
+  \begin{align*}
+    \sin z = 0
+    &\iff e^{iz} - e^{-iz} = 0
+     \iff e^{iz} = e^{-iz}
+     \iff e^{2iz} = 1 \\
+    &\iff e^{2i(x+iy)} = e^{-2y + 2ix} = e^{-2y}\underbrace{(\cos 2x + i\sin 2x)}_{\text{moduł równy }1} = 1.
+  \end{align*}
+  Nakładając moduł na obie strony równości $e^{-2y}(\cos 2x + i\sin 2x) = 1$, dostajemy
+  \[
+    \abs{e^{-2y}}\cdot\abs{\cos 2x + i\sin 2x} = 1 \implies e^{-2y} = 1 \implies -2y = 0 \implies y = 0.
+  \]
+  Podstawiając $y = 0$ z powrotem do wyjściowego równania, otrzymujemy warunek $\cos 2x + i\sin 2x = 1$, czyli $\cos 2x = 1$ oraz $\sin 2x = 0$, co zachodzi wtedy i tylko wtedy, gdy $2x = 2k\pi$ dla pewnego $k \in \Z$, a więc $x = k\pi$ ($k \in \Z$). Zatem wszystkie rozwiązania równania $\sin z = 0$ w $\C$ są rzeczywiste i tworzą zbiór
+  \[
+    \setof{k\pi}{k \in \Z} \subs \R.
+  \]
+
+  \item \textbf{Funkcja logarytmiczna:} Dla $z \in \C \setminus \{0\}$ zapisujemy $z = r e^{i\varphi}$, gdzie $r = \abs{z} > 0$ oraz $\varphi \in \arg z$. Formalne ,,zlogarytmowanie'' postaci wykładniczej:
+  \[
+    \ln z = \ln(r e^{i\varphi}) = \ln r + \ln(e^{i\varphi}) = \ln r + i\varphi
+  \]
+  motywuje definicję (wieloznacznego) logarytmu zespolonego jako rozwiązania równania $e^w = z$:
+  \[
+    \ln z \coloneqq \ln r + i\varphi = \ln\abs{z} + i(\varphi_0 + 2k\pi), \qquad k \in \Z.
+  \]
+  \emph{Ważna uwaga:} logarytm jest funkcją wieloznaczną, ponieważ argument $\varphi$ jest określony z dokładnością do dodawania całkowitych wielokrotności $2\pi$ ($2k\pi$, $k \in \Z$).
+
+  Jednoznaczność można uzyskać, wybierając przedział dla argumentu, np. $0 \mlr \varphi < 2\pi$ lub $-\pi \mlr \varphi < \pi$. Aby jednak otrzymana gałąź była \emph{ciągła i holomorficzna}, należy dodatkowo usunąć z dziedziny półprostą cięcia (na której argument doznaje skoku o $2\pi$), tzn. ograniczyć się np. do płaszczyzny rozciętej $\C \setminus (-\infty, 0]$ przy wyborze $\varphi \in (-\pi, \pi)$ (tzw. \emph{gałąź główna logarytmu} $\Log z = \ln\abs{z} + i\Arg z$) albo do $\C \setminus [0, +\infty)$ przy wyborze $\varphi \in (0, 2\pi)$.
+
+  \item \textbf{Funkcja pierwiastkowa $\sqrt[n]{z}$ ($n \in \N$, $n \wlr 2$):} Dla $z = r e^{i\varphi} \neq 0$ jest to funkcja $n$-znaczna zadana wzorem
+  \[
+    \sqrt[n]{z} = \sqrt[n]{r}\,e^{\frac{i(\varphi + 2k\pi)}{n}}, \qquad k = 0, 1, \dots, n-1.
+  \]
+  W szczególności dla $n = 2$ pierwiastek kwadratowy $\sqrt{z}$ jest funkcją dwuznaczną o wartościach
+  \[
+    \sqrt{r}\,e^{\frac{i\varphi}{2}}
+    \qquad\text{oraz}\qquad
+    \sqrt{r}\,e^{\frac{i(\varphi + 2\pi)}{2}} = -\sqrt{r}\,e^{\frac{i\varphi}{2}}.
+  \]
+  Podobnie jak dla logarytmu, jednoznaczne i holomorficzne gałęzie $\sqrt[n]{z}$ otrzymujemy na płaszczyźnie z usuniętą półprostą wychodzącą z $0$ (np. $\C \setminus (-\infty, 0]$).
+\end{enumerate}
+\end{przyklad}
+
+\begin{uwaga}[Holomorficzność gałęzi logarytmu i pierwiastka]\label{z2w:uw:odwrotna}
+Holomorficzność gałęzi funkcji logarytmicznej (odwrotnej lokalnie do $e^w$) oraz gałęzi funkcji pierwiastkowej $\sqrt[n]{z}$ (odwrotnej lokalnie do $w \mapsto w^n$) wynika z holomorficznej wersji twierdzenia o funkcji odwrotnej. Istotnie:
+\begin{itemize}
+  \item dla funkcji wykładniczej pokazaliśmy wyżej, że $(e^w)' = e^w \neq 0$ dla każdego $w \in \C$;
+  \item dla funkcji $w \mapsto w^2$ (analogicznie dla $w^n$, $n \wlr 2$) mamy w każdym punkcie $w_0 \neq 0$:
+  \[
+    \left.\frac{\dd}{\dd w}\right|_{w_0} (w^2)
+    = \lim_{\Delta w \to 0} \frac{(w_0 + \Delta w)^2 - w_0^2}{\Delta w}
+    = \lim_{\Delta w \to 0} \frac{2w_0\,\Delta w + (\Delta w)^2}{\Delta w}
+    = 2w_0 \neq 0.
+  \]
+\end{itemize}
+\end{uwaga}
+
+\begin{rozszerzenie}[Własności $\sin z, \cos z$, twierdzenie o funkcji odwrotnej i gałąź główna $\Log z$]
+\textbf{1. Dodatkowe własności funkcji trygonometrycznych.} Z definicji natychmiast wynikają wzory:
+\[
+  (\sin z)' = \cos z, \qquad (\cos z)' = -\sin z, \qquad \sin^2 z + \cos^2 z = 1, \qquad z \in \C.
+\]
+Rozwiązując $\cos z = 0 \iff e^{2iz} = -1$, otrzymujemy analogicznie $y = 0$ oraz $\cos 2x = -1$, $\sin 2x = 0$, skąd $z = \frac{\pi}{2} + k\pi$ ($k \in \Z$). Zatem $\tg z$ jest holomorficzna w $\C \setminus \setof{\frac{\pi}{2}+k\pi}{k\in\Z}$, a $\ctg z$ w $\C \setminus \setof{k\pi}{k\in\Z}$. W przeciwieństwie do przypadku rzeczywistego funkcje $\sin z$ i $\cos z$ są \emph{nieograniczone} na $\C$, gdyż dla $z = iy$ ($y \in \R$) mamy
+\[
+  \cos(iy) = \frac{e^{-y}+e^y}{2} = \cosh y,
+  \qquad
+  \sin(iy) = \frac{e^{-y}-e^y}{2i} = i\sinh y,
+\]
+więc $\abs{\cos(iy)} \to +\infty$ oraz $\abs{\sin(iy)} \to +\infty$ przy $\abs{y} \to \infty$.
+
+\medskip
+\noindent\textbf{2. Holomorficzne twierdzenie o funkcji odwrotnej.} Jeżeli $\fun{f}{D}{\C}$ jest funkcją holomorficzną w zbiorze otwartym $D$, a $z_0 \in D$ spełnia $f'(z_0) \neq 0$, to istnieją otoczenia otwarte $U \subs D$ punktu $z_0$ oraz $V \subs \C$ punktu $w_0 = f(z_0)$ takie, że $\fun{f|_U}{U}{V}$ jest bijekcją, a funkcja odwrotna $\fun{g = (f|_U)^{-1}}{V}{U}$ jest holomorficzna w $V$ i spełnia
+\[
+  g'(w) = \frac{1}{f'(g(w))}, \qquad w \in V.
+\]
+Stąd dla gałęzi głównej logarytmu $\fun{\Log}{\C \setminus (-\infty,0]}{\C}$, gdzie $\Log z = \ln\abs{z} + i\Arg z$ ($\Arg z \in (-\pi,\pi)$), oraz dla gałęzi głównej pierwiastka $\sqrt[n]{z} = \exp\bigl(\frac{1}{n}\Log z\bigr)$ dostajemy na $\C \setminus (-\infty,0]$:
+\[
+  (\Log z)' = \frac{1}{e^{\Log z}} = \frac{1}{z},
+  \qquad
+  (\sqrt[n]{z})' = \frac{1}{n\,(\sqrt[n]{z})^{n-1}}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \fill[blue!5] (-3.2,-1.6) rectangle (3.2,1.6);
+  \draw[->, >=Stealth, gray!80] (-3.3,0) -- (3.4,0) node[right, black] {$\re z$};
+  \draw[->, >=Stealth, gray!80] (0,-1.7) -- (0,1.8) node[above, black] {$\im z$};
+  % Cięcie wzdłuż (-infty, 0]
+  \draw[red!75!black, line width=2.2pt] (-3.2,0) -- (0,0);
+  \fill[white] (0,0) circle (2.6pt);
+  \draw[red!75!black, thick] (0,0) circle (2.6pt);
+  \node[red!75!black, below left, font=\small] at (-1.5,-0.08) {cięcie $(-\infty,0]$};
+  % Przykładowy punkt z
+  \coordinate (Z) at (1.5, 1.0);
+  \draw[blue!65!black, thick] (0,0) -- (Z);
+  \fill[blue!65!black] (Z) circle (2pt) node[above right, font=\small] {$z = r e^{i\varphi}$};
+  \draw[->, >=Stealth, blue!65!black] (0.7,0) arc (0:33.7:0.7);
+  \node[blue!65!black, right, font=\small] at (0.82, 0.24) {$\varphi \in (-\pi,\pi)$};
+  \node[font=\small] at (2.15, -1.15) {$\C \setminus (-\infty,0]$};
+\end{tikzpicture}
+\end{center}
+\end{rozszerzenie}
+
+\subsection{Wykład: Całka krzywoliniowa funkcji zespolonej}\label{z2w:calka}
+
+\begin{defi}[Krzywa kawałkami gładka i całka zorientowana]\label{z2w:def:calka}
+Niech $U \subs \C$ będzie zbiorem otwartym, $\fun{f = u + iv}{U}{\C}$ funkcją ciągłą, a $\fun{\gamma}{[a,b]}{U}$ krzywą klasy $C^1([a,b])$ (lub ogólniej: ciągłą i kawałkami klasy $C^1$), gdzie $\gamma(t) = \gamma_1(t) + i\gamma_2(t)$ oraz $\dot{\gamma}(t) = \dot{\gamma}_1(t) + i\dot{\gamma}_2(t)$.
+
+\emph{Całkę (zorientowaną)} z funkcji $f$ wzdłuż krzywej $\gamma$ definiujemy wzorem zespolonym
+\begin{equation}\label{z2w:eq:calka_zesp}
+  \int_\gamma f(z)\dz \coloneqq \int_a^b f\bigl(\gamma(t)\bigr)\,\dot{\gamma}(t)\dt.
+\end{equation}
+Rozpisując iloczyn $f(\gamma(t))\,\dot{\gamma}(t) = \bigl(u(\gamma(t)) + i v(\gamma(t))\bigr)\bigl(\dot{\gamma}_1(t) + i\dot{\gamma}_2(t)\bigr)$ (co formalnie odpowiada podstawieniu $f(z) = u(z)+iv(z)$ i $\dz = \dx + i\dy$), otrzymujemy równoważny zapis za pomocą rzeczywistych całek krzywoliniowych zorientowanych:
+\begin{align}
+  \int_\gamma f(z)\dz
+  &= \int_\gamma \bigl(u(z)\dx - v(z)\dy\bigr)
+   + i \int_\gamma \bigl(v(z)\dx + u(z)\dy\bigr) \label{z2w:eq:calka_formy}\\
+  &= \int_a^b \Bigl(u\bigl(\gamma(t)\bigr)\dot{\gamma}_1(t) - v\bigl(\gamma(t)\bigr)\dot{\gamma}_2(t)\Bigr)\dt
+   + i \int_a^b \Bigl(v\bigl(\gamma(t)\bigr)\dot{\gamma}_1(t) + u\bigl(\gamma(t)\bigr)\dot{\gamma}_2(t)\Bigr)\dt. \nonumber
+\end{align}
+\end{defi}
+
+\begin{defi}[Całka niezorientowana i długość krzywej]\label{z2w:def:niezor}
+Przy założeniach Definicji~\ref{z2w:def:calka} \emph{całkę niezorientowaną} (względem różniczki długości łuku $\abs{\dz} = \abs{\dot{\gamma}(t)}\dt$) z funkcji $\abs{f}$ wzdłuż krzywej $\gamma$ określa się wzorem
+\[
+  \int_\gamma \abs{f(z)}\,\abs{\dz}
+  \coloneqq \int_a^b \abs{f\bigl(\gamma(t)\bigr)}\,\abs{\dot{\gamma}(t)}\dt.
+\]
+W szczególności dla $f \equiv 1$ otrzymujemy \emph{długość krzywej} $\gamma$:
+\[
+  L(\gamma) \coloneqq \int_\gamma \abs{\dz} = \int_a^b \abs{\dot{\gamma}(t)}\dt.
+\]
+\end{defi}
+
+\begin{stw}[Podstawowe własności całki krzywoliniowej zespolonej]\label{z2w:stw:wlasnosci}
+Niech $U \subs \C$ będzie zbiorem otwartym, $\fun{f,g}{U}{\C}$ funkcjami ciągłymi, a $\fun{\gamma}{[a,b]}{U}$ krzywą kawałkami klasy $C^1$. Wówczas:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Zmiana orientacji krzywej:} Jeżeli $-\gamma$ oznacza krzywą o orientacji przeciwnej do $\gamma$, np. $(-\gamma)(t) = \gamma(a+b-t)$ dla $t \in [a,b]$, to
+  \[
+    \int_{-\gamma} f(z)\dz = -\int_\gamma f(z)\dz.
+  \]
+  \item \textbf{$\C$-liniowość względem funkcji podcałkowej:} Dla dowolnych $\alpha, \beta \in \C$ zachodzi
+  \[
+    \int_\gamma \bigl(\alpha f(z) + \beta g(z)\bigr)\dz
+    = \alpha \int_\gamma f(z)\dz + \beta \int_\gamma g(z)\dz.
+  \]
+  \item \textbf{Addytywność względem łączenia krzywych:} Jeżeli $\fun{\delta}{[c,d]}{U}$ jest drugą krzywą kawałkami klasy $C^1$ taką, że $\gamma(b) = \delta(c)$, a $\gamma \star \delta$ oznacza złożenie (połączenie) krzywych $\gamma$ i $\delta$, to
+  \[
+    \int_{\gamma \star \delta} f(z)\dz = \int_\gamma f(z)\dz + \int_\delta f(z)\dz.
+  \]
+  \item \textbf{Oszacowanie modułu całki (nierówność trójkąta i oszacowanie $ML$):}
+  \[
+    \abs{\int_\gamma f(z)\dz}
+    \mlr \int_\gamma \abs{f(z)}\,\abs{\dz}
+    \mlr \left(\sup_{z \in \gamma([a,b])} \abs{f(z)}\right)\cdot L(\gamma).
+  \]
+\end{enumerate}
+\end{stw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[thick, blue!70!black,
+    postaction={decorate, decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=6pt]}}}}]
+    (0,0) .. controls (0.6,1.15) and (1.7,0.35) .. (2.5,0.95)
+    node[midway, above left, font=\small] {$\gamma$};
+  \draw[thick, teal!75!black,
+    postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=6pt]}}}}]
+    (2.5,0.95) .. controls (3.5,1.25) and (4.4,-0.15) .. (5.2,1.55)
+    node[midway, below right, font=\small] {$\delta$};
+  \fill[black] (0,0) circle (2.2pt) node[below, font=\small] {$\gamma(a)$};
+  \fill[black] (2.5,0.95) circle (2.2pt)
+    node[above, font=\small] {$\gamma(b)$}
+    node[below=2pt, font=\small] {$\delta(c)$};
+  \fill[black] (5.2,1.55) circle (2.2pt) node[above, font=\small] {$\delta(d)$};
+\end{tikzpicture}
+\caption{Łączenie krzywych $\gamma \colon [a,b] \to U$ oraz $\delta \colon [c,d] \to U$ w punkcie $\gamma(b) = \delta(c)$.}
+\label{z2w:fig:laczenie}
+\end{figure}
+
+\begin{rozszerzenie}[Dowody własności całki i niezależność od parametryzacji]
+\textbf{Dowód Stwierdzenia~\ref{z2w:stw:wlasnosci}.}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Kładąc $(-\gamma)(t) = \gamma(a+b-t)$ oraz podstawiając $s = a+b-t$ ($\dd s = -\dt$), mamy $\frac{\dd}{\dt}(-\gamma)(t) = -\dot{\gamma}(a+b-t)$, więc
+  \begin{align*}
+    \int_{-\gamma} f(z)\dz
+    &= \int_a^b f\bigl(\gamma(a+b-t)\bigr)\bigl(-\dot{\gamma}(a+b-t)\bigr)\dt \\
+    &= \int_b^a f\bigl(\gamma(s)\bigr)\dot{\gamma}(s)\dd s
+     = -\int_a^b f\bigl(\gamma(s)\bigr)\dot{\gamma}(s)\dd s
+     = -\int_\gamma f(z)\dz.
+  \end{align*}
+  \item Wynika bezpośrednio z definicji~\eqref{z2w:eq:calka_zesp} oraz $\C$-liniowości całki Riemanna z funkcji o wartościach zespolonych (czyli liniowości jej części rzeczywistej i urojonej).
+  \item Parametryzując $\gamma \star \delta$ np. na przedziale $[a, b + d - c]$ wzorem $\gamma(t)$ dla $t \in [a,b]$ oraz $\delta(t - b + c)$ dla $t \in [b, b+d-c]$, rozbijamy całkę po $[a, b+d-c]$ na sumę całek po $[a,b]$ i $[b, b+d-c]$, a w drugiej stosujemy przesunięcie $s = t - b + c$.
+  \item Niech $I = \int_\gamma f(z)\dz = \int_a^b h(t)\dt$, gdzie $h(t) = f(\gamma(t))\dot{\gamma}(t)$. Jeśli $I = 0$, nierówność jest trywialna. Dla $I \neq 0$ zapiszmy $I = \abs{I}\,e^{i\theta}$ ($\theta \in \R$). Ponieważ $e^{-i\theta} I = \abs{I} \in \R$, mamy
+  \begin{align*}
+    \abs{I}
+    &= \re(e^{-i\theta} I)
+     = \re\!\left(\int_a^b e^{-i\theta} h(t)\dt\right) \\
+    &= \int_a^b \re\bigl(e^{-i\theta} h(t)\bigr)\dt
+     \mlr \int_a^b \abs{e^{-i\theta} h(t)}\dt
+     = \int_a^b \abs{h(t)}\dt.
+  \end{align*}
+  Stąd $\abs{\int_\gamma f(z)\dz} \mlr \int_a^b \abs{f(\gamma(t))}\,\abs{\dot{\gamma}(t)}\dt = \int_\gamma \abs{f(z)}\,\abs{\dz}$. Oszacowanie $ML$ wynika z monotoniczności całki rzeczywistej, gdyż $\abs{f(\gamma(t))} \mlr M \coloneqq \sup_{z \in \gamma([a,b])}\abs{f(z)}$ dla każdego $t \in [a,b]$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Niezależność od parametryzacji.} Jeśli $\fun{\varphi}{[\tilde{a},\tilde{b}]}{[a,b]}$ jest bijekcją klasy $C^1$ o dodatniej pochodnej $\dot{\varphi} > 0$ (zmiana parametryzacji zachowująca orientację) i $\tilde{\gamma} = \gamma \circ \varphi$, to na mocy twierdzenia o całkowaniu przez podstawienie
+\[
+  \int_{\tilde{\gamma}} f(z)\dz
+  = \int_{\tilde{a}}^{\tilde{b}} f\bigl(\gamma(\varphi(s))\bigr)\,\dot{\gamma}(\varphi(s))\,\dot{\varphi}(s)\dd s
+  = \int_a^b f\bigl(\gamma(t)\bigr)\,\dot{\gamma}(t)\dt
+  = \int_\gamma f(z)\dz.
+\]
+\end{rozszerzenie}

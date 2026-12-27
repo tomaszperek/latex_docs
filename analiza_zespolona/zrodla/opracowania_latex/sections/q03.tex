@@ -1,0 +1,242 @@
+\pytanie{3}{Całka krzywoliniowa zespolona i twierdzenie Cauchy'ego}{Całka z funkcji zespolonych wzdłuż krzywych kawałkami gładkich i jej własności. Twierdzenie Cauchy'ego o całce z funkcji holomorficznej.}
+
+% ======================================================================
+\subsection*{1. Krzywe kawałkami gładkie i definicja całki zespolonej}
+% ======================================================================
+
+\begin{defi}[Krzywa gładka i kawałkami gładka]\label{q3:def:krzywa}
+Niech $U \subs \C$ będzie zbiorem otwartym.
+\begin{itemize}
+  \item \emph{Krzywą gładką} w $U$ nazywamy odwzorowanie $\fun{\gamma}{[a, b]}{U}$ ($a < b$) klasy $C^1([a, b])$, tzn.\ $\gamma(t) = \gamma_1(t) + i\gamma_2(t)$, gdzie $\gamma_1, \gamma_2 \in C^1([a, b])$, z pochodną $\gamma'(t) = \gamma_1'(t) + i\gamma_2'(t)$ (często wymaga się dodatkowo regularności $\gamma'(t) \neq 0$, jednak do definicji całki wystarcza klasa $C^1$).
+  \item \emph{Krzywą kawałkami gładką} w $U$ nazywamy odwzorowanie ciągłe $\fun{\gamma}{[a, b]}{U}$, dla którego istnieje podział $a = t_0 < t_1 < \dots < t_m = b$ taki, że zawężenie $\gamma|_{[t_{k-1}, t_k]}$ jest krzywą klasy $C^1([t_{k-1}, t_k])$ dla każdego $k = 1, \dots, m$.
+  \item Krzywą $\gamma$ nazywamy \emph{zamkniętą}, gdy $\gamma(a) = \gamma(b)$, oraz \emph{prostą (krzywą Jordana)}, gdy nie ma samoprzecięć (dla krzywej zamkniętej: $\gamma|_{[a,b)}$ jest różnowartościowa).
+\end{itemize}
+\end{defi}
+
+\begin{defi}[Całka krzywoliniowa zorientowana, niezorientowana i długość krzywej]\label{q3:def:calka}
+Niech $U \subs \C$ będzie zbiorem otwartym, $\fun{f = u + iv}{U}{\C}$ funkcją ciągłą (wystarczy ciągłość na śladzie $\gamma([a, b])$), a $\fun{\gamma}{[a, b]}{U}$ krzywą gładką klasy $C^1([a, b])$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Całkę krzywoliniową zorientowaną} (II~rodzaju) z funkcji $f$ wzdłuż krzywej $\gamma$ definiujemy wzorem
+  \begin{equation}\label{q3:eq:calka_def}
+    \int_\gamma f(z)\dz \coloneqq \int_a^b f\bigl(\gamma(t)\bigr)\,\gamma'(t)\dt.
+  \end{equation}
+  Rozpisując $f(\gamma(t))\gamma'(t) = \bigl(u(\gamma(t)) + iv(\gamma(t))\bigr)\bigl(\gamma_1'(t) + i\gamma_2'(t)\bigr)$ (formalnie $f(z)\dz = (u+iv)(\dx+i\dy)$), otrzymujemy równoważny zapis przez rzeczywiste $1$-formy:
+  \begin{equation}\label{q3:eq:calka_formy}
+    \int_\gamma f(z)\dz
+    = \int_\gamma \bigl(u\dx - v\dy\bigr) + i\int_\gamma \bigl(v\dx + u\dy\bigr).
+  \end{equation}
+  Dla krzywej kawałkami gładkiej $\gamma$ z podziałem $a = t_0 < t_1 < \dots < t_m = b$ definiujemy całkę jako sumę całek po gładkich fragmentach: $\int_\gamma f(z)\dz \coloneqq \sum_{k=1}^m \int_{t_{k-1}}^{t_k} f(\gamma(t))\gamma'(t)\dt$.
+  \item \emph{Całkę krzywoliniową niezorientowaną} (I~rodzaju, względem różniczki długości łuku $|\dz| = |\gamma'(t)|\dt$) z funkcji $f$ wzdłuż $\gamma$ definiujemy wzorem
+  \[
+    \int_\gamma f(z)\,\abs{\dz} \coloneqq \int_a^b f\bigl(\gamma(t)\bigr)\,\abs{\gamma'(t)}\dt
+    \qquad\Bigl(\text{dla }\abs{f}\colon\; \int_\gamma \abs{f(z)}\,\abs{\dz} = \int_a^b \abs{f\bigl(\gamma(t)\bigr)}\,\abs{\gamma'(t)}\dt\Bigr).
+  \]
+  \item \emph{Długością krzywej} $\gamma$ nazywamy liczbę (całkę niezorientowaną dla $f \equiv 1$): $L(\gamma) \coloneqq \int_\gamma \abs{\dz} = \int_a^b \abs{\gamma'(t)}\dt$.
+\end{enumerate}
+\end{defi}
+
+\begin{stw}[Niezależność całki od parametryzacji zachowującej orientację]\label{q3:stw:param}
+Jeżeli $\fun{\varphi}{[\tilde{a}, \tilde{b}]}{[a, b]}$ jest bijekcją klasy $C^1$ spełniającą $\varphi'(s) > 0$ dla $s \in [\tilde{a}, \tilde{b}]$ (zmiana parametryzacji zachowująca orientację) oraz $\tilde{\gamma} = \gamma \circ \varphi$, to $\int_{\tilde{\gamma}} f(z)\dz = \int_\gamma f(z)\dz$.
+\end{stw}
+
+\begin{dow}
+Z reguły łańcuchowej $\tilde{\gamma}'(s) = \gamma'(\varphi(s))\varphi'(s)$. Stosując podstawienie $t = \varphi(s)$ ($\dt = \varphi'(s)\dd s$, $\varphi(\tilde{a}) = a$, $\varphi(\tilde{b}) = b$), mamy $\int_{\tilde{\gamma}} f(z)\dz = \int_{\tilde{a}}^{\tilde{b}} f(\gamma(\varphi(s)))\,\gamma'(\varphi(s))\varphi'(s)\dd s = \int_a^b f(\gamma(t))\gamma'(t)\dt = \int_\gamma f(z)\dz$.
+\end{dow}
+
+% ======================================================================
+\subsection*{2. Podstawowe własności całki krzywoliniowej zespolonej}
+% ======================================================================
+
+\begin{stw}[Własności całki krzywoliniowej zespolonej]\label{q3:stw:wlasnosci}
+Niech $U \subs \C$ będzie zbiorem otwartym, $\fun{f, g}{U}{\C}$ funkcjami ciągłymi, a $\fun{\gamma}{[a, b]}{U}$ krzywą kawałkami gładką. Wówczas zachodzą następujące własności:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Zmiana orientacji krzywej:} Jeżeli $-\gamma$ oznacza krzywą przeciwnie zorientowaną, np.\ $(-\gamma)(t) = \gamma(a + b - t)$ dla $t \in [a, b]$, to $\int_{-\gamma} f(z)\dz = -\int_\gamma f(z)\dz$.
+  \item \textbf{$\C$-liniowość względem funkcji podcałkowej:} Dla dowolnych stałych $\alpha, \beta \in \C$ zachodzi $\int_\gamma (\alpha f(z) + \beta g(z))\dz = \alpha \int_\gamma f(z)\dz + \beta \int_\gamma g(z)\dz$.
+  \item \textbf{Addytywność względem łączenia krzywych:} Jeśli $\fun{\delta}{[c, d]}{U}$ jest drugą krzywą kawałkami gładką taką, że $\gamma(b) = \delta(c)$, a $\gamma \star \delta$ oznacza połączenie (złożenie) krzywych $\gamma$ i $\delta$, to $\int_{\gamma \star \delta} f(z)\dz = \int_\gamma f(z)\dz + \int_\delta f(z)\dz$.
+  \item \textbf{Oszacowanie modułu całki oraz nierówność $ML$:} Oznaczając $M \coloneqq \sup_{z \in \gamma([a,b])} \abs{f(z)} < \infty$, mamy
+  \begin{equation}\label{q3:eq:ML}
+    \abs{\int_\gamma f(z)\dz}
+    \mlr \int_\gamma \abs{f(z)}\,\abs{\dz}
+    \mlr M \cdot L(\gamma).
+  \end{equation}
+\end{enumerate}
+\end{stw}
+
+\begin{dow}
+\textbf{(1)} Dla $(-\gamma)(t) = \gamma(a + b - t)$ mamy $(-\gamma)'(t) = -\gamma'(a + b - t)$. Podstawiając $s = a + b - t$ ($\dd s = -\dt$), otrzymujemy
+\[
+  \int_{-\gamma} f(z)\dz
+  = \int_a^b f\bigl(\gamma(a+b-t)\bigr)\bigl(-\gamma'(a+b-t)\bigr)\dt
+  = \int_b^a f\bigl(\gamma(s)\bigr)\gamma'(s)\dd s
+  = -\int_\gamma f(z)\dz.
+\]
+\textbf{(2)} Wynika bezpośrednio z definicji~\eqref{q3:eq:calka_def} oraz $\C$-liniowości całki Riemanna z funkcji o wartościach zespolonych.
+
+\noindent\textbf{(3)} Parametryzując $\gamma \star \delta$ na przedziale $[a, b + d - c]$ wzorem $\gamma(t)$ dla $t \in [a, b]$ oraz $\delta(t - b + c)$ dla $t \in [b, b + d - c]$, rozbijamy całkę na sumę dwóch całek i w drugiej podstawiamy $s = t - b + c$.
+
+\noindent\textbf{(4)} Niech $I \coloneqq \int_\gamma f(z)\dz = \int_a^b h(t)\dt$, gdzie $h(t) = f(\gamma(t))\gamma'(t)$ (dla krzywej kawałkami gładkiej rozumowanie stosuje się sumarycznie na podprzedziałach). Jeśli $I = 0$, nierówność~\eqref{q3:eq:ML} jest oczywista. Dla $I \neq 0$ zapiszmy $I = \abs{I}\,e^{i\theta}$ ($\theta \in \R$). Wówczas $e^{-i\theta} I = \abs{I} \in \R$, skąd korzystając z liniowości części rzeczywistej oraz nierówności $\re w \mlr \abs{w}$:
+\begin{align*}
+  \abs{I}
+  &= \re\bigl(e^{-i\theta} I\bigr)
+   = \re\!\left(\int_a^b e^{-i\theta} h(t)\dt\right)
+   = \int_a^b \re\bigl(e^{-i\theta} h(t)\bigr)\dt \\
+  &\mlr \int_a^b \abs{e^{-i\theta} h(t)}\dt
+   = \int_a^b \abs{h(t)}\dt
+   = \int_a^b \abs{f\bigl(\gamma(t)\bigr)}\,\abs{\gamma'(t)}\dt
+   = \int_\gamma \abs{f(z)}\,\abs{\dz}.
+\end{align*}
+Ponieważ $\abs{f(\gamma(t))} \mlr M$ dla wszystkich $t \in [a, b]$, z monotoniczności całki rzeczywistej dostajemy dodatkowo $\int_\gamma \abs{f(z)}\,\abs{\dz} \mlr M \int_a^b \abs{\gamma'(t)}\dt = M \cdot L(\gamma)$.
+\end{dow}
+
+% ======================================================================
+\subsection*{3. Twierdzenie całkowe Cauchy'ego}
+% ======================================================================
+
+Przypomnijmy, że \emph{obszarem} nazywamy niepusty zbiór otwarty i spójny $D \subs \C$. Obszar $D$ nazywamy \emph{jednospójnym}, jeżeli wnętrze każdej zamkniętej krzywej Jordana zawartej w $D$ również zawiera się w $D$ (intuicyjnie: $D$ nie ma ,,dziur'').
+
+\begin{tw}[Twierdzenie całkowe Cauchy'ego dla obszaru jednospójnego]\label{q3:tw:cauchy}
+Niech $D \subs \C$ będzie obszarem jednospójnym oraz $f \in H(D)$. Wówczas dla każdej zamkniętej krzywej kawałkami gładkiej $\gamma$ zawartej w $D$ zachodzi równość
+\begin{equation}\label{q3:eq:cauchy}
+  \int_\gamma f(z)\dz = 0.
+\end{equation}
+\textup{(}W wersji klasycznej z wykładu: dla obszaru $D$, funkcji $f \in H(D)$ oraz kawałkami gładkiej zamkniętej krzywej Jordana $\gamma = \partial M$ ograniczającej obszar zwarty $M \subs D$, mamy $\int_\gamma f(z)\dz = 0$.\textup{)}
+\end{tw}
+
+Poniżej podajemy klasyczny dowód z wykładu, wykorzystujący twierdzenie Stokesa/Greena przy dodatkowym założeniu ciągłości pochodnej $f'$ (tj.\ $f \in C^1(D)$) oraz prostoty krzywej $\gamma = \partial M$.
+
+\begin{dow}[Dowód klasyczny przy dodatkowym założeniu $f \in C^1(D)$ (przez tw.\ Greena)]
+Niech $\gamma = \partial M$ będzie dodatnio zorientowaną (przeciwnie do ruchu wskazówek zegara) kawałkami gładką krzywą Jordana taką, że $M \subs D$ (zmiana orientacji jedynie zmienia znak całki, więc nie wpływa na zerowanie się~\eqref{q3:eq:cauchy}). Z ogólnego \emph{twierdzenia Stokesa} dla $1$-formy $\omega = P\dx + Q\dy$ klasy $C^1(M)$ mamy $\int_{\partial M}\omega = \int_M \dd\omega$. Ponieważ $\dx \wedge \dx = 0$, $\dy \wedge \dy = 0$ oraz $\dy \wedge \dx = -\dx \wedge \dy$, obliczamy pochodną zewnętrzną:
+\begin{align*}
+  \dd(P\dx + Q\dy)
+  &= \left(\pdv{P}{x}\dx + \pdv{P}{y}\dy\right)\!\wedge\dx
+   + \left(\pdv{Q}{x}\dx + \pdv{Q}{y}\dy\right)\!\wedge\dy \\
+  &= \left(\pdv{Q}{x} - \pdv{P}{y}\right)\dx \wedge \dy,
+\end{align*}
+co daje płaskie \emph{twierdzenie Greena}:
+\begin{equation}\label{q3:eq:green}
+  \int_{\partial M} (P\dx + Q\dy) = \iint_M \left(\pdv{Q}{x} - \pdv{P}{y}\right)\dx\dy.
+\end{equation}
+Zapiszmy $f(z) = u(x, y) + i\,v(x, y)$. Ponieważ $f \in C^1(D)$, składowe $u, v$ są klasy $C^1$ w otoczeniu zbioru zwartego $M \subs D$. Korzystając z zapisu~\eqref{q3:eq:calka_formy} oraz stosując twierdzenie Greena~\eqref{q3:eq:green} osobno dla części rzeczywistej ($P = u$, $Q = -v$) i urojonej ($P = v$, $Q = u$), otrzymujemy
+\begin{align*}
+  \int_\gamma f(z)\dz
+  &= \int_\gamma \bigl(u\dx - v\dy\bigr) + i\int_\gamma \bigl(v\dx + u\dy\bigr) \\
+  &= \iint_M \underbrace{\left(-\pdv{v}{x} - \pdv{u}{y}\right)}_{=\,0}\dx\dy
+   + i\iint_M \underbrace{\left(\pdv{u}{x} - \pdv{v}{y}\right)}_{=\,0}\dx\dy
+   = 0.
+\end{align*}
+Oba wyrażenia podcałkowe znikają tożsamościowo na $M$ na mocy warunków Cauchy'ego--Riemanna ($\pdv{u}{x} = \pdv{v}{y}$ oraz $\pdv{v}{x} = -\pdv{u}{y}$), spełnionych w każdym punkcie $D$ z holomorficzności funkcji $f$.
+\end{dow}
+
+\begin{rozszerzenie}[Twierdzenie Cauchy'ego--Goursata (usunięcie założenia $f \in C^1(D)$)]
+W 1900~r.\ \'Edouard Goursat wykazał, że założenie ciągłości pochodnej $f'$ (tj.\ $f \in C^1(D)$) w Twierdzeniu~\ref{q3:tw:cauchy} jest \emph{zbędne} --- wystarcza sama holomorficzność $f \in H(D)$. Szkic dowodu Goursata:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Lemat o trójkącie:} dla każdego domkniętego trójkąta $\Delta \subs D$ zachodzi $\int_{\partial\Delta} f(z)\dz = 0$. Dzieli się $\Delta$ odcinkami łączącymi środki boków na cztery przystające podtrójkąty i wybiera podtrójkąt $\Delta_1$ o największym module całki ($\abs{\int_{\partial\Delta_1} f\dz} \wlr \frac{1}{4}\abs{\int_{\partial\Delta} f\dz}$). Powtarzając konstrukcję, dostaje się zstępujący ciąg trójkątów $\Delta \sups \Delta_1 \sups \Delta_2 \sups \dots$ o średnicach $d_n = 2^{-n} d(\Delta)$ i obwodach $L_n = 2^{-n} L(\partial\Delta)$, zbieżny do punktu $z_0 \in \Delta$. Ponieważ $f$ jest $\C$-różniczkowalna w $z_0$, mamy $f(z) = f(z_0) + f'(z_0)(z - z_0) + \eps(z)(z - z_0)$ z $\eps(z) \to 0$ przy $z \to z_0$. Całki z części liniowej po $\partial\Delta_n$ znikają, a oszacowanie $ML$ daje $\abs{\int_{\partial\Delta} f\dz} \mlr 4^n \abs{\int_{\partial\Delta_n} f\dz} \mlr 4^n \cdot \sup_{\Delta_n}\abs{\eps(z)}\, d_n L_n = d(\Delta) L(\partial\Delta)\sup_{\Delta_n}\abs{\eps(z)} \to 0$.
+  \item Z lematu o trójkącie wynika istnienie funkcji pierwotnej dla $f$ w obszarach gwiaździstych (np.\ kołach), a stąd zerowanie się całki wzdłuż \emph{dowolnej} (niekoniecznie prostej) zamkniętej krzywej kawałkami gładkiej w obszarze jednospójnym.
+\end{enumerate}
+\end{rozszerzenie}
+
+\begin{przyklad}[Istotność założenia jednospójności --- kontrprzykład]\label{q3:przyk:kontr}
+Bez założenia jednospójności obszaru $D$ (lub zawierania wnętrza $M \subs D$) twierdzenie Cauchy'ego jest \textbf{fałszywe}. Dla obszaru $D = \C \setminus \{0\}$, funkcji $f(z) = \frac{1}{z} \in H(D)$ i dodatnio zorientowanego okręgu jednostkowego $\gamma(t) = e^{it}$ ($t \in [0, 2\pi]$, $\gamma'(t) = i e^{it}$) mamy
+\[
+  \int_{\abs{z}=1} \frac{\dz}{z} = \int_0^{2\pi} \frac{i e^{it}}{e^{it}}\dt = 2\pi i \neq 0,
+\]
+ponieważ wnętrze okręgu zawiera punkt osobliwy $z = 0 \notin D$.
+\end{przyklad}
+
+\begin{wn}[Twierdzenie Cauchy'ego dla obszarów wielospójnych]\label{q3:wn:wielospojny}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$, a $D'$ obszarem ograniczonym takim, że $\overline{D'} \subs D$ oraz brzeg $\partial D'$ składa się ze skończenie wielu wzajemnie rozłącznych, zamkniętych krzywych kawałkami gładkich: krzywej zewnętrznej $\gamma_0$ i krzywych wewnętrznych $\gamma_1, \dots, \gamma_n$. Jeżeli $\partial D'$ jest zorientowany dodatnio względem $D'$ (tzn.\ przy obchodzeniu brzegu obszar $D'$ leży po lewej stronie: $\gamma_0$ przeciwnie do ruchu wskazówek zegara, a $\gamma_1, \dots, \gamma_n$ zgodnie z ruchem wskazówek zegara), to
+\[
+  \int_{\partial D'} f(z)\dz = \int_{\gamma_0} f(z)\dz + \sum_{k=1}^n \int_{\gamma_k} f(z)\dz = 0.
+\]
+\textup{(}Równoważnie, oznaczając przez $\Gamma_k = -\gamma_k$ krzywe wewnętrzne zorientowane \emph{przeciwnie} do ruchu wskazówek zegara: $\int_{\gamma_0} f(z)\dz = \sum_{k=1}^n \int_{\Gamma_k} f(z)\dz$.\textup{)}
+\end{wn}
+
+\begin{dow}
+Rozcinamy obszar $D'$ za pomocą $n$ wzajemnie rozłącznych, kawałkami gładkich łuków (łączników) $\sigma_1, \dots, \sigma_n \subs D'$ tak, aby obszar $D' \setminus \bigcup_{k=1}^n \sigma_k$ stał się jednospójny (rys.~\ref{q3:fig:rozcinanie}). Każdy łącznik $\sigma_k$ przebiegamy dwukrotnie w przeciwnych kierunkach ($\sigma_k^+$ oraz $\sigma_k^-$). Na mocy Stwierdzenia~\ref{q3:stw:wlasnosci}(1) całki wzdłuż łączników znoszą się: $\int_{\sigma_k^+} f(z)\dz + \int_{\sigma_k^-} f(z)\dz = 0$ ($k = 1, \dots, n$). Łącząc wszystkie fragmenty, otrzymujemy jeden zamknięty, kawałkami gładki kontur $\Gamma$ stanowiący brzeg obszaru jednospójnego zawartego wraz z domknięciem w $D$. Z Twierdzenia~\ref{q3:tw:cauchy} oraz addytywności całki mamy:
+\[
+  \int_{\partial D'} f(z)\dz
+  = \int_{\gamma_0} f(z)\dz + \sum_{k=1}^n \int_{\gamma_k} f(z)\dz
+    + \sum_{k=1}^n \left(\int_{\sigma_k^+} f(z)\dz + \int_{\sigma_k^-} f(z)\dz\right)
+  = \int_\Gamma f(z)\dz = 0. \qedhere
+\]
+\end{dow}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  scale=0.90,
+  arrowmark/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow[scale=1.05]{Stealth}}}
+  }
+]
+  % Lewa strona: obszar wielospójny D' w D
+  \begin{scope}[shift={(-4.0,0)}]
+    \draw[thick] (0,0) ellipse (2.25 and 1.75);
+    \node[fill=white, inner sep=1.5pt] at (0, 1.75) {$D$};
+
+    \fill[blue!10, even odd rule]
+      (0,-0.05) ellipse (1.62 and 1.15)
+      (-0.62,-0.05) circle (0.35)
+      (0.54,-0.05) circle (0.48);
+
+    % Brzeg zewnętrzny gamma_0 (CCW)
+    \draw[thick, blue!70!black, arrowmark=0.18, arrowmark=0.68]
+      (0,-0.05) ellipse (1.62 and 1.15);
+    \node[blue!70!black, fill=white, inner sep=1pt, font=\small] at (0, 1.12) {$D'$};
+    \node[blue!70!black, font=\small] at (1.82, -0.5) {$\gamma_0$};
+
+    % Otwory (CW)
+    \draw[thick, blue!70!black, arrowmark=0.25] (-0.62, 0.30) arc (90:-270:0.35);
+    \draw[thick, blue!70!black, arrowmark=0.25] (0.54, 0.43) arc (90:-270:0.48);
+    \node[blue!70!black, font=\scriptsize] at (-0.62, -0.05) {$\gamma_1$};
+    \node[blue!70!black, font=\scriptsize] at (0.54, -0.05) {$\gamma_2$};
+  \end{scope}
+
+  % Strzałka między panelami
+  \draw[->, thick] (-1.35, 0.2) to[bend left=18] node[above, font=\small] {rozcinamy $D'$} (1.35, 0.2);
+
+  % Prawa strona: obszar rozcięty łącznikami sigma_1, sigma_2
+  \begin{scope}[shift={(4.1,0)}]
+    % Zewnętrzna krzywa gamma_0 z przerwą po lewej
+    \draw[thick, blue!70!black, arrowmark=0.18, arrowmark=0.72]
+      (-1.61, 0.11) arc (174:-174:1.62 and 1.15);
+    \node[blue!70!black, font=\small] at (1.88, -0.1) {$\gamma_0$};
+    \node[blue!70!black, font=\small] at (0, 1.38) {$D'$};
+
+    % Otwór gamma_1 (CW) z przerwami z lewej i prawej
+    \draw[thick, blue!70!black, arrowmark=0.5] (-0.96, 0.08) arc (166:14:0.41);
+    \draw[thick, blue!70!black, arrowmark=0.5] (-0.16, -0.11) arc (-14:-166:0.41);
+    \node[blue!70!black, font=\small] at (-0.56, 0.64) {$\gamma_1$};
+
+    % Otwór gamma_2 (CW) z przerwą z lewej
+    \draw[thick, blue!70!black, arrowmark=0.25, arrowmark=0.75] (0.28, 0.10) arc (168:-168:0.50);
+    \node[blue!70!black, font=\small] at (0.82, 0.72) {$\gamma_2$};
+
+    % Łącznik sigma_1^+ i sigma_1^-
+    \draw[thick, orange!80!black, arrowmark=0.55] (-1.61, 0.11) -- (-0.96, 0.08);
+    \draw[thick, orange!80!black, arrowmark=0.55] (-0.96, -0.11) -- (-1.61, -0.11);
+    \node[orange!80!black, font=\scriptsize] at (-1.28, 0.32) {$\sigma_1^+$};
+    \node[orange!80!black, font=\scriptsize] at (-1.28, -0.34) {$\sigma_1^-$};
+
+    % Łącznik sigma_2^+ i sigma_2^-
+    \draw[thick, orange!80!black, arrowmark=0.55] (-0.16, 0.08) -- (0.28, 0.10);
+    \draw[thick, orange!80!black, arrowmark=0.55] (0.28, -0.10) -- (-0.16, -0.11);
+    \node[orange!80!black, font=\scriptsize] at (0.06, 0.31) {$\sigma_2^+$};
+    \node[orange!80!black, font=\scriptsize] at (0.06, -0.32) {$\sigma_2^-$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Dowód twierdzenia Cauchy'ego dla obszaru wielospójnego $D' \subs D$: rozcięcie łącznikami $\sigma_1, \sigma_2$ na obszar jednospójny (całki wzdłuż $\sigma_k^+$ i $\sigma_k^-$ znoszą się).}
+\label{q3:fig:rozcinanie}
+\end{figure}
+
+\begin{zapamietaj}[Pytanie 3 --- checklista na egzamin ustny]
+\begin{itemize}
+  \item \textbf{Definicja całki:} $\int_\gamma f(z)\dz = \int_a^b f(\gamma(t))\gamma'(t)\dt = \int_\gamma (u\dx - v\dy) + i\int_\gamma (v\dx + u\dy)$ (wystarczy ciągłość $f$ na $\gamma$ i kawałkami klasa $C^1$ krzywej $\gamma$); niezależna od parametryzacji zachowującej orientację.
+  \item \textbf{Własności:} zmiana orientacji $\int_{-\gamma} = -\int_\gamma$, $\C$-liniowość, addytywność $\int_{\gamma\star\delta} = \int_\gamma + \int_\delta$, oszacowanie modułu i \textbf{nierówność $ML$}: $\abs{\int_\gamma f\dz} \mlr \int_\gamma \abs{f}\abs{\dz} \mlr M\cdot L(\gamma)$ (pamiętać sztuczkę dowodową z czynnikiem $e^{-i\theta}$!).
+  \item \textbf{Twierdzenie Cauchy'ego:} dla $f \in H(D)$ w obszarze \textbf{jednospójnym} $D$ i każdej zamkniętej krzywej kawałkami gładkiej $\gamma \subs D$ zachodzi $\int_\gamma f(z)\dz = 0$.
+  \item \textbf{Dowód klasyczny (Green + C--R):} wymaga dodatkowo $f \in C^1(D)$ (tw.\ Cauchy'ego--Goursata znosi to założenie przez podział trójkątów). Zawsze pamiętać \textbf{kontrprzykład na brak jednospójności:} $\int_{\abs{z}=1} \frac{\dz}{z} = 2\pi i \neq 0$.
+  \item \textbf{Obszar wielospójny:} $\overline{D'} \subs D$, dodatnia orientacja $\partial D'$ (obszar po lewej: zewnętrzny brzeg CCW, otwory CW) $\implies \int_{\partial D'} f\dz = 0$, czyli $\int_{\gamma_0} f\dz = \sum_{k=1}^n \int_{\Gamma_k} f\dz$ (dowód przez rozcięcie łącznikami $\sigma_k^\pm$).
+\end{itemize}
+\end{zapamietaj}

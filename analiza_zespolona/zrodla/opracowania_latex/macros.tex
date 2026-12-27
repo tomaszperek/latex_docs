@@ -1,0 +1,129 @@
+% Makra i środowiska dla opracowania pytań egzaminacyjnych z Analizy zespolonej
+
+%% Zbiory liczbowe i relacje:
+\newcommand{\mlr}{\leqslant}
+\newcommand{\wlr}{\geqslant}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Cinf}{\widehat{\C}}
+
+%% Makra analizy zespolonej:
+\renewcommand{\abs}[1]{\left| #1 \right|}
+\renewcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\fun}[3]{#1 \colon #2 \to #3}
+\newcommand{\subs}{\subseteq}
+\newcommand{\sups}{\supseteq}
+\newcommand{\setof}[2]{\left\{#1 \colon #2 \right\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dz}{\,\mathrm{d}z}
+\newcommand{\dt}{\,\mathrm{d}t}
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\dy}{\,\mathrm{d}y}
+\newcommand{\dxi}{\,\mathrm{d}\zeta}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pddv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdvmix}[3]{\frac{\partial^2 #1}{\partial #2 \partial #3}}
+\newcommand{\lapl}{\Delta}
+
+%% Środowiska twierdzeniowe (numerowane względem numeru pytania):
+\newtheorem{tw}{Twierdzenie}[section]
+\newtheorem{lem}[tw]{Lemat}
+\newtheorem{wn}[tw]{Wniosek}
+\newtheorem{stw}[tw]{Stwierdzenie}
+
+\theoremstyle{definition}
+\newtheorem{defi}[tw]{Definicja}
+\newtheorem{uwaga}[tw]{Uwaga}
+\newtheorem{fakt}[tw]{Fakt}
+\newtheorem{przyklad}[tw]{Przykład}
+
+\newenvironment{dow}[1][Dowód]{\begin{proof}[\textbf{#1}]}{\end{proof}}
+\newenvironment{zarys}[1][Zarys dowodu]{\begin{proof}[\textbf{#1}]}{\end{proof}}
+
+%% Ramki redakcyjne i nagłówki pytań:
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{rozszerzenie}[1][]{
+  enhanced,
+  breakable,
+  colback=blue!3!white,
+  colframe=blue!55!black,
+  coltitle=blue!60!black,
+  fonttitle=\bfseries\small,
+  title={\ifstrempty{#1}{Uzupełnienie (poza podstawowymi notatkami)}{Uzupełnienie (poza podstawowymi notatkami): #1}},
+  attach title to upper={\par\vspace{3pt}},
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=8pt,
+  right=6pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=6pt
+}
+
+\newtcolorbox{zapamietaj}[1][]{
+  enhanced,
+  breakable,
+  colback=green!4!white,
+  colframe=green!45!black,
+  coltitle=green!45!black,
+  fonttitle=\bfseries\small,
+  title={\ifstrempty{#1}{Kluczowe do zapamiętania na egzamin ustny}{Kluczowe na egzamin: #1}},
+  attach title to upper={\par\vspace{3pt}},
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=8pt,
+  right=6pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=6pt
+}
+
+% Nagłówek pytania egzaminacyjnego (z numeracją sekcji równą numerowi pytania)
+\newcommand{\pytanie}[3]{%
+  \setcounter{section}{#1}%
+  \setcounter{tw}{0}%
+  \phantomsection
+  \addcontentsline{toc}{section}{\textbf{#1.} #2}%
+  \markboth{Pytanie #1: #2}{Pytanie #1: #2}%
+  \noindent\begin{tcolorbox}[
+    enhanced,
+    colback=blue!6!white,
+    colframe=blue!60!black,
+    boxrule=0.6pt,
+    leftrule=3.5pt,
+    arc=1pt,
+    left=8pt,
+    right=8pt,
+    top=6pt,
+    bottom=6pt,
+    before skip=0pt,
+    after skip=8pt
+  ]
+  {\large\bfseries\color{blue!65!black}Pytanie #1.}\hspace{0.5em}{\bfseries #3}
+  \end{tcolorbox}%
+}

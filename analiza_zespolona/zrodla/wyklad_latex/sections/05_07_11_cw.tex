@@ -1,0 +1,772 @@
+\subsection{Ćwiczenia (07.11.2026): Funkcje elementarne, konforemność i odwzorowania homograficzne}\label{sec:zjazd3_cw}
+
+\subsubsection{Przegląd wybranych funkcji elementarnych i zasada konforemności}\label{z3c:przeglad}
+
+\paragraph{1. Funkcja potęgowa ($z \mapsto z^n$) i zasada konforemności.}
+Dla $n \in \N$ rozważamy funkcję potęgową $f(z) = z^n$. W szczególności dla $n = 2$, zapisując liczbę zespoloną w postaci wykładniczej $z = r e^{i\varphi}$ ($r \wlr 0$), otrzymujemy
+\[
+  z \longmapsto z^2 = r^2 e^{i 2\varphi}.
+\]
+Odwzorowanie to podnosi moduł do kwadratu oraz podwaja argument, a więc półprostą wychodzącą z punktu $0$ pod kątem $\varphi$ do dodatniej półosi rzeczywistej przeprowadza na półprostą nachyloną pod kątem $2\varphi$ (rys.~\ref{z3c:fig_potegowa}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Lewy układ (z)
+  \begin{scope}
+    \draw[->] (-0.6,0) -- (3.0,0) node[right] {\small $\re z$};
+    \draw[->] (0,-0.6) -- (0,2.3) node[above] {\small $\im z$};
+    \draw[thick, blue!70!black] (0,0) -- (28:2.8);
+    \draw[blue!70!black] (0:0.9) arc (0:28:0.9);
+    \node[blue!70!black] at (14:1.18) {\small $\varphi$};
+    \fill (0,0) circle (1.4pt) node[below left] {\small $0$};
+    \fill (1.2,0) circle (1.2pt) node[below] {\small $1$};
+  \end{scope}
+
+  % Strzałka odwzorowania
+  \draw[->, thick] (3.5,1.0) to[bend left=18] node[above] {\small $z \mapsto z^2$} (4.9,1.0);
+
+  % Prawy układ (w = z^2)
+  \begin{scope}[xshift=6.0cm]
+    \draw[->] (-0.6,0) -- (3.0,0) node[right] {\small $\re w$};
+    \draw[->] (0,-0.6) -- (0,2.3) node[above] {\small $\im w$};
+    \draw[dashed, gray] (0,0) -- (28:2.5);
+    \draw[thick, blue!70!black] (0,0) -- (56:2.6);
+    \draw[blue!70!black] (0:0.75) arc (0:28:0.75);
+    \draw[blue!70!black] (28:0.75) arc (28:56:0.75);
+    \draw[blue!70!black] (0:1.18) arc (0:56:1.18);
+    \node[blue!70!black] at (14:0.52) {\scriptsize $\varphi$};
+    \node[blue!70!black] at (42:0.52) {\scriptsize $\varphi$};
+    \node[blue!70!black] at (26:1.45) {\small $2\varphi$};
+    \fill (0,0) circle (1.4pt) node[below left] {\small $0$};
+    \fill (1.2,0) circle (1.2pt) node[below] {\small $1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Działanie odwzorowania $z \mapsto z^2$ na półprostą o argumencie $\varphi$.}
+\label{z3c:fig_potegowa}
+\end{figure}
+
+Powyższy przykład pokazuje, że w punkcie $z_0 = 0$ (gdzie pochodna $f'(0) = 0$) kąty pomiędzy krzywymi ulegają podwojeniu. Inaczej dzieje się w punktach o niezerowej pochodnej, co opisuje następujące twierdzenie.
+
+\begin{tw}[Zasada konforemności]\label{z3c:konforemnosc}
+Niech $U \subs \C$ będzie zbiorem otwartym, $z_0 \in U$, a funkcja $\fun{f}{U}{\C}$ będzie holomorficzna w~$U$ i spełnia warunek $f'(z_0) \neq 0$. Jeśli dwie krzywe gładkie $\gamma_1, \gamma_2$ (o niezerowych wektorach stycznych w~$z_0$) przecinają się w punkcie $z_0$ pod kątem zorientowanym $\varphi$, to ich obrazy $f(\gamma_1), f(\gamma_2)$ przecinają się w punkcie $f(z_0)$ pod tym samym kątem zorientowanym $\varphi$ (rys.~\ref{z3c:fig_konforemnosc}).
+\end{tw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Lewa strona: krzywe gamma_1, gamma_2 w z_0
+  \begin{scope}
+    \coordinate (Z0) at (0,0);
+    % Krzywa gamma_2 (styczna pod kątem -30 stopni)
+    \draw[thick, red!70!black] (-1.7,1.25) .. controls (-0.7,0.5) .. (0,0)
+      .. controls (0.8,-0.46) .. (1.65,-1.15) node[right] {\small $\gamma_2$};
+    % Krzywa gamma_1 (styczna pod kątem 28 stopni)
+    \draw[thick, blue!70!black] (-1.65,-1.15) .. controls (-0.7,-0.4) .. (0,0)
+      .. controls (0.8,0.43) .. (1.75,0.72) node[right] {\small $\gamma_1$};
+    % Styczne w punkcie z_0
+    \draw[dashed, gray!80!black] (150:1.6) -- (-30:1.65);
+    \draw[dashed, gray!80!black] (208:1.6) -- (28:1.65);
+    % Kąt zorientowany od gamma_2 do gamma_1
+    \draw[->, thick] (-30:0.75) arc (-30:28:0.75);
+    \node at (-1:1.0) {\small $\varphi$};
+    \fill (Z0) circle (1.6pt) node[below=4pt] {\small $z_0$};
+    \node[gray!60!black, font=\scriptsize, align=left] at (-0.9,-1.4) {styczne\\w punkcie $z_0$};
+  \end{scope}
+
+  % Strzałka f
+  \draw[->, thick] (2.4,0.15) to[bend left=20] node[above] {\small $f$} (3.7,0.15);
+
+  % Prawa strona: obrazy obrócone o arg f'(z_0) = 25 stopni (zachowana orientacja!)
+  \begin{scope}[xshift=6.2cm]
+    \coordinate (W0) at (0,0);
+    % Obraz f(gamma_2) (styczna pod kątem -5 stopni)
+    \draw[thick, red!70!black] (-1.65,0.35) .. controls (-0.75,0.07) .. (0,0)
+      .. controls (0.8,-0.07) .. (1.7,-0.55) node[right] {\small $f(\gamma_2)$};
+    % Obraz f(gamma_1) (styczna pod kątem 53 stopni)
+    \draw[thick, blue!70!black] (-1.25,-1.35) .. controls (-0.5,-0.66) .. (0,0)
+      .. controls (0.55,0.73) .. (1.35,1.25) node[right] {\small $f(\gamma_1)$};
+    % Styczne w punkcie f(z_0)
+    \draw[dashed, gray!80!black] (175:1.5) -- (-5:1.65);
+    \draw[dashed, gray!80!black] (233:1.5) -- (53:1.6);
+    % Ten sam kąt zorientowany od f(gamma_2) do f(gamma_1)
+    \draw[->, thick] (-5:0.75) arc (-5:53:0.75);
+    \node at (24:1.0) {\small $\varphi$};
+    \fill (W0) circle (1.6pt) node[above left=2pt] {\small $f(z_0)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Zachowanie kąta zorientowanego przez odwzorowanie holomorficzne z~$f'(z_0) \neq 0$.}
+\label{z3c:fig_konforemnosc}
+\end{figure}
+
+\begin{rozszerzenie}[Uzasadnienie zasady konforemności i punkty krytyczne]
+Jeśli $\gamma(t)$ jest krzywą gładką o $\gamma(t_0) = z_0$ oraz $\gamma'(t_0) \neq 0$, to z reguły łańcuchowej dla funkcji holomorficznej mamy
+\[
+  (f \circ \gamma)'(t_0) = f'(z_0)\,\gamma'(t_0) \neq 0.
+\]
+Stąd $\arg(f \circ \gamma)'(t_0) \equiv \arg f'(z_0) + \arg \gamma'(t_0) \pmod{2\pi}$: każda styczna w punkcie $z_0$ zostaje obrócona o ten sam kąt $\arg f'(z_0)$ (i przeskalowana przez $\abs{f'(z_0)}$), więc kąt zorientowany między dowolnymi dwiema krzywymi nie ulega zmianie.
+
+Natomiast gdy $f'(z_0) = \dots = f^{(k-1)}(z_0) = 0$ oraz $f^{(k)}(z_0) \neq 0$ (dla pewnego $k \wlr 2$), wówczas z rozwinięcia Taylora $f(z) - f(z_0) = c_k (z - z_0)^k + O((z-z_0)^{k+1})$ ($c_k \neq 0$) wynika, że kąty w punkcie $z_0$ ulegają $k$-krotnemu zwiększeniu. W szczególności funkcja $z \mapsto z^n$ ($n \wlr 2$) zwiększa kąty w zerze $n$-krotnie.
+\end{rozszerzenie}
+
+\paragraph{2. Funkcja Żukowskiego.}
+Rozważamy funkcję Żukowskiego określoną dla $z \in \C \setminus \{0\}$ wzorem
+\[
+  f(z) = \frac{1}{2}\left(z + \frac{1}{z}\right).
+\]
+Jej pochodna wynosi
+\[
+  f'(z) = \frac{1}{2}\left(1 - \frac{1}{z^2}\right).
+\]
+Punkty krytyczne (w których $f'(z) = 0$, więc może załamać się konforemność) znajdujemy z równania
+\[
+  f'(z) = 0 \iff 1 - \frac{1}{z^2} = 0 \iff z^2 = 1 \iff z = \pm 1.
+\]
+
+\emph{Obrazy okręgów o środku w zerze.} Niech $z = r_0 e^{i\varphi}$, gdzie $r_0 > 0$ jest ustalone, a $0 \mlr \varphi \mlr 2\pi$. Wówczas
+\begin{align*}
+  f(r_0 e^{i\varphi})
+  &= \frac{1}{2}\left(r_0 e^{i\varphi} + \frac{1}{r_0 e^{i\varphi}}\right)
+   = \frac{1}{2}\left(r_0 e^{i\varphi} + \frac{1}{r_0} e^{-i\varphi}\right) \\
+  &= \underbrace{\frac{1}{2}\left(r_0 + \frac{1}{r_0}\right)}_{a}\cos\varphi
+     + i\,\underbrace{\frac{1}{2}\left(r_0 - \frac{1}{r_0}\right)}_{b}\sin\varphi.
+\end{align*}
+Oznaczając $w = x + i y = f(r_0 e^{i\varphi})$, rozróżniamy trzy przypadki:
+\begin{itemize}
+  \item Dla $r_0 > 1$ mamy $a > 1$ oraz $b > 0$. Punkt $(x, y) = (a\cos\varphi, b\sin\varphi)$ przebiega zatem jednokrotnie (w kierunku dodatnim --- przeciwnie do ruchu wskazówek zegara) elipsę o półosiach $a, b$ i równaniu
+  \[
+    \left(\frac{x}{a}\right)^2 + \left(\frac{y}{b}\right)^2 = 1.
+  \]
+  \item Dla $r_0 = 1$ mamy $a = 1$ oraz $b = 0$, więc $f(e^{i\varphi}) = \cos\varphi$: okrąg jednostkowy przechodzi na odcinek $[-1, 1] \subs \R$ (pokrywany dwukrotnie: od $1$ do $-1$ dla $\varphi \in [0, \pi]$ oraz z powrotem od $-1$ do $1$ dla $\varphi \in [\pi, 2\pi]$).
+  \item Dla $0 < r_0 < 1$ mamy $a = \frac{1}{2}(r_0 + 1/r_0) > 1$ oraz $b = \frac{1}{2}(r_0 - 1/r_0) < 0$. Ponieważ $f(1/z) = f(z)$, obrazem jest dokładnie ta sama elipsa co dla promienia $1/r_0 > 1$ (o półosiach $a$ oraz $\abs{b}$), lecz przebiegana ze zmienioną orientacją obiegu (zgodnie z ruchem wskazówek zegara).
+\end{itemize}
+
+\emph{Obrazy półprostych wychodzących z zera.} Niech $\varphi = \varphi_0$ będzie ustalone, a $z = r e^{i\varphi_0}$ dla $0 < r < +\infty$. Wtedy
+\[
+  f(r e^{i\varphi_0}) = x + i y
+  = \frac{1}{2}\left(r + \frac{1}{r}\right)\cos\varphi_0 + \frac{1}{2}i\left(r - \frac{1}{r}\right)\sin\varphi_0.
+\]
+Jeśli $\cos\varphi_0 \neq 0$ oraz $\sin\varphi_0 \neq 0$ (tj.\ $\varphi_0 \notin \frac{\pi}{2}\Z$), to dzieląc $x$ przez $\cos\varphi_0$ i $y$ przez $\sin\varphi_0$ oraz korzystając z tożsamości
+\[
+  \left[\frac{1}{2}\left(r + \frac{1}{r}\right)\right]^2 - \left[\frac{1}{2}\left(r - \frac{1}{r}\right)\right]^2 = 1,
+\]
+otrzymujemy równanie hiperboli
+\[
+  \left(\frac{x}{\tilde{a}}\right)^2 - \left(\frac{y}{\tilde{b}}\right)^2 = 1,
+  \qquad\text{gdzie}\quad \tilde{a} = \abs{\cos\varphi_0},\quad \tilde{b} = \abs{\sin\varphi_0},
+\]
+czyli $\left(\frac{x}{\cos\varphi_0}\right)^2 - \left(\frac{y}{\sin\varphi_0}\right)^2 = 1$. Ponieważ $\frac{1}{2}(r + 1/r) \wlr 1 > 0$, znak części rzeczywistej $x$ pokrywa się ze znakiem $\cos\varphi_0$, a wyrażenie $\frac{1}{2}(r - 1/r)$ przebiega monotonicznie całą prostą $\R$. Zatem jedna półprosta $\{r e^{i\varphi_0} : r > 0\}$ przechodzi bijektywnie na \emph{jedną gałąź} tej hiperboli (prawą dla $\cos\varphi_0 > 0$, lewą dla $\cos\varphi_0 < 0$); druga gałąź jest obrazem półprostej przeciwnej $\varphi = \varphi_0 + \pi$.
+
+W przypadkach zdegenerowanych: dla $\varphi_0 = 0$ obrazem jest półprosta $[1, +\infty)$, dla $\varphi_0 = \pi$ półprosta $(-\infty, -1]$ (obie pokrywane dwukrotnie), a dla $\varphi_0 = \pm\frac{\pi}{2}$ cała oś urojona $i\R$.
+
+Przypomnijmy też definicje ogniskowe krzywych stożkowych o ogniskach $F_1, F_2$:
+\begin{itemize}
+  \item elipsa: $\setof{w \in \C}{\abs{w - F_1} + \abs{w - F_2} = 2a}$ (stała większa od $\abs{F_1 - F_2}$),
+  \item hiperbola: $\setof{w \in \C}{\bigl|\abs{w - F_1} - \abs{w - F_2}\bigr| = 2\tilde{a}}$ (jedna gałąź odpowiada ustalonemu znakowi różnicy $\abs{w - F_1} - \abs{w - F_2}$).
+\end{itemize}
+Obrazy okręgów i półprostych zilustrowano na rys.~\ref{z3c:fig_zukowski_elipsa}, a konstrukcję tzw.\ \emph{profilu Żukowskiego} (przekroju skrzydła lotniczego) --- na rys.~\ref{z3c:fig_zukowski_profil}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.86, >=Stealth]
+  % Lewy panel: okręgi w płaszczyźnie z -> elipsa + odcinek w płaszczyźnie w
+  \begin{scope}
+    % Płaszczyzna z
+    \draw[->] (-1.95,0) -- (1.95,0) node[right] {\scriptsize $\re z$};
+    \draw[->] (0,-1.85) -- (0,1.85) node[above] {\scriptsize $\im z$};
+    \draw[dashed, blue!70!black, thick] (0,0) circle (1.0);
+    \draw[thick, postaction={decorate},
+      decoration={markings, mark=at position 0.12 with {\arrow{>}}}]
+      (0,0) circle (1.55);
+    \draw[->] (0,0) -- (40:1.55) node[midway, above left=-2pt] {\scriptsize $r_0$};
+    \fill (-1,0) circle (1.3pt) node[below left=-1pt] {\scriptsize $-1$};
+    \fill (1,0) circle (1.3pt) node[below right=-1pt] {\scriptsize $1$};
+    \node[below left=-1pt] at (0,0) {\scriptsize $0$};
+  \end{scope}
+
+  % Strzałka f
+  \draw[->, thick] (2.75,0.2) to[bend left=18] node[above] {\small $f$} (3.65,0.2);
+
+  % Środkowy panel: elipsa i odcinek [-1,1]
+  \begin{scope}[xshift=6.2cm]
+    \draw[->] (-2.15,0) -- (2.25,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-1.65) -- (0,1.65) node[above] {\scriptsize $\im w$};
+    \draw[thick, postaction={decorate},
+      decoration={markings, mark=at position 0.12 with {\arrow{>}}}]
+      (0,0) ellipse (1.65 and 1.05);
+    \draw[very thick, blue!70!black] (-1.25,0) -- (1.25,0);
+    \fill[blue!70!black] (-1.25,0) circle (1.6pt) node[below] {\scriptsize $-1$};
+    \fill[blue!70!black] (1.25,0) circle (1.6pt) node[below] {\scriptsize $1$};
+    \node[below right=-1pt] at (1.65,0) {\scriptsize $a$};
+    \node[below left=-1pt] at (-1.65,0) {\scriptsize $-a$};
+    \node[above right=-1pt] at (0,1.05) {\scriptsize $b$};
+    \node[below right=-1pt] at (0,-1.05) {\scriptsize $-b$};
+  \end{scope}
+
+  % Prawy panel: hiperbola z ogniskami F1=-1, F2=1 (wewnątrz gałęzi!)
+  \begin{scope}[xshift=11.8cm]
+    \draw[->] (-2.15,0) -- (2.25,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-1.65) -- (0,1.65) node[above] {\scriptsize $\im w$};
+    % Gałąź prawa: a_tilde = 0.72, b_tilde = 1.02 -> c = 1.25
+    \draw[thick, orange!80!black, domain=-1.18:1.18, samples=60]
+      plot ({0.72*cosh(\x)}, {1.02*sinh(\x)});
+    % Gałąź lewa (przerywana: obraz przeciwnej półprostej)
+    \draw[thick, dashed, orange!80!black, domain=-1.18:1.18, samples=60]
+      plot ({-0.72*cosh(\x)}, {1.02*sinh(\x)});
+    \fill (0.72,0) circle (1.2pt) node[above left=-1pt] {\scriptsize $\tilde{a}$};
+    \fill (-0.72,0) circle (1.2pt) node[above right=-1pt] {\scriptsize $-\tilde{a}$};
+    \fill[blue!70!black] (-1.35,0) circle (1.6pt) node[below=2pt] {\scriptsize $F_1$};
+    \fill[blue!70!black] (1.35,0) circle (1.6pt) node[below=2pt] {\scriptsize $F_2$};
+    % Przykładowy punkt w na prawej gałęzi i odcinki do ognisk
+    \coordinate (Wpt) at ({0.72*cosh(0.88)}, {1.02*sinh(0.88)});
+    \draw[thin, blue!60!black] (-1.35,0) -- (Wpt) -- (1.35,0);
+    \fill[blue!60!black] (Wpt) circle (1.5pt) node[above left=-1pt] {\scriptsize $w$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Funkcja Żukowskiego: obrazy okręgów $\abs{z} = r_0$ (elipsy współogniskowe, dla $r_0 = 1$ odcinek $[-1, 1]$) oraz gałąź hiperboli będąca obrazem półprostej $\varphi = \varphi_0$ (linia ciągła; ogniska $F_1 = -1$, $F_2 = 1$ leżą wewnątrz gałęzi).}
+\label{z3c:fig_zukowski_elipsa}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25, >=Stealth]
+  % Lewy panel: okrąg C przechodzący przez 1 i obejmujący -1 oraz jego inwersja C'
+  \begin{scope}
+    % Obszar księżycowaty między C' i C (zakreskowany)
+    \begin{scope}
+      \clip (-0.18,0.22) circle (1.2003);
+      \fill[pattern=north east lines, pattern color=blue!45!white]
+        (-0.18,0.22) circle (1.2003);
+      \fill[white] (0.1324,0.1618) circle (0.8826);
+    \end{scope}
+    \draw[->] (-1.75,0) -- (1.9,0) node[right] {\scriptsize $\re z$};
+    \draw[->] (0,-1.3) -- (0,1.65) node[above] {\scriptsize $\im z$};
+    \draw[thick, blue!70!black] (-0.18,0.22) circle (1.2003);
+    \draw[thick, gray!80!black] (0.1324,0.1618) circle (0.8826);
+    % Styczna do C w punkcie z = 1 (kąt alpha = 79.4 deg)
+    \draw[dashed, red!75!black, thick] ($(1,0) + (79.4:-0.9)$) -- ($(1,0) + (79.4:1.35)$);
+    \draw[red!75!black] (1,0) ++(0:0.42) arc (0:79.4:0.42);
+    \node[red!75!black] at ($(1,0)+(40:0.58)$) {\scriptsize $\alpha$};
+    \fill (-1,0) circle (1.3pt) node[below] {\scriptsize $-1$};
+    \fill (1,0) circle (1.4pt) node[below right=-1pt] {\scriptsize $1$};
+    \fill (-0.18,0.22) circle (1.0pt);
+  \end{scope}
+
+  % Strzałka f
+  \draw[->, thick] (2.3,0.25) to[bend left=18] node[above] {\small $f$} (3.25,0.25);
+
+  % Prawy panel: profil Żukowskiego f(C) z ostrzem w w = 1 (kąt 2*alpha = 158.8 deg)
+  \begin{scope}[xshift=5.65cm]
+    % Zakreskowane wnętrze profilu Żukowskiego (dokładna krzywa parametryczna)
+    \fill[pattern=north east lines, pattern color=blue!45!white]
+      plot[domain=0:360, samples=120, smooth cycle, variable=\t]
+      ({0.5*(-0.18 + 1.2003*cos(\t))*(1 + 1/((-0.18 + 1.2003*cos(\t))^2 + (0.22 + 1.2003*sin(\t))^2))},
+       {0.5*(0.22 + 1.2003*sin(\t))*(1 - 1/((-0.18 + 1.2003*cos(\t))^2 + (0.22 + 1.2003*sin(\t))^2))});
+    \draw[->] (-1.65,0) -- (1.85,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-1.0) -- (0,1.35) node[above] {\scriptsize $\im w$};
+    \draw[thick, blue!70!black]
+      plot[domain=0:360, samples=120, smooth cycle, variable=\t]
+      ({0.5*(-0.18 + 1.2003*cos(\t))*(1 + 1/((-0.18 + 1.2003*cos(\t))^2 + (0.22 + 1.2003*sin(\t))^2))},
+       {0.5*(0.22 + 1.2003*sin(\t))*(1 - 1/((-0.18 + 1.2003*cos(\t))^2 + (0.22 + 1.2003*sin(\t))^2))});
+    % Styczna w ostrzu w = 1 pod kątem 2*alpha = 158.8 deg
+    \draw[dashed, red!75!black, thick] ($(1,0)+(158.8:-0.6)$) -- ($(1,0)+(158.8:1.45)$);
+    \draw[red!75!black] (1,0) ++(0:0.42) arc (0:158.8:0.42);
+    \node[red!75!black] at ($(1,0)+(72:0.62)$) {\scriptsize $2\alpha$};
+    \fill (-1,0) circle (1.3pt) node[below left=-1pt] {\scriptsize $-1$};
+    \fill (1,0) circle (1.4pt) node[below] {\scriptsize $1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Profil Żukowskiego: okrąg przechodzący przez punkt krytyczny $z = 1$ i obejmujący $-1$ przechodzi na kontur z ostrzem w punkcie $w = 1$, w którym kąt stycznej ulega podwojeniu ($\alpha \mapsto 2\alpha$).}
+\label{z3c:fig_zukowski_profil}
+\end{figure}
+
+\begin{rozszerzenie}[Współogniskowość, ortogonalność i powstawanie ostrza profilu Żukowskiego]
+Dla opisanych wyżej elips i hiperbol zachodzi
+\[
+  a^2 - b^2 = \frac{1}{4}\left[\left(r_0 + \frac{1}{r_0}\right)^2 - \left(r_0 - \frac{1}{r_0}\right)^2\right] = 1
+  \quad\text{oraz}\quad
+  \tilde{a}^2 + \tilde{b}^2 = \cos^2\varphi_0 + \sin^2\varphi_0 = 1.
+\]
+Wszystkie elipsy i hiperbole mają więc te same ogniska $F_1 = -1$ i $F_2 = 1$ (są \emph{współogniskowe}). Ponieważ okręgi $\abs{z} = r_0$ i półproste $\varphi = \varphi_0$ przecinają się pod kątem prostym w punktach $z \neq \pm 1$, z zasady konforemności wynika, że rodziny tych elips i hiperbol przecinają się ortogonalnie.
+
+Z kolei w otoczeniu punktu krytycznego $z = 1$ mamy dokładną tożsamość
+\[
+  f(z) - 1 = \frac{1}{2}\left(z + \frac{1}{z}\right) - 1 = \frac{(z - 1)^2}{2z}.
+\]
+Dla gładkiego okręgu $C$ przechodzącego przez $z = 1$ pod kątem $\alpha \in (0, \pi)$ dwie połówki stycznej w punkcie $1$ (o argumentach $\alpha$ oraz $\alpha + \pi$) przechodzą pod działaniem $(z - 1)^2$ na tę samą półprostą o argumencie $2\alpha$, tworząc w $w = 1$ ostrze (krawędź spływu profilu lotniczego).
+\end{rozszerzenie}
+
+\paragraph{3. Funkcja wykładnicza.}
+Dla funkcji wykładniczej $f(z) = e^z$, zapisując $z = x + i y$, otrzymujemy
+\[
+  z = x + i y \longmapsto \underbrace{e^x}_{\text{moduł (promień)}} \cdot e^{iy}.
+\]
+Ponieważ funkcja $z \mapsto e^z$ jest okresowa o okresie $2\pi i$, jej naturalnym pasem jednolistności jest pas poziomy
+\[
+  P = \setof{x + i y \in \C}{-\infty < x < +\infty,\; 0 \mlr y < 2\pi},
+\]
+który funkcja wykładnicza przeprowadza bijektywnie na $\C \setminus \{0\}$. W szczególności (rys.~\ref{z3c:fig_exp}):
+\begin{itemize}
+  \item prosta pozioma $y = y_0$ ($x \in \R$) przechodzi bijektywnie na otwartą półprostą wychodzącą z zera pod kątem $y_0$: $x + i y_0 \mapsto e^x e^{i y_0}$;
+  \item odcinek pionowy $x = x_0$, $0 \mlr y < 2\pi$ przechodzi bijektywnie na okrąg o środku w~$0$ i promieniu $e^{x_0}$ (przebiegany przeciwnie do ruchu wskazówek zegara): $x_0 + i y \mapsto e^{x_0} e^{iy}$;
+  \item prostokąt $[x_0, x_1] \times [y_0, y_1]$ (gdzie $0 \mlr y_0 < y_1 < 2\pi$) przechodzi bijektywnie na wycinek pierścienia kołowego $\setof{r e^{i\varphi}}{e^{x_0} \mlr r \mlr e^{x_1},\; y_0 \mlr \varphi \mlr y_1}$.
+\end{itemize}
+Odwzorowaniem odwrotnym (przeprowadzającym wycinek pierścienia z powrotem na prostokąt) jest odpowiednia gałąź logarytmu zespolonego: $w \mapsto \ln\abs{w} + i\arg w$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.82, >=Stealth]
+  % --- Wiersz 1: prosta pozioma -> półprosta ---
+  \begin{scope}
+    \draw[->] (-1.3,0) -- (1.7,0) node[right] {\scriptsize $x$};
+    \draw[->] (0,-0.6) -- (0,1.6) node[above] {\scriptsize $y$};
+    \draw[thick, blue!70!black] (-1.2,0.75) -- (1.55,0.75);
+    \node[above right=-1pt, blue!70!black] at (0.8,0.75) {\scriptsize $y_0$};
+  \end{scope}
+  \draw[->, thick] (2.2,0.5) to[bend left=18] node[above] {\scriptsize $e^z$} (3.1,0.5);
+  \begin{scope}[xshift=4.6cm]
+    \draw[->] (-0.9,0) -- (1.8,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-0.6) -- (0,1.6) node[above] {\scriptsize $\im w$};
+    \draw[thick, blue!70!black] (0,0) -- (48:1.85);
+    \fill[white] (0,0) circle (1.6pt);
+    \draw[blue!70!black] (0,0) circle (1.6pt);
+    \draw[blue!70!black] (0:0.6) arc (0:48:0.6);
+    \node[blue!70!black] at (24:0.86) {\scriptsize $y_0$};
+  \end{scope}
+
+  % --- Wiersz 1 (prawa połowa): odcinek pionowy -> okrąg ---
+  \begin{scope}[xshift=9.0cm]
+    \draw[->] (-1.0,0) -- (1.7,0) node[right] {\scriptsize $x$};
+    \draw[->] (0,-0.6) -- (0,1.6) node[above] {\scriptsize $y$};
+    \draw[thick, red!75!black] (0.85,-0.5) -- (0.85,1.45);
+    \node[below right=-1pt, red!75!black] at (0.85,0) {\scriptsize $x_0$};
+  \end{scope}
+  \draw[->, thick] (11.1,0.5) to[bend left=18] node[above] {\scriptsize $e^z$} (12.0,0.5);
+  \begin{scope}[xshift=14.1cm, yshift=0.4cm]
+    \draw[->] (-1.45,0) -- (1.55,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-1.3) -- (0,1.35) node[above] {\scriptsize $\im w$};
+    \draw[thick, red!75!black, postaction={decorate},
+      decoration={markings, mark=at position 0.14 with {\arrow{>}}}]
+      (0,0) circle (1.0);
+    \fill[red!75!black] (1.0,0) circle (1.4pt) node[above right=-1pt] {\scriptsize $e^{x_0}$};
+    \fill[red!75!black] (-1.0,0) circle (1.4pt) node[above left=-1pt] {\scriptsize $-e^{x_0}$};
+    \draw[->, thin, red!75!black] (15:0.52) arc (15:80:0.52);
+    \node[red!75!black] at (48:0.74) {\scriptsize $y$};
+  \end{scope}
+
+  % --- Wiersz 2 (wyśrodkowany): prostokąt -> wycinek pierścienia ---
+  \begin{scope}[xshift=3.8cm, yshift=-3.8cm]
+    \fill[blue!25!white] (0.45,0.45) rectangle (1.45,1.25);
+    \draw[->] (-0.8,0) -- (2.2,0) node[right] {\scriptsize $x$};
+    \draw[->] (0,-0.4) -- (0,1.8) node[above] {\scriptsize $y$};
+    \draw[thin, gray] (0.45,-0.25) -- (0.45,1.6);
+    \draw[thin, gray] (1.45,-0.25) -- (1.45,1.6);
+    \draw[thin, gray] (-0.5,0.45) -- (1.95,0.45);
+    \draw[thin, gray] (-0.5,1.25) -- (1.95,1.25);
+    \draw[thick, blue!70!black] (0.45,0.45) rectangle (1.45,1.25);
+    \node[below] at (0.45,-0.22) {\scriptsize $x_0$};
+    \node[below] at (1.45,-0.22) {\scriptsize $x_1$};
+    \node[right] at (1.95,0.45) {\scriptsize $y_0$};
+    \node[right] at (1.95,1.25) {\scriptsize $y_1$};
+  \end{scope}
+
+  \draw[->, thick] (6.8,-3.0) to[bend left=18] node[above] {\scriptsize $f(z)=e^z$} (8.4,-3.0);
+  \draw[->, thick, teal!75!black] (8.4,-3.65) to[bend left=18] node[below] {\scriptsize $\log w$} (6.8,-3.65);
+
+  \begin{scope}[xshift=9.4cm, yshift=-3.8cm]
+    \fill[blue!25!white]
+      (28:1.25) arc (28:68:1.25) -- (68:2.15) arc (68:28:2.15) -- cycle;
+    \draw[->] (-0.4,0) -- (2.75,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-0.4) -- (0,2.25) node[above] {\scriptsize $\im w$};
+    \draw[thin, gray] (0,0) -- (28:2.45);
+    \draw[thin, gray] (0,0) -- (68:2.45);
+    \draw[thin, gray] (0:1.25) arc (0:85:1.25);
+    \draw[thin, gray] (0:2.15) arc (0:85:2.15);
+    \draw[thick, blue!70!black]
+      (28:1.25) arc (28:68:1.25) -- (68:2.15) arc (68:28:2.15) -- cycle;
+    \node[below] at (1.25,0) {\scriptsize $e^{x_0}$};
+    \node[below] at (2.15,0) {\scriptsize $e^{x_1}$};
+    \draw[->] (0:0.55) arc (0:28:0.55);
+    \node at (13:0.86) {\scriptsize $y_0$};
+    \draw[->] (0:0.95) arc (0:68:0.95);
+    \node[fill=white, inner sep=0.5pt] at (49:0.74) {\scriptsize $y_1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Działanie funkcji wykładniczej $z \mapsto e^z$ na proste poziome, odcinki pionowe i prostokąty (w odwrotną stronę działa logarytm).}
+\label{z3c:fig_exp}
+\end{figure}
+
+\paragraph{4. Funkcja homograficzna i własność okręgowa.}
+\emph{Homografią} (odwzorowaniem homograficznym) nazywamy funkcję postaci
+\[
+  f(z) = \frac{az + b}{cz + d}, \qquad a, b, c, d \in \C,\quad ad - bc \neq 0.
+\]
+Jej pochodna wynosi
+\[
+  f'(z) = \frac{a(cz + d) - c(az + b)}{(cz + d)^2} = \frac{ad - bc}{(cz + d)^2} \neq 0,
+\]
+zatem homografia jest konforemna w całej swojej dziedzinie. Gdy $c \neq 0$, punkt $z = -\frac{d}{c}$ jest jej punktem osobliwym (biegunem prostym) i na sferze Riemanna $\Cinf = \C \cup \{\infty\}$ przyjmujemy $f(-d/c) = \infty$ oraz $f(\infty) = \frac{a}{c}$. Dla $c = 0$ (wtedy $a \neq 0$ i $d \neq 0$) homografia redukuje się do funkcji liniowej $f(z) = \frac{a}{d}z + \frac{b}{d}$ z~$f(\infty) = \infty$.
+
+W rzucie stereograficznym ze sfery Riemanna okręgi przechodzące przez biegun północny $N$ odpowiadają prostym na płaszczyźnie $\C$, a pozostałe okręgi na sferze --- okręgom na $\C$ (rys.~\ref{z3c:fig_stereo}). Nazywamy je wspólnie \emph{okręgami uogólnionymi} na $\Cinf$. Każdy okrąg uogólniony na $\C$ można zapisać jednym równaniem:
+\begin{equation}\label{z3c:eq_okrag_uog}
+  A\abs{z}^2 + B\conj{z} + \conj{B}z + C = 0,
+  \qquad\text{gdzie } A, C \in \R,\quad B \in \C,\quad AC < \abs{B}^2.
+\end{equation}
+Istotnie: dla $A = 0$ warunek $\abs{B}^2 > 0$ daje $B \neq 0$, a równanie $2\re(\conj{B}z) + C = 0$ opisuje prostą; dla $A \neq 0$ równanie \eqref{z3c:eq_okrag_uog} jest równoważne $\abs{z + \frac{B}{A}}^2 = \frac{\abs{B}^2 - AC}{A^2} > 0$, czyli opisuje okrąg o środku $-\frac{B}{A}$ i promieniu $\frac{\sqrt{\abs{B}^2 - AC}}{\abs{A}}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Sfera
+  \draw[thick] (0,0) circle (1.35);
+  % Równik (elipsa)
+  \draw[dashed] (-1.35,0) arc (180:0:1.35 and 0.38);
+  \draw (-1.35,0) arc (180:360:1.35 and 0.38);
+  % Biegun północny N
+  \coordinate (N) at (0,1.35);
+  \fill (N) circle (1.6pt) node[above] {\small $N$};
+  % Okrąg na sferze przechodzący przez N (ściśle wewnątrz konturu sfery)
+  \draw[thick, blue!70!black, rotate around={-22:(0.25,0.72)}]
+    (0.25,0.72) ellipse (0.34 and 0.67);
+  % Prosta na płaszczyźnie (obraz w rzucie stereograficznym)
+  \coordinate (L1) at (1.5,-1.55);
+  \coordinate (L2) at (3.9,-0.25);
+  \draw[very thick, orange!85!black] (L1) -- (L2) node[right] {\small prosta w $\C$};
+  % Promienie rzutowania z N przez punkty okręgu na prostą
+  \draw[thin, orange!80!black] (N) -- (1.95,-1.31);
+  \draw[thin, orange!80!black] (N) -- (2.75,-0.87);
+  \draw[thin, orange!80!black] (N) -- (3.5,-0.47);
+  \fill[orange!85!black] (1.95,-1.31) circle (1.3pt);
+  \fill[orange!85!black] (2.75,-0.87) circle (1.3pt);
+  \fill[orange!85!black] (3.5,-0.47) circle (1.3pt);
+  \node[align=left, font=\footnotesize] at (3.75,0.95)
+    {okrąg na sferze przechodzący\\przez $N$ przechodzi w rzucie\\stereograficznym na prostą};
+  \draw[->, gray] (1.8,0.95) to[bend right=15] (0.68,0.92);
+\end{tikzpicture}
+\caption{Rzut stereograficzny okręgu przechodzącego przez biegun północny $N$.}
+\label{z3c:fig_stereo}
+\end{figure}
+
+\begin{tw}[Własność okręgowa homografii]\label{z3c:wlasnosc_okregowa}
+Każda homografia przeprowadza okręgi uogólnione na $\Cinf$ na okręgi uogólnione. W szczególności dla homografii o $c \neq 0$ obrazem okręgu uogólnionego $\mathcal{O}$ jest prosta wtedy i tylko wtedy, gdy biegun $z = -\frac{d}{c}$ należy do $\mathcal{O}$.
+\end{tw}
+
+\begin{dow}
+Jeśli $c = 0$, to $f(z) = \frac{a}{d}z + \frac{b}{d}$ ($a \neq 0$) jest złożeniem podobieństwa i przesunięcia, więc w oczywisty sposób przeprowadza proste na proste i okręgi na okręgi.
+
+Załóżmy teraz, że $c \neq 0$. Dzieląc licznik przez mianownik, otrzymujemy rozkład
+\[
+  f(z) = \frac{az + b}{cz + d}
+  = \frac{\frac{a}{c}(cz + d) + b - \frac{ad}{c}}{cz + d}
+  = \underbrace{\frac{a}{c}}_{\tilde{A}} + \frac{\overbrace{(bc - ad)\frac{1}{c^2}}^{\tilde{B}}}{z + \underbrace{\frac{d}{c}}_{\tilde{C}}},
+\]
+gdzie $\tilde{B} \neq 0$ z warunku $ad - bc \neq 0$. Homografia $f$ jest więc złożeniem czterech przekształceń elementarnych:
+\[
+  z \xrightarrow{\text{przesunięcie}} z + \tilde{C}
+    \xrightarrow{\text{inwersja}} \frac{1}{z + \tilde{C}}
+    \xrightarrow{\text{podobieństwo}} \frac{\tilde{B}}{z + \tilde{C}}
+    \xrightarrow{\text{przesunięcie}} \tilde{A} + \frac{\tilde{B}}{z + \tilde{C}}.
+\]
+Przesunięcia oraz podobieństwo (mnożenie przez niezerową liczbę zespoloną $\tilde{B}$, tj.\ złożenie homotetii o skali $\abs{\tilde{B}}$ i obrotu o kąt $\arg\tilde{B}$) zachowują okręgi i proste. Wystarczy zatem sprawdzić własność okręgową dla inwersji $w = \frac{1}{z}$.
+
+Podstawiając $z = \frac{1}{w}$ ($w \neq 0$) do równania \eqref{z3c:eq_okrag_uog}, dostajemy
+\[
+  A\frac{1}{\abs{w}^2} + \frac{B}{\conj{w}} + \frac{\conj{B}}{w} + C = 0.
+\]
+Mnożąc stronami przez $\abs{w}^2 = w\conj{w}$, otrzymujemy
+\[
+  C\abs{w}^2 + \conj{B}\conj{w} + Bw + A = 0.
+\]
+Jest to równanie postaci \eqref{z3c:eq_okrag_uog} o współczynnikach $A' = C \in \R$, $B' = \conj{B} \in \C$, $C' = A \in \R$, spełniających $A'C' = AC < \abs{B}^2 = \abs{B'}^2$. Zatem obraz okręgu uogólnionego $\mathcal{O}$ przez inwersję $w = 1/z$ jest okręgiem uogólnionym; przy tym obraz ten jest prostą dokładnie wtedy, gdy $C = 0$, co zachodzi wtedy i tylko wtedy, gdy $0 \in \mathcal{O}$ (a po złożeniu z przesunięciem $z \mapsto z + d/c$: wtedy i tylko wtedy, gdy $-d/c \in \mathcal{O}$).
+\end{dow}
+
+\subsubsection{Zadania: obrazy obszarów przez odwzorowania homograficzne}\label{z3c:zadania}
+
+\begin{zadanie}\label{z3c:zad1}
+Wyznaczyć obraz obszaru $D = \setof{z \in \C}{\re(z) > 0,\; \im(z) > 1}$ za pomocą homografii $f(z) = \frac{z + i}{z - i}$.
+\end{zadanie}
+
+\begin{rozw}
+Brzeg $\partial D$ obszaru $D$ składa się z dwóch półprostych prostopadłych: pionowej $L_1 = \setof{i y}{y > 1}$ oraz poziomej $L_2 = \setof{x + i}{x > 0}$, które spotykają się w punkcie $z = i$ oraz (na sferze Riemanna) w punkcie $\infty$.
+
+Wyznaczamy obrazy punktów szczególnych:
+\[
+  f(i) = \infty, \qquad
+  f(\infty) = \lim_{z \to \infty} \frac{z + i}{z - i} = \lim_{z \to \infty} \frac{1 + i/z}{1 - i/z} = 1.
+\]
+Ponieważ obie proste brzegowe przechodzą przez biegun $z = i$, ich obrazy pod działaniem $f$ są prostymi przechodzącymi przez punkt $f(\infty) = 1$. Wygodnie jest zapisać $f$ w postaci
+\[
+  f(z) = \frac{z + i}{z - i} = \frac{(z - i) + 2i}{z - i} = 1 + \frac{2i}{z - i}.
+\]
+Obliczamy obrazy obu półprostych brzegowych:
+\begin{itemize}
+  \item Dla $z = i y \in L_1$ ($y > 1$):
+  \[
+    f(iy) = 1 + \frac{2i}{i(y - 1)} = 1 + \frac{2}{y - 1}.
+  \]
+  Gdy $y$ przebiega przedział $(1, +\infty)$, wartość $f(iy)$ przebiega półprostą $(1, +\infty) \subs \R$.
+  \item Dla $z = x + i \in L_2$ ($x > 0$):
+  \[
+    f(x + i) = 1 + \frac{2i}{x}.
+  \]
+  Gdy $x$ przebiega przedział $(0, +\infty)$, wartość $f(x + i)$ przebiega pionową półprostą $\setof{1 + i t}{t > 0}$.
+\end{itemize}
+(Prostopadłość obu prostych brzegowych w punkcie $w = 1$ wynika też bezpośrednio z zasady konforemności.)
+
+Aby rozstrzygnąć, która z czterech ćwiartek wyznaczonych przez proste $\re w = 1$ i $\im w = 0$ jest obrazem spójnego obszaru $D$, sprawdzamy obraz punktu próbnego $z_0 = 1 + 2i \in D$:
+\[
+  f(1 + 2i) = \frac{1 + 3i}{1 + i} = \frac{(1 + 3i)(1 - i)}{2} = \frac{4 + 2i}{2} = 2 + i.
+\]
+Ponieważ $\re(2 + i) = 2 > 1$ oraz $\im(2 + i) = 1 > 0$, obrazem obszaru $D$ jest (rys.~\ref{z3c:fig_zad1})
+\[
+  f(D) = \setof{w \in \C}{\re(w) > 1,\; \im(w) > 0}. \qedhere
+\]
+\end{rozw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Obszar D
+  \begin{scope}
+    \fill[pattern=north east lines, pattern color=blue!45!white] (0,0.9) rectangle (2.6,2.8);
+    \draw[->] (-0.9,0) -- (2.8,0) node[right] {\scriptsize $\re z$};
+    \draw[->] (0,-0.6) -- (0,3.0) node[above] {\scriptsize $\im z$};
+    \draw[dashed, thick, blue!70!black] (-0.8,0.9) -- (2.6,0.9);
+    \draw[dashed, thick, blue!70!black] (0,-0.4) -- (0,2.8);
+    \fill[white] (0,0.9) circle (2pt);
+    \draw[blue!70!black, thick] (0,0.9) circle (2pt) node[above left] {\scriptsize $i$};
+    \fill (0.9,0) circle (1.2pt) node[below] {\scriptsize $1$};
+    \fill[red!75!black] (0.9,1.8) circle (1.6pt) node[right] {\scriptsize $1+2i$};
+    \node[blue!70!black] at (2.1,2.4) {\small $D$};
+  \end{scope}
+
+  % Strzałka f
+  \draw[->, thick] (3.4,1.2) to[bend left=18] node[above] {\small $f(z)=\frac{z+i}{z-i}$} (5.2,1.2);
+
+  % Obraz f(D)
+  \begin{scope}[xshift=6.5cm]
+    \fill[pattern=north east lines, pattern color=blue!45!white] (0.9,0) rectangle (3.4,2.4);
+    \draw[->] (-0.8,0) -- (3.6,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-0.8) -- (0,2.6) node[above] {\scriptsize $\im w$};
+    \draw[dashed, thick, blue!70!black] (0.9,-0.6) -- (0.9,2.4);
+    \draw[dashed, thick, blue!70!black] (0.9,0) -- (3.4,0);
+    \fill[white] (0.9,0) circle (2pt);
+    \draw[blue!70!black, thick] (0.9,0) circle (2pt) node[below left] {\scriptsize $1$};
+    \fill[red!75!black] (1.8,0.9) circle (1.6pt) node[above right=-1pt] {\scriptsize $2+i$};
+    \node[blue!70!black] at (2.8,1.9) {\small $f(D)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Obszar $D$ i jego obraz $f(D)$ w Zadaniu~\ref{z3c:zad1}.}
+\label{z3c:fig_zad1}
+\end{figure}
+
+\begin{zadanie}\label{z3c:zad2}
+Wyznaczyć obraz obszaru $D = \setof{z \in \C}{\abs{z + 1} < 2}$ za pomocą odwzorowania $f(z) = \frac{z + 1}{z - 1}$.
+\end{zadanie}
+
+\begin{rozw}
+Obszar $D$ jest otwartym kołem o środku w punkcie $-1$ i promieniu $2$. Jego brzeg $\partial D = \setof{z \in \C}{\abs{z + 1} = 2}$ jest okręgiem przecinającym oś rzeczywistą w punktach $z = -3$ oraz $z = 1$.
+
+Biegunem homografii $f$ jest punkt $z = 1$, który leży na okręgu $\partial D$. Stąd $f(1) = \infty$, więc na mocy własności okręgowej (twierdzenie~\ref{z3c:wlasnosc_okregowa}) obrazem okręgu $\partial D$ jest pewna prosta $L$. Aby wyznaczyć prostą $L$, obliczamy obrazy dwóch innych punktów leżących na $\partial D$:
+\begin{align*}
+  f(-3) &= \frac{-3 + 1}{-3 - 1} = \frac{-2}{-4} = \frac{1}{2}, \\
+  f(-1 + 2i) &= \frac{2i}{-2 + 2i} = \frac{i}{-1 + i} = \frac{i(-1 - i)}{2} = \frac{1}{2} - \frac{1}{2}i.
+\end{align*}
+(Alternatywnie: ponieważ okrąg $\partial D$ przecina oś rzeczywistą pod kątem prostym w punkcie $-3$, a homografia $f$ ma współczynniki rzeczywiste, więc zachowuje oś rzeczywistą $\R \cup \{\infty\}$, z zasady konforemności wynika natychmiast, że prosta $L$ jest prostopadła do osi rzeczywistej w punkcie $f(-3) = \frac{1}{2}$.)
+
+Zatem $f(\partial D)$ jest prostą pionową $\re(w) = \frac{1}{2}$, dzielącą płaszczyznę $\C$ na dwie półpłaszczyzny. Aby wskazać właściwą półpłaszczyznę, bierzemy punkt próbny z wnętrza koła $D$, np.\ $z = 0 \in D$ (gdyż $\abs{0 + 1} = 1 < 2$):
+\[
+  f(0) = \frac{0 + 1}{0 - 1} = -1.
+\]
+(Dla sprawdzenia: punkt zewnętrzny $\infty \notin \cl(D)$ przechodzi na $f(\infty) = \lim_{z \to \infty} f(z) = 1$, leżący po drugiej stronie prostej $\re w = \frac{1}{2}$.) Ponieważ $\re(-1) = -1 < \frac{1}{2}$, otrzymujemy (rys.~\ref{z3c:fig_zad2})
+\[
+  f(D) = \setof{w \in \C}{\re(w) < \frac{1}{2}}. \qedhere
+\]
+\end{rozw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.84, >=Stealth]
+  % Obszar D: koło |z+1| < 2
+  \begin{scope}
+    \fill[pattern=north east lines, pattern color=blue!45!white] (-0.7,0) circle (1.4);
+    \draw[->] (-2.5,0) -- (1.4,0) node[right] {\scriptsize $\re z$};
+    \draw[->] (0,-1.8) -- (0,2.0) node[above] {\scriptsize $\im z$};
+    \draw[dashed, thick, blue!70!black] (-0.7,0) circle (1.4);
+    \fill (-2.1,0) circle (1.3pt) node[below left=-1pt] {\scriptsize $-3$};
+    \fill (-0.7,0) circle (1.3pt) node[below] {\scriptsize $-1$};
+    \fill (0.7,0) circle (1.3pt) node[below right=-1pt] {\scriptsize $1$};
+    \fill[red!75!black] (0,0) circle (1.5pt) node[above right=-1pt] {\scriptsize $0$};
+    \fill[blue!70!black] (-0.7,1.4) circle (1.4pt) node[above left=-1pt] {\scriptsize $-1+2i$};
+    \node[blue!70!black, fill=white, inner sep=1pt] at (-1.3,0.75) {\small $D$};
+  \end{scope}
+
+  % Strzałka f
+  \draw[->, thick] (2.25,0.15) to[bend left=18] node[above] {\small $f(z)=\frac{z+1}{z-1}$} (4.05,0.15);
+
+  % Obraz f(D): Re(w) < 1/2
+  \begin{scope}[xshift=6.6cm]
+    \fill[pattern=north east lines, pattern color=blue!45!white] (-1.8,-1.7) rectangle (0.65,1.7);
+    \draw[->] (-2.0,0) -- (2.2,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-1.8) -- (0,2.0) node[above] {\scriptsize $\im w$};
+    \draw[dashed, thick, blue!70!black] (0.65,-1.7) -- (0.65,1.7);
+    \fill[blue!70!black] (0.65,0) circle (1.4pt) node[below right=-1pt] {\scriptsize $\frac{1}{2}$};
+    \fill[red!75!black] (-1.3,0) circle (1.5pt) node[below] {\scriptsize $-1$};
+    \fill (1.3,0) circle (1.2pt) node[below] {\scriptsize $1$};
+    \node[blue!70!black, fill=white, inner sep=1pt] at (-1.1,1.15) {\small $f(D)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Obszar $D$ i jego obraz $f(D)$ w Zadaniu~\ref{z3c:zad2}.}
+\label{z3c:fig_zad2}
+\end{figure}
+
+\begin{rozszerzenie}[Weryfikacja algebraiczna za pomocą odwzorowania odwrotnego]
+Wyznaczając $z$ z równania $w = \frac{z+1}{z-1}$, dostajemy $z = \frac{w+1}{w-1}$, skąd $z + 1 = \frac{2w}{w - 1}$. Warunek $z \in D$ przyjmuje więc postać
+\[
+  \abs{z + 1} < 2 \iff \abs{\frac{2w}{w - 1}} < 2 \iff \abs{w} < \abs{w - 1}.
+\]
+Zbiór punktów leżących bliżej $0$ niż $1$ to dokładnie półpłaszczyzna $\re(w) < \frac{1}{2}$, co natychmiast potwierdza otrzymany wynik.
+\end{rozszerzenie}
+
+\begin{zadanie}\label{z3c:zad3}
+Wyznaczyć obraz obszaru $D = \setof{z \in \C}{\abs{z - i} < 1}$ za pomocą homografii $f(z) = \frac{z + i}{z - 1}$.
+\end{zadanie}
+
+\begin{rozw}
+Obszar $D$ jest otwartym kołem o środku $i$ i promieniu $1$. Sprawdzamy położenie bieguna $z = 1$ homografii $f$ względem koła $D$:
+\[
+  \abs{1 - i} = \sqrt{2} > 1.
+\]
+Biegun $z = 1$ leży więc ściśle na zewnątrz domkniętego koła $\cl(D)$. Oznacza to, że obrazem okręgu $\partial D$ jest pewien okrąg $f(\partial D)$ (nie prosta), a $f$ jest ograniczona na $\cl(D)$, więc $f(D)$ jest jego wnętrzem.
+
+Aby wyznaczyć środek i promień okręgu $f(\partial D)$ metodą geometryczną, poprowadźmy prostą $P$ przez środek $i$ okręgu $\partial D$ oraz biegun $z = 1$ (rys.~\ref{z3c:fig_zad3}). Prosta $P$ przecina okrąg $\partial D$ prostopadle w dwóch końcach średnicy $z_1, z_2$. Ponieważ $P$ przechodzi przez biegun $z = 1$, jej obraz $f(P)$ jest \emph{prostą}, a z zasady konforemności prosta $f(P)$ przecina okrąg $f(\partial D)$ pod kątem prostym w punktach $w_1 = f(z_1)$ oraz $w_2 = f(z_2)$. Prosta przecinająca okrąg prostopadle przechodzi przez jego środek, zatem odcinek łączący $w_1$ i $w_2$ jest \emph{średnicą} okręgu $f(\partial D)$.
+
+Wyznaczamy punkty przecięcia $z_1, z_2$. Wektor kierunkowy od $i$ do $1$ to $1 - i$ o długości $\sqrt{2}$, więc wektor jednostkowy wzdłuż prostej $P$ wynosi
+\[
+  u = \frac{1 - i}{\sqrt{2}} = \frac{1}{\sqrt{2}} - \frac{1}{\sqrt{2}}i.
+\]
+Stąd (co widać też z trójkąta prostokątnego równoramiennego na rys.~\ref{z3c:fig_zad3}):
+\begin{align*}
+  z_1 &= i + u = \frac{1}{\sqrt{2}} + i\left(1 - \frac{1}{\sqrt{2}}\right), \\
+  z_2 &= i - u = -\frac{1}{\sqrt{2}} + i\left(1 + \frac{1}{\sqrt{2}}\right).
+\end{align*}
+Zapisujemy homografię $f$ w postaci kanonicznej:
+\[
+  f(z) = \frac{z + i}{z - 1} = \frac{(z - 1) + (1 + i)}{z - 1} = 1 + \frac{1 + i}{z - 1}.
+\]
+Zauważmy, że $i - 1 = -\sqrt{2}\, u$, skąd
+\[
+  z_1 - 1 = (i - 1) + u = -(\sqrt{2} - 1)u, \qquad
+  z_2 - 1 = (i - 1) - u = -(\sqrt{2} + 1)u,
+\]
+oraz
+\[
+  \frac{1 + i}{u} = \sqrt{2}\,\frac{1 + i}{1 - i} = \sqrt{2}\,\frac{(1 + i)^2}{2} = \sqrt{2}\,i.
+\]
+Podstawiając te wyrażenia do wzoru na $f$, natychmiast otrzymujemy końce średnicy $w_1, w_2$:
+\begin{align*}
+  w_1 = f(z_1) &= 1 - \frac{\sqrt{2}\,i}{\sqrt{2} - 1} = 1 - \sqrt{2}(\sqrt{2} + 1)i = 1 - (2 + \sqrt{2})i, \\
+  w_2 = f(z_2) &= 1 - \frac{\sqrt{2}\,i}{\sqrt{2} + 1} = 1 - \sqrt{2}(\sqrt{2} - 1)i = 1 - (2 - \sqrt{2})i.
+\end{align*}
+Stąd środek $w_0$ oraz promień $R_w$ okręgu $f(\partial D)$ wynoszą:
+\begin{align*}
+  w_0 &= \frac{w_1 + w_2}{2} = \frac{\bigl(1 - (2 + \sqrt{2})i\bigr) + \bigl(1 - (2 - \sqrt{2})i\bigr)}{2} = 1 - 2i, \\
+  R_w &= \frac{\abs{w_2 - w_1}}{2} = \frac{\abs{2\sqrt{2}\,i}}{2} = \sqrt{2}.
+\end{align*}
+Na koniec weryfikujemy punkt próbny $z = i \in D$:
+\[
+  f(i) = \frac{2i}{i - 1} = \frac{2i(-1 - i)}{2} = 1 - i.
+\]
+Jego odległość od środka $w_0 = 1 - 2i$ wynosi $\abs{(1 - i) - (1 - 2i)} = \abs{i} = 1 < \sqrt{2}$, więc obrazem obszaru $D$ jest wnętrze okręgu:
+\[
+  f(D) = \setof{w \in \C}{\abs{w - (1 - 2i)} < \sqrt{2}}. \qedhere
+\]
+\end{rozw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.80, >=Stealth]
+  % Lewy panel: okrąg |z-i|=1 i prosta P przez i oraz 1
+  \begin{scope}
+    \fill[pattern=north east lines, pattern color=blue!45!white] (0,1.2) circle (1.2);
+    \draw[->] (-1.55,0) -- (1.85,0) node[right] {\scriptsize $\re z$};
+    \draw[->] (0,-0.6) -- (0,2.9) node[above] {\scriptsize $\im z$};
+    \draw[dashed, thick, blue!70!black] (0,1.2) circle (1.2);
+    % Prosta P: x + y = 1.2
+    \draw[thick, red!75!black] (-1.2,2.4) -- (1.65,-0.45) node[right] {\scriptsize $P$};
+    % Odcinek pomocniczy (trójkąt)
+    \draw[thin, gray!80!black] (0,0.351) -- (0.849,0.351);
+    \fill (0,1.2) circle (1.4pt) node[left] {\scriptsize $i$};
+    \fill (0,2.4) circle (1.2pt) node[above right=-1pt] {\scriptsize $2i$};
+    \fill (1.2,0) circle (1.4pt) node[below] {\scriptsize $1$};
+    \fill[red!75!black] (0.849,0.351) circle (1.6pt) node[above right=-1pt] {\scriptsize $z_1$};
+    \fill[red!75!black] (-0.849,2.049) circle (1.6pt) node[above left=-1pt] {\scriptsize $z_2$};
+    \node[blue!70!black, fill=white, inner sep=1pt] at (0.72,1.95) {\small $D$};
+  \end{scope}
+
+  % Środkowy panel: powiększony trójkąt pomocniczy (ze s. 8)
+  \begin{scope}[xshift=4.65cm, yshift=0.05cm]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (0,2.2);
+    \coordinate (B) at (2.2,0);
+    \coordinate (Z1) at (1.556,0.644);
+    \coordinate (H) at (0,0.644);
+    \draw[thick] (O) -- (A) -- (B) -- cycle;
+    \draw[thick, blue!70!black] (H) -- (Z1);
+    % Kąt prosty w O
+    \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+    \fill[red!75!black] (Z1) circle (1.7pt) node[above right=-1pt] {\scriptsize $z_1$};
+    \node[above] at (0.78,0.64) {\scriptsize $\frac{1}{\sqrt{2}}$};
+    \node[left] at (0,1.42) {\scriptsize $\frac{1}{\sqrt{2}}$};
+    \draw[decorate, decoration={brace, amplitude=3pt, mirror}] (-0.1,0.62) -- (-0.1,0.02)
+      node[midway, left=4pt] {\scriptsize $1 - \frac{1}{\sqrt{2}}$};
+    \node[above right=-2pt] at (0.72,1.48) {\scriptsize $1$};
+    \draw[decorate, decoration={brace, amplitude=4pt}] (0.28,2.42) -- (2.42,0.28)
+      node[midway, above right=3pt] {\scriptsize $\sqrt{2}$};
+  \end{scope}
+
+  % Strzałka f
+  \draw[->, thick] (7.65,1.25) to[bend left=18] node[above] {\small $f$} (8.75,1.25);
+
+  % Prawy panel: koło |w - (1-2i)| < sqrt(2)
+  \begin{scope}[xshift=10.4cm, yshift=2.05cm, scale=0.72]
+    \fill[pattern=north east lines, pattern color=blue!45!white] (1,-2) circle (1.414);
+    \draw[->] (-1.0,0) -- (3.2,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-3.9) -- (0,0.9) node[above] {\scriptsize $\im w$};
+    \draw[dashed, thick, blue!70!black] (1,-2) circle (1.414);
+    % Prosta f(P): Re w = 1
+    \draw[thick, red!75!black] (1,-3.85) -- (1,0.65) node[right] {\scriptsize $f(P)$};
+    \fill[red!75!black] (1,-3.414) circle (2pt) node[below right=-1pt] {\scriptsize $w_1$};
+    \fill[red!75!black] (1,-0.586) circle (2pt) node[above right=-1pt] {\scriptsize $w_2$};
+    \fill[blue!70!black] (1,-2) circle (2pt);
+    \node[blue!70!black, fill=white, inner sep=1pt, right=4pt] at (1,-2) {\scriptsize $1-2i$};
+    \fill[teal!75!black] (1,-1) circle (1.8pt);
+    \draw[thin, teal!75!black, <-] (1.12,-1) -- (2.6,-1)
+      node[right, fill=white, inner sep=1pt] {\scriptsize $f(i)=1-i$};
+    \node[blue!70!black] at (2.85,-3.1) {\small $f(D)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Konstrukcja geometryczna w Zadaniu~\ref{z3c:zad3}: okrąg $\partial D$ i prosta $P$, pomocniczy trójkąt prostokątny do wyznaczenia $z_1$ oraz koło obrazowe $f(D)$ ze średnicą $w_1 w_2$ na prostej $f(P)$.}
+\label{z3c:fig_zad3}
+\end{figure}
+
+\begin{rozszerzenie}[Alternatywne rozwiązanie algebraiczne i uwaga o obrazie środka koła]
+Zadanie~\ref{z3c:zad3} można również rozwiązać bezpośrednio przez odwrócenie homografii. Z równania $w = \frac{z + i}{z - 1}$ mamy $z = \frac{w + i}{w - 1}$, a zatem
+\[
+  z - i = \frac{w + i - i(w - 1)}{w - 1} = \frac{(1 - i)w + 2i}{w - 1}
+        = (1 - i)\frac{w - (1 - i)}{w - 1}.
+\]
+Ponieważ $\abs{1 - i} = \sqrt{2}$, nierówność $\abs{z - i} < 1$ jest równoważna warunkowi
+\[
+  2\abs{w - 1 + i}^2 < \abs{w - 1}^2.
+\]
+Podstawiając $w - 1 = u + iv$ ($u, v \in \R$), otrzymujemy kolejno
+\[
+  2\bigl(u^2 + (v + 1)^2\bigr) < u^2 + v^2
+  \iff u^2 + v^2 + 4v + 2 < 0
+  \iff u^2 + (v + 2)^2 < 2,
+\]
+czyli $\abs{w - (1 - 2i)} < \sqrt{2}$.
+
+Warto zauważyć, że środek wyjściowego koła $z = i$ przeszedł na punkt $f(i) = 1 - i$, podczas gdy środkiem koła obrazowego jest $w_0 = 1 - 2i \neq f(i)$. W ogólności \emph{homografia nie przeprowadza środka koła na środek jego obrazu} (zachowuje natomiast punkty symetryczne względem okręgu, co tłumaczy, dlaczego do wyznaczenia środka $w_0$ niezbędne były dwa końce średnicy leżące na prostej przechodzącej przez biegun).
+\end{rozszerzenie}

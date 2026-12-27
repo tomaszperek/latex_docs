@@ -1,0 +1,193 @@
+\section{Zjazd 3 (07.11.2026): Twierdzenie całkowe Cauchy'ego i wzór całkowy Cauchy'ego}\label{sec:zjazd3}
+
+\subsection{Wykład: Twierdzenie całkowe Cauchy'ego}\label{z3w:tw_cauchy}
+
+Przypomnijmy, że \emph{obszarem} w $\C$ nazywamy niepusty zbiór otwarty i spójny $D \subs \C$. Obszar $D$ nazywamy \emph{jednospójnym}, jeżeli wnętrze każdej zamkniętej krzywej Jordana zawartej w $D$ również zawiera się w $D$ (intuicyjnie: obszar $D$ nie ma ,,dziur'').
+
+\begin{tw}[Twierdzenie całkowe Cauchy'ego]\label{z3w:tw:cauchy}
+Niech $D \subs \C$ będzie obszarem, a $\fun{f}{D}{\C}$ funkcją holomorficzną w $D$. Jeżeli $\gamma$ jest kawałkami gładką zamkniętą krzywą Jordana zawartą w $D$, której wnętrze (wraz z brzegiem $\gamma$) tworzy obszar zwarty $M$ całkowicie zawarty w $D$ (w szczególności ma to miejsce dla każdej zamkniętej krzywej Jordana $\gamma \subs D$, gdy obszar $D$ jest jednospójny), to
+\begin{equation}\label{z3w:eq:cauchy}
+  \int_\gamma f(z)\dz = 0.
+\end{equation}
+\end{tw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % Obszar D
+  \draw[thick, blue!60!black, fill=blue!4] (0,0) ellipse (3.1 and 1.9);
+  \node[blue!60!black, font=\normalsize] at (1.95, 0.95) {$D$};
+  % Obszar M ograniczony krzywą gamma (dodatnio zorientowaną - przeciwnie do wskazówek zegara)
+  \draw[thick, red!75!black, pattern=north east lines, pattern color=red!35,
+    postaction={decorate, decoration={markings,
+      mark=at position 0.15 with {\arrow{Stealth[length=6pt]}},
+      mark=at position 0.50 with {\arrow{Stealth[length=6pt]}},
+      mark=at position 0.82 with {\arrow{Stealth[length=6pt]}}
+    }}]
+    plot[smooth cycle, tension=0.8] coordinates {
+      (-0.55, 0.05) (-0.95, -0.55) (-0.35, -1.05)
+      (0.55, -0.55) (0.75, 0.45) (-0.15, 1.05) (-0.95, 0.75)
+    };
+  \node[fill=white, inner sep=1.5pt, rounded corners=1pt, font=\small] at (0.05, 0.15) {$M$};
+  \node[red!75!black, font=\small] at (1.38, -0.55) {$\gamma = \partial M$};
+\end{tikzpicture}
+\caption{Geometria twierdzenia całkowego Cauchy'ego: dodatnio zorientowana krzywa zamknięta $\gamma = \partial M$ ogranicza zbiór $M$ całkowicie zawarty w obszarze holomorficzności $D$.}
+\label{z3w:fig:cauchy}
+\end{figure}
+
+Poniższy klasyczny dowód (z wykładu) opiera się na twierdzeniu Greena i wymaga dodatkowego założenia ciągłości pochodnej $f'$ (tzn. $f \in C^1(D)$); o usunięciu tego założenia (twierdzeniu Cauchy'ego--Goursata) piszemy w rozszerzeniu poniżej.
+
+\begin{dow}[Dowód klasyczny przy dodatkowym założeniu $f \in C^1(D)$ (oparty na twierdzeniu Greena)]
+Niech $\gamma = \partial M$ będzie zorientowana dodatnio (przeciwnie do ruchu wskazówek zegara; zmiana orientacji jedynie zmienia znak całki, więc nie wpływa na zerowanie się~\eqref{z3w:eq:cauchy}). Przypomnijmy ogólne \emph{twierdzenie Stokesa} dla form różniczkowych:
+\[
+  \int_M \dd\omega = \int_{\partial M} \omega.
+\]
+Dla $1$-formy $\omega = P\dx + Q\dy$ (gdzie $P, Q \in C^1(M)$) obliczamy pochodną zewnętrzną $\dd\omega$, korzystając z antysymetrii iloczynu zewnętrznego ($\dx \wedge \dx = 0$, $\dy \wedge \dy = 0$, $\dy \wedge \dx = -\dx \wedge \dy$):
+\begin{align*}
+  \dd(P\dx + Q\dy)
+  &= \dd P \wedge \dx + \dd Q \wedge \dy \\
+  &= \left(\pdv{P}{x}\dx + \pdv{P}{y}\dy\right)\wedge\dx
+   + \left(\pdv{Q}{x}\dx + \pdv{Q}{y}\dy\right)\wedge\dy \\
+  &= \pdv{P}{y}\dy\wedge\dx + \pdv{Q}{x}\dx\wedge\dy
+   = \left(\pdv{Q}{x} - \pdv{P}{y}\right)\dx\wedge\dy.
+\end{align*}
+Otrzymujemy w ten sposób płaskie \emph{twierdzenie Greena}:
+\begin{equation}\label{z3w:eq:green}
+  \int_{\partial M} (P\dx + Q\dy)
+  = \iint_M \left(\pdv{Q}{x} - \pdv{P}{y}\right)\dx\dy.
+\end{equation}
+Zapiszmy teraz $f(z) = u(z) + i\,v(z)$ dla $z = x + iy$. Ponieważ $f \in C^1(D)$, funkcje rzeczywiste $u, v$ są klasy $C^1$ w otoczeniu zbioru zwartego $M \subs D$. Korzystając ze wzoru~\eqref{z2w:eq:calka_formy} oraz twierdzenia Greena~\eqref{z3w:eq:green} osobno dla części rzeczywistej ($P = u$, $Q = -v$) i urojonej ($P = v$, $Q = u$), otrzymujemy
+\begin{align*}
+  \int_\gamma f(z)\dz
+  &= \int_\gamma \bigl(u(z) + i\,v(z)\bigr)(\dx + i\dy) \\
+  &= \int_\gamma \bigl(u(z)\dx - v(z)\dy\bigr) + i\int_\gamma \bigl(v(z)\dx + u(z)\dy\bigr) \\
+  &= \iint_M \underbrace{\left(-\pdv{v}{x} - \pdv{u}{y}\right)}_{= \, 0}\dx\dy
+   + i\iint_M \underbrace{\left(\pdv{u}{x} - \pdv{v}{y}\right)}_{= \, 0}\dx\dy
+   = 0.
+\end{align*}
+Oba wyrażenia podcałkowe znikają tożsamościowo na $M$ na mocy warunków Cauchy'ego--Riemanna ($\pdv{u}{x} = \pdv{v}{y}$ oraz $\pdv{v}{x} = -\pdv{u}{y}$), spełnionych w każdym punkcie obszaru $D$ z holomorficzności funkcji $f$.
+\end{dow}
+
+\begin{rozszerzenie}[Twierdzenie Cauchy'ego--Goursata i wersja dla obszarów wielospójnych]
+\textbf{1. Usunięcie założenia $f \in C^1(D)$ (twierdzenie Cauchy'ego--Goursata).} W 1900 roku \'Edouard Goursat udowodnił, że w Twierdzeniu~\ref{z3w:tw:cauchy} założenie ciągłości $f'$ jest \emph{zbędne} --- wystarcza sama holomorficzność (istnienie $f'(z)$ w każdym punkcie $z \in D$). Dowód Goursata zaczyna się od wykazania, że $\int_{\partial\Delta} f(z)\dz = 0$ dla każdego trójkąta domkniętego $\Delta \subs D$: dzieli się $\Delta$ na cztery przystające podtrójkąty i wybiera podtrójkąt $\Delta_1$ o największym module całki ($\abs{\int_{\partial\Delta_1} f\dz} \wlr \frac{1}{4}\abs{\int_{\partial\Delta} f\dz}$). Powtarzając konstrukcję, dostaje się zstępujący ciąg trójkątów $\Delta \sups \Delta_1 \sups \Delta_2 \sups \dots$ zbieżny do punktu $z_0 \in \Delta$, w którym rozwinięcie $f(z) = f(z_0) + f'(z_0)(z-z_0) + \eps(z)(z-z_0)$ z $\eps(z)\to 0$ daje $\abs{\int_{\partial\Delta} f\dz} \mlr 4^n \abs{\int_{\partial\Delta_n} f\dz} \to 0$. Z lematu o trójkącie wynika istnienie funkcji pierwotnej dla $f$ w obszarach gwiaździstych (np. kołach), a w konsekwencji zerowanie się całki wzdłuż \emph{dowolnej} (niekoniecznie prostej) zamkniętej krzywej kawałkami klasy $C^1$ w obszarze jednospójnym.
+
+\medskip
+\noindent\textbf{2. Twierdzenie Cauchy'ego dla obszarów wielospójnych.} Niech $D \subs \C$ będzie obszarem ograniczonym, którego brzeg składa się z zewnętrznej, kawałkami gładkiej, dodatnio zorientowanej krzywej Jordana $\Gamma_0$ oraz skończenie wielu rozłącznych wewnętrznych krzywych Jordana $\Gamma_1, \dots, \Gamma_m$ (również zorientowanych dodatnio, tj. przeciwnie do ruchu wskazówek zegara). Brzeg zorientowany $\partial D$ (taki, że obszar $D$ pozostaje po jego lewej stronie) wyraża się jako $\partial D = \Gamma_0 - \Gamma_1 - \dots - \Gamma_m$. Jeżeli funkcja $f$ jest holomorficzna w $D$ i ciągła na $\overline{D}$ (w szczególności: holomorficzna w pewnym otoczeniu $\overline{D}$), to
+\[
+  \int_{\partial D} f(z)\dz = 0,
+  \qquad\text{czyli}\qquad
+  \int_{\Gamma_0} f(z)\dz = \sum_{k=1}^m \int_{\Gamma_k} f(z)\dz.
+\]
+Geometrycznie dowód polega na rozcięciu obszaru $D$ pomocniczymi łukami łączącymi $\Gamma_0$ z krzywymi $\Gamma_k$ na obszary jednospójne; całki wzdłuż każdego cięcia przebieganego dwukrotnie w przeciwnych kierunkach znoszą się na mocy Stwierdzenia~\ref{z2w:stw:wlasnosci}(1).
+\end{rozszerzenie}
+
+\subsection{Wykład: Wzór całkowy Cauchy'ego}\label{z3w:wzor_cauchy}
+
+\begin{tw}[Wzór całkowy Cauchy'ego]\label{z3w:tw:wzor_cauchy}
+Niech $D \subs \C$ będzie obszarem ograniczonym, którego brzeg $\partial D$ jest dodatnio zorientowaną kawałkami gładką krzywą Jordana (lub skończoną sumą rozłącznych kawałkami gładkich krzywych Jordana zorientowanych tak, że obszar $D$ leży po ich lewej stronie). Jeżeli funkcja $f$ jest holomorficzna w $D$ oraz ciągła na domknięciu $\overline{D} = D \cup \partial D$ (tj. $f \in \mathcal{H}(D) \cap C(\overline{D})$), to dla każdego punktu $z \in D$ zachodzi wzór
+\begin{equation}\label{z3w:eq:wzor_cauchy}
+  f(z) = \frac{1}{2\pi i} \int_{\partial D} \frac{f(\zeta)}{\zeta - z}\dxi.
+\end{equation}
+\end{tw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick, blue!65!black, fill=blue!5,
+    postaction={decorate, decoration={markings,
+      mark=at position 0.12 with {\arrow{Stealth[length=6pt]}},
+      mark=at position 0.45 with {\arrow{Stealth[length=6pt]}},
+      mark=at position 0.78 with {\arrow{Stealth[length=6pt]}}
+    }}]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (-1.75, -0.95) (0.3, -1.25) (2.1, -0.75)
+      (2.25, 0.65) (0.6, 1.45) (-1.3, 1.35) (-2.2, 0.2)
+    };
+  \node[blue!65!black, font=\normalsize] at (0.35, 0.75) {$D$};
+  \node[blue!65!black, font=\small] at (2.6, 0.85) {$\partial D$};
+  \fill[red!75!black] (-0.55, -0.35) circle (2.2pt)
+    node[below right, font=\small] {$z$};
+\end{tikzpicture}
+\caption{Obszar ograniczony $D$ z dodatnio zorientowanym brzegiem $\partial D$ i punktem wewnętrznym $z \in D$ we wzorze całkowym Cauchy'ego.}
+\label{z3w:fig:wzor_cauchy}
+\end{figure}
+
+\begin{rozszerzenie}[Pełny dowód wzoru całkowego Cauchy'ego]
+Ustalmy dowolny punkt $z \in D$. Ponieważ zbiór $D$ jest otwarty, istnieje promień $r_0 > 0$ taki, że domknięte koło $\overline{B(z, r)} = \setof{\zeta \in \C}{\abs{\zeta - z} \mlr r}$ zawiera się w $D$ dla każdego $r \in (0, r_0)$. Niech $C_r(z)$ oznacza dodatnio zorientowany okrąg $\partial B(z,r)$ sparametryzowany przez $\zeta(t) = z + r e^{it}$, $t \in [0, 2\pi]$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick, blue!65!black, fill=blue!5,
+    postaction={decorate, decoration={markings,
+      mark=at position 0.18 with {\arrow{Stealth[length=6pt]}},
+      mark=at position 0.68 with {\arrow{Stealth[length=6pt]}}
+    }}]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (-2.1, -1.05) (0.3, -1.45) (2.45, -0.85)
+      (2.65, 0.7) (0.7, 1.6) (-1.5, 1.5) (-2.65, 0.2)
+    };
+  \node[blue!65!black, font=\small] at (0.45, 0.78) {$D_r = D \setminus \overline{B(z,r)}$};
+  \node[blue!65!black, font=\small] at (3.0, 0.75) {$\partial D$};
+  % Wycięte koło B(z,r) z dodatnio zorientowanym okręgiem C_r(z)
+  \draw[thick, red!75!black, fill=white,
+    postaction={decorate, decoration={markings,
+      mark=at position 0.25 with {\arrow{Stealth[length=5.5pt]}}
+    }}] (-0.6, -0.3) circle (0.72);
+  \fill[red!75!black] (-0.6, -0.3) circle (2pt) node[below, font=\small] {$z$};
+  \draw[red!75!black, dashed] (-0.6, -0.3) -- (0.04, 0.02)
+    node[midway, above left, font=\scriptsize] {$r$};
+  \node[red!75!black, font=\small] at (-1.85, -0.35) {$C_r(z)$};
+\end{tikzpicture}
+\end{center}
+
+Rozważmy funkcję pomocniczą
+\[
+  g(\zeta) \coloneqq \frac{f(\zeta)}{\zeta - z}.
+\]
+W obszarze dwuspójnym $D_r \coloneqq D \setminus \overline{B(z,r)}$ funkcja $g$ jest holomorficzna (jako iloraz funkcji holomorficznych o niezerującym się mianowniku) oraz ciągła na domknięciu $\overline{D_r}$. Stosując twierdzenie całkowe Cauchy'ego dla obszarów wielospójnych do $g$ na obszarze $D_r$ (którego zorientowany brzeg wynosi $\partial D_r = \partial D - C_r(z)$), otrzymujemy
+\begin{equation}\label{z3w:eq:dow_c1}
+  \int_{\partial D} \frac{f(\zeta)}{\zeta - z}\dxi
+  = \int_{C_r(z)} \frac{f(\zeta)}{\zeta - z}\dxi
+  \qquad\text{dla każdego } r \in (0, r_0).
+\end{equation}
+Obliczmy najpierw całkę elementarną po okręgu $C_r(z)$: ponieważ $\dot{\zeta}(t) = i r e^{it}$, mamy
+\[
+  \int_{C_r(z)} \frac{\dxi}{\zeta - z}
+  = \int_0^{2\pi} \frac{i r e^{it}}{r e^{it}}\dt
+  = \int_0^{2\pi} i\dt = 2\pi i.
+\]
+Rozpiszmy teraz prawą stronę równości~\eqref{z3w:eq:dow_c1}:
+\begin{align*}
+  \int_{C_r(z)} \frac{f(\zeta)}{\zeta - z}\dxi
+  &= f(z)\int_{C_r(z)} \frac{\dxi}{\zeta - z}
+   + \int_{C_r(z)} \frac{f(\zeta) - f(z)}{\zeta - z}\dxi \\
+  &= 2\pi i\,f(z) + I(r),
+\end{align*}
+gdzie $I(r) \coloneqq \int_{C_r(z)} \frac{f(\zeta)-f(z)}{\zeta - z}\dxi$. Na mocy oszacowania $ML$ ze Stwierdzenia~\ref{z2w:stw:wlasnosci}(4) (długość okręgu $C_r(z)$ wynosi $L(C_r(z)) = 2\pi r$) szacujemy
+\[
+  \abs{I(r)}
+  \mlr \left(\sup_{\abs{\zeta - z} = r} \frac{\abs{f(\zeta) - f(z)}}{\abs{\zeta - z}}\right)\cdot 2\pi r
+  = 2\pi \sup_{\abs{\zeta - z} = r} \abs{f(\zeta) - f(z)}.
+\]
+Ponieważ funkcja $f$ jest ciągła w punkcie $z$, mamy $\lim_{r \to 0^+} \sup_{\abs{\zeta - z} = r}\abs{f(\zeta) - f(z)} = 0$, skąd $\lim_{r \to 0^+} I(r) = 0$. Z drugiej strony lewa strona równości~\eqref{z3w:eq:dow_c1} nie zależy od $r$. Przechodząc do granicy przy $r \to 0^+$ w równości
+\[
+  \int_{\partial D} \frac{f(\zeta)}{\zeta - z}\dxi = 2\pi i\,f(z) + I(r),
+\]
+otrzymujemy $\int_{\partial D} \frac{f(\zeta)}{\zeta - z}\dxi = 2\pi i\,f(z)$, czyli tezę~\eqref{z3w:eq:wzor_cauchy}. \hfill$\square$
+\end{rozszerzenie}
+
+\begin{rozszerzenie}[Wzór Cauchy'ego dla pochodnych wyższych rzędów i własność wartości średniej]
+Wzór całkowy Cauchy'ego~\eqref{z3w:eq:wzor_cauchy} pokazuje niezwykłą sztywność funkcji holomorficznych: wartości funkcji $f$ w \emph{całym wnętrzu} obszaru $D$ są jednoznacznie wyznaczone przez jej wartości na brzegu $\partial D$. Różniczkując~\eqref{z3w:eq:wzor_cauchy} pod znakiem całki względem parametru $z \in D$, otrzymuje się uogólniony \emph{wzór całkowy Cauchy'ego dla pochodnych dowolnego rzędu}:
+\[
+  f^{(n)}(z) = \frac{n!}{2\pi i}\int_{\partial D} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\dxi,
+  \qquad n = 0, 1, 2, \dots,\quad z \in D.
+\]
+Wynika stąd fundamentalna własność analizy zespolonej: \textbf{każda funkcja holomorficzna w zbiorze otwartym $D$ jest w $D$ nieskończenie wiele razy różniczkowalna w sensie zespolonym} (a więc klasy $C^\infty(D)$, i w szczególności jej pochodna $f'$ jest ciągła i holomorficzna). W analizie rzeczywistej zjawisko takie nie zachodzi (istnieją funkcje klasy $C^1(\R)$ niebędące klasy $C^2(\R)$).
+
+Ponadto, stosując wzór~\eqref{z3w:eq:wzor_cauchy} do koła $\overline{B(z_0, R)} \subs D$ z parametryzacją $\zeta(t) = z_0 + R e^{it}$ ($t \in [0, 2\pi]$), dostajemy natychmiast \emph{własność wartości średniej}:
+\[
+  f(z_0)
+  = \frac{1}{2\pi i}\int_0^{2\pi} \frac{f(z_0 + R e^{it})}{R e^{it}}\,i R e^{it}\dt
+  = \frac{1}{2\pi}\int_0^{2\pi} f(z_0 + R e^{it})\dt.
+\]
+\end{rozszerzenie}

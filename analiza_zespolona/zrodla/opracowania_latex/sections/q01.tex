@@ -1,0 +1,260 @@
+\pytanie{1}{Ciało liczb zespolonych, postać trygonometryczna, potęgowanie i pierwiastkowanie}{Ciało liczb zespolonych. Postać trygonometryczna liczb zespolonych, symbol Eulera. Potęgowanie oraz pierwiastkowanie liczb zespolonych.}
+
+% ======================================================================
+\subsection*{1. Ciało liczb zespolonych \texorpdfstring{$\C$}{C}}
+% ======================================================================
+
+W zbiorze liczb rzeczywistych $\R$ równanie $x^2 + 1 = 0$ nie posiada rozwiązań. Rozszerzamy ciało $\R$ o \emph{jednostkę urojoną} $i$ spełniającą warunek $i^2 = -1$.
+
+\begin{defi}[Liczby zespolone i działania w $\C$]\label{q1:def:cialo_C}
+\emph{Liczbą zespoloną} nazywamy wyrażenie postaci $z = x + iy$ ($x, y \in \R$), gdzie $x = \re z$ oznacza \emph{część rzeczywistą}, a $y = \im z$ --- \emph{część urojoną} liczby $z$. Zbiór wszystkich liczb zespolonych oznaczamy przez $\C$. Dla $z = x + iy$ oraz $z_1 = x_1 + iy_1$ ($x, y, x_1, y_1 \in \R$) definiujemy działania:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Dodawanie:} $z + z_1 = (x + x_1) + i(y + y_1)$. Elementem neutralnym jest $0 = 0 + i\cdot 0$, a przeciwnym do $z$ jest $-z = (-x) + i(-y)$.
+  \item \textbf{Mnożenie:} $z \cdot z_1 = (xx_1 - yy_1) + i(xy_1 + x_1 y)$, co wynika z formalnego wymnożenia z użyciem równości $i^2 = -1$. Elementem neutralnym jest $1 = 1 + i\cdot 0$.
+  \item \textbf{Element odwrotny:} dla każdego $z = x + iy \neq 0$ (równoważnie $x^2 + y^2 > 0$) istnieje dokładnie jeden element odwrotny
+  \[
+    z^{-1} = \frac{x}{x^2 + y^2} - i\,\frac{y}{x^2 + y^2}.
+  \]
+\end{enumerate}
+\end{defi}
+
+Z powyższymi działaniami zbiór $(\C, +, \cdot)$ tworzy \emph{ciało przemienne} (zob.\ konstrukcja formalna poniżej). Geometrycznie każdą liczbę $z = x + iy$ utożsamiamy z punktem $(x, y)$ (lub wektorem wodzącym) na płaszczyźnie zespolonej $\R^2$; dodawanie liczb zespolonych odpowiada wówczas dodawaniu wektorów (reguła równoległoboku).
+
+\begin{defi}[Moduł i sprzężenie liczby zespolonej]\label{q1:def:modul_sprzezenie}
+Dla liczby zespolonej $z = x + iy$ ($x, y \in \R$) definiujemy:
+\begin{itemize}
+  \item \emph{moduł} (długość wektora odpowiadającego liczbie $z$): $\displaystyle \abs{z} = \sqrt{x^2 + y^2}$,
+  \item \emph{sprzężenie zespolone} (symetria względem osi rzeczywistej): $\displaystyle \conj{z} = x - iy$.
+\end{itemize}
+\end{defi}
+
+\begin{fakt}[Związek sprzężenia, modułu i odwrotności]\label{q1:fakt:odwrotnosc}
+Dla każdego $z = x + iy \in \C$ zachodzi $z \cdot \conj{z} = (x + iy)(x - iy) = x^2 + y^2 = \abs{z}^2 \in [0, +\infty)$. Stąd dla każdego $z \neq 0$ otrzymujemy dogodny wzór na element odwrotny:
+\[
+  z^{-1} = \frac{1}{z} = \frac{\conj{z}}{\abs{z}^2} = \frac{\conj{z}}{z \cdot \conj{z}}.
+\]
+Ponadto $\re z = \frac{z + \conj{z}}{2}$ oraz $\im z = \frac{z - \conj{z}}{2i}$.
+\end{fakt}
+
+\begin{stw}[Własności sprzężenia zespolonego]\label{q1:stw:sprzezenie}
+Dla dowolnych $z, z_1 \in \C$ oraz $\alpha, \varphi \in \R$ zachodzą równości:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\conj{z + z_1} = \conj{z} + \conj{z_1}$,
+  \item $\conj{z \cdot z_1} = \conj{z} \cdot \conj{z_1}$, a przez indukcję $\conj{z^n} = (\conj{z})^n$ dla $n \in \N_0$ (oraz dla $n \in \Z$, jeśli $z \neq 0$),
+  \item $\conj{\alpha \cdot z} = \alpha \cdot \conj{z}$,
+  \item $\conj{\conj{z}} = z$ oraz $\conj{e^{i\varphi}} = e^{-i\varphi}$.
+\end{enumerate}
+\end{stw}
+
+\begin{dow}[Dowód własności \textup{(2)}]
+Dla $z = x + iy$ oraz $z_1 = x_1 + iy_1$ ($x, y, x_1, y_1 \in \R$) mamy
+\[
+  \conj{z \cdot z_1} = (xx_1 - yy_1) - i(xy_1 + yx_1)
+  = (x - iy)(x_1 - iy_1) = \conj{z} \cdot \conj{z_1}. \qedhere
+\]
+\end{dow}
+
+\begin{rozszerzenie}[Konstrukcja formalna ciała $\C$, aksjomaty, własności modułu i nierówność trójkąta]
+\textbf{1. Konstrukcja formalna $(\R^2, +, \cdot)$ i aksjomaty ciała.} Ciało liczb zespolonych konstruuje się bez odwoływania do ,,symbolicznego'' $i$ jako zbiór par uporządkowanych $\C = \R \times \R$ z działaniami
+\[
+  (x, y) + (x_1, y_1) = (x + x_1,\, y + y_1), \qquad
+  (x, y) \cdot (x_1, y_1) = (xx_1 - yy_1,\, xy_1 + yx_1).
+\]
+Bezpośrednia weryfikacja z użyciem aksjomatów ciała $\R$ pokazuje, że $(\C, +, \cdot)$ spełnia wszystkie aksjomaty ciała przemiennego:
+\begin{itemize}
+  \item $(\C, +)$ jest grupą abelową z elementem neutralnym $(0,0)$ i przeciwnym $(-x,-y)$;
+  \item mnożenie jest przemienne, łączne i rozdzielne względem dodawania, z jedynką $(1,0) \neq (0,0)$;
+  \item dla każdej pary $(x,y) \neq (0,0)$ zachodzi $x^2+y^2 > 0$, więc istnieje odwrotność $\bigl(\frac{x}{x^2+y^2}, \frac{-y}{x^2+y^2}\bigr)$.
+\end{itemize}
+Odwzorowanie $x \mapsto (x, 0)$ zanurza izomorficznie $\R$ w $\C$. Przyjmując $i \coloneqq (0, 1)$, dostajemy $i^2 = (-1, 0) = -1$ oraz $(x, y) = (x,0) + (0,1)(y,0) = x + iy$. W przeciwieństwie do $\R$, ciała $\C$ \textbf{nie można} liniowo uporządkować w sposób zgodny z działaniami (gdyby istniał taki porządek, kwadrat każdej niezerowej liczby byłby dodatni, więc $1 = 1^2 > 0$ i $-1 = i^2 > 0$, skąd sprzeczność $0 = 1 + (-1) > 0$).
+
+\medskip
+\noindent\textbf{2. Własności modułu i nierówność trójkąta.} Dla dowolnych $z, w \in \C$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\abs{z} \wlr 0$, przy czym $\abs{z} = 0 \iff z = 0$; ponadto $\abs{\conj{z}} = \abs{z}$, $\abs{\re z} \mlr \abs{z}$, $\abs{\im z} \mlr \abs{z}$.
+  \item \emph{Multiplikatywność:} $\abs{z \cdot w} = \abs{z}\abs{w}$ (oraz $\abs{z/w} = \abs{z}/\abs{w}$ dla $w \neq 0$), gdyż
+  \[
+    \abs{zw}^2 = (zw)\conj{(zw)} = (z\conj{z})(w\conj{w}) = \abs{z}^2\abs{w}^2.
+  \]
+  \item \emph{Nierówność trójkąta:} $\displaystyle \bigl|\abs{z} - \abs{w}\bigr| \mlr \abs{z + w} \mlr \abs{z} + \abs{w}$.
+
+  \textit{Dowód:} Ponieważ $z\conj{w} + \conj{z}w = 2\re(z\conj{w}) \mlr 2\abs{z\conj{w}} = 2\abs{z}\abs{w}$, otrzymujemy
+  \[
+    \abs{z + w}^2 = (z + w)(\conj{z} + \conj{w})
+    = \abs{z}^2 + 2\re(z\conj{w}) + \abs{w}^2
+    \mlr \abs{z}^2 + 2\abs{z}\abs{w} + \abs{w}^2 = (\abs{z} + \abs{w})^2,
+  \]
+  skąd $\abs{z+w} \mlr \abs{z} + \abs{w}$. Zapisując $z = (z+w) + (-w)$, dostajemy $\abs{z} \mlr \abs{z+w} + \abs{w}$, czyli $\abs{z} - \abs{w} \mlr \abs{z+w}$. Zamiana $z \leftrightarrow w$ daje $\abs{w} - \abs{z} \mlr \abs{z+w}$, a łącznie $\bigl|\abs{z} - \abs{w}\bigr| \mlr \abs{z+w}$.
+\end{enumerate}
+\end{rozszerzenie}
+
+% ======================================================================
+\subsection*{2. Postać trygonometryczna, symbol Eulera i interpretacja mnożenia}
+% ======================================================================
+
+\begin{defi}[Symbol Eulera, postać trygonometryczna i argument główny]\label{q1:def:euler_arg}
+Dla każdego $\varphi \in \R$ definiujemy \emph{symbol Eulera} $e^{i\varphi} \coloneqq \cos\varphi + i\sin\varphi$. Każdą niezerową liczbę zespoloną $z = x + iy \in \C \setminus \{0\}$ można przedstawić w \emph{postaci trygonometrycznej} (i równoważnej \emph{wykładniczej}):
+\[
+  z = \abs{z}\cdot\frac{z}{\abs{z}} = r(\cos\varphi + i\sin\varphi) = r e^{i\varphi},
+  \qquad r = \abs{z} > 0, \quad \cos\varphi = \frac{x}{r}, \quad \sin\varphi = \frac{y}{r}.
+\]
+Jedyną liczbę $\varphi \in [0, 2\pi)$ spełniającą ten układ nazywamy \emph{argumentem głównym} liczby $z \neq 0$ i oznaczamy przez $\Arg z = \varphi$. Zbiór wszystkich argumentów ma postać $\arg z = \setof{\Arg z + 2k\pi}{k \in \Z}$. (Dla $z = 0$ argument nie jest określony; w części literatury i przy gałęzi głównej logarytmu przyjmuje się przedział $(-\pi, \pi]$.)
+\end{defi}
+
+\begin{stw}[Własności symbolu Eulera]\label{q1:stw:euler}
+Dla dowolnych $\varphi, \varphi_1 \in \R$ oraz $k \in \Z$ zachodzą równości:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $e^{i(\varphi + \varphi_1)} = e^{i\varphi} \cdot e^{i\varphi_1}$ \emph{(multiplikatywność)},
+  \item $e^{-i\varphi} = \bigl(e^{i\varphi}\bigr)^{-1} = \conj{e^{i\varphi}}$,
+  \item $\abs{e^{i\varphi}} = 1$ oraz $e^{i(\varphi + 2k\pi)} = e^{i\varphi}$ \emph{($2\pi$-okresowość)}.
+\end{enumerate}
+\end{stw}
+
+\begin{dow}
+\textbf{(1)} Ze wzorów na cosinus i sinus sumy kątów obliczamy:
+\begin{align*}
+  e^{i\varphi} \cdot e^{i\varphi_1}
+  &= (\cos\varphi + i\sin\varphi)(\cos\varphi_1 + i\sin\varphi_1) \\
+  &= (\cos\varphi\cos\varphi_1 - \sin\varphi\sin\varphi_1)
+     + i(\cos\varphi\sin\varphi_1 + \sin\varphi\cos\varphi_1) \\
+  &= \cos(\varphi + \varphi_1) + i\sin(\varphi + \varphi_1) = e^{i(\varphi + \varphi_1)}.
+\end{align*}
+\textbf{(2)} Z parzystości cosinusa i nieparzystości sinusa mamy $e^{-i\varphi} = \cos(-\varphi) + i\sin(-\varphi) = \cos\varphi - i\sin\varphi = \conj{e^{i\varphi}}$, a ponadto z~(1) dostajemy $e^{i\varphi}\cdot e^{-i\varphi} = e^{i\cdot 0} = 1$, więc $e^{-i\varphi} = (e^{i\varphi})^{-1}$.
+
+\noindent\textbf{(3)} Równość $\abs{e^{i\varphi}} = \sqrt{\cos^2\varphi + \sin^2\varphi} = 1$ wynika z jedynki trygonometrycznej, a $e^{i(\varphi+2k\pi)} = e^{i\varphi}$ z $2\pi$-okresowości funkcji $\cos$ i $\sin$.
+\end{dow}
+
+\paragraph*{Interpretacja geometryczna mnożenia.}
+Dla dwóch niezerowych liczb $z = r e^{i\varphi}$ i $z_1 = r_1 e^{i\varphi_1}$ ($r, r_1 > 0$) ze Stwierdzenia~\ref{q1:stw:euler}(1) mamy $z \cdot z_1 = (r \cdot r_1)\,e^{i(\varphi + \varphi_1)}$. Geometrycznie mnożenie liczby $z$ przez $z_1$ polega więc na \emph{przemnożeniu modułów} (jednokładności o skali $r_1 = \abs{z_1}$) oraz \emph{dodaniu argumentów} (obrocie przeciwnie do ruchu wskazówek zegara o kąt $\varphi_1$). W przypadku argumentu głównego suma $\Arg z + \Arg z_1$ może wymagać redukcji modulo $2\pi$. Analogicznie przy dzieleniu (dla $z_1 \neq 0$): $\frac{z}{z_1} = \frac{r}{r_1}\,e^{i(\varphi - \varphi_1)}$ --- moduły się dzielą, a argumenty odejmują.
+
+% ======================================================================
+\subsection*{3. Potęgowanie liczb zespolonych (wzór de Moivre'a)}
+% ======================================================================
+
+\begin{tw}[Wzór de Moivre'a]\label{q1:tw:demoivre}
+Dla każdej liczby zespolonej $z = r e^{i\varphi}$ ($r = \abs{z}$) oraz $n \in \N_0$ --- a jeśli $z \neq 0$, to dla dowolnego wykładnika całkowitego $n \in \Z$ --- zachodzi wzór $z^n = (r e^{i\varphi})^n = r^n e^{in\varphi} = r^n\bigl(\cos(n\varphi) + i\sin(n\varphi)\bigr)$.
+\end{tw}
+
+\begin{rozszerzenie}[Dowód indukcyjny wzoru de Moivre'a dla $n \in \Z$]
+Wystarczy wykazać równość $(e^{i\varphi})^n = e^{in\varphi}$ dla wszystkich $n \in \Z$ i $\varphi \in \R$.
+\begin{itemize}
+  \item Dla $n = 0$: $(e^{i\varphi})^0 = 1 = \cos 0 + i\sin 0 = e^{i\cdot 0}$.
+  \item Krok indukcyjny dla $n \wlr 0$: zakładając $(e^{i\varphi})^n = e^{in\varphi}$, ze Stwierdzenia~\ref{q1:stw:euler}(1) mamy $(e^{i\varphi})^{n+1} = (e^{i\varphi})^n \cdot e^{i\varphi} = e^{in\varphi} \cdot e^{i\varphi} = e^{i(n+1)\varphi}$.
+  \item Dla $n < 0$: kładąc $m = -n > 0$, ze Stwierdzenia~\ref{q1:stw:euler}(2) i przypadku dodatniego otrzymujemy $(e^{i\varphi})^n = \bigl((e^{i\varphi})^{-1}\bigr)^m = (e^{-i\varphi})^m = e^{im(-\varphi)} = e^{in\varphi}$.
+\end{itemize}
+Stąd dla $z = r e^{i\varphi} \neq 0$ oraz $n \in \Z$ zachodzi $z^n = r^n (e^{i\varphi})^n = r^n e^{in\varphi}$.
+\end{rozszerzenie}
+
+\begin{przyklad}[Obliczanie wysokiej potęgi: $(1 + i)^{2026}$]\label{q1:przyk:potega}
+Dla $z = 1 + i$ mamy $\abs{1 + i} = \sqrt{2}$ oraz $1 + i = \sqrt{2}\bigl(\frac{\sqrt{2}}{2} + i\frac{\sqrt{2}}{2}\bigr) = \sqrt{2}\bigl(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\bigr) = \sqrt{2}\,e^{i\frac{\pi}{4}}$. Ze wzoru de Moivre'a i $2\pi$-okresowości symbolu Eulera dostajemy:
+\[
+  (1 + i)^{2026}
+  = \bigl(\sqrt{2}\bigr)^{2026} e^{i\frac{2026\pi}{4}}
+  = 2^{1013} e^{i\left(506 + \frac{1}{2}\right)\pi}
+  = 2^{1013} \cdot \underbrace{e^{i\cdot 2\cdot 253\pi}}_{=\,1} \cdot e^{i\frac{\pi}{2}}
+  = 2^{1013}\,i.
+\]
+\end{przyklad}
+
+% ======================================================================
+\subsection*{4. Pierwiastkowanie liczb zespolonych}
+% ======================================================================
+
+\begin{tw}[Wzór na pierwiastki $n$-tego stopnia z liczby zespolonej]\label{q1:tw:pierwiastki}
+Niech $n \in \N$, $n \wlr 1$, oraz niech $z = r e^{i\varphi} \in \C \setminus \{0\}$, gdzie $r = \abs{z} > 0$ i $\varphi \in \arg z$ (w szczególności $\varphi = \Arg z \in [0, 2\pi)$). Zbiór wszystkich pierwiastków $n$-tego stopnia z liczby $z$, tj.\ rozwiązań równania $w^n = z$, składa się z dokładnie $n$ parami różnych liczb zespolonych i zadaje się wzorem
+\[
+  \sqrt[n]{z} = \setof{w_k = \sqrt[n]{r}\,e^{i\frac{\varphi + 2k\pi}{n}}}{k = 0, 1, \dots, n - 1},
+\]
+gdzie $\sqrt[n]{r} > 0$ oznacza pierwiastek arytmetyczny rzeczywisty z $r$. (Dla $z = 0$ jedynym rozwiązaniem równania $w^n = 0$ jest $w = 0$.)
+\end{tw}
+
+\begin{rozszerzenie}[Pełny dowód Twierdzenia~\ref{q1:tw:pierwiastki} oraz interpretacja geometryczna]
+\begin{dow}[Dowód Twierdzenia~\ref{q1:tw:pierwiastki}]
+Dla $z = r e^{i\varphi} \neq 0$ każde rozwiązanie równania $w^n = z$ jest niezerowe, ma więc postać $w = \rho e^{i\psi}$ ($\rho > 0$, $\psi \in \R$). Ze wzoru de Moivre'a równanie $w^n = z$ zapisuje się jako $\rho^n e^{in\psi} = r e^{i\varphi}$. Dwie niezerowe liczby zespolone są równe wtedy i tylko wtedy, gdy mają równe moduły, a ich argumenty różnią się o całkowitą wielokrotność $2\pi$:
+\[
+  \rho^n = r \quad\text{oraz}\quad n\psi = \varphi + 2k\pi \quad\text{dla pewnego } k \in \Z.
+\]
+Ponieważ $\rho, r > 0$, pierwsze równanie daje jednoznacznie $\rho = \sqrt[n]{r}$. Drugie równanie wyznacza argumenty $\psi_k = \frac{\varphi + 2k\pi}{n}$ ($k \in \Z$), skąd $w_k = \sqrt[n]{r}\,e^{i\frac{\varphi + 2k\pi}{n}}$.
+
+Pokażemy, że liczby $w_0, w_1, \dots, w_{n-1}$ są parami różne i wyczerpują wszystkie wartości $w_k$ ($k \in \Z$):
+\begin{itemize}
+  \item Dla dowolnych $k, l \in \Z$ zachodzi
+  \[
+    w_k = w_l \iff \frac{\varphi + 2k\pi}{n} - \frac{\varphi + 2l\pi}{n} \in 2\pi\Z
+    \iff \frac{k - l}{n} \in \Z \iff n \mid (k - l).
+  \]
+  \item Jeśli $0 \mlr l < k \mlr n - 1$, to $0 < k - l < n$, więc $n \nmid (k - l)$, a zatem $w_k \neq w_l$.
+  \item Dla dowolnego $k \in \Z$, dzieląc $k$ z resztą przez $n$, zapisujemy $k = qn + m$ z $q \in \Z$ i $m \in \{0, 1, \dots, n - 1\}$; wówczas $n \mid (k - m)$, więc $w_k = w_m$. \qedhere
+\end{itemize}
+\end{dow}
+
+\noindent\textbf{Interpretacja geometryczna:} Wszystkie $n$ pierwiastków $w_k = \sqrt[n]{r}\,e^{i\left(\frac{\varphi}{n} + k\cdot\frac{2\pi}{n}\right)}$ leży na okręgu o środku w początku układu i promieniu $\sqrt[n]{r}$, a argumenty kolejnych pierwiastków różnią się o stały kąt $\frac{2\pi}{n}$. Dla $n \wlr 3$ tworzą one wierzchołki \emph{$n$-kąta foremnego} wpisanego w ten okrąg (dla $n = 2$ --- dwa punkty antypodyczne). Znając jeden pierwiastek $w_0$, pozostałe otrzymujemy przez kolejne obroty o kąt $\frac{2\pi}{n}$: $w_k = w_0 \cdot e^{i\frac{2k\pi}{n}}$.
+\end{rozszerzenie}
+
+\begin{przyklad}[Pierwiastki trzeciego stopnia z jedynki oraz czwartego stopnia z $2i$]\label{q1:przyk:pierwiastki}
+\textbf{(1)} Dla $z = 1 = 1\cdot e^{i\cdot 0}$ oraz $n = 3$ ze wzoru z Twierdzenia~\ref{q1:tw:pierwiastki} dostajemy trzy pierwiastki ($k = 0, 1, 2$):
+\[
+  w_k = e^{i\frac{2k\pi}{3}}, \qquad\text{tj.}\qquad
+  w_0 = 1, \quad
+  w_1 = -\frac{1}{2} + i\,\frac{\sqrt{3}}{2}, \quad
+  w_2 = -\frac{1}{2} - i\,\frac{\sqrt{3}}{2},
+\]
+które tworzą wierzchołki trójkąta równobocznego wpisanego w okrąg jednostkowy (rys.~\ref{q1:fig:euler_pierw} po prawej). Na wykładzie pokazano, że ten sam wynik można uzyskać metodą algebraiczną z układu $(x+iy)^3 = 1 \iff x^3 - 3xy^2 = 1,\; y(3x^2 - y^2) = 0$, rozważając przypadki $y = 0$ oraz $y \neq 0$.
+
+\smallskip
+\noindent\textbf{(2)} Dla $z = 2i = 2e^{i\frac{\pi}{2}}$ i $n = 4$ mamy $\sqrt[4]{2i} = \setof{\sqrt[4]{2}\,e^{i\frac{(4k+1)\pi}{8}}}{k = 0, 1, 2, 3}$, czyli cztery wierzchołki kwadratu wpisanego w okrąg o promieniu $\sqrt[4]{2}$, obróconego o kąt $\frac{\pi}{8}$ względem osi rzeczywistej (w szczególności $w_1 = iw_0$, $w_2 = -w_0$, $w_3 = -iw_0$).
+\end{przyklad}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[>=Latex, scale=0.78]
+  % Lewy panel: postać trygonometryczna i symbol Eulera
+  \begin{scope}
+    \draw[->] (-1.75,0) -- (3.15,0) node[right] {$x$};
+    \draw[->] (0,-1.65) -- (0,2.2) node[above] {$y$};
+    \draw[thick, gray!70] (0,0) circle (1.2);
+    \coordinate (U) at ({1.2*cos(38)},{1.2*sin(38)});
+    \coordinate (Z) at ({2.75*cos(38)},{2.75*sin(38)});
+    \draw[->, thick, blue!70!black] (0,0) -- (Z) node[above right] {$z = r e^{i\varphi}$};
+    \draw[->, very thick, green!50!black] (0,0) -- (U);
+    \node[above left, green!45!black, font=\scriptsize, fill=white, inner sep=1pt] at ({1.05*cos(38)},{1.05*sin(38)+0.16}) {$e^{i\varphi} = \frac{z}{\abs{z}}$};
+    \draw[dashed, gray!70] ({2.75*cos(38)},0) -- (Z) -- (0,{2.75*sin(38)});
+    \draw[->, red!70!black] (0.55,0) arc (0:38:0.55);
+    \node[red!70!black, font=\small] at (0.82,0.24) {$\varphi$};
+    \node[below, font=\small] at ({2.75*cos(38)},-0.06) {$r\cos\varphi$};
+    \node[left, font=\small] at (-0.06,{2.75*sin(38)}) {$r\sin\varphi$};
+    \fill[green!50!black] (U) circle (1.7pt);
+    \fill[blue!70!black] (Z) circle (1.7pt);
+    \node[font=\small] at (0.6,-2.25) {(a) Symbol Eulera i postać $z = r e^{i\varphi}$};
+  \end{scope}
+
+  % Prawy panel: pierwiastki 3. stopnia z jedynki
+  \begin{scope}[xshift=10.4cm]
+    \draw[->] (-2.1,0) -- (2.5,0) node[right] {$x$};
+    \draw[->] (0,-1.8) -- (0,2.05) node[above] {$y$};
+    \draw[dashed, gray!70] (0,0) circle (1.45);
+    \coordinate (W0) at (1.45,0);
+    \coordinate (W1) at ({1.45*cos(120)},{1.45*sin(120)});
+    \coordinate (W2) at ({1.45*cos(240)},{1.45*sin(240)});
+    \draw[thick, blue!65!black, fill=blue!8, fill opacity=0.45] (W0) -- (W1) -- (W2) -- cycle;
+    \foreach \p in {W0,W1,W2} {\draw[->, blue!70!black] (0,0) -- (\p); \fill[blue!70!black] (\p) circle (2pt);}
+    \node[above right, font=\small] at (W0) {$w_0 = 1$};
+    \node[left, font=\small] at ($(W1)+(-0.08,0.12)$) {$w_1 = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$};
+    \node[left, font=\small] at ($(W2)+(-0.08,-0.12)$) {$w_2 = -\frac{1}{2} - i\frac{\sqrt{3}}{2}$};
+    \draw[->, red!70!black] (0.5,0) arc (0:120:0.5);
+    \node[red!70!black, font=\scriptsize, fill=white, inner sep=0.5pt] at (0.35,0.68) {$\frac{2\pi}{3}$};
+    \node[font=\small] at (0.1,-2.25) {(b) Pierwiastki $\sqrt[3]{1}$ (trójkąt równoboczny)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometria postaci wykładniczej (a) oraz rozmieszczenie pierwiastków trzeciego stopnia z jedynki na okręgu jednostkowym (b).}
+\label{q1:fig:euler_pierw}
+\end{figure}
+
+\begin{zapamietaj}[Pytanie 1 --- checklista na egzamin ustny]
+\begin{itemize}
+  \item \textbf{Ciało $\C$:} $z = x + iy$, $i^2 = -1$; odwrotność $z^{-1} = \frac{\conj{z}}{\abs{z}^2}$ \textbf{dla $z \neq 0$}; $\abs{zw} = \abs{z}\abs{w}$; nierówność trójkąta $\bigl|\abs{z}-\abs{w}\bigr| \mlr \abs{z+w} \mlr \abs{z}+\abs{w}$; ciała $\C$ nie da się uporządkować liniowo zgodnie z działaniami.
+  \item \textbf{Symbol Eulera i postać trygonometryczna:} $e^{i\varphi} = \cos\varphi + i\sin\varphi$; dla $z \neq 0$: $z = r e^{i\varphi}$ ($r = \abs{z} > 0$, $\Arg z \in [0, 2\pi)$); umieć wyprowadzić $e^{i(\varphi+\varphi_1)} = e^{i\varphi}e^{i\varphi_1}$ ze wzorów na $\cos/\sin$ sumy.
+  \item \textbf{Mnożenie i wzór de Moivre'a:} przy mnożeniu moduły się mnożą, argumenty dodają (jednokładność + obrót); $(r e^{i\varphi})^n = r^n e^{in\varphi}$ ($n \in \Z$ dla $z \neq 0$).
+  \item \textbf{Pierwiastkowanie:} dla $z = r e^{i\varphi} \neq 0$ równanie $w^n = z$ ma dokładnie $n$ parami różnych rozwiązań $w_k = \sqrt[n]{r}\,e^{i\frac{\varphi+2k\pi}{n}}$ ($k = 0, \dots, n-1$), tworzących $n$-kąt foremny wpisany w okrąg o promieniu $\sqrt[n]{r}$ (umieć uzasadnić, że dla $k \in \{0,\dots,n-1\}$ są różne i wyczerpują wszystkie $k \in \Z$).
+\end{itemize}
+\end{zapamietaj}

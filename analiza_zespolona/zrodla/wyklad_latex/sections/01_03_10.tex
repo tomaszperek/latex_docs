@@ -1,0 +1,1026 @@
+\section[Zjazd 1 (03.10.2026): Ciało \texorpdfstring{$\C$}{C}, postać trygonometryczna, warunki C--R]{Zjazd 1 (03.10.2026): Ciało liczb zespolonych, postać trygonometryczna oraz funkcje holomorficzne i warunki Cauchy'ego--Riemanna}\label{sec:zjazd1}
+
+\noindent\textit{Uwagi organizacyjne z wykładu:} zaliczenie przedmiotu obejmuje dwa kolokwia oraz egzamin ustny. Podstawowy podręcznik: B.\,W.\,Szabat, \emph{Wprowadzenie do analizy zespolonej}.
+
+% ======================================================================
+\subsection{Konstrukcja ciała liczb zespolonych}\label{subsec:z1:cialo_C}
+% ======================================================================
+
+W zbiorze liczb rzeczywistych równanie $x^2 + 1 = 0$ nie ma rozwiązań. Aby je rozwiązać, rozszerzamy ciało $\R$ o tzw.\ \emph{jednostkę urojoną} $i$, która jest rozwiązaniem równania $x^2 + 1 = 0$, tzn.\ spełnia warunek $i^2 = -1$.
+
+\begin{defi}[Liczby zespolone i działania w $\C$]\label{def:z1:cialo_C}
+\emph{Liczbą zespoloną} nazywamy wyrażenie postaci
+\[
+  z = x + iy, \qquad x, y \in \R,
+\]
+gdzie $x = \re(z)$ oznacza \emph{część rzeczywistą}, a $y = \im(z)$ --- \emph{część urojoną} liczby $z$. Zbiór wszystkich liczb zespolonych oznaczamy przez $\C$. Dla dwóch liczb zespolonych $z = x + iy$ oraz $z_1 = x_1 + iy_1$ ($x, y, x_1, y_1 \in \R$) definiujemy:
+\begin{enumerate}
+  \item \textbf{Dodawanie:}
+  \[
+    z + z_1 = (x + x_1) + i(y + y_1).
+  \]
+  Elementem neutralnym dodawania jest liczba $0 = 0 + i\cdot 0$, a elementem przeciwnym do $z = x + iy$ jest liczba $-z = (-x) + i(-y)$.
+  \item \textbf{Mnożenie:}
+  \[
+    z \cdot z_1 = (xx_1 - yy_1) + i(xy_1 + x_1y),
+  \]
+  co wynika z formalnego wymnożenia z użyciem równości $i^2 = -1$:
+  \[
+    (x + iy)(x_1 + iy_1) = xx_1 + ixy_1 + iyx_1 + i^2yy_1 = (xx_1 - yy_1) + i(xy_1 + x_1y).
+  \]
+  W szczególności $\re(z \cdot z_1) = xx_1 - yy_1$ oraz $\im(z \cdot z_1) = xy_1 + x_1y$. Elementem neutralnym mnożenia jest liczba $1 = 1 + i\cdot 0$.
+  \item \textbf{Element odwrotny względem mnożenia:} dla każdego $z = x + iy \neq 0$ (równoważnie $x^2 + y^2 > 0$) istnieje dokładnie jeden element odwrotny
+  \[
+    z^{-1} = \frac{x}{x^2 + y^2} - i\,\frac{y}{x^2 + y^2}.
+  \]
+\end{enumerate}
+\end{defi}
+
+\begin{defi}[Moduł i sprzężenie liczby zespolonej]\label{def:z1:modul_sprzezenie}
+Dla liczby zespolonej $z = x + iy$ ($x, y \in \R$) definiujemy:
+\begin{itemize}
+  \item \emph{moduł} (geometrycznie długość wektora odpowiadającego liczbie $z$ na płaszczyźnie $\R^2$):
+  \[
+    \abs{z} = \sqrt{x^2 + y^2},
+  \]
+  \item \emph{sprzężenie zespolone} (geometrycznie odbicie symetryczne względem osi rzeczywistej):
+  \[
+    \conj{z} = x - iy.
+  \]
+\end{itemize}
+\end{defi}
+
+\begin{fakt}[Związek sprzężenia, modułu i elementu odwrotnego]\label{fakt:z1:odwrotnosc}
+Dla każdej liczby zespolonej $z = x + iy$ zachodzi równość
+\[
+  z \cdot \conj{z} = (x + iy)(x - iy) = x^2 - (iy)^2 = x^2 + y^2 = \abs{z}^2 \in [0, +\infty).
+\]
+W szczególności dla każdego $z \neq 0$ mamy:
+\[
+  z \cdot z^{-1}
+  = (x + iy)\!\left(\frac{x}{\abs{z}^2} - i\,\frac{y}{\abs{z}^2}\right)
+  = \frac{1}{\abs{z}^2}(x + iy)(x - iy)
+  = \frac{x^2 + y^2}{\abs{z}^2} = 1,
+\]
+skąd otrzymujemy użyteczny wzór na odwrotność:
+\[
+  z^{-1} = \frac{1}{z} = \frac{\conj{z}}{\abs{z}^2} = \frac{\conj{z}}{z \cdot \conj{z}} \qquad (z \neq 0).
+\]
+\end{fakt}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, scale=0.85]
+  % Panel lewy: dodawanie wektorów
+  \begin{scope}
+    \draw[->] (-0.8,0) -- (5.0,0) node[right] {$x$};
+    \draw[->] (0,-0.8) -- (0,3.6) node[above] {$y$};
+    \coordinate (O) at (0,0);
+    \coordinate (Z) at (1.5,2.0);
+    \coordinate (Z1) at (2.8,0.9);
+    \coordinate (Sum) at (4.3,2.9);
+
+    \draw[dashed, gray!70] (1.5,0) -- (Z) -- (0,2.0);
+    \draw[dashed, gray!70] (2.8,0) -- (Z1) -- (0,0.9);
+    \draw[dotted, blue!60!black] (Z) -- (Sum) -- (Z1);
+
+    \draw[->, thick, blue!70!black] (O) -- (Z) node[above left] {$z$};
+    \draw[->, thick, green!50!black] (O) -- (Z1) node[below right] {$z_1$};
+    \draw[->, thick, red!70!black] (O) -- (Sum) node[above right] {$z + z_1$};
+
+    \fill[orange!85!black] (O) circle (2pt) node[below left] {$0$};
+    \draw[orange!85!black, thick] (0.9,0.08) -- (0.9,-0.08) node[below] {$1$};
+    \node[below] at (1.5,-0.05) {$x$};
+    \node[below] at (2.8,-0.05) {$x_1$};
+    \node[left] at (-0.05,2.0) {$y$};
+    \node[left] at (-0.05,0.9) {$y_1$};
+    \fill (Z) circle (1.6pt);
+    \fill (Z1) circle (1.6pt);
+    \fill (Sum) circle (1.6pt);
+  \end{scope}
+
+  % Panel prawy: sprzężenie zespolone
+  \begin{scope}[xshift=7.4cm, yshift=1.2cm]
+    \draw[->] (-0.8,0) -- (4.2,0) node[right] {$x$};
+    \draw[->] (0,-2.1) -- (0,2.2) node[above] {$y$};
+    \coordinate (O2) at (0,0);
+    \coordinate (Zp) at (2.5,1.4);
+    \coordinate (Zc) at (2.5,-1.4);
+
+    \draw[dashed, gray!70] (0,1.4) -- (Zp) -- (Zc) -- (0,-1.4);
+    \draw[->, thick, blue!70!black] (O2) -- (Zp) node[above right] {$z = x + iy$};
+    \draw[->, thick, red!70!black] (O2) -- (Zc) node[below right] {$\conj{z} = x - iy$};
+
+    \fill (Zp) circle (1.6pt);
+    \fill (Zc) circle (1.6pt);
+    \node[below right] at (2.5,0) {$x$};
+    \node[left] at (-0.05,1.4) {$y$};
+    \node[left] at (-0.05,-1.4) {$-y$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Interpretacja geometryczna dodawania liczb zespolonych (reguła równoległoboku, po lewej) oraz sprzężenia zespolonego (symetria względem osi rzeczywistej, po prawej).}
+\label{fig:z1:dodawanie_sprzezenie}
+\end{figure}
+
+\begin{rozszerzenie}[Formalna konstrukcja ciała $\C$, własności modułu i nierówność trójkąta]
+\textbf{1. Konstrukcja formalna jako $(\R^2, +, \cdot)$.} Aby uniknąć wprowadzania ,,symbolicznego'' $i$ bez konstrukcji, ciało liczb zespolonych definiuje się formalnie jako zbiór par uporządkowanych $\C = \R \times \R$ z działaniami
+\[
+  (x, y) + (x_1, y_1) = (x + x_1,\, y + y_1), \qquad
+  (x, y) \cdot (x_1, y_1) = (xx_1 - yy_1,\, xy_1 + yx_1).
+\]
+Bezpośrednie rachunki (wykorzystujące aksjomaty ciała $\R$) potwierdzają, że $(\C, +, \cdot)$ jest ciałem przemiennym z elementem zerowym $(0, 0)$ i jedynką $(1, 0)$:
+\begin{itemize}
+  \item łączność i przemienność dodawania oraz istnienie elementów przeciwnych $(-x,-y)$ wynikają natychmiast z własności przestrzeni $\R^2$;
+  \item przemienność mnożenia: $xx_1 - yy_1 = x_1x - y_1y$ oraz $xy_1 + yx_1 = x_1y + y_1x$;
+  \item łączność mnożenia i rozdzielność mnożenia względem dodawania sprawdza się bezpośrednim rozwinięciem na współrzędnych;
+  \item dla $(x,y) \neq (0,0)$ zachodzi $x^2+y^2 > 0$, więc para $\left(\frac{x}{x^2+y^2}, \frac{-y}{x^2+y^2}\right)$ jest dobrze określoną odwrotnością.
+\end{itemize}
+Odwzorowanie $x \mapsto (x, 0)$ jest izomorficznym zanurzeniem ciała $\R$ w $\C$. Przyjmując $i := (0, 1)$, otrzymujemy $i^2 = (0,1)\cdot(0,1) = (-1, 0) = -1$ oraz $(x, y) = (x,0) + (0,1)(y,0) = x + iy$.
+
+W przeciwieństwie do $\R$, w ciele $\C$ \textbf{nie istnieje} relacja porządku liniowego zgodna z działaniami (gdyby istniała, kwadrat każdej niezerowej liczby byłby dodatni, więc $1 = 1^2 > 0$ i jednocześnie $-1 = i^2 > 0$, co daje sprzeczność $0 = 1 + (-1) > 0$).
+
+\medskip
+\noindent\textbf{2. Podstawowe własności modułu i nierówność trójkąta.} Dla dowolnych $z, w \in \C$:
+\begin{enumerate}
+  \item $\abs{z} \wlr 0$, przy czym $\abs{z} = 0 \iff z = 0$; ponadto $\abs{\conj{z}} = \abs{z}$, $\abs{\re z} \mlr \abs{z}$ oraz $\abs{\im z} \mlr \abs{z}$.
+  \item \emph{Multiplikatywność modułu:} $\abs{z \cdot w} = \abs{z}\abs{w}$ (oraz $\abs{z/w} = \abs{z}/\abs{w}$ dla $w \neq 0$). Istotnie, korzystając z własności sprzężenia $\conj{zw} = \conj{z}\conj{w}$ (dowiedzionej w dalszej części wykładu), mamy
+  \[
+    \abs{zw}^2 = (zw)\conj{(zw)} = (z\conj{z})(w\conj{w}) = \abs{z}^2\abs{w}^2,
+  \]
+  skąd po spierwiastkowaniu (moduły są nieujemne) dostajemy $\abs{zw} = \abs{z}\abs{w}$.
+  \item \emph{Nierówność trójkąta:}
+  \[
+    \bigl|\abs{z} - \abs{w}\bigr| \mlr \abs{z + w} \mlr \abs{z} + \abs{w}.
+  \]
+  \textit{Dowód:} Zauważmy, że $z\conj{w} + \conj{z}w = 2\re(z\conj{w}) \mlr 2\abs{z\conj{w}} = 2\abs{z}\abs{w}$. Stąd
+  \[
+    \abs{z + w}^2 = (z + w)(\conj{z} + \conj{w}) = \abs{z}^2 + 2\re(z\conj{w}) + \abs{w}^2
+    \mlr \abs{z}^2 + 2\abs{z}\abs{w} + \abs{w}^2 = (\abs{z} + \abs{w})^2,
+  \]
+  co daje $\abs{z + w} \mlr \abs{z} + \abs{w}$. Podstawiając w tej nierówności $z$ zamiast $z+w$ (tj.\ $z = (z+w) + (-w)$), dostajemy $\abs{z} \mlr \abs{z+w} + \abs{w}$, czyli $\abs{z} - \abs{w} \mlr \abs{z+w}$. Zamieniając rolami $z$ i $w$, otrzymujemy $\abs{w} - \abs{z} \mlr \abs{z+w}$, skąd $\bigl|\abs{z} - \abs{w}\bigr| \mlr \abs{z+w}$.
+\end{enumerate}
+\end{rozszerzenie}
+
+% ======================================================================
+\subsection{Postać trygonometryczna, interpretacja geometryczna mnożenia i potęgowanie}\label{subsec:z1:tryg_pot}
+% ======================================================================
+
+\begin{defi}[Symbol Eulera i argument główny]\label{def:z1:euler_arg}
+Dla każdej liczby rzeczywistej $\varphi \in \R$ wprowadzamy \emph{symbol Eulera}:
+\[
+  e^{i\varphi} := \cos\varphi + i\sin\varphi.
+\]
+Każdą niezerową liczbę zespoloną $z \in \C \setminus \{0\}$ można zapisać w \emph{postaci trygonometrycznej} (oraz równoważnej \emph{postaci wykładniczej}):
+\[
+  z = \abs{z}\cdot\frac{z}{\abs{z}} = r(\cos\varphi + i\sin\varphi) = r e^{i\varphi},
+\]
+gdzie $r = \abs{z} > 0$, zaś $\varphi \in \R$ spełnia układ równań
+\[
+  \cos\varphi = \frac{x}{r}, \qquad \sin\varphi = \frac{y}{r} \qquad (x = r\cos\varphi,\; y = r\sin\varphi).
+\]
+Jedyną liczbę $\varphi \in [0, 2\pi)$ spełniającą ten warunek nazywamy \emph{argumentem głównym} liczby $z \neq 0$ i oznaczamy przez $\Arg(z) = \varphi$. Zbiór wszystkich argumentów liczby $z \neq 0$ ma postać $\arg(z) = \setof{\Arg(z) + 2k\pi}{k \in \Z}$. Dla $z = 0$ argument nie jest określony.
+\end{defi}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, scale=0.9]
+  % Panel lewy: okrąg jednostkowy i symbol Eulera
+  \begin{scope}
+    \draw[->] (-2.1,0) -- (2.3,0) node[right] {$x$};
+    \draw[->] (0,-2.0) -- (0,2.2) node[above] {$y$};
+    \draw[thick, gray!75] (0,0) circle (1.5);
+    \coordinate (E) at ({1.5*cos(50)},{1.5*sin(50)});
+    \draw[->, thick, blue!70!black] (0,0) -- (E) node[above right] {$e^{i\varphi}$};
+    \draw[dashed, gray!70] ({1.5*cos(50)},0) -- (E) -- (0,{1.5*sin(50)});
+    \draw[->, red!70!black] (0.45,0) arc (0:50:0.45);
+    \node[red!70!black] at (0.62,0.28) {$\varphi$};
+    \node[below] at ({1.5*cos(50)},-0.05) {\small$\cos\varphi$};
+    \node[left] at (-0.05,{1.5*sin(50)}) {\small$\sin\varphi$};
+    \node[above right] at (1.5,0) {\small$1$};
+    \fill (E) circle (1.6pt);
+  \end{scope}
+
+  % Panel prawy: z = |z| * (z/|z|)
+  \begin{scope}[xshift=7.0cm]
+    \draw[->] (-1.8,0) -- (3.6,0) node[right] {$x$};
+    \draw[->] (0,-1.8) -- (0,2.6) node[above] {$y$};
+    \draw[thick, gray!75] (0,0) circle (1.2);
+    \coordinate (U) at ({1.2*cos(35)},{1.2*sin(35)});
+    \coordinate (Z) at ({2.9*cos(35)},{2.9*sin(35)});
+    \draw[->, thick, blue!70!black] (0,0) -- (Z) node[above right] {$z = r e^{i\varphi}$};
+    \draw[->, very thick, green!50!black] (0,0) -- (U);
+    \node[above left, green!45!black] at ({0.95*cos(35)},{0.95*sin(35)+0.1}) {\small$\frac{z}{\abs{z}}$};
+    \draw[dashed, gray!70] ({2.9*cos(35)},0) -- (Z) -- (0,{2.9*sin(35)});
+    \draw[->, red!70!black] (0.55,0) arc (0:35:0.55);
+    \node[red!70!black] at (0.78,0.23) {$\varphi$};
+    \node[below] at ({2.9*cos(35)},-0.05) {\small$r\cos\varphi$};
+    \node[left] at (-0.05,{2.9*sin(35)}) {\small$r\sin\varphi$};
+    \fill (U) circle (1.6pt);
+    \fill (Z) circle (1.6pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{Symbol Eulera $e^{i\varphi}$ na okręgu jednostkowym (po lewej) oraz rozkład $z = \abs{z}\cdot\frac{z}{\abs{z}} = r e^{i\varphi}$ dla $z \neq 0$ (po prawej).}
+\label{fig:z1:euler}
+\end{figure}
+
+\begin{stw}[Własności symbolu Eulera]\label{stw:z1:wlasnosci_eulera}
+Dla dowolnych $\varphi, \varphi_1 \in \R$ zachodzą równości:
+\begin{enumerate}
+  \item $e^{i(\varphi + \varphi_1)} = e^{i\varphi} \cdot e^{i\varphi_1}$,
+  \item $e^{-i\varphi} = \bigl(e^{i\varphi}\bigr)^{-1} = \conj{e^{i\varphi}}$,
+  \item $\abs{e^{i\varphi}} = 1$ oraz $e^{i(\varphi + 2k\pi)} = e^{i\varphi}$ dla każdego $k \in \Z$.
+\end{enumerate}
+\end{stw}
+
+\begin{dow}
+Korzystając ze wzorów na cosinus i sinus sumy kątów, obliczamy:
+\begin{align*}
+  e^{i\varphi} \cdot e^{i\varphi_1}
+  &= (\cos\varphi + i\sin\varphi)(\cos\varphi_1 + i\sin\varphi_1) \\
+  &= (\cos\varphi\cos\varphi_1 - \sin\varphi\sin\varphi_1)
+     + i(\cos\varphi\sin\varphi_1 + \sin\varphi\cos\varphi_1) \\
+  &= \cos(\varphi + \varphi_1) + i\sin(\varphi + \varphi_1)
+   = e^{i(\varphi + \varphi_1)}.
+\end{align*}
+Własność (2) wynika z parzystości cosinusa i nieparzystości sinusa:
+\[
+  e^{-i\varphi} = \cos(-\varphi) + i\sin(-\varphi) = \cos\varphi - i\sin\varphi = \conj{e^{i\varphi}},
+\]
+a ponadto z (1) mamy $e^{i\varphi}\cdot e^{-i\varphi} = e^{i\cdot 0} = 1$, więc $e^{-i\varphi} = (e^{i\varphi})^{-1}$. Równości w (3) wynikają bezpośrednio z jedynki trygonometrycznej $\cos^2\varphi + \sin^2\varphi = 1$ oraz $2\pi$-okresowości funkcji $\cos$ i $\sin$.
+\end{dow}
+
+\paragraph{Interpretacja geometryczna mnożenia.}
+Niech $z = r e^{i\varphi}$ oraz $z_1 = r_1 e^{i\varphi_1}$ ($r = \abs{z} > 0$, $r_1 = \abs{z_1} > 0$). Na mocy Stwierdzenia~\ref{stw:z1:wlasnosci_eulera}:
+\[
+  z \cdot z_1 = r e^{i\varphi} \cdot r_1 e^{i\varphi_1} = (r \cdot r_1)\, e^{i(\varphi + \varphi_1)}.
+\]
+Geometrycznie mnożenie liczby $z$ przez $z_1$ polega więc na \emph{przemnożeniu modułów} (jednokładności o skali $r_1 = \abs{z_1}$) oraz \emph{dodaniu argumentów} (obrocie przeciwnie do ruchu wskazówek zegara o kąt $\varphi_1$). W przypadku argumentu głównego $\Arg(z\cdot z_1) \in [0, 2\pi)$ suma $\Arg(z) + \Arg(z_1)$ może wymagać redukcji modulo $2\pi$.
+
+\paragraph{Potęgowanie liczb zespolonych.}
+Dla $z = x + iy = r e^{i\varphi}$ oraz $n \in \N_0$ (a dla $z \neq 0$ również dla dowolnego $n \in \Z$) zachodzi wzór (zwany \emph{wzorem de Moivre'a}):
+\[
+  z^n = \bigl(r e^{i\varphi}\bigr)^n = r^n e^{in\varphi} = r^n\bigl(\cos(n\varphi) + i\sin(n\varphi)\bigr).
+\]
+
+\begin{rozszerzenie}[Dowód wzoru de Moivre'a i wzór na iloraz]
+\textbf{Dowód wzoru de Moivre'a:} Wykażemy, że $(e^{i\varphi})^n = e^{in\varphi}$ dla każdego $n \in \Z$ i $\varphi \in \R$.
+\begin{itemize}
+  \item Dla $n = 0$: $(e^{i\varphi})^0 = 1 = \cos 0 + i\sin 0 = e^{i\cdot 0}$.
+  \item Krok indukcyjny dla $n \wlr 0$: zakładając $(e^{i\varphi})^n = e^{in\varphi}$, ze Stwierdzenia~\ref{stw:z1:wlasnosci_eulera}(1) dostajemy
+  \[
+    (e^{i\varphi})^{n+1} = (e^{i\varphi})^n \cdot e^{i\varphi} = e^{in\varphi}\cdot e^{i\varphi} = e^{i(n+1)\varphi}.
+  \]
+  \item Dla $n < 0$: niech $m = -n > 0$. Ze Stwierdzenia~\ref{stw:z1:wlasnosci_eulera}(2) i udowodnionego przypadku dodatniego otrzymujemy
+  \[
+    (e^{i\varphi})^n = \bigl((e^{i\varphi})^{-1}\bigr)^m = \bigl(e^{-i\varphi}\bigr)^m = e^{im(-\varphi)} = e^{in\varphi}.
+  \]
+\end{itemize}
+Stąd dla $z = r e^{i\varphi} \neq 0$ i każdego $n \in \Z$ mamy $z^n = r^n (e^{i\varphi})^n = r^n e^{in\varphi}$.
+
+\medskip
+\noindent\textbf{Iloraz w postaci wykładniczej:} Dla $z_1 = r_1 e^{i\varphi_1}$ oraz $z_2 = r_2 e^{i\varphi_2} \neq 0$ zachodzi
+\[
+  \frac{z_1}{z_2} = z_1 \cdot z_2^{-1} = r_1 e^{i\varphi_1} \cdot \frac{1}{r_2} e^{-i\varphi_2} = \frac{r_1}{r_2}\, e^{i(\varphi_1 - \varphi_2)},
+\]
+tzn.\ moduły się dzielą, a argumenty odejmują.
+\end{rozszerzenie}
+
+\begin{przyklad}[Potęga liczby $1 + i$, s.~4]\label{przyk:z1:potega_2026}
+Obliczyć $(1 + i)^{2026}$.
+\end{przyklad}
+
+\begin{rozw}
+Wyznaczamy moduł i argument liczby $1 + i$: $\abs{1 + i} = \sqrt{1^2 + 1^2} = \sqrt{2}$, więc
+\[
+  1 + i = \sqrt{2}\!\left(\frac{\sqrt{2}}{2} + i\,\frac{\sqrt{2}}{2}\right)
+  = \sqrt{2}\!\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)
+  = \sqrt{2}\, e^{i\frac{\pi}{4}}.
+\]
+Podnosząc do potęgi $2026$ i korzystając z $2\pi$-okresowości symbolu Eulera, otrzymujemy:
+\begin{align*}
+  (1 + i)^{2026}
+  &= \bigl(\sqrt{2}\bigr)^{2026} \cdot e^{i\frac{\pi}{4}\cdot 2026}
+   = 2^{1013} \cdot e^{i\left(506 + \frac{1}{2}\right)\pi} \\
+  &= 2^{1013} \cdot \underbrace{e^{i\cdot 2\cdot 253\pi}}_{=\,1} \cdot e^{i\frac{\pi}{2}}
+   = 2^{1013} i.
+\end{align*}
+\end{rozw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, scale=1.05]
+  \draw[->] (-0.6,0) -- (2.2,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,2.0) node[above] {$y$};
+  \coordinate (P) at (1.3,1.3);
+  \draw[dashed, gray!70] (1.3,0) -- (P) -- (0,1.3);
+  \draw[->, thick, blue!70!black] (0,0) -- (P) node[above right] {$1 + i$};
+  \draw[->, red!70!black] (0.5,0) arc (0:45:0.5);
+  \node[red!70!black] at (0.76,0.28) {\small$\frac{\pi}{4}$};
+  \node[above left] at (0.62,0.68) {\small$\sqrt{2}$};
+  \node[below] at (1.3,0) {$1$};
+  \node[left] at (0,1.3) {$1$};
+  \fill (P) circle (1.6pt);
+\end{tikzpicture}
+\caption{Przedstawienie liczby $1 + i = \sqrt{2}\,e^{i\frac{\pi}{4}}$ na płaszczyźnie zespolonej.}
+\label{fig:z1:jeden_plus_i}
+\end{figure}
+
+% ======================================================================
+\subsection{Pierwiastkowanie liczb zespolonych}\label{subsec:z1:pierwiastki}
+% ======================================================================
+
+\begin{przyklad}[Pierwiastki trzeciego stopnia z jedynki --- metoda algebraiczna, s.~4--5]\label{przyk:z1:pierw3_1}
+Obliczyć wszystkie pierwiastki zespolone trzeciego stopnia z liczby $1$, tzn.\ wszystkie liczby zespolone $z = x + iy$ ($x, y \in \R$) spełniające równanie $z^3 = 1$.
+\end{przyklad}
+
+\begin{rozw}
+Rozwijamy lewą stronę równania $(x + iy)^3 = 1$:
+\begin{align*}
+  (x + iy)^3
+  &= x^3 + 3x^2(iy) + 3x(iy)^2 + (iy)^3 \\
+  &= (x^3 - 3xy^2) + i(3x^2y - y^3) = 1 + 0\cdot i.
+\end{align*}
+Porównując części rzeczywiste i urojone, dostajemy układ równań w $\R$:
+\[
+  \begin{cases}
+    x^3 - 3xy^2 = 1,\\
+    3x^2y - y^3 = 0
+  \end{cases}
+  \iff
+  \begin{cases}
+    x^3 - 3xy^2 = 1,\\
+    y(3x^2 - y^2) = 0.
+  \end{cases}
+\]
+Rozważamy dwa przypadki wynikające z drugiego równania:
+\begin{itemize}
+  \item \textbf{Przypadek 1:} $y = 0$. Wtedy pierwsze równanie przyjmuje postać $x^3 = 1$, co w $\R$ daje $x = 1$, czyli pierwiastek $z_3 = 1$.
+  \item \textbf{Przypadek 2:} $y \neq 0$. Wówczas $3x^2 - y^2 = 0$, czyli $y^2 = 3x^2$. Podstawiając do pierwszego równania, mamy
+  \[
+    x^3 - 3x\cdot 3x^2 = 1 \iff -8x^3 = 1 \iff x^3 = -\frac{1}{8} \iff x = -\frac{1}{2}.
+  \]
+  Stąd $y^2 = 3\cdot\frac{1}{4} = \frac{3}{4}$, a zatem $y = -\frac{\sqrt{3}}{2}$ lub $y = \frac{\sqrt{3}}{2}$.
+\end{itemize}
+Ostatecznie istnieją dokładnie trzy pierwiastki trzeciego stopnia z $1$:
+\[
+  z_1 = -\frac{1}{2} - i\,\frac{\sqrt{3}}{2}, \qquad
+  z_2 = -\frac{1}{2} + i\,\frac{\sqrt{3}}{2}, \qquad
+  z_3 = 1.
+\]
+\end{rozw}
+
+\begin{tw}[Wzór na pierwiastki $n$-tego stopnia z liczby zespolonej]\label{tw:z1:pierwiastki}
+Niech $n \in \N$, $n \wlr 1$, oraz niech $z = r e^{i\varphi} \in \C \setminus \{0\}$, gdzie $r = \abs{z} > 0$ i $\varphi \in \R$ (w szczególności można przyjąć $\varphi = \Arg(z) \in [0, 2\pi)$). Zbiór wszystkich pierwiastków $n$-tego stopnia z liczby $z$, tj.\ rozwiązań równania $w^n = z$, składa się z dokładnie $n$ parami różnych liczb zespolonych i zadaje się wzorem
+\[
+  \sqrt[n]{z} = \setof{\sqrt[n]{r}\, e^{i\frac{\varphi + 2k\pi}{n}}}{k = 0, 1, 2, \dots, n - 1},
+\]
+gdzie $\sqrt[n]{r} > 0$ oznacza pierwiastek arytmetyczny rzeczywisty z liczby dodatniej $r$. (Dla $z = 0$ jedynym rozwiązaniem równania $w^n = 0$ jest $w = 0$.)
+\end{tw}
+
+\begin{rozszerzenie}[Dowód Twierdzenia~\ref{tw:z1:pierwiastki} i interpretacja geometryczna pierwiastków]
+\begin{dow}[Dowód Twierdzenia~\ref{tw:z1:pierwiastki}]
+Dla $z = r e^{i\varphi} \neq 0$ każde rozwiązanie równania $w^n = z$ jest niezerowe, można je więc zapisać w postaci $w = \rho e^{i\psi}$ z $\rho > 0$ i $\psi \in \R$. Ze wzoru de Moivre'a równanie $w^n = z$ przyjmuje postać
+\[
+  \rho^n e^{in\psi} = r e^{i\varphi}.
+\]
+Dwie niezerowe liczby zespolone są równe wtedy i tylko wtedy, gdy mają równe moduły oraz ich argumenty różnią się o całkowitą wielokrotność $2\pi$:
+\[
+  \rho^n = r \quad\text{oraz}\quad n\psi = \varphi + 2k\pi \quad\text{dla pewnego } k \in \Z.
+\]
+Ponieważ $\rho, r > 0$, pierwsze równanie daje jednoznacznie $\rho = \sqrt[n]{r}$. Drugie równanie daje $\psi_k = \frac{\varphi + 2k\pi}{n}$ ($k \in \Z$), skąd $w_k = \sqrt[n]{r}\, e^{i\frac{\varphi + 2k\pi}{n}}$.
+
+Wykażemy, że liczby $w_0, w_1, \dots, w_{n-1}$ są parami różne i wyczerpują wszystkie wartości $w_k$ dla $k \in \Z$:
+\begin{itemize}
+  \item Dla dowolnych $k, l \in \Z$ zachodzi
+  \[
+    w_k = w_l \iff \frac{\varphi + 2k\pi}{n} - \frac{\varphi + 2l\pi}{n} \in 2\pi\Z \iff \frac{k - l}{n} \in \Z \iff n \mid (k - l).
+  \]
+  \item Jeśli $0 \mlr l < k \mlr n - 1$, to $0 < k - l < n$, więc $n \nmid (k - l)$, skąd $w_k \neq w_l$.
+  \item Dla dowolnego $k \in \Z$, dzieląc $k$ z resztą przez $n$, zapisujemy $k = qn + m$, gdzie $q \in \Z$ i $m \in \{0, 1, \dots, n-1\}$; wówczas $n \mid (k - m)$, więc $w_k = w_m$. \qedhere
+\end{itemize}
+\end{dow}
+
+\noindent\textbf{Interpretacja geometryczna:} Wszystkie $n$ pierwiastków $w_k = \sqrt[n]{r}\, e^{i\left(\frac{\varphi}{n} + k\cdot\frac{2\pi}{n}\right)}$ leży na okręgu o środku w początku układu i promieniu $\sqrt[n]{r}$, a argumenty kolejnych pierwiastków różnią się o stały kąt $\frac{2\pi}{n}$. Dla $n \wlr 3$ tworzą one zatem wierzchołki \emph{$n$-kąta foremnego} wpisanego w ten okrąg (dla $n = 2$ są to dwa punkty antypodyczne). W szczególności, znając jeden pierwiastek $w_0$, wszystkie pozostałe otrzymujemy przez kolejne obroty o kąt $\frac{2\pi}{n}$, tj.\ $w_k = w_0 \cdot e^{i\frac{2k\pi}{n}}$.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex, scale=0.9]
+  \draw[->] (-2.1,0) -- (2.3,0) node[right] {$x$};
+  \draw[->] (0,-2.0) -- (0,2.1) node[above] {$y$};
+  \draw[dashed, gray!70] (0,0) circle (1.5);
+  \coordinate (W0) at (1.5,0);
+  \coordinate (W1) at ({1.5*cos(120)},{1.5*sin(120)});
+  \coordinate (W2) at ({1.5*cos(240)},{1.5*sin(240)});
+  \draw[thick, blue!65!black, fill=blue!8, fill opacity=0.45] (W0) -- (W1) -- (W2) -- cycle;
+  \draw[->, blue!70!black] (0,0) -- (W0);
+  \draw[->, blue!70!black] (0,0) -- (W1);
+  \draw[->, blue!70!black] (0,0) -- (W2);
+  \fill[blue!70!black] (W0) circle (2pt) node[above right] {$w_0 = 1$};
+  \fill[blue!70!black] (W1) circle (2pt) node[above left] {$w_1 = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$};
+  \fill[blue!70!black] (W2) circle (2pt) node[below left] {$w_2 = -\frac{1}{2} - i\frac{\sqrt{3}}{2}$};
+  \draw[->, red!70!black] (0.5,0) arc (0:120:0.5);
+  \node[red!70!black] at (0.28,0.68) {\small$\frac{2\pi}{3}$};
+\end{tikzpicture}
+\end{center}
+\end{rozszerzenie}
+
+% ======================================================================
+\subsection{Zadania i ćwiczenia rachunkowe}\label{subsec:z1:cwiczenia}
+% ======================================================================
+
+\begin{zadanie}[Część rzeczywista i urojona ilorazu, s.~5]\label{zad:z1:iloraz}
+Obliczyć część rzeczywistą i część urojoną liczby
+\[
+  z = \frac{2 + 3i}{5 - 2i}.
+\]
+\end{zadanie}
+
+\begin{rozw}
+Mnożymy licznik i mianownik przez sprzężenie mianownika, tj.\ $5 + 2i$:
+\[
+  z = \frac{2 + 3i}{5 - 2i}\cdot\frac{5 + 2i}{5 + 2i}
+  = \frac{10 + 4i + 15i + 6i^2}{5^2 + 2^2}
+  = \frac{10 + 19i - 6}{29}
+  = \frac{4}{29} + \frac{19}{29}i.
+\]
+Zatem $\re(z) = \frac{4}{29}$ oraz $\im(z) = \frac{19}{29}$.
+\end{rozw}
+
+Na ćwiczeniach (s.~5) rozpoczęto tabelę wartości funkcji trygonometrycznych dla kątów podstawowych ($0$, $\frac{\pi}{6}$, $\frac{\pi}{4}$, \ldots) z poleceniem uzupełnienia jej samodzielnie w przedziale $[0, 2\pi)$ (w szczególności zauważono $2\pi - \frac{\pi}{6} = \frac{11\pi}{6}$).
+
+\begin{rozszerzenie}[Uzupełniona tabela wartości $\cos\varphi$ i $\sin\varphi$ dla kątów specjalnych z przedziału $[0, 2\pi)$]
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\footnotesize
+\begin{tabular}{@{}c|cccc|cccc@{}}
+\toprule
+$\varphi$ & $0$ & $\frac{\pi}{6}$ & $\frac{\pi}{4}$ & $\frac{\pi}{3}$ & $\frac{\pi}{2}$ & $\frac{2\pi}{3}$ & $\frac{3\pi}{4}$ & $\frac{5\pi}{6}$ \\
+\midrule
+$\cos\varphi$ & $1$ & $\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{1}{2}$ & $0$ & $-\frac{1}{2}$ & $-\frac{\sqrt{2}}{2}$ & $-\frac{\sqrt{3}}{2}$ \\
+$\sin\varphi$ & $0$ & $\frac{1}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{3}}{2}$ & $1$ & $\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{1}{2}$ \\
+\midrule\midrule
+$\varphi$ & $\pi$ & $\frac{7\pi}{6}$ & $\frac{5\pi}{4}$ & $\frac{4\pi}{3}$ & $\frac{3\pi}{2}$ & $\frac{5\pi}{3}$ & $\frac{7\pi}{4}$ & $\frac{11\pi}{6}$ \\
+\midrule
+$\cos\varphi$ & $-1$ & $-\frac{\sqrt{3}}{2}$ & $-\frac{\sqrt{2}}{2}$ & $-\frac{1}{2}$ & $0$ & $\frac{1}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{3}}{2}$ \\
+$\sin\varphi$ & $0$ & $-\frac{1}{2}$ & $-\frac{\sqrt{2}}{2}$ & $-\frac{\sqrt{3}}{2}$ & $-1$ & $-\frac{\sqrt{3}}{2}$ & $-\frac{\sqrt{2}}{2}$ & $-\frac{1}{2}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{rozszerzenie}
+
+\begin{zadanie}[Potęgowanie z wykorzystaniem postaci trygonometrycznej, s.~6]\label{zad:z1:potega13}
+Obliczyć $z^{13}$ dla $z = \frac{\sqrt{3}}{2} - \frac{1}{2}i$.
+\end{zadanie}
+
+\begin{rozw}
+Obliczamy moduł: $\abs{z} = \sqrt{\frac{3}{4} + \frac{1}{4}} = 1$. Z warunków $\cos\varphi = \frac{\sqrt{3}}{2}$ oraz $\sin\varphi = -\frac{1}{2}$ wyznaczamy argument główny $\varphi = 2\pi - \frac{\pi}{6} = \frac{11\pi}{6}$ (czwarta ćwiartka). Stąd ze wzoru de Moivre'a:
+\begin{align*}
+  z^{13}
+  &= 1^{13}\!\left(\cos\!\left(\frac{11\pi}{6}\cdot 13\right) + i\sin\!\left(\frac{11\pi}{6}\cdot 13\right)\right) \\
+  &= \cos\frac{143\pi}{6} + i\sin\frac{143\pi}{6}
+   = \cos\!\left(22\pi + \frac{11\pi}{6}\right) + i\sin\!\left(22\pi + \frac{11\pi}{6}\right) \\
+  &= \cos\frac{11\pi}{6} + i\sin\frac{11\pi}{6}
+   = \frac{\sqrt{3}}{2} - \frac{1}{2}i = z.
+\end{align*}
+(Uwaga: korzystając z argumentu ujemnego $-\frac{\pi}{6}$, rachunek jest jeszcze krótszy: $z^{13} = e^{-i\frac{13\pi}{6}} = e^{-2\pi i}\cdot e^{-i\frac{\pi}{6}} = z$.)
+\end{rozw}
+
+\begin{zadanie}[Pierwiastki czwartego stopnia z liczby $2i$, s.~6--7]\label{zad:z1:pierw4_2i}
+Obliczyć wszystkie pierwiastki czwartego stopnia z liczby $z = 2i$, a następnie wyznaczyć ich dokładną postać algebraiczną.
+\end{zadanie}
+
+\begin{rozw}
+Dla $z = 0 + 2i$ mamy $r = \abs{z} = \sqrt{0^2 + 2^2} = 2$. Z układu
+\[
+  \cos\varphi = \frac{0}{2} = 0, \qquad \sin\varphi = \frac{2}{2} = 1
+\]
+otrzymujemy jednoznacznie $\varphi = \frac{\pi}{2} \in [0, 2\pi)$, więc $z = 2\left(\cos\frac{\pi}{2} + i\sin\frac{\pi}{2}\right) = 2 e^{i\frac{\pi}{2}}$.
+
+Z Twierdzenia~\ref{tw:z1:pierwiastki} pierwiastki czwartego stopnia z $2i$ zadają się wzorem
+\[
+  w_k = \sqrt[4]{2}\, e^{i\frac{\frac{\pi}{2} + 2k\pi}{4}}
+  = \sqrt[4]{2}\!\left(\cos\frac{(4k + 1)\pi}{8} + i\sin\frac{(4k + 1)\pi}{8}\right),
+  \qquad k = 0, 1, 2, 3.
+\]
+Wypisując kolejne wartości parametru $k$:
+\begin{align*}
+  k = 0:\quad w_0 &= \sqrt[4]{2}\!\left(\cos\frac{\pi}{8} + i\sin\frac{\pi}{8}\right), &
+  k = 2:\quad w_2 &= \sqrt[4]{2}\!\left(\cos\frac{9\pi}{8} + i\sin\frac{9\pi}{8}\right), \\
+  k = 1:\quad w_1 &= \sqrt[4]{2}\!\left(\cos\frac{5\pi}{8} + i\sin\frac{5\pi}{8}\right), &
+  k = 3:\quad w_3 &= \sqrt[4]{2}\!\left(\cos\frac{13\pi}{8} + i\sin\frac{13\pi}{8}\right).
+\end{align*}
+
+Aby zapisać te pierwiastki w postaci algebraicznej, wyznaczymy najpierw $e^{i\frac{\pi}{8}} = x + iy$ ($x, y \in \R$). Ponieważ $\frac{\pi}{8} \in \left(0, \frac{\pi}{2}\right)$, z góry wiemy, że $x = \cos\frac{\pi}{8} > 0$ oraz $y = \sin\frac{\pi}{8} > 0$. Podnosząc obie strony do kwadratu, dostajemy
+\[
+  (x + iy)^2 = e^{i\frac{\pi}{4}} = \frac{\sqrt{2}}{2} + i\,\frac{\sqrt{2}}{2},
+\]
+czyli $(x^2 - y^2) + 2ixy = \frac{\sqrt{2}}{2} + i\frac{\sqrt{2}}{2}$. Stąd mamy układ równań
+\[
+  \begin{cases}
+    x^2 - y^2 = \dfrac{\sqrt{2}}{2},\\[6pt]
+    2xy = \dfrac{\sqrt{2}}{2}.
+  \end{cases}
+\]
+Ponieważ $x > 0$ (w szczególności $x \neq 0$), z drugiego równania otrzymujemy $y = \frac{\sqrt{2}}{4x}$, skąd $y^2 = \frac{1}{8x^2}$. Podstawiając do pierwszego równania i mnożąc obustronnie przez $8x^2 > 0$, dostajemy równanie dwukwadratowe:
+\[
+  x^2 - \frac{1}{8x^2} = \frac{\sqrt{2}}{2}
+  \iff 8x^4 - 4\sqrt{2}\,x^2 - 1 = 0.
+\]
+Kładąc $t = x^2 > 0$, mamy $8t^2 - 4\sqrt{2}\,t - 1 = 0$ o wyróżniku $\Delta = (-4\sqrt{2})^2 - 4\cdot 8\cdot(-1) = 32 + 32 = 64$, czyli $\sqrt{\Delta} = 8$. Pierwiastki równania kwadratowego to:
+\[
+  t_1 = \frac{4\sqrt{2} - 8}{16} = \frac{\sqrt{2} - 2}{4} < 0 \quad (\text{odrzucamy, bo } t = x^2 > 0),
+  \qquad
+  t_2 = \frac{4\sqrt{2} + 8}{16} = \frac{2 + \sqrt{2}}{4} > 0.
+\]
+Uwzględniając warunek $x > 0$, otrzymujemy jednoznacznie:
+\[
+  x = \cos\frac{\pi}{8} = \sqrt{\frac{2 + \sqrt{2}}{4}} = \frac{\sqrt{2 + \sqrt{2}}}{2},
+\]
+a stąd (uwalniając mianownik od niewymierności):
+\[
+  y = \sin\frac{\pi}{8} = \frac{\sqrt{2}}{4x}
+  = \frac{\sqrt{2}}{2\sqrt{2 + \sqrt{2}}}
+  = \frac{\sqrt{2}\sqrt{2 - \sqrt{2}}}{2\sqrt{4 - 2}}
+  = \frac{\sqrt{2 - \sqrt{2}}}{2}.
+\]
+Zauważając, że $w_1 = i w_0$, $w_2 = -w_0$ oraz $w_3 = -i w_0$ (kolejne obroty o $\frac{\pi}{2}$), otrzymujemy pełną postać algebraiczną wszystkich czterech pierwiastków:
+\begin{align*}
+  w_0 &= \frac{\sqrt[4]{2}}{2}\!\left(\sqrt{2 + \sqrt{2}} + i\sqrt{2 - \sqrt{2}}\right), &
+  w_1 &= \frac{\sqrt[4]{2}}{2}\!\left(-\sqrt{2 - \sqrt{2}} + i\sqrt{2 + \sqrt{2}}\right), \\
+  w_2 &= \frac{\sqrt[4]{2}}{2}\!\left(-\sqrt{2 + \sqrt{2}} - i\sqrt{2 - \sqrt{2}}\right), &
+  w_3 &= \frac{\sqrt[4]{2}}{2}\!\left(\sqrt{2 - \sqrt{2}} - i\sqrt{2 + \sqrt{2}}\right).
+\end{align*}
+\end{rozw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, scale=0.9]
+  \draw[->] (-2.2,0) -- (2.3,0) node[right] {$x$};
+  \draw[->] (0,-2.1) -- (0,2.2) node[above] {$y$};
+  \draw[dashed, gray!70] (0,0) circle (1.5);
+  \coordinate (A0) at ({1.5*cos(22.5)},{1.5*sin(22.5)});
+  \coordinate (A1) at ({1.5*cos(112.5)},{1.5*sin(112.5)});
+  \coordinate (A2) at ({1.5*cos(202.5)},{1.5*sin(202.5)});
+  \coordinate (A3) at ({1.5*cos(292.5)},{1.5*sin(292.5)});
+  \draw[thick, blue!65!black, fill=blue!8, fill opacity=0.4] (A0) -- (A1) -- (A2) -- (A3) -- cycle;
+  \foreach \p in {A0,A1,A2,A3} {\draw[->, blue!70!black] (0,0) -- (\p); \fill[blue!70!black] (\p) circle (2pt);}
+  \node[above right] at (A0) {$w_0$};
+  \node[above left] at (A1) {$w_1$};
+  \node[below left] at (A2) {$w_2$};
+  \node[below right] at (A3) {$w_3$};
+  \draw[->, red!70!black] (0.55,0) arc (0:22.5:0.55);
+  \node[red!70!black] at (0.85,0.18) {\scriptsize$\frac{\pi}{8}$};
+  \node[below right, gray!60!black] at (1.5,0) {\scriptsize$\sqrt[4]{2}$};
+\end{tikzpicture}
+\caption{Cztery pierwiastki czwartego stopnia z liczby $2i$ jako wierzchołki kwadratu wpisanego w okrąg o promieniu $\sqrt[4]{2}$.}
+\label{fig:z1:pierw4_2i}
+\end{figure}
+
+Przed kolejnym zadaniem zestawiono na ćwiczeniach (s.~8) podstawowe własności sprzężenia zespolonego.
+
+\begin{stw}[Własności sprzężenia zespolonego, s.~8]\label{stw:z1:wlasnosci_sprzezenia}
+Dla dowolnych liczb zespolonych $z, z_1 \in \C$ oraz liczb rzeczywistych $\alpha, \varphi \in \R$ zachodzą równości:
+\begin{enumerate}
+  \item $\conj{z + z_1} = \conj{z} + \conj{z_1}$,
+  \item $\conj{z \cdot z_1} = \conj{z} \cdot \conj{z_1}$, a przez indukcję $\conj{z^n} = (\conj{z})^n$ dla $n \in \N_0$ (oraz dla $n \in \Z$, jeśli $z \neq 0$),
+  \item $\conj{\alpha \cdot z} = \alpha \cdot \conj{z}$ (wynika z (2), gdyż $\conj{\alpha} = \alpha$ dla $\alpha \in \R$),
+  \item $\conj{\conj{z}} = z$ oraz $\conj{e^{i\varphi}} = e^{-i\varphi}$.
+\end{enumerate}
+\end{stw}
+
+\begin{dow}[Dowód własności (2)]
+Niech $z = x + iy$ oraz $z_1 = x_1 + iy_1$ ($x, y, x_1, y_1 \in \R$). Wówczas
+\[
+  z \cdot z_1 = (xx_1 - yy_1) + i(xy_1 + yx_1),
+\]
+skąd
+\[
+  \conj{z \cdot z_1} = (xx_1 - yy_1) - i(xy_1 + yx_1).
+\]
+Z drugiej strony $\conj{z} = x - iy$ i $\conj{z_1} = x_1 - iy_1$, więc
+\[
+  \conj{z} \cdot \conj{z_1} = (x - iy)(x_1 - iy_1) = (xx_1 - yy_1) - i(xy_1 + yx_1).
+\]
+Porównanie obu wyrażeń daje $\conj{z \cdot z_1} = \conj{z} \cdot \conj{z_1}$.
+\end{dow}
+
+\begin{zadanie}[Równanie ze sprzężeniem, s.~8--9]\label{zad:z1:rownanie_z6}
+Rozwiązać w zbiorze liczb zespolonych równanie
+\[
+  z^6 = (\conj{z} + 1)^6.
+\]
+\end{zadanie}
+
+\begin{rozw}
+\textbf{Krok 1 (warunek konieczny).} Sprzęgając obustronnie równanie $z^6 = (\conj{z} + 1)^6$ i korzystając ze Stwierdzenia~\ref{stw:z1:wlasnosci_sprzezenia}, otrzymujemy
+\[
+  \conj{z}^6 = \conj{(\conj{z} + 1)^6} = \bigl(\conj{\conj{z} + 1}\bigr)^6 = (\conj{\conj{z}} + \conj{1})^6 = (z + 1)^6.
+\]
+Rozważamy dwa równoważne sposoby wyznaczenia warunku koniecznego (oba przedstawione na ćwiczeniach):
+
+\emph{Sposób I (postać wykładnicza).} Podstawiając $z = r e^{i\varphi}$ ($r = \abs{z} \wlr 0$) oraz $\conj{z} = r e^{-i\varphi}$, dostajemy układ:
+\[
+  \begin{cases}
+    r^6 e^{6i\varphi} = (r e^{-i\varphi} + 1)^6,\\
+    r^6 e^{-6i\varphi} = (r e^{i\varphi} + 1)^6.
+  \end{cases}
+\]
+Mnożąc oba równania stronami, otrzymujemy:
+\[
+  r^{12} = \bigl[(r e^{-i\varphi} + 1)(r e^{i\varphi} + 1)\bigr]^6
+  = \bigl(r^2 + r(e^{-i\varphi} + e^{i\varphi}) + 1\bigr)^6
+  = (r^2 + 2r\cos\varphi + 1)^6.
+\]
+Ponieważ $r^2 \wlr 0$ oraz $r^2 + 2r\cos\varphi + 1 = (r\cos\varphi + 1)^2 + (r\sin\varphi)^2 = \abs{z + 1}^2 \wlr 0$, wyciągnięcie arytmetycznego pierwiastka szóstego stopnia daje bezpośrednio
+\[
+  r^2 = r^2 + 2r\cos\varphi + 1 \iff 2r\cos\varphi = -1 \iff \re(z) = r\cos\varphi = -\frac{1}{2}.
+\]
+(Gdyby formalnie dopuścić przypadek $r^2 = -(r^2 + 2r\cos\varphi + 1)$, czyli $2r^2 + 2r\cos\varphi + 1 = 0$, to jako równanie kwadratowe zmiennej $r \in \R$ ma ono wyróżnik $\Delta = 4\cos^2\varphi - 8 < 0$, więc nie posiada rozwiązań rzeczywistych.)
+
+\emph{Sposób II (rachunek na modułach i sprzężeniach).} Mnożąc stronami równania $z^6 = (\conj{z} + 1)^6$ oraz $\conj{z}^6 = (z + 1)^6$, dla $z = x + iy$ ($x, y \in \R$) mamy od razu:
+\[
+  \abs{z}^{12} = \bigl((\conj{z} + 1)(z + 1)\bigr)^6 = (\abs{z}^2 + z + \conj{z} + 1)^6 = (\abs{z}^2 + 2x + 1)^6.
+\]
+Ponieważ $\abs{z}^2 \wlr 0$ oraz $\abs{z}^2 + 2x + 1 = \abs{z + 1}^2 \wlr 0$, otrzymujemy
+\[
+  \abs{z}^2 = \abs{z}^2 + 2x + 1 \iff 2x + 1 = 0 \iff x = -\frac{1}{2}.
+\]
+Geometrycznie warunek $\abs{z} = \abs{\conj{z} + 1} = \abs{z + 1} = \abs{z - (-1)}$ opisuje symetralną odcinka o końcach $0$ i $-1$, czyli prostą pionową $\re(z) = -\frac{1}{2}$.
+
+\medskip
+\noindent\textbf{Krok 2 (warunek wystarczający --- sprawdzenie).} Niech teraz $z = -\frac{1}{2} + iy$ będzie \emph{dowolną} liczbą z prostej $\re(z) = -\frac{1}{2}$ ($y \in \R$). Wówczas
+\[
+  \conj{z} + 1 = \left(-\frac{1}{2} - iy\right) + 1 = \frac{1}{2} - iy = -\left(-\frac{1}{2} + iy\right) = -z,
+\]
+skąd
+\[
+  (\conj{z} + 1)^6 = (-z)^6 = (-1)^6 z^6 = z^6.
+\]
+Zatem każda liczba spełniająca warunek $\re(z) = -\frac{1}{2}$ jest rozwiązaniem wyjściowego równania. Ostatecznie zbiorem rozwiązań jest cała prosta
+\[
+  S = \setof{z \in \C}{\re(z) = -\frac{1}{2}} = \setof{-\frac{1}{2} + iy}{y \in \R}.
+\]
+\end{rozw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, scale=0.9]
+  \draw[->] (-2.4,0) -- (2.0,0) node[right] {$x$};
+  \draw[->] (0,-1.8) -- (0,2.0) node[above] {$y$};
+  \draw[very thick, blue!70!black] (-0.9,-1.7) -- (-0.9,1.8) node[above] {$\re(z) = -\frac{1}{2}$};
+  \fill (-1.8,0) circle (1.6pt) node[below left] {$-1$};
+  \fill (0,0) circle (1.6pt) node[below right] {$0$};
+  \node[below left, blue!70!black] at (-0.9,-0.05) {$-\frac{1}{2}$};
+\end{tikzpicture}
+\caption{Zbiór rozwiązań równania $z^6 = (\conj{z} + 1)^6$: prosta pionowa $\re(z) = -\frac{1}{2}$ (symetralna odcinka $[-1, 0]$).}
+\label{fig:z1:prosta_rownanie}
+\end{figure}
+
+% ======================================================================
+\subsection{Dygresja z algebry liniowej: odwzorowania \texorpdfstring{$\R$}{R}-liniowe a \texorpdfstring{$\C$}{C}-liniowe}\label{subsec:z1:algebra}
+% ======================================================================
+
+Przechodząc do teorii funkcji holomorficznych, utożsamiamy ciało liczb zespolonych $\C$ z płaszczyzną $\R^2$ poprzez przyporządkowanie $z = x + iy \leftrightarrow \begin{bmatrix} x \\ y \end{bmatrix}$. Przy tym utożsamieniu:
+\begin{itemize}
+  \item $\R^2$ jest \emph{dwuwymiarową} przestrzenią liniową nad ciałem $\R$,
+  \item $\C$ jest \emph{jednowymiarową} przestrzenią liniową nad ciałem $\C$.
+\end{itemize}
+
+\begin{uwaga}[Konwencja strzałek, s.~11]\label{uw:z1:strzalki}
+Symbol ,,$\to$'' służy do wskazania dziedziny i przeciwdziedziny odwzorowania (na jaki zbiór przekształcany jest dany zbiór, np.\ $\fun{L}{\R^2}{\R^2}$), natomiast symbol ,,$\mapsto$'' wskazuje, na jaki element przechodzi konkretny argument (np.\ $z \mapsto z_1 \cdot z$).
+\end{uwaga}
+
+Rozważmy dowolne odwzorowanie $\R$-liniowe $\fun{L}{\R^2}{\R^2}$. W bazie standardowej ma ono macierz $L = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ ($a, b, c, d \in \R$) i działa według wzoru
+\[
+  L \cdot \begin{bmatrix} x \\ y \end{bmatrix}
+  = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix}
+  = \begin{bmatrix} ax + by \\ cx + dy \end{bmatrix}.
+\]
+Stawiamy kluczowe pytanie: \emph{kiedy takie odwzorowanie $\R$-liniowe (interpretowane jako funkcja z $\C$ w $\C$) jest liniowe nad ciałem $\C$?}
+
+Zauważmy najpierw, że dla ustalonej liczby $z_1 = x_1 + iy_1 \in \C$ operacja mnożenia przez $z_1$, tj.\ $z \mapsto z_1 \cdot z$, jest odwzorowaniem $\R$-liniowym (bo $z_1(\alpha z) = \alpha(z_1 z)$ dla $\alpha \in \R$ oraz $z_1(z' + z'') = z_1 z' + z_1 z''$) i w bazie standardowej $\R^2$ wyraża się macierzą:
+\[
+  \begin{bmatrix} x \\ y \end{bmatrix}
+  \longmapsto
+  \begin{bmatrix} x_1 x - y_1 y \\ y_1 x + x_1 y \end{bmatrix}
+  = \begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix},
+  \qquad\text{czyli}\qquad
+  L_1 = \begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix}.
+\]
+
+\begin{stw}[Charakteryzacja odwzorowań $\C$-liniowych z $\C$ w $\C$]\label{stw:z1:C_liniowosc}
+Dla odwzorowania $\R$-liniowego $\fun{L}{\R^2}{\R^2}$ o macierzy $L = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ następujące warunki są równoważne:
+\begin{enumerate}
+  \item $L$ jest odwzorowaniem liniowym nad ciałem $\C$, tzn.\ $L(z_1 z) = z_1 L(z)$ dla wszystkich $z_1, z \in \C$;
+  \item macierz $L$ jest przemienna ze wszystkimi macierzami postaci $L_1 = \begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix}$ ($x_1, y_1 \in \R$);
+  \item $L$ jest mnożeniem przez pewną stałą zespoloną $z_1 = x_1 + iy_1 \in \C$, tj.\ $L(z) = z_1 \cdot z$, równoważnie
+  \[
+    L = \begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix}
+    \quad\text{dla pewnych } x_1, y_1 \in \R
+    \qquad (\text{tj. } a = d \text{ oraz } b = -c).
+  \]
+\end{enumerate}
+\end{stw}
+
+\begin{dow}
+Równoważność (1) $\iff$ (2) wynika bezpośrednio z definicji: skoro $L$ jest już addytywne, to jest $\C$-liniowe wtedy i tylko wtedy, gdy $L(z_1 z) = z_1 L(z)$ dla wszystkich $z_1, z \in \C$, co w zapisie macierzowym oznacza $L \cdot L_1 = L_1 \cdot L$ dla każdej macierzy $L_1 = \begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix}$.
+
+\emph{(1) $\Rightarrow$ (3):} Jeśli $L$ jest $\C$-liniowe, to dla każdego $z \in \C$ mamy $L(z) = L(z \cdot 1) = z \cdot L(1) = z_1 \cdot z$, gdzie $z_1 := L(1) = x_1 + iy_1$. Zatem macierz $L$ ma postać $\begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix}$.
+(Alternatywnie, z (2) w szczególności $L$ jest przemienne z macierzą mnożenia przez $i$, czyli $J = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$:
+\[
+  LJ = \begin{bmatrix} a & b \\ c & d \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} = \begin{bmatrix} b & -a \\ d & -c \end{bmatrix}, \qquad
+  JL = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} a & b \\ c & d \end{bmatrix} = \begin{bmatrix} -c & -d \\ a & b \end{bmatrix},
+\]
+skąd porównanie wyrazów daje $a = d$ oraz $b = -c$.)
+
+\emph{(3) $\Rightarrow$ (2):} Niech $A = \begin{bmatrix} x & -y \\ y & x \end{bmatrix}$ oraz $B = \begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix}$. Bezpośrednie mnożenie macierzy daje
+\begin{align*}
+  A \cdot B
+  &= \begin{bmatrix} x & -y \\ y & x \end{bmatrix} \begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix}
+   = \begin{bmatrix} xx_1 - yy_1 & -(xy_1 + yx_1) \\ yx_1 + xy_1 & -yy_1 + xx_1 \end{bmatrix} \\
+  &= \begin{bmatrix} x_1x - y_1y & -(x_1y + y_1x) \\ y_1x + x_1y & x_1x - y_1y \end{bmatrix}
+   = \begin{bmatrix} x_1 & -y_1 \\ y_1 & x_1 \end{bmatrix} \begin{bmatrix} x & -y \\ y & x \end{bmatrix}
+   = B \cdot A. \qedhere
+\end{align*}
+\end{dow}
+
+% ======================================================================
+\subsection{Przypomnienie z analizy rzeczywistej: różniczkowalność w \texorpdfstring{$\R^2$}{R2}}\label{subsec:z1:analiza_R2}
+% ======================================================================
+
+Niech $U \subs \R^2$ będzie zbiorem otwartym (w notatkach rozważano w szczególności $U = \R^2$).
+
+\begin{defi}[Różniczkowalność w sensie rzeczywistym / Frécheta, s.~12]\label{def:z1:rozniczkowalnosc_R2}
+Funkcja $\fun{f}{U}{\R^2}$ jest \emph{różniczkowalna (w sensie rzeczywistym)} w punkcie $a = \begin{bmatrix} a_1 \\ a_2 \end{bmatrix} \in U$, jeśli istnieje odwzorowanie liniowe $\fun{L}{\R^2}{\R^2}$ takie, że dla przyrostów $\Delta x = \begin{bmatrix} \Delta x_1 \\ \Delta x_2 \end{bmatrix} \in \R^2$ (dostatecznie małych, aby $a + \Delta x \in U$) zachodzi rozwinięcie
+\[
+  f(a + \Delta x) = f(a) + L \cdot \Delta x + R(a, \Delta x),
+\]
+gdzie reszta $R(a, \Delta x)$ spełnia warunek
+\[
+  \lim_{\Delta x \to 0} \frac{\norm{R(a, \Delta x)}}{\norm{\Delta x}} = 0,
+  \qquad \norm{\Delta x} = \sqrt{(\Delta x_1)^2 + (\Delta x_2)^2}.
+\]
+Odwzorowanie liniowe $L$ (wyznaczone jednoznacznie) nazywamy \emph{pochodną (mocną)} lub \emph{różniczką} funkcji $f$ w punkcie $a$.
+\end{defi}
+
+\begin{defi}[Pochodna kierunkowa, s.~12--13]\label{def:z1:pochodna_kierunkowa}
+\emph{Pochodną kierunkową} funkcji $\fun{f}{U}{\R^2}$ w kierunku wektora $k \in \R^2 \setminus \{0\}$ w punkcie $a \in U$ nazywamy granicę (o ile istnieje):
+\[
+  \nabla_k f(a) := \lim_{t \to 0} \frac{f(a + tk) - f(a)}{t}.
+\]
+Zapisując funkcję wektorową w postaci współrzędnościowej $f(x) = \begin{bmatrix} u(x) \\ v(x) \end{bmatrix}$, mamy równoważnie:
+\[
+  \nabla_k f(a) =
+  \begin{bmatrix}
+    \displaystyle\lim_{t \to 0} \frac{u(a + tk) - u(a)}{t} \\[10pt]
+    \displaystyle\lim_{t \to 0} \frac{v(a + tk) - v(a)}{t}
+  \end{bmatrix}.
+\]
+\end{defi}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, scale=1.0]
+  \draw[gray!70, thick] (-1.2,-0.55) -- (4.2,1.95);
+  \coordinate (A) at (0.3,0.14);
+  \coordinate (K) at (1.8,0.84);
+  \coordinate (ATK) at (3.2,1.49);
+  \draw[->, very thick, blue!70!black] (A) -- (K) node[midway, below right] {$k$};
+  \fill[red!70!black] (A) circle (2pt) node[below right] {$a$};
+  \fill[blue!70!black] (ATK) circle (2pt) node[below right] {$a + tk$};
+\end{tikzpicture}
+\caption{Interpretacja geometryczna prostej $t \mapsto a + tk$ występującej w definicji pochodnej kierunkowej $\nabla_k f(a)$.}
+\label{fig:z1:poch_kier}
+\end{figure}
+
+\begin{tw}[Istnienie pochodnych kierunkowych funkcji różniczkowalnej, s.~13]\label{tw:z1:istnienie_kierunkowej}
+Jeśli funkcja $\fun{f}{U}{\R^2}$ jest różniczkowalna w punkcie $a \in U$ z pochodną $L$, to dla dowolnego wektora $k \in \R^2 \setminus \{0\}$ istnieje pochodna kierunkowa $\nabla_k f(a)$ i wyraża się wzorem
+\[
+  \nabla_k f(a) = L \cdot k.
+\]
+\end{tw}
+
+\begin{dow}
+Dla dostatecznie małych $t \in \R \setminus \{0\}$ podstawiamy $\Delta x = tk$ w Definicji~\ref{def:z1:rozniczkowalnosc_R2} i korzystamy z $\R$-liniowości $L$:
+\[
+  \frac{f(a + tk) - f(a)}{t}
+  = \frac{L \cdot (tk) + R(a, tk)}{t}
+  = L \cdot k + \frac{R(a, tk)}{t}.
+\]
+Szacujemy normę składnika resztowego:
+\[
+  \norm{\frac{R(a, tk)}{t}}
+  = \frac{\norm{R(a, tk)}}{\abs{t}}
+  = \frac{\norm{R(a, tk)}\cdot\norm{k}}{\abs{t}\cdot\norm{k}}
+  = \frac{\norm{R(a, tk)}}{\norm{tk}}\cdot\norm{k}
+  \xrightarrow{t \to 0} 0 \cdot \norm{k} = 0,
+\]
+gdyż $tk \to 0$ przy $t \to 0$. Zatem $\frac{R(a, tk)}{t} \to 0$, skąd $\nabla_k f(a) = \lim_{t \to 0}\frac{f(a + tk) - f(a)}{t} = L \cdot k$.
+\end{dow}
+
+\begin{defi}[Pochodne cząstkowe, s.~13]\label{def:z1:poch_czastkowe}
+\emph{Pochodną cząstkową} funkcji $f$ w punkcie $a \in U$ po zmiennej $x_j$ ($j \in \{1, 2\}$) nazywamy pochodną kierunkową $\nabla_{e_j} f(a)$ w kierunku wektora bazy standardowej $e_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ lub $e_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$:
+\[
+  \nabla_{e_1} f(a) = \pdv{f}{x_1}(a) = \pdv{f}{x}(a),
+  \qquad
+  \nabla_{e_2} f(a) = \pdv{f}{x_2}(a) = \pdv{f}{y}(a).
+\]
+\end{defi}
+
+\begin{wn}[Macierz Jacobiego pochodnej $L$, s.~14]\label{wn:z1:jacobian}
+Jeśli $f = \begin{bmatrix} u \\ v \end{bmatrix}$ jest różniczkowalna w punkcie $a \in U$, to macierz jej pochodnej $L$ w bazie standardowej ma postać (tzw.\ \emph{macierz Jacobiego}):
+\[
+  L = \begin{bmatrix}
+    \pdv{u}{x}(a) & \pdv{u}{y}(a) \\[6pt]
+    \pdv{v}{x}(a) & \pdv{v}{y}(a)
+  \end{bmatrix}.
+\]
+\end{wn}
+
+\begin{dow}
+Niech $L = \begin{bmatrix} \alpha & \beta \\ \gamma & \delta \end{bmatrix}$. Z Twierdzenia~\ref{tw:z1:istnienie_kierunkowej} oraz Definicji~\ref{def:z1:poch_czastkowe} otrzymujemy:
+\[
+  L \cdot e_1 = L \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} \alpha \\ \gamma \end{bmatrix}
+  = \nabla_{e_1} f(a) = \begin{bmatrix} \pdv{u}{x}(a) \\[4pt] \pdv{v}{x}(a) \end{bmatrix},
+  \qquad
+  L \cdot e_2 = L \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} \beta \\ \delta \end{bmatrix}
+  = \nabla_{e_2} f(a) = \begin{bmatrix} \pdv{u}{y}(a) \\[4pt] \pdv{v}{y}(a) \end{bmatrix},
+\]
+co dowodzi tezy.
+\end{dow}
+
+\begin{rozszerzenie}[Warunek wystarczający różniczkowalności w $\R^2$ a same pochodne cząstkowe]
+Istotnym twierdzeniem analizy wielowymiarowej jest \textbf{warunek wystarczający różniczkowalności}: jeśli pochodne cząstkowe $\pdv{u}{x}, \pdv{u}{y}, \pdv{v}{x}, \pdv{v}{y}$ istnieją w pewnym otoczeniu punktu $a \in U$ i są w punkcie $a$ \emph{ciągłe} (w szczególności, gdy $u, v \in C^1(U)$), to funkcja $f = (u, v)$ jest różniczkowalna w sensie rzeczywistym w punkcie $a$.
+
+Z kolei samo istnienie pochodnych cząstkowych w punkcie $a$ --- a nawet spełnienie w tym punkcie warunków Cauchy'ego--Riemanna --- \textbf{nie wystarcza} do różniczkowalności (ani w sensie rzeczywistym, ani w sensie zespolonym). Przykładem jest funkcja $f(x + iy) = \sqrt{\abs{xy}}$ w punkcie $a = 0$: wzdłuż obu osi $f(x,0) = f(0,y) = 0$, więc $\pdv{u}{x}(0) = \pdv{u}{y}(0) = \pdv{v}{x}(0) = \pdv{v}{y}(0) = 0$ (warunki C--R są spełnione), lecz wzdłuż prostej $y = x$ mamy $\frac{f(t+it) - f(0)}{t+it} = \frac{\abs{t}}{t(1+i)}$, co nie ma granicy przy $t \to 0$.
+\end{rozszerzenie}
+
+% ======================================================================
+\subsection[Funkcje \texorpdfstring{$\C$}{C}-różniczkowalne, warunki C--R i operatory Wirtingera]{Funkcje różniczkowalne w sensie zespolonym, warunki Cauchy'ego--Riemanna i operatory Wirtingera}\label{subsec:z1:holo_CR}
+% ======================================================================
+
+Łącząc Wnioski z algebry liniowej (Stwierdzenie~\ref{stw:z1:C_liniowosc}) oraz macierz Jacobiego (Wniosek~\ref{wn:z1:jacobian}), otrzymujemy definicję różniczkowalności w sensie zespolonym.
+
+\begin{defi}[Różniczkowalność w sensie zespolonym i warunki Cauchy'ego--Riemanna, s.~14]\label{def:z1:holo_CR}
+Niech $U \subs \C$ (utożsamiany z podzbiorem otwartym $\R^2$) będzie zbiorem otwartym. Funkcję $\fun{f}{U}{\C}$, zapisaną jako $f(x + iy) = u(x, y) + i\,v(x, y)$, nazywamy \emph{różniczkowalną w sensie zespolonym w punkcie $a = a_1 + ia_2 \in U$}, jeśli:
+\begin{enumerate}
+  \item $f$ jest różniczkowalna w sensie rzeczywistym w punkcie $a$, oraz
+  \item jej pochodna $L$ jest operatorem liniowym nad ciałem $\C$, tzn.\ spełnione są \emph{warunki Cauchy'ego--Riemanna}:
+  \begin{equation}\label{eq:z1:CR}
+    (1)\quad \pdv{u}{x}(a) = \pdv{v}{y}(a), \qquad
+    (2)\quad \pdv{u}{y}(a) = -\pdv{v}{x}(a).
+  \end{equation}
+\end{enumerate}
+\end{defi}
+
+\begin{przyklad}[$f(z) = z^2$, s.~14--15]\label{przyk:z1:z_kwadrat}
+Zbadać różniczkowalność w sensie zespolonym funkcji $f(z) = z^2$.
+\end{przyklad}
+
+\begin{rozw}
+Dla $z = x + iy$ mamy
+\[
+  f(z) = (x + iy)^2 = \underbrace{(x^2 - y^2)}_{u(x,y)} + i\,\underbrace{2xy}_{v(x,y)}.
+\]
+Funkcje $u, v$ są wielomianami, więc klasy $C^1(\R^2)$ --- w szczególności $f$ jest różniczkowalna w sensie rzeczywistym w każdym punkcie $\R^2$. Sprawdzamy warunki Cauchy'ego--Riemanna:
+\[
+  \pdv{u}{x} = 2x = \pdv{v}{y}, \qquad \pdv{u}{y} = -2y = -\pdv{v}{x}.
+\]
+Oba warunki zachodzą tożsamościowo dla wszystkich $(x, y) \in \R^2$, zatem $f(z) = z^2$ jest różniczkowalna w sensie zespolonym (a więc holomorficzna) w każdym punkcie płaszczyzny $\C$.
+\end{rozw}
+
+\begin{przyklad}[$f(z) = \abs{z}^2$, s.~15]\label{przyk:z1:modul_kwadrat}
+Zbadać różniczkowalność w sensie zespolonym funkcji $f(z) = \abs{z}^2$.
+\end{przyklad}
+
+\begin{rozw}
+Dla $z = x + iy$ mamy $f(z) = \abs{z}^2 = \underbrace{x^2 + y^2}_{u(x,y)} + i\,\underbrace{0}_{v(x,y)}$. Ponieważ $u, v \in C^1(\R^2)$, funkcja $f$ jest różniczkowalna w sensie rzeczywistym w całym $\R^2$. Jej pochodne cząstkowe wynoszą:
+\[
+  \pdv{u}{x} = 2x, \quad \pdv{v}{y} = 0, \qquad
+  \pdv{u}{y} = 2y, \quad -\pdv{v}{x} = 0.
+\]
+Warunki Cauchy'ego--Riemanna przyjmują zatem postać układu $2x = 0$ oraz $2y = 0$, co zachodzi \emph{wyłącznie} dla $(x, y) = (0, 0)$:
+\begin{itemize}
+  \item dla każdego $z \in \C \setminus \{0\}$ co najmniej jedna ze współrzędnych $x, y$ jest niezerowa, więc co najmniej jeden z warunków Cauchy'ego--Riemanna nie zachodzi --- funkcja $f$ \textbf{nie jest} różniczkowalna w sensie zespolonym w żadnym punkcie zbioru $\C \setminus \{0\}$;
+  \item w punkcie $z = 0$ oba warunki Cauchy'ego--Riemanna są spełnione i $f$ jest różniczkowalna w sensie rzeczywistym, więc $f$ \textbf{jest} różniczkowalna w sensie zespolonym w punkcie $z = 0$ (z pochodną $f'(0) = 0$; istotnie $\frac{\abs{\Delta z}^2 - 0}{\Delta z} = \conj{\Delta z} \to 0$). Ponieważ jednak nie jest $\C$-różniczkowalna w żadnym otoczeniu zera, w sensie podręcznikowym (Szabat) funkcja $f(z) = \abs{z}^2$ nie jest holomorficzna w żadnym punkcie płaszczyzny $\C$.
+\end{itemize}
+\end{rozw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, scale=0.85]
+  % Szkic paraboloidy u(x,y) = x^2 + y^2
+  \draw[->] (-2.2,0) -- (2.5,0) node[right] {$x$};
+  \draw[->] (-1.1,-0.9) -- (1.6,1.3) node[above right] {$y$};
+  \draw[->] (0,-0.4) -- (0,3.1) node[above] {$u$};
+  % Paraboloida
+  \draw[thick, blue!70!black] (-1.45,2.35) parabola bend (0,0) (1.45,2.35);
+  \draw[thick, blue!70!black] (0,2.35) ellipse (1.45 and 0.34);
+  \draw[dashed, blue!50!black] (-0.7,2.05) .. controls (-0.35,0.6) and (-0.15,0.05) .. (0,0);
+  \draw[dashed, blue!50!black] (0.7,2.65) .. controls (0.35,0.9) and (0.15,0.05) .. (0,0);
+  \fill[red!70!black] (0,0) circle (2pt) node[below right] {\small$(0,0)$};
+  \node[right, blue!70!black] at (1.55,2.35) {$u(x,y) = x^2 + y^2$};
+\end{tikzpicture}
+\caption{Wykres części rzeczywistej $u(x,y) = x^2 + y^2$ funkcji $f(z) = \abs{z}^2$ (paraboloida obrotowa o płaszczyźnie stycznej poziomej w punkcie $(0,0)$).}
+\label{fig:z1:paraboloida}
+\end{figure}
+
+\begin{defi}[Operatory różniczkowe Wirtingera, s.~15]\label{def:z1:wirtinger}
+Dla funkcji $\fun{f}{U}{\C}$ posiadającej pochodne cząstkowe w punkcie $a \in U$ definiujemy \emph{operatory różniczkowe (pochodne formalne Wirtingera)}:
+\[
+  \pdv{}{z} := \frac{1}{2}\!\left(\pdv{}{x} - i\pdv{}{y}\right),
+  \qquad
+  \pdv{}{\conj{z}} := \frac{1}{2}\!\left(\pdv{}{x} + i\pdv{}{y}\right).
+\]
+\end{defi}
+
+\begin{lem}[Zapis warunków Cauchy'ego--Riemanna za pomocą operatora $\pdv{}{\conj{z}}$, s.~15--16]\label{lem:z1:CR_wirtinger}
+Niech funkcja $f = u + iv$ posiada w punkcie $a \in U$ pochodne cząstkowe pierwszego rzędu. Wówczas warunki Cauchy'ego--Riemanna~\eqref{eq:z1:CR} zachodzą w punkcie $a$ wtedy i tylko wtedy, gdy
+\[
+  \pdv{f}{\conj{z}}(a) = 0.
+\]
+\end{lem}
+
+\begin{dow}
+Obliczamy bezpośrednio działanie operatora $\pdv{}{\conj{z}}$ na funkcję $f = u + iv$ w punkcie $a$:
+\begin{align*}
+  \pdv{f}{\conj{z}}(a)
+  &= \frac{1}{2}\!\left(\pdv{}{x} + i\pdv{}{y}\right)(u + iv)(a) \\
+  &= \frac{1}{2}\!\left[
+       \underbrace{\left(\pdv{u}{x}(a) - \pdv{v}{y}(a)\right)}_{\text{warunek C--R (1)}}
+       + i\underbrace{\left(\pdv{v}{x}(a) + \pdv{u}{y}(a)\right)}_{\text{warunek C--R (2)}}
+     \right].
+\end{align*}
+Liczba zespolona jest równa zeru wtedy i tylko wtedy, gdy jednocześnie zerują się jej część rzeczywista i część urojona, tj.\ $\pdv{u}{x}(a) = \pdv{v}{y}(a)$ oraz $\pdv{u}{y}(a) = -\pdv{v}{x}(a)$.
+\end{dow}
+
+\begin{uwaga}[Intuicja niezależności od $\conj{z}$, s.~16]\label{uw:z1:niezaleznosc_zbar}
+Ponieważ $z = x + iy$ oraz $\conj{z} = x - iy$, dodając i odejmując te równości otrzymujemy:
+\[
+  z + \conj{z} = 2x \implies x = \frac{z + \conj{z}}{2},
+  \qquad
+  z - \conj{z} = 2iy \implies y = \frac{z - \conj{z}}{2i}.
+\]
+Każdą funkcję zmiennych $(x, y)$ można zatem traktować formalnie jako funkcję zmiennych $z$ oraz $\conj{z}$. Lemat~\ref{lem:z1:CR_wirtinger} daje wygodną intuicję: funkcje holomorficzne to takie funkcje (gładkie/różniczkowalne), które ,,de facto od zmiennej $\conj{z}$ nie zależą'' (np.\ $f(z) = z^2$ nie zawiera $\conj{z}$, natomiast $f(z) = \abs{z}^2 = z\conj{z}$ zależy od $\conj{z}$ i ma $\pdv{f}{\conj{z}} = z \neq 0$ poza zerem).
+\end{uwaga}
+
+\begin{tw}[Równoważność z istnieniem pochodnej zespolonej, s.~16]\label{tw:z1:pochodna_zespolona}
+Funkcja $\fun{f}{U}{\C}$ jest różniczkowalna w sensie zespolonym w punkcie $a \in U$ wtedy i tylko wtedy, gdy istnieje skończona granica ilorazu różnicowego
+\[
+  f'(a) := \lim_{\substack{\Delta z \to 0 \\ \Delta z \in \C \setminus \{0\}}} \frac{f(a + \Delta z) - f(a)}{\Delta z}.
+\]
+Granicę tę nazywamy \emph{pochodną zespoloną} funkcji $f$ w punkcie $a$. Ponadto zachodzą równości
+\[
+  f'(a) = \left.\pdv{f}{z}\right|_{a} = \pdv{u}{x}(a) + i\pdv{v}{x}(a) = \pdv{v}{y}(a) - i\pdv{u}{y}(a).
+\]
+\end{tw}
+
+\begin{rozszerzenie}[Dowód Twierdzenia~\ref{tw:z1:pochodna_zespolona} i pochodzenie czynnika $\frac{1}{2}$ w operatorach Wirtingera]
+\begin{dow}[Dowód Twierdzenia~\ref{tw:z1:pochodna_zespolona}]
+\emph{($\Rightarrow$)} Załóżmy, że $f$ jest różniczkowalna w sensie zespolonym w punkcie $a$. Z Definicji~\ref{def:z1:holo_CR} i Stwierdzenia~\ref{stw:z1:C_liniowosc} jej różniczka $L$ ma postać $L(\Delta z) = c \cdot \Delta z$ dla pewnej stałej $c \in \C$, przy czym
+\[
+  f(a + \Delta z) - f(a) = c \cdot \Delta z + R(a, \Delta z),
+  \qquad \lim_{\Delta z \to 0} \frac{\abs{R(a, \Delta z)}}{\abs{\Delta z}} = 0.
+\]
+Dzieląc przez $\Delta z \in \C \setminus \{0\}$, otrzymujemy
+\[
+  \abs{\frac{f(a + \Delta z) - f(a)}{\Delta z} - c} = \frac{\abs{R(a, \Delta z)}}{\abs{\Delta z}} \xrightarrow{\Delta z \to 0} 0,
+\]
+zatem granica $f'(a)$ istnieje i jest równa $c$.
+
+\medskip
+\noindent\emph{($\Leftarrow$)} Załóżmy teraz, że istnieje skończona granica $c := \lim_{\Delta z \to 0} \frac{f(a + \Delta z) - f(a)}{\Delta z} \in \C$. Zdefiniujmy odwzorowanie $\C$-liniowe (a więc i $\R$-liniowe) $L(\Delta z) := c \cdot \Delta z$ oraz resztę $R(a, \Delta z) := f(a + \Delta z) - f(a) - c \cdot \Delta z$. Wówczas dla $\Delta z \neq 0$:
+\[
+  \frac{\norm{R(a, \Delta z)}}{\norm{\Delta z}}
+  = \frac{\abs{f(a + \Delta z) - f(a) - c\cdot\Delta z}}{\abs{\Delta z}}
+  = \abs{\frac{f(a + \Delta z) - f(a)}{\Delta z} - c} \xrightarrow{\Delta z \to 0} 0.
+\]
+Oznacza to, że $f$ jest różniczkowalna w sensie rzeczywistym w punkcie $a$, a jej pochodną jest $\C$-liniowy operator $L$, czyli $f$ jest różniczkowalna w sensie zespolonym w punkcie $a$.
+
+\medskip
+\noindent\emph{Wzory na $f'(a)$:} Skoro $L(\Delta z) = f'(a)\cdot\Delta z$, to podstawiając $\Delta z = 1$ (tj.\ wektor $e_1$) i korzystając z Wniosku~\ref{wn:z1:jacobian}, otrzymujemy
+\[
+  f'(a) = L(1) = \pdv{f}{x}(a) = \pdv{u}{x}(a) + i\pdv{v}{x}(a).
+\]
+Podstawiając warunki Cauchy'ego--Riemanna $\pdv{u}{x}(a) = \pdv{v}{y}(a)$ oraz $\pdv{v}{x}(a) = -\pdv{u}{y}(a)$, dostajemy również $f'(a) = \pdv{v}{y}(a) - i\pdv{u}{y}(a)$ oraz
+\begin{align*}
+  \pdv{f}{z}(a)
+  &= \frac{1}{2}\!\left(\pdv{}{x} - i\pdv{}{y}\right)(u + iv)(a)
+   = \frac{1}{2}\!\left[\left(\pdv{u}{x}(a) + \pdv{v}{y}(a)\right) + i\left(\pdv{v}{x}(a) - \pdv{u}{y}(a)\right)\right] \\
+  &= \frac{1}{2}\!\left[2\pdv{u}{x}(a) + 2i\pdv{v}{x}(a)\right]
+   = \pdv{u}{x}(a) + i\pdv{v}{x}(a) = f'(a). \qedhere
+\end{align*}
+\end{dow}
+
+\noindent\textbf{Pochodzenie czynnika $\frac{1}{2}$ w operatorach Wirtingera:} Z zależności $x = \frac{z + \conj{z}}{2}$ oraz $y = \frac{z - \conj{z}}{2i}$ formalna reguła łańcuchowa daje natychmiast:
+\[
+  \pdv{}{z} = \pdv{x}{z}\pdv{}{x} + \pdv{y}{z}\pdv{}{y}
+  = \frac{1}{2}\pdv{}{x} + \frac{1}{2i}\pdv{}{y}
+  = \frac{1}{2}\!\left(\pdv{}{x} - i\pdv{}{y}\right),
+\]
+\[
+  \pdv{}{\conj{z}} = \pdv{x}{\conj{z}}\pdv{}{x} + \pdv{y}{\conj{z}}\pdv{}{y}
+  = \frac{1}{2}\pdv{}{x} - \frac{1}{2i}\pdv{}{y}
+  = \frac{1}{2}\!\left(\pdv{}{x} + i\pdv{}{y}\right).
+\]
+Przy tej normalizacji zachodzą naturalne tożsamości $\pdv{z}{z} = 1$, $\pdv{z}{\conj{z}} = 0$, $\pdv{\conj{z}}{z} = 0$ oraz $\pdv{\conj{z}}{\conj{z}} = 1$.
+\end{rozszerzenie}

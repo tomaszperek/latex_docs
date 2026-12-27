@@ -1,0 +1,208 @@
+\pytanie{9}{Związek biegunów oraz miejsc zerowych funkcji holomorficznych}{Związek biegunów oraz miejsc zerowych funkcji holomorficznych.}
+
+Bieguny funkcji holomorficznej są ściśle powiązane z miejscami zerowymi jej odwrotności, a w przypadku ilorazu dwóch funkcji holomorficznych rząd bieguna (bądź zera) wyznacza się bezpośrednio przez porównanie krotności zer licznika i mianownika. Zależność ta jest podstawowym narzędziem szybkiej klasyfikacji osobliwości i obliczania residuów.
+
+\subsection*{Miejsca zerowe funkcji holomorficznych i ich krotność}
+
+\begin{defi}[Miejsce zerowe rzędu $N$]\label{q9:def:zero}
+Niech funkcja $f$ będzie holomorficzna w pewnym otoczeniu otwartym $U$ punktu $z_0 \in \C$ oraz niech $f(z_0) = 0$. Mówimy, że $z_0$ jest \textbf{miejscem zerowym rzędu} (albo \textbf{krotności}) $N \in \N_+$ funkcji $f$, jeżeli istnieje otoczenie $V \subs U$ punktu $z_0$ oraz funkcja $g \in H(V)$ taka, że:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $g(z_0) \neq 0$,
+  \item $f(z) = (z - z_0)^N g(z)$ dla każdego $z \in V$.
+\end{enumerate}
+Dla $N = 1$ mówimy o \emph{zerze prostym} (pierwszego rzędu). Konwencyjnie, jeżeli $f(z_0) \neq 0$, mówimy czasem o zerze rzędu $N = 0$.
+\end{defi}
+
+\begin{stw}[Charakteryzacja rzędu zera przez szereg Taylora i pochodne]\label{q9:stw:char-zera}
+Niech funkcja $f$ będzie holomorficzna w kole otwartym $K(z_0, R)$ ($R > 0$) i niech $N \in \N_+$. Następujące trzy warunki są równoważne:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item punkt $z_0$ jest miejscem zerowym rzędu $N$ funkcji $f$;
+  \item w rozwinięciu Taylora $f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n$ w $K(z_0, R)$ zachodzi $c_0 = c_1 = \dots = c_{N-1} = 0$ oraz $c_N \neq 0$, tzn.
+  \[
+    f(z) = \sum_{n=N}^{\infty} c_n (z - z_0)^n;
+  \]
+  \item funkcja $f$ spełnia warunki
+  \[
+    f(z_0) = f'(z_0) = \dots = f^{(N-1)}(z_0) = 0
+    \qquad \text{oraz} \qquad
+    f^{(N)}(z_0) \neq 0.
+  \]
+\end{enumerate}
+\end{stw}
+
+\begin{dow}
+Równoważność $(2) \iff (3)$ wynika natychmiast ze wzoru Taylora $c_n = \frac{f^{(n)}(z_0)}{n!}$ ($n \in \N_0$).
+
+\emph{$(2) \Rightarrow (1)$:} Jeżeli $f(z) = \sum_{n=N}^{\infty} c_n (z - z_0)^n$ w $K(z_0, R)$ z $c_N \neq 0$, to kładąc $g(z) := \sum_{k=0}^{\infty} c_{N+k} (z - z_0)^k$, otrzymujemy funkcję holomorficzną w $K(z_0, R)$ spełniającą $g(z_0) = c_N \neq 0$ oraz $f(z) = (z - z_0)^N g(z)$.
+
+\emph{$(1) \Rightarrow (2)$:} Jeżeli $f(z) = (z - z_0)^N g(z)$ w kole $K(z_0, r) \subs K(z_0, R)$, gdzie $g \in H(K(z_0, r))$ i $g(z_0) \neq 0$, to rozwijając $g$ w szereg Taylora $g(z) = \sum_{k=0}^{\infty} b_k (z - z_0)^k$ (gdzie $b_0 = g(z_0) \neq 0$), otrzymujemy $f(z) = \sum_{k=0}^{\infty} b_k (z - z_0)^{N+k}$. Z jednoznaczności szeregu Taylora wynika $c_0 = \dots = c_{N-1} = 0$ oraz $c_N = b_0 \neq 0$.
+\end{dow}
+
+\begin{stw}[Izolowalność miejsc zerowych]\label{q9:stw:izolowalnosc}
+Jeżeli $f \in H(D)$ jest funkcją holomorficzną w obszarze $D \subs \C$, która nie jest tożsamościowo równa zeru ($f \not\equiv 0$), to każde jej miejsce zerowe $z_0 \in D$ ma skończony rząd $N \in \N_+$ i jest \textbf{punktem izolowanym} zbioru miejsc zerowych, tzn.\ istnieje promień $r > 0$ taki, że $K(z_0, r) \subs D$ oraz
+\[
+  f(z) \neq 0 \qquad \text{dla każdego } z \in K(z_0, r) \setminus \{z_0\}.
+\]
+\end{stw}
+
+\begin{dow}
+Niech $z_0 \in D$ będzie zerem funkcji $f$. Ponieważ $f \not\equiv 0$ w spójnym obszarze $D$, istnieje najmniejszy indeks $N \in \N_+$ taki, że $f^{(N)}(z_0) \neq 0$ (por.\ uzupełnienie poniżej). Z definicji~\ref{q9:def:zero} mamy $f(z) = (z - z_0)^N g(z)$ w pewnym kole $K(z_0, R) \subs D$, gdzie $g$ jest ciągła w $z_0$ i $g(z_0) \neq 0$. Z ciągłości funkcji $g$ istnieje promień $r \in (0, R)$ taki, że $g(z) \neq 0$ dla wszystkich $z \in K(z_0, r)$. Wówczas dla każdego $z \in K(z_0, r) \setminus \{z_0\}$ oba czynniki $(z - z_0)^N$ oraz $g(z)$ są niezerowe, więc $f(z) \neq 0$.
+\end{dow}
+
+\begin{rozszerzenie}[Dlaczego w obszarze spójnym nie ma zer ,,nieskończonego rzędu'' (zasada identyczności)]
+Rozważmy zbiór $A = \setof{z \in D}{f^{(n)}(z) = 0 \text{ dla wszystkich } n \in \N_0}$. Zbiór $A$ jest domknięty w $D$ (jako przekrój zbiorów zer funkcji ciągłych $f^{(n)}$). Jest też otwarty w $D$: jeżeli $z_0 \in A$ i $K(z_0, r) \subs D$, to w rozwinięciu Taylora $f(z) = \sum_{n=0}^{\infty} \frac{f^{(n)}(z_0)}{n!}(z - z_0)^n$ wszystkie współczynniki są równe $0$, więc $f \equiv 0$ w całym kole $K(z_0, r)$, a zatem $K(z_0, r) \subs A$. Ponieważ obszar $D$ jest zbiorem spójnym, albo $A = \emptyset$, albo $A = D$. Skoro $f \not\equiv 0$, zachodzi $A = \emptyset$, więc w każdym zerze $z_0 \in D$ istnieje skończony rząd $N \in \N_+$.
+\end{rozszerzenie}
+
+\subsection*{Postać iloczynowa bieguna rzędu $N$}
+
+Przypomnijmy z charakteryzacji izolowanych punktów osobliwych przez szereg Laurenta, że punkt $z_0$ jest \textbf{biegunem rzędu} $N \in \N_+$ funkcji $f \in H\bigl(K(z_0, R) \setminus \{z_0\}\bigr)$, jeżeli w jej rozwinięciu Laurenta $f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n$ zachodzi $c_{-N} \neq 0$ oraz $c_n = 0$ dla wszystkich $n < -N$. Poniższe stwierdzenie podaje równoważny opis iloczynowy, symetryczny względem definicji~\ref{q9:def:zero}.
+
+\begin{stw}[Postać iloczynowa bieguna rzędu $N$]\label{q9:stw:biegun-iloczyn}
+Izolowany punkt osobliwy $z_0$ funkcji $f \in H\bigl(K(z_0, R) \setminus \{z_0\}\bigr)$ jest biegunem rzędu $N \in \N_+$ wtedy i tylko wtedy, gdy istnieje funkcja $h \in H\bigl(K(z_0, R)\bigr)$ taka, że $h(z_0) \neq 0$ oraz
+\begin{equation}\label{q9:eq:biegun-iloczyn}
+  f(z) = (z - z_0)^{-N} h(z) = \frac{h(z)}{(z - z_0)^N}
+  \qquad \text{dla każdego } z \in K(z_0, R) \setminus \{z_0\}.
+\end{equation}
+\end{stw}
+
+\begin{dow}
+Jeżeli $z_0$ jest biegunem rzędu $N$, to dla $0 < \abs{z - z_0} < R$ mamy
+\[
+  f(z) = \sum_{n=-N}^{\infty} c_n (z - z_0)^n
+       = (z - z_0)^{-N} \sum_{k=0}^{\infty} c_{k - N} (z - z_0)^k
+       = (z - z_0)^{-N} h(z),
+\]
+gdzie szereg potęgowy $h(z) := \sum_{k=0}^{\infty} c_{k - N} (z - z_0)^k$ jest zbieżny (więc holomorficzny) w całym kole $K(z_0, R)$ i spełnia $h(z_0) = c_{-N} \neq 0$.
+
+Odwrotnie, jeżeli zachodzi~\eqref{q9:eq:biegun-iloczyn} z $h \in H(K(z_0, R))$ i $h(z_0) \neq 0$, to rozwijając $h$ w szereg Taylora $h(z) = \sum_{k=0}^{\infty} d_k (z - z_0)^k$ ($d_0 = h(z_0) \neq 0$), dostajemy dla $0 < \abs{z - z_0} < R$ rozwinięcie Laurenta
+\[
+  f(z) = \sum_{k=0}^{\infty} d_k (z - z_0)^{k - N}
+       = \frac{d_0}{(z - z_0)^N} + \frac{d_1}{(z - z_0)^{N-1}} + \dots
+\]
+Z jednoznaczności szeregu Laurenta mamy $c_{-N} = d_0 \neq 0$ oraz $c_n = 0$ dla $n < -N$, czyli $z_0$ jest biegunem rzędu~$N$.
+\end{dow}
+
+\subsection*{Główne twierdzenie o związku zer i biegunów}
+
+\begin{tw}[Związek między zerami funkcji $f$ a biegunami funkcji $1/f$]\label{q9:tw:zera-bieguny}
+Niech funkcja $f$ będzie holomorficzna w pewnym otoczeniu punktu $z_0 \in \C$. Wówczas punkt $z_0$ jest zerem rzędu $N \in \N_+$ funkcji $f$ wtedy i tylko wtedy, gdy punkt $z_0$ jest biegunem rzędu $N$ funkcji $\dfrac{1}{f}$.
+\end{tw}
+
+\begin{dow}
+\emph{Implikacja ,,$\Rightarrow$''.}
+Załóżmy, że $z_0$ jest zerem rzędu $N \in \N_+$ funkcji $f$. Z definicji~\ref{q9:def:zero} istnieją otoczenie $U$ punktu $z_0$ oraz funkcja $g \in H(U)$ takie, że $g(z_0) \neq 0$ oraz $f(z) = (z - z_0)^N g(z)$ dla $z \in U$. Ponieważ $g$ jest ciągła w $z_0$ i $g(z_0) \neq 0$, istnieje koło otwarte $K(z_0, r) \subs U$ ($r > 0$) takie, że $g(z) \neq 0$ dla wszystkich $z \in K(z_0, r)$. Wówczas funkcja $\frac{1}{g}$ jest holomorficzna w $K(z_0, r)$, a więc rozwija się tam w szereg Taylora
+\[
+  \frac{1}{g(z)} = \sum_{n=0}^{\infty} c_n (z - z_0)^n,
+  \qquad \text{gdzie } c_0 = \frac{1}{g(z_0)} \neq 0
+\]
+(gdyby $c_0 = 0$, to $\frac{1}{g(z_0)} = 0$, co jest niemożliwe przy $g(z_0) \in \C \setminus \{0\}$). W nakłutym kole $0 < \abs{z - z_0} < r$ funkcja $f$ nie znika, a jej odwrotność posiada rozwinięcie Laurenta
+\begin{align*}
+  \frac{1}{f(z)}
+  &= \frac{1}{(z - z_0)^N} \cdot \frac{1}{g(z)}
+   = \frac{1}{(z - z_0)^N} \sum_{n=0}^{\infty} c_n (z - z_0)^n \\
+  &= \frac{c_0}{(z - z_0)^N} + \frac{c_1}{(z - z_0)^{N-1}} + \dots + \frac{c_{N-1}}{z - z_0} + \sum_{k=0}^{\infty} c_{N+k} (z - z_0)^k.
+\end{align*}
+Ponieważ $c_0 \neq 0$, a wszystkie współczynniki przy potęgach $(z - z_0)^m$ dla $m < -N$ wynoszą zero, część główna szeregu Laurenta jest skończona i ma najniższą potęgę $-N$. Stąd punkt $z_0$ jest biegunem rzędu $N$ funkcji $\frac{1}{f}$.
+
+\medskip
+\noindent\emph{Implikacja ,,$\Leftarrow$''.}
+Załóżmy teraz, że punkt $z_0$ jest biegunem rzędu $N \in \N_+$ funkcji $\frac{1}{f}$ (w szczególności $z_0$ jest jej izolowanym punktem osobliwym, więc $f(z) \neq 0$ w pewnym pierścieniu nakłutym $0 < \abs{z - z_0} < R$). Na mocy stwierdzenia~\ref{q9:stw:biegun-iloczyn} istnieje funkcja $h \in H(K(z_0, R))$ taka, że $h(z_0) \neq 0$ oraz
+\[
+  \frac{1}{f(z)} = (z - z_0)^{-N} h(z) \qquad \text{dla } 0 < \abs{z - z_0} < R.
+\]
+Ponieważ $h$ jest ciągła w $z_0$ i $h(z_0) \neq 0$, możemy dobrać promień $r \in (0, R)$ tak mały, aby $h(z) \neq 0$ dla wszystkich $z \in K(z_0, r)$ (oraz aby $f$ była holomorficzna w $K(z_0, r)$). Funkcja
+\[
+  g(z) := \frac{1}{h(z)}
+\]
+jest wówczas holomorficzna w całym kole $K(z_0, r)$, spełnia $g(z_0) = \frac{1}{h(z_0)} \neq 0$, a ponadto dla każdego $z \in K(z_0, r) \setminus \{z_0\}$ zachodzi
+\[
+  f(z) = (z - z_0)^N \frac{1}{h(z)} = (z - z_0)^N g(z).
+\]
+Ponieważ z założenia funkcja $f$ jest holomorficzna (zatem ciągła) w punkcie $z_0$, przechodząc w powyższej równości do granicy przy $z \to z_0$, otrzymujemy
+\[
+  f(z_0) = \lim_{z \to z_0} (z - z_0)^N g(z) = 0 \cdot g(z_0) = 0.
+\]
+Równość $f(z) = (z - z_0)^N g(z)$ zachodzi zatem w całym kole otwartym $K(z_0, r)$, z funkcją $g \in H(K(z_0, r))$ taką, że $g(z_0) \neq 0$. Na mocy definicji~\ref{q9:def:zero} punkt $z_0$ jest zerem rzędu $N$ funkcji $f$.
+\end{dow}
+
+\subsection*{Uogólnienie na iloraz dwóch funkcji holomorficznych}
+
+Twierdzenie~\ref{q9:tw:zera-bieguny} uogólnia się bezpośrednio na iloraz dwóch dowolnych funkcji holomorficznych, co pozwala błyskawicznie określać typ punktu osobliwego oraz rząd bieguna bez rozwijania funkcji w szereg Laurenta.
+
+\begin{tw}[Zera i bieguny ilorazu funkcji holomorficznych]\label{q9:tw:iloraz}
+Niech funkcje $\varphi$ oraz $\psi$ będą holomorficzne w pewnym otoczeniu punktu $z_0 \in \C$ i nietożsamościowo równe zeru. Załóżmy, że $\varphi$ ma w punkcie $z_0$ zero rzędu $m \in \N_0$ (gdzie $m = 0$ oznacza $\varphi(z_0) \neq 0$), zaś $\psi$ ma w punkcie $z_0$ zero rzędu $n \in \N_0$ (gdzie $n = 0$ oznacza $\psi(z_0) \neq 0$). Wówczas funkcja
+\[
+  h(z) = \frac{\varphi(z)}{\psi(z)}
+\]
+jest holomorficzna w pewnym nakłutym otoczeniu $0 < \abs{z - z_0} < r$, przy czym:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item jeżeli $m \wlr n$, to punkt $z_0$ jest \textbf{osobliwością usuwalną} funkcji $h$ (a dla $n = 0$ punktem regularnym), przy czym po dookreśleniu $h(z_0) = \lim_{z\to z_0} h(z)$ funkcja $h$ ma w $z_0$ \textbf{zero rzędu $m - n$} (dla $m = n$ zachodzi $h(z_0) \neq 0$);
+  \item jeżeli $m < n$, to punkt $z_0$ jest \textbf{biegunem rzędu $n - m$} funkcji $h$.
+\end{enumerate}
+\end{tw}
+
+\begin{dow}
+Z definicji~\ref{q9:def:zero} istnieją otoczenie $U$ punktu $z_0$ oraz funkcje $\tilde{\varphi}, \tilde{\psi} \in H(U)$ spełniające $\tilde{\varphi}(z_0) \neq 0$ i $\tilde{\psi}(z_0) \neq 0$ takie, że dla wszystkich $z \in U$ zachodzą przedstawienia
+\[
+  \varphi(z) = (z - z_0)^m \tilde{\varphi}(z),
+  \qquad
+  \psi(z) = (z - z_0)^n \tilde{\psi}(z).
+\]
+Z ciągłości $\tilde{\psi}$ istnieje koło $K(z_0, r) \subs U$ ($r > 0$), w którym $\tilde{\psi}(z) \neq 0$. Funkcja $q(z) := \frac{\tilde{\varphi}(z)}{\tilde{\psi}(z)}$ jest zatem holomorficzna w $K(z_0, r)$ i spełnia $q(z_0) = \frac{\tilde{\varphi}(z_0)}{\tilde{\psi}(z_0)} \neq 0$. Dla każdego $z \in K(z_0, r) \setminus \{z_0\}$ otrzymujemy
+\[
+  h(z) = \frac{\varphi(z)}{\psi(z)} = (z - z_0)^{m - n} q(z).
+\]
+\begin{itemize}
+  \item Jeżeli $m \wlr n$, to wykładnik $m - n \wlr 0$, więc funkcja $(z - z_0)^{m - n} q(z)$ jest holomorficzna w całym kole $K(z_0, r)$. Po dookreśleniu $h(z_0)$ tą wartością punkt $z_0$ jest osobliwością usuwalną oraz zerem rzędu $m - n$ funkcji $h$ (gdy $m = n$, mamy $h(z_0) = q(z_0) \neq 0$).
+  \item Jeżeli $m < n$, to $N := n - m \in \N_+$ oraz $h(z) = (z - z_0)^{-N} q(z)$ w $K(z_0, r) \setminus \{z_0\}$ z $q(z_0) \neq 0$. Na mocy stwierdzenia~\ref{q9:stw:biegun-iloczyn} punkt $z_0$ jest biegunem rzędu $N = n - m$ funkcji~$h$. \qedhere
+\end{itemize}
+\end{dow}
+
+\begin{rozszerzenie}[Zastosowanie do szybkiego obliczania residuów]
+Twierdzenie~\ref{q9:tw:iloraz} stosuje się bezpośrednio w teorii residuów (por.\ wykład z 12.12.2026). W szczególności, jeżeli $\varphi(z_0) \neq 0$ ($m = 0$) oraz $\psi(z_0) = 0$, $\psi'(z_0) \neq 0$ ($n = 1$), to punkt $z_0$ jest biegunem prostym ilorazu $h = \frac{\varphi}{\psi}$, a residuum wyraża się prostym wzorem
+\[
+  \Res_{z_0} \frac{\varphi}{\psi}
+  = \lim_{z \to z_0} (z - z_0)\frac{\varphi(z)}{\psi(z)}
+  = \lim_{z \to z_0} \frac{\varphi(z)}{\dfrac{\psi(z) - \psi(z_0)}{z - z_0}}
+  = \frac{\varphi(z_0)}{\psi'(z_0)}.
+\]
+\end{rozszerzenie}
+
+\subsection*{Przykłady rachunkowe}
+
+\begin{przyklad}[Wyznaczanie typów osobliwości i rzędów biegunów]\label{q9:przyk:bieguny}
+Wyznaczmy izolowane punkty osobliwe i ich rzędy dla następujących funkcji:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $f_1(z) = \dfrac{\cos z + z}{(z^2 - 4)^3}$.
+  Mianownik $\psi(z) = (z^2 - 4)^3 = (z - 2)^3 (z + 2)^3$ ma dokładnie dwa miejsca zerowe: $z_1 = 2$ oraz $z_2 = -2$, każde rzędu $n = 3$. Sprawdzamy wartości licznika $\varphi(z) = \cos z + z$:
+  \[
+    \varphi(2) = \cos 2 + 2 > 1 > 0,
+    \qquad
+    \varphi(-2) = \cos(-2) - 2 = \cos 2 - 2 < -1 < 0
+  \]
+  (ponieważ $\cos 2 \in (-1, 1)$). Zatem w obu punktach licznik nie znika ($m = 0$), skąd na mocy twierdzenia~\ref{q9:tw:iloraz} zarówno $z_1 = 2$, jak i $z_2 = -2$ są biegunami rzędu $n - m = 3$.
+
+  \item $f_2(z) = \dfrac{1}{\sin z}$.
+  Miejscami zerowymi funkcji całkowitej $\psi(z) = \sin z$ są punkty $z_k = k\pi$ ($k \in \Z$). Dla każdego $k \in \Z$ pochodna w punkcie $z_k$ wynosi
+  \[
+    \psi'(k\pi) = \cos(k\pi) = (-1)^k \neq 0,
+  \]
+  więc wszystkie punkty $z_k = k\pi$ są zerami prostymi ($N = 1$) funkcji $\sin z$. Z twierdzenia~\ref{q9:tw:zera-bieguny} wynika natychmiast, że każdy punkt $z_k = k\pi$ ($k \in \Z$) jest biegunem prostym (rzędu $1$) funkcji $\frac{1}{\sin z}$.
+
+  \item $f_3(z) = \dfrac{\sin z}{z^3}$ w punkcie $z_0 = 0$.
+  Licznik $\varphi(z) = \sin z$ ma w $z_0 = 0$ zero rzędu $m = 1$ ($\varphi(0) = 0$, $\varphi'(0) = \cos 0 = 1 \neq 0$), natomiast mianownik $\psi(z) = z^3$ ma w $z_0 = 0$ zero rzędu $n = 3$. Ponieważ $m = 1 < 3 = n$, z twierdzenia~\ref{q9:tw:iloraz} punkt $z_0 = 0$ jest biegunem rzędu $n - m = 2$ (co potwierdza rozwinięcie Laurenta $\frac{\sin z}{z^3} = \frac{1}{z^2} - \frac{1}{6} + \frac{z^2}{120} - \dots$).
+
+  \item $f_4(z) = \dfrac{1 - \cos z}{z^2}$ w punkcie $z_0 = 0$.
+  Dla $\varphi(z) = 1 - \cos z$ mamy $\varphi(0) = 0$, $\varphi'(0) = \sin 0 = 0$, $\varphi''(0) = \cos 0 = 1 \neq 0$, więc $z_0 = 0$ jest zerem rzędu $m = 2$. Mianownik $\psi(z) = z^2$ ma również zero rzędu $n = 2$. Skoro $m = n$, punkt $z_0 = 0$ jest osobliwością usuwalną (po dookreśleniu $f_4(0) = \frac{1}{2} \neq 0$, czyli zero rzędu $0$).
+\end{enumerate}
+\end{przyklad}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item \textbf{Zero rzędu $N \in \N_+$:} $f(z) = (z - z_0)^N g(z)$ ($g$ holomorficzna, $g(z_0) \neq 0$) $\iff$ $f(z_0) = \dots = f^{(N-1)}(z_0) = 0$ i $f^{(N)}(z_0) \neq 0$ $\iff$ szereg Taylora zaczyna się od $c_N (z - z_0)^N$ ($c_N \neq 0$).
+  \item \textbf{Izolowalność zer:} nietożsamościowo zerowa funkcja holomorficzna w obszarze $D$ ma wyłącznie izolowane zera skończonego rzędu.
+  \item \textbf{Postać bieguna rzędu $N$:} $f(z) = (z - z_0)^{-N} h(z)$ w nakłutym otoczeniu $z_0$, gdzie $h$ jest holomorficzna w otoczeniu $z_0$ i $h(z_0) \neq 0$.
+  \item \textbf{Główne twierdzenie:} $z_0$ jest zerem rzędu $N$ funkcji $f$ $\iff$ $z_0$ jest biegunem rzędu $N$ funkcji $\frac{1}{f}$ (dowód: rozwinięcie $\frac{1}{g}$ w szereg Taylora z $c_0 = \frac{1}{g(z_0)} \neq 0$, a w drugą stronę przejście przez $g = \frac{1}{h}$ i ciągłość $f$ w $z_0$).
+  \item \textbf{Iloraz $h = \varphi/\psi$:} jeśli $\varphi$ ma w $z_0$ zero rzędu $m \wlr 0$, a $\psi$ zero rzędu $n \wlr 0$, to dla $m \wlr n$ mamy osobliwość usuwalną (zero rzędu $m - n$), a dla $m < n$ biegun rzędu $n - m$.
+\end{itemize}
+\end{zapamietaj}

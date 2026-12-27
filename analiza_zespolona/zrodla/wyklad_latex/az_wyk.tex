@@ -1,0 +1,79 @@
+\documentclass{wmpart}
+
+\usepackage[a4paper,top=2.1cm,bottom=2.1cm,left=2.1cm,right=2.1cm,headheight=14pt]{geometry}
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsthm}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[colorlinks,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{cancel}
+\usetikzlibrary{arrows.meta,calc,positioning,babel,patterns,decorations.pathreplacing,decorations.markings}
+\nonfrenchspacing
+
+\input{macros}
+
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=2em}
+\setlength{\parskip}{3pt}
+
+% Nagłówki i stopki
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO]{\small\nouppercase{\rightmark}}
+\fancyhead[RE]{\small\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\uczelnia{Uniwersytet Kardynała Stefana Wyszyńskiego w Warszawie}
+\instytut{Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych}
+\author{Opracowanie na podstawie notatek z wykładów i ćwiczeń}
+\title{Analiza zespolona --- wykład i ćwiczenia}
+\kierunek{matematyka (studia niestacjonarne)}
+\date{2026}
+\keywords{analiza zespolona, liczby zespolone, funkcje holomorficzne, warunki Cauchy'ego--Riemanna, całka krzywoliniowa zespolona, twierdzenie Cauchy'ego, szeregi potęgowe, szereg Taylora, szereg Laurenta, punkty osobliwe, residua, lemat Jordana}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Niniejszy skrypt stanowi pełne, zweryfikowane matematycznie opracowanie notatek z wykładów i ćwiczeń z przedmiotu \emph{Analiza zespolona} (zjazdy z dni: 03.10.2026, 24.10.2026, 07.11.2026, 21.11.2026 oraz 12.12.2026; podręcznik podstawowy: B.\,W.\,Szabat, \emph{Wprowadzenie do analizy zespolonej}). Treść wykładów i ćwiczeń została ujednolicona i sprawdzona pod kątem ścisłości matematycznej oraz rachunkowej. Istotne uzupełnienia redakcyjne, brakujące dowody oraz dodatkowe komentarze umieszczono w wyraźnie oznaczonych ramkach \textbf{Rozszerzenie (uzupełnienie redakcyjne)}.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% ======================================================================
+% SEKCJE POSZCZEGÓLNYCH ZJAZDÓW (WYKŁAD + ĆWICZENIA)
+% ======================================================================
+\input{sections/01_03_10}
+\clearpage
+\input{sections/02_24_10_wyk}
+\input{sections/03_24_10_cw}
+\clearpage
+\input{sections/04_07_11_wyk}
+\input{sections/05_07_11_cw}
+\clearpage
+\input{sections/06_21_11_wyk}
+\input{sections/07_21_11_cw}
+\clearpage
+\input{sections/08_12_12_wyk}
+
+\end{document}

@@ -1,0 +1,213 @@
+\pytanie{2}{Funkcje \texorpdfstring{$\C$}{C}-różniczkowalne, warunki Cauchy'ego--Riemanna, funkcje harmoniczne}{Funkcje różniczkowalne w sensie zespolonym. Warunki Cauchy'ego--Riemanna. Związek z funkcjami harmonicznymi na płaszczyźnie.}
+
+% ======================================================================
+\subsection*{1. Pochodna zespolona, holomorficzność i różniczkowalność w \texorpdfstring{$\R^2$}{R2}}
+% ======================================================================
+
+Rozważmy funkcję $\fun{f}{D}{\C}$ określoną na zbiorze otwartym $D \subs \C$. Utożsamiając $\C \cong \R^2$ poprzez $z = x + iy \leftrightarrow \begin{bmatrix} x \\ y \end{bmatrix}$, zapisujemy ją w postaci $f(z) = f(x + iy) = u(x, y) + i\,v(x, y)$ dla $z = x + iy \in D$, gdzie $\fun{u, v}{D}{\R}$.
+
+\begin{defi}[Pochodna zespolona i funkcja holomorficzna]\label{q2:def:holo}
+Niech $D \subs \C$ będzie zbiorem otwartym, a $z_0 \in D$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Mówimy, że funkcja $\fun{f}{D}{\C}$ jest \emph{różniczkowalna w sensie zespolonym} ($\C$-różniczkowalna) w punkcie $z_0$, jeżeli istnieje skończona granica ilorazu różnicowego
+  \[
+    f'(z_0) \coloneqq \lim_{\substack{\Delta z \to 0 \\ \Delta z \in \C \setminus \{0\}}} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} \in \C.
+  \]
+  Granicę tę nazywamy \emph{pochodną zespoloną} funkcji $f$ w punkcie $z_0$.
+  \item Funkcję $f$ nazywamy \emph{holomorficzną w zbiorze otwartym $D$} (piszemy $f \in H(D)$), jeżeli jest różniczkowalna w sensie zespolonym w \emph{każdym} punkcie $z_0 \in D$.
+  \item Funkcję $f$ nazywamy \emph{holomorficzną w punkcie $z_0$}, jeżeli jest $\C$-różniczkowalna w pewnym \emph{otwartym otoczeniu} punktu $z_0$ (a nie jedynie w samym punkcie $z_0$).
+\end{enumerate}
+\end{defi}
+
+Przypomnijmy pojęcie różniczkowalności w sensie rzeczywistym (Frécheta). Funkcję $f = (u, v)$ nazywamy \emph{różniczkowalną w sensie $\R^2$} w punkcie $z_0 = (x_0, y_0) \in D$, jeżeli istnieje odwzorowanie $\R$-liniowe $L = Df(x_0, y_0)$ o \emph{macierzy Jacobiego} $Df(x_0, y_0) = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix} = \begin{bmatrix} u_x(z_0) & u_y(z_0) \\ v_x(z_0) & v_y(z_0) \end{bmatrix}$ takie, że dla dostatecznie małych przyrostów $\Delta z = \Delta x + i\Delta y$ zachodzi rozwinięcie
+\begin{equation}\label{q2:eq:rozw}
+  \begin{bmatrix}
+    u(x_0 + \Delta x,\, y_0 + \Delta y) \\
+    v(x_0 + \Delta x,\, y_0 + \Delta y)
+  \end{bmatrix}
+  =
+  \begin{bmatrix} u(x_0, y_0) \\ v(x_0, y_0) \end{bmatrix}
+  +
+  \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}
+  \begin{bmatrix} \Delta x \\ \Delta y \end{bmatrix}
+  + R(z_0, \Delta z),
+\end{equation}
+gdzie reszta $R(z_0, \Delta z) = R_1 + iR_2$ spełnia warunek $\lim_{\Delta z \to 0} \frac{\abs{R(z_0, \Delta z)}}{\abs{\Delta z}} = 0$.
+
+Kluczowa różnica między różniczkowalnością w $\R^2$ a różniczkowalnością w $\C$ wynika ze struktury odwzorowań liniowych nad ciałem $\C$:
+
+\begin{stw}[Reprezentacja macierzowa mnożenia w $\C$ i $\C$-liniowość]\label{q2:stw:mnozenie}
+Dla odwzorowania $\R$-liniowego $\fun{L}{\R^2}{\R^2}$ o macierzy $L = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \in M_{2\times 2}(\R)$ następujące warunki są równoważne:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $L$ jest odwzorowaniem $\C$-liniowym, tzn.\ $L(w\cdot z) = w\cdot L(z)$ dla wszystkich $w, z \in \C$;
+  \item $L$ jest mnożeniem przez pewną liczbę zespoloną $w_0 = a + ic \in \C$, tj.\ $L(z) = w_0 \cdot z$;
+  \item macierz $L$ ma postać $\begin{bmatrix} a & -c \\ c & a \end{bmatrix}$, czyli spełnia warunki $a = d$ oraz $b = -c$.
+\end{enumerate}
+\end{stw}
+
+\begin{dow}
+\emph{(1) $\Rightarrow$ (2):} Jeśli $L$ jest $\C$-liniowe, to dla każdego $z \in \C$ mamy $L(z) = L(z\cdot 1) = z\cdot L(1) = w_0 \cdot z$, gdzie $w_0 \coloneqq L(1) = a + ic$.
+
+\noindent\emph{(2) $\Leftrightarrow$ (3):} Dla $w_0 = a + ic$ i dowolnego $\Delta z = \Delta x + i\Delta y$ zachodzi
+\[
+  (a + ic)(\Delta x + i\Delta y) = (a\,\Delta x - c\,\Delta y) + i(c\,\Delta x + a\,\Delta y)
+  \;\longleftrightarrow\;
+  \begin{bmatrix} a & -c \\ c & a \end{bmatrix}
+  \begin{bmatrix} \Delta x \\ \Delta y \end{bmatrix}.
+\]
+\emph{(2) $\Rightarrow$ (1):} Wynika z łączności i przemienności mnożenia w $\C$: $L(wz) = w_0(wz) = w(w_0 z) = w L(z)$.
+\end{dow}
+
+% ======================================================================
+\subsection*{2. Warunki Cauchy'ego--Riemanna i operatory Wirtingera}
+% ======================================================================
+
+\begin{tw}[Równoważność $\C$-różniczkowalności i warunków Cauchy'ego--Riemanna]\label{q2:tw:cr}
+Niech $D \subs \C$ będzie zbiorem otwartym, $z_0 = x_0 + iy_0 \in D$, oraz $\fun{f = u + iv}{D}{\C}$. Następujące warunki są równoważne:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item funkcja $f$ jest różniczkowalna w sensie zespolonym w punkcie $z_0$;
+  \item funkcja $f$ (traktowana jako odwzorowanie $D \to \R^2$) jest różniczkowalna w sensie $\R^2$ w punkcie $(x_0, y_0)$ oraz spełnia w $z_0$ \emph{warunki Cauchy'ego--Riemanna}:
+  \begin{equation}\label{q2:eq:cr}
+    \pdv{u}{x}(z_0) = \pdv{v}{y}(z_0)
+    \qquad\text{oraz}\qquad
+    \pdv{u}{y}(z_0) = -\pdv{v}{x}(z_0).
+  \end{equation}
+\end{enumerate}
+Ponadto, gdy warunki te zachodzą, pochodna zespolona wyraża się wzorami
+\[
+  f'(z_0) = \pdv{u}{x}(z_0) + i\pdv{v}{x}(z_0) = \pdv{v}{y}(z_0) - i\pdv{u}{y}(z_0).
+\]
+\end{tw}
+
+\begin{dow}
+\emph{Implikacja $\textup{(ii)} \Rightarrow \textup{(i)}$.} Oznaczmy $a_{11} = \pdv{u}{x}(z_0)$ oraz $a_{21} = \pdv{v}{x}(z_0)$. Z warunków Cauchy'ego--Riemanna~\eqref{q2:eq:cr} macierz Jacobiego $Df(x_0, y_0)$ ma postać $\begin{bmatrix} a_{11} & -a_{21} \\ a_{21} & a_{11} \end{bmatrix}$. Na mocy Stwierdzenia~\ref{q2:stw:mnozenie} rozwinięcie~\eqref{q2:eq:rozw} zapisuje się w języku liczb zespolonych jako
+\[
+  f(z_0 + \Delta z) - f(z_0) = (a_{11} + i a_{21})\,\Delta z + R(z_0, \Delta z),
+  \qquad \lim_{\Delta z \to 0} \frac{\abs{R(z_0, \Delta z)}}{\abs{\Delta z}} = 0.
+\]
+Dzieląc przez $\Delta z \neq 0$ i przechodząc do granicy przy $\Delta z \to 0$, otrzymujemy
+\[
+  \lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z}
+  = \lim_{\Delta z \to 0} \left[(a_{11} + i a_{21}) + \frac{R(z_0, \Delta z)}{\Delta z}\right]
+  = a_{11} + i a_{21},
+\]
+gdyż $\abs{\frac{R(z_0,\Delta z)}{\Delta z}} = \frac{\abs{R(z_0,\Delta z)}}{\abs{\Delta z}} \to 0$. Stąd $f$ jest $\C$-różniczkowalna w $z_0$ oraz $f'(z_0) = a_{11} + i a_{21} = \pdv{u}{x}(z_0) + i\pdv{v}{x}(z_0) = \pdv{v}{y}(z_0) - i\pdv{u}{y}(z_0)$.
+
+\medskip
+\noindent\emph{Implikacja $\textup{(i)} \Rightarrow \textup{(ii)}$.} Jeżeli istnieje $w = \alpha + i\beta \coloneqq f'(z_0) \in \C$, to definiując resztę $R(z_0, \Delta z) \coloneqq f(z_0 + \Delta z) - f(z_0) - w\,\Delta z$, dostajemy $\lim_{\Delta z \to 0} \frac{\abs{R(z_0, \Delta z)}}{\abs{\Delta z}} = \lim_{\Delta z \to 0} \abs{\frac{f(z_0+\Delta z) - f(z_0)}{\Delta z} - w} = 0$. Ze Stwierdzenia~\ref{q2:stw:mnozenie} operator $\Delta z \mapsto w\,\Delta z$ ma macierz $\begin{bmatrix} \alpha & -\beta \\ \beta & \alpha \end{bmatrix}$. Zatem $f$ jest różniczkowalna w sensie $\R^2$ w $(x_0, y_0)$, a porównanie wyrazów macierzy Jacobiego daje $\pdv{u}{x}(z_0) = \pdv{v}{y}(z_0) = \alpha$ oraz $\pdv{v}{x}(z_0) = -\pdv{u}{y}(z_0) = \beta$, czyli warunki Cauchy'ego--Riemanna~\eqref{q2:eq:cr}.
+\end{dow}
+
+\begin{rozszerzenie}[Warunek wystarczający klasy $C^1$ i kontrprzykład na same równania C--R]
+\textbf{Warunek wystarczający klasy $C^1$:} Z twierdzenia analizy wielu zmiennych wynika, że jeśli pochodne cząstkowe $\pdv{u}{x}, \pdv{u}{y}, \pdv{v}{x}, \pdv{v}{y}$ istnieją w otoczeniu $z_0$ i są \emph{ciągłe} w $z_0$ (w szczególności, gdy $u, v \in C^1(D)$), to $f$ jest różniczkowalna w sensie $\R^2$ w $z_0$; jeśli ponadto spełnia w $z_0$ warunki Cauchy'ego--Riemanna, to jest $\C$-różniczkowalna w $z_0$.
+
+\smallskip
+\noindent\textbf{Kontrprzykład (samo spełnienie C--R nie wystarcza!):} Funkcja $f(x + iy) = \sqrt{\abs{xy}}$ (tj.\ $u(x,y) = \sqrt{\abs{xy}}$, $v \equiv 0$) jest ciągła na $\C$ i znika na obu osiach ($f(x,0) = f(0,y) = 0$), więc w punkcie $z_0 = 0$ spełnia warunki Cauchy'ego--Riemanna: $u_x(0,0) = u_y(0,0) = v_x(0,0) = v_y(0,0) = 0$. Mimo to $f$ \emph{nie jest} $\C$-różniczkowalna (ani nawet $\R^2$-różniczkowalna) w $0$: wzdłuż osi rzeczywistej iloraz różnicowy wynosi $0$, natomiast wzdłuż prostej $y = x$ ($\Delta z = t(1+i)$, $t > 0$) wynosi $\frac{f(\Delta z) - f(0)}{\Delta z} = \frac{t}{t(1+i)} = \frac{1}{1+i} \neq 0$.
+\end{rozszerzenie}
+
+\begin{defi}[Operatory różniczkowe Wirtingera]\label{q2:def:wirtinger}
+Dla funkcji $\fun{f}{D}{\C}$ posiadającej pochodne cząstkowe pierwszego rzędu definiujemy \emph{operatory Wirtingera}:
+\[
+  \pdv{}{z} \coloneqq \frac{1}{2}\!\left(\pdv{}{x} - i\pdv{}{y}\right),
+  \qquad
+  \pdv{}{\conj{z}} \coloneqq \frac{1}{2}\!\left(\pdv{}{x} + i\pdv{}{y}\right).
+\]
+\end{defi}
+
+\begin{lem}[Zapis warunków Cauchy'ego--Riemanna i pochodnej przez operatory Wirtingera]\label{q2:lem:wirtinger}
+Niech funkcja $f = u + iv$ posiada pochodne cząstkowe pierwszego rzędu w punkcie $z_0 \in D$. Wówczas:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item warunki Cauchy'ego--Riemanna~\eqref{q2:eq:cr} zachodzą w $z_0$ wtedy i tylko wtedy, gdy $\displaystyle \pdv{f}{\conj{z}}(z_0) = 0$;
+  \item jeżeli ponadto $f$ jest $\C$-różniczkowalna w $z_0$, to $\displaystyle f'(z_0) = \pdv{f}{z}(z_0)$.
+\end{enumerate}
+\end{lem}
+
+\begin{dow}
+Bezpośrednie obliczenie w punkcie $z_0$ daje
+\[
+  \pdv{f}{\conj{z}}(z_0)
+  = \frac{1}{2}\!\left(\pdv{}{x} + i\pdv{}{y}\right)(u + iv)\Big|_{z_0}
+  = \frac{1}{2}\!\left[\left(\pdv{u}{x} - \pdv{v}{y}\right) + i\left(\pdv{v}{x} + \pdv{u}{y}\right)\right]\Big|_{z_0},
+\]
+co znika dokładnie wtedy, gdy zachodzą oba równania~\eqref{q2:eq:cr}. Z kolei przy spełnionych warunkach Cauchy'ego--Riemanna mamy
+\[
+  \pdv{f}{z}(z_0)
+  = \frac{1}{2}\!\left[\left(\pdv{u}{x} + \pdv{v}{y}\right) + i\left(\pdv{v}{x} - \pdv{u}{y}\right)\right]\Big|_{z_0}
+  = \pdv{u}{x}(z_0) + i\pdv{v}{x}(z_0) = f'(z_0). \qedhere
+\]
+\end{dow}
+
+\begin{uwaga}[Intuicja niezależności od $\conj{z}$]\label{q2:uw:zbar}
+Podstawiając $x = \frac{z + \conj{z}}{2}$ oraz $y = \frac{z - \conj{z}}{2i}$, formalna reguła łańcuchowa wyjaśnia czynnik $\frac{1}{2}$ w Definicji~\ref{q2:def:wirtinger} oraz daje $\pdv{z}{z} = 1$, $\pdv{z}{\conj{z}} = 0$, $\pdv{\conj{z}}{z} = 0$, $\pdv{\conj{z}}{\conj{z}} = 1$. Warunek $\pdv{f}{\conj{z}} = 0$ wyraża intuicję, że funkcja holomorficzna ,,nie zależy od zmiennej $\conj{z}$''.
+\end{uwaga}
+
+\begin{przyklad}[Badanie $\C$-różniczkowalności i holomorficzności: $z^2$ oraz $\abs{z}^2$]\label{q2:przyk:z2_mod2}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $f(z) = z^2 = (x^2 - y^2) + i(2xy)$. Składowe $u, v \in C^1(\R^2)$ spełniają $\pdv{u}{x} = 2x = \pdv{v}{y}$ oraz $\pdv{u}{y} = -2y = -\pdv{v}{x}$ dla wszystkich $(x, y) \in \R^2$, zatem $f(z) = z^2$ jest holomorficzna na całym $\C$ (z pochodną $f'(z) = 2x + 2iy = 2z$).
+  \item $f(z) = \abs{z}^2 = x^2 + y^2 + i\cdot 0$. Mamy $u, v \in C^1(\R^2)$, lecz $\pdv{u}{x} = 2x$, $\pdv{v}{y} = 0$ oraz $\pdv{u}{y} = 2y$, $-\pdv{v}{x} = 0$ (równoważnie $\pdv{}{\conj{z}}(z\conj{z}) = z$). Warunki Cauchy'ego--Riemanna zachodzą \emph{wyłącznie w punkcie $z = 0$}. Funkcja $f(z) = \abs{z}^2$ jest zatem $\C$-różniczkowalna tylko w $z = 0$ ($f'(0) = 0$), ale \textbf{nie jest holomorficzna w żadnym punkcie płaszczyzny $\C$} (brak otoczenia otwartego, na którym byłaby $\C$-różniczkowalna).
+\end{enumerate}
+\end{przyklad}
+
+% ======================================================================
+\subsection*{3. Związek z funkcjami harmonicznymi na płaszczyźnie}
+% ======================================================================
+
+\begin{defi}[Funkcja harmoniczna]\label{q2:def:harm}
+Funkcję rzeczywistą $u \in C^2(D)$, określoną na zbiorze otwartym $D \subs \C \cong \R^2$, nazywamy \emph{funkcją harmoniczną} na $D$, jeżeli spełnia w $D$ równanie Laplace'a $\lapl u \coloneqq \pddv{u}{x} + \pddv{u}{y} = 0$.
+\end{defi}
+
+\begin{tw}[Harmoniczność części rzeczywistej i urojonej funkcji holomorficznej]\label{q2:tw:proste_harm}
+Jeżeli funkcja $f = u + iv$ jest holomorficzna w zbiorze otwartym $D \subs \C$ oraz klasy $C^2(D)$, to zarówno jej część rzeczywista $u$, jak i część urojona $v$ są funkcjami harmonicznymi na $D$.
+\end{tw}
+
+\begin{dow}
+Dodając stronami wynik zróżniczkowania równań Cauchy'ego--Riemanna ($\pdv{u}{x} = \pdv{v}{y}$ po $x$ oraz $\pdv{u}{y} = -\pdv{v}{x}$ po $y$) i korzystając z twierdzenia Schwarza o równości pochodnych mieszanych (ponieważ $v \in C^2(D)$), otrzymujemy:
+\[
+  \pddv{u}{x} = \pdvmix{v}{x}{y},
+  \qquad
+  \pddv{u}{y} = -\pdvmix{v}{y}{x} = -\pdvmix{v}{x}{y}
+  \implies
+  \lapl u = \pddv{u}{x} + \pddv{u}{y} = \pdvmix{v}{x}{y} - \pdvmix{v}{x}{y} = 0,
+\]
+zatem $u$ jest funkcją harmoniczną na $D$. Dla części urojonej $v$ zauważamy, że funkcja $-if = v - iu$ jest również holomorficzna (i klasy $C^2$) w $D$, a jej częścią rzeczywistą jest $v$. Z udowodnionej już części wynika zatem $\lapl v = 0$, czyli $v$ także jest funkcją harmoniczną na $D$.
+\end{dow}
+
+\begin{tw}[Istnienie funkcji harmonicznie sprzężonej --- twierdzenie odwrotne]\label{q2:tw:odwr_harm}
+Niech $D \subs \C$ będzie obszarem \emph{jednospójnym} (tzn.\ niepustym zbiorem otwartym i spójnym bez ,,dziur'', np.\ $D = \C$, koło, obszar wypukły). Dla każdej funkcji harmonicznej $u \in C^2(D)$ istnieje funkcja harmoniczna $v \in C^2(D)$ (zwana \emph{funkcją harmonicznie sprzężoną} do $u$), wyznaczona jednoznacznie z dokładnością do addytywnej stałej rzeczywistej $C \in \R$, taka że funkcja $f = u + iv$ jest holomorficzna na $D$. Na dowolnym zbiorze otwartym $U \subs \C$ własność ta zachodzi \emph{lokalnie} (w otoczeniu każdego punktu).
+\end{tw}
+
+\begin{rozszerzenie}[Istotność jednospójności (kontrprzykład $\ln\abs{z}$) oraz regularność funkcji z $H(D)$]
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Kontrprzykład dla obszaru niejednospójnego:} Na obszarze $D = \C \setminus \{0\}$ funkcja $u(x, y) = \ln\abs{z} = \frac{1}{2}\ln(x^2 + y^2)$ jest klasy $C^\infty(D)$ i harmoniczna, gdyż $\pdv{u}{x} = \frac{x}{x^2+y^2}$, $\pdv{u}{y} = \frac{y}{x^2+y^2}$, a stąd
+  \[
+    \pddv{u}{x} = \frac{y^2 - x^2}{(x^2 + y^2)^2} = -\pddv{u}{y} \implies \lapl u = 0.
+  \]
+  Mimo to \emph{nie istnieje} funkcja harmonicznie sprzężona $v$ określona globalnie na całym $\C \setminus \{0\}$: lokalnie $v(x, y) = \arg z + C$, co przy jednokrotnym obiegu wokół zera doznaje skoku o $2\pi$ i uniemożliwia jednoznaczne zdefiniowanie $v$ (i funkcji holomorficznej $f = u + iv = \ln z + iC$) na całym $\C \setminus \{0\}$.
+  \item \textbf{Brak potrzeby założenia $C^2$:} W Twierdzeniu~\ref{q2:tw:proste_harm} założenie $f \in C^2(D)$ jest potrzebne jedynie na etapie elementarnego dowodu. W dalszej części kursu (ze wzoru całkowego Cauchy'ego) okazuje się, że każda funkcja $f \in H(D)$ jest automatycznie klasy $C^\infty(D)$, więc $u, v$ są harmoniczne bez żadnych dodatkowych założeń o regularności.
+  \item \textbf{Jednoznaczność do stałej $C \in \R$:} Jeśli $v_1, v_2$ są funkcjami sprzężonymi do $u$ na obszarze $D$, to z równań C--R mamy $\pdv{(v_1-v_2)}{x} = -\pdv{u}{y} + \pdv{u}{y} = 0$ oraz $\pdv{(v_1-v_2)}{y} = \pdv{u}{x} - \pdv{u}{x} = 0$; wobec spójności obszaru $D$ różnica $v_1 - v_2$ jest stałą rzeczywistą $C \in \R$.
+\end{enumerate}
+\end{rozszerzenie}
+
+\begin{przyklad}[Wyznaczanie funkcji harmonicznie sprzężonej $v$ z $u$]\label{q2:przyk:sprzezona}
+Sprawdzić harmoniczność funkcji $u(x, y) = x^3 - 3xy^2 - 2x^2 + 2y^2 + 5x$ na $\R^2$, wyznaczyć jej funkcję harmonicznie sprzężoną $v(x, y)$ i zapisać $f = u + iv$ jako funkcję zmiennej $z$.
+
+\smallskip
+\noindent\textit{Rozwiązanie.} Funkcja $u$ jest wielomianem ($u \in C^\infty(\R^2)$). Obliczamy pochodne cząstkowe:
+\[
+  \pdv{u}{x} = 3x^2 - 3y^2 - 4x + 5, \qquad \pddv{u}{x} = 6x - 4,
+  \qquad
+  \pdv{u}{y} = -6xy + 4y, \qquad \pddv{u}{y} = -6x + 4.
+\]
+Mamy $\lapl u = (6x - 4) + (-6x + 4) = 0$, więc $u$ jest harmoniczna na jednospójnym obszarze $\R^2$. Z pierwszego równania C--R $\pdv{v}{y} = \pdv{u}{x} = 3x^2 - 3y^2 - 4x + 5$ całkujemy względem $y$, otrzymując $v(x, y) = 3x^2 y - y^3 - 4xy + 5y + c(x)$ ($c \in C^1(\R)$). Z drugiego równania C--R $\pdv{v}{x} = -\pdv{u}{y}$ mamy $6xy - 4y + c'(x) = 6xy - 4y$, skąd $c'(x) = 0$, czyli $c(x) = C \in \R$. Stąd $v(x, y) = 3x^2 y - y^3 - 4xy + 5y + C$, a po zgrupowaniu w potęgi $z = x + iy$:
+\[
+  f(z) = u(x, y) + i\,v(x, y) = z^3 - 2z^2 + 5z + iC, \qquad C \in \R.
+\]
+\end{przyklad}
+
+\begin{zapamietaj}[Pytanie 2 --- checklista na egzamin ustny]
+\begin{itemize}
+  \item \textbf{Rozróżnienie pojęć:} $\C$-różniczkowalność w punkcie $z_0$ (istnieje $f'(z_0)$) $\neq$ holomorficzność w $z_0$ ($\C$-różniczkowalność w pewnym otwartym otoczeniu $z_0$). Przykład: $f(z) = \abs{z}^2$ jest $\C$-różniczkowalna w $0$, ale nigdzie nieholomorficzna.
+  \item \textbf{Twierdzenie C--R:} $f$ jest $\C$-różniczkowalna w $z_0$ $\iff$ $f$ jest \textbf{różniczkowalna w sensie $\R^2$} w $z_0$ \textbf{oraz} zachodzą równania $u_x = v_y$, $u_y = -v_x$ (macierz Jacobiego ma postać $\begin{bmatrix} a & -c \\ c & a \end{bmatrix}$). Samo spełnienie C--R nie wystarcza (kontrprzykład $\sqrt{\abs{xy}}$); praktycznie sprawdza się $u, v \in C^1$ + C--R.
+  \item \textbf{Operatory Wirtingera:} $\pdv{}{z} = \frac{1}{2}(\pdv{}{x} - i\pdv{}{y})$, $\pdv{}{\conj{z}} = \frac{1}{2}(\pdv{}{x} + i\pdv{}{y})$ (pamiętać o czynniku $\frac{1}{2}$!). Warunki C--R $\iff \pdv{f}{\conj{z}} = 0$, a wtedy $f' = \pdv{f}{z} = u_x + iv_x = v_y - iu_y$.
+  \item \textbf{Funkcje harmoniczne:} $u \in C^2(D)$, $\lapl u = u_{xx} + u_{yy} = 0$. Twierdzenie proste: $f = u+iv \in H(D) \implies u, v$ harmoniczne (dowód przez C--R + tw.\ Schwarza). Twierdzenie odwrotne: \textbf{wymaga jednospójności $D$} ($v$ wyznaczona do stałej $C \in \R$; kontrprzykład $\ln\abs{z}$ na $\C \setminus \{0\}$).
+\end{itemize}
+\end{zapamietaj}

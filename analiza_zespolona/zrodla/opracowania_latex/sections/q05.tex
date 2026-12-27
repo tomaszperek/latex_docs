@@ -1,0 +1,325 @@
+\pytanie{5}{Całkowy wzór Cauchy'ego i rozwinięcie w szereg Taylora}{Całkowy wzór Cauchy'ego oraz rozwinięcie funkcji holomorficznych w szereg Taylora.}
+
+\subsection*{Wzór całkowy Cauchy'ego}
+
+Podstawowym narzędziem do wyprowadzenia wzoru całkowego Cauchy'ego jest twierdzenie Cauchy'ego dla obszaru wielospójnego (dla $f \in H(D)$ i obszaru ograniczonego $D'$ o $\overline{D'} \subs D$ z dodatnio zorientowanym brzegiem kawałkami gładkim $\partial D'$ zachodzi $\int_{\partial D'} f(\zeta)\dxi = 0$) oraz dwa elementarne fakty:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item dla dodatnio zorientowanego okręgu $\gamma_r = \partial K(\zeta_0, r)$ ($r > 0$) z parametryzacją $\zeta(t) = \zeta_0 + r e^{it}$ ($t \in [0, 2\pi]$) mamy
+  \[
+    \oint_{\gamma_r} \frac{\dxi}{\zeta - \zeta_0}
+    = \int_{0}^{2\pi} \frac{r i e^{it}}{r e^{it}}\dt = 2\pi i;
+  \]
+  \item dla funkcji ciągłej $g$ na kawałkami gładkiej krzywej $\gamma$ zachodzi oszacowanie $\abs{\int_{\gamma} g(\zeta)\dxi} \mlr \int_{\gamma} \abs{g(\zeta)}\,\abs{\dxi}$.
+\end{enumerate}
+
+\begin{tw}[Wzór całkowy Cauchy'ego]\label{q5:tw:wzor-cauchy}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$, a $D'$ będzie obszarem ograniczonym takim, że $\overline{D'} \subs D$ oraz jego brzeg $\partial D'$ składa się ze skończonej liczby zamkniętych krzywych kawałkami gładkich (w szczególności z jednej zamkniętej krzywej gładkiej) i jest zorientowany dodatnio względem $D'$ (podczas obchodzenia $\partial D'$ obszar $D'$ pozostaje po lewej stronie). Wówczas dla każdego punktu $z \in D'$ zachodzi wzór
+\begin{equation}\label{q5:eq:wzor-cauchy}
+  f(z) = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi.
+\end{equation}
+\end{tw}
+
+\begin{uwaga}[Wersja dla klasy $H(D') \cap C(\overline{D'})$ oraz punkt poza $\overline{D'}$]\label{q5:uw:zewnatrz}\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Wzór~\eqref{q5:eq:wzor-cauchy} pozostaje prawdziwy również przy słabszym założeniu, że funkcja $f$ jest holomorficzna w $D'$ i ciągła na domknięciu $\overline{D'}$ (tj.\ $f \in H(D') \cap C(\overline{D'})$).
+  \item Jeżeli przy założeniach twierdzenia~\ref{q5:tw:wzor-cauchy} punkt $z$ leży \emph{na zewnątrz} domknięcia $\overline{D'}$, tj.\ $z \in \C \setminus \overline{D'}$, to
+  \[
+    \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi = 0,
+  \]
+  ponieważ funkcja $\zeta \mapsto \frac{f(\zeta)}{\zeta - z}$ jest wtedy holomorficzna na zbiorze otwartym $D \setminus \{z\}$ zawierającym $\overline{D'}$, więc stosuje się twierdzenie Cauchy'ego dla obszaru wielospójnego. (Natomiast dla $z \in \partial D'$ funkcja podcałkowa ma osobliwość na konturze całkowania i całka w zwykłym sensie nie istnieje.)
+\end{enumerate}
+\end{uwaga}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  arrowmark/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow[scale=1.1]{Stealth}}}
+  }
+]
+  % D
+  \draw[thick] (0,0) circle (2.2);
+  \node[fill=white,inner sep=1.5pt] at (0,2.2) {$D$};
+
+  % Wypełnienie D''
+  \fill[blue!10,even odd rule]
+    (0,0) circle (1.62)
+    (-0.2,-0.22) circle (0.60);
+
+  % Brzeg D' (CCW)
+  \draw[thick,blue!70!black,arrowmark=0.08,arrowmark=0.58] (0,0) circle (1.62);
+  \node[blue!70!black,fill=white,inner sep=1pt] at (0.48,1.62) {$\partial D'$};
+  \node[blue!70!black] at (0.85,0.62) {$D''$};
+
+  % Okrąg gamma_r (CCW)
+  \draw[thick,orange!80!black,arrowmark=0.15] (-0.2,-0.22) circle (0.60);
+  \fill (-0.2,-0.22) circle (1.5pt) node[below left,font=\small] {$z$};
+  \draw[->,thin] (-0.2,-0.22) -- ++(35:0.60) node[midway,above,font=\small] {$r$};
+  \node[orange!80!black,font=\small] at (0.60,-0.40) {$\gamma_r$};
+\end{tikzpicture}
+\caption{Obszar dwuspójny $D'' = D' \setminus \overline{K}(z, r)$ w dowodzie wzoru całkowego Cauchy'ego.}
+\label{q5:fig:wzor-cauchy}
+\end{figure}
+
+\begin{dow}[Dowód twierdzenia~\ref{q5:tw:wzor-cauchy}]
+Ustalmy punkt $z \in D'$ oraz dowolne $\eps > 0$. Z holomorficzności funkcji $f$ w $D$ wynika jej ciągłość w punkcie $z$, istnieje więc $\delta > 0$ takie, że dla każdego $\zeta \in D$ spełniającego $\abs{\zeta - z} < \delta$ zachodzi $\abs{f(\zeta) - f(z)} < \eps$. Ponieważ $D'$ jest zbiorem otwartym i $z \in D'$, możemy dobrać promień $r \in (0, \delta)$ tak, aby domknięte koło $\overline{K}(z, r) = \setof{\zeta \in \C}{\abs{\zeta - z} \mlr r}$ zawierało się w $D'$.
+
+Rozważmy obszar dwuspójny $D'' = D' \setminus \overline{K}(z, r)$ (rys.~\ref{q5:fig:wzor-cauchy}). Funkcja $\zeta \mapsto \frac{f(\zeta)}{\zeta - z}$ jest holomorficzna w zbiorze otwartym $D \setminus \{z\}$, który zawiera $\overline{D''}$. Oznaczając przez $\gamma_r = \partial K(z, r)$ okrąg zorientowany dodatnio (przeciwnie do ruchu wskazówek zegara), mamy dodatnio zorientowany brzeg $\partial D'' = \partial D' \cup (-\gamma_r)$. Na mocy twierdzenia Cauchy'ego dla obszaru wielospójnego:
+\[
+  0 = \int_{\partial D''} \frac{f(\zeta)}{\zeta - z}\dxi
+    = \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi
+    - \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi,
+\]
+skąd dla każdego dopuszczalnego promienia $r$:
+\[
+  \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi
+  = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi.
+\]
+Korzystając z równości $\oint_{\gamma_r} \frac{\dxi}{\zeta - z} = 2\pi i$, zapisujemy $f(z) = \frac{1}{2\pi i}\oint_{\gamma_r}\frac{f(z)}{\zeta - z}\dxi$, co daje
+\[
+  f(z) - \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi
+  = f(z) - \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi
+  = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(z) - f(\zeta)}{\zeta - z}\dxi.
+\]
+Oznaczmy $A = \abs{f(z) - \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi}$. Ponieważ dla każdego $\zeta \in \gamma_r$ mamy $\abs{\zeta - z} = r < \delta$, zachodzi $\abs{f(z) - f(\zeta)} < \eps$. Szacujemy moduł całki:
+\[
+  A = \frac{1}{2\pi} \abs{\oint_{\gamma_r} \frac{f(z) - f(\zeta)}{\zeta - z}\dxi}
+    \mlr \frac{1}{2\pi} \int_{\gamma_r} \frac{\abs{f(z) - f(\zeta)}}{\abs{\zeta - z}}\,\abs{\dxi}
+    \mlr \frac{\eps}{2\pi r} \int_{\gamma_r} \abs{\dxi}
+    = \frac{\eps}{2\pi r} \cdot 2\pi r = \eps.
+\]
+Liczba $A \wlr 0$ nie zależy od $\eps > 0$, a spełnia $A \mlr \eps$ dla każdego $\eps > 0$, zatem $A = 0$, co dowodzi wzoru~\eqref{q5:eq:wzor-cauchy}.
+\end{dow}
+
+\subsection*{Rozwinięcie funkcji holomorficznej w szereg Taylora}
+
+Wzór całkowy Cauchy'ego pozwala udowodnić jedno z najgłębszych twierdzeń analizy zespolonej: każda funkcja holomorficzna jest analityczna, tzn.\ lokalnie (a nawet w największym kole zawartym w jej dziedzinie) przedstawia się w postaci szeregu potęgowego.
+
+\begin{tw}[Rozwinięcie funkcji holomorficznej w szereg Taylora]\label{q5:tw:taylor}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$ oraz niech koło otwarte $K(z_0, R)$ ($R > 0$) zawiera się w $D$ (w szczególności może to być największe koło otwarte o środku $z_0$ zawarte w $D$, tj.\ o promieniu $R = \dist(z_0, \partial D)$, albo $R = +\infty$, gdy $D = \C$). Wówczas funkcję $f$ można jednoznacznie rozwinąć w szereg potęgowy (szereg Taylora) w kole $K(z_0, R)$:
+\begin{equation}\label{q5:eq:taylor}
+  f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n \qquad \text{dla każdego } z \in K(z_0, R),
+\end{equation}
+gdzie współczynniki dane są wzorami
+\begin{equation}\label{q5:eq:taylor-cn}
+  c_n = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi
+      = \frac{f^{(n)}(z_0)}{n!} \qquad (n \in \N_0)
+\end{equation}
+dla dowolnego dodatnio zorientowanego okręgu $\gamma_r = \partial K(z_0, r)$ o promieniu $r \in (0, R)$ (wartość całki nie zależy od wyboru $r$).
+\end{tw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  arrowmark/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow[scale=1.1]{Stealth}}}
+  }
+]
+  % Obszar D
+  \draw[thick] plot[smooth cycle,tension=0.8] coordinates {
+    (0,2.1) (1.85,1.75) (2.5,0.2) (2.0,-1.7) (-0.3,-2.0) (-2.2,-1.15) (-2.0,1.25)
+  };
+  \node at (0.1,2.35) {$D$};
+
+  % K(z0, R)
+  \draw[thick,dashed,blue!70!black] (0,0) circle (1.65);
+  \draw[->,thin,blue!70!black] (0,0) -- (118:1.65) node[midway,left,font=\small] {$R$};
+
+  % gamma_r
+  \draw[thick,orange!80!black,arrowmark=0.12] (0,0) circle (1.20);
+  \node[orange!80!black,font=\small] at (-1.08,-0.88) {$\gamma_r$};
+
+  % Środek z0, punkt z i punkt zeta
+  \fill (0,0) circle (1.5pt) node[below left,font=\small] {$z_0$};
+  \coordinate (Z) at (22:0.65);
+  \coordinate (Zeta) at (22:1.20);
+
+  \draw[thick,green!55!black] (0,0) -- (Z);
+  \draw[thick,orange!80!black] (Z) -- (Zeta);
+  \fill[green!55!black] (Z) circle (1.7pt) node[below right,font=\small] {$z$};
+  \fill[orange!80!black] (Zeta) circle (1.7pt) node[above right,font=\small] {$\zeta$};
+
+  \node[font=\small,align=left,right] at (2.8,0.35)
+    {$\abs{z - z_0} < r = \abs{\zeta - z_0}$\\$\implies q = \dfrac{\abs{z - z_0}}{\abs{\zeta - z_0}} < 1$};
+\end{tikzpicture}
+\caption{Geometria dowodu twierdzenia o rozwinięciu funkcji holomorficznej w szereg Taylora.}
+\label{q5:fig:dowod-taylor}
+\end{figure}
+
+\begin{dow}
+Ustalmy punkt $z \in K(z_0, R)$ i wybierzmy promień $r$ taki, że $\abs{z - z_0} < r < R$ (rys.~\ref{q5:fig:dowod-taylor}). Wówczas $\overline{K}(z_0, r) \subs K(z_0, R) \subs D$, więc na mocy wzoru całkowego Cauchy'ego (tw.~\ref{q5:tw:wzor-cauchy}) dla dodatnio zorientowanego okręgu $\gamma_r = \partial K(z_0, r)$ mamy
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi.
+\]
+Dla każdego $\zeta \in \gamma_r$ zachodzi $\abs{\zeta - z_0} = r > \abs{z - z_0}$, skąd $q = \frac{\abs{z - z_0}}{\abs{\zeta - z_0}} = \frac{\abs{z - z_0}}{r} < 1$. Korzystając z rozwinięcia szeregu geometrycznego $\frac{1}{1 - w} = \sum_{n=0}^{\infty} w^n$ ($\abs{w} < 1$), przekształcamy jądro Cauchy'ego:
+\begin{align*}
+  \frac{1}{\zeta - z}
+  &= \frac{1}{(\zeta - z_0) - (z - z_0)}
+   = \frac{1}{(\zeta - z_0)\left(1 - \dfrac{z - z_0}{\zeta - z_0}\right)} \\
+  &= \frac{1}{\zeta - z_0} \sum_{n=0}^{\infty} \left(\frac{z - z_0}{\zeta - z_0}\right)^n
+   = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}.
+\end{align*}
+Pomnóżmy tę równość przez $f(\zeta)$. Funkcja $f$ jest ciągła na zwartym okręgu $\gamma_r$, więc istnieje skończone maksimum $M = \max_{\zeta \in \gamma_r} \abs{f(\zeta)}$. Dla wszystkich $\zeta \in \gamma_r$ oraz $n \in \N_0$ mamy
+\[
+  \abs{\frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}}
+  \mlr \frac{M}{r} \left(\frac{\abs{z - z_0}}{r}\right)^n
+  = \frac{M}{r}\, q^n.
+\]
+Ponieważ $q \in [0, 1)$, szereg liczbowy $\sum_{n=0}^{\infty} \frac{M}{r} q^n$ jest zbieżny. Na mocy kryterium Weierstrassa szereg funkcyjny $\sum_{n=0}^{\infty} \frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}$ zbiega więc jednostajnie względem $\zeta \in \gamma_r$. Całkując wyraz po wyrazie, otrzymujemy
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\gamma_r} \sum_{n=0}^{\infty} \frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}\dxi
+       = \sum_{n=0}^{\infty} \underbrace{\left(\frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi\right)}_{c_n} (z - z_0)^n.
+\]
+Współczynniki $c_n$ nie zależą od wyboru promienia $r \in (0, R)$: jeśli $0 < r_1 < r_2 < R$, to funkcja $\zeta \mapsto \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ jest holomorficzna w $D \setminus \{z_0\}$, który zawiera domknięcie pierścienia $\setof{\zeta \in \C}{r_1 < \abs{\zeta - z_0} < r_2}$, więc z twierdzenia Cauchy'ego dla obszaru dwuspójnego całki po $\gamma_{r_1}$ i $\gamma_{r_2}$ są równe. Zatem rozwinięcie~\eqref{q5:eq:taylor} zachodzi dla wszystkich $z \in K(z_0, R)$ z tymi samymi współczynnikami $c_n$.
+
+Na mocy własności sumy szeregu potęgowego (różniczkowania wyraz po wyrazie z twierdzenia Weierstrassa) funkcja $f$ ma w $K(z_0, R)$ pochodne wszystkich rzędów i dla każdego $n \in \N_0$ zachodzi $f^{(n)}(z_0) = n!\, c_n$, czyli $c_n = \frac{f^{(n)}(z_0)}{n!}$. Daje to jednocześnie drugą równość w~\eqref{q5:eq:taylor-cn} oraz \emph{jednoznaczność} rozwinięcia.
+\end{dow}
+
+\subsection*{Uogólnione wzory całkowe Cauchy'ego}
+
+\begin{tw}[Uogólnione wzory całkowe Cauchy'ego dla pochodnych]\label{q5:tw:uog-cauchy}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$, a $D'$ będzie obszarem ograniczonym takim, że $\overline{D'} \subs D$ oraz brzeg $\partial D'$ składa się ze skończonej liczby zamkniętych krzywych kawałkami gładkich i jest zorientowany dodatnio względem $D'$. Wówczas funkcja $f$ ma w $D$ pochodne zespolone wszystkich rzędów $n \in \N_0$ (wszystkie pochodne $f^{(n)}$ są holomorficzne w $D$) oraz dla każdego $z \in D'$ i każdego $n \in \N_0$ zachodzi wzór
+\begin{equation}\label{q5:eq:uog-cauchy}
+  f^{(n)}(z) = \frac{n!}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\dxi.
+\end{equation}
+\end{tw}
+
+\begin{dow}
+Ustalmy dowolny punkt $z_0 \in D'$ i dobierzmy $r > 0$ tak, aby $\overline{K}(z_0, r) \subs D'$. Z twierdzenia~\ref{q5:tw:taylor} funkcja $f$ rozwija się w $K(z_0, r)$ w szereg Taylora $f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n$, przy czym dla każdego $n \in \N_0$:
+\[
+  \frac{f^{(n)}(z_0)}{n!} = c_n = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi,
+\]
+gdzie $\gamma_r = \partial K(z_0, r)$ jest zorientowany dodatnio. Funkcja $\zeta \mapsto \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ jest holomorficzna na zbiorze $D \setminus \{z_0\}$, który zawiera domknięcie obszaru dwuspójnego $D'' = D' \setminus \overline{K}(z_0, r)$. Z twierdzenia Cauchy'ego dla obszaru wielospójnego całkę po $\gamma_r$ możemy zastąpić całką po $\partial D'$:
+\[
+  \frac{f^{(n)}(z_0)}{n!} = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi.
+\]
+Mnożąc stronami przez $n!$ i zastępując dowolny punkt $z_0 \in D'$ przez $z$, otrzymujemy~\eqref{q5:eq:uog-cauchy}.
+\end{dow}
+
+\begin{wn}[Holomorficzność implikuje nieskończoną różniczkowalność]\label{q5:wn:c-infty}
+Każda funkcja holomorficzna $f \in H(D)$ ma w $D$ pochodne zespolone wszystkich rzędów (w szczególności $f \in C^\infty(D)$ oraz $f^{(n)} \in H(D)$ dla każdego $n \in \N_0$). Jest to zjawisko typowe dla analizy zespolonej --- w analizie rzeczywistej istnieją funkcje różniczkowalne (nawet klasy $C^1$), które nie mają drugiej pochodnej.
+\end{wn}
+
+\begin{przyklad}[Zastosowanie wzorów całkowych Cauchy'ego (z wykładu)]\label{q5:przyk:calki}
+Obliczmy całkę $\oint_{C} \frac{z^2 + 2}{z^3(z + 1)}\dz$ (osobliwości: $z = 0$ i $z = -1$) po dodatnio zorientowanych okręgach:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $C_2 = \setof{z \in \C}{\abs{z + 1} = \frac{1}{2}}$: wewnątrz leży tylko $z = -1$, a funkcja $f_2(\zeta) = \frac{\zeta^2 + 2}{\zeta^3}$ jest holomorficzna w otoczeniu $\overline{K}(-1, \frac{1}{2})$. Ze wzoru~\eqref{q5:eq:wzor-cauchy}:
+  \[
+    \oint_{C_2} \frac{f_2(\zeta)}{\zeta - (-1)}\dxi = 2\pi i\, f_2(-1) = 2\pi i \cdot (-3) = -6\pi i.
+  \]
+  \item $C_1 = \setof{z \in \C}{\abs{z} = \frac{1}{2}}$: wewnątrz leży tylko $z = 0$, a funkcja $f_1(\zeta) = \frac{\zeta^2 + 2}{\zeta + 1} = \zeta - 1 + \frac{3}{\zeta + 1}$ jest holomorficzna w otoczeniu $\overline{K}(0, \frac{1}{2})$, z drugą pochodną $f_1''(\zeta) = \frac{6}{(\zeta + 1)^3}$. Ze wzoru~\eqref{q5:eq:uog-cauchy} dla $n = 2$:
+  \[
+    \oint_{C_1} \frac{f_1(\zeta)}{(\zeta - 0)^3}\dxi = \frac{2\pi i}{2!}\, f_1''(0) = \pi i \cdot 6 = 6\pi i.
+  \]
+\end{enumerate}
+\end{przyklad}
+
+\subsection*{Kluczowe konsekwencje: wartość średnia, nierówności Cauchy'ego i twierdzenie Liouville'a}
+
+\begin{tw}[Twierdzenie o wartości średniej]\label{q5:tw:srednia}
+Jeżeli $f \in H(D)$ oraz domknięte koło $\overline{K}(z, r)$ ($r > 0$) zawiera się w obszarze $D$, to
+\[
+  f(z) = \frac{1}{2\pi} \int_{0}^{2\pi} f\bigl(z + r e^{it}\bigr)\dt.
+\]
+W szczególności wartość średniej arytmetycznej funkcji $f$ na okręgu $\partial K(z, r)$ jest równa $f(z)$ i nie zależy od promienia $r$.
+\end{tw}
+
+\begin{dow}
+Stosując wzór całkowy Cauchy'ego~\eqref{q5:eq:wzor-cauchy} do dodatnio zorientowanego okręgu $\gamma_r = \partial K(z, r)$ z parametryzacją $\zeta(t) = z + r e^{it}$ ($t \in [0, 2\pi]$, $\dxi = r i e^{it}\dt$), otrzymujemy
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi
+       = \frac{1}{2\pi i} \int_{0}^{2\pi} \frac{f(z + r e^{it})\cdot r i e^{it}}{r e^{it}}\dt
+       = \frac{1}{2\pi} \int_{0}^{2\pi} f(z + r e^{it})\dt. \qedhere
+\]
+\end{dow}
+
+\begin{tw}[Nierówności Cauchy'ego]\label{q5:tw:nierownosci}
+Niech $f \in H(D)$, a domknięte koło $\overline{K}(z_0, r)$ ($r > 0$) zawiera się w $D$. Jeżeli istnieje stała $M \wlr 0$ taka, że $\abs{f(\zeta)} \mlr M$ dla wszystkich $\zeta \in \gamma_r = \partial K(z_0, r)$, to współczynniki $c_n = \frac{f^{(n)}(z_0)}{n!}$ rozwinięcia Taylora funkcji $f$ w punkcie $z_0$ spełniają oszacowanie
+\[
+  \abs{c_n} = \frac{\abs{f^{(n)}(z_0)}}{n!} \mlr \frac{M}{r^n}
+  \qquad \text{dla każdego } n \in \N_0.
+\]
+\end{tw}
+
+\begin{dow}
+Ze wzoru~\eqref{q5:eq:taylor-cn} oraz oszacowania modułu całki otrzymujemy dla każdego $n \in \N_0$:
+\[
+  \abs{c_n}
+  = \frac{1}{2\pi} \abs{\oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi}
+  \mlr \frac{1}{2\pi} \int_{\gamma_r} \frac{\abs{f(\zeta)}}{\abs{\zeta - z_0}^{n+1}}\,\abs{\dxi}
+  \mlr \frac{M}{2\pi r^{n+1}} \cdot 2\pi r
+  = \frac{M}{r^n}. \qedhere
+\]
+\end{dow}
+
+\begin{tw}[Twierdzenie Liouville'a]\label{q5:tw:liouville}
+Jeżeli funkcja całkowita $f \in H(\C)$ jest ograniczona na całej płaszczyźnie $\C$, to jest funkcją stałą.
+\end{tw}
+
+\begin{dow}
+Niech $\abs{f(z)} \mlr M$ dla wszystkich $z \in \C$. Ponieważ $f \in H(\C)$, koło $K(0, R)$ zawiera się w $\C$ dla każdego $R > 0$, więc na mocy twierdzenia~\ref{q5:tw:taylor} funkcja $f$ ma rozwinięcie $f(z) = \sum_{n=0}^{\infty} c_n z^n$ ważne w całym $\C$. Ponadto dla każdego $r > 0$ zachodzi $\overline{K}(0, r) \subs \C$, więc z nierówności Cauchy'ego (tw.~\ref{q5:tw:nierownosci}) dostajemy
+\[
+  \abs{c_n} \mlr \frac{M}{r^n} \qquad \text{dla każdego } r > 0 \text{ i każdego } n \wlr 1.
+\]
+Przechodząc do granicy przy $r \to +\infty$, otrzymujemy $c_n = 0$ dla wszystkich $n \wlr 1$. Zatem $f(z) = c_0$ dla każdego $z \in \C$.
+\end{dow}
+
+\begin{uwaga}
+Założenie holomorficzności na \emph{całej} płaszczyźnie $\C$ jest w twierdzeniu Liouville'a kluczowe (np.\ $f(z) = z$ na kole $K(0, 1)$ jest holomorficzna i ograniczona, lecz niestała). Z twierdzenia Liouville'a wynika w szczególności, że funkcje całkowite $\sin z$ i $\cos z$ (ograniczone na $\R$) muszą być nieograniczone na $\C$ --- istotnie, $\cos(iy) = \cosh y \to +\infty$ oraz $\abs{\sin(iy)} = \abs{\sinh y} \to +\infty$ przy $\abs{y} \to \infty$.
+\end{uwaga}
+
+\begin{rozszerzenie}[Wniosek z twierdzenia Liouville'a: zasadnicze twierdzenie algebry]
+Każdy wielomian $P(z) = a_n z^n + \dots + a_0$ stopnia $n \wlr 1$ ($a_n \neq 0$) ma co najmniej jeden pierwiastek w $\C$. Istotnie, gdyby $P(z) \neq 0$ dla wszystkich $z \in \C$, to funkcja $g(z) = 1/P(z)$ należałaby do $H(\C)$. Ponieważ $\abs{P(z)} \to +\infty$ przy $\abs{z} \to \infty$, poza pewnym kołem $\overline{K}(0, R)$ mamy $\abs{g(z)} \mlr 1$, a na zbiorze zwartym $\overline{K}(0, R)$ funkcja ciągła $g$ jest ograniczona. Zatem $g$ byłaby ograniczoną funkcją całkowitą, więc z twierdzenia Liouville'a byłaby stała --- sprzeczność z $n \wlr 1$.
+\end{rozszerzenie}
+
+\subsection*{Zestawienie podstawowych rozwinięć Maclaurina}
+
+Szeregiem Maclaurina nazywamy szereg Taylora o środku w $z_0 = 0$. Z ćwiczeń warto znać na pamięć poniższe podstawowe rozwinięcia (tab.~\ref{q5:tab:maclaurin}).
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Funkcja} & \textbf{Rozwinięcie w szereg Maclaurina} & \textbf{Koło zbieżności} \\
+\midrule
+$e^z$ & $\displaystyle\sum_{n=0}^{\infty} \frac{z^n}{n!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots$ & $z \in \C$ ($R = +\infty$) \\
+$\sin z$ & $\displaystyle\sum_{k=0}^{\infty} (-1)^k \frac{z^{2k+1}}{(2k+1)!} = z - \frac{z^3}{3!} + \frac{z^5}{5!} - \dots$ & $z \in \C$ ($R = +\infty$) \\
+$\cos z$ & $\displaystyle\sum_{k=0}^{\infty} (-1)^k \frac{z^{2k}}{(2k)!} = 1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \dots$ & $z \in \C$ ($R = +\infty$) \\
+$\dfrac{1}{1 - z}$ & $\displaystyle\sum_{n=0}^{\infty} z^n = 1 + z + z^2 + z^3 + \dots$ & $\abs{z} < 1$ ($R = 1$) \\
+$(1 + z)^\alpha$ & $\displaystyle\sum_{n=0}^{\infty} \binom{\alpha}{n} z^n = 1 + \alpha z + \frac{\alpha(\alpha - 1)}{2!} z^2 + \dots$ & $\abs{z} < 1$ ($R = 1$ dla $\alpha \notin \N_0$; $\infty$ dla $\alpha \in \N_0$) \\
+\bottomrule
+\end{tabular}
+\caption{Podstawowe rozwinięcia w szereg Maclaurina ($z_0 = 0$). Dla funkcji $(1+z)^\alpha$ ($\alpha \in \C$) przyjmujemy gałąź główną $e^{\alpha \Log(1+z)}$, a uogólniony symbol Newtona wynosi $\binom{\alpha}{0} = 1$ oraz $\binom{\alpha}{n} = \frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}$ dla $n \wlr 1$.}
+\label{q5:tab:maclaurin}
+\end{table}
+
+Rozwinięcia dla $\cos z$ i $\sin z$ wynikają bezpośrednio ze wzorów Eulera i rozwinięcia $e^z$:
+\begin{align*}
+  \cos z &= \frac{e^{iz} + e^{-iz}}{2}
+          = \frac{1}{2}\sum_{n=0}^{\infty} \frac{\bigl(i^n + (-i)^n\bigr)z^n}{n!}
+          = \sum_{k=0}^{\infty} (-1)^k \frac{z^{2k}}{(2k)!}, \\
+  \sin z &= \frac{e^{iz} - e^{-iz}}{2i}
+          = \frac{1}{2i}\sum_{n=0}^{\infty} \frac{\bigl(i^n - (-i)^n\bigr)z^n}{n!}
+          = \sum_{k=0}^{\infty} (-1)^k \frac{z^{2k+1}}{(2k+1)!}.
+\end{align*}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item \textbf{Wzór całkowy Cauchy'ego:} dla $f \in H(D)$, $\overline{D'} \subs D$, $\partial D'$ dodatnio zorientowanego i $z \in D'$:
+  \[
+    f(z) = \frac{1}{2\pi i}\oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi,
+    \qquad
+    f^{(n)}(z) = \frac{n!}{2\pi i}\oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\dxi \quad (n \in \N_0).
+  \]
+  Dla $z \notin \overline{D'}$ całka wynosi $0$. Wniosek: $f \in H(D) \implies f \in C^\infty(D)$ i $f^{(n)} \in H(D)$.
+  \item \textbf{Dowód wzoru Cauchy'ego:} wycinamy małe koło $\overline{K}(z, r) \subs D'$, z tw.\ Cauchy'ego zamieniamy $\partial D'$ na $\gamma_r$, wykorzystujemy $\oint_{\gamma_r}\frac{\dxi}{\zeta - z} = 2\pi i$ i ciągłość $f$ w punkcie $z$.
+  \item \textbf{Szereg Taylora:} każda $f \in H(D)$ rozwija się jednoznacznie w $K(z_0, R) \subs D$ w szereg $\sum_{n=0}^{\infty} c_n (z-z_0)^n$, gdzie $c_n = \frac{1}{2\pi i}\oint_{\gamma_r} \frac{f(\zeta)}{(\zeta-z_0)^{n+1}}\dxi = \frac{f^{(n)}(z_0)}{n!}$. Klucz dowodu: rozwinięcie $\frac{1}{\zeta - z}$ w szereg geometryczny i całkowanie wyraz po wyrazie.
+  \item \textbf{Trzy klasyczne wnioski:} wartość średnia $f(z) = \frac{1}{2\pi}\int_0^{2\pi} f(z+re^{it})\dt$; nierówności Cauchy'ego $\abs{c_n} \mlr M/r^n$; twierdzenie Liouville'a (ograniczona funkcja całkowita $f \in H(\C)$ jest stała).
+\end{itemize}
+\end{zapamietaj}

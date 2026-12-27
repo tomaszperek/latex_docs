@@ -1,0 +1,225 @@
+\pytanie{8}{Punkty osobliwe funkcji holomorficznych i rozwinięcie Laurenta}{Punkty osobliwe funkcji holomorficznych. Ich klasyfikacja oraz związek z rozwinięciem Laurenta.}
+
+Rozwinięcie funkcji holomorficznej w szereg Laurenta w nakłutym otoczeniu izolowanego punktu osobliwego pozwala nie tylko na ścisłą klasyfikację możliwych typów osobliwości, lecz także na pełny opis lokalnego zachowania funkcji w pobliżu takiego punktu.
+
+\subsection*{Izolowane punkty osobliwe i ich klasyfikacja}
+
+\begin{defi}[Izolowany punkt osobliwy]\label{q8:def:izolowany}
+Punkt $z_0 \in \C$ nazywamy \textbf{izolowanym punktem osobliwym} funkcji $f$, jeżeli istnieje promień $R > 0$ taki, że funkcja $f$ jest holomorficzna w nakłutym kole (pierścieniu nakłutym)
+\[
+  P(z_0; 0, R) = K(z_0, R) \setminus \{z_0\} = \setof{z \in \C}{0 < \abs{z - z_0} < R},
+\]
+przy czym w samym punkcie $z_0$ funkcja $f$ nie musi być określona ani holomorficzna.
+\end{defi}
+
+\begin{uwaga}
+Nie każdy punkt osobliwy funkcji holomorficznej jest izolowany. Przykładowo dla funkcji $f(z) = \frac{1}{\sin(1/z)}$ punkt $z_0 = 0$ jest punktem skupienia biegunów $z_k = \frac{1}{k\pi}$ ($k \in \Z \setminus \{0\}$), więc nie istnieje nakłute koło $0 < \abs{z} < R$, w którym $f$ jest holomorficzna. Podobnie $z_0 = 0$ jest nieizolowanym punktem rozgałęzienia gałęzi głównej logarytmu $\Log z$. Poniższa klasyfikacja dotyczy wyłącznie \emph{izolowanych} punktów osobliwych.
+\end{uwaga}
+
+\begin{defi}[Klasyfikacja izolowanych punktów osobliwych]\label{q8:def:klasyfikacja}
+Niech $z_0 \in \C$ będzie izolowanym punktem osobliwym funkcji $f \in H\bigl(K(z_0, R) \setminus \{z_0\}\bigr)$. Mówimy, że:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $z_0$ jest \textbf{punktem osobliwym usuwalnym} (albo \textbf{nieistotnym}), jeżeli istnieje skończona granica
+  \[
+    \lim_{z \to z_0} f(z) = a \in \C;
+  \]
+  \item $z_0$ jest \textbf{biegunem} funkcji $f$, jeżeli istnieje granica niewłaściwa w sferze Riemanna $\Cinf = \C \cup \{\infty\}$:
+  \[
+    \lim_{z \to z_0} f(z) = \infty
+    \qquad \text{(tzn.\ } \lim_{z \to z_0} \abs{f(z)} = +\infty \text{)},
+  \]
+  czyli równoważnie
+  \[
+    \forall_{E > 0}\; \exists_{\delta \in (0, R)}\; \forall_{z \in \C}\qquad
+    \bigl(0 < \abs{z - z_0} < \delta \implies \abs{f(z)} > E\bigr);
+  \]
+  \item $z_0$ jest \textbf{punktem istotnie osobliwym} (albo \textbf{istotnym punktem osobliwym}), jeżeli granica $\lim_{z \to z_0} f(z)$ nie istnieje ani jako liczba skończona w $\C$, ani jako $\infty$ w $\Cinf$.
+\end{enumerate}
+\end{defi}
+
+\subsection*{Związek klasyfikacji z rozwinięciem Laurenta i twierdzenie Riemanna}
+
+Ponieważ $f$ jest holomorficzna w pierścieniu nakłutym $P(z_0; 0, R) = \setof{z \in \C}{0 < \abs{z - z_0} < R}$, z twierdzenia Laurenta posiada w nim jednoznaczne rozwinięcie
+\begin{equation}\label{q8:eq:laurent}
+  f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n
+       = \underbrace{\sum_{k=1}^{\infty} c_{-k} (z - z_0)^{-k}}_{\text{część główna}}
+       + \underbrace{\sum_{n=0}^{\infty} c_n (z - z_0)^n}_{\text{część regularna}}.
+\end{equation}
+Okazuje się, że typ punktu osobliwego $z_0$ jest w pełni zdeterminowany przez postać \emph{części głównej} szeregu~\eqref{q8:eq:laurent}. Zanim sformułujemy pełną charakteryzację, wykażemy ważne kryterium usuwalności osobliwości.
+
+\begin{tw}[Twierdzenie Riemanna o osobliwości usuwalnej]\label{q8:tw:riemann}
+Niech $f \in H\bigl(K(z_0, R) \setminus \{z_0\}\bigr)$. Jeżeli funkcja $f$ jest \emph{ograniczona} w pewnym nakłutym otoczeniu punktu $z_0$, tzn.\ istnieją $r_0 \in (0, R)$ oraz $M \wlr 0$ takie, że $\abs{f(z)} \mlr M$ dla wszystkich $0 < \abs{z - z_0} < r_0$, to w rozwinięciu Laurenta~\eqref{q8:eq:laurent} wszystkie współczynniki części głównej znikają ($c_n = 0$ dla wszystkich $n < 0$). W szczególności $z_0$ jest osobliwością usuwalną, a po dookreśleniu $f(z_0) := c_0$ funkcja $f$ przedłuża się do funkcji holomorficznej w całym kole $K(z_0, R)$.
+\end{tw}
+
+\begin{dow}
+Dla dowolnego promienia $\rho \in (0, r_0)$ oraz każdego wskaźnika $n < 0$ stosujemy wzór całkowy na współczynniki szeregu Laurenta po dodatnio zorientowanym okręgu $\gamma_\rho = \setof{\zeta \in \C}{\abs{\zeta - z_0} = \rho}$ i szacujemy moduł całki:
+\[
+  \abs{c_n}
+  = \abs{\frac{1}{2\pi i} \oint_{\gamma_\rho} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi}
+  \mlr \frac{1}{2\pi} \int_{\gamma_\rho} \frac{\abs{f(\zeta)}}{\abs{\zeta - z_0}^{n+1}}\,\abs{\dxi}
+  \mlr \frac{1}{2\pi} \cdot \frac{M}{\rho^{n+1}} \cdot 2\pi\rho
+  = M \rho^{-n}.
+\]
+Ponieważ $n < 0$, wykładnik $-n \wlr 1$ jest dodatni, a zatem $M \rho^{-n} \to 0$ przy $\rho \to 0^+$. Skoro $c_n$ nie zależy od $\rho$, wnosimy, że $c_n = 0$ dla wszystkich $n < 0$. Wtedy $f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n$ dla $0 < \abs{z - z_0} < R$; suma tego szeregu potęgowego jest holomorficzna w całym kole $K(z_0, R)$ i przyjmuje w $z_0$ wartość $c_0 = \lim_{z \to z_0} f(z)$.
+\end{dow}
+
+\begin{tw}[Charakteryzacja punktów osobliwych przez szereg Laurenta]\label{q8:tw:char-laurent}
+Niech funkcja $f$ będzie holomorficzna w pierścieniu nakłutym $0 < \abs{z - z_0} < R$ i niech $f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n$ będzie jej rozwinięciem Laurenta w tym pierścieniu. Wówczas:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $z_0$ jest \textbf{punktem osobliwym usuwalnym} $\iff$ rozwinięcie Laurenta nie zawiera części głównej, tzn.\ $c_{-k} = 0$ dla wszystkich $k \in \N_+$:
+  \[
+    f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n;
+  \]
+  \item $z_0$ jest \textbf{biegunem} $\iff$ rozwinięcie Laurenta ma \emph{skończoną i niezerową} część główną, tzn.\ istnieje liczba naturalna $N \in \N_+$ taka, że $c_{-N} \neq 0$ oraz $c_{-k} = 0$ dla wszystkich $k > N$:
+  \[
+    f(z) = \sum_{k=1}^{N} c_{-k} (z - z_0)^{-k} + \sum_{n=0}^{\infty} c_n (z - z_0)^n
+         = \frac{c_{-N}}{(z - z_0)^N} + \dots + \frac{c_{-1}}{z - z_0} + \sum_{n=0}^{\infty} c_n (z - z_0)^n.
+  \]
+  Liczbę $N$ nazywamy wówczas \textbf{rzędem} (albo \textbf{krotnością}) bieguna $z_0$;
+  \item $z_0$ jest \textbf{punktem istotnie osobliwym} $\iff$ rozwinięcie Laurenta ma \emph{nieskończoną} część główną, tzn.\ nieskończenie wiele współczynników $c_{-k}$ ($k \in \N_+$) jest niezerowych.
+\end{enumerate}
+\end{tw}
+
+\begin{dow}
+\textbf{(1)} \emph{Implikacja ,,$\Leftarrow$'':} Jeżeli $c_n = 0$ dla $n < 0$, to w pierścieniu $0 < \abs{z - z_0} < R$ mamy $f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n$. Suma szeregu potęgowego jest holomorficzna (więc ciągła) w całym kole $K(z_0, R)$, skąd $\lim_{z \to z_0} f(z) = c_0 \in \C$, czyli $z_0$ jest osobliwością usuwalną.
+
+\emph{Implikacja ,,$\Rightarrow$'':} Jeżeli istnieje skończona granica $\lim_{z \to z_0} f(z) = a \in \C$, to istnieje $r_0 \in (0, R)$ takie, że $\abs{f(z) - a} < 1$, czyli $\abs{f(z)} < \abs{a} + 1$ dla $0 < \abs{z - z_0} < r_0$. Na mocy twierdzenia Riemanna (tw.~\ref{q8:tw:riemann}) zachodzi $c_n = 0$ dla wszystkich $n < 0$.
+
+\medskip
+\noindent\textbf{(2)} \emph{Implikacja ,,$\Leftarrow$'':} Załóżmy, że część główna jest skończona i niezerowa: $c_{-N} \neq 0$ ($N \in \N_+$) oraz $c_n = 0$ dla $n < -N$. Wyłączając czynnik $(z - z_0)^{-N}$, zapisujemy
+\[
+  f(z) = (z - z_0)^{-N} h(z),
+  \qquad \text{gdzie } h(z) = \sum_{m=0}^{\infty} c_{m - N} (z - z_0)^m.
+\]
+Funkcja $h$ jest holomorficzna (zatem ciągła) w kole $K(z_0, R)$ i spełnia $h(z_0) = c_{-N} \neq 0$. Stąd dla $z \to z_0$ mamy $\abs{h(z)} \to \abs{c_{-N}} > 0$ oraz $\abs{z - z_0}^{-N} \to +\infty$, zatem
+\[
+  \lim_{z \to z_0} \abs{f(z)} = \lim_{z \to z_0} \frac{\abs{h(z)}}{\abs{z - z_0}^N} = +\infty,
+\]
+czyli $\lim_{z \to z_0} f(z) = \infty$, co oznacza, że $z_0$ jest biegunem funkcji $f$.
+
+\emph{Implikacja ,,$\Rightarrow$'':} Załóżmy, że $\lim_{z \to z_0} f(z) = \infty$. Istnieje wówczas $r_0 \in (0, R)$ takie, że $\abs{f(z)} > 1$ (w szczególności $f(z) \neq 0$) dla $0 < \abs{z - z_0} < r_0$. Funkcja
+\[
+  g(z) = \frac{1}{f(z)}
+\]
+jest więc holomorficzna w pierścieniu $0 < \abs{z - z_0} < r_0$ i spełnia $\lim_{z \to z_0} g(z) = 0$. Na mocy punktu~(1) punkt $z_0$ jest osobliwością usuwalną funkcji $g$, zatem po dookreśleniu $g(z_0) = 0$ funkcja $g$ jest holomorficzna w kole $K(z_0, r_0)$ i rozwija się tam w szereg Taylora $g(z) = \sum_{m=1}^{\infty} b_m (z - z_0)^m$. Ponieważ $g(z) \neq 0$ dla $0 < \abs{z - z_0} < r_0$, nie wszystkie współczynniki $b_m$ są zerowe. Niech $N \in \N_+$ będzie najmniejszym indeksem takim, że $b_N \neq 0$. Wówczas
+\[
+  g(z) = (z - z_0)^N \tilde{g}(z),
+  \qquad \text{gdzie } \tilde{g}(z) = \sum_{k=0}^{\infty} b_{N+k} (z - z_0)^k \in H(K(z_0, r_0))
+\]
+oraz $\tilde{g}(z_0) = b_N \neq 0$. Zmniejszając ewentualnie promień $r_1 \in (0, r_0)$ tak, aby $\tilde{g}(z) \neq 0$ w $K(z_0, r_1)$, otrzymujemy funkcję $h(z) := \frac{1}{\tilde{g}(z)} = \sum_{k=0}^{\infty} d_k (z - z_0)^k \in H(K(z_0, r_1))$ z $d_0 = \frac{1}{b_N} \neq 0$. W pierścieniu $0 < \abs{z - z_0} < r_1$ zachodzi więc
+\[
+  f(z) = \frac{1}{g(z)} = (z - z_0)^{-N} h(z) = \sum_{k=0}^{\infty} d_k (z - z_0)^{k - N}.
+\]
+Z jednoznaczności rozwinięcia Laurenta wynika, że $c_{-N} = d_0 \neq 0$ oraz $c_n = 0$ dla wszystkich $n < -N$, czyli część główna jest skończona i niezerowa (rzędu $N$).
+
+\medskip
+\noindent\textbf{(3)} Zbiory przypadków~(1), (2) i~(3) tworzą rozbicie na trzy wzajemnie wykluczające się i wyczerpujące możliwości zarówno po lewej, jak i po prawej stronie równoważności. Zatem równoważność~(3) wynika bezpośrednio z udowodnionych już punktów~(1) oraz~(2).
+\end{dow}
+
+\subsection*{Twierdzenie Sochockiego (Casoratiego--Weierstrassa)}
+
+W otoczeniu punktu istotnie osobliwego funkcja holomorficzna zachowuje się skrajnie nieregularnie --- zbliża się dowolnie blisko do każdej wartości z płaszczyzny zespolonej $\C$ (a także do $\infty$).
+
+\begin{tw}[Twierdzenie Sochockiego / Casoratiego--Weierstrassa]\label{q8:tw:sochocki}
+Jeżeli $z_0 \in \C$ jest punktem istotnie osobliwym funkcji $f \in H\bigl(K(z_0, R) \setminus \{z_0\}\bigr)$, to dla każdego $a \in \Cinf = \C \cup \{\infty\}$ istnieje ciąg $(z_n)_{n=1}^{\infty}$ punktów pierścienia $0 < \abs{z_n - z_0} < R$ taki, że
+\[
+  \lim_{n \to \infty} z_n = z_0
+  \qquad \text{oraz} \qquad
+  \lim_{n \to \infty} f(z_n) = a.
+\]
+Równoważnie: dla każdego $r \in (0, R)$ obraz nakłutego koła $f\bigl(P(z_0; 0, r)\bigr)$ jest zbiorem gęstym w $\C$.
+\end{tw}
+
+\begin{dow}
+\emph{Przypadek $a = \infty$.} Gdyby funkcja $f$ była ograniczona w pewnym pierścieniu nakłutym $0 < \abs{z - z_0} < r_0$, to na mocy twierdzenia Riemanna (tw.~\ref{q8:tw:riemann}) punkt $z_0$ byłby osobliwością usuwalną, wbrew założeniu. Zatem dla każdego $n \in \N_+$ funkcja $f$ jest nieograniczona w pierścieniu $0 < \abs{z - z_0} < \min(R, 1/n)$, więc istnieje w nim punkt $z_n$ spełniający $\abs{f(z_n)} > n$. Wówczas $z_n \to z_0$ oraz $f(z_n) \to \infty$.
+
+\medskip
+\noindent\emph{Przypadek $a \in \C$.} Załóżmy nie wprost, że dla pewnego $a \in \C$ teza nie zachodzi. Oznacza to, że istnieją $r_0 \in (0, R)$ oraz $\delta > 0$ takie, że
+\[
+  \abs{f(z) - a} \wlr \delta \qquad \text{dla wszystkich } 0 < \abs{z - z_0} < r_0.
+\]
+W szczególności $f(z) \neq a$ w tym pierścieniu, więc funkcja pomocnicza
+\[
+  g(z) = \frac{1}{f(z) - a}
+\]
+jest holomorficzna i ograniczona w pierścieniu $0 < \abs{z - z_0} < r_0$: $\abs{g(z)} \mlr \frac{1}{\delta}$. Na mocy twierdzenia Riemanna punkt $z_0$ jest osobliwością usuwalną funkcji $g$, więc istnieje skończona granica $L := \lim_{z \to z_0} g(z) \in \C$, a dla $0 < \abs{z - z_0} < r_0$ mamy $f(z) = a + \frac{1}{g(z)}$ (gdzie $g(z) \neq 0$). Rozważmy dwie możliwości:
+\begin{itemize}
+  \item jeżeli $L \neq 0$, to $\lim_{z \to z_0} f(z) = a + \frac{1}{L} \in \C$, więc $z_0$ jest osobliwością usuwalną funkcji $f$;
+  \item jeżeli $L = 0$, to $\lim_{z \to z_0} \abs{f(z)} = +\infty$, czyli $\lim_{z \to z_0} f(z) = \infty$, więc $z_0$ jest biegunem funkcji $f$.
+\end{itemize}
+W obu przypadkach uzyskujemy sprzeczność z założeniem, że $z_0$ jest punktem istotnie osobliwym funkcji $f$.
+\end{dow}
+
+\begin{rozszerzenie}[Wielkie twierdzenie Picarda]
+Twierdzenie Sochockiego ma głębokie wzmocnienie znane jako \textbf{wielkie twierdzenie Picarda}: w każdym nakłutym otoczeniu $0 < \abs{z - z_0} < r$ punktu istotnie osobliwego funkcja holomorficzna $f$ \emph{przyjmuje} nieskończenie wiele razy każdą wartość zespoloną $a \in \C$, z wyjątkiem co najwyżej jednej wartości (zwanej wartością pomijaną --- np.\ dla $e^{1/z}$ jedyną wartością pomijaną jest $0$).
+\end{rozszerzenie}
+
+\subsection*{Zestawienie klasyfikacji i klasyczne przykłady}
+
+Poniższa tabela podsumowuje wszystkie trzy typy izolowanych punktów osobliwych.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{} >{\bfseries\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{4.0cm} @{}}
+\toprule
+Typ osobliwości & Granica $\lim_{z\to z_0} f(z)$ & Część główna Laurenta & Przykład ($z_0$) \\
+\midrule
+Usuwalna &
+Istnieje skończona $a \in \C$ ($f$ ograniczona w pobliżu $z_0$) &
+Brak ($c_{-k} = 0$ dla wszystkich $k \wlr 1$) &
+$\dfrac{\sin z}{z}$ ($z_0 = 0$) \\[8pt]
+Biegun rzędu $N \in \N_+$ &
+$\infty$ w $\Cinf$ ($\lim_{z\to z_0}\abs{f(z)} = +\infty$) &
+Skończona, niezerowa: $\sum_{k=1}^{N} c_{-k}(z-z_0)^{-k}$, $c_{-N} \neq 0$ &
+$\dfrac{1}{(z - 5)^2}$ ($z_0 = 5$, $N = 2$) \\[8pt]
+Istotnie osobliwy &
+Nie istnieje ani w $\C$, ani jako $\infty$ (tw.\ Sochockiego) &
+Nieskończona (nieskończenie wiele $c_{-k} \neq 0$) &
+$e^{1/z}$ ($z_0 = 0$) \\
+\bottomrule
+\end{tabular}
+\caption{Klasyfikacja izolowanych punktów osobliwych funkcji holomorficznych.}
+\label{q8:tab:klasyfikacja}
+\end{table}
+
+\begin{przyklad}[Trzy klasyczne przykłady z wykładu]\label{q8:przyk:klasyczne}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Osobliwość usuwalna:} $f(z) = \dfrac{\sin z}{z}$ w punkcie $z_0 = 0$.
+  Korzystając z rozwinięcia $\sin z = z - \frac{z^3}{3!} + \frac{z^5}{5!} - \dots$, dla każdego $z \neq 0$ otrzymujemy szereg Laurenta
+  \[
+    f(z) = \frac{\sin z}{z} = 1 - \frac{z^2}{3!} + \frac{z^4}{5!} - \dots = \sum_{k=0}^{\infty} (-1)^k \frac{z^{2k}}{(2k+1)!}.
+  \]
+  Część główna jest zerowa, a $\lim_{z \to 0} \frac{\sin z}{z} = 1 \in \C$. Po dookreśleniu $f(0) := 1$ funkcja jest całkowita.
+
+  \item \textbf{Biegun rzędu $2$:} $f(z) = \dfrac{1}{(z - 5)^2}$ w punkcie $z_0 = 5$.
+  Wzór ten jest już gotowym rozwinięciem Laurenta w pierścieniu $0 < \abs{z - 5} < \infty$: jedynym niezerowym współczynnikiem jest $c_{-2} = 1$. Część główna jest skończona (najniższa potęga to $-2$), a ponadto $\lim_{z \to 5} \abs{f(z)} = +\infty$. Punkt $z_0 = 5$ jest więc biegunem rzędu~$2$.
+
+  \item \textbf{Punkt istotnie osobliwy:} $f(z) = e^{1/z}$ w punkcie $z_0 = 0$.
+  Podstawiając $w = \frac{1}{z}$ do szeregu $e^w = \sum_{k=0}^{\infty} \frac{w^k}{k!}$ (zbieżnego w całym $\C$), dla $0 < \abs{z} < \infty$ otrzymujemy rozwinięcie Laurenta
+  \[
+    e^{1/z} = \sum_{k=0}^{\infty} \frac{1}{k!\, z^k}
+            = 1 + \frac{1}{1!\,z} + \frac{1}{2!\,z^2} + \frac{1}{3!\,z^3} + \dots
+            = \sum_{n=-\infty}^{0} \frac{z^n}{(-n)!}.
+  \]
+  Część główna ma nieskończenie wiele niezerowych wyrazów ($c_{-k} = \frac{1}{k!} \neq 0$ dla każdego $k \in \N_+$), więc $z_0 = 0$ jest punktem istotnie osobliwym. Brak granicy (oraz twierdzenie Sochockiego) potwierdzają różne ciągi dążące do $0$:
+  \begin{itemize}
+    \item dla $z_n = \dfrac{1}{n}$ ($n \in \N_+$): $f(z_n) = e^n \xrightarrow[n\to\infty]{} +\infty$ (czyli $\lim_{n\to\infty} f(z_n) = \infty$),
+    \item dla $z'_n = -\dfrac{1}{n}$ ($n \in \N_+$): $f(z'_n) = e^{-n} \xrightarrow[n\to\infty]{} 0$,
+    \item dla $z''_n = \dfrac{1}{2\pi i n}$ ($n \in \N_+$): $f(z''_n) = e^{2\pi i n} = 1 \xrightarrow[n\to\infty]{} 1$.
+  \end{itemize}
+  Ogólniej, dla każdego $a \in \C \setminus \{0\}$ ciąg $w_n = \frac{1}{\Log a + 2\pi i n}$ spełnia $w_n \to 0$ oraz $f(w_n) = a$.
+\end{enumerate}
+\end{przyklad}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item \textbf{Trzy typy izolowanych osobliwości} (dla $f \in H(K(z_0, R) \setminus \{z_0\})$):
+  usuwalna ($\lim_{z\to z_0} f(z) \in \C$ $\iff$ brak części głównej),
+  biegun rzędu $N$ ($\lim_{z\to z_0} f(z) = \infty$ $\iff$ skończona część główna z $c_{-N} \neq 0$, $N \wlr 1$),
+  istotnie osobliwy (brak granicy w $\Cinf$ $\iff$ nieskończona część główna).
+  \item \textbf{Twierdzenie Riemanna:} wystarczy \emph{ograniczoność} $f$ w nakłutym otoczeniu $z_0$, aby $c_{-k} = 0$ (dowód przez oszacowanie $\abs{c_n} \mlr M \rho^{-n} \to 0$ dla $n < 0$).
+  \item \textbf{Twierdzenie Sochockiego (Casoratiego--Weierstrassa):} w pobliżu punktu istotnie osobliwego obraz każdego nakłutego koła jest gęsty w $\C$ (dowód nie wprost przez ograniczenie funkcji $g(z) = \frac{1}{f(z) - a}$ i twierdzenie Riemanna).
+  \item \textbf{Uwaga terminologiczna:} w sferze Riemanna $\Cinf$ piszemy $\lim_{z\to z_0} f(z) = \infty$ (bez znaku ,,$+$''), zaś dla modułu piszemy $\lim_{z\to z_0} \abs{f(z)} = +\infty$.
+\end{itemize}
+\end{zapamietaj}

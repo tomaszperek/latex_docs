@@ -1,0 +1,87 @@
+\documentclass{wmpart}
+
+\usepackage[a4paper,top=1.9cm,bottom=2.0cm,left=2.0cm,right=2.0cm,headheight=14pt]{geometry}
+\usepackage{tgtermes}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsthm}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[colorlinks,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{cancel}
+\usetikzlibrary{arrows.meta,calc,positioning,babel,patterns,decorations.pathreplacing,decorations.markings}
+\nonfrenchspacing
+
+\input{macros}
+
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=1.9em}
+\setlength{\parskip}{2.5pt}
+
+% Nagłówki i stopki
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO]{\small\nouppercase{\rightmark}}
+\fancyhead[RE]{\small\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\uczelnia{Uniwersytet Kardynała Stefana Wyszyńskiego w Warszawie}
+\instytut{Wydział Matematyczno-Przyrodniczy. Szkoła Nauk Ścisłych}
+\author{Opracowanie na podstawie wykładów i ćwiczeń z Analizy zespolonej}
+\title{Pytania teoretyczne na egzamin z Analizy zespolonej --- opracowanie}
+\kierunek{matematyka (studia niestacjonarne)}
+\date{2026}
+\keywords{analiza zespolona, egzamin ustny, pytania teoretyczne, ciało liczb zespolonych, warunki Cauchy'ego--Riemanna, twierdzenie Cauchy'ego, szereg Taylora, szereg Laurenta, funkcje elementarne, punkty osobliwe, residua, lemat Jordana}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+Niniejszy dokument zawiera pełne, uporządkowane opracowanie odpowiedzi na wszystkie \textbf{12 pytań teoretycznych} na egzamin z Analizy zespolonej (studia NS, 2026) z zestawu \texttt{PytaniaEgz.pdf}. Opracowanie opiera się bezpośrednio na treści wykładów i ćwiczeń z opracowanego skryptu \texttt{az\_wyk.pdf}, zachowując spójność oznaczeń, definicji, twierdzeń oraz przykładów. Każde pytanie zawiera ścisłe definicje, sformułowania twierdzeń z kompletnymi założeniami, dowody (lub ich kluczowe idee), przykłady ilustracyjne oraz zwięzłe podsumowanie najważniejszych faktów przydatnych na egzaminie ustnym. Elementy wykraczające poza podstawowe notatki wykładowe zaznaczono w ramkach uzupełniających.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/q01}
+\clearpage
+\input{sections/q02}
+\clearpage
+\input{sections/q03}
+\clearpage
+\input{sections/q04}
+\clearpage
+\input{sections/q05}
+\clearpage
+\input{sections/q06}
+\clearpage
+\input{sections/q07}
+\clearpage
+\input{sections/q08}
+\clearpage
+\input{sections/q09}
+\clearpage
+\input{sections/q10}
+\clearpage
+\input{sections/q11}
+\clearpage
+\input{sections/q12}
+
+\end{document}

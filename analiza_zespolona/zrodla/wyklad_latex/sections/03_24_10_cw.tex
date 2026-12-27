@@ -1,0 +1,714 @@
+\subsection[Ćwiczenia (24.10.2026): Równania i geometria zespolona, warunki C--R, funkcje harmoniczne]{Ćwiczenia (24.10.2026): Równania zespolone, geometria na płaszczyźnie zespolonej, równania Cauchy'ego--Riemanna i funkcje harmoniczne}\label{sec:zjazd2_cw}
+
+% ======================================================================
+\begin{zadanie}\label{z2c:zad1}
+Rozwiązać w zbiorze liczb zespolonych $\C$ następujące równania:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\displaystyle \left(\frac{1-\conj{z}}{1+z}\right)^{2003} = 1$,
+  \item $\displaystyle z^3 + 4i\abs{z} = 0$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{rozw}
+\textbf{(1)} Dziedziną równania jest zbiór $\C \setminus \{-1\}$ (założenie $z \neq -1$). Obliczamy moduł obu stron równania:
+\[
+  \abs{\frac{1-\conj{z}}{1+z}}^{2003} = 1
+  \iff \abs{\frac{1-\conj{z}}{1+z}} = 1
+  \iff \abs{1-\conj{z}} = \abs{1+z}.
+\]
+Zapisując $z = x + iy$ ($x, y \in \R$), mamy $1 - \conj{z} = (1-x) + iy$ oraz $1 + z = (1+x) + iy$. Podnosząc obie strony warunku koniecznego do kwadratu, otrzymujemy
+\[
+  (1-x)^2 + y^2 = (1+x)^2 + y^2
+  \iff 1 - 2x + x^2 = 1 + 2x + x^2
+  \iff 4x = 0
+  \iff x = 0.
+\]
+Każde rozwiązanie musi więc mieć postać $z = iy$ dla pewnego $y \in \R$.
+
+Sprawdzamy teraz dostateczność: dla dowolnego $z = iy$ ($y \in \R$) zachodzi $z \neq -1$ oraz $\conj{z} = -iy = -z$, skąd
+\[
+  \frac{1-\conj{z}}{1+z} = \frac{1 + iy}{1 + iy} = 1,
+\]
+a zatem $\left(\frac{1-\conj{z}}{1+z}\right)^{2003} = 1^{2003} = 1$.
+
+\textbf{Odpowiedź:} Zbiorem rozwiązań równania jest cała oś urojona
+\[
+  z \in \setof{iy}{y \in \R} = \setof{z \in \C}{\re z = 0} = i\R.
+\]
+
+\medskip
+\textbf{(2)} Przekształcamy równanie do postaci $z^3 = -4i\abs{z}$ i bierzemy moduł obu stron:
+\[
+  \abs{z}^3 = 4\abs{z}
+  \iff \abs{z}\bigl(\abs{z}^2 - 4\bigr) = 0.
+\]
+Ponieważ $\abs{z} \wlr 0$, otrzymujemy dwa przypadki: $\abs{z} = 0$ lub $\abs{z} = 2$.
+\begin{itemize}
+  \item Dla $\abs{z} = 0$ mamy $z_0 = 0$, co po bezpośrednim podstawieniu ($0^3 + 4i\cdot 0 = 0$) spełnia równanie.
+  \item Dla $\abs{z} = 2$ zapisujemy $z = 2e^{i\varphi}$ ($\varphi \in [0, 2\pi)$) i podstawiamy do równania wyjściowego:
+  \[
+    8e^{i3\varphi} + 4i \cdot 2 = 0
+    \iff e^{i3\varphi} = -i = e^{i\frac{3\pi}{2}}.
+  \]
+  Stąd $3\varphi = \frac{3\pi}{2} + 2k\pi$ dla $k \in \Z$, czyli
+  \[
+    \varphi_k = \frac{\pi}{2} + \frac{2k\pi}{3}, \qquad k \in \{0, 1, 2\},
+  \]
+  co daje argumenty $\varphi_0 = \frac{\pi}{2}$, $\varphi_1 = \frac{7\pi}{6}$ oraz $\varphi_2 = \frac{11\pi}{6}$. Wyznaczamy odpowiednie pierwiastki:
+  \begin{align*}
+    z_1 &= 2e^{i\frac{\pi}{2}} = 2i,\\
+    z_2 &= 2\left(\cos\frac{7\pi}{6} + i\sin\frac{7\pi}{6}\right)
+         = 2\left(-\frac{\sqrt{3}}{2} - \frac{1}{2}i\right) = -\sqrt{3} - i,\\
+    z_3 &= 2\left(\cos\frac{11\pi}{6} + i\sin\frac{11\pi}{6}\right)
+         = 2\left(\frac{\sqrt{3}}{2} - \frac{1}{2}i\right) = \sqrt{3} - i.
+  \end{align*}
+\end{itemize}
+
+\textbf{Odpowiedź:} Równanie ma cztery rozwiązania:
+\[
+  z \in \bigl\{0,\; 2i,\; -\sqrt{3}-i,\; \sqrt{3}-i\bigr\}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, >=Latex]
+  % Lewy rysunek: Zadanie 1(1)
+  \begin{scope}
+    \draw[->] (-2.2,0) -- (2.4,0) node[right] {$x$};
+    \draw[->] (0,-2.2) -- (0,2.4) node[above] {$y$};
+    \draw[blue!75!black, line width=1.6pt] (0,-2.05) -- (0,2.15);
+    \fill[black] (-1,0) circle (1.6pt) node[below] {$-1$};
+    \fill[black] (1,0) circle (1.6pt) node[below] {$1$};
+    \node[blue!75!black, right, font=\small] at (0.08, 1.55) {$z = iy$};
+    \node[font=\small] at (0,-2.65) {(1) Rozwiązanie: oś urojona $\re z = 0$};
+  \end{scope}
+
+  % Prawy rysunek: Zadanie 1(2)
+  \begin{scope}[xshift=7.2cm]
+    \draw[->] (-2.6,0) -- (2.8,0) node[right] {$x$};
+    \draw[->] (0,-2.5) -- (0,2.6) node[above] {$y$};
+    \draw[gray!70, dashed] (0,0) circle (2);
+    \draw[blue!60!black, thin, dotted] (0,2) -- (-1.732,-1) -- (1.732,-1) -- cycle;
+    \fill[blue!75!black] (0,0) circle (2.2pt) node[below right] {$z_0=0$};
+    \fill[blue!75!black] (0,2) circle (2.2pt) node[above right] {$z_1=2i$};
+    \fill[blue!75!black] (-1.732,-1) circle (2.2pt) node[below left] {$z_2=-\sqrt{3}-i$};
+    \fill[blue!75!black] (1.732,-1) circle (2.2pt) node[below right] {$z_3=\sqrt{3}-i$};
+    \node[gray!60!black, font=\scriptsize] at (1.65,1.65) {$\abs{z}=2$};
+    \node[font=\small] at (0,-2.65) {(2) Pierwiastki równania $z^3+4i\abs{z}=0$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{rozw}
+
+\begin{rozszerzenie}[Interpretacja geometryczna warunku $\abs{1-\conj{z}} = \abs{1+z}$]
+Ponieważ moduł liczby zespolonej nie zmienia się przy sprzężeniu, zachodzi
+\[
+  \abs{1-\conj{z}} = \abs{\conj{1-\conj{z}}} = \abs{1-z} = \abs{z-1}.
+\]
+Równość $\abs{z-1} = \abs{z-(-1)}$ opisuje zatem natychmiast symetralną odcinka o końcach $-1$ i $1$, czyli oś urojoną $\re z = 0$ --- bez konieczności rozbijania $z$ na część rzeczywistą i urojoną.
+\end{rozszerzenie}
+
+% ======================================================================
+\begin{zadanie}\label{z2c:zad2}
+Udowodnić, że dla każdego $n \in \N_+$ oraz każdego $\varphi \in \R \setminus \pi\Z$ zachodzi tożsamość
+\[
+  \sum_{k=1}^{n} \cos(2k-1)\varphi = \frac{\sin 2n\varphi}{2\sin\varphi}.
+\]
+\end{zadanie}
+
+\begin{rozw}
+Korzystamy ze wzoru Eulera $\cos\theta = \re(e^{i\theta})$ oraz liniowości części rzeczywistej:
+\begin{align*}
+  \sum_{k=1}^{n} \cos(2k-1)\varphi
+  &= \cos\varphi + \cos 3\varphi + \dots + \cos(2n-1)\varphi \\
+  &= \re\!\left(e^{i\varphi} + e^{i3\varphi} + \dots + e^{i(2n-1)\varphi}\right) \\
+  &= \re\!\left(e^{i\varphi}\bigl(1 + e^{i2\varphi} + e^{i4\varphi} + \dots + e^{i(2n-2)\varphi}\bigr)\right).
+\end{align*}
+Wewnątrz nawiasu stoi suma $n$ wyrazów ciągu geometrycznego o ilorazie $q = e^{i2\varphi}$. Ponieważ $\varphi \notin \pi\Z$, mamy $2\varphi \notin 2\pi\Z$, zatem $q \neq 1$ i możemy zastosować wzór na sumę ciągu geometrycznego:
+\begin{align*}
+  e^{i\varphi}\sum_{j=0}^{n-1} q^j
+  &= e^{i\varphi}\cdot \frac{1 - q^n}{1 - q}
+   = e^{i\varphi}\cdot \frac{1 - e^{i2n\varphi}}{1 - e^{i2\varphi}} \\
+  &= e^{i\varphi}\cdot \frac{e^{in\varphi}\bigl(e^{-in\varphi} - e^{in\varphi}\bigr)}{e^{i\varphi}\bigl(e^{-i\varphi} - e^{i\varphi}\bigr)}
+   = e^{in\varphi}\cdot \frac{\dfrac{e^{in\varphi} - e^{-in\varphi}}{2i}}{\dfrac{e^{i\varphi} - e^{-i\varphi}}{2i}}
+   = e^{in\varphi}\cdot \frac{\sin n\varphi}{\sin\varphi}.
+\end{align*}
+Ponieważ ułamek $\frac{\sin n\varphi}{\sin\varphi}$ jest liczbą rzeczywistą, bierzemy część rzeczywistą obu stron:
+\[
+  \sum_{k=1}^{n} \cos(2k-1)\varphi
+  = \re\!\left((\cos n\varphi + i\sin n\varphi)\frac{\sin n\varphi}{\sin\varphi}\right)
+  = \frac{\cos n\varphi \sin n\varphi}{\sin\varphi}
+  = \frac{\sin 2n\varphi}{2\sin\varphi}. \qedhere
+\]
+\end{rozw}
+
+\begin{rozszerzenie}[Tożsamość towarzysząca dla sinusów i przypadek $\varphi = m\pi$]
+Porównanie części urojonych w powyższym rachunku daje za darmo wzór na sumę sinusów kątów nieparzystych:
+\[
+  \sum_{k=1}^{n} \sin(2k-1)\varphi
+  = \im\!\left(e^{in\varphi}\frac{\sin n\varphi}{\sin\varphi}\right)
+  = \frac{\sin^2 n\varphi}{\sin\varphi} \qquad (\varphi \notin \pi\Z).
+\]
+Natomiast w wyłączonym przypadku $\varphi = m\pi$ ($m \in \Z$) każdy składnik wynosi $\cos((2k-1)m\pi) = (-1)^m$, więc suma równa się $(-1)^m n$, co zgadza się z granicą $\lim_{\varphi \to m\pi} \frac{\sin 2n\varphi}{2\sin\varphi} = (-1)^m n$.
+\end{rozszerzenie}
+
+% ======================================================================
+\begin{zadanie}\label{z2c:zad3}
+Naszkicować na płaszczyźnie zespolonej następujące zbiory:
+\begin{enumerate}[label=(\arabic*)]
+  \item $A_1 = \setof{z \in \C}{\abs{z-i} + \abs{z+i} < 4}$,
+  \item $A_2 = \setof{z \in \C}{\abs{1+z} < \abs{1-z}}$,
+  \item $A_3 = \setof{z \in \C}{\re\bigl(z(1-i)\bigr) < \sqrt{2}}$,
+  \item $A_4 = \setof{z \in \C}{z = \dfrac{1+2i}{1+ti},\; t \in \R}$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{rozw}
+We wszystkich podpunktach zapisujemy $z = x + iy$ ($x, y \in \R$).
+
+\medskip
+\textbf{(1)} Liczba $\abs{z-i}$ jest odległością punktu $z$ od $F_1 = i$, zaś $\abs{z+i} = \abs{z-(-i)}$ jest odległością punktu $z$ od $F_2 = -i$. Równanie brzegu $\abs{z-i} + \abs{z+i} = 4$ opisuje zatem elipsę o ogniskach $F_1 = (0, 1)$ i $F_2 = (0, -1)$ (ogniskowa $c = 1$), środku w $(0,0)$ oraz wielkiej półosi wzdłuż osi urojonej równej $b = \frac{4}{2} = 2$. Mała półoś wzdłuż osi rzeczywistej wynosi $a = \sqrt{b^2 - c^2} = \sqrt{4 - 1} = \sqrt{3}$.
+
+Wyprowadźmy wprost równanie kartezjańskie brzegu elipsy:
+\[
+  \sqrt{x^2 + (y-1)^2} = 4 - \sqrt{x^2 + (y+1)^2}.
+\]
+Podnosząc obie strony do kwadratu, dostajemy
+\[
+  x^2 + y^2 - 2y + 1 = 16 - 8\sqrt{x^2 + (y+1)^2} + x^2 + y^2 + 2y + 1,
+\]
+czyli $2\sqrt{x^2 + (y+1)^2} = 4 + y$ (ponieważ $\abs{z-i}+\abs{z+i} \wlr 2\abs{y}$, na brzegu zachodzi $\abs{y}\mlr 2$, więc $4+y > 0$). Ponowne podniesienie do kwadratu daje
+\[
+  4\bigl(x^2 + y^2 + 2y + 1\bigr) = 16 + 8y + y^2
+  \iff 4x^2 + 3y^2 = 12
+  \iff \frac{x^2}{3} + \frac{y^2}{4} = 1.
+\]
+Ponieważ nierówność w definicji $A_1$ jest ostra, a punkt $z = 0$ ją spełnia ($\abs{-i}+\abs{i} = 2 < 4$), zbiór $A_1$ jest \emph{otwartym wnętrzem} elipsy $\frac{x^2}{3} + \frac{y^2}{4} < 1$ (brzeg rysujemy linią przerywaną).
+
+\medskip
+\textbf{(2)} Obie strony nierówności $\abs{1+z} < \abs{1-z}$ są nieujemne, więc podnosimy ją równoważnie do kwadratu:
+\[
+  (1+x)^2 + y^2 < (1-x)^2 + y^2
+  \iff 1 + 2x + x^2 < 1 - 2x + x^2
+  \iff 4x < 0
+  \iff x < 0.
+\]
+Geometrycznie $\abs{z - (-1)} < \abs{z - 1}$ oznacza zbiór punktów położonych ściśle bliżej liczby $-1$ niż $1$. Zatem $A_2 = \setof{z \in \C}{\re z < 0}$ to otwarta lewa półpłaszczyzna (bez osi urojonej).
+
+\medskip
+\textbf{(3)} Obliczamy część rzeczywistą iloczynu:
+\[
+  \re\bigl((x+iy)(1-i)\bigr)
+  = \re\bigl((x+y) + i(y-x)\bigr)
+  = x + y.
+\]
+Warunek przyjmuje postać $x + y < \sqrt{2}$, czyli $y < \sqrt{2} - x$. Brzegiem jest prosta $x + y = \sqrt{2}$ przechodząca przez punkty $(\sqrt{2}, 0)$ oraz $(0, \sqrt{2})$. Punkt $(0,0)$ spełnia nierówność ($0 < \sqrt{2}$), więc $A_3$ jest otwartą półpłaszczyzną leżącą poniżej prostej $y = \sqrt{2} - x$.
+
+\medskip
+\textbf{(4)} Rozdzielamy część rzeczywistą i urojoną liczby $z = \frac{1+2i}{1+ti}$ ($t \in \R$):
+\[
+  z = \frac{1+2i}{1+ti}\cdot \frac{1-ti}{1-ti}
+    = \frac{1 - ti + 2i + 2t}{1 + t^2}
+    = \frac{1+2t}{1+t^2} + i\,\frac{2-t}{1+t^2}.
+\]
+Zauważmy, że $z \neq 0$ dla każdego $t \in \R$. Przekształcając równoważnie równanie definicyjne, otrzymujemy
+\[
+  z = \frac{1+2i}{1+ti} \iff \frac{1+2i}{z} = 1 + ti.
+\]
+Liczba $z \in \C \setminus \{0\}$ należy zatem do zbioru $A_4$ wtedy i tylko wtedy, gdy istnieje $t \in \R$ takie, że $\frac{1+2i}{z} = 1 + ti$, co jest równoważne warunkowi $\re\!\left(\frac{1+2i}{z}\right) = 1$ (wówczas $t = \im\!\left(\frac{1+2i}{z}\right) \in \R$ jest wyznaczone jednoznacznie). Obliczamy:
+\[
+  \frac{1+2i}{z} = \frac{(1+2i)\conj{z}}{\abs{z}^2}
+  = \frac{(1+2i)(x-iy)}{x^2+y^2}
+  = \frac{(x+2y) + i(2x-y)}{x^2+y^2}.
+\]
+Warunek $\re\!\left(\frac{1+2i}{z}\right) = 1$ dla $z \neq 0$ przyjmuje postać
+\[
+  \frac{x+2y}{x^2+y^2} = 1
+  \iff x^2 + y^2 - x - 2y = 0
+  \iff \left(x - \frac{1}{2}\right)^2 + (y - 1)^2 = \frac{5}{4}.
+\]
+(Można też bezpośrednio sprawdzić, że dla $x(t) = \frac{1+2t}{1+t^2}$ i $y(t) = \frac{2-t}{1+t^2}$ zachodzi $x^2 + y^2 = \frac{5(1+t^2)}{(1+t^2)^2} = \frac{5}{1+t^2} = x + 2y$.)
+
+Zatem zbiór $A_4$ jest \textbf{okręgiem o środku $z_0 = \frac{1}{2} + i$ i promieniu $r = \frac{\sqrt{5}}{2}$ z usuniętym punktem $z = 0$} (punkt $0$ jest punktem granicznym krzywej przy $t \to \pm\infty$, ale nie jest przyjmowany dla żadnego $t \in \R$). Wybrane punkty na okręgu: $t = 0 \mapsto 1+2i$, $t = 2 \mapsto 1$, $t = -\frac{1}{2} \mapsto 2i$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82, >=Latex]
+  % (1) Elipsa
+  \begin{scope}
+    \fill[blue!15] (0,0) ellipse (1.732 and 2);
+    \draw[blue!75!black, dashed, thick] (0,0) ellipse (1.732 and 2);
+    \draw[->] (-2.5,0) -- (2.6,0) node[right] {$x$};
+    \draw[->] (0,-2.5) -- (0,2.6) node[above] {$y$};
+    \fill[red!75!black] (0,1) circle (1.8pt) node[right] {$i$};
+    \fill[red!75!black] (0,-1) circle (1.8pt) node[right] {$-i$};
+    \fill[blue!75!black] (1.732,0) circle (1.4pt) node[below right, font=\scriptsize] {$\sqrt{3}$};
+    \fill[blue!75!black] (-1.732,0) circle (1.4pt) node[below left, font=\scriptsize] {$-\sqrt{3}$};
+    \fill[blue!75!black] (0,2) circle (1.4pt) node[above right, font=\scriptsize] {$2i$};
+    \fill[blue!75!black] (0,-2) circle (1.4pt) node[below right, font=\scriptsize] {$-2i$};
+    \node[font=\small] at (0,-3.05) {(1) $\abs{z-i}+\abs{z+i} < 4$};
+  \end{scope}
+
+  % (2) Półpłaszczyzna Re z < 0
+  \begin{scope}[xshift=7.3cm]
+    \fill[blue!15] (-2.3,-2.2) rectangle (0,2.2);
+    \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x$};
+    \draw[->] (0,-2.4) -- (0,2.5) node[above] {$y$};
+    \draw[blue!75!black, dashed, thick] (0,-2.2) -- (0,2.2);
+    \fill[black] (-1,0) circle (1.6pt) node[below] {$-1$};
+    \fill[black] (1,0) circle (1.6pt) node[below] {$1$};
+    \node[font=\small] at (0,-3.05) {(2) $\abs{1+z} < \abs{1-z}$};
+  \end{scope}
+
+  % (3) Półpłaszczyzna x + y < sqrt(2)
+  \begin{scope}[yshift=-7.2cm]
+    \begin{scope}
+      \clip (-2.2,-2.2) rectangle (2.3,2.3);
+      \fill[blue!15] (-2.5,-2.5) -- (2.5,-2.5) -- (2.5,-1.086) -- (-1.086,2.5) -- (-2.5,2.5) -- cycle;
+      \draw[blue!75!black, dashed, thick] (-1.086,2.5) -- (2.5,-1.086);
+    \end{scope}
+    \draw[->] (-2.4,0) -- (2.5,0) node[right] {$x$};
+    \draw[->] (0,-2.4) -- (0,2.5) node[above] {$y$};
+    \fill[blue!75!black] (1.414,0) circle (1.5pt) node[above right, font=\scriptsize] {$\sqrt{2}$};
+    \fill[blue!75!black] (0,1.414) circle (1.5pt) node[above right, font=\scriptsize] {$\sqrt{2}$};
+    \node[font=\small] at (0,-3.05) {(3) $\re(z(1-i)) < \sqrt{2}$};
+  \end{scope}
+
+  % (4) Okrąg bez zera
+  \begin{scope}[xshift=7.3cm, yshift=-7.9cm]
+    \draw[->] (-1.6,0) -- (2.6,0) node[right] {$x$};
+    \draw[->] (0,-1.2) -- (0,2.75) node[above] {$y$};
+    \draw[blue!75!black, thick] (0.5,1) circle (1.11803);
+    \fill[blue!75!black] (0.5,1) circle (1.6pt) node[right, font=\scriptsize] {$\frac{1}{2}+i$};
+    \fill[blue!75!black] (1,2) circle (1.6pt) node[above right, font=\scriptsize] {$1+2i$};
+    \fill[blue!75!black] (1,0) circle (1.6pt) node[below right, font=\scriptsize] {$1$};
+    \fill[blue!75!black] (0,2) circle (1.6pt) node[above left, font=\scriptsize] {$2i$};
+    % Usunięte zero
+    \fill[white] (0,0) circle (2.6pt);
+    \draw[blue!75!black, thick] (0,0) circle (2.6pt);
+    \node[below left, font=\scriptsize] at (-0.05,-0.05) {$0 \notin A_4$};
+    \node[font=\small] at (0.5,-2.35) {(4) $z = \frac{1+2i}{1+ti}$, $t \in \R$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{rozw}
+
+% ======================================================================
+\begin{zadanie}\label{z2c:zad4}
+Niech $A, C \in \R$, $A > 0$, $B \in \C$ oraz $AC < \abs{B}^2$. Pokazać, że równanie
+\begin{equation}\label{z2c:eq:okrag}
+  A\abs{z}^2 + \conj{B}z + B\conj{z} + C = 0
+\end{equation}
+jest równaniem pewnego okręgu na płaszczyźnie zespolonej. Znaleźć jego środek i promień.
+\end{zadanie}
+
+\begin{rozw}
+Podstawiamy $z = x + iy$ oraz $B = B_1 + iB_2$ ($x, y, B_1, B_2 \in \R$). Ponieważ
+\[
+  \conj{B}z + B\conj{z}
+  = (B_1 - iB_2)(x + iy) + (B_1 + iB_2)(x - iy)
+  = 2B_1 x + 2B_2 y,
+\]
+równanie~\eqref{z2c:eq:okrag} przyjmuje postać
+\[
+  A(x^2 + y^2) + 2B_1 x + 2B_2 y + C = 0.
+\]
+Dzielimy obie strony przez $A > 0$ i zwijamy wyrażenia do pełnych kwadratów:
+\begin{align*}
+  x^2 + y^2 + \frac{2B_1}{A}x + \frac{2B_2}{A}y + \frac{C}{A} &= 0, \\
+  \left(x + \frac{B_1}{A}\right)^2 + \left(y + \frac{B_2}{A}\right)^2
+  &= \frac{B_1^2 + B_2^2}{A^2} - \frac{C}{A}
+   = \frac{\abs{B}^2 - AC}{A^2}.
+\end{align*}
+Z założenia $\abs{B}^2 - AC > 0$, więc prawa strona jest ściśle dodatnia. Oznacza to, że równanie~\eqref{z2c:eq:okrag} opisuje okrąg o środku
+\[
+  z_0 = -\frac{B_1}{A} - i\frac{B_2}{A} = -\frac{B}{A}
+\]
+oraz promieniu
+\[
+  r = \frac{\sqrt{\abs{B}^2 - AC}}{A}. \qedhere
+\]
+\end{rozw}
+
+\begin{rozszerzenie}[Krótki dowód w zapisie zespolonym i przypadek dowolnego $A \in \R$]
+Bez rozbijania na część rzeczywistą i urojoną równanie~\eqref{z2c:eq:okrag} dla dowolnego $A \in \R \setminus \{0\}$ można zapisać od razu jako
+\[
+  \left(z + \frac{B}{A}\right)\left(\conj{z} + \frac{\conj{B}}{A}\right) = \frac{\abs{B}^2 - AC}{A^2}
+  \iff \abs{z + \frac{B}{A}}^2 = \frac{\abs{B}^2 - AC}{A^2},
+\]
+skąd natychmiast otrzymujemy środek $z_0 = -\frac{B}{A}$ oraz promień $r = \frac{\sqrt{\abs{B}^2 - AC}}{\abs{A}}$. Natomiast dla $A = 0$ i $B \neq 0$ równanie~\eqref{z2c:eq:okrag} przyjmuje postać $2\re(\conj{B}z) + C = 0$ i opisuje prostą.
+\end{rozszerzenie}
+
+% ======================================================================
+\begin{defi}[Okrąg uogólniony]\label{z2c:def:okrag_uog}
+\emph{Okręgiem uogólnionym} na płaszczyźnie zespolonej nazywamy każdy zwykły okrąg lub prostą (traktowaną na sferze Riemanna $\Cinf$ jako okrąg przechodzący przez punkt w nieskończoności $\infty$). Zgodnie z Zadaniem~\ref{z2c:zad4} i powyższym rozszerzeniem, równanie $A\abs{z}^2 + \conj{B}z + B\conj{z} + C = 0$ ($A, C \in \R$, $B \in \C$, $AC < \abs{B}^2$) opisuje dokładnie rodzinę wszystkich okręgów uogólnionych w $\C$.
+\end{defi}
+
+\begin{zadanie}\label{z2c:zad5}
+Pokazać, że równanie okręgu (uogólnionego) przechodzącego przez trzy parami różne punkty $z_1, z_2, z_3 \in \C$ można zapisać w postaci wyznacznikowej
+\begin{equation}\label{z2c:eq:det3}
+  W(z) := \begin{vmatrix}
+    \abs{z}^2 & z & \conj{z} & 1 \\
+    \abs{z_1}^2 & z_1 & \conj{z_1} & 1 \\
+    \abs{z_2}^2 & z_2 & \conj{z_2} & 1 \\
+    \abs{z_3}^2 & z_3 & \conj{z_3} & 1
+  \end{vmatrix} = 0.
+\end{equation}
+W szczególności, jeśli punkty $z_1, z_2, z_3$ są niewspółliniowe, to~\eqref{z2c:eq:det3} jest równaniem okręgu zwykłego; jeśli są współliniowe, to~\eqref{z2c:eq:det3} jest równaniem prostej.
+\end{zadanie}
+
+\begin{rozw}
+Jeśli podstawimy $z = z_k$ ($k \in \{1, 2, 3\}$), wyznacznik $W(z_k)$ ma dwa jednakowe wiersze, zatem $W(z_k) = 0$. Punkty $z_1, z_2, z_3$ spełniają więc równanie~\eqref{z2c:eq:det3}.
+
+Rozwijamy wyznacznik $W(z)$ według pierwszego wiersza:
+\[
+  W(z) = M_1 \abs{z}^2 - M_2 z + M_3 \conj{z} - M_4,
+\]
+gdzie
+\[
+  M_1 = \begin{vmatrix} z_1 & \conj{z_1} & 1 \\ z_2 & \conj{z_2} & 1 \\ z_3 & \conj{z_3} & 1 \end{vmatrix}, \quad
+  M_2 = \begin{vmatrix} \abs{z_1}^2 & \conj{z_1} & 1 \\ \abs{z_2}^2 & \conj{z_2} & 1 \\ \abs{z_3}^2 & \conj{z_3} & 1 \end{vmatrix}, \quad
+  M_3 = \begin{vmatrix} \abs{z_1}^2 & z_1 & 1 \\ \abs{z_2}^2 & z_2 & 1 \\ \abs{z_3}^2 & z_3 & 1 \end{vmatrix}, \quad
+  M_4 = \begin{vmatrix} \abs{z_1}^2 & z_1 & \conj{z_1} \\ \abs{z_2}^2 & z_2 & \conj{z_2} \\ \abs{z_3}^2 & z_3 & \conj{z_3} \end{vmatrix}.
+\]
+Zbadajmy własności tych minorów przy sprzężeniu zespolonym:
+\begin{itemize}
+  \item $\conj{M_1}$ powstaje z $M_1$ przez zamianę kolumn 1.\ i 2., więc $\conj{M_1} = -M_1$, czyli $M_1 = iA$ dla pewnej liczby rzeczywistej $A \in \R$.
+  \item $\conj{M_4}$ powstaje z $M_4$ przez zamianę kolumn 2.\ i 3., więc $\conj{M_4} = -M_4$, czyli $-M_4 = iC$ dla pewnej liczby rzeczywistej $C \in \R$.
+  \item Wyznaczniki $M_2$ i $M_3$ są ze sobą sprzężone: $M_2 = \conj{M_3}$. Zapisując $M_3 = iB$ (gdzie $B = -iM_3 \in \C$), otrzymujemy
+  \[
+    M_2 = \conj{iB} = -i\conj{B}, \qquad \text{skąd} \qquad -M_2 z = i\conj{B}z.
+  \]
+\end{itemize}
+Po podstawieniu do rozwinięcia $W(z)$ i podzieleniu obu stron równania $W(z) = 0$ przez $i$ dostajemy dokładnie postać~\eqref{z2c:eq:okrag} z Zadania~\ref{z2c:zad4}:
+\[
+  A\abs{z}^2 + \conj{B}z + B\conj{z} + C = 0, \qquad A, C \in \R,\; B \in \C.
+\]
+Pozostaje wykluczyć degenerację równania:
+\begin{itemize}
+  \item Odejmując wiersz pierwszy od pozostałych w $M_1$, dostajemy
+  \[
+    M_1 = (z_2 - z_1)\conj{(z_3 - z_1)} - \conj{(z_2 - z_1)}(z_3 - z_1)
+        = -2i\det\begin{pmatrix} x_2 - x_1 & x_3 - x_1 \\ y_2 - y_1 & y_3 - y_1 \end{pmatrix}.
+  \]
+  Stąd $A = 0 \iff M_1 = 0 \iff$ punkty $z_1, z_2, z_3$ są współliniowe.
+  \item Jeśli punkty $z_1, z_2, z_3$ są \emph{niewspółliniowe}, to $A \neq 0$. Równanie ma postać $\abs{z + \frac{B}{A}}^2 = \frac{\abs{B}^2 - AC}{A^2}$. Gdyby było $\abs{B}^2 - AC \mlr 0$, to miałoby ono co najwyżej jedno rozwiązanie; ponieważ jednak spełniają je trzy różne punkty $z_1, z_2, z_3$, musi zachodzić $AC < \abs{B}^2$, więc równanie opisuje jedyny okrąg przechodzący przez $z_1, z_2, z_3$.
+  \item Jeśli punkty $z_1, z_2, z_3$ są \emph{parami różne i współliniowe}, to leżą na prostej $z = z_0 + tu$ ($\abs{u}=1$, $t \in \R$), czyli $z_k = z_0 + t_k u$ dla parami różnych $t_1, t_2, t_3 \in \R$. Po redukcji kolumn w $M_3$ otrzymujemy wyznacznik Vandermonde'a:
+  \[
+    M_3 = u\begin{vmatrix} t_1^2 & t_1 & 1 \\ t_2^2 & t_2 & 1 \\ t_3^2 & t_3 & 1 \end{vmatrix}
+        = -u(t_1 - t_2)(t_2 - t_3)(t_3 - t_1) \neq 0,
+  \]
+  więc $B \neq 0$ przy $A = 0$, a równanie $2\re(\conj{B}z) + C = 0$ opisuje dokładnie prostą przechodzącą przez $z_1, z_2, z_3$. \qedhere
+\end{itemize}
+\end{rozw}
+
+\begin{rozszerzenie}[Rzut stereograficzny okręgu na sferze --- odpowiedź na pytanie z s.~8]
+W notatkach (s.~8) postawiono zadanie: \emph{,,Udowodnić lub sprostować fakt, że rzut stereograficzny okręgu na sferze jest okręgiem na płaszczyźnie''}.
+
+Twierdzenie w podanym brzmieniu wymaga \textbf{sprostowania}: rzut stereograficzny (z bieguna północnego $N = (0,0,1)$ sfery jednostkowej $S^2$ na płaszczyznę $\C$) przeprowadza okrąg na sferze na \textbf{okrąg zwykły} w $\C$, gdy okrąg na sferze \emph{nie przechodzi przez $N$}, natomiast na \textbf{prostą} w $\C$, gdy przechodzi przez biegun $N$. Innymi słowy, obrazem okręgu na sferze jest zawsze \emph{okrąg uogólniony} w $\C$.
+
+\emph{Dowód:} Każdy okrąg na sferze $S^2$ jest jej przecięciem z pewną płaszczyzną $\alpha X + \beta Y + \gamma Z = \delta$ ($\alpha, \beta, \gamma, \delta \in \R$, $\alpha^2 + \beta^2 + \gamma^2 > 0$). Podstawiając odwrotne wzory rzutu stereograficznego
+\[
+  X = \frac{2x}{\abs{z}^2 + 1}, \qquad
+  Y = \frac{2y}{\abs{z}^2 + 1}, \qquad
+  Z = \frac{\abs{z}^2 - 1}{\abs{z}^2 + 1},
+\]
+otrzymujemy równanie w $\C$:
+\[
+  (\gamma - \delta)\abs{z}^2 + 2\alpha x + 2\beta y - (\gamma + \delta) = 0.
+\]
+Dla $\gamma \neq \delta$ (czyli $N = (0,0,1)$ nie leży na płaszczyźnie tnącej) jest to równanie zwykłego okręgu, natomiast dla $\gamma = \delta$ (okrąg na sferze przechodzi przez $N$) człon kwadratowy znika i otrzymujemy równanie prostej $2\alpha x + 2\beta y - 2\gamma = 0$.
+\end{rozszerzenie}
+
+% ======================================================================
+\begin{zadanie}\label{z2c:zad6}
+Udowodnić, że cztery parami różne punkty $z_1, z_2, z_3, z_4 \in \C$ leżą na jednym okręgu uogólnionym (okręgu lub prostej) wtedy i tylko wtedy, gdy ich \emph{dwustosunek}
+\[
+  (z_1, z_2, z_3, z_4)
+  := \frac{z_2 - z_1}{z_3 - z_1} : \frac{z_2 - z_4}{z_3 - z_4}
+  = \frac{(z_2 - z_1)(z_3 - z_4)}{(z_3 - z_1)(z_2 - z_4)}
+\]
+jest liczbą rzeczywistą.
+\end{zadanie}
+
+\begin{rozw}
+Na mocy Zadania~\ref{z2c:zad5} cztery parami różne punkty $z_1, z_2, z_3, z_4 \in \C$ leżą na wspólnym okręgu uogólnionym wtedy i tylko wtedy, gdy zeruje się wyznacznik
+\[
+  W = \begin{vmatrix}
+    \abs{z_4}^2 & z_4 & \conj{z_4} & 1 \\
+    \abs{z_1}^2 & z_1 & \conj{z_1} & 1 \\
+    \abs{z_2}^2 & z_2 & \conj{z_2} & 1 \\
+    \abs{z_3}^2 & z_3 & \conj{z_3} & 1
+  \end{vmatrix}.
+\]
+Oznaczmy przesunięte zmienne przez $w_k := z_k - z_1$ ($k = 1, 2, 3, 4$; wówczas $w_1 = 0$, a $w_2, w_3, w_4 \neq 0$). Ponieważ $\abs{z_k - z_1}^2 = \abs{z_k}^2 - \conj{z_1}z_k - z_1\conj{z_k} + \abs{z_1}^2$, wykonujemy na kolumnach wyznacznika $W$ operacje niezmieniające jego wartości:
+\[
+  K_1 \leftarrow K_1 - \conj{z_1}K_2 - z_1 K_3 + \abs{z_1}^2 K_4, \qquad
+  K_2 \leftarrow K_2 - z_1 K_4, \qquad
+  K_3 \leftarrow K_3 - \conj{z_1}K_4.
+\]
+Otrzymujemy
+\[
+  W = \begin{vmatrix}
+    \abs{w_4}^2 & w_4 & \conj{w_4} & 1 \\
+    0 & 0 & 0 & 1 \\
+    \abs{w_2}^2 & w_2 & \conj{w_2} & 1 \\
+    \abs{w_3}^2 & w_3 & \conj{w_3} & 1
+  \end{vmatrix}
+  = \begin{vmatrix}
+    \abs{w_4}^2 & w_4 & \conj{w_4} \\
+    \abs{w_2}^2 & w_2 & \conj{w_2} \\
+    \abs{w_3}^2 & w_3 & \conj{w_3}
+  \end{vmatrix},
+\]
+gdzie rozwinęliśmy wyznacznik według drugiego wiersza (znak $(-1)^{2+4} = +1$). Rozwijając wyznacznik $3\times 3$ według pierwszej kolumny, mamy
+\begin{equation}\label{z2c:eq:W3}
+  W = \abs{w_4}^2(w_2\conj{w_3} - \conj{w_2}w_3)
+    - \abs{w_2}^2(w_4\conj{w_3} - \conj{w_4}w_3)
+    + \abs{w_3}^2(w_4\conj{w_2} - \conj{w_4}w_2).
+\end{equation}
+Rozważmy teraz iloczyn
+\[
+  T := w_2(w_3 - w_4)\,\conj{w_3}(\conj{w_2} - \conj{w_4})
+     = \abs{w_2}^2\abs{w_3}^2 - w_2\abs{w_3}^2\conj{w_4} - \abs{w_2}^2 w_4\conj{w_3} + \abs{w_4}^2 w_2\conj{w_3}.
+\]
+Odejmując od $T$ jego sprzężenie $\conj{T}$ (składnik rzeczywisty $\abs{w_2}^2\abs{w_3}^2$ skraca się), dostajemy dokładnie prawą stronę wzoru~\eqref{z2c:eq:W3}:
+\[
+  T - \conj{T}
+  = \abs{w_4}^2(w_2\conj{w_3} - \conj{w_2}w_3)
+  - \abs{w_2}^2(w_4\conj{w_3} - \conj{w_4}w_3)
+  + \abs{w_3}^2(w_4\conj{w_2} - \conj{w_4}w_2)
+  = W.
+\]
+Ponieważ $w_3 - w_4 = z_3 - z_4$ oraz $w_2 - w_4 = z_2 - z_4$, wyrażenie $T$ zapisuje się jako
+\[
+  T = (z_2 - z_1)(z_3 - z_4)\,\conj{(z_3 - z_1)(z_2 - z_4)}
+    = \abs{(z_3 - z_1)(z_2 - z_4)}^2 \cdot \frac{(z_2 - z_1)(z_3 - z_4)}{(z_3 - z_1)(z_2 - z_4)}.
+\]
+Stąd ostatecznie
+\[
+  W = T - \conj{T} = 2i\,\im T
+    = 2i\,\abs{(z_3 - z_1)(z_2 - z_4)}^2 \cdot
+      \im\!\left(\frac{(z_2 - z_1)(z_3 - z_4)}{(z_3 - z_1)(z_2 - z_4)}\right).
+\]
+Ponieważ punkty są parami różne, mamy $\abs{(z_3 - z_1)(z_2 - z_4)}^2 > 0$. Zatem
+\[
+  W = 0 \iff \im\!\left(\frac{(z_2 - z_1)(z_3 - z_4)}{(z_3 - z_1)(z_2 - z_4)}\right) = 0
+        \iff \frac{z_2 - z_1}{z_3 - z_1} : \frac{z_2 - z_4}{z_3 - z_4} \in \R. \qedhere
+\]
+\end{rozw}
+
+\begin{rozszerzenie}[Interpretacja kątowa dwustosunku]
+Rzeczywistość dwustosunku ma prostą interpretację geometryczną: liczba zespolona różna od zera jest rzeczywista wtedy i tylko wtedy, gdy jej argument jest całkowitą wielokrotnością $\pi$. Zatem
+\[
+  \frac{z_2 - z_1}{z_3 - z_1} : \frac{z_2 - z_4}{z_3 - z_4} \in \R
+  \iff \arg\frac{z_2 - z_1}{z_3 - z_1} - \arg\frac{z_2 - z_4}{z_3 - z_4} \equiv 0 \pmod{\pi},
+\]
+co wyraża klasyczne twierdzenie planimetrii: cztery punkty leżą na jednym okręgu (lub jednej prostej) wtedy i tylko wtedy, gdy kąty skierowane $\measuredangle(z_3 z_1 z_2)$ oraz $\measuredangle(z_3 z_4 z_2)$ są równe (gdy $z_1, z_4$ leżą po tej samej stronie cięciwy $z_2 z_3$) albo dopełniają się do $\pi$ (gdy leżą po przeciwnych stronach).
+\end{rozszerzenie}
+
+% ======================================================================
+\subsubsection*{Równania Cauchy'ego--Riemanna i pochodne Wirtingera}
+
+Przypomnijmy ścisły związek między różniczkowalnością zespoloną a równaniami Cauchy'ego--Riemanna (por.\ wykład z 24.10.2026).
+
+\begin{tw}[Warunki Cauchy'ego--Riemanna]\label{z2c:tw:cr}
+Niech funkcja $f(z) = u(x,y) + iv(x,y)$ ($z = x + iy$, $u, v$ o wartościach rzeczywistych) będzie określona w otoczeniu punktu $z_0 = x_0 + iy_0 \in \C$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Funkcja $f$ jest \emph{różniczkowalna w sensie zespolonym w punkcie $z_0$} wtedy i tylko wtedy, gdy odwzorowanie $(x,y) \mapsto \bigl(u(x,y), v(x,y)\bigr)$ jest różniczkowalne w sensie $\R^2$ (Frécheta) w punkcie $(x_0, y_0)$ oraz spełnione są \emph{równania Cauchy'ego--Riemanna} w $(x_0, y_0)$:
+  \begin{equation}\label{z2c:eq:cr}
+    \pdv{u}{x}(x_0, y_0) = \pdv{v}{y}(x_0, y_0)
+    \qquad \text{oraz} \qquad
+    \pdv{u}{y}(x_0, y_0) = -\pdv{v}{x}(x_0, y_0).
+  \end{equation}
+  (Wystarczającym warunkiem różniczkowalności w $\R^2$ jest ciągłość pochodnych cząstkowych $u_x, u_y, v_x, v_y$ w otoczeniu $(x_0, y_0)$.)
+  \item Funkcja $f$ jest \emph{holomorficzna w punkcie $z_0$}, jeśli jest różniczkowalna w sensie zespolonym w pewnym \emph{otoczeniu} punktu $z_0$.
+  \item Przy użyciu operatorów Wirtingera
+  \[
+    \pdv{}{z} := \frac{1}{2}\left(\pdv{}{x} - i\pdv{}{y}\right),
+    \qquad
+    \pdv{}{\conj{z}} := \frac{1}{2}\left(\pdv{}{x} + i\pdv{}{y}\right)
+  \]
+  równania Cauchy'ego--Riemanna~\eqref{z2c:eq:cr} zapisują się równoważnie w zwięzłej postaci
+  \[
+    \pdv{f}{\conj{z}} = \frac{1}{2}\left(\pdv{f}{x} + i\pdv{f}{y}\right) = 0,
+  \]
+  a pochodna zespolona wyraża się wówczas wzorem $f'(z) = \pdv{f}{z} = \pdv{u}{x} + i\pdv{v}{x}$.
+\end{enumerate}
+\end{tw}
+
+% ======================================================================
+\begin{zadanie}\label{z2c:zad7}
+Sprawdzić spełnienie warunków Cauchy'ego--Riemanna oraz zbadać różniczkowalność zespoloną i holomorficzność dla funkcji:
+\begin{enumerate}[label=(\arabic*)]
+  \item $f(z) = z^3$,
+  \item $f(z) = z + \conj{z}^2$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{rozw}
+W obu przypadkach części rzeczywista $u(x,y)$ i urojona $v(x,y)$ są wielomianami zmiennych $x, y$, więc należą do klasy $C^\infty(\R^2)$ (są różniczkowalne w sensie $\R^2$ w każdym punkcie). Wystarczy zatem wyznaczyć zbiór punktów, w których zachodzą równania Cauchy'ego--Riemanna.
+
+\medskip
+\textbf{(1)} Dla $f(z) = z^3 = (x+iy)^3$ mamy
+\[
+  f(x+iy) = x^3 + 3x^2 iy + 3x(iy)^2 + (iy)^3
+          = \underbrace{(x^3 - 3xy^2)}_{u(x,y)} + i\underbrace{(3x^2 y - y^3)}_{v(x,y)}.
+\]
+Obliczamy pochodne cząstkowe:
+\[
+  \pdv{u}{x} = 3x^2 - 3y^2, \qquad
+  \pdv{v}{y} = 3x^2 - 3y^2, \qquad
+  \pdv{u}{y} = -6xy, \qquad
+  \pdv{v}{x} = 6xy.
+\]
+Dla każdego $(x,y) \in \R^2$ zachodzą obie równości $\pdv{u}{x} = \pdv{v}{y}$ oraz $\pdv{u}{y} = -\pdv{v}{x}$. Funkcja $f(z) = z^3$ jest więc różniczkowalna w sensie zespolonym na całej płaszczyźnie $\C$, czyli jest \textbf{holomorficzna na całym $\C$} (z pochodną $f'(z) = 3x^2 - 3y^2 + 6ixy = 3z^2$).
+
+\medskip
+\textbf{(2)} Dla $f(z) = z + \conj{z}^2$ mamy
+\[
+  f(x+iy) = (x+iy) + (x-iy)^2
+          = \underbrace{(x^2 + x - y^2)}_{u(x,y)} + i\underbrace{(y - 2xy)}_{v(x,y)}.
+\]
+Obliczamy wszystkie cztery pochodne cząstkowe:
+\[
+  \pdv{u}{x} = 2x + 1, \qquad
+  \pdv{v}{y} = 1 - 2x, \qquad
+  \pdv{u}{y} = -2y, \qquad
+  \pdv{v}{x} = -2y.
+\]
+Rozwiązujemy układ równań Cauchy'ego--Riemanna:
+\[
+  \begin{cases}
+    \pdv{u}{x} = \pdv{v}{y} \\[4pt]
+    \pdv{u}{y} = -\pdv{v}{x}
+  \end{cases}
+  \iff
+  \begin{cases}
+    2x + 1 = 1 - 2x \\
+    -2y = 2y
+  \end{cases}
+  \iff
+  \begin{cases}
+    4x = 0 \\
+    4y = 0
+  \end{cases}
+  \iff x = 0 \;\land\; y = 0.
+\]
+(Równoważnie w zapisie Wirtingera: $\pdv{f}{\conj{z}} = 2\conj{z} = 0 \iff z = 0$.)
+
+\textbf{Wniosek:} Warunki Cauchy'ego--Riemanna są spełnione \textbf{dokładnie w jednym punkcie $z = 0$}. Funkcja $f(z) = z + \conj{z}^2$ jest zatem różniczkowalna w sensie zespolonym wyłącznie w punkcie $z = 0$ (z pochodną $f'(0) = 1$), natomiast \textbf{nie jest holomorficzna w żadnym punkcie płaszczyzny $\C$} (ponieważ warunki C--R nie są spełnione na żadnym zbiorze otwartym).
+\end{rozw}
+
+% ======================================================================
+\subsubsection*{Funkcje harmoniczne}
+
+\begin{defi}[Funkcja harmoniczna]\label{z2c:def:harm}
+Funkcję $u \in C^2(U)$ o wartościach rzeczywistych, określoną na zbiorze otwartym $U \subs \R^n$, nazywamy \emph{funkcją harmoniczną}, jeśli spełnia na $U$ równanie Laplace'a:
+\[
+  \lapl u := \pddv{u}{x_1} + \pddv{u}{x_2} + \dots + \pddv{u}{x_n} = 0.
+\]
+W przypadku płaskim ($n = 2$, $U \subs \C \cong \R^2$) równanie Laplace'a ma postać $\pddv{u}{x} + \pddv{u}{y} = 0$.
+\end{defi}
+
+\begin{tw}[Harmoniczność części rzeczywistej funkcji holomorficznej]\label{z2c:tw:re_harm}
+Jeśli funkcja $f(x+iy) = u(x,y) + iv(x,y)$ jest holomorficzna w zbiorze otwartym $U \subs \C$ oraz klasy $C^2(U)$, to jej część rzeczywista $u$ jest funkcją harmoniczną na $U$.
+\end{tw}
+
+\begin{dow}
+Różniczkując pierwsze równanie Cauchy'ego--Riemanna $\pdv{u}{x} = \pdv{v}{y}$ po $x$, a drugie $\pdv{u}{y} = -\pdv{v}{x}$ po $y$, oraz korzystając z twierdzenia Schwarza o równości pochodnych mieszanych (dla $v \in C^2(U)$), otrzymujemy
+\[
+  \pddv{u}{x} = \pdv{}{x}\left(\pdv{v}{y}\right) = \pdvmix{v}{x}{y},
+  \qquad
+  \pddv{u}{y} = \pdv{}{y}\left(-\pdv{v}{x}\right) = -\pdvmix{v}{y}{x} = -\pdvmix{v}{x}{y}.
+\]
+Dodając obie równości stronami, dostajemy
+\[
+  \lapl u = \pddv{u}{x} + \pddv{u}{y} = \pdvmix{v}{x}{y} - \pdvmix{v}{x}{y} = 0. \qedhere
+\]
+\end{dow}
+
+\begin{wn}\label{z2c:wn:im_harm}
+Przy założeniach Twierdzenia~\ref{z2c:tw:re_harm} część urojona $v(x,y)$ funkcji holomorficznej $f = u + iv$ również jest funkcją harmoniczną na $U$.
+\end{wn}
+
+\begin{dow}
+Jeśli $f = u + iv$ jest holomorficzna (i klasy $C^2$), to funkcja $-if = v - iu$ także jest holomorficzna (i klasy $C^2$), a jej częścią rzeczywistą jest $v$. Teza wynika bezpośrednio z Twierdzenia~\ref{z2c:tw:re_harm}.
+\end{dow}
+
+\begin{tw}[Istnienie funkcji harmonicznie sprzężonej --- twierdzenie odwrotne]\label{z2c:tw:odwr_harm}
+Niech $D \subs \C$ będzie obszarem \emph{jednospójnym} (np.\ $D = \C$, koło, obszar wypukły). Dla każdej funkcji harmonicznej $u \in C^2(D)$ istnieje funkcja harmoniczna $v \in C^2(D)$ (zwana \emph{funkcją harmonicznie sprzężoną} do $u$), wyznaczona z dokładnością do addytywnej stałej rzeczywistej, taka że $f = u + iv$ jest funkcją holomorficzną na $D$. Na dowolnym zbiorze otwartym $U \subs \C$ własność ta zachodzi \emph{lokalnie} (w pewnym otoczeniu każdego punktu).
+\end{tw}
+
+\begin{rozszerzenie}[Kontrprzykład dla obszaru niejednospójnego oraz regularność funkcji holomorficznych]
+\begin{enumerate}[label=(\arabic*)]
+  \item Na niejednospójnym obszarze $D = \C \setminus \{0\}$ funkcja $u(x,y) = \ln\abs{z} = \frac{1}{2}\ln(x^2+y^2)$ jest harmoniczna ($\pddv{u}{x} = \frac{y^2-x^2}{(x^2+y^2)^2} = -\pddv{u}{y}$), ale \emph{nie jest} częścią rzeczywistą żadnej funkcji holomorficznej określonej globalnie na $\C \setminus \{0\}$ (kandydat na funkcję sprzężoną $v = \arg z + C$ doznaje przyrostu $2\pi$ przy obiegu wokół zera i nie daje się jednoznacznie określić na całym $\C \setminus \{0\}$).
+  \item Dodatkowe założenie ,,$f$ jest klasy $C^2$'' w Twierdzeniu~\ref{z2c:tw:re_harm} ma charakter przejściowy: w dalszej części kursu (ze wzoru całkowego Cauchy'ego) okaże się, że każda funkcja holomorficzna jest automatycznie klasy $C^\infty$ (a nawet analityczna).
+\end{enumerate}
+\end{rozszerzenie}
+
+% ======================================================================
+\begin{zadanie}\label{z2c:zad8}
+Sprawdzić, że funkcja
+\[
+  u(x,y) = x^6 - 15x^4 y^2 + 15x^2 y^4 - y^6 - 2x^2 + 2y^2 + 5x
+\]
+jest funkcją harmoniczną na $\R^2$, znaleźć jej funkcję harmonicznie sprzężoną $v(x,y)$ (taką, że $f(x+iy) = u(x,y) + iv(x,y)$ jest holomorficzna na $\C$), a następnie zapisać $f$ jawnie jako funkcję zmiennej zespolonej $z$.
+\end{zadanie}
+
+\begin{rozw}
+\textbf{Krok 1. Sprawdzenie harmoniczności.} Funkcja $u$ jest wielomianem, więc $u \in C^\infty(\R^2)$. Obliczamy pierwsze i drugie pochodne cząstkowe:
+\begin{align*}
+  \pdv{u}{x} &= 6x^5 - 60x^3 y^2 + 30xy^4 - 4x + 5, &
+  \pddv{u}{x} &= 30x^4 - 180x^2 y^2 + 30y^4 - 4, \\
+  \pdv{u}{y} &= -30x^4 y + 60x^2 y^3 - 6y^5 + 4y, &
+  \pddv{u}{y} &= -30x^4 + 180x^2 y^2 - 30y^4 + 4.
+\end{align*}
+Stąd
+\[
+  \lapl u = \pddv{u}{x} + \pddv{u}{y} = 0
+\]
+dla wszystkich $(x,y) \in \R^2$, zatem $u$ jest funkcją harmoniczną na $\R^2$.
+
+\medskip
+\textbf{Krok 2. Wyznaczenie funkcji harmonicznie sprzężonej $v(x,y)$.} Z pierwszego równania Cauchy'ego--Riemanna $\pdv{v}{y} = \pdv{u}{x}$ mamy
+\[
+  \pdv{v}{y} = 6x^5 - 60x^3 y^2 + 30xy^4 - 4x + 5.
+\]
+Całkując obie strony względem zmiennej $y$, otrzymujemy
+\[
+  v(x,y) = 6x^5 y - 20x^3 y^3 + 6xy^5 - 4xy + 5y + c(x),
+\]
+gdzie $c \in C^1(\R)$ jest nieznaną funkcją jednej zmiennej $x$. Różniczkujemy $v$ po $x$ i wykorzystujemy drugie równanie Cauchy'ego--Riemanna $\pdv{u}{y} = -\pdv{v}{x}$:
+\begin{align*}
+  -30x^4 y + 60x^2 y^3 - 6y^5 + 4y
+  &= -\bigl(30x^4 y - 60x^2 y^3 + 6y^5 - 4y + c'(x)\bigr) \\
+  &= -30x^4 y + 60x^2 y^3 - 6y^5 + 4y - c'(x).
+\end{align*}
+Porównując obie strony, dostajemy $-c'(x) = 0$, czyli $c'(x) = 0$, a stąd $c(x) = C$ dla pewnej \emph{stałej rzeczywistej} $C \in \R$. Zatem
+\[
+  v(x,y) = 6x^5 y - 20x^3 y^3 + 6xy^5 - 4xy + 5y + C, \qquad C \in \R.
+\]
+
+\medskip
+\textbf{Krok 3. Zapis $f(z)$ w postaci funkcji zmiennej $z$.} Porównując wyrazy odpowiednich stopni ze wzorem dwumianowym Newtona:
+\begin{align*}
+  z^6 &= (x+iy)^6 = (x^6 - 15x^4 y^2 + 15x^2 y^4 - y^6) + i(6x^5 y - 20x^3 y^3 + 6xy^5), \\
+  -2z^2 &= -2(x+iy)^2 = (-2x^2 + 2y^2) + i(-4xy), \\
+  5z &= 5x + i(5y),
+\end{align*}
+stwierdzamy natychmiast, że
+\[
+  f(z) = u(x,y) + iv(x,y) = z^6 - 2z^2 + 5z + iC, \qquad C \in \R. \qedhere
+\]
+\end{rozw}
+
+\begin{rozszerzenie}[Szybkie odzyskiwanie $f(z)$ --- metoda Milne'a--Thomsona]
+Jeżeli funkcja holomorficzna $f(x+iy) = u(x,y) + iv(x,y)$ jest określona na obszarze zawierającym odcinek osi rzeczywistej (tutaj na całym $\C$), to dla $x \in \R$ (tj.\ $y = 0$) mamy $f(x) = u(x,0) + iv(x,0)$. Z zasady identyczności dla funkcji holomorficznych (a dla wielomianów przez proste sprawdzenie) wzór na $f(z)$ otrzymujemy natychmiast, wstawiając $x \leftarrow z$ i $y \leftarrow 0$:
+\[
+  f(z) = u(z, 0) + iv(z, 0) = (z^6 - 2z^2 + 5z) + iC.
+\]
+Co więcej, korzystając ze wzoru $f'(z) = \pdv{u}{x}(x,y) - i\pdv{u}{y}(x,y)$, możemy wyznaczyć $f(z)$ nawet \emph{bez uprzedniego obliczania $v(x,y)$}:
+\[
+  f'(z) = \pdv{u}{x}(z, 0) - i\pdv{u}{y}(z, 0) = 6z^5 - 4z + 5,
+\]
+skąd po scałkowaniu $f(z) = z^6 - 2z^2 + 5z + iC$ ($C \in \R$, ponieważ $\re f(0) = u(0,0) = 0$).
+\end{rozszerzenie}

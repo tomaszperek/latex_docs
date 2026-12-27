@@ -1,0 +1,245 @@
+\pytanie{11}{Zastosowanie residuów do całek z funkcji z punktami osobliwymi}{Zastosowanie residuów do obliczenia całek z funkcji holomorficznych z punktami osobliwymi.}
+
+\subsection*{Twierdzenie Cauchy'ego o residuach}
+
+Twierdzenie Cauchy'ego o residuach uogólnia całkowe twierdzenie Cauchy'ego na funkcje posiadające skończoną liczbę izolowanych punktów osobliwych wewnątrz obszaru całkowania, sprowadzając obliczanie całki krzywoliniowej do czysto algebraicznego zsumowania residuów.
+
+\begin{tw}[twierdzenie Cauchy'ego o residuach]\label{q11:tw-residua}
+Niech $D \subs \C$ będzie obszarem ograniczonym, którego brzeg $\partial D$ składa się ze skończonej liczby rozłącznych, zamkniętych, kawałkami gładkich krzywych Jordana, zorientowanych dodatnio względem $D$. Załóżmy, że funkcja $f$ jest holomorficzna w $D \setminus \{z_1, z_2, \dots, z_n\}$ (gdzie $z_1, \dots, z_n \in D$ są parami różnymi punktami osobliwymi) oraz ciągła w $\overline{D} \setminus \{z_1, z_2, \dots, z_n\}$ (w szczególności ciągła na $\partial D$). Wówczas
+\begin{equation}\label{q11:eq-tw-res}
+  \oint_{\partial D} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f.
+\end{equation}
+\end{tw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.95,
+  >=Stealth,
+  ccwarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5.5pt]}}}
+  },
+  cwarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrowreversed{Stealth[length=5.5pt]}}}
+  }
+]
+  % Obszar D (wielospójny)
+  \draw[thick, blue!65!black, fill=blue!6, ccwarrow=0.08, ccwarrow=0.35, ccwarrow=0.62, ccwarrow=0.88]
+    plot[smooth cycle, tension=0.75] coordinates {(-2.2,-0.5) (-1.4,-1.85) (1.2,-1.9) (2.3,-0.4) (1.8,1.65) (-0.6,1.95) (-2.1,1.0)};
+
+  % Otwór wewnętrzny w D
+  \draw[thick, blue!65!black, fill=white, cwarrow=0.25]
+    plot[smooth cycle, tension=0.8] coordinates {(0.7,0.85) (1.45,0.75) (1.55,1.25) (0.85,1.35)};
+
+  % Wycięte koła wokół z_1 i z_n
+  \draw[thick, red!65!black, fill=white, cwarrow=0.20, cwarrow=0.70] (-0.85,0.70) circle (0.52);
+  \fill (-0.85,0.70) circle (1.5pt) node[below=1pt] {$z_1$};
+  \node[red!65!black, right=1pt] at (-0.33,0.80) {$-\gamma_1$};
+
+  \draw[thick, red!65!black, fill=white, cwarrow=0.20, cwarrow=0.70] (0.25,-0.95) circle (0.52);
+  \fill (0.25,-0.95) circle (1.5pt) node[below=1pt] {$z_n$};
+  \node[red!65!black, right=1pt] at (0.77,-0.85) {$-\gamma_n$};
+
+  % Kropki pośrednie
+  \node[rotate=-40] at (-0.30,-0.12) {$\dots$};
+
+  % Etykiety D' i \partial D
+  \node[blue!65!black, font=\bfseries] at (-1.65,-0.35) {$D'$};
+  \node[blue!65!black] at (2.32,1.62) {$\partial D$};
+\end{tikzpicture}
+\caption{Obszar pomocniczy $D' = D \setminus \bigcup_{k=1}^{n} \overline{K(z_k, r_k)}$ o dodatnio zorientowanym brzegu $\partial D' = \partial D - \sum_{k=1}^{n} \gamma_k$ w dowodzie twierdzenia Cauchy'ego o residuach.}
+\label{q11:fig-tw-res}
+\end{figure}
+
+\begin{dow}
+Wybierzmy promienie $r_1, \dots, r_n > 0$ tak małe, aby koła domknięte $\overline{K(z_k, r_k)}$ (tj.\ zbiory $\abs{z - z_k} \mlr r_k$) były parami rozłączne i w całości zawarte w $D$. Zdefiniujmy wielospójny obszar pomocniczy (rys.~\ref{q11:fig-tw-res}):
+\[
+  D' := D \setminus \bigcup_{k=1}^{n} \overline{K(z_k, r_k)}.
+\]
+Oznaczmy przez $\gamma_k = \setof{z \in \C}{\abs{z - z_k} = r_k}$ okręgi zorientowane \emph{dodatnio} (przeciwnie do ruchu wskazówek zegara). Dodatnio zorientowany brzeg obszaru $D'$ ma wówczas postać
+\[
+  \partial D' = \partial D - \sum_{k=1}^{n} \gamma_k.
+\]
+Funkcja $f$ jest holomorficzna w $D'$ i ciągła na domknięciu $\overline{D'}$. Z twierdzenia Cauchy'ego dla obszarów wielospójnych mamy $\oint_{\partial D'} f(z)\dz = 0$, czyli
+\[
+  0 = \oint_{\partial D'} f(z)\dz = \oint_{\partial D} f(z)\dz - \sum_{k=1}^{n} \oint_{\gamma_k} f(z)\dz.
+\]
+Korzystając z definicji residuum $\oint_{\gamma_k} f(z)\dz = 2\pi i \Res_{z_k} f$, otrzymujemy
+\[
+  \oint_{\partial D} f(z)\dz = \sum_{k=1}^{n} \oint_{\gamma_k} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f. \qedhere
+\]
+\end{dow}
+
+\begin{uwaga}\label{q11:uw-orientacja}
+Jeśli kontur $\gamma = \partial D$ jest zorientowany \emph{ujemnie} (zgodnie z ruchem wskazówek zegara), to przed prawą stroną wzoru~\eqref{q11:eq-tw-res} pojawia się znak minus: $\oint_{\gamma} f(z)\dz = -2\pi i \sum_{k=1}^{n} \Res_{z_k} f$. Jeżeli wewnątrz $D$ nie ma żadnych osobliwości ($n = 0$), wzór~\eqref{q11:eq-tw-res} daje $\oint_{\partial D} f(z)\dz = 0$ (klasyczne twierdzenie Cauchy'ego).
+\end{uwaga}
+
+\subsection*{Twierdzenie o sumie residuów na $\Cinf$ i metoda residuów zewnętrznych}
+
+Gdy wewnątrz konturu znajduje się wiele osobliwości (albo biegun wysokiego rzędu), wygodniej bywa ,,wyjść na zewnątrz'' konturu i obliczyć residua na dopełnieniu w sferze Riemanna $\Cinf = \C \cup \{\infty\}$.
+
+\begin{tw}[suma residuów na sferze Riemanna $\Cinf$]\label{q11:tw-suma-res}
+Jeżeli funkcja $f$ jest holomorficzna w całej płaszczyźnie zespolonej $\C$ z wyjątkiem skończonej liczby punktów osobliwych $z_1, z_2, \dots, z_n \in \C$, to suma wszystkich jej residuów na $\Cinf$ (łącznie z punktem $\infty$) wynosi zero:
+\begin{equation}\label{q11:eq-suma-res}
+  \sum_{k=1}^{n} \Res_{z_k} f + \Res_{\infty} f = 0.
+\end{equation}
+\end{tw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.88,
+  >=Stealth,
+  ccw/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5pt]}}}
+  },
+  cw/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrowreversed{Stealth[length=5pt]}}}
+  }
+]
+  \draw[thick, blue!65!black, cw=0.14, cw=0.64] (0,0) circle (1.95);
+  \draw[->] (0,0) -- (45:1.95) node[midway, below right=-1pt] {$R'$};
+  \node[blue!65!black] at (135:2.24) {$\gamma^-$};
+
+  \draw[thick, red!65!black, ccw=0.25] (-0.95,-0.65) circle (0.35);
+  \fill (-0.95,-0.65) circle (1.4pt);
+  \node[font=\small] at (-0.95,-1.20) {$z_1$};
+
+  \draw[thick, red!65!black, ccw=0.25] (0.85,-0.60) circle (0.35);
+  \fill (0.85,-0.60) circle (1.4pt);
+  \node[font=\small] at (0.85,-1.15) {$z_2$};
+
+  \draw[thick, red!65!black, ccw=0.25] (-0.38,1.10) circle (0.35);
+  \fill (-0.38,1.10) circle (1.4pt);
+  \node[font=\small] at (-0.38,0.55) {$z_n$};
+
+  \node at (-0.75,0.22) {$\vdots$};
+\end{tikzpicture}
+\caption{Orientacje okręgów w twierdzeniu o sumie residuów na $\Cinf$: małe okręgi wokół $z_k$ zorientowane dodatnio, duży okrąg $\gamma^-$ ($\abs{z} = R'$) zorientowany ujemnie.}
+\label{q11:fig-res-inf}
+\end{figure}
+
+\begin{dow}
+Wybierzmy promień $R' > \max_{1\mlr k \mlr n} \abs{z_k}$, tak aby wszystkie skończone punkty osobliwe $z_1, \dots, z_n$ leżały wewnątrz koła $\abs{z} < R'$ (rys.~\ref{q11:fig-res-inf}). Z twierdzenia Cauchy'ego o residuach dla dodatnio zorientowanego okręgu $\gamma^+ = \setof{z \in \C}{\abs{z} = R'}$ mamy
+\[
+  \frac{1}{2\pi i} \oint_{\gamma^+} f(z)\dz = \sum_{k=1}^{n} \Res_{z_k} f.
+\]
+Z definicji residuum w nieskończoności zachodzi natomiast $\Res_\infty f = \frac{1}{2\pi i}\oint_{\gamma^-} f(z)\dz = -\frac{1}{2\pi i}\oint_{\gamma^+} f(z)\dz$. Dodanie obu równości stronami daje~\eqref{q11:eq-suma-res}.
+\end{dow}
+
+\begin{wn}[obliczanie całki przez residua zewnętrzne i $\Res_\infty f$]\label{q11:wn-zewn}
+Niech funkcja $f$ będzie holomorficzna w $\C$ poza skończonym zbiorem osobliwości, a dodatnio zorientowana krzywa Jordana $\gamma = \partial D$ niech omija wszystkie osobliwości funkcji $f$. Jeżeli $z_1, \dots, z_m$ są osobliwościami wewnątrz $D$, a $w_1, \dots, w_p$ osobliwościami na zewnątrz $\overline{D}$, to
+\begin{equation}\label{q11:eq-zewn}
+  \oint_{\gamma} f(z)\dz
+  = 2\pi i \sum_{k=1}^{m} \Res_{z_k} f
+  = -2\pi i \left(\Res_{\infty} f + \sum_{j=1}^{p} \Res_{w_j} f\right)
+  = -2\pi i \sum_{\text{zewn.\ (w }\Cinf\text{)}} \Res f.
+\end{equation}
+W szczególnym przypadku, gdy $\gamma$ obejmuje \emph{wszystkie} skończone punkty osobliwe funkcji $f$ ($p = 0$), mamy po prostu $\oint_{\gamma} f(z)\dz = -2\pi i \Res_{\infty} f$.
+\end{wn}
+
+\begin{dow}
+Z twierdzenia~\ref{q11:tw-suma-res} wynika $\sum_{k=1}^{m} \Res_{z_k} f = -\Res_\infty f - \sum_{j=1}^{p} \Res_{w_j} f$; podstawienie do~\eqref{q11:eq-tw-res} daje~\eqref{q11:eq-zewn}.
+\end{dow}
+
+\subsection*{Algorytm obliczania całki konturowej $\oint_{\gamma} f(z)\dz$}
+
+Aby obliczyć całkę po zamkniętym, kawałkami gładkim konturze $\gamma = \partial D$:
+\begin{enumerate}
+  \item \textbf{Znajdź wszystkie punkty osobliwe} funkcji podcałkowej $f$ w $\C$ (np.\ zera mianownika) i upewnij się, że żaden z nich nie leży na samym konturze $\gamma$.
+  \item \textbf{Zidentyfikuj osobliwości leżące wewnątrz konturu} $D$ (np.\ dla okręgu $\abs{z - a} = R$ sprawdź nierówność $\abs{z_k - a} < R$) oraz sprawdź orientację $\gamma$ (dodatnia: $+2\pi i$, ujemna: $-2\pi i$).
+  \item \textbf{Dobierz metodę obliczania residuów:}
+  \begin{itemize}
+    \item gdy wewnątrz jest mało osobliwości niskiego rzędu --- wyznacz ich typy i oblicz $\Res_{z_k} f$ odpowiednim wzorem (dla bieguna prostego, $\varphi/\psi'$, bieguna $N$-tego rzędu lub z szeregu Laurenta);
+    \item gdy wewnątrz leży wiele osobliwości lub biegun bardzo wysokiego rzędu, a na zewnątrz jest ich mało (bądź brak) --- zastosuj wniosek~\ref{q11:wn-zewn} i wyznacz $\Res_\infty f$ oraz ewentualne residua zewnętrzne.
+  \end{itemize}
+  \item \textbf{Zastosuj twierdzenie o residuach}~\eqref{q11:eq-tw-res} (lub~\eqref{q11:eq-zewn}) i uprość wynik.
+\end{enumerate}
+
+\subsection*{Przykłady rachunkowe}
+
+Wszystkie okręgi poniżej są zorientowane dodatnio.
+
+\begin{przyklad}[bieguny proste wewnątrz konturu]\label{q11:przyk-1}
+Obliczyć całkę $\displaystyle\oint_{\abs{z} = 2} \frac{\dz}{z^2 + 1}$.
+\end{przyklad}
+
+\begin{dow}[Rozwiązanie]
+Funkcja $f(z) = \frac{1}{z^2 + 1} = \frac{1}{(z - i)(z + i)}$ ma dwa bieguny proste $z_1 = i$ oraz $z_2 = -i$. Oba leżą wewnątrz okręgu $\abs{z} = 2$, gdyż $\abs{\pm i} = 1 < 2$. Korzystając z rozkładu na ułamki proste
+\[
+  \frac{1}{z^2 + 1} = \frac{-i/2}{z - i} + \frac{i/2}{z + i}
+\]
+(lub ze wzoru $\Res_{z_0} f = \lim_{z\to z_0}(z - z_0)f(z)$), otrzymujemy $\Res_i f = -\frac{i}{2}$ oraz $\Res_{-i} f = \frac{i}{2}$. Z twierdzenia Cauchy'ego o residuach:
+\[
+  \oint_{\abs{z} = 2} \frac{\dz}{z^2 + 1}
+  = 2\pi i \left(\Res_i f + \Res_{-i} f\right)
+  = 2\pi i \left(-\frac{i}{2} + \frac{i}{2}\right) = 0.
+\]
+(Zauważmy, że ten sam wynik daje od razu wniosek~\ref{q11:wn-zewn}: kontur obejmuje wszystkie osobliwości w $\C$, a $f(z) = O(1/z^2)$ przy $z \to \infty$, więc $\Res_\infty f = 0$.)
+\end{dow}
+
+\begin{przyklad}[biegun wyższego rzędu i selekcja osobliwości]\label{q11:przyk-2}
+Obliczyć całkę $\displaystyle\oint_{\abs{z + 2i} = 1} \frac{\dz}{(z^2 + 4)^2}$.
+\end{przyklad}
+
+\begin{dow}[Rozwiązanie]
+Zapisujemy funkcję podcałkową w postaci $f(z) = \frac{1}{(z - 2i)^2(z + 2i)^2}$. Ma ona dwa bieguny II rzędu: $z_1 = 2i$ oraz $z_2 = -2i$. Sprawdzamy ich położenie względem okręgu $\abs{z + 2i} = 1$:
+\[
+  \abs{-2i + 2i} = 0 < 1 \quad (\text{wewnątrz}), \qquad
+  \abs{2i + 2i} = 4 > 1 \quad (\text{na zewnątrz}).
+\]
+Do całki wchodzi zatem wyłącznie biegun $z_2 = -2i$. Stosujemy wzór dla bieguna II rzędu ($N = 2$): dla $g(z) = (z + 2i)^2 f(z) = (z - 2i)^{-2}$ mamy $g'(z) = -2(z - 2i)^{-3}$, skąd
+\[
+  \Res_{-2i} f = \frac{g'(-2i)}{1!} = \frac{-2}{(-4i)^3} = \frac{-2}{-64 i^3} = \frac{-2}{64i} = -\frac{1}{32i}.
+\]
+Z twierdzenia o residuach dostajemy
+\[
+  \oint_{\abs{z + 2i} = 1} \frac{\dz}{(z^2 + 4)^2}
+  = 2\pi i \Res_{-2i} f
+  = 2\pi i \left(-\frac{1}{32i}\right)
+  = -\frac{\pi}{16}.
+\]
+(Analogicznie oblicza się wykładową całkę $\oint_{\abs{z+i}=2}\frac{\cos z}{(z^2+4)^2}\dz = 2\pi i \Res_{-2i}\frac{\cos z}{(z^2+4)^2} = \frac{e^2 - 3e^{-2}}{32}\pi$, gdzie również tylko $-2i$ leży wewnątrz konturu.)
+\end{dow}
+
+\begin{przyklad}[zastosowanie residuum w nieskończoności]\label{q11:przyk-3}
+Obliczyć całkę $\displaystyle\oint_{\abs{z} = 2} \frac{\dz}{z^8 (z + 1)}$.
+\end{przyklad}
+
+\begin{dow}[Rozwiązanie]
+Funkcja $f(z) = \frac{1}{z^8(z + 1)}$ ma w $\C$ dokładnie dwa punkty osobliwe: $z_1 = 0$ (biegun rzędu $8$) oraz $z_2 = -1$ (biegun prosty). Oba leżą wewnątrz okręgu $\abs{z} = 2$. Zamiast wyznaczać siódmą pochodną w punkcie $z_1 = 0$, stosujemy wniosek~\ref{q11:wn-zewn}:
+\[
+  \oint_{\abs{z} = 2} \frac{\dz}{z^8 (z + 1)}
+  = 2\pi i \left(\Res_0 f + \Res_{-1} f\right)
+  = -2\pi i \Res_{\infty} f.
+\]
+Wyznaczamy funkcję pomocniczą $h(w) = f(1/w)$:
+\[
+  h(w) = \frac{1}{\dfrac{1}{w^8}\!\left(\dfrac{1}{w} + 1\right)} = \frac{w^9}{1 + w},
+\]
+która jest holomorficzna w otoczeniu $w = 0$. Jej pochodna w zerze wynosi
+\[
+  h'(0) = \left.\frac{9 w^8 (1 + w) - w^9}{(1 + w)^2}\right|_{w=0} = 0,
+\]
+zatem $\Res_\infty f = -h'(0) = 0$. Ostatecznie
+\[
+  \oint_{\abs{z} = 2} \frac{\dz}{z^8 (z + 1)} = -2\pi i \cdot 0 = 0.
+\]
+(Przy okazji z równości $\Res_0 f + \Res_{-1} f = 0$ i $\Res_{-1} f = \frac{1}{(-1)^8} = 1$ natychmiast dostajemy $\Res_0 f = -1$, bez jakiegokolwiek różniczkowania.)
+\end{dow}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item \textbf{Twierdzenie Cauchy'ego o residuach:} dla ograniczonego obszaru $D$ o dodatnio zorientowanym brzegu $\partial D$ i $f$ holomorficznej w $D \setminus \{z_1, \dots, z_n\}$, ciągłej na $\overline{D} \setminus \{z_1, \dots, z_n\}$:
+  \[
+    \oint_{\partial D} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f.
+  \]
+  Dowód polega na wycięciu małych rozłącznych kół $\overline{K(z_k, r_k)}$ i zastosowaniu twierdzenia Cauchy'ego do obszaru wielospójnego $D'$.
+  \item \textbf{Suma residuów na $\Cinf$:} $\sum_{k=1}^n \Res_{z_k} f + \Res_\infty f = 0$, skąd $\oint_\gamma f(z)\dz = -2\pi i \sum_{\text{zewn.}} \Res f$.
+  \item Najczęstsze błędy rachunkowe: (1) doliczenie osobliwości leżących \emph{na zewnątrz} konturu, (2) pominięcie znaku minus przy ujemnej orientacji lub przy przejściu na residua zewnętrzne, (3) błąd w potędze $i$ (np.\ $(-4i)^3 = +64i$, nie $-64i$).
+\end{itemize}
+\end{zapamietaj}

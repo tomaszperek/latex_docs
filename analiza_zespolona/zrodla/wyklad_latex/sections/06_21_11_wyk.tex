@@ -1,0 +1,858 @@
+\section[Zjazd 4 (21.11.2026): Wzór Cauchy'ego, szeregi potęgowe, szereg Laurenta]{Zjazd 4 (21.11.2026): Wzór całkowy Cauchy'ego, szeregi potęgowe, punkty osobliwe i szereg Laurenta}\label{sec:zjazd4}
+
+% ======================================================================
+\subsection{Twierdzenie Cauchy'ego i wzór całkowy Cauchy'ego}\label{z4w:cauchy}
+% ======================================================================
+
+Wykład rozpoczynamy od przypomnienia podstawowego twierdzenia Cauchy'ego o zerowaniu się całki krzywoliniowej z funkcji holomorficznej oraz jego uogólnienia na obszary wielospójne, które stanowi bezpośrednie narzędzie do wyprowadzenia wzoru całkowego Cauchy'ego.
+
+\begin{tw}[Twierdzenie Cauchy'ego dla obszaru jednospójnego]\label{z4w:tw:cauchy}
+Niech $D \subs \C$ będzie obszarem jednospójnym, zaś $f \in H(D)$. Wówczas dla każdej zamkniętej krzywej kawałkami gładkiej $\gamma$ zawartej w $D$ zachodzi równość
+\[
+  \int_{\gamma} f(z)\dz = 0.
+\]
+\end{tw}
+
+\begin{wn}[Twierdzenie Cauchy'ego dla obszaru wielospójnego]\label{z4w:wn:cauchy-wielospojny}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$, a $D'$ będzie obszarem ograniczonym takim, że $\overline{D'} \subs D$ oraz brzeg $\partial D'$ składa się ze skończonej liczby wzajemnie rozłącznych, zamkniętych krzywych kawałkami gładkich (krzywej zewnętrznej $\gamma_0$ oraz krzywych wewnętrznych $\gamma_1, \dots, \gamma_n$). Jeżeli brzeg $\partial D'$ jest zorientowany dodatnio względem $D'$ (tzn.\ podczas obchodzenia brzegu obszar $D'$ pozostaje po lewej stronie: $\gamma_0$ jest zorientowana przeciwnie do ruchu wskazówek zegara, a $\gamma_1, \dots, \gamma_n$ zgodnie z ruchem wskazówek zegara), to
+\[
+  \int_{\partial D'} f(z)\dz = \int_{\gamma_0} f(z)\dz + \sum_{k=1}^{n} \int_{\gamma_k} f(z)\dz = 0.
+\]
+\end{wn}
+
+\begin{dow}
+Rozcinamy obszar $D'$ za pomocą $n$ wzajemnie rozłącznych krzywych kawałkami gładkich (łączników) $\sigma_1, \dots, \sigma_n$ położonych w $D'$ tak, aby zbiór $D' \setminus \bigcup_{k=1}^{n} \sigma_k$ stał się obszarem jednospójnym (por.\ rys.~\ref{z4w:fig:rozcinanie}). Na przykład łącznik $\sigma_1$ łączy krzywą zewnętrzną $\gamma_0$ z krzywą $\gamma_1$, łącznik $\sigma_2$ łączy $\gamma_1$ z $\gamma_2$ itd.\ (alternatywnie każdy otwór można połączyć osobno z $\gamma_0$).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  arrowmark/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow[scale=1.1]{Stealth}}}
+  }
+]
+  % Lewa strona: obszar wielospójny D' w D
+  \begin{scope}[shift={(-4.0,0)}]
+    % D
+    \draw[thick] (0,0) ellipse (2.3 and 1.85);
+    \node[fill=white,inner sep=1.5pt] at (0,1.85) {$D$};
+
+    % Wypełnienie D' (even odd rule)
+    \fill[blue!10,even odd rule]
+      (0,-0.05) ellipse (1.65 and 1.2)
+      (-0.65,-0.05) circle (0.35)
+      (0.55,-0.05) circle (0.5);
+
+    % Brzeg zewnętrzny D' (CCW)
+    \draw[thick,blue!70!black,arrowmark=0.18,arrowmark=0.68]
+      (0,-0.05) ellipse (1.65 and 1.2);
+    \node[blue!70!black,fill=white,inner sep=1pt] at (0,1.18) {$D'$};
+
+    % Otwory (CW - odwrotna orientacja w TikZ przez yscale=-1 lub arc)
+    \draw[thick,blue!70!black,arrowmark=0.25]
+      (-0.65,0.30) arc (90:-270:0.35);
+    \draw[thick,blue!70!black,arrowmark=0.25]
+      (0.55,0.45) arc (90:-270:0.5);
+
+    % Adnotacja kierunku
+    \draw[->,orange!80!black,thick] (1.65,1.72) -- (0.72,1.08);
+    \node[orange!80!black,font=\small,above right] at (1.55,1.65) {kierunek dodatni};
+  \end{scope}
+
+  % Strzałka pomiędzy rysunkami
+  \draw[->,thick] (-1.35,0.35) to[bend left=18] node[above,font=\small]{rozcinamy $D'$} (1.35,0.35);
+
+  % Prawa strona: obszar rozcięty łącznikami sigma_1, sigma_2
+  \begin{scope}[shift={(4.1,0)}]
+    % Zewnętrzna krzywa gamma_0 z przerwą po lewej
+    \draw[thick,blue!70!black,arrowmark=0.18,arrowmark=0.72]
+      (-1.64,0.12) arc (174:-174:1.65 and 1.2);
+    \node[blue!70!black] at (1.92,-0.1) {$\gamma_0$};
+    \node[blue!70!black] at (0,1.42) {$D'$};
+
+    % Pierwszy otwór gamma_1 (CW) z przerwami z lewej i z prawej
+    \draw[thick,blue!70!black,arrowmark=0.5]
+      (-0.98,0.08) arc (166:14:0.42);
+    \draw[thick,blue!70!black,arrowmark=0.5]
+      (-0.17,-0.12) arc (-14:-166:0.42);
+    \node[blue!70!black,font=\small] at (-0.58,0.62) {$\gamma_1$};
+
+    % Drugi otwór gamma_2 (CW) z przerwą z lewej
+    \draw[thick,blue!70!black,arrowmark=0.25,arrowmark=0.75]
+      (0.28,0.10) arc (168:-168:0.52);
+    \node[blue!70!black,font=\small] at (0.80,0.72) {$\gamma_2$};
+
+    % Łącznik sigma_1^+ i sigma_1^-
+    \draw[thick,orange!80!black,arrowmark=0.55] (-1.64,0.12) -- (-0.98,0.08);
+    \draw[thick,orange!80!black,arrowmark=0.55] (-0.98,-0.12) -- (-1.64,-0.12);
+    \node[orange!80!black,font=\small] at (-1.30,0.35) {$\sigma_1^+$};
+    \node[orange!80!black,font=\small] at (-1.30,-0.36) {$\sigma_1^-$};
+
+    % Łącznik sigma_2^+ i sigma_2^-
+    \draw[thick,orange!80!black,arrowmark=0.55] (-0.17,0.08) -- (0.28,0.10);
+    \draw[thick,orange!80!black,arrowmark=0.55] (0.28,-0.10) -- (-0.17,-0.12);
+    \node[orange!80!black,font=\small] at (0.05,0.34) {$\sigma_2^+$};
+    \node[orange!80!black,font=\small] at (0.05,-0.34) {$\sigma_2^-$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Rozcinanie obszaru wielospójnego $D' \subs D$ za pomocą łączników $\sigma_1, \dots, \sigma_n$ na obszar jednospójny.}
+\label{z4w:fig:rozcinanie}
+\end{figure}
+
+Każdy łącznik $\sigma_k$ przechodzimy dwukrotnie w przeciwnych kierunkach, oznaczonych przez $\sigma_k^+$ oraz $\sigma_k^-$. Ponieważ całki wzdłuż przeciwnie zorientowanych łuków znoszą się:
+\[
+  \int_{\sigma_k^+} f(z)\dz + \int_{\sigma_k^-} f(z)\dz = 0 \qquad (k = 1, \dots, n),
+\]
+a zbiór $\Gamma = \gamma_0 \cup \bigcup_{k=1}^{n} (\gamma_k \cup \sigma_k^+ \cup \sigma_k^-)$ tworzy jeden zamknięty, kawałkami gładki kontur będący brzegiem obszaru jednospójnego zawartego wraz z domknięciem w $D$, na mocy twierdzenia Cauchy'ego (tw.~\ref{z4w:tw:cauchy}) otrzymujemy
+\begin{align*}
+  \int_{\partial D'} f(z)\dz
+  &= \int_{\gamma_0} f(z)\dz + \sum_{k=1}^{n} \int_{\gamma_k} f(z)\dz
+     + \sum_{k=1}^{n} \left( \int_{\sigma_k^+} f(z)\dz + \int_{\sigma_k^-} f(z)\dz \right) \\
+  &= \int_{\Gamma} f(z)\dz = 0. \qedhere
+\end{align*}
+\end{dow}
+
+Przechodzimy do głównego twierdzenia tej części wykładu, które wyraża wartości funkcji holomorficznej we wnętrzu obszaru wyłącznie przez jej wartości na brzegu.
+
+\begin{tw}[Wzór całkowy Cauchy'ego]\label{z4w:tw:wzor-cauchy}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$, a $D'$ będzie obszarem ograniczonym takim, że $\overline{D'} \subs D$ oraz jego brzeg $\partial D'$ składa się ze skończonej liczby zamkniętych krzywych kawałkami gładkich (w szczególności z jednej zamkniętej krzywej gładkiej) i jest zorientowany dodatnio względem $D'$. Wówczas dla każdego $z \in D'$ zachodzi wzór
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi.
+\]
+\end{tw}
+
+Zanim przeprowadzimy dowód, przypomnijmy dwa elementarne fakty wykorzystane w trakcie wykładu (oznaczane w notatkach jako wtrącenia).
+
+\begin{fakt}[Całka podstawowa i oszacowanie modułu całki]\label{z4w:fakt:wtracenia}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Dla każdego dodatnio zorientowanego okręgu $\gamma_r = \partial K(\zeta_0, r) = \setof{\zeta \in \C}{\abs{\zeta - \zeta_0} = r}$ ($r > 0$) zachodzi
+  \[
+    \int_{\gamma_r} \frac{\dxi}{\zeta - \zeta_0} = 2\pi i.
+  \]
+  Istotnie, przyjmując parametryzację $\zeta(t) = \zeta_0 + r e^{it}$ dla $t \in [0, 2\pi]$, mamy $\dxi = \dd(\zeta_0 + r e^{it}) = r i e^{it}\dt$, skąd
+  \[
+    \int_{\gamma_r} \frac{\dxi}{\zeta - \zeta_0}
+    = \int_{0}^{2\pi} \frac{r i e^{it}}{r e^{it}}\dt
+    = \int_{0}^{2\pi} i\dt = 2\pi i.
+  \]
+  \item Dla dowolnej krzywej kawałkami gładkiej $\gamma$ i funkcji ciągłej $g$ określonej na $\gamma$ zachodzi nierówność
+  \[
+    \abs{\int_{\gamma} g(\zeta)\dxi} \mlr \int_{\gamma} \abs{g(\zeta)}\,\abs{\dxi},
+  \]
+  gdzie po lewej stronie stoi całka krzywoliniowa zorientowana (II~rodzaju), a po prawej całka krzywoliniowa niezorientowana (I~rodzaju) względem różniczki długości łuku $\abs{\dxi} = \abs{\gamma'(t)}\dt$.
+\end{enumerate}
+\end{fakt}
+
+\begin{dow}[Dowód twierdzenia~\ref{z4w:tw:wzor-cauchy}]
+Ustalmy punkt $z \in D'$ oraz dowolne $\eps > 0$. Ponieważ funkcja $f$ jest holomorficzna w $D$, jest w szczególności ciągła w punkcie $z$, a zatem istnieje $\delta > 0$ takie, że dla każdego $\zeta \in D$ spełniającego $\abs{\zeta - z} < \delta$ zachodzi
+\[
+  \abs{f(\zeta) - f(z)} < \eps.
+\]
+Ponieważ $D'$ jest zbiorem otwartym i $z \in D'$, możemy dobrać promień $r \in (0, \delta)$ tak mały, aby domknięte koło $\overline{K}(z, r) = \setof{\zeta \in \C}{\abs{\zeta - z} \mlr r}$ zawierało się w $D'$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  arrowmark/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow[scale=1.1]{Stealth}}}
+  }
+]
+  % D
+  \draw[thick] (0,0) circle (2.25);
+  \node[fill=white,inner sep=1.5pt] at (0,2.25) {$D$};
+
+  % Wypełnienie D''
+  \fill[blue!10,even odd rule]
+    (0,0) circle (1.65)
+    (-0.2,-0.25) circle (0.62);
+
+  % Brzeg D' (CCW)
+  \draw[thick,blue!70!black,arrowmark=0.08,arrowmark=0.58] (0,0) circle (1.65);
+  \node[blue!70!black,fill=white,inner sep=1pt] at (0.45,1.65) {$\partial D'$};
+  \node[blue!70!black] at (0.85,0.65) {$D''$};
+
+  % Okrąg gamma_r (CCW)
+  \draw[thick,orange!80!black,arrowmark=0.15] (-0.2,-0.25) circle (0.62);
+  \fill (-0.2,-0.25) circle (1.5pt) node[below left,font=\small] {$z$};
+  \draw[->,thin] (-0.2,-0.25) -- ++(35:0.62) node[midway,above,font=\small] {$r$};
+  \node[orange!80!black,font=\small] at (0.62,-0.42) {$\gamma_r$};
+\end{tikzpicture}
+\caption{Obszar dwuspójny $D'' = D' \setminus \overline{K}(z, r)$ w dowodzie wzoru całkowego Cauchy'ego.}
+\label{z4w:fig:wzor-cauchy}
+\end{figure}
+
+Rozważmy obszar dwuspójny $D'' = D' \setminus \overline{K}(z, r)$ (rys.~\ref{z4w:fig:wzor-cauchy}). Funkcja $\zeta \mapsto \frac{f(\zeta)}{\zeta - z}$ jest holomorficzna na $D \setminus \{z\}$, a ponadto $\overline{D''} \subs D \setminus \{z\}$. Niech $\gamma_r = \partial K(z, r)$ oznacza okrąg o środku $z$ i promieniu $r$ zorientowany dodatnio (przeciwnie do ruchu wskazówek zegara). Dodatnio zorientowanym brzegiem obszaru $D''$ jest wówczas $\partial D' \cup (-\gamma_r)$. Na mocy wniosku~\ref{z4w:wn:cauchy-wielospojny} mamy
+\[
+  0 = \int_{\partial D''} \frac{f(\zeta)}{\zeta - z}\dxi
+    = \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi - \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi,
+\]
+skąd wynika równość (niezależna od wyboru dopuszczalnego promienia $r$)
+\[
+  \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi
+  = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi.
+\]
+Korzystając z faktu~\ref{z4w:fakt:wtracenia}(a) dla $\zeta_0 = z$, zapisujemy $f(z) = \frac{1}{2\pi i}\int_{\gamma_r} \frac{f(z)}{\zeta - z}\dxi$, co daje
+\begin{align*}
+  f(z) - \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi
+  &= f(z) - \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi \\
+  &= \frac{1}{2\pi i} \int_{\gamma_r} \frac{f(z) - f(\zeta)}{\zeta - z}\dxi.
+\end{align*}
+Oznaczmy moduł lewej strony przez $A = \abs{f(z) - \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi}$. Dla każdego $\zeta \in \gamma_r$ zachodzi $\abs{\zeta - z} = r < \delta$, a więc $\abs{f(z) - f(\zeta)} < \eps$. Na podstawie faktu~\ref{z4w:fakt:wtracenia}(b) szacujemy:
+\begin{align*}
+  A &= \frac{1}{\abs{2\pi i}} \abs{\int_{\gamma_r} \frac{f(z) - f(\zeta)}{\zeta - z}\dxi}
+    \mlr \frac{1}{2\pi} \int_{\gamma_r} \frac{\abs{f(z) - f(\zeta)}}{\abs{\zeta - z}}\,\abs{\dxi} \\
+    &\mlr \frac{\eps}{2\pi r} \int_{\gamma_r} \abs{\dxi}
+    = \frac{\eps}{2\pi r} \cdot 2\pi r = \eps,
+\end{align*}
+ponieważ $\int_{\gamma_r} \abs{\dxi} = 2\pi r$ jest długością okręgu $\gamma_r$. Skoro liczba $A \wlr 0$ nie zależy od $\eps$, a dla każdego $\eps > 0$ spełnia $A \mlr \eps$, wnosimy, że $A = 0$, co dowodzi tezy.
+\end{dow}
+
+\begin{uwaga}[Punkt na zewnątrz obszaru $\overline{D'}$]\label{z4w:uw:zewnatrz}
+Przy założeniach twierdzenia~\ref{z4w:tw:wzor-cauchy}, jeżeli $z \in \C \setminus \overline{D'}$, to
+\[
+  \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi = 0,
+\]
+ponieważ funkcja $\zeta \mapsto \frac{f(\zeta)}{\zeta - z}$ jest wówczas holomorficzna w zbiorze otwartym $D \setminus \{z\}$ zawierającym $\overline{D'}$, więc stosuje się wniosek~\ref{z4w:wn:cauchy-wielospojny}.
+\end{uwaga}
+
+% ======================================================================
+\subsection{Szeregi funkcyjne i szeregi potęgowe w \texorpdfstring{$\C$}{C}}\label{z4w:szeregi}
+% ======================================================================
+
+\begin{defi}[Szereg funkcyjny, zbieżność punktowa i jednostajna]\label{z4w:def:szereg-funkcyjny}
+\emph{Szeregiem funkcyjnym} na zbiorze $D \subs \C$ nazywamy wyrażenie $\sum_{n=0}^{\infty} f_n(z)$, gdzie $f_n \colon D \to \C$ dla $n = 0, 1, 2, \dots$. Ciągiem sum częściowych tego szeregu nazywamy ciąg funkcji $F_n(z) = \sum_{k=0}^{n} f_k(z)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Szereg $\sum_{n=0}^{\infty} f_n(z)$ jest \emph{zbieżny punktowo} na $D$ do funkcji $f \colon D \to \C$, jeśli
+  \[
+    \forall_{z \in D}\; \forall_{\eps > 0}\; \exists_{N \in \N}\; \forall_{n > N}\qquad
+    \abs{f(z) - \sum_{k=0}^{n} f_k(z)} < \eps.
+  \]
+  \item Szereg $\sum_{n=0}^{\infty} f_n(z)$ jest \emph{zbieżny jednostajnie} na $D$ do funkcji $f \colon D \to \C$, jeśli
+  \[
+    \forall_{\eps > 0}\; \exists_{N \in \N}\; \forall_{n > N}\; \forall_{z \in D}\qquad
+    \abs{f(z) - \sum_{k=0}^{n} f_k(z)} < \eps.
+  \]
+  Funkcję $f$ nazywamy wówczas \emph{sumą szeregu} $\sum_{n=0}^{\infty} f_n(z)$.
+  \item Jeżeli $D \subs \C$ jest zbiorem otwartym, mówimy, że szereg $\sum_{n=0}^{\infty} f_n(z)$ jest \emph{zbieżny niemal jednostajnie} w $D$, jeśli jest zbieżny jednostajnie na każdym podzbiorze zwartym $K \subs D$.
+\end{enumerate}
+\end{defi}
+
+\begin{stw}[Kryterium jednostajnej zbieżności]\label{z4w:stw:kryt-jedn}
+Szereg funkcyjny $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny jednostajnie na $D$ do funkcji $f \colon D \to \C$ wtedy i tylko wtedy, gdy ciąg
+\[
+  a_n = \sup_{z \in D} \abs{f(z) - \sum_{k=0}^{n} f_k(z)}
+\]
+jest zbieżny do zera, tzn.\ $\lim_{n \to \infty} a_n = 0$.
+\end{stw}
+
+\begin{rozszerzenie}[Kryterium Weierstrassa jednostajnej zbieżności]
+W praktyce (w szczególności przy badaniu szeregów potęgowych i szeregu Laurenta) najczęściej stosuje się \textbf{kryterium Weierstrassa}: jeżeli dla każdego $n \in \N_0$ istnieje stała $M_n \wlr 0$ taka, że $\abs{f_n(z)} \mlr M_n$ dla wszystkich $z \in D$, oraz szereg liczbowy $\sum_{n=0}^{\infty} M_n$ jest zbieżny, to szereg $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny bezwzględnie i jednostajnie na $D$.
+
+\emph{Dowód.} Z zbieżności szeregu $\sum_{n=0}^\infty M_n$ wynika zbieżność bezwzględna w każdym punkcie $z \in D$, więc istnieje funkcja graniczna $f(z) = \sum_{n=0}^{\infty} f_n(z)$. Dla każdego $z \in D$ i $n \in \N_0$ mamy
+\[
+  \abs{f(z) - \sum_{k=0}^{n} f_k(z)}
+  = \abs{\sum_{k=n+1}^{\infty} f_k(z)}
+  \mlr \sum_{k=n+1}^{\infty} \abs{f_k(z)}
+  \mlr \sum_{k=n+1}^{\infty} M_k \xrightarrow[n\to\infty]{} 0,
+\]
+skąd $\sup_{z \in D} \abs{f(z) - \sum_{k=0}^{n} f_k(z)} \mlr \sum_{k=n+1}^{\infty} M_k \to 0$. Z twierdzenia~\ref{z4w:stw:kryt-jedn} wynika jednostajna zbieżność na $D$.
+\end{rozszerzenie}
+
+\begin{tw}[Całkowanie szeregu jednostajnie zbieżnego wyraz po wyrazie]\label{z4w:tw:calkowanie-szeregu}
+Niech $\gamma \subs D$ będzie krzywą kawałkami gładką (o skończonej długości $L(\gamma) < \infty$). Jeżeli szereg funkcyjny $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny jednostajnie na $\gamma$ (w szczególności na $D$) do funkcji $f$ oraz dla każdego $n \wlr 0$ funkcja $f_n$ jest ciągła na $\gamma$ (ogólniej: istnieje całka $\int_{\gamma} f_n(z)\dz$), to istnieje całka $\int_{\gamma} f(z)\dz$ oraz
+\[
+  \int_{\gamma} f(z)\dz = \sum_{n=0}^{\infty} \int_{\gamma} f_n(z)\dz.
+\]
+\end{tw}
+
+\begin{rozszerzenie}[Dowód twierdzenia~\ref{z4w:tw:calkowanie-szeregu}]
+Jeżeli $f_n$ są ciągłe na $\gamma$, to jako granica jednostajna ciągu funkcji ciągłych $F_n(z) = \sum_{k=0}^{n} f_k(z)$ funkcja $f$ jest ciągła na $\gamma$, a więc całka $\int_{\gamma} f(z)\dz$ istnieje. Korzystając z liniowości całki oraz faktu~\ref{z4w:fakt:wtracenia}(b), dla każdego $n \in \N_0$ otrzymujemy:
+\begin{align*}
+  \abs{\int_{\gamma} f(z)\dz - \sum_{k=0}^{n} \int_{\gamma} f_k(z)\dz}
+  &= \abs{\int_{\gamma} \bigl(f(z) - F_n(z)\bigr)\dz} \\
+  &\mlr \int_{\gamma} \abs{f(z) - F_n(z)}\,\abs{\dz}
+  \mlr L(\gamma) \cdot \sup_{z \in \gamma} \abs{f(z) - F_n(z)} \xrightarrow[n\to\infty]{} 0,
+\end{align*}
+co dowodzi równości $\int_{\gamma} f(z)\dz = \sum_{n=0}^{\infty} \int_{\gamma} f_n(z)\dz$.
+\end{rozszerzenie}
+
+\begin{tw}[Twierdzenie Weierstrassa o szeregu funkcji holomorficznych]\label{z4w:tw:weierstrass}
+Niech $D \subs \C$ będzie obszarem, a $f_n \in H(D)$ dla $n = 0, 1, 2, \dots$. Jeżeli szereg $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny niemal jednostajnie w $D$ (w szczególności jednostajnie na $D$) do funkcji $f$, to $f \in H(D)$ oraz dla każdego $k \in \N_+$ szereg pochodnych $\sum_{n=0}^{\infty} f_n^{(k)}(z)$ jest zbieżny niemal jednostajnie w $D$ do $f^{(k)}(z)$; w szczególności
+\[
+  f'(z) = \sum_{n=0}^{\infty} f_n'(z) \qquad \text{dla wszystkich } z \in D.
+\]
+\end{tw}
+
+\begin{rozszerzenie}[Dowód twierdzenia Weierstrassa (tw.~\ref{z4w:tw:weierstrass})]
+Niech $z_0 \in D$. Dobierzmy $R > 0$ tak, aby domknięte koło $\overline{K}(z_0, R)$ zawierało się w $D$, i oznaczmy $\gamma = \partial K(z_0, R)$ (zorientowany dodatnio). Niech $F_N(z) = \sum_{n=0}^{N} f_n(z) \in H(D)$. Dla każdego $z \in K(z_0, R)$ na mocy wzoru całkowego Cauchy'ego (tw.~\ref{z4w:tw:wzor-cauchy}) mamy
+\[
+  F_N(z) = \frac{1}{2\pi i} \oint_{\gamma} \frac{F_N(\zeta)}{\zeta - z}\dxi.
+\]
+Ponieważ $\gamma$ jest zbiorem zwartym w $D$, a funkcja $\zeta \mapsto \frac{1}{\zeta - z}$ jest ograniczona na $\gamma$, ciąg $\frac{F_N(\zeta)}{\zeta - z}$ zbiega jednostajnie na $\gamma$ do $\frac{f(\zeta)}{\zeta - z}$. Na mocy twierdzenia~\ref{z4w:tw:calkowanie-szeregu} (przechodząc do granicy $N \to \infty$) dostajemy
+\begin{equation}\label{z4w:eq:weierstrass-cauchy}
+  f(z) = \frac{1}{2\pi i} \oint_{\gamma} \frac{f(\zeta)}{\zeta - z}\dxi \qquad \text{dla każdego } z \in K(z_0, R).
+\end{equation}
+Wykażemy bezpośrednio, że całka typu Cauchy'ego \eqref{z4w:eq:weierstrass-cauchy} jest różniczkowalna w $K(z_0, R)$ i jej pochodna wyraża się przez zróżniczkowanie pod znakiem całki. Dla ustalonego $z \in K(z_0, R)$ oraz $h \neq 0$ spełniającego $\abs{h} < \frac{1}{2}(R - \abs{z - z_0})$ mamy
+\[
+  \frac{f(z + h) - f(z)}{h} - \frac{1}{2\pi i} \oint_{\gamma} \frac{f(\zeta)}{(\zeta - z)^2}\dxi
+  = \frac{h}{2\pi i} \oint_{\gamma} \frac{f(\zeta)}{(\zeta - z - h)(\zeta - z)^2}\dxi.
+\]
+Dla $\zeta \in \gamma$ zachodzi $\abs{\zeta - z} \wlr d := R - \abs{z - z_0} > 0$ oraz $\abs{\zeta - z - h} \wlr \frac{d}{2}$. Oznaczając $M = \max_{\zeta \in \gamma}\abs{f(\zeta)}$ (istnieje, bo $f$ jest ciągła na $\gamma$), otrzymujemy oszacowanie
+\[
+  \abs{\frac{f(z + h) - f(z)}{h} - \frac{1}{2\pi i} \oint_{\gamma} \frac{f(\zeta)}{(\zeta - z)^2}\dxi}
+  \mlr \frac{\abs{h}}{2\pi} \cdot \frac{M}{\frac{d}{2} \cdot d^2} \cdot 2\pi R
+  = \frac{2MR}{d^3}\,\abs{h} \xrightarrow[h \to 0]{} 0.
+\]
+Stąd $f$ jest różniczkowalna w $K(z_0, R)$, czyli $f \in H(D)$, oraz $f'(z) = \frac{1}{2\pi i} \oint_{\gamma} \frac{f(\zeta)}{(\zeta - z)^2}\dxi$. Analogiczny wzór zachodzi dla $F_N'(z)$ (jako uogólniony wzór Cauchy'ego dla $n = 1$, por.\ również tw.~\ref{z4w:tw:uog-cauchy}). Dla dowolnego $r \in (0, R)$ oraz każdego $z \in \overline{K}(z_0, r)$ mamy $\abs{\zeta - z} \wlr R - r$ dla $\zeta \in \gamma$, skąd
+\[
+  \sup_{z \in \overline{K}(z_0, r)} \abs{f'(z) - F_N'(z)}
+  \mlr \frac{R}{(R - r)^2} \sup_{\zeta \in \gamma} \abs{f(\zeta) - F_N(\zeta)} \xrightarrow[N\to\infty]{} 0.
+\]
+Ponieważ każdy zbiór zwarty $K \subs D$ można pokryć skończoną liczbą kół otwartych $K(z_j, r_j)$ o domknięciach $\overline{K}(z_j, R_j) \subs D$ ($r_j < R_j$), ciąg $F_N'$ zbiega jednostajnie do $f'$ na każdym zbiorze zwartym $K \subs D$. Teza dla pochodnych wyższych rzędów $f^{(k)}$ wynika stąd przez indukcję względem $k$.
+\end{rozszerzenie}
+
+Przechodzimy do najważniejszej klasy szeregów funkcyjnych w analizie zespolonej --- szeregów potęgowych.
+
+\begin{defi}[Szereg potęgowy i promień zbieżności]\label{z4w:def:szereg-potegowy}
+\emph{Szeregiem potęgowym} o środku w ustalonym punkcie $z_0 \in \C$ nazywamy szereg funkcyjny postaci
+\[
+  \sum_{n=0}^{\infty} c_n (z - z_0)^n, \qquad \text{gdzie } c_n \in \C \text{ dla } n = 0, 1, 2, \dots
+\]
+(przy konwencji $(z - z_0)^0 = 1$ również dla $z = z_0$).
+
+\emph{Promieniem zbieżności} tego szeregu nazywamy liczbę $R \in [0, +\infty]$ zdefiniowaną \emph{wzorem Cauchy'ego--Hadamarda}:
+\[
+  R = \frac{1}{\limsup\limits_{n \to \infty} \sqrt[n]{\abs{c_n}}},
+\]
+przyjmując konwencje $\frac{1}{0} = +\infty$ oraz $\frac{1}{+\infty} = 0$.
+
+Jeżeli $c_n \neq 0$ dla dostatecznie dużych $n$ oraz \emph{istnieje granica} $\lim_{n \to \infty} \abs{\frac{c_{n+1}}{c_n}} \in [0, +\infty]$, to promień zbieżności można obliczyć równoważnie wzorem ilorazowym (d'Alemberta):
+\[
+  R = \frac{1}{\lim\limits_{n \to \infty} \abs{\frac{c_{n+1}}{c_n}}}
+    = \lim_{n \to \infty} \abs{\frac{c_n}{c_{n+1}}}.
+\]
+\end{defi}
+
+\begin{tw}[Twierdzenie Cauchy'ego--Hadamarda]\label{z4w:tw:cauchy-hadamard}
+Niech $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ będzie szeregiem potęgowym o promieniu zbieżności $R \in [0, +\infty]$. Wówczas:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Dla każdego $z \in \C$ takiego, że $\abs{z - z_0} < R$, szereg jest zbieżny (nawet bezwzględnie).
+  \item Dla każdego $z \in \C$ takiego, że $\abs{z - z_0} > R$, szereg jest rozbieżny.
+  \item Jeżeli $R > 0$, to szereg jest zbieżny jednostajnie na każdym kole domkniętym $\overline{K}(z_0, r)$ zawartym w kole zbieżności $K(z_0, R) = \setof{z \in \C}{\abs{z - z_0} < R}$ (tj.\ dla każdego $r \in (0, R)$), a więc jest zbieżny niemal jednostajnie w $K(z_0, R)$.
+  \item W szczególności, dla $R > 0$ suma szeregu potęgowego $f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n$ jest funkcją holomorficzną w kole zbieżności $K(z_0, R)$.
+\end{enumerate}
+\end{tw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % Koło zbieżności K(z0, R)
+  \draw[thick,dashed,blue!70!black] (0,0) circle (2.0);
+  % Koło domknięte K_bar(z0, r)
+  \fill[blue!10] (0,0) circle (1.35);
+  \draw[thick,blue!70!black] (0,0) circle (1.35);
+  \fill (0,0) circle (1.6pt) node[below left,font=\small] {$z_0$};
+
+  % Promienie r i R
+  \draw[->,thin] (0,0) -- (28:1.35) node[midway,above,font=\small] {$r$};
+  \draw[->,thin] (0,0) -- (-32:2.0) node[pos=0.84,above right,font=\small] {$R$};
+
+  % Adnotacje
+  \draw[->,orange!80!black,thick] (2.65,1.25) -- (55:1.15);
+  \node[orange!80!black,font=\small,right,align=left] at (2.65,1.25)
+    {zbiór zbieżności jednostajnej\\$\overline{K}(z_0, r)$, $r < R$};
+
+  \node[blue!70!black,font=\small,right] at (2.15,-0.9) {$K(z_0, R)$ (koło zbieżności)};
+\end{tikzpicture}
+\caption{Koło zbieżności $K(z_0, R)$ oraz koło domknięte $\overline{K}(z_0, r)$ ($r < R$), w którym szereg potęgowy jest zbieżny jednostajnie.}
+\label{z4w:fig:kolo-zbieznosci}
+\end{figure}
+
+\begin{rozszerzenie}[Dowód twierdzenia Cauchy'ego--Hadamarda (tw.~\ref{z4w:tw:cauchy-hadamard})]
+Oznaczmy $\lambda = \limsup_{n \to \infty} \sqrt[n]{\abs{c_n}} \in [0, +\infty]$, czyli $R = 1/\lambda$.
+\begin{enumerate}
+  \item \emph{Zbieżność dla $\abs{z - z_0} < R$ i jednostajna zbieżność na $\overline{K}(z_0, r)$.}
+  Niech $0 < r < R$. Wybierzmy liczbę $\rho$ taką, że $r < \rho < R$. Ponieważ $\lambda = \frac{1}{R} < \frac{1}{\rho}$, z definicji granicy górnej istnieje $N \in \N$ takie, że dla wszystkich $n \wlr N$ zachodzi $\sqrt[n]{\abs{c_n}} \mlr \frac{1}{\rho}$, czyli $\abs{c_n} \mlr \rho^{-n}$. Wówczas dla każdego $z \in \overline{K}(z_0, r)$ oraz $n \wlr N$ mamy
+  \[
+    \abs{c_n (z - z_0)^n} \mlr \abs{c_n}\, r^n \mlr \left(\frac{r}{\rho}\right)^n.
+  \]
+  Ponieważ $q = \frac{r}{\rho} \in (0, 1)$, szereg geometryczny $\sum_{n=N}^{\infty} q^n$ jest zbieżny. Na mocy kryterium Weierstrassa szereg $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ jest zbieżny bezwzględnie i jednostajnie na $\overline{K}(z_0, r)$.
+  \item \emph{Rozbieżność dla $\abs{z - z_0} > R$.}
+  Niech $\abs{z - z_0} > R$. Wtedy $\frac{1}{\abs{z - z_0}} < \frac{1}{R} = \lambda = \limsup_{n\to\infty}\sqrt[n]{\abs{c_n}}$. Z definicji granicy górnej dla nieskończenie wielu indeksów $n$ zachodzi $\sqrt[n]{\abs{c_n}} > \frac{1}{\abs{z - z_0}}$, czyli $\abs{c_n (z - z_0)^n} > 1$. Zatem wyraz ogólny nie dąży do zera i szereg jest rozbieżny.
+  \item \emph{Holomorficzność sumy.}
+  Każdy wyraz $f_n(z) = c_n (z - z_0)^n$ jest wielomianem, więc należy do $H(K(z_0, R))$. Ponieważ szereg jest zbieżny niemal jednostajnie w $K(z_0, R)$, z twierdzenia Weierstrassa (tw.~\ref{z4w:tw:weierstrass}) jego suma $f$ jest holomorficzna w $K(z_0, R)$.
+\end{enumerate}
+\end{rozszerzenie}
+
+Twierdzenie Cauchy'ego--Hadamarda pokazuje, że suma szeregu potęgowego jest holomorficzna w swoim kole zbieżności. Zachodzi również niezwykle głębokie twierdzenie odwrotne: każda funkcja holomorficzna jest lokalnie sumą szeregu potęgowego (jest \emph{analityczna}).
+
+\begin{tw}[Rozwinięcie funkcji holomorficznej w szereg potęgowy (szereg Taylora)]\label{z4w:tw:taylor}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$ oraz niech koło otwarte $K(z_0, R) \subs D$ ($R > 0$). Wówczas funkcję $f$ można jednoznacznie rozwinąć w szereg potęgowy w $K(z_0, R)$:
+\[
+  f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n \qquad \text{dla każdego } z \in K(z_0, R),
+\]
+gdzie współczynniki dane są wzorem
+\[
+  c_n = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi
+  \qquad (n = 0, 1, 2, \dots)
+\]
+dla dowolnego dodatnio zorientowanego okręgu $\gamma_r = \partial K(z_0, r)$ o promieniu $r \in (0, R)$ (wartość całki nie zależy od wyboru $r \in (0, R)$).
+\end{tw}
+
+W dowodzie wykorzystamy znane rozwinięcie szeregu geometrycznego (wtrącenie z notatek na s.~7): dla $c_n = 1$ mamy $R = 1$, a w kole jednostkowym $\abs{w} < 1$ zachodzi równość
+\[
+  \sum_{n=0}^{\infty} w^n = \frac{1}{1 - w}
+\]
+(funkcja $w \mapsto \frac{1}{1 - w}$ ma osobliwość w punkcie $w = 1$ leżącym na okręgu jednostkowym, co geometrycznie ogranicza promień zbieżności do $R = 1$).
+
+\begin{dow}
+Ustalmy dowolny punkt $z \in K(z_0, R)$. Ponieważ $\abs{z - z_0} < R$, możemy wybrać promień $r$ taki, że $\abs{z - z_0} < r < R$ (rys.~\ref{z4w:fig:dowod-taylor}). Wówczas domknięte koło $\overline{K}(z_0, r)$ zawiera się w $K(z_0, R) \subs D$, więc na mocy wzoru całkowego Cauchy'ego (tw.~\ref{z4w:tw:wzor-cauchy}) dla dodatnio zorientowanego okręgu $\gamma_r = \partial K(z_0, r)$ zachodzi
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  arrowmark/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow[scale=1.1]{Stealth}}}
+  }
+]
+  % Obszar D (nieregularna krzywa zamknięta)
+  \draw[thick] plot[smooth cycle,tension=0.8] coordinates {
+    (0,2.2) (1.9,1.8) (2.6,0.2) (2.1,-1.8) (-0.3,-2.1) (-2.3,-1.2) (-2.1,1.3)
+  };
+  \node at (0.1,2.45) {$D$};
+
+  % K(z0, R)
+  \draw[thick,dashed,blue!70!black] (0,0) circle (1.7);
+  \draw[->,thin,blue!70!black] (0,0) -- (115:1.7) node[midway,left,font=\small] {$R$};
+
+  % gamma_r
+  \draw[thick,orange!80!black,arrowmark=0.12] (0,0) circle (1.25);
+  \node[orange!80!black,font=\small] at (-1.12,-0.92) {$\gamma_r$};
+
+  % Środek z0, punkt z i punkt zeta
+  \fill (0,0) circle (1.5pt) node[below left,font=\small] {$z_0$};
+  \coordinate (Z) at (22:0.68);
+  \coordinate (Zeta) at (22:1.25);
+
+  \draw[thick,green!55!black] (0,0) -- (Z);
+  \draw[thick,orange!80!black] (Z) -- (Zeta);
+  \fill[green!55!black] (Z) circle (1.7pt) node[below right,font=\small] {$z$};
+  \fill[orange!80!black] (Zeta) circle (1.7pt) node[above right,font=\small] {$\zeta$};
+
+  \node[font=\small,align=left,right] at (2.85,0.4)
+    {$\abs{z - z_0} < r = \abs{\zeta - z_0}$\\$\implies q = \dfrac{\abs{z - z_0}}{\abs{\zeta - z_0}} < 1$};
+\end{tikzpicture}
+\caption{Geometria dowodu twierdzenia o rozwinięciu funkcji holomorficznej w szereg potęgowy.}
+\label{z4w:fig:dowod-taylor}
+\end{figure}
+
+Dla każdego $\zeta \in \gamma_r$ mamy $\abs{\zeta - z_0} = r > \abs{z - z_0}$, skąd $q := \frac{\abs{z - z_0}}{\abs{\zeta - z_0}} = \frac{\abs{z - z_0}}{r} < 1$. Korzystając ze wzoru na sumę szeregu geometrycznego, zapisujemy jądro Cauchy'ego w postaci:
+\begin{align*}
+  \frac{1}{\zeta - z}
+  &= \frac{1}{(\zeta - z_0) - (z - z_0)}
+   = \frac{1}{(\zeta - z_0)\left(1 - \dfrac{z - z_0}{\zeta - z_0}\right)} \\
+  &= \frac{1}{\zeta - z_0} \sum_{n=0}^{\infty} \left(\frac{z - z_0}{\zeta - z_0}\right)^n
+   = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}.
+\end{align*}
+Pomnóżmy powyższą równość przez $f(\zeta)$. Ponieważ funkcja $f$ jest ciągła na zwartym okręgu $\gamma_r$, istnieje stała $M = \max_{\zeta \in \gamma_r} \abs{f(\zeta)} < \infty$. Dla każdego $\zeta \in \gamma_r$ oraz $n \in \N_0$ zachodzi oszacowanie
+\[
+  \abs{\frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}}
+  \mlr \frac{M}{r} \left(\frac{\abs{z - z_0}}{r}\right)^n
+  = \frac{M}{r}\, q^n.
+\]
+Ponieważ $0 \mlr q < 1$, szereg liczbowy $\sum_{n=0}^{\infty} \frac{M}{r} q^n$ jest zbieżny, więc na mocy kryterium Weierstrassa szereg $\sum_{n=0}^{\infty} \frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}$ jest zbieżny jednostajnie względem zmiennej $\zeta \in \gamma_r$. Z twierdzenia~\ref{z4w:tw:calkowanie-szeregu} wolno zamienić kolejność całkowania i sumowania:
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\gamma_r} \sum_{n=0}^{\infty} \frac{f(\zeta)(z - z_0)^n}{(\zeta - z_0)^{n+1}}\dxi
+       = \sum_{n=0}^{\infty} \underbrace{\left(\frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi\right)}_{c_n} (z - z_0)^n.
+\]
+Pozostaje zauważyć, że współczynniki $c_n$ nie zależą od wyboru promienia $r \in (0, R)$. Istotnie, jeżeli $0 < r_1 < r_2 < R$, to funkcja $\zeta \mapsto \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ jest holomorficzna w $D \setminus \{z_0\}$, który zawiera domknięcie pierścienia $\setof{\zeta \in \C}{r_1 < \abs{\zeta - z_0} < r_2}$. Z wniosku~\ref{z4w:wn:cauchy-wielospojny} wynika zatem
+\[
+  \oint_{\gamma_{r_2}} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi
+  = \oint_{\gamma_{r_1}} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi.
+\]
+Zatem $f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n$ dla każdego $z \in K(z_0, R)$ z tymi samymi współczynnikami $c_n$. Jednoznaczność rozwinięcia wynika wprost z równości $c_n = \frac{f^{(n)}(z_0)}{n!}$, którą wykażemy poniżej w twierdzeniu~\ref{z4w:tw:uog-cauchy}.
+\end{dow}
+
+% ======================================================================
+\subsection{Konsekwencje wzoru całkowego Cauchy'ego i rozwinięcia Taylora}\label{z4w:konsekwencje}
+% ======================================================================
+
+\begin{tw}[Twierdzenie o wartości średniej]\label{z4w:tw:srednia}
+Jeżeli $f \in H(D)$ oraz domknięte koło $\overline{K}(z, r)$ ($r > 0$) zawiera się w obszarze $D$, to
+\[
+  f(z) = \frac{1}{2\pi} \int_{0}^{2\pi} f\bigl(z + r e^{it}\bigr)\dt.
+\]
+W szczególności wartość powyższej całki (średnia wartości $f$ na okręgu o środku $z$ i promieniu $r$) nie zależy od promienia $r$.
+\end{tw}
+
+\begin{dow}
+Jest to bezpośredni wniosek ze wzoru całkowego Cauchy'ego (tw.~\ref{z4w:tw:wzor-cauchy}) zastosowanego do okręgu $\gamma_r = \partial K(z, r)$ zorientowanego dodatnio. Podstawiając parametryzację $\zeta(t) = z + r e^{it}$ dla $t \in [0, 2\pi]$ (wówczas $\zeta - z = r e^{it}$ oraz $\dxi = r i e^{it}\dt$), otrzymujemy
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{\zeta - z}\dxi
+       = \frac{1}{2\pi i} \int_{0}^{2\pi} \frac{f(z + r e^{it}) \cdot r i e^{it}}{r e^{it}}\dt
+       = \frac{1}{2\pi} \int_{0}^{2\pi} f(z + r e^{it})\dt. \qedhere
+\]
+\end{dow}
+
+\begin{tw}[Nierówności Cauchy'ego dla współczynników szeregu Taylora]\label{z4w:tw:nierownosci-cauchy}
+Niech $f \in H(D)$, a domknięte koło $\overline{K}(z_0, r)$ ($r > 0$) zawiera się w $D$. Jeżeli istnieje stała $M \wlr 0$ taka, że $\abs{f(\zeta)} \mlr M$ dla wszystkich $\zeta$ na okręgu $\gamma_r = \partial K(z_0, r)$, to współczynniki $c_n$ rozwinięcia Taylora $f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n$ spełniają oszacowanie
+\[
+  \abs{c_n} \mlr \frac{M}{r^n} \qquad \text{dla wszystkich } n = 0, 1, 2, \dots
+\]
+\end{tw}
+
+\begin{dow}
+Korzystając ze wzoru na współczynniki z twierdzenia~\ref{z4w:tw:taylor} oraz z faktu~\ref{z4w:fakt:wtracenia}(b), dla dowolnego $n \in \N_0$ szacujemy:
+\begin{align*}
+  \abs{c_n}
+  &= \abs{\frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi}
+   = \frac{1}{2\pi} \abs{\oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi} \\
+  &\mlr \frac{1}{2\pi} \int_{\gamma_r} \frac{\abs{f(\zeta)}}{\abs{\zeta - z_0}^{n+1}}\,\abs{\dxi}
+   \mlr \frac{M}{2\pi r^{n+1}} \int_{\gamma_r} \abs{\dxi}
+   = \frac{M}{2\pi r^{n+1}} \cdot 2\pi r = \frac{M}{r^n}. \qedhere
+\end{align*}
+\end{dow}
+
+\begin{tw}[Twierdzenie Liouville'a]\label{z4w:tw:liouville}
+Jeżeli funkcja $f \in H(\C)$ (tj.\ funkcja całkowita) jest ograniczona na całej płaszczyźnie $\C$, to jest funkcją stałą.
+\end{tw}
+
+\begin{dow}
+Niech $\abs{f(z)} \mlr M$ dla wszystkich $z \in \C$. Ponieważ $f \in H(\C)$, dla dowolnie wybranego środka (np.\ $z_0 = 0$) i każdego promienia $R > 0$ zachodzi $K(0, R) \subs \C$, więc z twierdzenia~\ref{z4w:tw:taylor} funkcja $f$ ma rozwinięcie $f(z) = \sum_{n=0}^{\infty} c_n z^n$ zbieżne dla wszystkich $z \in \C$. Ponadto dla każdego $r > 0$ mamy $\overline{K}(0, r) \subs \C$, więc z nierówności Cauchy'ego (tw.~\ref{z4w:tw:nierownosci-cauchy}) otrzymujemy
+\[
+  \abs{c_n} \mlr \frac{M}{r^n} \qquad \text{dla każdego } r > 0 \text{ i każdego } n \wlr 1.
+\]
+Przechodząc do granicy przy $r \to +\infty$, dla każdego $n \wlr 1$ dostajemy $\abs{c_n} = 0$, czyli $c_n = 0$. Zatem $f(z) = c_0$ dla wszystkich $z \in \C$.
+\end{dow}
+
+\begin{przyklad}[Zastosowanie twierdzenia Liouville'a: nieograniczoność funkcji elementarnych]\label{z4w:przyk:liouville}
+Z twierdzenia Liouville'a wynika natychmiast, że każda niestała funkcja całkowita musi być nieograniczona na $\C$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Funkcja $f(z) = e^z$ jest nieograniczona (np.\ dla $z = x \in \R$ mamy $\abs{e^x} = e^x \to +\infty$ przy $x \to +\infty$).
+  \item Funkcje $f(z) = \cos z$ oraz $f(z) = \sin z$ są ograniczone na osi rzeczywistej ($\abs{\cos x} \mlr 1$, $\abs{\sin x} \mlr 1$), ale są nieograniczone na osi urojonej. Istotnie, ze wzoru Eulera
+  \[
+    \cos z = \frac{e^{iz} + e^{-iz}}{2}
+    \implies
+    \cos(iy) = \frac{e^{-y} + e^{y}}{2} = \cosh y \xrightarrow[\abs{y}\to\infty]{} +\infty
+  \]
+  (analogicznie $\sin(iy) = i \sinh y$, skąd $\abs{\sin(iy)} = \abs{\sinh y} \to +\infty$ przy $\abs{y} \to \infty$). Na rys.~\ref{z4w:fig:cos-3d} przedstawiono poglądowy przebieg modułu $\abs{\cos z}$ nad osiami $x$ i $y$.
+\end{enumerate}
+\end{przyklad}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  % Układ współrzędnych 3D (x w prawo, y w lewo-dół, |cos z| w górę)
+  \draw[->] (0,0) -- (4.3,0) node[right,font=\small] {$x$};
+  \draw[->] (0,0) -- (-1.6,-1.15) node[below left,font=\small] {$y$};
+  \draw[->] (0,0) -- (0,2.5) node[above,font=\small] {$\abs{\cos z}$};
+
+  % Wykres |cos x| wzdłuż osi x (y = 0)
+  \draw[thick,blue!75!black,domain=0:3.9,samples=120]
+    plot (\x, {0.65*abs(cos(deg(2.4*\x)))});
+  \node[blue!75!black,font=\scriptsize] at (3.2,0.92) {$\abs{\cos x}$};
+
+  % Wykres cosh(y) wzdłuż osi y (x = 0): rzut (u, v) = (-0.85*y, -0.6*y + 0.65*cosh(y))
+  \draw[thick,orange!80!black,domain=-1.35:1.35,samples=70]
+    plot ({-0.85*\x}, {-0.6*\x + 0.65*cosh(\x)});
+  \node[orange!80!black,font=\scriptsize] at (-1.55,1.85) {$\cosh y$};
+
+  % Punkt (0, 0, 1)
+  \fill (0,0.65) circle (1.4pt) node[below right,font=\scriptsize,xshift=1pt] {$1$};
+\end{tikzpicture}
+\caption{Poglądowy wykres $\abs{\cos z}$ wzdłuż osi rzeczywistej ($y=0$, ograniczony) oraz urojonej ($x=0$, nieograniczony jak $\cosh y$).}
+\label{z4w:fig:cos-3d}
+\end{figure}
+
+\begin{rozszerzenie}[Wniosek: Zasadnicze twierdzenie algebry]
+Twierdzenie Liouville'a daje niezwykle krótki dowód \textbf{zasadniczego twierdzenia algebry}: każdy wielomian $P(z) = a_n z^n + \dots + a_1 z + a_0$ stopnia $n \wlr 1$ o współczynnikach zespolonych ($a_n \neq 0$) ma co najmniej jeden pierwiastek w $\C$.
+
+\emph{Dowód.} Przypuśćmy nie wprost, że $P(z) \neq 0$ dla wszystkich $z \in \C$. Wówczas funkcja $g(z) = \frac{1}{P(z)}$ należy do $H(\C)$. Ponieważ
+\[
+  \abs{P(z)} = \abs{z}^n \abs{a_n + \frac{a_{n-1}}{z} + \dots + \frac{a_0}{z^n}} \xrightarrow[\abs{z}\to\infty]{} +\infty,
+\]
+istnieje $R > 0$ takie, że $\abs{P(z)} \wlr 1$ dla $\abs{z} > R$, a więc $\abs{g(z)} \mlr 1$ poza kołem $\overline{K}(0, R)$. Z drugiej strony, $g$ jest ciągła na zwartym kole $\overline{K}(0, R)$, więc jest na nim ograniczona. Zatem $g$ jest funkcją całkowitą ograniczoną na całym $\C$. Z twierdzenia Liouville'a $g$ jest stała, więc i $P$ jest stały --- sprzeczność z $n \wlr 1$.
+\end{rozszerzenie}
+
+\begin{tw}[Uogólnione wzory całkowe Cauchy'ego]\label{z4w:tw:uog-cauchy}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$, a $D'$ będzie obszarem ograniczonym takim, że $\overline{D'} \subs D$ oraz brzeg $\partial D'$ składa się ze skończonej liczby zamkniętych krzywych kawałkami gładkich i jest zorientowany dodatnio względem $D'$. Wówczas funkcja $f$ ma w $D$ pochodne zespolone wszystkich rzędów $n \in \N_0$ (a więc wszystkie pochodne $f^{(n)}$ są holomorficzne w $D$) oraz dla każdego $z \in D'$ i każdego $n \in \N_0$ zachodzi wzór
+\[
+  \frac{f^{(n)}(z)}{n!} = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\dxi,
+  \qquad \text{czyli} \qquad
+  f^{(n)}(z) = \frac{n!}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\dxi.
+\]
+\end{tw}
+
+\begin{dow}
+Ustalmy punkt $z_0 \in D'$ i wybierzmy $r > 0$ tak, aby $\overline{K}(z_0, r) \subs D'$. Na mocy twierdzenia~\ref{z4w:tw:taylor} funkcja $f$ rozwija się w $K(z_0, r)$ w szereg potęgowy
+\[
+  f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n
+       = c_0 + c_1 (z - z_0) + c_2 (z - z_0)^2 + \dots + c_n (z - z_0)^n + \dots,
+\]
+gdzie dla każdego $n \in \N_0$ współczynnik $c_n$ wynosi
+\[
+  c_n = \frac{1}{2\pi i} \oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi.
+\]
+Funkcja $\zeta \mapsto \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ jest holomorficzna na $D \setminus \{z_0\}$, który zawiera domknięcie obszaru $D'' = D' \setminus \overline{K}(z_0, r)$. Z wniosku~\ref{z4w:wn:cauchy-wielospojny} możemy zastąpić całkowanie po okręgu $\gamma_r = \partial K(z_0, r)$ całkowaniem po $\partial D'$:
+\[
+  c_n = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi.
+\]
+Z drugiej strony, na mocy twierdzenia Cauchy'ego--Hadamarda (tw.~\ref{z4w:tw:cauchy-hadamard}) oraz twierdzenia Weierstrassa (tw.~\ref{z4w:tw:weierstrass}), szereg potęgowy można w kole $K(z_0, r)$ różniczkować wyraz po wyrazie dowolną liczbę razy:
+\begin{align*}
+  f'(z) &= c_1 + 2 c_2 (z - z_0) + 3 c_3 (z - z_0)^2 + \dots + n c_n (z - z_0)^{n-1} + \dots, \\
+  f''(z) &= 2 c_2 + 3 \cdot 2 c_3 (z - z_0) + \dots + n(n-1) c_n (z - z_0)^{n-2} + \dots, \\
+  &\;\;\vdots \\
+  f^{(n)}(z) &= n!\, c_n + \sum_{k=n+1}^{\infty} \frac{k!}{(k-n)!} c_k (z - z_0)^{k-n}.
+\end{align*}
+Podstawiając $z = z_0$, otrzymujemy $f'(z_0) = c_1$, $f''(z_0) = 2 c_2$, a w ogólności $f^{(n)}(z_0) = n!\, c_n$. Stąd
+\[
+  \frac{f^{(n)}(z_0)}{n!} = c_n = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi.
+\]
+Ponieważ punkt $z_0 \in D'$ był dowolny, teza została udowodniona.
+\end{dow}
+
+\begin{zadanie}[Zastosowanie wzorów całkowych Cauchy'ego]\label{z4w:zad:cauchy}
+Korzystając ze wzoru całkowego Cauchy'ego oraz uogólnionych wzorów Cauchy'ego, obliczyć całkę
+\[
+  \oint_{C} \frac{z^2 + 2}{z^3 (z + 1)}\dz
+\]
+dla dwóch dodatnio zorientowanych okręgów:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $C_1 = \setof{z \in \C}{\abs{z} = \frac{1}{2}}$,
+  \item $C_2 = \setof{z \in \C}{\abs{z + 1} = \frac{1}{2}}$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{rozw}
+Funkcja podcałkowa ma dokładnie dwa punkty osobliwe: $z = 0$ oraz $z = -1$ (por.\ rys.~\ref{z4w:fig:zad-kontury}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  arrowmark/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow[scale=1.1]{Stealth}}}
+  }
+]
+  % Przypadek (1)
+  \begin{scope}[shift={(-3.5,0)}]
+    \draw[->] (-2.2,0) -- (1.6,0) node[right,font=\small] {$\re z$};
+    \draw[->] (0,-1.35) -- (0,1.35) node[above,font=\small] {$\im z$};
+    \draw[thick,blue!75!black,arrowmark=0.18] (0,0) circle (0.8);
+    \fill[red!75!black] (0,0) circle (1.8pt) node[below left,font=\small] {$0$};
+    \fill[red!75!black] (-1.6,0) circle (1.8pt) node[below,font=\small] {$-1$};
+    \node[font=\small,below right] at (0.8,0) {$\frac{1}{2}$};
+    \node[blue!75!black,font=\small] at (0.75,0.85) {$C_1$};
+    \node[font=\small] at (-0.3,-1.65) {(1) $\abs{z} = \frac{1}{2}$};
+  \end{scope}
+
+  % Przypadek (2)
+  \begin{scope}[shift={(3.5,0)}]
+    \draw[->] (-2.6,0) -- (1.0,0) node[right,font=\small] {$\re z$};
+    \draw[->] (0,-1.35) -- (0,1.35) node[above,font=\small] {$\im z$};
+    \draw[thick,orange!80!black,arrowmark=0.18] (-1.4,0) circle (0.7);
+    \fill[red!75!black] (0,0) circle (1.8pt) node[below right,font=\small] {$0$};
+    \fill[red!75!black] (-1.4,0) circle (1.8pt) node[below,font=\small] {$-1$};
+    \node[orange!80!black,font=\small] at (-0.7,0.82) {$C_2$};
+    \node[font=\small] at (-0.8,-1.65) {(2) $\abs{z + 1} = \frac{1}{2}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Położenie konturów $C_1$ i $C_2$ względem punktów osobliwych $0$ oraz $-1$ w zadaniu~\ref{z4w:zad:cauchy}.}
+\label{z4w:fig:zad-kontury}
+\end{figure}
+
+\textbf{(2)} Wewnątrz okręgu $C_2 = \setof{\zeta \in \C}{\abs{\zeta + 1} = \frac{1}{2}}$ leży wyłącznie punkt $\zeta = -1$, natomiast punkt $\zeta = 0$ leży na zewnątrz koła domkniętego $\overline{K}(-1, \frac{1}{2})$. Funkcja
+\[
+  f_2(\zeta) = \frac{\zeta^2 + 2}{\zeta^3}
+\]
+jest holomorficzna w zbiorze $\C \setminus \{0\}$, który zawiera $\overline{K}(-1, \frac{1}{2})$. Stosując wzór całkowy Cauchy'ego (tw.~\ref{z4w:tw:wzor-cauchy}) dla $z_0 = -1$, otrzymujemy
+\[
+  \oint_{C_2} \frac{z^2 + 2}{z^3(z + 1)}\dz
+  = \oint_{C_2} \frac{f_2(\zeta)}{\zeta - (-1)}\dxi
+  = 2\pi i \, f_2(-1)
+  = 2\pi i \cdot \frac{(-1)^2 + 2}{(-1)^3}
+  = 2\pi i \cdot (-3) = -6\pi i.
+\]
+
+\textbf{(1)} Wewnątrz okręgu $C_1 = \setof{\zeta \in \C}{\abs{\zeta} = \frac{1}{2}}$ leży wyłącznie punkt $\zeta = 0$, natomiast punkt $\zeta = -1$ leży na zewnątrz koła domkniętego $\overline{K}(0, \frac{1}{2})$. Funkcja
+\[
+  f_1(\zeta) = \frac{\zeta^2 + 2}{\zeta + 1}
+\]
+jest holomorficzna w zbiorze $\C \setminus \{-1\}$, który zawiera $\overline{K}(0, \frac{1}{2})$. Stosując uogólniony wzór Cauchy'ego (tw.~\ref{z4w:tw:uog-cauchy}) dla $z_0 = 0$ oraz $n = 2$, dostajemy
+\[
+  \oint_{C_1} \frac{z^2 + 2}{z^3(z + 1)}\dz
+  = \oint_{C_1} \frac{f_1(\zeta)}{(\zeta - 0)^3}\dxi
+  = 2\pi i \cdot \frac{f_1''(0)}{2!}.
+\]
+Aby sprawnie obliczyć $f_1''(0)$, rozkładamy funkcję $f_1$:
+\[
+  f_1(\zeta) = \frac{(\zeta^2 - 1) + 3}{\zeta + 1} = \zeta - 1 + \frac{3}{\zeta + 1}.
+\]
+Różniczkując dwukrotnie, otrzymujemy
+\[
+  f_1'(\zeta) = 1 - \frac{3}{(\zeta + 1)^2},
+  \qquad
+  f_1''(\zeta) = \frac{6}{(\zeta + 1)^3},
+\]
+skąd $f_1''(0) = 6$. Ostatecznie
+\[
+  \oint_{C_1} \frac{z^2 + 2}{z^3(z + 1)}\dz
+  = 2\pi i \cdot \frac{6}{2} = 6\pi i. \qedhere
+\]
+\end{rozw}
+
+% ======================================================================
+\subsection{Izolowane punkty osobliwe i twierdzenie Laurenta}\label{z4w:osobliwe}
+% ======================================================================
+
+\begin{defi}[Klasyfikacja izolowanych punktów osobliwych]\label{z4w:def:osobliwe}
+Niech $D \subs \C$ będzie zbiorem otwartym, $z_0 \in D$ oraz niech $f \in H(D \setminus \{z_0\})$ (wówczas $z_0$ nazywamy \emph{izolowanym punktem osobliwym} funkcji $f$). Punkt $z_0$ nazywamy:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{usuwalnym punktem osobliwym}, gdy istnieje granica skończona
+  \[
+    \lim_{z \to z_0} f(z) = a \in \C;
+  \]
+  \item \emph{biegunem}, gdy $\lim_{z \to z_0} f(z) = \infty$ (tzn.\ $\lim_{z \to z_0} \abs{f(z)} = +\infty$), czyli
+  \[
+    \forall_{E > 0}\; \exists_{\delta > 0}\; \forall_{z \in D \setminus \{z_0\}}\qquad
+    \bigl(0 < \abs{z - z_0} < \delta \implies \abs{f(z)} > E\bigr);
+  \]
+  \item \emph{istotnym punktem osobliwym}, gdy granica $\lim_{z \to z_0} f(z)$ nie istnieje ani w sensie skończonym, ani w sensie nieskończonym (tj.\ nie istnieje w $\Cinf$).
+\end{enumerate}
+\end{defi}
+
+\begin{przyklad}[Przykłady izolowanych punktów osobliwych]\label{z4w:przyk:osobliwe}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Punkt $z_0 = i$ jest \emph{usuwalnym punktem osobliwym} funkcji $f(z) = \frac{z - i}{z^2 + 1}$. Istotnie, dla $z \neq \pm i$ mamy $f(z) = \frac{z - i}{(z - i)(z + i)} = \frac{1}{z + i}$, skąd $\lim_{z \to i} f(z) = \frac{1}{2i} = -\frac{i}{2} \in \C$. (Natomiast $z_1 = -i$ jest biegunem tej funkcji.)
+  \item Punkt $z_0 = 1$ jest \emph{biegunem} funkcji $f(z) = \frac{1}{z - 1}$, a także funkcji $g(z) = \frac{1}{(z - 1)^2}$ itd.\ Dla $f(z) = \frac{1}{z - 1}$ i dowolnego $E > 0$ wystarczy wziąć $\delta = \frac{1}{E}$: wówczas dla $0 < \abs{z - 1} < \delta$ mamy
+  \[
+    \abs{\frac{1}{z - 1}} = \frac{1}{\abs{z - 1}} > \frac{1}{\delta} = E.
+  \]
+  \item Punkt $z_0 = 0$ jest \emph{istotnym punktem osobliwym} funkcji $f(z) = e^{1/z}$. Rzeczywiście, dążąc do $0$ wzdłuż osi rzeczywistej ($z = x \in \R$) z prawej oraz z lewej strony, otrzymujemy dwie różne granice:
+  \[
+    \lim_{\substack{x \to 0^+ \\ x \in \R}} e^{1/x} = +\infty,
+    \qquad
+    \lim_{\substack{x \to 0^- \\ x \in \R}} e^{1/x} = 0.
+  \]
+  Wobec tego granica $\lim_{z \to 0} e^{1/z}$ nie istnieje ani w sensie skończonym, ani nieskończonym.
+\end{enumerate}
+\end{przyklad}
+
+Badanie funkcji holomorficznych w otoczeniu nakłutym punktu osobliwego (a ogólniej w pierścieniu) umożliwia uogólnienie szeregu Taylora dopuszczające również ujemne potęgi zmiennej $z - z_0$.
+
+\begin{tw}[Twierdzenie Laurenta]\label{z4w:tw:laurent}
+Niech $0 \mlr r < R \mlr +\infty$ oraz niech funkcja $f$ będzie holomorficzna w pierścieniu
+\[
+  P = \setof{z \in \C}{r < \abs{z - z_0} < R}.
+\]
+Wówczas funkcję $f$ można w pierścieniu $P$ jednoznacznie rozwinąć w \emph{szereg Laurenta}:
+\[
+  f(z) = \sum_{n = -\infty}^{+\infty} c_n (z - z_0)^n
+       = \underbrace{\sum_{n=0}^{\infty} c_n (z - z_0)^n}_{\text{część regularna}}
+       + \underbrace{\sum_{n=1}^{\infty} c_{-n} (z - z_0)^{-n}}_{\text{część główna}},
+\]
+gdzie oba szeregi po prawej stronie są zbieżne niemal jednostajnie w $P$ (tj.\ jednostajnie na każdym pierścieniu domkniętym $\setof{z \in \C}{r_1 \mlr \abs{z - z_0} \mlr R_1}$ dla $r < r_1 < R_1 < R$), zaś współczynniki $c_n$ dane są wzorem
+\[
+  c_n = \frac{1}{2\pi i} \oint_{\gamma_\rho} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi
+  \qquad (n \in \Z)
+\]
+dla dowolnego dodatnio zorientowanego okręgu $\gamma_\rho = \partial K(z_0, \rho)$ o promieniu $\rho \in (r, R)$ (wartość całki nie zależy od wyboru $\rho$).
+\end{tw}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  arrowmark/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow[scale=1.1]{Stealth}}}
+  }
+]
+  % Pierścień P
+  \fill[blue!8,even odd rule] (0,0) circle (2.1) (0,0) circle (0.85);
+  \draw[thick] (0,0) circle (2.1);
+  \draw[thick] (0,0) circle (0.85);
+
+  % Okrąg gamma_rho (CCW)
+  \draw[thick,green!55!black,arrowmark=0.14,arrowmark=0.64] (0,0) circle (1.48);
+  \node[green!55!black,font=\small] at (1.58,-0.8) {$\gamma_\rho$};
+
+  % Środek i promienie
+  \fill (0,0) circle (1.5pt) node[below left,font=\small] {$z_0$};
+  \draw[->,thin] (0,0) -- (-90:0.85) node[midway,right,font=\small] {$r$};
+  \draw[->,thin] (0,0) -- (38:2.1) node[pos=0.78,above left,font=\small] {$R$};
+  \draw[->,thin,green!55!black] (0,0) -- (150:1.48) node[pos=0.72,above,font=\small] {$\rho$};
+
+  \node[blue!70!black,font=\small,right] at (2.35,1.25) {$P = \setof{z \in \C}{r < \abs{z - z_0} < R}$};
+\end{tikzpicture}
+\caption{Pierścień holomorficzności $P$ oraz dodatnio zorientowany okrąg całkowania $\gamma_\rho$ ($r < \rho < R$) w twierdzeniu Laurenta.}
+\label{z4w:fig:laurent}
+\end{figure}
+
+\begin{rozszerzenie}[Dowód twierdzenia Laurenta (tw.~\ref{z4w:tw:laurent})]
+Ustalmy dowolny pierścień domknięty $P_0 = \setof{z \in \C}{r_0 \mlr \abs{z - z_0} \mlr R_0}$ zawarty w $P$ (tj.\ $r < r_0 < R_0 < R$). Dobierzmy liczby $r_1, R_1$ takie, że $r < r_1 < r_0 < R_0 < R_1 < R$, i oznaczmy dodatnio zorientowane okręgi $\gamma_{r_1} = \partial K(z_0, r_1)$ oraz $\gamma_{R_1} = \partial K(z_0, R_1)$.
+
+Dla każdego $z \in P_0$ domknięcie obszaru dwuspójnego $P_1 = \setof{\zeta \in \C}{r_1 < \abs{\zeta - z_0} < R_1}$ zawiera się w $P$, a jego dodatnio zorientowanym brzegiem jest $\gamma_{R_1} \cup (-\gamma_{r_1})$. Na mocy wzoru całkowego Cauchy'ego (tw.~\ref{z4w:tw:wzor-cauchy}) otrzymujemy
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\gamma_{R_1}} \frac{f(\zeta)}{\zeta - z}\dxi
+       - \frac{1}{2\pi i} \oint_{\gamma_{r_1}} \frac{f(\zeta)}{\zeta - z}\dxi.
+\]
+\begin{enumerate}
+  \item \emph{Pierwsza całka (część regularna).} Dla $\zeta \in \gamma_{R_1}$ i $z \in P_0$ mamy $\frac{\abs{z - z_0}}{\abs{\zeta - z_0}} \mlr \frac{R_0}{R_1} < 1$. Identycznie jak w dowodzie twierdzenia~\ref{z4w:tw:taylor} rozwijamy
+  \[
+    \frac{1}{\zeta - z} = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}},
+  \]
+  gdzie zbieżność po pomnożeniu przez $f(\zeta)$ jest jednostajna względem $(\zeta, z) \in \gamma_{R_1} \times P_0$ (z majorantą $\frac{M_1}{R_1}(R_0/R_1)^n$, gdzie $M_1 = \max_{\gamma_{R_1}} \abs{f}$). Całkując wyraz po wyrazie, otrzymujemy szereg zbieżny jednostajnie na $P_0$:
+  \[
+    \frac{1}{2\pi i} \oint_{\gamma_{R_1}} \frac{f(\zeta)}{\zeta - z}\dxi
+    = \sum_{n=0}^{\infty} c_n (z - z_0)^n,
+    \qquad
+    c_n = \frac{1}{2\pi i} \oint_{\gamma_{R_1}} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi.
+  \]
+  \item \emph{Druga całka (część główna).} Dla $\zeta \in \gamma_{r_1}$ i $z \in P_0$ mamy $\frac{\abs{\zeta - z_0}}{\abs{z - z_0}} \mlr \frac{r_1}{r_0} < 1$. Zatem
+  \begin{align*}
+    -\frac{1}{\zeta - z}
+    &= \frac{1}{(z - z_0) - (\zeta - z_0)}
+     = \frac{1}{(z - z_0)\left(1 - \dfrac{\zeta - z_0}{z - z_0}\right)} \\
+    &= \sum_{k=0}^{\infty} \frac{(\zeta - z_0)^k}{(z - z_0)^{k+1}}
+     = \sum_{m=1}^{\infty} (\zeta - z_0)^{m-1} (z - z_0)^{-m}.
+  \end{align*}
+  Po pomnożeniu przez $f(\zeta)$ szereg ten jest zbieżny jednostajnie na $\gamma_{r_1} \times P_0$ (z majorantą $\frac{M_2}{r_0}(r_1/r_0)^{m-1}$, gdzie $M_2 = \max_{\gamma_{r_1}}\abs{f}$). Całkując wyraz po wyrazie, dostajemy szereg zbieżny jednostajnie na $P_0$:
+  \[
+    -\frac{1}{2\pi i} \oint_{\gamma_{r_1}} \frac{f(\zeta)}{\zeta - z}\dxi
+    = \sum_{m=1}^{\infty} c_{-m} (z - z_0)^{-m},
+    \qquad
+    c_{-m} = \frac{1}{2\pi i} \oint_{\gamma_{r_1}} \frac{f(\zeta)}{(\zeta - z_0)^{-m+1}}\dxi.
+  \]
+  \item \emph{Niezależność współczynników od promienia.} Dla każdego $n \in \Z$ funkcja $\zeta \mapsto \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ jest holomorficzna w całym pierścieniu $P$. Z wniosku~\ref{z4w:wn:cauchy-wielospojny} całki po $\gamma_{R_1}$ i $\gamma_{r_1}$ są równe całce po dowolnym dodatnio zorientowanym okręgu $\gamma_\rho$ ($r < \rho < R$).
+  \item \emph{Jednoznaczność rozwinięcia.} Załóżmy, że $f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n$ w $P$, przy czym obie części szeregu zbiegają jednostajnie na okręgu $\gamma_\rho$ ($r < \rho < R$). Dla ustalonego $m \in \Z$ dzielimy równość przez $(\zeta - z_0)^{m+1}$ i całkujemy wyraz po wyrazie po $\gamma_\rho$ (tw.~\ref{z4w:tw:calkowanie-szeregu}):
+  \[
+    \oint_{\gamma_\rho} \frac{f(\zeta)}{(\zeta - z_0)^{m+1}}\dxi
+    = \sum_{n=-\infty}^{+\infty} a_n \oint_{\gamma_\rho} (\zeta - z_0)^{n - m - 1}\dxi
+    = 2\pi i \, a_m,
+  \]
+  ponieważ dla $k \in \Z$ zachodzi $\oint_{\gamma_\rho} (\zeta - z_0)^k \dxi = 2\pi i$ dla $k = -1$ (fakt~\ref{z4w:fakt:wtracenia}(a)) oraz $0$ dla $k \neq -1$ (gdyż funkcja $(\zeta - z_0)^k$ ma wówczas funkcję pierwotną $\frac{(\zeta - z_0)^{k+1}}{k+1}$ na $\C \setminus \{z_0\}$). Stąd $a_m = c_m$ dla każdego $m \in \Z$.
+\end{enumerate}
+\end{rozszerzenie}
+
+\begin{rozszerzenie}[Związek klasyfikacji punktów osobliwych z szeregiem Laurenta]
+W notatkach (s.~12) na marginesie definicji~\ref{z4w:def:osobliwe} odnotowano związek typu izolowanego punktu osobliwego $z_0$ z postacią części głównej rozwinięcia Laurenta funkcji $f \in H(K(z_0, R) \setminus \{z_0\})$ w nakłutym otoczeniu $0 < \abs{z - z_0} < R$:
+\[
+  f(z) = \sum_{n=-\infty}^{+\infty} c_n (z - z_0)^n.
+\]
+Dokładna charakteryzacja brzmi następująco:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $z_0$ jest \textbf{usuwalnym punktem osobliwym} $\iff$ część główna jest tożsamościowo równa zero ($c_{-k} = 0$ dla wszystkich $k \wlr 1$). Co więcej, zachodzi \emph{twierdzenie Riemanna}: jeżeli $f$ jest ograniczona w pewnym nakłutym otoczeniu $z_0$, to $z_0$ jest punktem usuwalnym i $f$ przedłuża się do funkcji holomorficznej w $z_0$ (przyjmując $f(z_0) = c_0$).
+  \item $z_0$ jest \textbf{biegunem} $\iff$ część główna jest niezerowa i ma skończenie wiele niezerowych wyrazów, tj.\ istnieje $m \in \N_+$ (nazywane \emph{krotnością} lub \emph{rzędem bieguna}) takie, że $c_{-m} \neq 0$ oraz $c_{-k} = 0$ dla wszystkich $k > m$. Równoważnie $f(z) = \frac{g(z)}{(z - z_0)^m}$, gdzie $g$ jest holomorficzna w otoczeniu $z_0$ i $g(z_0) \neq 0$.
+  \item $z_0$ jest \textbf{istotnym punktem osobliwym} $\iff$ część główna ma nieskończenie wiele niezerowych wyrazów ($c_{-k} \neq 0$ dla nieskończenie wielu $k \in \N_+$). W tym przypadku zachodzi \emph{twierdzenie Casoratiego--Weierstrassa}: obraz każdego nakłutego otoczenia $0 < \abs{z - z_0} < \delta$ przez funkcję $f$ jest zbiorem gęstym w $\C$ (tj.\ dla każdego $w \in \C$ istnieje ciąg $z_n \to z_0$ taki, że $f(z_n) \to w$).
+\end{enumerate}
+\end{rozszerzenie}

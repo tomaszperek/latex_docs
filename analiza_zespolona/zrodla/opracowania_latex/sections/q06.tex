@@ -1,0 +1,472 @@
+\pytanie{6}{Elementarne funkcje holomorficzne, konforemność i własności geometryczne}{Elementarne funkcje holomorficzne: liniowa, homograficzna, wykładnicza, funkcje trygonometryczne, funkcja Żukowskiego. Ich konforemność oraz geometryczne własności.}
+
+\subsection*{Zasada konforemności i punkty krytyczne}
+
+Odwzorowania holomorficzne mają niezwykle regularną geometrię lokalną w każdym punkcie o niezerowej pochodnej.
+
+\begin{tw}[Zasada konforemności]\label{q6:tw:konforemnosc}
+Niech $U \subs \C$ będzie zbiorem otwartym, $f \in H(U)$ oraz $z_0 \in U$. Jeżeli $f'(z_0) \neq 0$, to odwzorowanie $f$ jest \emph{konforemne} w punkcie $z_0$, tzn.:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Zachowanie kątów zorientowanych:} jeżeli dwie krzywe gładkie $\gamma_1, \gamma_2$ (o niezerowych wektorach stycznych w $z_0$) przecinają się w punkcie $z_0$ pod kątem zorientowanym $\varphi$, to ich obrazy $f(\gamma_1), f(\gamma_2)$ przecinają się w punkcie $f(z_0)$ pod tym samym kątem zorientowanym $\varphi$ (rys.~\ref{q6:fig:konforemnosc}).
+  \item \textbf{Lokalne skalowanie i obrót:} wektor styczny każdej krzywej przechodzącej przez $z_0$ zostaje obrócony o kąt $\arg f'(z_0)$ oraz przeskalowany (niezależnie od kierunku) przez współczynnik $\abs{f'(z_0)} > 0$.
+\end{enumerate}
+\end{tw}
+
+\begin{dow}
+Jeśli $\gamma(t)$ jest krzywą gładką o $\gamma(t_0) = z_0$ i niezerowym wektorze stycznym $\gamma'(t_0) \neq 0$, to z reguły łańcuchowej dla funkcji holomorficznej mamy
+\[
+  (f \circ \gamma)'(t_0) = f'(z_0)\,\gamma'(t_0) \neq 0.
+\]
+Stąd $\abs{(f \circ \gamma)'(t_0)} = \abs{f'(z_0)}\,\abs{\gamma'(t_0)}$ oraz $\arg(f \circ \gamma)'(t_0) \equiv \arg f'(z_0) + \arg \gamma'(t_0) \pmod{2\pi}$. Ponieważ kąt obrotu $\arg f'(z_0)$ jest wspólny dla obu krzywych $\gamma_1, \gamma_2$, różnica argumentów ich wektorów stycznych (czyli kąt zorientowany $\varphi$) nie ulega zmianie.
+\end{dow}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Lewa strona: krzywe gamma_1, gamma_2 w z_0
+  \begin{scope}
+    \coordinate (Z0) at (0,0);
+    \draw[thick, red!70!black] (-1.65,1.2) .. controls (-0.7,0.48) .. (0,0)
+      .. controls (0.8,-0.46) .. (1.6,-1.1) node[right] {\small $\gamma_2$};
+    \draw[thick, blue!70!black] (-1.6,-1.1) .. controls (-0.7,-0.4) .. (0,0)
+      .. controls (0.8,0.43) .. (1.7,0.7) node[right] {\small $\gamma_1$};
+    \draw[dashed, gray!80!black] (150:1.55) -- (-30:1.6);
+    \draw[dashed, gray!80!black] (208:1.55) -- (28:1.6);
+    \draw[->, thick] (-30:0.72) arc (-30:28:0.72);
+    \node at (-1:0.98) {\small $\varphi$};
+    \fill (Z0) circle (1.6pt) node[below=4pt] {\small $z_0$};
+  \end{scope}
+
+  % Strzałka f
+  \draw[->, thick] (2.4,0.15) to[bend left=18] node[above] {\small $f$ ($f'(z_0) \neq 0$)} (4.1,0.15);
+
+  % Prawa strona: obrazy obrócone o arg f'(z_0) = 25 deg
+  \begin{scope}[xshift=6.5cm]
+    \coordinate (W0) at (0,0);
+    \draw[thick, red!70!black] (-1.6,0.34) .. controls (-0.75,0.07) .. (0,0)
+      .. controls (0.8,-0.07) .. (1.65,-0.52) node[right] {\small $f(\gamma_2)$};
+    \draw[thick, blue!70!black] (-1.2,-1.3) .. controls (-0.5,-0.65) .. (0,0)
+      .. controls (0.55,0.72) .. (1.3,1.2) node[right] {\small $f(\gamma_1)$};
+    \draw[dashed, gray!80!black] (175:1.45) -- (-5:1.6);
+    \draw[dashed, gray!80!black] (233:1.45) -- (53:1.55);
+    \draw[->, thick] (-5:0.72) arc (-5:53:0.72);
+    \node at (24:0.98) {\small $\varphi$};
+    \fill (W0) circle (1.6pt) node[above left=2pt] {\small $f(z_0)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Zasada konforemności: funkcja holomorficzna z $f'(z_0) \neq 0$ zachowuje kąt zorientowany $\varphi$ między krzywymi.}
+\label{q6:fig:konforemnosc}
+\end{figure}
+
+\begin{uwaga}[Zachowanie w punktach krytycznych $f'(z_0) = 0$]\label{q6:uw:krytyczne}
+W punkcie krytycznym $z_0$ (gdzie $f'(z_0) = 0$) konforemność załamuje się. Klasycznym przykładem jest funkcja potęgowa $f(z) = z^2$, dla której $f'(0) = 0$: w postaci wykładniczej $z = r e^{i\varphi} \mapsto r^2 e^{i 2\varphi}$, więc w zerze kąty między półprostymi ulegają \emph{podwojeniu} ($\varphi \mapsto 2\varphi$). Ogólniej, jeżeli $f'(z_0) = \dots = f^{(k-1)}(z_0) = 0$ oraz $f^{(k)}(z_0) \neq 0$ ($k \wlr 2$), to z rozwinięcia Taylora $f(z) - f(z_0) = c_k(z - z_0)^k + \dots$ wynika, że kąty w punkcie $z_0$ ulegają $k$-krotnemu powiększeniu.
+\end{uwaga}
+
+\subsection*{1. Funkcja liniowa}
+
+\emph{Funkcją liniową} (afiniczną) zmiennej zespolonej nazywamy odwzorowanie postaci
+\[
+  f(z) = az + b, \qquad a, b \in \C,\quad a \neq 0.
+\]
+\begin{itemize}
+  \item \textbf{Holomorficzność i konforemność:} funkcja liniowa jest wielomianem stopnia~$1$, więc $f \in H(\C)$ (funkcja całkowita) oraz $f'(z) = a \neq 0$ dla każdego $z \in \C$. Jest zatem \emph{konforemna na całej płaszczyźnie $\C$} i stanowi bijekcję $\C \to \C$ (z odwrotnością $f^{-1}(w) = \frac{1}{a}w - \frac{b}{a}$).
+  \item \textbf{Własności geometryczne:} zapisując współczynnik $a$ w postaci wykładniczej $a = \abs{a}\, e^{i\theta}$ ($\theta = \Arg a$), przedstawiamy $f$ jako złożenie trzech przekształceń elementarnych:
+  \[
+    z \xrightarrow{\text{obrót o }\theta} e^{i\theta} z
+      \xrightarrow{\text{jednokładność o skali }\abs{a}} \abs{a} e^{i\theta} z = az
+      \xrightarrow{\text{translacja o }b} az + b.
+  \]
+  Geometrycznie funkcja liniowa jest więc \emph{podobieństwem zorientowanym} płaszczyzny $\C$: zachowuje proste, okręgi, równoległość prostych oraz mnoży wszystkie odległości przez stałą skalę $\abs{a}$ ($\abs{f(z_1) - f(z_2)} = \abs{a}\abs{z_1 - z_2}$). W szczególności dla $a = 1$ otrzymujemy przesunięcie równoległe, dla $\abs{a} = 1, b = 0$ obrót wokół zera, a dla $a \in \R_+, b = 0$ jednokładność.
+\end{itemize}
+
+\subsection*{2. Funkcja homograficzna (przekształcenie M\"obiusa)}
+
+\emph{Homografią} (przekształceniem M\"obiusa) nazywamy funkcję wymierną postaci
+\[
+  f(z) = \frac{az + b}{cz + d}, \qquad a, b, c, d \in \C,\quad ad - bc \neq 0.
+\]
+Warunek niezdegenerowania $ad - bc \neq 0$ wyklucza funkcje stałe oraz zerowanie się mianownika tożsamościowo.
+\begin{itemize}
+  \item \textbf{Dziedzina na $\Cinf$ i konforemność:} jeżeli $c = 0$ (wtedy $a, d \neq 0$), homografia redukuje się do funkcji liniowej $f(z) = \frac{a}{d}z + \frac{b}{d}$ z $f(\infty) = \infty$. Jeżeli $c \neq 0$, funkcja $f$ jest holomorficzna w $\C \setminus \{-d/c\}$ (punkt $z = -\frac{d}{c}$ jest biegunem prostym), a na sferze Riemanna $\Cinf = \C \cup \{\infty\}$ kładziemy $f(-d/c) = \infty$ oraz $f(\infty) = \frac{a}{c}$. Homografia jest bijekcją $\Cinf \to \Cinf$, a jej pochodna wynosi
+  \[
+    f'(z) = \frac{a(cz + d) - c(az + b)}{(cz + d)^2} = \frac{ad - bc}{(cz + d)^2} \neq 0
+    \qquad \left(z \in \C \setminus \left\{-\frac{d}{c}\right\}\right).
+  \]
+  Zatem homografia jest \emph{konforemna w każdym punkcie swojej dziedziny w $\C$} (wszędzie poza biegunem $-d/c$).
+  \item \textbf{Rozkład na przekształcenia elementarne:} dla $c \neq 0$ dzielenie licznika przez mianownik daje
+  \[
+    f(z) = \frac{a}{c} + \frac{bc - ad}{c^2} \cdot \frac{1}{z + \frac{d}{c}}
+         = \tilde{A} + \frac{\tilde{B}}{z + \tilde{C}}
+    \qquad (\tilde{B} \neq 0),
+  \]
+  czyli złożenie przesunięcia ($z \mapsto z + \tilde{C}$), inwersji ($u \mapsto 1/u$), podobieństwa ($v \mapsto \tilde{B} v$) oraz przesunięcia ($w \mapsto w + \tilde{A}$).
+\end{itemize}
+
+Przypomnijmy, że \emph{okręgami uogólnionymi} na $\Cinf$ nazywamy wspólnie okręgi i proste na $\C$ (odpowiadające okręgom na sferze Riemanna w rzucie stereograficznym; proste odpowiadają okręgom przechodzącym przez biegun północny $\infty$). Każdy okrąg uogólniony opisuje jedno równanie
+\begin{equation}\label{q6:eq:okrag-uog}
+  A\abs{z}^2 + B\conj{z} + \conj{B}z + C = 0,
+  \qquad A, C \in \R,\quad B \in \C,\quad AC < \abs{B}^2
+\end{equation}
+($A = 0$ odpowiada prostej, a $A \neq 0$ okręgowi o środku $-B/A$ i promieniu $\sqrt{\abs{B}^2 - AC}/\abs{A}$).
+
+\begin{tw}[Własność okręgowa homografii]\label{q6:tw:wlasnosc-okregowa}
+Każda homografia przeprowadza okręgi uogólnione na $\Cinf$ na okręgi uogólnione. W szczególności dla homografii z $c \neq 0$ obrazem okręgu uogólnionego $\mathcal{O}$ jest prosta wtedy i tylko wtedy, gdy biegun $z = -\frac{d}{c}$ należy do $\mathcal{O}$.
+\end{tw}
+
+\begin{dow}
+Dla $c = 0$ funkcja jest liniowa, więc zachowuje okręgi i proste. Dla $c \neq 0$, na mocy podanego wyżej rozkładu na przesunięcia, podobieństwo i inwersję, wystarczy sprawdzić własność dla inwersji $w = 1/z$. Podstawiając $z = 1/w$ ($w \neq 0$) do~\eqref{q6:eq:okrag-uog} i mnożąc przez $\abs{w}^2 = w\conj{w}$, dostajemy
+\[
+  C\abs{w}^2 + \conj{B}\conj{w} + Bw + A = 0,
+\]
+co jest równaniem postaci~\eqref{q6:eq:okrag-uog} o współczynnikach $A' = C$, $B' = \conj{B}$, $C' = A$ spełniających $A'C' = AC < \abs{B'}^2$. Obraz ten jest prostą dokładnie wtedy, gdy $C = 0$, tj.\ gdy $0 \in \mathcal{O}$ (a po złożeniu z przesunięciem $z \mapsto z + d/c$: dokładnie wtedy, gdy $-d/c \in \mathcal{O}$).
+\end{dow}
+
+\begin{przyklad}[Obraz koła przez homografię (z ćwiczeń)]\label{q6:przyk:homografia}
+Wyznaczmy obraz koła $D = \setof{z \in \C}{\abs{z + 1} < 2}$ przez homografię $f(z) = \frac{z + 1}{z - 1}$. Biegun $z = 1$ leży na brzegu $\partial D$ ($\abs{1 + 1} = 2$), więc $f(1) = \infty$, a z twierdzenia~\ref{q6:tw:wlasnosc-okregowa} obrazem okręgu $\partial D$ jest pewna prosta $L$. Obliczając obrazy dwóch punktów brzegu:
+\[
+  f(-3) = \frac{-2}{-4} = \frac{1}{2}, \qquad
+  f(-1 + 2i) = \frac{2i}{-2 + 2i} = \frac{1}{2} - \frac{1}{2}i,
+\]
+stwierdzamy, że $L$ jest prostą pionową $\re w = \frac{1}{2}$. Dla punktu próbnego $z = 0 \in D$ mamy $f(0) = -1$ ($\re(-1) < \frac{1}{2}$), skąd $f(D) = \setof{w \in \C}{\re w < \frac{1}{2}}$.
+\end{przyklad}
+
+\begin{rozszerzenie}[Niezmienniczość dwustosunku]
+Dla dowolnej czwórki parami różnych punktów $z_1, z_2, z_3, z_4 \in \C$ ich \emph{dwustosunek} definiujemy jako
+\[
+  (z_1, z_2; z_3, z_4) = \frac{(z_1 - z_3)(z_2 - z_4)}{(z_1 - z_4)(z_2 - z_3)}
+\]
+(z przejściem granicznym, gdy jeden z punktów to $\infty$). Każda homografia $f$ \textbf{zachowuje dwustosunek}:
+\[
+  \bigl(f(z_1), f(z_2); f(z_3), f(z_4)\bigr) = (z_1, z_2; z_3, z_4).
+\]
+W konsekwencji dla dowolnych dwóch trójek parami różnych punktów $(z_1, z_2, z_3)$ oraz $(w_1, w_2, w_3)$ na $\Cinf$ istnieje dokładnie jedna homografia $f$ spełniająca $f(z_k) = w_k$ ($k = 1, 2, 3$), wyznaczona z równania $(w, w_1; w_2, w_3) = (z, z_1; z_2, z_3)$. Warto też pamiętać, że homografia na ogół \emph{nie przeprowadza środka koła na środek jego obrazu} (zachowuje natomiast punkty symetryczne względem okręgu).
+\end{rozszerzenie}
+
+\subsection*{3. Funkcja wykładnicza}
+
+\emph{Funkcję wykładniczą} definiujemy dla $z = x + iy \in \C$ wzorem
+\[
+  f(z) = e^z = e^{x + iy} = e^x(\cos y + i\sin y).
+\]
+\begin{itemize}
+  \item \textbf{Holomorficzność i konforemność:} składowe $u(x, y) = e^x \cos y$ oraz $v(x, y) = e^x \sin y$ są klasy $C^\infty(\R^2)$ i spełniają w całym $\R^2$ warunki Cauchy'ego--Riemanna ($u_x = v_y = e^x\cos y$, $u_y = -v_x = -e^x\sin y$). Stąd $e^z \in H(\C)$ oraz
+  \[
+    (e^z)' = e^z \neq 0 \qquad \text{dla każdego } z \in \C.
+  \]
+  Funkcja wykładnicza jest więc \emph{konforemna w całej płaszczyźnie $\C$}, nie przyjmuje wartości~$0$ i jest nieograniczona na $\C$.
+  \item \textbf{Okresowość i pas jednolistności:} ponieważ $e^{z + 2\pi i} = e^z$, funkcja jest okresowa o okresie $2\pi i$. Jej naturalnym \emph{pasem jednolistności} jest pas poziomy
+  \[
+    P = \setof{x + iy \in \C}{x \in \R,\; 0 \mlr y < 2\pi},
+  \]
+  który odwzorowanie $z \mapsto e^z$ przeprowadza bijektywnie na $\C \setminus \{0\}$.
+  \item \textbf{Własności geometryczne:} z zapisu $e^{x + iy} = e^x \cdot e^{iy}$ (moduł $r = e^x$, argument $\varphi = y$) wynikają obrazy podstawowych figur (rys.~\ref{q6:fig:exp}):
+  \begin{itemize}
+    \item prosta pozioma $y = y_0$ ($x \in \R$) przechodzi bijektywnie na otwartą półprostą wychodzącą z $0$ pod kątem $y_0$;
+    \item odcinek pionowy $x = x_0$, $0 \mlr y < 2\pi$ przechodzi bijektywnie na okrąg o środku w~$0$ i promieniu $e^{x_0}$ (przebiegany przeciwnie do ruchu wskazówek zegara);
+    \item prostokąt $[x_0, x_1] \times [y_0, y_1]$ ($0 \mlr y_0 < y_1 < 2\pi$) przechodzi bijektywnie na wycinek pierścienia kołowego $\setof{r e^{i\varphi}}{e^{x_0} \mlr r \mlr e^{x_1},\; y_0 \mlr \varphi \mlr y_1}$.
+  \end{itemize}
+  \item \textbf{Funkcja odwrotna (logarytm zespolony):} równanie $e^z = w$ ($w \neq 0$) ma nieskończenie wiele rozwiązań $\ln w = \ln\abs{w} + i(\arg w + 2k\pi)$ ($k \in \Z$). Jednoznaczną, holomorficzną i konforemną gałąź odwrotną otrzymujemy po rozcięciu płaszczyzny wzdłuż półprostej wychodzącej z~$0$; w szczególności \emph{gałąź główna logarytmu}
+  \[
+    \Log w = \ln\abs{w} + i\Arg w, \qquad \Arg w \in (-\pi, \pi),
+  \]
+  jest holomorficzna na $\C \setminus (-\infty, 0]$ z pochodną $(\Log w)' = \frac{1}{w} \neq 0$ i odwzorowuje $\C \setminus (-\infty, 0]$ bijektywnie na pas otwarty $\setof{z \in \C}{-\pi < \im z < \pi}$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.80, >=Stealth]
+  % Wiersz 1 (lewa): prosta pozioma -> półprosta
+  \begin{scope}
+    \draw[->] (-1.2,0) -- (1.65,0) node[right] {\scriptsize $x$};
+    \draw[->] (0,-0.55) -- (0,1.55) node[above] {\scriptsize $y$};
+    \draw[thick, blue!70!black] (-1.1,0.75) -- (1.5,0.75);
+    \node[above right=-1pt, blue!70!black] at (0.75,0.75) {\scriptsize $y_0$};
+  \end{scope}
+  \draw[->, thick] (2.15,0.5) to[bend left=18] node[above] {\scriptsize $e^z$} (3.05,0.5);
+  \begin{scope}[xshift=4.5cm]
+    \draw[->] (-0.85,0) -- (1.75,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-0.55) -- (0,1.55) node[above] {\scriptsize $\im w$};
+    \draw[thick, blue!70!black] (0,0) -- (48:1.8);
+    \fill[white] (0,0) circle (1.6pt);
+    \draw[blue!70!black] (0,0) circle (1.6pt);
+    \draw[blue!70!black] (0:0.58) arc (0:48:0.58);
+    \node[blue!70!black] at (24:0.84) {\scriptsize $y_0$};
+  \end{scope}
+
+  % Wiersz 1 (prawa): odcinek pionowy -> okrąg
+  \begin{scope}[xshift=8.7cm]
+    \draw[->] (-0.95,0) -- (1.65,0) node[right] {\scriptsize $x$};
+    \draw[->] (0,-0.55) -- (0,1.55) node[above] {\scriptsize $y$};
+    \draw[thick, red!75!black] (0.85,-0.45) -- (0.85,1.4);
+    \node[below right=-1pt, red!75!black] at (0.85,0) {\scriptsize $x_0$};
+  \end{scope}
+  \draw[->, thick] (10.75,0.5) to[bend left=18] node[above] {\scriptsize $e^z$} (11.65,0.5);
+  \begin{scope}[xshift=13.7cm, yshift=0.38cm]
+    \draw[->] (-1.4,0) -- (1.5,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-1.25) -- (0,1.3) node[above] {\scriptsize $\im w$};
+    \draw[thick, red!75!black, postaction={decorate},
+      decoration={markings, mark=at position 0.14 with {\arrow{>}}}]
+      (0,0) circle (0.98);
+    \fill[red!75!black] (0.98,0) circle (1.4pt) node[above right=-1pt] {\scriptsize $e^{x_0}$};
+    \fill[red!75!black] (-0.98,0) circle (1.4pt) node[above left=-1pt] {\scriptsize $-e^{x_0}$};
+    \draw[->, thin, red!75!black] (15:0.50) arc (15:80:0.50);
+    \node[red!75!black] at (48:0.72) {\scriptsize $y$};
+  \end{scope}
+
+  % Wiersz 2 (wyśrodkowany): prostokąt -> wycinek pierścienia
+  \begin{scope}[xshift=3.5cm, yshift=-3.6cm]
+    \fill[blue!22!white] (0.45,0.45) rectangle (1.45,1.25);
+    \draw[->] (-0.75,0) -- (2.15,0) node[right] {\scriptsize $x$};
+    \draw[->] (0,-0.35) -- (0,1.75) node[above] {\scriptsize $y$};
+    \draw[thin, gray] (0.45,-0.22) -- (0.45,1.55);
+    \draw[thin, gray] (1.45,-0.22) -- (1.45,1.55);
+    \draw[thin, gray] (-0.45,0.45) -- (1.9,0.45);
+    \draw[thin, gray] (-0.45,1.25) -- (1.9,1.25);
+    \draw[thick, blue!70!black] (0.45,0.45) rectangle (1.45,1.25);
+    \node[below] at (0.45,-0.20) {\scriptsize $x_0$};
+    \node[below] at (1.45,-0.20) {\scriptsize $x_1$};
+    \node[right] at (1.9,0.45) {\scriptsize $y_0$};
+    \node[right] at (1.9,1.25) {\scriptsize $y_1$};
+  \end{scope}
+
+  \draw[->, thick] (6.45,-2.85) to[bend left=18] node[above] {\scriptsize $e^z$} (8.05,-2.85);
+  \draw[->, thick, teal!75!black] (8.05,-3.45) to[bend left=18] node[below] {\scriptsize $\log w$} (6.45,-3.45);
+
+  \begin{scope}[xshift=9.05cm, yshift=-3.6cm]
+    \fill[blue!22!white]
+      (28:1.22) arc (28:68:1.22) -- (68:2.10) arc (68:28:2.10) -- cycle;
+    \draw[->] (-0.35,0) -- (2.7,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-0.35) -- (0,2.2) node[above] {\scriptsize $\im w$};
+    \draw[thin, gray] (0,0) -- (28:2.4);
+    \draw[thin, gray] (0,0) -- (68:2.4);
+    \draw[thin, gray] (0:1.22) arc (0:85:1.22);
+    \draw[thin, gray] (0:2.10) arc (0:85:2.10);
+    \draw[thick, blue!70!black]
+      (28:1.22) arc (28:68:1.22) -- (68:2.10) arc (68:28:2.10) -- cycle;
+    \node[below] at (1.22,0) {\scriptsize $e^{x_0}$};
+    \node[below] at (2.10,0) {\scriptsize $e^{x_1}$};
+    \draw[->] (0:0.52) arc (0:28:0.52);
+    \node at (13:0.82) {\scriptsize $y_0$};
+    \draw[->] (0:0.92) arc (0:68:0.92);
+    \node[fill=white, inner sep=0.5pt] at (49:0.72) {\scriptsize $y_1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Działanie funkcji wykładniczej $z \mapsto e^z$ na proste poziome, odcinki pionowe oraz prostokąty.}
+\label{q6:fig:exp}
+\end{figure}
+
+\subsection*{4. Funkcje trygonometryczne}
+
+Korzystając ze wzorów Eulera, definiujemy zespolone funkcje trygonometryczne:
+\[
+  \cos z = \frac{e^{iz} + e^{-iz}}{2}, \qquad
+  \sin z = \frac{e^{iz} - e^{-iz}}{2i} \qquad (z \in \C),
+\]
+oraz ilorazowo $\tg z = \frac{\sin z}{\cos z}$ (dla $\cos z \neq 0$) i $\ctg z = \frac{\cos z}{\sin z}$ (dla $\sin z \neq 0$).
+
+\begin{itemize}
+  \item \textbf{Holomorficzność i miejsca zerowe:} jako kombinacje liniowe złożeń funkcji wykładniczej, $\sin z$ i $\cos z$ są \emph{funkcjami całkowitymi} ($\sin z, \cos z \in H(\C)$), okresowymi o okresie $2\pi$ i spełniającymi jedynkę trygonometryczną $\sin^2 z + \cos^2 z = 1$. Wszystkie ich miejsca zerowe w $\C$ są \emph{wyłącznie rzeczywiste}. Istotnie, dla $z = x + iy$:
+  \[
+    \sin z = 0 \iff e^{2iz} = 1 \iff e^{-2y}(\cos 2x + i\sin 2x) = 1.
+  \]
+  Porównanie modułów daje $e^{-2y} = 1 \implies y = 0$, a następnie $\cos 2x + i\sin 2x = 1 \implies x = k\pi$ ($k \in \Z$). Analogicznie $\cos z = 0 \iff e^{2iz} = -1 \iff z = \frac{\pi}{2} + k\pi$ ($k \in \Z$). Wobec tego $\tg z \in H\bigl(\C \setminus (\frac{\pi}{2} + \pi\Z)\bigr)$ oraz $\ctg z \in H(\C \setminus \pi\Z)$.
+  \item \textbf{Nieograniczoność na $\C$:} w przeciwieństwie do przypadku rzeczywistego $\sin z$ i $\cos z$ są nieograniczone na $\C$, gdyż na osi urojonej ($z = iy$, $y \in \R$):
+  \[
+    \cos(iy) = \frac{e^{-y} + e^y}{2} = \cosh y, \qquad
+    \sin(iy) = \frac{e^{-y} - e^y}{2i} = i\sinh y,
+  \]
+  więc ich moduły dążą do $+\infty$ przy $\abs{y} \to \infty$ (zgodnie z twierdzeniem Liouville'a).
+  \item \textbf{Pochodne, punkty krytyczne i konforemność:}
+  \[
+    (\cos z)' = -\sin z, \qquad (\sin z)' = \cos z, \qquad
+    (\tg z)' = \frac{1}{\cos^2 z}, \qquad (\ctg z)' = -\frac{1}{\sin^2 z}.
+  \]
+  Stąd:
+  \begin{itemize}
+    \item funkcja $\cos z$ jest \emph{konforemna w $\C \setminus \pi\Z$}, a w punktach krytycznych $z = k\pi$ ($k \in \Z$) podwaja kąty (ponieważ $\cos''(k\pi) = (-1)^{k+1} \neq 0$);
+    \item funkcja $\sin z$ jest \emph{konforemna w $\C \setminus (\frac{\pi}{2} + \pi\Z)$}, a w punktach krytycznych $z = \frac{\pi}{2} + k\pi$ ($k \in \Z$) podwaja kąty;
+    \item funkcje $\tg z$ i $\ctg z$ mają niezerujące się pochodne, więc są \emph{konforemne w całych swoich dziedzinach}.
+  \end{itemize}
+\end{itemize}
+
+\begin{rozszerzenie}[Własności geometryczne funkcji $\cos z$ i $\sin z$]
+Z definicji kosinusa wynika natychmiast rozkład na złożenie trzech elementarnych przekształceń:
+\[
+  \cos z = \frac{1}{2}\bigl(e^{iz} + e^{-iz}\bigr) = J\bigl(e^{iz}\bigr),
+  \qquad \text{gdzie } J(\zeta) = \frac{1}{2}\left(\zeta + \frac{1}{\zeta}\right)
+\]
+jest funkcją Żukowskiego (omówioną poniżej). Rozpisując $z = x + iy$, otrzymujemy jawne składowe:
+\[
+  \cos(x + iy) = \cos x \cosh y - i\sin x \sinh y, \qquad
+  \sin(x + iy) = \sin x \cosh y + i\cos x \sinh y.
+\]
+Wynika stąd obraz siatki prostokątnej pod działaniem $w = u + iv = \cos z$:
+\begin{itemize}
+  \item \textbf{Obrazy prostych poziomych $y = y_0 \neq 0$:} eliminując $x$ za pomocą $\cos^2 x + \sin^2 x = 1$, dostajemy rodzinę \emph{elips współogniskowych} o ogniskach $F_1 = -1, F_2 = 1$:
+  \[
+    \frac{u^2}{\cosh^2 y_0} + \frac{v^2}{\sinh^2 y_0} = 1 \qquad (\cosh^2 y_0 - \sinh^2 y_0 = 1).
+  \]
+  Dla $y_0 = 0$ oś rzeczywista przechodzi na odcinek $[-1, 1]$.
+  \item \textbf{Obrazy prostych pionowych $x = x_0$ ($x_0 \notin \frac{\pi}{2}\Z$):} eliminując $y$ z tożsamości $\cosh^2 y - \sinh^2 y = 1$, dostajemy \emph{jedną gałąź hiperboli współogniskowej} o tych samych ogniskach $\pm 1$:
+  \[
+    \frac{u^2}{\cos^2 x_0} - \frac{v^2}{\sin^2 x_0} = 1
+  \]
+  (prawą dla $\cos x_0 > 0$, lewą dla $\cos x_0 < 0$). Z zasady konforemności obie rodziny krzywych przecinają się pod kątem prostym.
+  \item \textbf{Pasy jednolistności:} pas pionowy $\setof{z \in \C}{0 < \re z < \pi}$ przechodzi przez $z \mapsto iz$ na pas poziomy, przez $\exp$ na górną półpłaszczyznę, a przez $J$ bijektywnie na płaszczyznę rozciętą $\C \setminus \bigl((-\infty, -1] \cup [1, +\infty)\bigr)$; jego górna połówka $\setof{z}{0 < \re z < \pi,\; \im z > 0}$ przechodzi bijektywnie na dolną półpłaszczyznę $\im w < 0$.
+\end{itemize}
+Ponieważ $\sin z = \cos\bigl(z - \frac{\pi}{2}\bigr)$, geometria funkcji $\sin z$ jest identyczna (z przesunięciem w dziedzinie o $\frac{\pi}{2}$: pasem jednolistności jest np.\ $-\frac{\pi}{2} < \re z < \frac{\pi}{2}$).
+\end{rozszerzenie}
+
+\subsection*{5. Funkcja Żukowskiego}
+
+\emph{Funkcją Żukowskiego} nazywamy odwzorowanie określone na $\C \setminus \{0\}$ wzorem
+\[
+  f(z) = \frac{1}{2}\left(z + \frac{1}{z}\right).
+\]
+\begin{itemize}
+  \item \textbf{Holomorficzność, punkty krytyczne i konforemność:} funkcja $f$ jest holomorficzna w $\C \setminus \{0\}$, a jej pochodna wynosi
+  \[
+    f'(z) = \frac{1}{2}\left(1 - \frac{1}{z^2}\right).
+  \]
+  Równanie $f'(z) = 0 \iff z^2 = 1$ wyznacza dwa \emph{punkty krytyczne}: $z = 1$ oraz $z = -1$. Funkcja Żukowskiego jest więc \emph{konforemna w $\C \setminus \{0, 1, -1\}$}. W punktach krytycznych $z = \pm 1$ zachodzi tożsamość
+  \[
+    f(z) - 1 = \frac{(z - 1)^2}{2z}, \qquad f(z) + 1 = \frac{(z + 1)^2}{2z},
+  \]
+  więc w $z = 1$ oraz $z = -1$ kąty ulegają \emph{podwojeniu}.
+  \item \textbf{Jednolistność:} równość $f(z_1) = f(z_2)$ jest równoważna $(z_1 - z_2)\bigl(1 - \frac{1}{z_1 z_2}\bigr) = 0$, tzn.\ $z_1 = z_2$ albo $z_2 = \frac{1}{z_1}$. Ponieważ dla $\abs{z} > 1$ zachodzi $\abs{1/z} < 1$, funkcja Żukowskiego jest \emph{jednolistna} osobno na zewnątrz koła jednostkowego $\setof{z \in \C}{\abs{z} > 1}$ oraz na nakłutym kole jednostkowym $\setof{z \in \C}{0 < \abs{z} < 1}$; każdy z tych dwóch obszarów odwzorowuje bijektywnie na płaszczyznę rozciętą $\C \setminus [-1, 1]$.
+  \item \textbf{Obrazy okręgów $\abs{z} = r_0$ ($r_0 > 0$):} dla $z = r_0 e^{i\varphi}$ ($0 \mlr \varphi \mlr 2\pi$) mamy
+  \[
+    f(r_0 e^{i\varphi})
+    = \frac{1}{2}\left(r_0 e^{i\varphi} + \frac{1}{r_0} e^{-i\varphi}\right)
+    = \underbrace{\frac{1}{2}\left(r_0 + \frac{1}{r_0}\right)}_{a}\cos\varphi
+      + i\,\underbrace{\frac{1}{2}\left(r_0 - \frac{1}{r_0}\right)}_{b}\sin\varphi.
+  \]
+  \begin{itemize}
+    \item Dla $r_0 > 1$ ($a > 1$, $b > 0$) obrazem jest \emph{elipsa} $\left(\frac{u}{a}\right)^2 + \left(\frac{v}{b}\right)^2 = 1$ o ogniskach $F_1 = -1, F_2 = 1$ (bo $a^2 - b^2 = 1$), przebiegana jednokrotnie w kierunku dodatnim.
+    \item Dla $r_0 = 1$ ($a = 1$, $b = 0$) mamy $f(e^{i\varphi}) = \cos\varphi$: okrąg jednostkowy przechodzi na \emph{odcinek $[-1, 1] \subs \R$} (pokrywany dwukrotnie).
+    \item Dla $0 < r_0 < 1$ ($a > 1$, $b < 0$) z równości $f(1/z) = f(z)$ otrzymujemy tę samą elipsę co dla promienia $1/r_0$, ale przebieganą ze zmienioną orientacją (zgodnie z ruchem wskazówek zegara).
+  \end{itemize}
+  \item \textbf{Obrazy półprostych $\arg z = \varphi_0$ ($r > 0$):} dla $z = r e^{i\varphi_0}$ mamy
+  \[
+    f(r e^{i\varphi_0})
+    = \frac{1}{2}\left(r + \frac{1}{r}\right)\cos\varphi_0
+      + \frac{1}{2}i\left(r - \frac{1}{r}\right)\sin\varphi_0.
+  \]
+  Gdy $\varphi_0 \notin \frac{\pi}{2}\Z$, z tożsamości $\bigl[\frac{1}{2}(r + 1/r)\bigr]^2 - \bigl[\frac{1}{2}(r - 1/r)\bigr]^2 = 1$ wynika równanie hiperboli
+  \[
+    \left(\frac{u}{\tilde{a}}\right)^2 - \left(\frac{v}{\tilde{b}}\right)^2 = 1,
+    \qquad \tilde{a} = \abs{\cos\varphi_0},\quad \tilde{b} = \abs{\sin\varphi_0},
+  \]
+  o tych samych ogniskach $F_1 = -1, F_2 = 1$ ($\tilde{a}^2 + \tilde{b}^2 = 1$). Ponieważ $\frac{1}{2}(r + 1/r) \wlr 1$, jedna półprosta przechodzi bijektywnie na \emph{jedną gałąź} tej hiperboli (prawą dla $\cos\varphi_0 > 0$, lewą dla $\cos\varphi_0 < 0$). W przypadkach zdegenerowanych: $\varphi_0 = 0 \mapsto [1, +\infty)$, $\varphi_0 = \pi \mapsto (-\infty, -1]$ (dwukrotnie), a $\varphi_0 = \pm\frac{\pi}{2} \mapsto i\R$. Ponieważ okręgi i półproste przecinają się prostopadle, z zasady konforemności rodziny elips i hiperbol przecinają się ortogonalnie (rys.~\ref{q6:fig:zukowski}).
+  \item \textbf{Profil Żukowskiego:} okrąg $C$ przechodzący przez punkt krytyczny $z = 1$ i obejmujący ściśle punkt $-1$ przechodzi na gładki kontur aerodynamiczny (przekrój skrzydła lotniczego) z \emph{ostrzem} (krawędzią spływu) w punkcie $w = 1$, gdzie kąt stycznej ulega podwojeniu ($\alpha \mapsto 2\alpha$, rys.~\ref{q6:fig:profil}).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.84, >=Stealth]
+  % Lewy panel: okręgi w płaszczyźnie z
+  \begin{scope}
+    \draw[->] (-1.9,0) -- (1.9,0) node[right] {\scriptsize $\re z$};
+    \draw[->] (0,-1.8) -- (0,1.8) node[above] {\scriptsize $\im z$};
+    \draw[dashed, blue!70!black, thick] (0,0) circle (1.0);
+    \draw[thick, postaction={decorate},
+      decoration={markings, mark=at position 0.12 with {\arrow{>}}}]
+      (0,0) circle (1.52);
+    \draw[->] (0,0) -- (40:1.52) node[midway, above left=-2pt] {\scriptsize $r_0$};
+    \fill (-1,0) circle (1.3pt) node[below left=-1pt] {\scriptsize $-1$};
+    \fill (1,0) circle (1.3pt) node[below right=-1pt] {\scriptsize $1$};
+    \node[below left=-1pt] at (0,0) {\scriptsize $0$};
+  \end{scope}
+
+  \draw[->, thick] (2.65,0.2) to[bend left=18] node[above] {\small $f$} (3.55,0.2);
+
+  % Środkowy panel: elipsa i odcinek [-1,1]
+  \begin{scope}[xshift=6.05cm]
+    \draw[->] (-2.1,0) -- (2.2,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-1.6) -- (0,1.6) node[above] {\scriptsize $\im w$};
+    \draw[thick, postaction={decorate},
+      decoration={markings, mark=at position 0.12 with {\arrow{>}}}]
+      (0,0) ellipse (1.62 and 1.02);
+    \draw[very thick, blue!70!black] (-1.22,0) -- (1.22,0);
+    \fill[blue!70!black] (-1.22,0) circle (1.6pt) node[below] {\scriptsize $-1$};
+    \fill[blue!70!black] (1.22,0) circle (1.6pt) node[below] {\scriptsize $1$};
+    \node[below right=-1pt] at (1.62,0) {\scriptsize $a$};
+    \node[below left=-1pt] at (-1.62,0) {\scriptsize $-a$};
+    \node[above right=-1pt] at (0,1.02) {\scriptsize $b$};
+  \end{scope}
+
+  % Prawy panel: gałąź hiperboli współogniskowej
+  \begin{scope}[xshift=11.55cm]
+    \draw[->] (-2.1,0) -- (2.2,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-1.6) -- (0,1.6) node[above] {\scriptsize $\im w$};
+    \draw[thick, orange!80!black, domain=-1.16:1.16, samples=60]
+      plot ({0.72*cosh(\x)}, {1.00*sinh(\x)});
+    \draw[thick, dashed, orange!80!black, domain=-1.16:1.16, samples=60]
+      plot ({-0.72*cosh(\x)}, {1.00*sinh(\x)});
+    \fill (0.72,0) circle (1.2pt) node[above left=-1pt] {\scriptsize $\tilde{a}$};
+    \fill (-0.72,0) circle (1.2pt) node[above right=-1pt] {\scriptsize $-\tilde{a}$};
+    \fill[blue!70!black] (-1.32,0) circle (1.6pt) node[below=2pt] {\scriptsize $F_1$};
+    \fill[blue!70!black] (1.32,0) circle (1.6pt) node[below=2pt] {\scriptsize $F_2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Funkcja Żukowskiego: obrazy okręgów $\abs{z} = r_0$ (elipsy współogniskowe oraz odcinek $[-1, 1]$ dla $r_0 = 1$) oraz gałąź hiperboli będąca obrazem półprostej $\arg z = \varphi_0$ (ogniska $F_1 = -1$, $F_2 = 1$).}
+\label{q6:fig:zukowski}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.18, >=Stealth]
+  % Lewy panel: okrąg C przechodzący przez 1 i obejmujący -1
+  \begin{scope}
+    \begin{scope}
+      \clip (-0.18,0.22) circle (1.2003);
+      \fill[pattern=north east lines, pattern color=blue!45!white]
+        (-0.18,0.22) circle (1.2003);
+      \fill[white] (0.1324,0.1618) circle (0.8826);
+    \end{scope}
+    \draw[->] (-1.7,0) -- (1.85,0) node[right] {\scriptsize $\re z$};
+    \draw[->] (0,-1.25) -- (0,1.6) node[above] {\scriptsize $\im z$};
+    \draw[thick, blue!70!black] (-0.18,0.22) circle (1.2003);
+    \draw[thick, gray!80!black] (0.1324,0.1618) circle (0.8826);
+    \draw[dashed, red!75!black, thick] ($(1,0) + (79.4:-0.85)$) -- ($(1,0) + (79.4:1.3)$);
+    \draw[red!75!black] (1,0) ++(0:0.42) arc (0:79.4:0.42);
+    \node[red!75!black] at ($(1,0)+(40:0.58)$) {\scriptsize $\alpha$};
+    \fill (-1,0) circle (1.3pt) node[below] {\scriptsize $-1$};
+    \fill (1,0) circle (1.4pt) node[below right=-1pt] {\scriptsize $1$};
+  \end{scope}
+
+  \draw[->, thick] (2.25,0.25) to[bend left=18] node[above] {\small $f$} (3.2,0.25);
+
+  % Prawy panel: profil Żukowskiego f(C)
+  \begin{scope}[xshift=5.55cm]
+    \fill[pattern=north east lines, pattern color=blue!45!white]
+      plot[domain=0:360, samples=120, smooth cycle, variable=\t]
+      ({0.5*(-0.18 + 1.2003*cos(\t))*(1 + 1/((-0.18 + 1.2003*cos(\t))^2 + (0.22 + 1.2003*sin(\t))^2))},
+       {0.5*(0.22 + 1.2003*sin(\t))*(1 - 1/((-0.18 + 1.2003*cos(\t))^2 + (0.22 + 1.2003*sin(\t))^2))});
+    \draw[->] (-1.6,0) -- (1.8,0) node[right] {\scriptsize $\re w$};
+    \draw[->] (0,-0.95) -- (0,1.3) node[above] {\scriptsize $\im w$};
+    \draw[thick, blue!70!black]
+      plot[domain=0:360, samples=120, smooth cycle, variable=\t]
+      ({0.5*(-0.18 + 1.2003*cos(\t))*(1 + 1/((-0.18 + 1.2003*cos(\t))^2 + (0.22 + 1.2003*sin(\t))^2))},
+       {0.5*(0.22 + 1.2003*sin(\t))*(1 - 1/((-0.18 + 1.2003*cos(\t))^2 + (0.22 + 1.2003*sin(\t))^2))});
+    \draw[dashed, red!75!black, thick] ($(1,0)+(158.8:-0.55)$) -- ($(1,0)+(158.8:1.4)$);
+    \draw[red!75!black] (1,0) ++(0:0.42) arc (0:158.8:0.42);
+    \node[red!75!black] at ($(1,0)+(72:0.62)$) {\scriptsize $2\alpha$};
+    \fill (-1,0) circle (1.3pt) node[below left=-1pt] {\scriptsize $-1$};
+    \fill (1,0) circle (1.4pt) node[below] {\scriptsize $1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Profil Żukowskiego: obraz okręgu przechodzącego przez punkt krytyczny $z = 1$ i obejmującego $-1$ ma ostrze w punkcie $w = 1$ z podwojeniem kąta stycznej ($\alpha \mapsto 2\alpha$).}
+\label{q6:fig:profil}
+\end{figure}
+
+\begin{zapamietaj}
+\begin{itemize}
+  \item \textbf{Konforemność:} $f \in H(U)$ jest konforemna w $z_0 \iff f'(z_0) \neq 0$ (zachowuje kąty zorientowane; lokalnie obrót o $\arg f'(z_0)$ i skala $\abs{f'(z_0)}$). W punktach krytycznych $f'(z_0) = 0$ kąty ulegają zwielokrotnieniu (dla $f''(z_0) \neq 0$ podwojeniu).
+  \item \textbf{Liniowa} $az + b$ ($a \neq 0$): $f' = a \neq 0$, konforemna na $\C$; obrót o $\Arg a$, skala $\abs{a}$, translacja o $b$; zachowuje proste i okręgi.
+  \item \textbf{Homograficzna} $\frac{az+b}{cz+d}$ ($ad-bc \neq 0$): $f'(z) = \frac{ad-bc}{(cz+d)^2} \neq 0$, konforemna poza biegunem $-d/c$; \emph{własność okręgowa} (okręgi uogólnione $\to$ okręgi uogólnione; prosta $\iff -d/c \in \mathcal{O}$); zachowuje dwustosunek.
+  \item \textbf{Wykładnicza} $e^z$: $f' = e^z \neq 0$, konforemna na $\C$, okres $2\pi i$; pas jednolistności $0 \mlr y < 2\pi \to \C \setminus \{0\}$; proste poziome $\to$ półproste, pionowe $\to$ okręgi, prostokąty $\to$ wycinki pierścienia; odwrotność $\Log w$ na $\C \setminus (-\infty, 0]$.
+  \item \textbf{Trygonometryczne} $\cos z, \sin z$: całkowite, zera tylko rzeczywiste, nieograniczone na $\C$; punkty krytyczne $\cos' = 0$ w $\pi\Z$, $\sin' = 0$ w $\frac{\pi}{2} + \pi\Z$ (poza nimi konforemne); $\tg z, \ctg z$ konforemne w całych dziedzinach; $\cos z = J(e^{iz})$.
+  \item \textbf{Żukowskiego} $\frac{1}{2}(z + 1/z)$: holomorficzna na $\C \setminus \{0\}$, punkty krytyczne $z = \pm 1$ (podwojenie kątów $\implies$ ostrze profilu); jednolistna na $\abs{z} > 1$ i $0 < \abs{z} < 1$ (oba $\to \C \setminus [-1, 1]$); okręgi $\abs{z} = r_0 \to$ elipsy o ogniskach $\pm 1$ (dla $r_0 = 1$ odcinek $[-1, 1]$), półproste $\to$ gałęzie hiperbol współogniskowych.
+\end{itemize}
+\end{zapamietaj}

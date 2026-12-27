@@ -1,0 +1,1095 @@
+\section{Zjazd 5 (12.12.2026): Szereg Laurenta, punkty osobliwe, residua i lemat Jordana}\label{sec:zjazd5}
+
+\subsection{Rozwinięcie funkcji holomorficznej w szereg Laurenta}\label{z5w:laurent}
+
+W przeciwieństwie do szeregu Taylora, który opisuje funkcje holomorficzne w kołach otwartych, szereg Laurenta pozwala przedstawić funkcję holomorficzną w pierścieniu (w szczególności w nakłutym otoczeniu punktu osobliwego) za pomocą potęg zarówno nieujemnych, jak i ujemnych.
+
+\begin{tw}[twierdzenie Laurenta]\label{z5w:tw-laurent}
+Niech $z_0 \in \C$ oraz $0 \mlr r < R \mlr +\infty$. Załóżmy, że funkcja $f$ jest holomorficzna w pierścieniu otwartym
+\[
+  P = \setof{z \in \C}{r < \abs{z - z_0} < R}.
+\]
+Wówczas dla każdego $z \in P$ funkcja $f$ posiada jednoznaczne rozwinięcie w \textbf{szereg Laurenta}
+\begin{equation}\label{z5w:eq-laurent}
+  f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n
+       = \sum_{n=0}^{\infty} c_n (z - z_0)^n + \sum_{n=-\infty}^{-1} c_n (z - z_0)^n,
+\end{equation}
+zbieżne bezwzględnie w $P$ i niemal jednostajnie w $P$ (tzn.\ jednostajnie na każdym zwartym podzbiorze $P$), przy czym współczynniki $c_n$ dane są wzorem
+\begin{equation}\label{z5w:eq-laurent-cn}
+  c_n = \frac{1}{2\pi i} \oint_{\gamma} \frac{f(\zeta)\dxi}{(\zeta - z_0)^{n+1}}, \qquad n \in \Z,
+\end{equation}
+gdzie $\gamma = \setof{\zeta \in \C}{\abs{\zeta - z_0} = \rho}$ jest dowolnym dodatnio zorientowanym okręgiem o promieniu $\rho \in (r, R)$ (lub ogólniej: dowolną zamkniętą, kawałkami gładką krzywą Jordana zawartą w $P$ i zorientowaną dodatnio względem $z_0$).
+\end{tw}
+
+Szereg $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ nazywamy \textbf{częścią regularną} (holomorficzną), a szereg $\sum_{n=-\infty}^{-1} c_n (z - z_0)^n$ --- \textbf{częścią główną} (osobliwą) rozwinięcia Laurenta funkcji $f$ w pierścieniu $P$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=1.05,
+  >=Stealth,
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5.5pt]}}}
+  }
+]
+  % Cieniowanie pierścienia P
+  \fill[blue!7, even odd rule] (0,0) circle (2.2) (0,0) circle (1.0);
+
+  % Okręgi graniczne r i R
+  \draw[thick] (0,0) circle (2.2);
+  \draw[thick] (0,0) circle (1.0);
+
+  % Pierścień pomocniczy P' (przerywane)
+  \draw[dashed, gray!75!black] (0,0) circle (1.92);
+  \draw[dashed, gray!75!black] (0,0) circle (1.24);
+
+  % Krzywa gamma z orientacją dodatnią
+  \draw[very thick, green!50!black, midarrow=0.14, midarrow=0.64] (0,0) circle (1.58);
+
+  % Środek z_0 oraz punkt z
+  \fill (0,0) circle (1.6pt) node[below left=1pt] {$z_0$};
+  \fill[blue!65!black] (22:1.45) circle (1.6pt) node[below left=-2pt, blue!65!black] {$z$};
+
+  % Promienie r i R
+  \draw[->, thick] (0,0) -- (40:1.0) node[midway, below right=-1pt] {$r$};
+  \draw[->, thick] (0,0) -- (115:2.2) node[pos=0.73, left] {$R$};
+
+  % Etykiety krzywych
+  \node[green!45!black] at (-130:1.80) {$\gamma$};
+  \node[gray!60!black, font=\small] at (-42:2.12) {$\Gamma'$};
+  \node[gray!60!black, font=\small] at (-45:1.10) {$\gamma'$};
+\end{tikzpicture}
+\caption{Pierścień $P = \setof{z \in \C}{r < \abs{z - z_0} < R}$, kontur $\gamma \subset P$ oraz podpierścień pomocniczy $P'$ o brzegu $\partial P' = \Gamma' - \gamma'$ z dowodu twierdzenia Laurenta.}
+\label{z5w:fig-laurent}
+\end{figure}
+
+\begin{dow}[Szkic dowodu]
+Ustalmy $z \in P$ i dobierzmy $r', R'$ tak, aby $r < r' < \abs{z - z_0} < R' < R$. Rozważmy podpierścień $P' = \setof{w \in \C}{r' < \abs{w - z_0} < R'}$, którego domknięcie $\overline{P'}$ zawiera się w $P$ (rys.~\ref{z5w:fig-laurent}). Niech $\Gamma' = \setof{\zeta}{\abs{\zeta - z_0} = R'}$ oraz $\gamma' = \setof{\zeta}{\abs{\zeta - z_0} = r'}$ będą okręgami zorientowanymi dodatnio. Wówczas dodatnio zorientowany brzeg $\partial P'$ ma postać $\partial P' = \Gamma' - \gamma'$, więc ze wzoru całkowego Cauchy'ego dla obszaru dwuspójnego $P'$ otrzymujemy
+\[
+  f(z) = \frac{1}{2\pi i} \int_{\partial P'} \frac{f(\zeta)\dxi}{\zeta - z}
+       = \frac{1}{2\pi i} \oint_{\Gamma'} \frac{f(\zeta)\dxi}{\zeta - z}
+       - \frac{1}{2\pi i} \oint_{\gamma'} \frac{f(\zeta)\dxi}{\zeta - z}.
+\]
+
+\textbf{Część $1^\circ$ (całka po okręgu zewnętrznym $\Gamma'$).}
+Dla $\zeta \in \Gamma'$ zachodzi $\abs{\frac{z - z_0}{\zeta - z_0}} = \frac{\abs{z - z_0}}{R'} < 1$. Rozwijając jądro Cauchy'ego w szereg geometryczny, mamy
+\[
+  \frac{1}{\zeta - z}
+  = \frac{1}{(\zeta - z_0)\left(1 - \frac{z - z_0}{\zeta - z_0}\right)}
+  = \frac{1}{\zeta - z_0} \sum_{n=0}^{\infty} \left(\frac{z - z_0}{\zeta - z_0}\right)^n
+  = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}.
+\]
+Szereg ten jest zbieżny jednostajnie względem $\zeta \in \Gamma'$, zatem możemy zamienić kolejność całkowania i sumowania:
+\[
+  \frac{1}{2\pi i} \oint_{\Gamma'} \frac{f(\zeta)\dxi}{\zeta - z}
+  = \sum_{n=0}^{\infty} \underbrace{\left(\frac{1}{2\pi i} \oint_{\Gamma'} \frac{f(\zeta)\dxi}{(\zeta - z_0)^{n+1}}\right)}_{c_n} (z - z_0)^n.
+\]
+
+\textbf{Część $2^\circ$ (całka po okręgu wewnętrznym $\gamma'$).}
+Dla $\zeta \in \gamma'$ mamy $\abs{\frac{\zeta - z_0}{z - z_0}} = \frac{r'}{\abs{z - z_0}} < 1$. Stąd
+\begin{align*}
+  -\frac{1}{\zeta - z}
+  &= \frac{1}{(z - z_0)\left(1 - \frac{\zeta - z_0}{z - z_0}\right)}
+   = (z - z_0)^{-1} \sum_{n=0}^{\infty} \left(\frac{\zeta - z_0}{z - z_0}\right)^n
+   = \sum_{n=0}^{\infty} \frac{(\zeta - z_0)^n}{(z - z_0)^{n+1}}.
+\end{align*}
+Wykonując kolejno podstawienia $n' = -n$ oraz $n'' = n' - 1$ (i wracając do oznaczenia $n$), dostajemy
+\[
+  -\frac{1}{\zeta - z}
+  = \sum_{n'=-\infty}^{0} \frac{(\zeta - z_0)^{-n'}}{(z - z_0)^{-n'+1}}
+  = \sum_{n''=-\infty}^{-1} \frac{(\zeta - z_0)^{-n''-1}}{(z - z_0)^{-n''}}
+  = \sum_{n=-\infty}^{-1} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}.
+\]
+Ponieważ szereg ten zbiega jednostajnie względem $\zeta \in \gamma'$, całkowanie wyraz po wyrazie daje
+\[
+  -\frac{1}{2\pi i} \oint_{\gamma'} \frac{f(\zeta)\dxi}{\zeta - z}
+  = \sum_{n=-\infty}^{-1} \underbrace{\left(\frac{1}{2\pi i} \oint_{\gamma'} \frac{f(\zeta)\dxi}{(\zeta - z_0)^{n+1}}\right)}_{c_n} (z - z_0)^n.
+\]
+Ponieważ dla każdego $n \in \Z$ funkcja $\zeta \mapsto \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ jest holomorficzna w $P$, z twierdzenia Cauchy'ego wynika, że zarówno $\Gamma'$, jak i $\gamma'$ można zastąpić dowolnym dodatnio zorientowanym okręgiem $\gamma = \setof{\zeta}{\abs{\zeta - z_0} = \rho}$ ($r < \rho < R$). Dodanie obu części kończy dowód wzorów~\eqref{z5w:eq-laurent}--\eqref{z5w:eq-laurent-cn}.
+\end{dow}
+
+\begin{rozszerzenie}[uzasadnienie zbieżności niemal jednostajnej i jednoznaczności rozwinięcia Laurenta]
+\textbf{Zbieżność niemal jednostajna.}
+Każdy zwarty podzbiór $K \subs P$ zawiera się w pewnym domkniętym podpierścieniu $K_0 = \setof{z \in \C}{r_1 \mlr \abs{z - z_0} \mlr R_1}$ dla pewnych $r < r_1 < R_1 < R$. Wybierzmy $r' \in (r, r_1)$ i $R' \in (R_1, R)$ oraz oznaczmy $M = \max_{\zeta \in \Gamma' \cup \gamma'} \abs{f(\zeta)}$. Ze wzoru~\eqref{z5w:eq-laurent-cn} i oszacowania całki krzywoliniowej otrzymujemy:
+\begin{itemize}
+  \item dla $n \wlr 0$ (całkując po $\Gamma'$): $\abs{c_n} \mlr \frac{M}{(R')^n}$, więc dla $z \in K_0$ mamy $\abs{c_n (z - z_0)^n} \mlr M \left(\frac{R_1}{R'}\right)^n$;
+  \item dla $n < 0$ (całkując po $\gamma'$): $\abs{c_n} \mlr \frac{M}{(r')^n}$, więc dla $z \in K_0$ mamy $\abs{c_n (z - z_0)^n} \mlr M \left(\frac{r'}{r_1}\right)^{-n}$.
+\end{itemize}
+Ponieważ $\frac{R_1}{R'} < 1$ oraz $\frac{r'}{r_1} < 1$, z kryterium Weierstrassa obie części szeregu Laurenta są zbieżne bezwzględnie i jednostajnie na $K_0$ (a więc i na $K$).
+
+\textbf{Jednoznaczność rozwinięcia.}
+Jeżeli $f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n$ w $P$ (gdzie szereg zbiega niemal jednostajnie w $P$, co dla każdego zbieżnego w pierścieniu szeregu dwustronnie potęgowego zachodzi automatycznie), to mnożąc równość przez $(z - z_0)^{-m-1}$ ($m \in \Z$) i całkując wyraz po wyrazie po dodatnio zorientowanym okręgu $\gamma = \setof{z \in \C}{\abs{z - z_0} = \rho}$ ($r < \rho < R$), otrzymujemy
+\[
+  \frac{1}{2\pi i} \oint_{\gamma} \frac{f(z)\dz}{(z - z_0)^{m+1}}
+  = \sum_{n=-\infty}^{\infty} a_n \cdot \frac{1}{2\pi i} \oint_{\gamma} (z - z_0)^{n-m-1} \dz
+  = a_m,
+\]
+gdyż $\oint_{\gamma} (z - z_0)^k \dz = 2\pi i$ dla $k = -1$ oraz $0$ dla $k \neq -1$. Zatem $a_m = c_m$ dla wszystkich $m \in \Z$.
+\end{rozszerzenie}
+
+% ======================================================================
+\subsection{Klasyfikacja izolowanych punktów osobliwych i twierdzenie Sochockiego}\label{z5w:osobliwosci}
+
+Niech $z_0 \in \C$ będzie \textbf{izolowanym punktem osobliwym} funkcji $f$, tzn.\ niech istnieje promień $R > 0$ taki, że $f$ jest holomorficzna w pierścieniu nakłutym $P(z_0; 0, R) = \setof{z \in \C}{0 < \abs{z - z_0} < R}$ (w samym punkcie $z_0$ funkcja $f$ nie musi być określona ani holomorficzna).
+
+\begin{defi}[typy izolowanych punktów osobliwych]\label{z5w:def-osobliwosci}
+Niech $z_0 \in \C$ będzie izolowanym punktem osobliwym funkcji $f$. Mówimy, że:
+\begin{enumerate}
+  \item $z_0$ jest \textbf{punktem osobliwym usuwalnym} (bądź \textbf{nieistotnym}), jeżeli istnieje skończona granica
+  \[
+    \lim_{z \to z_0} f(z) = a \in \C;
+  \]
+  \item $z_0$ jest \textbf{biegunem} funkcji $f$, jeżeli istnieje granica niewłaściwa (w sensie sfery Riemanna $\Cinf = \C \cup \{\infty\}$)
+  \[
+    \lim_{z \to z_0} f(z) = \infty \qquad \text{(tzn.\ } \lim_{z \to z_0} \abs{f(z)} = +\infty \text{)};
+  \]
+  \item $z_0$ jest \textbf{istotnym punktem osobliwym} funkcji $f$, jeżeli granica $\lim_{z \to z_0} f(z)$ nie istnieje ani w sensie skończonym w $\C$, ani jako $\infty$ w $\Cinf$.
+\end{enumerate}
+\end{defi}
+
+\begin{tw}[charakteryzacja punktów osobliwych przez szereg Laurenta]\label{z5w:tw-char-laurent}
+Niech funkcja $f$ będzie holomorficzna w pierścieniu nakłutym $0 < \abs{z - z_0} < R$ i niech $f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n$ będzie jej rozwinięciem Laurenta w tym pierścieniu. Wówczas:
+\begin{enumerate}
+  \item $z_0$ jest punktem osobliwym usuwalnym $\iff$ rozwinięcie Laurenta nie zawiera części głównej (tzn.\ $c_n = 0$ dla wszystkich $n < 0$):
+  \[
+    f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n;
+  \]
+  \item $z_0$ jest biegunem $\iff$ rozwinięcie Laurenta ma skończoną, niezerową część główną, tzn.\ istnieje dodatnia liczba całkowita $N \in \N_+$ taka, że $c_{-N} \neq 0$ oraz $c_n = 0$ dla wszystkich $n < -N$:
+  \[
+    f(z) = \sum_{n=-N}^{\infty} c_n (z - z_0)^n
+         = \frac{c_{-N}}{(z - z_0)^N} + \frac{c_{-(N-1)}}{(z - z_0)^{N-1}} + \dots + \frac{c_{-1}}{z - z_0} + \sum_{n=0}^{\infty} c_n (z - z_0)^n.
+  \]
+  Liczbę $N$ nazywamy wówczas \textbf{rzędem} (lub \textbf{krotnością}) bieguna $z_0$;
+  \item $z_0$ jest istotnym punktem osobliwym $\iff$ rozwinięcie Laurenta ma nieskończoną część główną (tzn.\ nieskończenie wiele współczynników $c_n$ dla $n < 0$ jest niezerowych).
+\end{enumerate}
+\end{tw}
+
+\begin{rozszerzenie}[dowód twierdzenia~\ref{z5w:tw-char-laurent} oraz twierdzenie Riemanna o osobliwości usuwalnej]
+\textbf{(1)} Implikacja ,,$\Leftarrow$'' jest natychmiastowa: szereg potęgowy $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ definiuje funkcję holomorficzną (więc ciągłą) w całym kole $\abs{z - z_0} < R$, stąd $\lim_{z\to z_0} f(z) = c_0 \in \C$.
+
+Dla dowodu ,,$\Rightarrow$'' wystarczy nawet słabsze założenie (\textbf{twierdzenie Riemanna}): niech $f$ będzie \emph{ograniczona} w pewnym pierścieniu nakłutym $0 < \abs{z - z_0} < r_0$, tzn.\ $\abs{f(z)} \mlr M$ (co w szczególności zachodzi, gdy istnieje skończona granica $\lim_{z\to z_0} f(z)$). Dla dowolnego $\rho \in (0, r_0)$ oraz $n < 0$ ze wzoru~\eqref{z5w:eq-laurent-cn} mamy
+\[
+  \abs{c_n}
+  = \abs{\frac{1}{2\pi i} \oint_{\abs{\zeta - z_0} = \rho} \frac{f(\zeta)\dxi}{(\zeta - z_0)^{n+1}}}
+  \mlr \frac{1}{2\pi} \cdot \frac{M}{\rho^{n+1}} \cdot 2\pi\rho
+  = M \rho^{-n}.
+\]
+Ponieważ $-n \wlr 1$, przechodząc z $\rho \to 0^+$, otrzymujemy $c_n = 0$ dla wszystkich $n < 0$. Po dookreśleniu $f(z_0) := c_0$ funkcja $f$ staje się holomorficzna w $z_0$ (stąd nazwa ,,osobliwość usuwalna'').
+
+\textbf{(2)} Jeżeli część główna jest skończona z $c_{-N} \neq 0$ ($N \wlr 1$), to $f(z) = (z - z_0)^{-N} h(z)$, gdzie $h(z) = \sum_{k=0}^{\infty} c_{k-N} (z - z_0)^k$ jest holomorficzna w kole $\abs{z - z_0} < R$ i spełnia $h(z_0) = c_{-N} \neq 0$. Stąd $\abs{f(z)} = \abs{z - z_0}^{-N} \abs{h(z)} \to +\infty$ przy $z \to z_0$, czyli $\lim_{z\to z_0} f(z) = \infty$.
+
+Odwrotnie, niech $\lim_{z\to z_0} f(z) = \infty$. Wówczas w pewnym pierścieniu $0 < \abs{z - z_0} < r_0$ zachodzi $f(z) \neq 0$, więc funkcja $g(z) = \frac{1}{f(z)}$ jest tam holomorficzna i spełnia $\lim_{z\to z_0} g(z) = 0$. Na mocy punktu~(1) punkt $z_0$ jest osobliwością usuwalną funkcji $g$, a po dookreśleniu $g(z_0) = 0$ funkcja $g$ jest holomorficzna w kole $\abs{z - z_0} < r_0$ i nie znika tożsamościowo. Zatem istnieje najmniejsze $N \wlr 1$ takie, że $g(z) = (z - z_0)^N \tilde{g}(z)$, gdzie $\tilde{g}$ jest holomorficzna i $\tilde{g}(z_0) \neq 0$. Wtedy $f(z) = (z - z_0)^{-N} \frac{1}{\tilde{g}(z)}$ ma skończoną część główną rzędu $N$ (z $c_{-N} = \frac{1}{\tilde{g}(z_0)} \neq 0$).
+
+\textbf{(3)} Ponieważ punkty~(1), (2) i (3) tworzą rozbicie na trzy wzajemnie wykluczające się przypadki zarówno po lewej, jak i po prawej stronie równoważności, punkt~(3) wynika bezpośrednio z punktów~(1) i (2).
+\end{rozszerzenie}
+
+\begin{przyklad}\label{z5w:przyk-osobliwosci}
+Zbadajmy rodzaj punktu osobliwego $z_0$ dla następujących funkcji:
+\begin{enumerate}
+  \item $f(z) = \dfrac{\sin z}{z}$ w punkcie $z_0 = 0$. Ponieważ $\lim_{z\to 0} \frac{\sin z}{z} = 1 \in \C$, a z rozwinięcia $\sin z = z - \frac{z^3}{3!} + \frac{z^5}{5!} - \dots$ dla $z \neq 0$ otrzymujemy
+  \[
+    f(z) = 1 - \frac{z^2}{3!} + \frac{z^4}{5!} - \dots,
+  \]
+  szereg Laurenta nie ma części głównej --- punkt $z_0 = 0$ jest osobliwością usuwalną.
+  \item $f(z) = \dfrac{1}{(z - 5)^2}$ w punkcie $z_0 = 5$. Wyrażenie to jest już samo w sobie rozwinięciem Laurenta wokół $z_0 = 5$ (z $c_{-2} = 1$ jako jedynym niezerowym współczynnikiem), więc funkcja ma biegun rzędu $2$ w punkcie $z_0 = 5$.
+  \item $f(z) = e^{1/z}$ w punkcie $z_0 = 0$. Ponieważ szereg $e^w = \sum_{n=0}^{\infty} \frac{w^n}{n!}$ jest zbieżny w całym $\C$, dla każdego $z \neq 0$ zachodzi
+  \[
+    f(z) = e^{1/z} = \sum_{n=0}^{\infty} \frac{(1/z)^n}{n!} = \sum_{n=-\infty}^{0} \frac{z^n}{(-n)!}.
+  \]
+  Część główna jest nieskończona, zatem $z_0 = 0$ jest istotnym punktem osobliwym.
+\end{enumerate}
+\end{przyklad}
+
+Zachowanie funkcji holomorficznej w pobliżu istotnego punktu osobliwego jest skrajnie nieregularne --- opisuje je klasyczne twierdzenie Sochockiego (w literaturze zachodniej nazywane również twierdzeniem Casoratiego--Weierstrassa).
+
+\begin{tw}[twierdzenie Sochockiego / Casoratiego--Weierstrassa]\label{z5w:tw-sochocki}
+Jeżeli $z_0 \in \C$ jest istotnym punktem osobliwym funkcji $f$ (holomorficznej w $0 < \abs{z - z_0} < R$), to dla każdego $a \in \Cinf = \C \cup \{\infty\}$ istnieje ciąg $(z_n)_{n=1}^{\infty}$ punktów pierścienia $0 < \abs{z_n - z_0} < R$ taki, że
+\[
+  \lim_{n \to \infty} z_n = z_0 \qquad \text{oraz} \qquad \lim_{n \to \infty} f(z_n) = a.
+\]
+Równoważnie: dla każdego $r \in (0, R)$ obraz nakłutego koła $f\big(P(z_0; 0, r)\big)$ jest zbiorem gęstym w $\C$.
+\end{tw}
+
+\begin{rozszerzenie}[dowód twierdzenia Sochockiego i wzmianka o twierdzeniu Picarda]
+\begin{dow}[Dowód twierdzenia~\ref{z5w:tw-sochocki}]
+\emph{Przypadek $a = \infty$.} Gdyby $f$ była ograniczona w pewnym pierścieniu nakłutym $0 < \abs{z - z_0} < r_0$, to z twierdzenia Riemanna o osobliwości usuwalnej punkt $z_0$ byłby osobliwością usuwalną, wbrew założeniu. Zatem dla każdego $n \in \N_+$ istnieje $z_n$ spełniający $0 < \abs{z_n - z_0} < \min(R, 1/n)$ oraz $\abs{f(z_n)} > n$. Wówczas $z_n \to z_0$ i $f(z_n) \to \infty$.
+
+\emph{Przypadek $a \in \C$.} Załóżmy nie wprost, że teza nie zachodzi. Istnieją wtedy liczby $r_0 \in (0, R)$ oraz $\delta > 0$ takie, że $\abs{f(z) - a} \wlr \delta$ dla wszystkich $z$ z pierścienia $0 < \abs{z - z_0} < r_0$. Wówczas funkcja
+\[
+  g(z) = \frac{1}{f(z) - a}
+\]
+jest holomorficzna i ograniczona ($\abs{g(z)} \mlr 1/\delta$) w tym pierścieniu. Na mocy twierdzenia Riemanna punkt $z_0$ jest osobliwością usuwalną dla $g$, więc po dookreśleniu $g(z_0) = \lim_{z\to z_0} g(z)$ funkcja $g$ jest holomorficzna w kole $\abs{z - z_0} < r_0$ (i nie jest tożsamościowo równa $0$, gdyż $g(z) \neq 0$ dla $z \neq z_0$).
+\begin{itemize}
+  \item Jeśli $g(z_0) \neq 0$, to $\lim_{z\to z_0} f(z) = a + \frac{1}{g(z_0)} \in \C$, czyli $z_0$ jest osobliwością usuwalną dla $f$.
+  \item Jeśli $g(z_0) = 0$, to $\lim_{z\to z_0} f(z) = \lim_{z\to z_0} \left(a + \frac{1}{g(z)}\right) = \infty$, czyli $z_0$ jest biegunem funkcji $f$.
+\end{itemize}
+W obu przypadkach otrzymujemy sprzeczność z tym, że $z_0$ jest istotnym punktem osobliwym funkcji $f$.
+\end{dow}
+
+\emph{Uwaga (wielkie twierdzenie Picarda).} W istocie zachodzi znacznie silniejszy wynik: w każdym nakłutym otoczeniu istotnego punktu osobliwego funkcja $f$ przyjmuje \emph{każdą} wartość z $\C$ nieskończenie wiele razy, z wyjątkiem co najwyżej jednej wartości (dla $e^{1/z}$ tą jedyną wartością pomijaną jest $0$).
+\end{rozszerzenie}
+
+\begin{przyklad}[ilustracja twierdzenia Sochockiego dla $f(z) = e^{1/z}$]\label{z5w:przyk-sochocki}
+Dla funkcji $f(z) = e^{1/z}$ i jej istotnego punktu osobliwego $z_0 = 0$ rozważmy różne ciągi $z_n \to 0$ ($n \in \N_+$):
+\begin{enumerate}
+  \item $z_n = \dfrac{1}{n}$: wówczas $f(z_n) = e^n \xrightarrow{n\to\infty} +\infty$, czyli $\lim_{n\to\infty} f(z_n) = \infty$;
+  \item $z_n = -\dfrac{1}{n}$: wówczas $f(z_n) = e^{-n} \xrightarrow{n\to\infty} 0$, czyli $\lim_{n\to\infty} f(z_n) = 0$;
+  \item $z_n = \dfrac{1}{2\pi i n}$: wówczas $f(z_n) = e^{2\pi i n} = 1$, więc $\lim_{n\to\infty} f(z_n) = 1$.
+\end{enumerate}
+Ogólniej, dla dowolnego $a \in \C \setminus \{0\}$ ciąg $z_n = \frac{1}{\Log a + 2\pi i n}$ spełnia $z_n \to 0$ oraz $f(z_n) = a$.
+\end{przyklad}
+
+% ======================================================================
+\subsection{Zera funkcji holomorficznych a bieguny}\label{z5w:zera-bieguny}
+
+\begin{defi}[zero rzędu $N$]\label{z5w:def-zero}
+Niech funkcja $f$ będzie holomorficzna w pewnym otoczeniu punktu $z_0 \in \C$ i niech $f(z_0) = 0$. Mówimy, że $z_0$ jest \textbf{zerem rzędu} (lub \textbf{krotności}) $N \in \N_+$ funkcji $f$, jeżeli istnieje otoczenie punktu $z_0$ oraz funkcja $g$ holomorficzna w tym otoczeniu taka, że:
+\begin{enumerate}
+  \item $g(z_0) \neq 0$,
+  \item $f(z) = (z - z_0)^N g(z)$ dla każdego $z$ z tego otoczenia.
+\end{enumerate}
+\end{defi}
+
+\begin{tw}[związek między zerami a biegunami]\label{z5w:tw-zera-bieguny}
+Niech funkcja $f$ będzie holomorficzna w pewnym otoczeniu punktu $z_0 \in \C$. Wówczas $f$ ma w punkcie $z_0$ zero rzędu $N \in \N_+$ wtedy i tylko wtedy, gdy funkcja $\dfrac{1}{f}$ ma w punkcie $z_0$ biegun rzędu $N$.
+\end{tw}
+
+\begin{dow}
+\emph{Implikacja ,,$\Rightarrow$''.}
+Załóżmy, że $z_0$ jest zerem rzędu $N$ funkcji $f$, czyli $f(z) = (z - z_0)^N g(z)$ w pewnym otoczeniu $U$ punktu $z_0$, gdzie $g$ jest holomorficzna w $U$ oraz $g(z_0) \neq 0$. Z ciągłości funkcji $g$ istnieje koło otwarte $K(z_0, r) \subs U$ takie, że $g(z) \neq 0$ dla wszystkich $z \in K(z_0, r)$. Wówczas funkcja $\frac{1}{g}$ jest holomorficzna w $K(z_0, r)$, więc rozwija się tam w szereg Taylora
+\[
+  \frac{1}{g(z)} = \sum_{n=0}^{\infty} c_n (z - z_0)^n, \qquad \text{gdzie } c_0 = \frac{1}{g(z_0)} \neq 0
+\]
+(gdyby $c_0 = 0$, to $\frac{1}{g(z_0)} = 0$, co jest niemożliwe przy $g(z_0) \in \C \setminus \{0\}$). Stąd dla każdego $z \in K(z_0, r) \setminus \{z_0\}$ otrzymujemy rozwinięcie Laurenta
+\[
+  \frac{1}{f(z)} = \frac{1}{(z - z_0)^N} \cdot \frac{1}{g(z)}
+                 = \frac{1}{(z - z_0)^N} \sum_{n=0}^{\infty} c_n (z - z_0)^n
+                 = \frac{c_0}{(z - z_0)^N} + \frac{c_1}{(z - z_0)^{N-1}} + \dots
+\]
+Ponieważ $c_0 \neq 0$, na mocy twierdzenia~\ref{z5w:tw-char-laurent} funkcja $\frac{1}{f}$ ma w punkcie $z_0$ biegun rzędu $N$.
+
+\emph{Implikacja ,,$\Leftarrow$''} (szczegółowe uzasadnienie w ramce poniżej).
+\end{dow}
+
+\begin{rozszerzenie}[pełny dowód implikacji ,,$\Leftarrow$'' oraz charakteryzacja rzędu zera przez pochodne]
+\textbf{Dowód implikacji ,,$\Leftarrow$'' w twierdzeniu~\ref{z5w:tw-zera-bieguny}.}
+Niech $\frac{1}{f}$ ma w punkcie $z_0$ biegun rzędu $N \in \N_+$. Z twierdzenia~\ref{z5w:tw-char-laurent} w pewnym nakłutym kole $0 < \abs{z - z_0} < r$ zachodzi
+\[
+  \frac{1}{f(z)} = \frac{1}{(z - z_0)^N} h(z),
+\]
+gdzie $h(z) = \sum_{k=0}^{\infty} d_k (z - z_0)^k$ jest holomorficzna w kole $\abs{z - z_0} < r$ oraz $h(z_0) = d_0 \neq 0$. Zmniejszając w razie potrzeby promień $r > 0$ tak, aby $h(z) \neq 0$ dla $\abs{z - z_0} < r$, otrzymujemy funkcję holomorficzną $g(z) := \frac{1}{h(z)}$ w kole $\abs{z - z_0} < r$, spełniającą $g(z_0) = \frac{1}{d_0} \neq 0$ oraz $f(z) = (z - z_0)^N g(z)$ dla $0 < \abs{z - z_0} < r$. Z ciągłości funkcji $f$ w $z_0$ równość ta zachodzi również dla $z = z_0$ (w szczególności $f(z_0) = 0$), zatem $z_0$ jest zerem rzędu $N$ funkcji $f$.
+
+\textbf{Charakteryzacja rzędu zera przez pochodne.}
+Rozwijając $f$ w szereg Taylora w otoczeniu $z_0$, tzn.\ $f(z) = \sum_{k=0}^{\infty} \frac{f^{(k)}(z_0)}{k!}(z - z_0)^k$, widzimy natychmiast, że $z_0$ jest zerem rzędu $N$ funkcji $f$ wtedy i tylko wtedy, gdy
+\[
+  f(z_0) = f'(z_0) = \dots = f^{(N-1)}(z_0) = 0 \qquad \text{oraz} \qquad f^{(N)}(z_0) \neq 0.
+\]
+\end{rozszerzenie}
+
+% ======================================================================
+\subsection{Residua, twierdzenie o residuach i wzory rachunkowe}\label{z5w:residua}
+
+\begin{defi}[residuum w punkcie skończonym]\label{z5w:def-res}
+Niech funkcja $f$ będzie holomorficzna w pierścieniu nakłutym $\setof{z \in \C}{0 < \abs{z - z_0} < R}$ ($R > 0$). \textbf{Residuum} funkcji $f$ w punkcie $z_0$ określamy wzorem
+\begin{equation}\label{z5w:eq-def-res}
+  \Res_{z_0} f = \Res_{z=z_0} f(z) := \frac{1}{2\pi i} \oint_{\gamma_r} f(z)\dz,
+\end{equation}
+gdzie $\gamma_r = \setof{z \in \C}{\abs{z - z_0} = r}$ jest dodatnio zorientowanym okręgiem o dowolnym promieniu $r \in (0, R)$.
+\end{defi}
+
+\begin{uwaga}[niezależność residuum od promienia $r$]\label{z5w:uw-niezal-r}
+Wartość całki we wzorze~\eqref{z5w:eq-def-res} nie zależy od wyboru promienia $r \in (0, R)$. Rzeczywiście, dla dowolnych $0 < r < r' < R$ funkcja $f$ jest holomorficzna w otoczeniu domkniętego pierścienia $\overline{P} = \setof{z \in \C}{r \mlr \abs{z - z_0} \mlr r'}$ (rys.~\ref{z5w:fig-res-r}). Ponieważ dodatnio zorientowany brzeg pierścienia to $\partial P = \gamma_{r'} - \gamma_r$, z twierdzenia Cauchy'ego mamy
+\[
+  0 = \int_{\partial P} f(z)\dz = \oint_{\gamma_{r'}} f(z)\dz - \oint_{\gamma_r} f(z)\dz,
+\]
+skąd $\oint_{\gamma_r} f(z)\dz = \oint_{\gamma_{r'}} f(z)\dz$.
+\end{uwaga}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=1.0,
+  >=Stealth,
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5pt]}}}
+  }
+]
+  \fill[blue!7, even odd rule] (0,0) circle (1.75) (0,0) circle (0.85);
+  % Zewnętrzny okrąg dodatnio, wewnętrzny w \partial P ujemnie
+  \draw[thick, blue!60!black, midarrow=0.18, midarrow=0.68] (0,0) circle (1.75);
+  \draw[thick, red!65!black, postaction={decorate}, decoration={markings, mark=at position 0.35 with {\arrowreversed{Stealth[length=5pt]}}}] (0,0) circle (0.85);
+
+  \fill (0,0) circle (1.5pt) node[below left=1pt] {$z_0$};
+  \draw[->] (0,0) -- (70:0.85) node[midway, left] {$r$};
+  \draw[->] (0,0) -- (15:1.75) node[pos=0.72, below] {$r'$};
+
+  \node[blue!60!black] at (-135:2.02) {$\gamma_{r'}$};
+  \node[red!65!black] at (-55:1.18) {$-\gamma_r$};
+  \node at (130:1.30) {$P$};
+\end{tikzpicture}
+\caption{Pierścień $P = \setof{z}{r < \abs{z - z_0} < r'}$ o dodatnio zorientowanym brzegu $\partial P = \gamma_{r'} - \gamma_r$, ilustrujący niezależność residuum od promienia.}
+\label{z5w:fig-res-r}
+\end{figure}
+
+\begin{tw}[związek residuum z szeregiem Laurenta]\label{z5w:tw-res-c1}
+Jeżeli funkcja $f$ jest holomorficzna w pierścieniu nakłutym $0 < \abs{z - z_0} < R$ i ma w nim rozwinięcie Laurenta $f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n$, to
+\[
+  \Res_{z_0} f = c_{-1}.
+\]
+\end{tw}
+
+\begin{dow}
+Dla ustalonego $r \in (0, R)$ sparametryzujmy dodatnio zorientowany okrąg $\gamma_r$ jako $z(t) = z_0 + r e^{it}$, $t \in [0, 2\pi]$, skąd $\dz = i r e^{it}\dt$. Dla każdego $n \in \Z$ obliczamy:
+\[
+  \oint_{\gamma_r} (z - z_0)^n \dz
+  = i r^{n+1} \int_0^{2\pi} e^{i(n+1)t} \dt
+  = \begin{cases}
+      i r^{n+1} \left.\dfrac{e^{i(n+1)t}}{i(n+1)}\right|_{0}^{2\pi} = 0, & \text{gdy } n \neq -1, \\[10pt]
+      i r^0 \cdot 2\pi = 2\pi i, & \text{gdy } n = -1.
+    \end{cases}
+\]
+Ponieważ szereg Laurenta zbiega jednostajnie na okręgu $\gamma_r$, możemy całkować go wyraz po wyrazie:
+\[
+  \Res_{z_0} f
+  = \frac{1}{2\pi i} \oint_{\gamma_r} \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n \dz
+  = \frac{1}{2\pi i} \sum_{n=-\infty}^{\infty} c_n \oint_{\gamma_r} (z - z_0)^n \dz
+  = \frac{1}{2\pi i} \cdot c_{-1} \cdot 2\pi i = c_{-1}.
+\]
+(Równość ta wynika też natychmiast ze wzoru~\eqref{z5w:eq-laurent-cn} podstawionego dla $n = -1$.)
+\end{dow}
+
+\begin{tw}[twierdzenie Cauchy'ego o residuach]\label{z5w:tw-residua}
+Niech $D \subs \C$ będzie obszarem ograniczonym, którego brzeg $\partial D$ składa się ze skończonej liczby rozłącznych, zamkniętych, kawałkami gładkich krzywych Jordana, zorientowanych dodatnio względem $D$. Załóżmy, że funkcja $f$ jest holomorficzna w $D \setminus \{z_1, z_2, \dots, z_n\}$ (gdzie $z_1, \dots, z_n \in D$ są parami różnymi punktami osobliwymi) oraz ciągła w $\overline{D} \setminus \{z_1, z_2, \dots, z_n\}$. Wówczas
+\begin{equation}\label{z5w:eq-tw-res}
+  \oint_{\partial D} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f.
+\end{equation}
+\end{tw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=1.0,
+  >=Stealth,
+  ccwarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5.5pt]}}}
+  },
+  cwarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrowreversed{Stealth[length=5.5pt]}}}
+  }
+]
+  % Obszar D (wielospójny, z otworem jak na s. 8)
+  \draw[thick, blue!65!black, fill=blue!6, ccwarrow=0.08, ccwarrow=0.35, ccwarrow=0.62, ccwarrow=0.88]
+    plot[smooth cycle, tension=0.75] coordinates {(-2.2,-0.5) (-1.4,-1.85) (1.2,-1.9) (2.3,-0.4) (1.8,1.65) (-0.6,1.95) (-2.1,1.0)};
+
+  % Otwór wewnętrzny w D (zorientowany ujemnie dla \partial D)
+  \draw[thick, blue!65!black, fill=white, cwarrow=0.25]
+    plot[smooth cycle, tension=0.8] coordinates {(0.7,0.85) (1.45,0.75) (1.55,1.25) (0.85,1.35)};
+
+  % Wycięte koła wokół z_1 i z_n
+  \draw[thick, red!65!black, fill=white, cwarrow=0.20, cwarrow=0.70] (-0.85,0.70) circle (0.52);
+  \fill (-0.85,0.70) circle (1.5pt) node[below=1pt] {$z_1$};
+  \node[red!65!black, right=1pt] at (-0.33,0.80) {$-\gamma_1$};
+
+  \draw[thick, red!65!black, fill=white, cwarrow=0.20, cwarrow=0.70] (0.25,-0.95) circle (0.52);
+  \fill (0.25,-0.95) circle (1.5pt) node[below=1pt] {$z_n$};
+  \node[red!65!black, right=1pt] at (0.77,-0.85) {$-\gamma_n$};
+
+  % Kropki pośrednie
+  \node[rotate=-40] at (-0.30,-0.12) {$\dots$};
+
+  % Etykiety D i \partial D
+  \node[blue!65!black, font=\bfseries] at (-1.65,-0.35) {$D'$};
+  \node[blue!65!black] at (2.32,1.62) {$\partial D$};
+\end{tikzpicture}
+\caption{Obszar pomocniczy $D' = D \setminus \bigcup_{k=1}^{n} \overline{K(z_k, r_k)}$ w dowodzie twierdzenia o residuach.}
+\label{z5w:fig-tw-res}
+\end{figure}
+
+\begin{dow}
+Wybierzmy promienie $r_1, \dots, r_n > 0$ tak małe, aby koła domknięte $\overline{K(z_k, r_k)}$ były parami rozłączne i zawarte w $D$. Rozważmy obszar pomocniczy
+\[
+  D' = D \setminus \bigcup_{k=1}^{n} \overline{K(z_k, r_k)}
+\]
+(rys.~\ref{z5w:fig-tw-res}). Oznaczmy przez $\gamma_k = \setof{z \in \C}{\abs{z - z_k} = r_k}$ okręgi zorientowane \emph{dodatnio}. Wówczas dodatnio zorientowany brzeg obszaru $D'$ ma postać $\partial D' = \partial D - \sum_{k=1}^{n} \gamma_k$. Funkcja $f$ jest holomorficzna w $D'$ i ciągła na $\overline{D'}$, więc na mocy twierdzenia Cauchy'ego dla obszarów wielospójnych $\oint_{\partial D'} f(z)\dz = 0$, skąd
+\[
+  \oint_{\partial D} f(z)\dz
+  = \underbrace{\oint_{\partial D'} f(z)\dz}_{=\,0} + \sum_{k=1}^{n} \oint_{\gamma_k} f(z)\dz
+  = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f. \qedhere
+\]
+\end{dow}
+
+\begin{przyklad}\label{z5w:przyk-z2plus1}
+Obliczyć całkę $\displaystyle\oint_{\gamma} \frac{\dz}{z^2 + 1}$, gdzie $\gamma = \setof{z \in \C}{\abs{z} = 2}$ jest dodatnio zorientowanym okręgiem o środku $0$ i promieniu $2$ (rys.~\ref{z5w:fig-przyk-kontury}a).
+\end{przyklad}
+
+\begin{rozw}
+Funkcja podcałkowa $f(z) = \frac{1}{z^2 + 1} = \frac{1}{(z - i)(z + i)}$ ma dwa punkty osobliwe (bieguny proste) $z_1 = i$ oraz $z_2 = -i$; oba leżą wewnątrz okręgu $\gamma$, gdyż $\abs{\pm i} = 1 < 2$. Obliczmy residua dwoma sposobami.
+
+\textbf{Sposób~I (rozkład na ułamki proste).}
+Szukamy stałych $A, B \in \C$ takich, że
+\[
+  \frac{1}{z^2 + 1} = \frac{A}{z - i} + \frac{B}{z + i} = \frac{A(z + i) + B(z - i)}{z^2 + 1}.
+\]
+Porównując współczynniki w liczniku, dostajemy $A + B = 0$ oraz $i(A - B) = 1$, skąd $A = \frac{1}{2i} = -\frac{i}{2}$ i $B = \frac{i}{2}$, czyli
+\[
+  f(z) = \frac{-i/2}{z - i} + \frac{i/2}{z + i}.
+\]
+Ponieważ $\frac{i/2}{z + i}$ jest holomorficzna w otoczeniu $i$, a $\frac{-i/2}{z - i}$ w otoczeniu $-i$, odczytujemy bezpośrednio $\Res_i f = -\frac{i}{2}$ oraz $\Res_{-i} f = \frac{i}{2}$. Z twierdzenia o residuach:
+\[
+  \oint_{\gamma} \frac{\dz}{z^2 + 1} = 2\pi i \left(\Res_i f + \Res_{-i} f\right) = 2\pi i \left(-\frac{i}{2} + \frac{i}{2}\right) = 0.
+\]
+
+\textbf{Sposób~II (lokalne przedstawienie $f(z) = \frac{g(z)}{z - z_0}$).}
+Dla $z_0 = i$ piszemy $f(z) = \frac{1}{z - i} g_1(z)$, gdzie $g_1(z) = \frac{1}{z + i}$ jest holomorficzna w otoczeniu punktu $i$. Rozwijając $g_1$ w szereg Taylora w potęgach $(z - i)$:
+\[
+  g_1(z) = c_0 + c_1 (z - i) + c_2 (z - i)^2 + \dots, \qquad c_0 = g_1(i) = \frac{1}{2i} = -\frac{i}{2},
+\]
+otrzymujemy $f(z) = \frac{c_0}{z - i} + c_1 + \dots$, a więc $\Res_i f = c_0 = -\frac{i}{2}$.
+
+Analogicznie dla $z_0 = -i$ piszemy $f(z) = \frac{1}{z + i} g_2(z)$, gdzie $g_2(z) = \frac{1}{z - i}$ jest holomorficzna w otoczeniu punktu $-i$. Rozwijając $g_2$ w potęgach $(z + i)$:
+\[
+  g_2(z) = d_0 + d_1 (z + i) + d_2 (z + i)^2 + \dots, \qquad d_0 = g_2(-i) = \frac{1}{-2i} = \frac{i}{2},
+\]
+skąd $\Res_{-i} f = d_0 = \frac{i}{2}$ i ponownie $\oint_{\gamma} f(z)\dz = 2\pi i \left(-\frac{i}{2} + \frac{i}{2}\right) = 0$.
+\end{rozw}
+
+\subsubsection*{Wzory na obliczanie residuów w biegunach}
+
+\begin{tw}[wzory na residua w biegunach]\label{z5w:tw-wzory-res}
+Niech $z_0 \in \C$ będzie izolowanym punktem osobliwym funkcji $f$.
+\begin{enumerate}
+  \item \textbf{Biegun I rzędu (biegun prosty).} Jeżeli $z_0$ jest biegunem I rzędu funkcji $f$, to
+  \begin{equation}\label{z5w:eq-res-1}
+    \Res_{z_0} f = \lim_{z \to z_0} (z - z_0) f(z).
+  \end{equation}
+  \item \textbf{Biegun $N$-tego rzędu.} Jeżeli $z_0$ jest biegunem rzędu $N \in \N_+$ (lub rzędu co najwyżej $N$) funkcji $f$, to po dookreśleniu funkcji $g(z) := (z - z_0)^N f(z)$ w punkcie $z_0$ w sposób holomorficzny zachodzi
+  \begin{equation}\label{z5w:eq-res-N}
+    \Res_{z_0} f = \frac{g^{(N-1)}(z_0)}{(N-1)!}
+                 = \frac{1}{(N-1)!} \lim_{z \to z_0} \frac{\dd^{N-1}}{\dd z^{N-1}} \Big[(z - z_0)^N f(z)\Big].
+  \end{equation}
+  \item \textbf{Iloraz funkcji holomorficznych przy prostym zerze mianownika.} Jeżeli $f(z) = \dfrac{\varphi(z)}{\psi(z)}$, gdzie obie funkcje $\varphi$ i $\psi$ są holomorficzne w pewnym otoczeniu punktu $z_0$, przy czym $\psi(z_0) = 0$, $\psi'(z_0) \neq 0$ oraz $\varphi(z_0) \neq 0$, to $z_0$ jest biegunem I rzędu funkcji $f$ oraz
+  \begin{equation}\label{z5w:eq-res-iloraz}
+    \Res_{z_0} f = \frac{\varphi(z_0)}{\psi'(z_0)}.
+  \end{equation}
+\end{enumerate}
+\end{tw}
+
+\begin{dow}
+\textbf{(1)} Skoro $z_0$ jest biegunem I rzędu, to $f(z) = \frac{c_{-1}}{z - z_0} + c_0 + c_1(z - z_0) + \dots$ dla $0 < \abs{z - z_0} < r$. Stąd
+\[
+  g(z) := (z - z_0) f(z) = c_{-1} + c_0 (z - z_0) + c_1 (z - z_0)^2 + \dots,
+\]
+więc $\lim_{z \to z_0} (z - z_0) f(z) = c_{-1} = \Res_{z_0} f$.
+
+\textbf{(2)} Jeżeli $z_0$ jest biegunem rzędu $N$, to $f(z) = \sum_{n=-N}^{\infty} c_n (z - z_0)^n$, skąd dla $0 < \abs{z - z_0} < r$:
+\[
+  g(z) = (z - z_0)^N f(z) = c_{-N} + c_{-(N-1)} (z - z_0) + \dots + c_{-1} (z - z_0)^{N-1} + c_0 (z - z_0)^N + \dots
+\]
+Po dookreśleniu $g(z_0) = c_{-N}$ funkcja $g$ jest holomorficzna w kole $\abs{z - z_0} < r$, a współczynnik przy $(z - z_0)^{N-1}$ w jej szeregu Taylora wynosi $c_{-1} = \frac{g^{(N-1)}(z_0)}{(N-1)!}$. (Zauważmy, że wzór pozostaje prawdziwy również wtedy, gdy $z_0$ jest biegunem rzędu $m < N$ lub osobliwością usuwalną --- wówczas jedynie $c_{-N} = \dots = c_{-(m+1)} = 0$.)
+
+\textbf{(3)} Z założeń $\psi(z_0) = 0$ i $\psi'(z_0) \neq 0$ szereg Taylora funkcji $\psi$ ma postać $\psi(z) = c_1(z - z_0) + c_2(z - z_0)^2 + \dots$, gdzie $c_1 = \psi'(z_0) \neq 0$, natomiast $\varphi(z) = a_0 + a_1(z - z_0) + \dots$, gdzie $a_0 = \varphi(z_0) \neq 0$. Stąd funkcja $\frac{\psi}{\varphi}$ ma w punkcie $z_0$ zero I rzędu, więc na mocy twierdzenia~\ref{z5w:tw-zera-bieguny} jej odwrotność $f = \frac{\varphi}{\psi}$ ma w $z_0$ biegun I rzędu. Korzystając z punktu~(1), obliczamy:
+\[
+  \Res_{z_0} f
+  = \lim_{z \to z_0} (z - z_0) \frac{\varphi(z)}{\psi(z)}
+  = \lim_{z \to z_0} \frac{\varphi(z)}{\dfrac{\psi(z) - \psi(z_0)}{z - z_0}}
+  = \frac{\varphi(z_0)}{\psi'(z_0)}. \qedhere
+\]
+\end{dow}
+
+\begin{rozszerzenie}[uwaga o przypadku $\varphi(z_0) = 0$ we wzorze~\eqref{z5w:eq-res-iloraz}]
+Jeżeli $\varphi, \psi$ są holomorficzne w otoczeniu $z_0$, $\psi(z_0) = 0$, $\psi'(z_0) \neq 0$, a ponadto $\varphi(z_0) = 0$, to punkt $z_0$ nie jest biegunem, lecz osobliwością usuwalną funkcji $f = \frac{\varphi}{\psi}$ (bo $\lim_{z\to z_0} \frac{\varphi(z)}{\psi(z)} = \frac{\varphi'(z_0)}{\psi'(z_0)} \in \C$). Wówczas $\Res_{z_0} f = 0$, zatem wzór $\Res_{z_0} \frac{\varphi}{\psi} = \frac{\varphi(z_0)}{\psi'(z_0)}$ formalnie nadal daje poprawną wartość $0$.
+\end{rozszerzenie}
+
+\begin{przyklad}[obliczanie całek konturowych z użyciem wzorów na residua]\label{z5w:przyk-calki-abc}
+Obliczyć następujące całki (wszystkie okręgi zorientowane są dodatnio; rys.~\ref{z5w:fig-przyk-kontury}):
+\begin{enumerate}[label=\alph*)]
+  \item $\displaystyle\oint_{\abs{z - 1} = 1{,}1} \frac{z^2 + 1}{z^2 (z^2 + 4)} \dz$,
+  \item $\displaystyle\oint_{\abs{z + i} = 2} \frac{\cos z}{(z^2 + 4)^2} \dz$,
+  \item $\displaystyle\oint_{\abs{z - 1} = 2} \frac{\dz}{(e^z - 1)\cos z}$.
+\end{enumerate}
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.64,
+  >=Stealth,
+  ccw/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=4.5pt]}}}
+  }
+]
+  % (a) |z| = 2 z biegunami +-i
+  \begin{scope}[xshift=-7.4cm]
+    \draw[->] (-2.7,0) -- (2.7,0) node[right] {$x$};
+    \draw[->] (0,-2.7) -- (0,2.7) node[above] {$y$};
+    \draw[thick, blue!65!black, ccw=0.15] (0,0) circle (2.0);
+    \fill[red!70!black] (0,1) circle (2.2pt) node[right=2pt] {$i$};
+    \fill[red!70!black] (0,-1) circle (2.2pt) node[right=2pt] {$-i$};
+    \node[below] at (0,-3.55) {\small (a) $\abs{z} = 2$};
+  \end{scope}
+
+  % (b) |z-1| = 1.1 z 0 wewnątrz i +-2i na zewnątrz
+  \begin{scope}[xshift=-0.4cm]
+    \draw[->] (-1.3,0) -- (3.2,0) node[right] {$x$};
+    \draw[->] (0,-2.7) -- (0,2.7) node[above] {$y$};
+    \draw[thick, blue!65!black, ccw=0.15] (1,0) circle (1.1);
+    \fill (1,0) circle (1.8pt) node[below=2pt] {$1$};
+    \fill[red!70!black] (0,0) circle (2.2pt) node[above left=1pt] {$0$};
+    \draw[red!70!black, thick] (0,2) circle (2.2pt) node[right=2pt] {$2i$};
+    \draw[red!70!black, thick] (0,-2) circle (2.2pt) node[right=2pt] {$-2i$};
+    \node[below] at (0.9,-3.55) {\small (b) $\abs{z - 1} = 1{,}1$};
+  \end{scope}
+
+  % (c) |z+i| = 2 z -2i wewnątrz i 2i na zewnątrz
+  \begin{scope}[xshift=7.0cm]
+    \draw[->] (-2.6,0) -- (2.6,0) node[right] {$x$};
+    \draw[->] (0,-3.4) -- (0,2.6) node[above] {$y$};
+    \draw[thick, blue!65!black, ccw=0.15] (0,-1) circle (2.0);
+    \fill (0,-1) circle (1.8pt) node[right=2pt] {$-i$};
+    \fill[red!70!black] (0,-2) circle (2.2pt) node[right=2pt] {$-2i$};
+    \draw[red!70!black, thick] (0,2) circle (2.2pt) node[right=2pt] {$2i$};
+    \node[below] at (0,-3.55) {\small (c) $\abs{z + i} = 2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Kontury całkowania i położenie biegunów (kropki pełne --- wewnątrz konturu, puste --- na zewnątrz) w przykładach~\ref{z5w:przyk-z2plus1} oraz~\ref{z5w:przyk-calki-abc}a--b.}
+\label{z5w:fig-przyk-kontury}
+\end{figure}
+
+\begin{rozw}
+\begin{enumerate}[label=\alph*)]
+  \item Funkcja $f(z) = \dfrac{z^2 + 1}{z^2 (z^2 + 4)}$ ma bieguny w punktach $z = 0$ (rzędu $2$) oraz $z = \pm 2i$ (rzędu $1$). Sprawdzamy, które leżą wewnątrz okręgu $\abs{z - 1} = 1{,}1$:
+  \[
+    \abs{0 - 1} = 1 < 1{,}1 \quad (\text{wewnątrz}), \qquad
+    \abs{\pm 2i - 1} = \sqrt{5} \approx 2{,}24 > 1{,}1 \quad (\text{na zewnątrz}).
+  \]
+  Stosujemy wzór~\eqref{z5w:eq-res-N} dla $N = 2$ i $z_0 = 0$. Dla $g(z) = z^2 f(z) = \frac{z^2 + 1}{z^2 + 4}$ mamy
+  \[
+    g'(z) = \frac{2z(z^2 + 4) - (z^2 + 1)\cdot 2z}{(z^2 + 4)^2}
+          = \frac{6z}{(z^2 + 4)^2}, \qquad g'(0) = 0.
+  \]
+  Zatem $\Res_0 f = \frac{g'(0)}{1!} = 0$, a stąd
+  \[
+    \oint_{\abs{z - 1} = 1{,}1} \frac{z^2 + 1}{z^2 (z^2 + 4)} \dz = 2\pi i \Res_0 f = 0.
+  \]
+  (Zauważmy również, że $f(-z) = f(z)$ jest funkcją parzystą, więc wszystkie nieparzyste współczynniki jej szeregu Laurenta wokół $0$ --- w tym $c_{-1}$ --- znikają.)
+
+  \item Funkcja $f(z) = \dfrac{\cos z}{(z^2 + 4)^2} = \dfrac{\cos z}{(z - 2i)^2 (z + 2i)^2}$ ma dwa bieguny II rzędu w punktach $z_1 = 2i$ oraz $z_2 = -2i$ (ponieważ $\cos(\pm 2i) = \cosh 2 \neq 0$). Sprawdzamy położenie względem okręgu $\abs{z + i} = 2$:
+  \[
+    \abs{2i + i} = 3 > 2 \quad (\text{na zewnątrz}), \qquad
+    \abs{-2i + i} = 1 < 2 \quad (\text{wewnątrz}).
+  \]
+  Z twierdzenia o residuach całka wynosi $2\pi i \Res_{-2i} f$. Korzystając ze wzoru~\eqref{z5w:eq-res-N} dla $N = 2$, wprowadzamy $g(z) = (z + 2i)^2 f(z) = \frac{\cos z}{(z - 2i)^2}$ i różniczkujemy:
+  \[
+    g'(z) = \frac{-\sin(z)(z - 2i)^2 - \cos(z)\cdot 2(z - 2i)}{(z - 2i)^4}
+          = \frac{-\sin(z)(z - 2i) - 2\cos z}{(z - 2i)^3}.
+  \]
+  Podstawiając $z = -2i$ (przy czym $(-4i)^3 = -64 i^3 = 64i$, $\sin(-2i) = \frac{e^2 - e^{-2}}{2i}$ oraz $\cos(-2i) = \frac{e^2 + e^{-2}}{2}$), otrzymujemy
+  \begin{align*}
+    \Res_{-2i} f = g'(-2i)
+    &= \frac{-\sin(-2i)(-4i) - 2\cos(-2i)}{(-4i)^3} \\
+    &= \frac{\dfrac{-e^2 + e^{-2}}{2i} \cdot (-4i) - 2 \cdot \dfrac{e^2 + e^{-2}}{2}}{64i} \\
+    &= \frac{2e^2 - 2e^{-2} - e^2 - e^{-2}}{64i}
+     = \frac{e^2 - 3e^{-2}}{64i}.
+  \end{align*}
+  Ostatecznie
+  \[
+    \oint_{\abs{z + i} = 2} \frac{\cos z}{(z^2 + 4)^2} \dz
+    = 2\pi i \cdot \frac{e^2 - 3e^{-2}}{64i}
+    = \frac{e^2 - 3e^{-2}}{32}\pi.
+  \]
+
+  \item Mianownik funkcji $f(z) = \dfrac{1}{(e^z - 1)\cos z}$, czyli $\psi(z) = (e^z - 1)\cos z$, zeruje się wtedy i tylko wtedy, gdy:
+  \begin{itemize}
+    \item $e^z - 1 = 0 \iff z = 2k\pi i$ ($k \in \Z$): dla $k = 0$ mamy $\abs{0 - 1} = 1 < 2$ (wewnątrz), a dla $\abs{k} \wlr 1$ mamy $\abs{2k\pi i - 1} = \sqrt{1 + 4k^2\pi^2} > 2$ (na zewnątrz);
+    \item $\cos z = 0 \iff z = \frac{\pi}{2} + k\pi$ ($k \in \Z$): dla $k = 0$ mamy $\abs{\frac{\pi}{2} - 1} \approx 0{,}57 < 2$ (wewnątrz), a dla $k = -1$ mamy $\abs{-\frac{\pi}{2} - 1} \approx 2{,}57 > 2$ oraz dla $k \wlr 1$ jest $\abs{\frac{\pi}{2} + k\pi - 1} > 3{,}7 > 2$ (wszystkie pozostałe na zewnątrz).
+  \end{itemize}
+  Wewnątrz okręgu $\abs{z - 1} = 2$ leżą więc dokładnie dwa punkty osobliwe: $z_1 = 0$ oraz $z_2 = \frac{\pi}{2}$. Obliczamy pochodną mianownika:
+  \[
+    \psi'(z) = e^z \cos z - (e^z - 1)\sin z.
+  \]
+  Ponieważ $\psi'(0) = 1 \neq 0$ oraz $\psi'\!\left(\frac{\pi}{2}\right) = -(e^{\pi/2} - 1) = 1 - e^{\pi/2} \neq 0$, oba bieguny są proste. Ze wzoru~\eqref{z5w:eq-res-iloraz} (przy $\varphi(z) \equiv 1$):
+  \[
+    \Res_0 f = \frac{1}{\psi'(0)} = 1, \qquad
+    \Res_{\pi/2} f = \frac{1}{\psi'(\pi/2)} = \frac{1}{1 - e^{\pi/2}}.
+  \]
+  Z twierdzenia o residuach dostajemy:
+  \[
+    \oint_{\abs{z - 1} = 2} \frac{\dz}{(e^z - 1)\cos z}
+    = 2\pi i \left(1 + \frac{1}{1 - e^{\pi/2}}\right)
+    = 2\pi i \cdot \frac{2 - e^{\pi/2}}{1 - e^{\pi/2}}. \qedhere
+  \]
+\end{enumerate}
+\end{rozw}
+
+% ======================================================================
+\subsection{Residuum w nieskończoności}\label{z5w:residuum-inf}
+
+Jeżeli punkt $\infty$ jest izolowanym punktem osobliwym funkcji $f$ (tzn.\ funkcja $f$ jest holomorficzna w pewnym otoczeniu nieskończoności $\setof{z \in \C}{\abs{z} > R}$), możemy zdefiniować jej residuum w punkcie $\infty$.
+
+\begin{defi}[residuum w nieskończoności]\label{z5w:def-res-inf}
+Niech $f$ będzie funkcją holomorficzną dla $\abs{z} > R$ (gdzie $R \wlr 0$). \textbf{Residuum funkcji $f$ w nieskończoności} definiujemy wzorem
+\begin{equation}\label{z5w:eq-def-res-inf}
+  \Res_{\infty} f := \frac{1}{2\pi i} \oint_{\gamma^-} f(z)\dz = -\frac{1}{2\pi i} \oint_{\gamma^+} f(z)\dz,
+\end{equation}
+gdzie $\gamma^-$ jest okręgiem $\abs{z} = R'$ ($R' > R$) zorientowanym \textbf{ujemnie} (zgodnie z ruchem wskazówek zegara, czyli dodatnio względem otoczenia punktu $\infty$ na sferze Riemanna), a $\gamma^+ = -\gamma^-$ tym samym okręgiem zorientowanym dodatnio.
+\end{defi}
+
+Wartość $\Res_\infty f$ nie zależy od wyboru promienia $R' > R$ (z twierdzenia Cauchy'ego, analogicznie jak w uwadze~\ref{z5w:uw-niezal-r}).
+
+\begin{tw}[suma residuów na sferze Riemanna $\Cinf$]\label{z5w:tw-suma-res}
+Niech funkcja $f$ będzie holomorficzna w całej płaszczyźnie zespolonej $\C$ z wyjątkiem skończonej liczby punktów osobliwych $z_1, z_2, \dots, z_n \in \C$. Wówczas
+\begin{equation}\label{z5w:eq-suma-res}
+  \sum_{k=1}^{n} \Res_{z_k} f + \Res_{\infty} f = 0.
+\end{equation}
+\end{tw}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.95,
+  >=Stealth,
+  ccw/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5pt]}}}
+  },
+  cw/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrowreversed{Stealth[length=5pt]}}}
+  }
+]
+  % Duży okrąg |z| = R' z orientacją ujemną (dla Res_\infty)
+  \draw[thick, blue!65!black, cw=0.14, cw=0.64] (0,0) circle (2.0);
+  \draw[->] (0,0) -- (45:2.0) node[midway, below right=-1pt] {$R'$};
+  \node[blue!65!black] at (135:2.28) {$\gamma^-$};
+
+  % Małe okręgi dodatnie wokół z_1, z_2, z_n
+  \draw[thick, red!65!black, ccw=0.25] (-0.95,-0.70) circle (0.36);
+  \fill (-0.95,-0.70) circle (1.4pt);
+  \node[font=\small] at (-0.95,-1.28) {$z_1$};
+
+  \draw[thick, red!65!black, ccw=0.25] (0.85,-0.65) circle (0.36);
+  \fill (0.85,-0.65) circle (1.4pt);
+  \node[font=\small] at (0.85,-1.23) {$z_2$};
+
+  \draw[thick, red!65!black, ccw=0.25] (-0.40,1.15) circle (0.36);
+  \fill (-0.40,1.15) circle (1.4pt);
+  \node[font=\small] at (-0.40,0.58) {$z_n$};
+
+  \node at (-0.75,0.25) {$\vdots$};
+\end{tikzpicture}
+\caption{Orientacje okręgów w twierdzeniu o sumie wszystkich residuów: małe okręgi wokół $z_k$ zorientowane dodatnio, duży okrąg $\gamma^-$ ($\abs{z} = R'$) zorientowany ujemnie.}
+\label{z5w:fig-res-inf}
+\end{figure}
+
+\begin{dow}
+Dobierzmy promień $R' > \max_{1\mlr k \mlr n} \abs{z_k}$, tak aby wszystkie skończone punkty osobliwe $z_1, \dots, z_n$ leżały wewnątrz koła $\abs{z} < R'$ (rys.~\ref{z5w:fig-res-inf}). Z twierdzenia o residuach (twierdzenie~\ref{z5w:tw-residua}) dla dodatnio zorientowanego okręgu $\gamma^+ = \setof{z \in \C}{\abs{z} = R'}$ mamy
+\[
+  \frac{1}{2\pi i} \oint_{\gamma^+} f(z)\dz = \sum_{k=1}^{n} \Res_{z_k} f.
+\]
+Z drugiej strony, z definicji~\ref{z5w:def-res-inf} zachodzi $\Res_\infty f = -\frac{1}{2\pi i} \oint_{\gamma^+} f(z)\dz$. Dodając obie równości stronami, otrzymujemy~\eqref{z5w:eq-suma-res}.
+\end{dow}
+
+\begin{stw}[wzory na obliczanie residuum w nieskończoności]\label{z5w:stw-res-inf-wzory}
+Niech funkcja $f$ będzie holomorficzna w pierścieniu $R < \abs{z} < \infty$ i ma tam rozwinięcie Laurenta $f(z) = \sum_{n=-\infty}^{\infty} c_n z^n$. Wówczas:
+\begin{enumerate}
+  \item $\Res_{\infty} f = -c_{-1}$;
+  \item jeżeli ponadto funkcja $h(w) := f(1/w)$ daje się przedłużyć do funkcji holomorficznej w pewnym otoczeniu punktu $w = 0$ (tzn.\ $f$ jest ograniczona przy $z \to \infty$, czyli $c_n = 0$ dla wszystkich $n \wlr 1$), to
+  \[
+    \Res_{\infty} f = -h'(0).
+  \]
+\end{enumerate}
+\end{stw}
+
+\begin{dow}
+\textbf{(1)} Całkując jednostajnie zbieżny szereg Laurenta wyraz po wyrazie po okręgu $\gamma^+$ ($\abs{z} = R' > R$), dostajemy $\frac{1}{2\pi i} \oint_{\gamma^+} f(z)\dz = c_{-1}$, skąd $\Res_\infty f = -\frac{1}{2\pi i}\oint_{\gamma^+} f(z)\dz = -c_{-1}$.
+
+\textbf{(2)} Jeśli $h(w) = f(1/w)$ jest holomorficzna w otoczeniu $w = 0$, to w jej rozwinięciu Taylora $h(w) = \sum_{m=0}^{\infty} a_m w^m$ nie ma potęg ujemnych, skąd dla $\abs{z} > R$ otrzymujemy rozwinięcie Laurenta
+\[
+  f(z) = h\!\left(\frac{1}{z}\right) = a_0 + \frac{a_1}{z} + \frac{a_2}{z^2} + \dots
+\]
+Z jednoznaczności rozwinięcia Laurenta wynika, że $c_n = 0$ dla $n > 0$ oraz $c_{-1} = a_1 = h'(0)$. Stąd na mocy punktu~(1) mamy $\Res_\infty f = -c_{-1} = -h'(0)$.
+\end{dow}
+
+\begin{rozszerzenie}[ogólny wzór na residuum w nieskończoności i pułapka z funkcjami holomorficznymi w $\infty$]
+Dla \emph{dowolnej} funkcji $f$ holomorficznej dla $\abs{z} > R$ (niekoniecznie ograniczonej przy $z \to \infty$) zachodzi ogólny wzór:
+\[
+  \Res_{\infty} f(z) = -\Res_{w=0} \left[\frac{1}{w^2} f\!\left(\frac{1}{w}\right)\right].
+\]
+\emph{Dowód:} Zastosujmy zamianę zmiennej $z = \frac{1}{w}$ ($\dz = -\frac{\dd w}{w^2}$). Gdy $z$ przebiega okrąg $\gamma^- : \abs{z} = R'$ zgodnie z ruchem wskazówek zegara ($z = R' e^{-it}$, $t \in [0, 2\pi]$), punkt $w = \frac{1}{z} = \frac{1}{R'} e^{it}$ przebiega okrąg $\tilde{\gamma}^+ : \abs{w} = \frac{1}{R'}$ \emph{dodatnio}! Zatem
+\[
+  \Res_{\infty} f(z)
+  = \frac{1}{2\pi i} \oint_{\gamma^-} f(z)\dz
+  = \frac{1}{2\pi i} \oint_{\tilde{\gamma}^+} f\!\left(\frac{1}{w}\right)\left(-\frac{\dd w}{w^2}\right)
+  = -\Res_{w=0} \left[\frac{1}{w^2} f\!\left(\frac{1}{w}\right)\right].
+\]
+W szczególnym przypadku, gdy $h(w) = f(1/w)$ jest holomorficzna w $w = 0$, funkcja $\frac{h(w)}{w^2} = \frac{h(0)}{w^2} + \frac{h'(0)}{w} + \dots$ ma w $0$ residuum równe $h'(0)$, co natychmiast odtwarza wzór $\Res_\infty f = -h'(0)$.
+
+\textbf{Ważna uwaga.} W przeciwieństwie do punktów skończonych, funkcja holomorficzna w nieskończoności może mieć tam \emph{niezerowe} residuum! Na przykład dla $f(z) = \frac{1}{z}$ mamy $h(w) = w$ (holomorficzna w $0$), a mimo to $\Res_\infty \frac{1}{z} = -h'(0) = -1 \neq 0$. Dopiero warunek $f(z) = O(1/z^2)$ przy $z \to \infty$ (tzn.\ zero co najmniej II rzędu w $\infty$) gwarantuje $\Res_\infty f = 0$.
+\end{rozszerzenie}
+
+\begin{przyklad}[zastosowanie residuum w nieskończoności]\label{z5w:przyk-z8}
+Obliczyć całkę $\displaystyle\oint_{\abs{z} = 2} \frac{\dz}{z^8 (z + 1)}$ (okrąg zorientowany dodatnio).
+\end{przyklad}
+
+\begin{rozw}
+Funkcja $f(z) = \dfrac{1}{z^8 (z + 1)}$ ma w $\C$ dokładnie dwa punkty osobliwe: $z_1 = 0$ (biegun rzędu $8$) oraz $z_2 = -1$ (biegun rzędu $1$). Oba leżą wewnątrz okręgu $\abs{z} = 2$. Zamiast obliczać siódmą pochodną przy biegunie rzędu $8$, korzystamy z twierdzenia~\ref{z5w:tw-suma-res}:
+\[
+  \oint_{\abs{z} = 2} \frac{\dz}{z^8 (z + 1)}
+  = 2\pi i \left(\Res_0 f + \Res_{-1} f\right)
+  = -2\pi i \Res_{\infty} f.
+\]
+Wyznaczamy $h(w) = f(1/w)$:
+\[
+  h(w) = \frac{1}{\dfrac{1}{w^8}\left(\dfrac{1}{w} + 1\right)} = \frac{w^9}{1 + w},
+\]
+co jest funkcją holomorficzną w otoczeniu $w = 0$. Ze stwierdzenia~\ref{z5w:stw-res-inf-wzory}:
+\[
+  \Res_{\infty} f = -h'(0) = -\left.\frac{9 w^8 (1 + w) - w^9}{(1 + w)^2}\right|_{w=0} = 0.
+\]
+Stąd $\displaystyle\oint_{\abs{z} = 2} \frac{\dz}{z^8 (z + 1)} = -2\pi i \cdot 0 = 0$.
+\end{rozw}
+
+% ======================================================================
+\subsection{Zastosowanie teorii residuów do całek niewłaściwych i lemat Jordana}\label{z5w:calki-niewlasciwe}
+
+\begin{defi}[całka niewłaściwa i wartość główna Cauchy'ego]\label{z5w:def-niewl}
+\begin{enumerate}
+  \item Niech funkcja $f \colon [a, +\infty) \to \C$ będzie całkowalna na każdym przedziale skończonym $[a, b]$ ($b > a$). \textbf{Całkę niewłaściwą} na $[a, +\infty)$ definiujemy jako granicę (rys.~\ref{z5w:fig-niewl})
+  \[
+    \int_{a}^{+\infty} f(x)\dx := \lim_{b \to +\infty} \int_{a}^{b} f(x)\dx.
+  \]
+  Jeżeli granica ta istnieje i jest skończona, mówimy, że całka jest \textbf{zbieżna}; w przeciwnym razie mówimy, że całka jest \textbf{rozbieżna}. Analogicznie definiuje się $\int_{-\infty}^{a} f(x)\dx := \lim_{c \to -\infty} \int_{c}^{a} f(x)\dx$.
+  \item Dla funkcji $f$ całkowalnej na każdym przedziale domkniętym $[c, b] \subs \R$ całkę niewłaściwą na całej osi rzeczywistej definiujemy jako
+  \[
+    \int_{-\infty}^{+\infty} f(x)\dx := \int_{-\infty}^{a} f(x)\dx + \int_{a}^{+\infty} f(x)\dx,
+  \]
+  gdzie $a \in \R$ jest dowolnym ustalonym punktem, przy czym całkę po lewej stronie uznajemy za zbieżną wtedy i tylko wtedy, gdy \emph{obie} całki po prawej stronie są zbieżne (wartość sumy nie zależy wówczas od wyboru $a$).
+  \item \textbf{Wartością główną w sensie Cauchy'ego} (fr.\ \emph{valeur principale}) nazywamy granicę symetryczną
+  \[
+    \operatorname{v.p.} \int_{-\infty}^{+\infty} f(x)\dx := \lim_{R \to +\infty} \int_{-R}^{R} f(x)\dx
+  \]
+  (o ile granica ta istnieje i jest skończona).
+\end{enumerate}
+\end{defi}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->] (-0.6,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,2.5) node[above] {$y$};
+
+  % Obszar pod krzywą od a do b
+  \fill[pattern=north east lines, pattern color=blue!55!black]
+    (0.8,0) -- plot[domain=0.8:3.8, samples=40] (\x, {1.85/(0.55*\x + 0.75)}) -- (3.8,0) -- cycle;
+
+  % Krzywa y = f(x)
+  \draw[thick, dashed, blue!65!black] plot[domain=0.18:0.8, samples=15] (\x, {1.85/(0.55*\x + 0.75)});
+  \draw[very thick, blue!65!black] plot[domain=0.8:3.8, samples=40] (\x, {1.85/(0.55*\x + 0.75)});
+  \draw[thick, dashed, blue!65!black] plot[domain=3.8:5.0, samples=15] (\x, {1.85/(0.55*\x + 0.75)}) node[above] {$y = f(x)$};
+
+  % Pionowe odcinki w a i b
+  \draw[thick] (0.8,0) -- (0.8,{1.85/(0.55*0.8 + 0.75)});
+  \draw[thick] (3.8,0) -- (3.8,{1.85/(0.55*3.8 + 0.75)});
+
+  \node[below] at (0.8,0) {$a$};
+  \node[below] at (3.8,0) {$b$};
+  \draw[->] (4.05,-0.32) -- (4.85,-0.32) node[right] {$+\infty$};
+\end{tikzpicture}
+\caption{Geometryczna ilustracja całki niewłaściwej $\int_a^{+\infty} f(x)\dx = \lim_{b\to+\infty}\int_a^b f(x)\dx$.}
+\label{z5w:fig-niewl}
+\end{figure}
+
+\begin{przyklad}\label{z5w:przyk-x-eps}
+Dla dowolnych $a > 0$ oraz $\eps > 0$ obliczamy:
+\[
+  \int_{a}^{b} \frac{\dx}{x^{1+\eps}}
+  = \left.\frac{x^{-(1+\eps)+1}}{-1-\eps+1}\right|_{a}^{b}
+  = \left.\frac{x^{-\eps}}{-\eps}\right|_{a}^{b}
+  = \underbrace{\frac{b^{-\eps}}{-\eps}}_{\xrightarrow[b\to+\infty]{}\,0}
+  - \underbrace{\frac{a^{-\eps}}{-\eps}}_{\text{stałe}}
+  \xrightarrow{b \to +\infty} \frac{a^{-\eps}}{\eps} = \frac{1}{\eps a^{\eps}}.
+\]
+Zatem dla każdego $\eps > 0$ i $a > 0$ całka $\int_a^{+\infty} \frac{\dx}{x^{1+\eps}}$ jest zbieżna i równa $\frac{1}{\eps a^{\eps}}$.
+\end{przyklad}
+
+\begin{uwaga}\label{z5w:uw-vp}
+Jeżeli całka niewłaściwa $\int_{-\infty}^{+\infty} f(x)\dx$ jest zbieżna, to istnieje również jej wartość główna Cauchy'ego i zachodzi równość
+\[
+  \int_{-\infty}^{+\infty} f(x)\dx = \operatorname{v.p.} \int_{-\infty}^{+\infty} f(x)\dx.
+\]
+Implikacja odwrotna w ogólności \emph{nie zachodzi}: np.\ $\operatorname{v.p.} \int_{-\infty}^{+\infty} x\dx = \lim_{R\to\infty} \int_{-R}^{R} x\dx = 0$, mimo że całka niewłaściwa $\int_{-\infty}^{+\infty} x\dx$ jest rozbieżna (bo $\int_0^{+\infty} x\dx = +\infty$).
+\end{uwaga}
+
+\subsubsection*{Metoda konturu półkolistego}
+
+\textbf{Idea metody.} Chcąc obliczyć całkę $\int_{-\infty}^{+\infty} f(x)\dx$, przedłużamy funkcję $f$ z osi rzeczywistej na górną półpłaszczyznę (w sposób holomorficzny poza skończoną liczbą punktów osobliwych $z_1, \dots, z_n$ o $\im z_k > 0$, bez osobliwości na osi rzeczywistej $\R$). Dla $R > \max_{1\mlr k \mlr n} \abs{z_k}$ rozważamy dodatnio zorientowany kontur zamknięty $C_R = [-R, R] \cup S_R$, gdzie $S_R = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$ jest górnym półokręgiem (rys.~\ref{z5w:fig-polokrag}). Wówczas z twierdzenia o residuach
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{S_R} f(z)\dz = \oint_{C_R} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f.
+\]
+Jeżeli $\lim_{R\to\infty} \int_{S_R} f(z)\dz = 0$, to przechodząc do granicy przy $R \to +\infty$, otrzymujemy
+\begin{equation}\label{z5w:eq-polokrag}
+  \operatorname{v.p.} \int_{-\infty}^{+\infty} f(x)\dx = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f.
+\end{equation}
+Jeżeli ponadto całka niewłaściwa $\int_{-\infty}^{+\infty} f(x)\dx$ jest zbieżna (co należy osobno zweryfikować, np.\ przez oszacowanie przez funkcję całkowalną), to wartość główna po lewej stronie równa jest zwykłej całce niewłaściwej $\int_{-\infty}^{+\infty} f(x)\dx$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.95,
+  >=Stealth,
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5.5pt]}}}
+  }
+]
+  % (a) Ogólny kontur C_R = [-R, R] \cup S_R
+  \begin{scope}[xshift=-4.0cm]
+    \draw[->] (-2.8,0) -- (2.9,0) node[right] {$x$};
+    \draw[->] (0,-0.6) -- (0,2.7) node[above] {$y$};
+    \fill[blue!6] (-2.1,0) -- (2.1,0) arc (0:180:2.1) -- cycle;
+    \draw[very thick, blue!65!black, midarrow=0.35, midarrow=0.75] (-2.1,0) -- (2.1,0);
+    \draw[very thick, blue!65!black, midarrow=0.5] (2.1,0) arc (0:180:2.1);
+    \node[below] at (-2.1,0) {$-R$};
+    \node[below] at (2.1,0) {$R$};
+    \node[blue!65!black] at (45:2.42) {$S_R$};
+    \fill[red!70!black] (-0.8,0.85) circle (1.8pt) node[above] {$z_1$};
+    \fill[red!70!black] (0.75,1.15) circle (1.8pt) node[above] {$z_2$};
+    \node[below] at (0,-0.8) {\small (a) Kontur $C_R = [-R, R] \cup S_R$};
+  \end{scope}
+
+  % (b) Przykład 1/(x^2 + 2) z biegunami +-sqrt(2) i
+  \begin{scope}[xshift=3.8cm]
+    \draw[->] (-2.8,0) -- (2.9,0) node[right] {$x$};
+    \draw[->] (0,-1.9) -- (0,2.7) node[above] {$y$};
+    \fill[blue!6] (-2.1,0) -- (2.1,0) arc (0:180:2.1) -- cycle;
+    \draw[very thick, blue!65!black, midarrow=0.5] (-2.1,0) -- (2.1,0);
+    \draw[very thick, blue!65!black, midarrow=0.5] (2.1,0) arc (0:180:2.1);
+    \node[below] at (-2.1,0) {$-R$};
+    \node[below] at (2.1,0) {$R$};
+    \fill[red!70!black] (0,1.25) circle (2pt) node[right=2pt] {$\sqrt{2}\,i$};
+    \draw[red!70!black, thick] (0,-1.25) circle (2pt) node[right=2pt] {$-\sqrt{2}\,i$};
+    \node[below] at (0,-2.05) {\small (b) Bieguny funkcji $\frac{1}{z^2+2}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Metoda konturu półkolistego: (a) kontur ogólny $C_R$, (b) położenie biegunów w przykładzie~\ref{z5w:przyk-niewl}(1).}
+\label{z5w:fig-polokrag}
+\end{figure}
+
+\begin{stw}[warunek dostateczny $f(z) = o(1/z)$]\label{z5w:stw-male-o}
+Jeżeli funkcja $f$ spełnia w górnej półpłaszczyźnie $\im z \wlr 0$ warunek $f(z) = o\!\left(\frac{1}{z}\right)$ przy $z \to \infty$, tzn.
+\[
+  \lim_{\substack{z \to \infty \\ \im z \wlr 0}} z f(z)
+  = \lim_{\substack{z \to \infty \\ \im z \wlr 0}} \frac{f(z)}{1/z} = 0,
+\]
+to $\displaystyle\lim_{R \to +\infty} \int_{S_R} f(z)\dz = 0$.
+\end{stw}
+
+\begin{rozszerzenie}[dowód stwierdzenia~\ref{z5w:stw-male-o} i uwaga o zbieżności całki niewłaściwej]
+\begin{dow}[Dowód stwierdzenia~\ref{z5w:stw-male-o}]
+Długość półokręgu $S_R$ wynosi $\pi R$, a dla każdego $z \in S_R$ mamy $\abs{z} = R$. Z podstawowego oszacowania całki krzywoliniowej otrzymujemy
+\[
+  \abs{\int_{S_R} f(z)\dz}
+  \mlr \max_{z \in S_R} \abs{f(z)} \cdot \pi R
+  = \pi \max_{z \in S_R} \abs{z f(z)} \xrightarrow{R \to +\infty} 0,
+\]
+ponieważ z założenia $z f(z) \to 0$ jednostajnie względem argumentu $\theta \in [0, \pi]$ przy $\abs{z} = R \to +\infty$.
+\end{dow}
+\emph{Uwaga:} Dla funkcji wymiernej $f(z) = \frac{P(z)}{Q(z)}$ (bez biegunów rzeczywistych) warunek $f(z) = o(1/z)$ jest równoważny nierówności $\deg Q \wlr \deg P + 2$, co jednocześnie gwarantuje bezwzględną zbieżność całki niewłaściwej $\int_{-\infty}^{+\infty} f(x)\dx$ (por.\ przykład~\ref{z5w:przyk-x-eps} dla $\eps = 1$).
+\end{rozszerzenie}
+
+\begin{przyklad}[obliczanie całek niewłaściwych metodą residuów]\label{z5w:przyk-niewl}
+\begin{enumerate}
+  \item Obliczyć $\displaystyle\int_{-\infty}^{+\infty} \frac{\dx}{x^2 + 2}$.
+
+  \emph{Rozwiązanie.} Dla $x \in \R$ mamy $0 < \frac{1}{x^2 + 2} \mlr \frac{1}{x^2}$ (przy $x \neq 0$), więc całka niewłaściwa jest zbieżna (i równa swojej wartości głównej). Rozważamy $f(z) = \frac{1}{z^2 + 2}$. Ponieważ
+  \[
+    \lim_{z \to \infty} \frac{f(z)}{1/z} = \lim_{z \to \infty} \frac{z}{z^2 + 2} = 0,
+  \]
+  na mocy stwierdzenia~\ref{z5w:stw-male-o} całka po półokręgu $S_R$ dąży do $0$. Jedynym biegunem funkcji $f$ w górnej półpłaszczyźnie $\im z > 0$ jest biegun prosty $z_1 = \sqrt{2}\,i$ (rys.~\ref{z5w:fig-polokrag}b). Zatem
+  \[
+    \int_{-\infty}^{+\infty} \frac{\dx}{x^2 + 2}
+    = 2\pi i \Res_{\sqrt{2}\,i} f
+    = 2\pi i \left.\frac{1}{z + \sqrt{2}\,i}\right|_{z=\sqrt{2}\,i}
+    = \frac{2\pi i}{2\sqrt{2}\,i}
+    = \frac{\pi}{\sqrt{2}}.
+  \]
+
+  \item \emph{(Zadanie domowe z wykładu.)} Obliczyć $\displaystyle\int_{-\infty}^{+\infty} \frac{\dx}{(x^2 + 4)(x^2 + 9)}$.
+
+  Funkcja $f(z) = \frac{1}{(z^2 + 4)(z^2 + 9)}$ spełnia $\lim_{z\to\infty} \frac{z}{(z^2 + 4)(z^2 + 9)} = 0$, a całka niewłaściwa jest bezwzględnie zbieżna. W górnej półpłaszczyźnie leżą dwa bieguny proste: $z_1 = 2i$ oraz $z_2 = 3i$, więc
+  \[
+    \int_{-\infty}^{+\infty} \frac{\dx}{(x^2 + 4)(x^2 + 9)}
+    = 2\pi i \left(\Res_{2i} f + \Res_{3i} f\right).
+  \]
+  (Pełne dokończenie obliczeń znajduje się w ramce poniżej.)
+
+  \item Dla $t > 0$ obliczyć całkę
+  \[
+    \int_{-\infty}^{+\infty} \frac{e^{itx}}{x^2 + 1} \dx
+  \]
+  oraz wywnioskować wartości całek trygonometrycznych $\int_{-\infty}^{+\infty} \frac{\cos(tx)}{x^2 + 1}\dx$ oraz $\int_{-\infty}^{+\infty} \frac{\sin(tx)}{x^2 + 1}\dx$.
+
+  \emph{Rozwiązanie.} Ponieważ $\abs{\frac{e^{itx}}{x^2 + 1}} = \frac{1}{x^2 + 1}$, badana całka niewłaściwa jest bezwzględnie zbieżna. Ze wzoru Eulera
+  \[
+    \int_{-\infty}^{+\infty} \frac{e^{itx}}{x^2 + 1} \dx
+    = \int_{-\infty}^{+\infty} \frac{\cos(tx)}{x^2 + 1} \dx
+    + i \int_{-\infty}^{+\infty} \frac{\sin(tx)}{x^2 + 1} \dx.
+  \]
+  Rozważmy funkcję $f(z) = \frac{e^{itz}}{z^2 + 1}$. Dla $z = x + iy$ mamy $e^{itz} = e^{itx - ty}$, skąd
+  \[
+    \abs{e^{itz}} = \abs{e^{-ty}}\,\abs{e^{itx}} = e^{-ty}.
+  \]
+  Gdy $t > 0$, w górnej półpłaszczyźnie $y \wlr 0$ zachodzi $-ty \mlr 0$, czyli $\abs{e^{itz}} = e^{-ty} \mlr 1$. Dlatego na górnym półokręgu $S_R$ ($R > 1$) dostajemy oszacowanie
+  \[
+    \abs{\int_{S_R} \frac{e^{itz}}{z^2 + 1}\dz}
+    \mlr \frac{1}{R^2 - 1} \cdot \pi R \xrightarrow{R \to +\infty} 0
+  \]
+  (wynika to również z lematu Jordana poniżej). Jedynym biegunem $f$ w górnej półpłaszczyźnie jest biegun prosty $z_1 = i$, zatem
+  \[
+    \int_{-\infty}^{+\infty} \frac{e^{itx}}{x^2 + 1} \dx
+    = 2\pi i \Res_{i} f
+    = 2\pi i \left.\frac{e^{itz}}{z + i}\right|_{z=i}
+    = 2\pi i \cdot \frac{e^{-t}}{2i}
+    = \frac{\pi}{e^t}.
+  \]
+  Porównując części rzeczywiste i urojone obu stron, otrzymujemy (dla $t > 0$):
+  \[
+    \int_{-\infty}^{+\infty} \frac{\cos(tx)}{x^2 + 1} \dx = \frac{\pi}{e^t}, \qquad
+    \int_{-\infty}^{+\infty} \frac{\sin(tx)}{x^2 + 1} \dx = 0
+  \]
+  (zerowanie się drugiej całki wynika też bezpośrednio z nieparzystości funkcji podcałkowej). Dla $t < 0$ czynnik $e^{-ty}$ jest ograniczony przez $1$ w \emph{dolnej} półpłaszczyźnie $y \mlr 0$, więc kontur domykamy dolnym półokręgiem (rys.~\ref{z5w:fig-t-znak}).
+\end{enumerate}
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.85,
+  >=Stealth,
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5pt]}}}
+  }
+]
+  % t > 0: górny półokrąg
+  \begin{scope}[xshift=-3.6cm]
+    \draw[->] (-2.3,0) -- (2.4,0) node[right] {$x$};
+    \fill[blue!6] (-1.7,0) -- (1.7,0) arc (0:180:1.7) -- cycle;
+    \draw[very thick, blue!65!black, midarrow=0.5] (-1.7,0) -- (1.7,0);
+    \draw[very thick, blue!65!black, midarrow=0.5] (1.7,0) arc (0:180:1.7);
+    \fill[red!70!black] (0,0.85) circle (2pt) node[right=2pt] {$i$};
+    \node[below] at (0,-0.35) {\small $t > 0$ (górny półokrąg, orientacja $+$)};
+  \end{scope}
+
+  % t < 0: dolny półokrąg
+  \begin{scope}[xshift=3.6cm]
+    \draw[->] (-2.3,0) -- (2.4,0) node[right] {$x$};
+    \fill[orange!8] (-1.7,0) -- (1.7,0) arc (0:-180:1.7) -- cycle;
+    \draw[very thick, orange!75!black, midarrow=0.5] (-1.7,0) -- (1.7,0);
+    \draw[very thick, orange!75!black, midarrow=0.5] (1.7,0) arc (0:-180:1.7);
+    \fill[red!70!black] (0,-0.85) circle (2pt) node[right=2pt] {$-i$};
+    \node[above] at (0,0.35) {\small $t < 0$ (dolny półokrąg, orientacja $-$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Dobór półokręgu dla całki z czynnikiem $e^{itz}$ w zależności od znaku parametru $t$.}
+\label{z5w:fig-t-znak}
+\end{figure}
+
+\begin{rozszerzenie}[dokończenie zadania domowego (przykład~\ref{z5w:przyk-niewl}(2)) i przypadek $t \mlr 0$ w przykładzie~\ref{z5w:przyk-niewl}(3)]
+\textbf{Rozwiązanie zadania domowego:} $\displaystyle\int_{-\infty}^{+\infty} \frac{\dx}{(x^2 + 4)(x^2 + 9)}$.
+Dla funkcji $f(z) = \frac{1}{(z - 2i)(z + 2i)(z - 3i)(z + 3i)}$ obliczamy residua w biegunach prostych $z_1 = 2i$ i $z_2 = 3i$:
+\begin{align*}
+  \Res_{2i} f &= \left.\frac{1}{(z + 2i)(z^2 + 9)}\right|_{z=2i} = \frac{1}{4i \cdot (-4 + 9)} = \frac{1}{20i}, \\
+  \Res_{3i} f &= \left.\frac{1}{(z^2 + 4)(z + 3i)}\right|_{z=3i} = \frac{1}{(-9 + 4) \cdot 6i} = -\frac{1}{30i}.
+\end{align*}
+Stąd
+\[
+  \int_{-\infty}^{+\infty} \frac{\dx}{(x^2 + 4)(x^2 + 9)}
+  = 2\pi i \left(\frac{1}{20i} - \frac{1}{30i}\right)
+  = 2\pi i \cdot \frac{3 - 2}{60i}
+  = \frac{\pi}{30}.
+\]
+
+\textbf{Przypadek $t < 0$ (oraz $t = 0$) w przykładzie~\ref{z5w:przyk-niewl}(3).}
+Dla $t < 0$ na dolnym półokręgu $S_R^-$ (przebieganym od $R$ do $-R$, rys.~\ref{z5w:fig-t-znak}) mamy $y \mlr 0$, więc $-ty \mlr 0$ oraz $\abs{e^{itz}} = e^{-ty} \mlr 1$, skąd $\int_{S_R^-} \frac{e^{itz}}{z^2+1}\dz \to 0$. Zamknięty kontur $[-R, R] \cup S_R^-$ jest jednak zorientowany \emph{ujemnie} (zgodnie z ruchem wskazówek zegara) i zawiera biegun $z = -i$, zatem:
+\[
+  \int_{-\infty}^{+\infty} \frac{e^{itx}}{x^2 + 1}\dx
+  = -2\pi i \Res_{-i} \frac{e^{itz}}{z^2 + 1}
+  = -2\pi i \left.\frac{e^{itz}}{z - i}\right|_{z=-i}
+  = -2\pi i \cdot \frac{e^{t}}{-2i}
+  = \pi e^{t} = \pi e^{-\abs{t}}.
+\]
+Dla $t = 0$ dostajemy $\int_{-\infty}^{+\infty} \frac{\dx}{x^2+1} = \pi = \pi e^0$. Łącznie dla każdego $t \in \R$ zachodzi
+\[
+  \int_{-\infty}^{+\infty} \frac{\cos(tx)}{x^2 + 1}\dx = \int_{-\infty}^{+\infty} \frac{e^{itx}}{x^2 + 1}\dx = \pi e^{-\abs{t}}.
+\]
+\end{rozszerzenie}
+
+\subsubsection*{Lemat Jordana}
+
+W przykładzie~\ref{z5w:przyk-niewl}(3) czynnik wymierny $\frac{1}{z^2+1}$ malał jak $O(1/z^2)$. Gdy jednak funkcja $f(z)$ dąży do $0$ wolniej (np.\ jak $1/z$, jak w całce Dirichleta $\int_{-\infty}^\infty \frac{\sin x}{x}\dx$), samo ograniczenie $\abs{e^{i\lambda z}} \mlr 1$ nie wystarcza. W takich sytuacjach kluczowe znaczenie ma lemat Jordana, który wykorzystuje wykładniczy zanik czynnika $e^{i\lambda z}$ wewnątrz górnej półpłaszczyzny.
+
+\begin{lem}[lemat Jordana]\label{z5w:lem-jordan}
+Niech $\lambda > 0$ oraz niech $S_R = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$ będzie górnym półokręgiem o promieniu $R > 0$. Załóżmy, że funkcja $f$ jest ciągła na $S_R$ dla wszystkich dostatecznie dużych $R \wlr R_0$ (w szczególności: holomorficzna w $\setof{z \in \C}{\im z \wlr 0, \, \abs{z} \wlr R_0}$) oraz spełnia warunek
+\[
+  M_R := \max_{z \in S_R} \abs{f(z)} \xrightarrow{R \to +\infty} 0.
+\]
+Wówczas
+\begin{equation}\label{z5w:eq-jordan}
+  \lim_{R \to +\infty} \int_{S_R} f(z) e^{i\lambda z} \dz = 0.
+\end{equation}
+\end{lem}
+
+\begin{wn}\label{z5w:wn-jordan}
+Załóżmy, że funkcja $f$ jest holomorficzna na zbiorze otwartym zawierającym domkniętą górną półpłaszczyznę $\setof{z \in \C}{\im z \wlr 0}$ z wyjątkiem skończonej liczby punktów osobliwych $z_1, z_2, \dots, z_n$ o $\im z_k > 0$ (czyli $f$ nie ma osobliwości na osi rzeczywistej $\R$) oraz spełnia $\max_{z \in S_R} \abs{f(z)} \xrightarrow{R \to +\infty} 0$. Wówczas dla każdego $\lambda > 0$:
+\begin{equation}\label{z5w:eq-wn-jordan}
+  \operatorname{v.p.} \int_{-\infty}^{+\infty} f(x) e^{i\lambda x} \dx
+  = 2\pi i \sum_{k=1}^{n} \Res_{z_k} \!\big[f(z) e^{i\lambda z}\big].
+\end{equation}
+Jeżeli ponadto całka niewłaściwa $\int_{-\infty}^{+\infty} f(x) e^{i\lambda x} \dx$ jest zbieżna, to jest ona równa prawej stronie wzoru~\eqref{z5w:eq-wn-jordan}.
+\end{wn}
+
+\begin{rozszerzenie}[pełny dowód lematu Jordana oraz wersja dla $\lambda < 0$]
+\begin{dow}[Dowód lematu~\ref{z5w:lem-jordan}]
+Sparametryzujmy górny półokrąg $S_R$ wzorem $z(\theta) = R e^{i\theta} = R(\cos\theta + i\sin\theta)$ dla $\theta \in [0, \pi]$, skąd $\abs{\dz} = R\dd\theta$ oraz
+\[
+  \abs{e^{i\lambda z(\theta)}} = \abs{e^{i\lambda R \cos\theta - \lambda R \sin\theta}} = e^{-\lambda R \sin\theta}.
+\]
+Szacujemy moduł całki:
+\[
+  \abs{\int_{S_R} f(z) e^{i\lambda z} \dz}
+  \mlr \int_{0}^{\pi} \abs{f(R e^{i\theta})} e^{-\lambda R \sin\theta} R \dd\theta
+  \mlr M_R R \int_{0}^{\pi} e^{-\lambda R \sin\theta} \dd\theta.
+\]
+Ponieważ $\sin(\pi - \theta) = \sin\theta$, funkcja podcałkowa jest symetryczna względem $\theta = \frac{\pi}{2}$, więc
+\[
+  \int_{0}^{\pi} e^{-\lambda R \sin\theta} \dd\theta
+  = 2 \int_{0}^{\pi/2} e^{-\lambda R \sin\theta} \dd\theta.
+\]
+Na przedziale $\left[0, \frac{\pi}{2}\right]$ funkcja $\theta \mapsto \sin\theta$ jest wklęsła ($\sin''\theta = -\sin\theta \mlr 0$), zatem jej wykres leży powyżej siecznej łączącej punkty $(0, 0)$ oraz $\left(\frac{\pi}{2}, 1\right)$. Daje to klasyczną \textbf{nierówność Jordana}:
+\[
+  \sin\theta \wlr \frac{2}{\pi}\theta \qquad \text{dla } \theta \in \left[0, \frac{\pi}{2}\right].
+\]
+Ponieważ $\lambda > 0$ i $R > 0$, wynika stąd $e^{-\lambda R \sin\theta} \mlr e^{-\frac{2\lambda R}{\pi}\theta}$, a więc
+\begin{align*}
+  \abs{\int_{S_R} f(z) e^{i\lambda z} \dz}
+  &\mlr 2 M_R R \int_{0}^{\pi/2} e^{-\frac{2\lambda R}{\pi}\theta} \dd\theta
+   = 2 M_R R \left[-\frac{\pi}{2\lambda R} e^{-\frac{2\lambda R}{\pi}\theta}\right]_{0}^{\pi/2} \\
+  &= \frac{\pi M_R}{\lambda} \left(1 - e^{-\lambda R}\right)
+   < \frac{\pi M_R}{\lambda} \xrightarrow{R \to +\infty} 0,
+\end{align*}
+ponieważ $M_R \to 0$ przy $R \to +\infty$.
+\end{dow}
+
+\textbf{Wersja dla $\lambda < 0$.}
+Gdy $\lambda < 0$, czynnik $e^{i\lambda z}$ ma moduł $e^{-\lambda y} \mlr 1$ w \emph{dolnej} półpłaszczyźnie $\im z \mlr 0$. Jeżeli $f$ spełnia $\max_{z \in S_R^-} \abs{f(z)} \to 0$ na dolnym półokręgu $S_R^- = \setof{R e^{i\theta}}{\theta \in [-\pi, 0]}$, to $\lim_{R\to+\infty} \int_{S_R^-} f(z) e^{i\lambda z}\dz = 0$, a w przypadku braku osobliwości na osi rzeczywistej (przy uwzględnieniu ujemnej orientacji konturu domkniętego w dolnej półpłaszczyźnie) otrzymujemy
+\[
+  \operatorname{v.p.} \int_{-\infty}^{+\infty} f(x) e^{i\lambda x} \dx
+  = -2\pi i \sum_{\im z_k < 0} \Res_{z_k}\!\big[f(z) e^{i\lambda z}\big].
+\]
+\end{rozszerzenie}
