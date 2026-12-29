@@ -1,0 +1,90 @@
+\input{preamble}
+
+\begin{document}
+
+% ======================================================================
+% STRONA TYTUŁOWA
+% ======================================================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{1.0cm}
+  {\small\scshape Uniwersytet Kardynała Stefana Wyszyńskiego w Warszawie}\\[6pt]
+  {\Huge\bfseries\color{dayBanner} Analiza zespolona}\\[8pt]
+  {\LARGE\bfseries Kompilacja do nauki dzień po dniu (14 dni)}\\[10pt]
+  {\large Teoria z wykładu $\;\cdot\;$ Wzory do zapamiętania $\;\cdot\;$ 76 zweryfikowanych zadań $\;\cdot\;$ Pełne rozwiązania}\\[14pt]
+  \rule{0.75\textwidth}{0.8pt}\\[10pt]
+  {\small\textit{Opracowanie scalające notatki z wykładów (\texttt{az\_wyk.pdf}), ściągawkę wzorów (\texttt{tw\_i\_wzory.pdf})\\
+  oraz wszystkie trzy zestawy zadań (\texttt{propI+II}, \texttt{zadania}, \texttt{zadania\_dodatkowe})}}
+\end{center}
+
+\vspace{10pt}
+
+\begin{tcolorbox}[enhanced,colback=black!3,colframe=black!25,boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+  \textbf{Jak korzystać z tego podręcznika (struktura każdego dnia):}
+  \begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Teoria (z wykładu)} --- definicje, twierdzenia z pełnymi założeniami i intuicja geometryczna z wykładów \texttt{az\_wyk.pdf}.
+    \item \textbf{Wzory do zapamiętania} --- skondensowane ramki wzorów i schematy rachunkowe do szybkiej powtórki.
+    \item \textbf{Zadania na dziś} --- wyłącznie treści zadań do samodzielnego rozwiązania na kartce (z klikalnym linkiem do rozwiązania).
+    \item \textbf{Rozwiązania zadań} --- zaczynają się zawsze na \textbf{nowej stronie}, by nie psuć samodzielnej pracy; zawierają pełny rachunek krok po kroku, wykresy TikZ i zweryfikowaną w SymPy odpowiedź.
+  \end{enumerate}
+  \vspace{2pt}
+  \small\textbf{Legenda kolorów:}
+  \quad\textcolor{wykFrame}{\rule[0.5pt]{6pt}{6pt}}\; \textbf{Niebieskie ramki} --- materiał z wykładów i ćwiczeń kursowych;
+  \quad\textcolor{extraFrame}{\rule[0.5pt]{6pt}{6pt}}\; \textbf{\extramark\; Czerwono-pomarańczowe ramki} --- zagadnienia \textbf{spoza podstawowych wykładów} (potrzebne zwłaszcza w zadaniach dodatkowych \texttt{D1--D9});
+  \quad\textcolor{tipFrame}{\rule[0.5pt]{6pt}{6pt}}\; \textbf{Zielone ramki} --- schematy rachunkowe i odpowiedzi końcowe.
+\end{tcolorbox}
+
+\vspace{6pt}
+
+% ======================================================================
+% TABELA 14-DNIOWEGO HARMONOGRAMU (KLIKALNA)
+% ======================================================================
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabular}{@{}c p{5.5cm} p{5.4cm} p{3.6cm} c@{}}
+\toprule
+\textbf{Dzień} & \textbf{Temat dnia} & \textbf{Kluczowa teoria i wzory} & \textbf{Zadania} & \textbf{Szt.} \\
+\midrule
+\hyperref[dzien:1]{\textbf{Dzień 1}} & Liczby zespolone, potęgowanie i pierwiastki & Postać tryg./wykł., de Moivre, $\sqrt[n]{z}$, \extramark\,$\sqrt{a+bi}$ & \texttt{1.1--1.5}, \texttt{D1.1--D1.3} & 8 \\
+\hyperref[dzien:2]{\textbf{Dzień 2}} & Funkcje elementarne, logarytm, potęgi, konforemność & $e^z, \sin z, \cos z, \Log z$, Żukowski, \extramark\,$z^w$, konforemność & \texttt{D2.1--D2.3}, \texttt{D3.1} & 4 \\
+\hyperref[dzien:3]{\textbf{Dzień 3}} & Odwzorowania homograficzne (Möbiusa) & Własność okręgowa, $f^{-1}$, \extramark\,dwustosunek, \extramark\,Cayley & \texttt{2.1--2.5}, \texttt{D3.2--D3.3} & 7 \\
+\hyperref[dzien:4]{\textbf{Dzień 4}} & Różniczkowalność zespolona i warunki C--R & Pochodna w $\C$, równania C--R, operatory Wirtingera & \texttt{3.1--3.5} & 5 \\
+\hyperref[dzien:5]{\textbf{Dzień 5}} & Funkcje harmoniczne i sprzężone & $\lapl u = 0$, tw.\ odwrotne na obszarze jednospójnym & \texttt{4.1--4.4} & 4 \\
+\hyperref[dzien:6]{\textbf{Dzień 6}} & Całka krzywoliniowa, Darboux, niezależność od drogi & Parametryzacja, oszacowanie $ML$, tw.\ Cauchy'ego, \extramark\,pierwotna & \texttt{5.1--5.5}, \texttt{D4.1--D4.3} & 8 \\
+\hyperref[dzien:7]{\textbf{Dzień 7}} & \textbf{Próbne Kolokwium I} + powtórka Tyg.\ 1 & Powtórka Dni 1--6 (limit: 60 min) & \texttt{propI+II}: \textbf{Zad.\ 1--5} & 5 \\
+\midrule
+\hyperref[dzien:8]{\textbf{Dzień 8}} & Wzór całkowy Cauchy'ego, szeregi potęgowe i Taylora & Wzór dla $f^{(n)}$, Weierstrass, Cauchy--Hadamard, \extramark\,Dirichlet & \texttt{6.1--6.4}, \texttt{D5.1--D5.3} & 7 \\
+\hyperref[dzien:9]{\textbf{Dzień 9}} & Własności holomorficznych + start Laurenta & Wartość średnia, Liouville, \extramark\,maksimum/identyczność, Laurent & \texttt{D6.1--D6.3}, \texttt{7.1--7.2} & 5 \\
+\hyperref[dzien:10]{\textbf{Dzień 10}} & Laurent ($z_0\neq 0$), osobliwości i residua w $\C$ & Klasyfikacja osobliwości, Sochocki, tw.\ o residuach & \texttt{7.3--7.4}, \texttt{8.1--8.4}, \texttt{D7.1} & 7 \\
+\hyperref[dzien:11]{\textbf{Dzień 11}} & Residuum w $\infty$ i całki niewłaściwe wymierne & $\Res_\infty f$, suma residuów na $\Cinf$, kontur półkolisty & \texttt{D7.2--D7.3}, \texttt{9.1--9.4} & 6 \\
+\hyperref[dzien:12]{\textbf{Dzień 12}} & Całki trygonometryczne, Jordan i kontur wcięty & Lemat Jordana, \extramark\,$z=e^{i\theta}$, \extramark\,kontur wcięty & \texttt{D8.1--D8.3} & 3 \\
+\hyperref[dzien:13]{\textbf{Dzień 13}} & Lokalizacja zer + \textbf{Próbne Kolokwium II} & \extramark\,Zasada argumentu, \extramark\,tw.\ Rouchégo (limit kol.: 60 min) & \texttt{D9.1--D9.3}, \texttt{propI+II}: \textbf{6--9} & 7 \\
+\hyperref[dzien:14]{\textbf{Dzień 14}} & \textbf{Finałowa powtórka i pełna symulacja} & Pułapki egzaminacyjne, kompendium + cały \texttt{propI+II} (90 min) & Symulacja \textbf{Zad.\ 1--9} & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+% ======================================================================
+% 14 DNI NAUKI (PLIKI WYGENEROWANE PRZEZ build_days.py)
+% ======================================================================
+\input{generated/day01_full}
+\input{generated/day02_full}
+\input{generated/day03_full}
+\input{generated/day04_full}
+\input{generated/day05_full}
+\input{generated/day06_full}
+\input{generated/day07_full}
+\input{generated/day08_full}
+\input{generated/day09_full}
+\input{generated/day10_full}
+\input{generated/day11_full}
+\input{generated/day12_full}
+\input{generated/day13_full}
+\input{generated/day14_full}
+
+\end{document}

@@ -1,0 +1,61 @@
+\subsection{Teoria: mapa powiązań i~10 najczęstszych pułapek egzaminacyjnych}
+
+\begin{teoriabox}{Mapa powiązań całego kursu analizy zespolonej}
+Cały kurs analizy zespolonej tworzy jeden spójny ciąg implikacji — zapamiętanie tej struktury ułatwia odtworzenie założeń każdego twierdzenia na egzaminie:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Algebra $\C$ i~geometria (Dni 1--3):} postać wykładnicza $r e^{i\varphi}$, pierwiastki $\sqrt[n]{z}$, funkcje elementarne ($e^z, \sin z, \cos z, \Log z$), zasada konforemności ($f'(z_0)\neq 0$) oraz homografie (własność okręgowa na~$\Cinf$).
+  \item \textbf{Holomorficzność lokalna (Dni 4--5):} różniczkowalność zespolona $\iff$ różniczkowalność w~$\R^2$ + równania Cauchy'ego--Riemanna ($\pdv{f}{\conj{z}} = 0$). Części $u, v$ funkcji holomorficznej są harmoniczne ($\lapl u = 0$); w~obszarze \emph{jednospójnym} każda funkcja harmoniczna ma harmonicznie sprzężoną.
+  \item \textbf{Całka i~twierdzenie Cauchy'ego (Dni 6 i~8):} dla $f \in H(D)$ na obszarze jednospójnym $\oint_\gamma f\dz = 0$ $\implies$ niezależność całki od drogi i~istnienie pierwotnej $\implies$ \textbf{wzór całkowy Cauchy'ego} $f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint \frac{f(\zeta)}{(\zeta-z_0)^{n+1}}\dxi$, czyli $f \in H(D) \implies f \in C^\infty(D)$.
+  \item \textbf{Szeregi i~sztywność funkcji holomorficznych (Dni 8--9):} z~wzoru Cauchy'ego wynikają rozwinięcie \textbf{Taylora} w~kole, twierdzenie o~wartości średniej, nierówności Cauchy'ego $\abs{c_n} \mlr M/r^n$, twierdzenie \textbf{Liouville'a}, a~także \extramark\; zasada maksimum modułu i~zasada identyczności.
+  \item \textbf{Osobliwości i~rachunek residuów (Dni 9--12):} na pierścieniu dostajemy szereg \textbf{Laurenta}, którego część główna klasyfikuje osobliwości (usuwalna / biegun / istotna + tw.\ Sochockiego), a~współczynnik $c_{-1}$ daje \textbf{residuum} i~\textbf{twierdzenie Cauchy'ego o~residuach} (w~$\C$ i~na $\Cinf$), będące głównym narzędziem do całek konturowych, niewłaściwych i~Fouriera (lemat Jordana, \extramark\; kontur wcięty).
+  \item \textbf{\extramark\; Lokalizacja zer (Dzień 13):} zastosowanie twierdzenia o~residuach do pochodnej logarytmicznej $f'/f$ daje \textbf{zasadę argumentu} i~\textbf{twierdzenie Rouchégo}.
+\end{enumerate}
+\end{teoriabox}
+
+\begin{uwagabox}[10 najczęstszych pułapek egzaminacyjnych --- checklista przed oddaniem pracy]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Orientacja konturu (CW daje minus!):} wzór całkowy Cauchy'ego i~twierdzenie o~residuach zakładają orientację \emph{dodatnią} (CCW, obszar po lewej stronie). Jeżeli kontur jest zorientowany zgodnie z~ruchem wskazówek zegara (CW), przed wynikiem \textbf{musi} stanąć znak minus ($-2\pi i$).
+  \item \textbf{Skok gałęzi głównej logarytmu:} równość $\Log(z_1 z_2) = \Log z_1 + \Log z_2$ bywa \emph{fałszywa}! Gdy suma $\Arg z_1 + \Arg z_2$ wychodzi poza $(-\pi, \pi]$, pojawia się poprawka $\pm 2\pi i$ (np.\ $\Log((-1)\cdot(-1)) = 0 \neq 2\pi i$).
+  \item \textbf{Biegun homografii $-d/c$ na brzegu lub we wnętrzu obszaru:} obraz okręgu uogólnionego $\mathcal{O}$ jest \textbf{prostą} wtedy i~tylko wtedy, gdy $-d/c \in \mathcal{O}$. Gdy $-d/c \in E$, pamiętaj o~wykluczeniu bieguna z~dziedziny w~$\C$ oraz sprawdzeniu punktu $f(\infty) = a/c$ przy wyznaczaniu obrazu metodą algebraiczną.
+  \item \textbf{Same pochodne cząstkowe i~równania C--R w~punkcie nie wystarczą:} do $\C$-różniczkowalności w~$z_0$ potrzeba \textbf{różniczkowalności w~sensie $\R^2$ (Frécheta)} — w~praktyce sprawdź ciągłość pochodnych cząstkowych $u_x, u_y, v_x, v_y$ w~otoczeniu $z_0$ (klasa $C^1$).
+  \item \textbf{Obszar niejednospójny (dziura w~dziedzinie):} twierdzenie Cauchy'ego, istnienie globalnej pierwotnej i~istnienie globalnej funkcji harmonicznie sprzężonej wymagają \textbf{jednospójności}. Na $\C \setminus \{0\}$ funkcja $1/z$ jest holomorficzna, lecz $\oint_{\abs{z}=1} \frac{\dz}{z} = 2\pi i \neq 0$, a~harmoniczna funkcja $u(x,y) = \ln\abs{z}$ nie ma globalnej sprzężonej.
+  \item \textbf{Funkcja holomorficzna w~$\infty$ może mieć niezerowe residuum:} $\lim_{z\to\infty} f(z) = 0$ nie implikuje $\Res_\infty f = 0$! Przykładowo $\Res_\infty(1/z) = -1 \neq 0$. Dopiero $f(z) = O(1/z^2)$ przy $z \to \infty$ wymusza $\Res_\infty f = 0$.
+  \item \textbf{Brak czynnika $\frac{1}{(N-1)!}$ w~biegunie rzędu $N \wlr 2$:} we wzorze $\Res_{z_0} f = \frac{1}{(N-1)!}\lim_{z\to z_0}\frac{\dd^{N-1}}{\dz^{N-1}}[(z-z_0)^N f(z)]$ łatwo zgubić silnię $(N-1)!$ albo zawyżyć $N$, nie zauważając, że licznik też ma zero w~$z_0$.
+  \item \textbf{Zera na brzegu w~tw.\ Rouchégo dla pierścienia:} aby wyznaczyć liczbę zer w~$r_1 < \abs{z} < r_2$ jako $N_2 - N_1$, musisz mieć \textbf{ostrą} nierówność $\abs{g} < \abs{f}$ na \emph{obu} okręgach $\abs{z} = r_1$ i~$\abs{z} = r_2$ (to właśnie ostra nierówność na $\abs{z} = r_1$ wyklucza zera na brzegu).
+  \item \textbf{Kryterium d'Alemberta przy brakujących lub oscylujących wyrazach:} wzór $R = \lim\abs{c_n/c_{n+1}}$ działa wyłącznie wtedy, gdy ta granica istnieje. Gdy współczynniki się zerują (np.\ szereg $\sum a_k z^{2k}$) lub oscylują, użyj wzoru Cauchy'ego--Hadamarda $R = (\limsup\sqrt[n]{\abs{c_n}})^{-1}$ (albo podstaw $w = z^2$).
+  \item \textbf{Zbieżność całki niewłaściwej a~wartość główna $\operatorname{v.p.}$:} istnienie $\operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx$ nie oznacza zbieżności całki niewłaściwej. Zawsze krótko uzasadnij zbieżność (np.\ brak biegunów na~$\R$ i~$\deg Q - \deg P \wlr 2$), zanim zrównasz wynik z~residuów z~$\int_{-\infty}^{+\infty} f(x)\dx$.
+\end{enumerate}
+\end{uwagabox}
+
+\subsection{Wzory do zapamiętania: kompendium ostatniej szansy}
+
+\begin{wykbox}{12 kluczowych wzorów z~całego kursu (1-stronicowe kompendium)}
+\renewcommand{\arraystretch}{1.24}
+\footnotesize
+\begin{tabular}{@{}p{0.4cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+\textbf{Lp.} & \textbf{Zagadnienie} & \textbf{Najważniejszy wzór / kryterium} \\
+\midrule
+1. & Liczby zespolone, $\sqrt[n]{z}$ & $z = r e^{i\varphi}$,\; $z^n = r^n e^{in\varphi}$,\; $w_k = \sqrt[n]{r}\,e^{i\frac{\varphi+2k\pi}{n}}$ ($k=0,\dots,n-1$),\; $\bigl|\abs{z}-\abs{w}\bigr|\mlr\abs{z\pm w}\mlr\abs{z}+\abs{w}$. \\
+2. & Elementarne, \extramark\,$z^w$ & $\cos z = \frac{e^{iz}+e^{-iz}}{2}$,\; $\sin z = \frac{e^{iz}-e^{-iz}}{2i}$,\; $\Log z = \ln\abs{z}+i\Arg z$ ($\Arg\in(-\pi,\pi)$),\; \extramark\,$z^w = e^{w\ln z}$. \\
+3. & Homografie & $f(z)=\frac{az+b}{cz+d}$ ($ad-bc\neq 0$),\; $f^{-1}(w)=\frac{dw-b}{-cw+a}$;\; okrąg $\mapsto$ prosta $\iff -d/c \in \mathcal{O}$;\; \extramark\,dwustosunek. \\
+4. & Równania C--R & $u_x = v_y$,\; $u_y = -v_x$ $\iff \pdv{f}{\conj{z}} = 0$ (+ różniczkowalność w~$\R^2$);\; $f' = u_x + iv_x = v_y - iu_y$. \\
+5. & Funkcje harmoniczne & $\lapl u = u_{xx}+u_{yy} = 0$;\; w~jednospójnym $D$: $v = \int u_x\dy + \varphi(x)$ i~wyznacz $\varphi'$ z~$v_x = -u_y$. \\
+6. & Całka, Darboux, Cauchy & $\int_\gamma f\dz = \int_a^b f(\gamma(t))\dot{\gamma}(t)\dt$;\; $\abs{\int_\gamma f\dz} \mlr M\cdot L(\gamma)$;\; $f\in H(D)$ ($D$ jednosp.) $\implies \oint_\gamma f\dz = 0$. \\
+7. & Wzór całkowy Cauchy'ego & $\displaystyle\oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi = \frac{2\pi i}{n!} f^{(n)}(z_0)$ \;($\partial D'$ CCW; dla CW znak minus!). \\
+8. & Potęgowe i~Taylor & $R = \bigl(\limsup\sqrt[n]{\abs{c_n}}\bigr)^{-1}$;\; $f(z) = \sum_{n=0}^{\infty}\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n$;\; $R = \mathrm{dist}(z_0,\text{najbl.\ osobl.})$. \\
+9. & Cauchy, Liouville, \extramark\,max & $\abs{c_n}\mlr \frac{M}{r^n}$;\; $f\in H(\C)$ ogr.\ $\implies f=\text{const}$;\; \extramark\,$\max_{\overline{D}}\abs{f}$ na $\partial D$;\; \extramark\,zasada identyczności. \\
+10. & Laurent i~osobliwości & $f(z)=\sum_{n=-\infty}^{\infty} c_n(z-z_0)^n$;\; brak cz.\ gł.\ = usuwalna, skończona ($c_{-N}\neq 0$) = biegun rz.\ $N$, nieskończ.\ = istotna. \\
+11. & Residua w~$\C$ i~w~$\infty$ & $\oint_{\partial D} f\dz = 2\pi i\sum \Res_{z_k} f$;\; $\frac{\varphi(z_0)}{\psi'(z_0)}$;\; $\frac{1}{(N-1)!}\lim[(z-z_0)^N f]^{(N-1)}$;\; $\Res_\infty f = -c_{-1} = -\sum \Res_{z_k} f$ (\extramark\,$-\Res_0[w^{-2}f(1/w)]$). \\
+12. & Całki i~\extramark\,Rouché & $\int_{-\infty}^{\infty} f\dx = 2\pi i\sum_{\im>0}\Res$ ($f=o(1/z)$ lub Jordan $\max_{S_R}\abs{f}\to 0$);\; \extramark\,wcięcie $+\pi i\sum_{\R}\Res$;\; \extramark\,$\abs{g}<\abs{f}$ na $\partial D' \implies N_{f+g}=N_f$. \\
+\bottomrule
+\end{tabular}
+\end{wykbox}
+
+\begin{tipbox}[Plan 90-minutowej symulacji egzaminu (\texttt{propI+II}, Zad.\ 1--9)]
+\begin{itemize}
+  \item \textbf{0--45 min (Część I, Zad.\ 1--5):} liczby zespolone, homografia, warunki C--R, funkcja harmonicznie sprzężona, całka krzywoliniowa.
+  \item \textbf{45--85 min (Część II, Zad.\ 6--9):} wzór całkowy Cauchy'ego, szereg Laurenta, osobliwości i~residua, całka niewłaściwa.
+  \item \textbf{85--90 min (Kontrola pułapek):} przejrzyj 10 pułapek powyżej — szczególnie znaki orientacji, czynnik $\frac{1}{(N-1)!}$, bieguny w~górnej półpłaszczyźnie oraz poprawność sprawdzeń liczbowych (np.\ realność wyniku całki rzeczywistej).
+\end{itemize}
+\end{tipbox}

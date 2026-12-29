@@ -1,0 +1,106 @@
+% ======================================================================
+% DZIEŃ 4: Różniczkowalność zespolona i warunki Cauchy'ego--Riemanna
+% ======================================================================
+
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Różniczkowalność w $\R^2$ a $\C$-liniowość pochodnej}
+Niech $U \subs \C \cong \R^2$ będzie zbiorem otwartym, a $f \colon U \to \C$ funkcją o rozkładzie $f(x + iy) = u(x, y) + i v(x, y)$ ($u, v \colon U \to \R$). Traktując $f$ jako odwzorowanie $U \to \R^2$, mówimy, że $f$ jest \textbf{różniczkowalna w sensie rzeczywistym (Frécheta)} w punkcie $a = (x_0, y_0) \in U$, jeśli istnieje odwzorowanie $\R$-liniowe $L \colon \R^2 \to \R^2$ takie, że
+\[
+  f(a + \Delta x) = f(a) + L \cdot \Delta x + R(a, \Delta x), \qquad
+  \lim_{\Delta x \to 0} \frac{\abs{R(a, \Delta x)}}{\abs{\Delta x}} = 0.
+\]
+Wówczas istnieją wszystkie pochodne kierunkowe ($\nabla_k f(a) = L \cdot k$) i cząstkowe, a macierz operatora $L$ w bazie standardowej jest \textbf{macierzą Jacobiego}:
+\[
+  L = \begin{bmatrix} u_x(a) & u_y(a) \\ v_x(a) & v_y(a) \end{bmatrix}.
+\]
+\emph{Warunek wystarczający różniczkowalności w $\R^2$:} ciągłość pochodnych cząstkowych $u_x, u_y, v_x, v_y$ w pewnym otoczeniu punktu $a$ (tj.\ $u, v \in C^1$ lokalnie).
+
+\textbf{Charakteryzacja $\C$-liniowości:} odwzorowanie $\R$-liniowe $L = \begin{bmatrix} \alpha & \beta \\ \gamma & \delta \end{bmatrix}$ jest liniowe nad ciałem $\C$ (tj.\ jest mnożeniem przez pewną stałą zespoloną $\lambda = \alpha + i\gamma \in \C$) wtedy i tylko wtedy, gdy $\alpha = \delta$ oraz $\beta = -\gamma$, tj.\ ma postać macierzy obrotu z jednokładnością $\begin{bmatrix} \alpha & -\gamma \\ \gamma & \alpha \end{bmatrix}$.
+\end{teoriabox}
+
+\begin{teoriabox}{Pochodna zespolona, holomorficzność i twierdzenie Cauchy'ego--Riemanna}
+Funkcję $f \colon U \to \C$ ($U$ otwarty) nazywamy:
+\begin{itemize}
+  \item \textbf{różniczkowalną w sensie zespolonym w punkcie $z_0 \in U$}, jeśli istnieje skończona granica ilorazu różnicowego
+  \[
+    f'(z_0) := \lim_{\substack{\Delta z \to 0 \\ \Delta z \in \C \setminus \{0\}}} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} \in \C;
+  \]
+  \item \textbf{holomorficzną w punkcie $z_0$}, jeśli jest $\C$-różniczkowalna w pewnym \emph{otoczeniu} punktu $z_0$;
+  \item \textbf{holomorficzną w zbiorze otwartym $U$} (zapis: $f \in H(U)$), jeśli jest $\C$-różniczkowalna w każdym punkcie $U$.
+\end{itemize}
+
+\textbf{Twierdzenie (równoważność $\C$-różniczkowalności i warunków Cauchy'ego--Riemanna):} Funkcja $f = u + iv \colon U \to \C$ jest różniczkowalna w sensie zespolonym w punkcie $z_0 = x_0 + iy_0 \in U$ wtedy i tylko wtedy, gdy:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item odwzorowanie $(u, v)$ jest \textbf{różniczkowalne w sensie $\R^2$} w punkcie $(x_0, y_0)$, oraz
+  \item spełnione są \textbf{równania Cauchy'ego--Riemanna} w punkcie $(x_0, y_0)$:
+  \[
+    \pdv{u}{x}(x_0, y_0) = \pdv{v}{y}(x_0, y_0), \qquad \pdv{u}{y}(x_0, y_0) = -\pdv{v}{x}(x_0, y_0).
+  \]
+\end{enumerate}
+Gdy warunki te zachodzą, pochodna zespolona wyraża się wzorami
+\[
+  f'(z_0) = u_x(x_0, y_0) + i v_x(x_0, y_0) = v_y(x_0, y_0) - i u_y(x_0, y_0).
+\]
+\end{teoriabox}
+
+\begin{teoriabox}{Operatory Wirtingera i reguły różniczkowania}
+Dla funkcji $f \colon U \to \C$ posiadającej pochodne cząstkowe pierwszego rzędu wprowadzamy \textbf{operatory formalne Wirtingera}:
+\[
+  \pdv{}{z} := \frac{1}{2}\!\left(\pdv{}{x} - i\pdv{}{y}\right), \qquad
+  \pdv{}{\conj{z}} := \frac{1}{2}\!\left(\pdv{}{x} + i\pdv{}{y}\right).
+\]
+Równania Cauchy'ego--Riemanna w punkcie $z_0$ są równoważne pojedynczemu równaniu $\pdv{f}{\conj{z}}(z_0) = 0$ (intuicyjnie: $f$ ,,nie zależy od $\conj{z}$''), a pochodna zespolona wynosi wówczas $f'(z_0) = \pdv{f}{z}(z_0)$.
+
+Dla funkcji holomorficznych w zbiorach otwartych obowiązują klasyczne reguły różniczkowania (liniowość, reguła Leibniza dla iloczynu, reguła dla ilorazu przy $g(z) \neq 0$ oraz reguła łańcuchowa dla złożenia).
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Twierdzenie o holomorficznej funkcji odwrotnej}
+Jeśli funkcja $f \in H(D)$ ma w punkcie $z_0 \in D$ niezerową pochodną $f'(z_0) \neq 0$, to istnieje otoczenie $U \subs D$ punktu $z_0$ takie, że $V = f(U)$ jest zbiorem otwartym, $f|_U \colon U \to V$ jest bijekcją, a funkcja odwrotna $g = (f|_U)^{-1} \colon V \to U$ jest holomorficzna w $V$ i spełnia wzór $g'(w) = \frac{1}{f'(g(w))}$ dla każdego $w \in V$.
+\end{teoriaextrabox}
+
+\begin{uwagabox}[Dwie klasyczne pułapki egzaminacyjne w temacie C--R]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Różniczkowalność w punkcie $\neq$ holomorficzność w punkcie:} funkcja $f(z) = \abs{z}^2 = x^2 + y^2$ spełnia równania C--R wyłącznie w $z_0 = 0$ ($2x = 0$, $2y = 0$), więc jest $\C$-różniczkowalna w $z_0 = 0$ ($f'(0) = 0$), ale \textbf{nie jest holomorficzna w żadnym punkcie płaszczyzny $\C$} (brak otoczenia, w którym C--R zachodzą).
+  \item \textbf{Samo spełnienie równań C--R nie wystarcza!} Zawsze należy jawnie skomentować różniczkowalność w $\R^2$ (zwykle powołując się na to, że $u_x, u_y, v_x, v_y$ są funkcjami elementarnymi i ciągłymi w rozważanym zbiorze otwartym). Dla funkcji z punktowym ,,sklejeniem'' w $z_0$ (np.\ $f(z) = \sqrt{\abs{xy}}$) równania C--R mogą zachodzić w $0$, mimo braku $\C$-różniczkowalności.
+\end{enumerate}
+\end{uwagabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Równania Cauchy'ego--Riemanna, operatory Wirtingera i wzory na $f'(z)$ \zadref{3.1--3.5}}
+Dla $f(x + iy) = u(x, y) + i v(x, y)$ (przy różniczkowalności $(u, v)$ w $\R^2$, w szczególności gdy $u_x, u_y, v_x, v_y$ są ciągłe):
+\[
+  \pdv{u}{x} = \pdv{v}{y}, \qquad \pdv{u}{y} = -\pdv{v}{x}
+  \qquad\Longleftrightarrow\qquad
+  \pdv{f}{\conj{z}} = \frac{1}{2}\!\left(\pdv{f}{x} + i\pdv{f}{y}\right) = 0.
+\]
+\textbf{Operatory Wirtingera i pochodna zespolona:}
+\begin{gather*}
+  \pdv{}{z} := \frac{1}{2}\!\left(\pdv{}{x} - i\pdv{}{y}\right), \qquad
+  \pdv{}{\conj{z}} := \frac{1}{2}\!\left(\pdv{}{x} + i\pdv{}{y}\right), \\
+  f'(z_0) = \pdv{f}{z}(z_0) = u_x(x_0, y_0) + i v_x(x_0, y_0) = v_y(x_0, y_0) - i u_y(x_0, y_0).
+\end{gather*}
+\textbf{Reguły różniczkowania:}
+$(\alpha f + \beta g)' = \alpha f' + \beta g'$,\quad
+$(fg)' = f'g + fg'$,\quad
+$\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$,\quad
+$(h \circ f)'(z) = h'\bigl(f(z)\bigr)f'(z)$.
+\end{wykbox}
+
+\begin{extrabox}{Twierdzenie o holomorficznej funkcji odwrotnej}
+Jeśli $f \in H(D)$ i $f'(z_0) \neq 0$, to lokalnie istnieje holomorficzna odwrotność $g = f^{-1}$ oraz
+\[
+  g'(w) = \frac{1}{f'\bigl(g(w)\bigr)} \qquad \bigl(w = f(z)\bigr).
+\]
+\end{extrabox}
+
+\begin{tipbox}[Schemat badania $\C$-różniczkowalności i holomorficzności \zadref{3.1--3.5}]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Rozbij $f(z)$ na część rzeczywistą $u(x, y)$ i urojoną $v(x, y)$ (podstawiając $z = x + iy$, $\conj{z} = x - iy$).
+  \item Oblicz cztery pochodne cząstkowe $u_x, u_y, v_x, v_y$ i sprawdź ich ciągłość (co gwarantuje różniczkowalność w $\R^2$).
+  \item Rozwiąż układ równań Cauchy'ego--Riemanna $u_x = v_y$ oraz $u_y = -v_x$ --- jego zbiór rozwiązań $S$ to zbiór punktów $\C$-różniczkowalności.
+  \item \textbf{Zbiór holomorficzności to wnętrze $\operatorname{int}(S)$!} Jeśli $S$ jest zbiorem pojedynczych punktów lub krzywą (np.\ prosta, okrąg), to $f$ nie jest holomorficzna \emph{nigdzie}.
+  \item W punktach $z \in S$ wyznacz pochodną wzorem $f'(z) = u_x + i v_x$ (lub szybciej: użyj $\pdv{f}{\conj{z}} = 0$ bezpośrednio dla wzorów w zmiennych $z, \conj{z}$).
+\end{enumerate}
+\end{tipbox}

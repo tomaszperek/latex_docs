@@ -1,0 +1,119 @@
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Lemat Jordana i~całki Fouriera}
+Przy obliczaniu całek oscylujących postaci $\int_{-\infty}^{+\infty} f(x)\cos(\lambda x)\dx$ lub $\int_{-\infty}^{+\infty} f(x)\sin(\lambda x)\dx$ ($\lambda > 0$) zamieniamy funkcję trygonometryczną na wykładniczą $e^{i\lambda z}$ (ponieważ $\abs{\cos z}$ i~$\abs{\sin z}$ rosną wykładniczo przy $\im z \to \pm\infty$, natomiast $\abs{e^{i\lambda z}} = e^{-\lambda\im z} \mlr 1$ w~górnej półpłaszczyźnie!). Co więcej, wykładnicze tłumienie na górnym półokręgu $S_R$ pozwala osłabić warunek $f(z) = o(1/z)$ do samego $f(z) \to 0$ (np.\ dla $\frac{e^{i\lambda z}}{z}$ lub $\frac{z e^{i\lambda z}}{z^2+1}$).
+
+\textbf{Lemat Jordana.}
+Niech $\lambda > 0$ oraz niech $S_R = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$ będzie górnym półokręgiem o~promieniu $R > 0$. Załóżmy, że funkcja $f$ jest ciągła na $S_R$ dla wszystkich dostatecznie dużych $R \wlr R_0$ oraz spełnia warunek
+\[
+  M_R := \max_{z \in S_R} \abs{f(z)} \xrightarrow{R \to +\infty} 0.
+\]
+Wówczas
+\[
+  \lim_{R \to +\infty} \int_{S_R} f(z) e^{i\lambda z}\dz = 0.
+\]
+\emph{Kluczowy krok dowodu:} dla $z = R e^{i\theta}$ mamy $\abs{e^{i\lambda z}} = e^{-\lambda R\sin\theta}$ oraz $\abs{\dz} = R\dtheta$. Z~wklęsłości funkcji $\sin\theta$ na $[0, \frac{\pi}{2}]$ wynika \textbf{nierówność Jordana} $\sin\theta \wlr \frac{2}{\pi}\theta$, co daje dokładne oszacowanie:
+\[
+  \abs{\int_{S_R} f(z) e^{i\lambda z}\dz}
+  \mlr 2 M_R R \int_{0}^{\pi/2} e^{-\lambda R\sin\theta}\dtheta
+  \mlr 2 M_R R \int_{0}^{\pi/2} e^{-\frac{2}{\pi}\lambda R\theta}\dtheta
+  = \frac{\pi M_R}{\lambda}\bigl(1 - e^{-\lambda R}\bigr) \xrightarrow{R\to+\infty} 0.
+\]
+
+\textbf{Wniosek (całki Fouriera, $\lambda > 0$).}
+Jeżeli $f$ jest holomorficzna w~otoczeniu domkniętej górnej półpłaszczyzny $\im z \wlr 0$ poza skończoną liczbą osobliwości $z_1, \dots, z_n$ z~$\im z_k > 0$ (brak osobliwości na~$\R$) oraz $\max_{S_R}\abs{f} \to 0$, to
+\[
+  \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x) e^{i\lambda x}\dx = 2\pi i \sum_{k=1}^{n} \Res_{z_k}\!\bigl[f(z) e^{i\lambda z}\bigr].
+\]
+Jeśli dodatkowo całka niewłaściwa jest zbieżna, to jest równa tej samej wartości; gdy $f(x) \in \R$ dla $x \in \R$, części rzeczywista i~urojona powyższej równości dają odpowiednio całki z~$f(x)\cos(\lambda x)$ oraz $f(x)\sin(\lambda x)$.\\[2pt]
+\extramark\; \textbf{Wariant dla $\lambda < 0$:} wówczas $\abs{e^{i\lambda z}} = e^{-\lambda\im z}$ maleje w~\textbf{dolnej} półpłaszczyźnie $\im z < 0$, więc kontur zamykamy dolnym półokręgiem $S_R^-$ (zorientowanym ujemnie!), otrzymując $-2\pi i \sum_{\im z_k < 0} \Res_{z_k}\!\bigl[f(z) e^{i\lambda z}\bigr]$.
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Całki trygonometryczne na $[0, 2\pi]$ przez okrąg jednostkowy}
+Całkę postaci $\int_{0}^{2\pi} R(\cos\theta, \sin\theta)\dtheta$, gdzie $R$ jest funkcją wymierną bez osobliwości na $[0, 2\pi]$, sprowadzamy do całki konturowej po dodatnio zorientowanym okręgu jednostkowym $\abs{z} = 1$ poprzez parametryzację $z = e^{i\theta}$ ($\theta \in [0, 2\pi]$). Wówczas $\dz = i e^{i\theta}\dtheta = i z\dtheta$, a~więc
+\[
+  \cos\theta = \frac{z + z^{-1}}{2} = \frac{z^2 + 1}{2z}, \qquad
+  \sin\theta = \frac{z - z^{-1}}{2i} = \frac{z^2 - 1}{2iz}, \qquad
+  \dtheta = \frac{\dz}{iz}.
+\]
+Otrzymujemy całkę z~funkcji wymiernej $F(z)$ po okręgu $\abs{z} = 1$, którą obliczamy z~twierdzenia o~residuach, sumując \emph{wyłącznie} residua biegunów leżących wewnątrz koła jednostkowego ($\abs{z_k} < 1$). Uwaga: jeśli pierwotna całka jest na przedziale $[0, \pi]$, sprawdzamy symetrię ($\cos(2\pi - \theta) = \cos\theta$, itp.) i~zapisujemy ją jako $\frac{1}{2}\int_0^{2\pi}$.
+\end{teoriaextrabox}
+
+\begin{teoriaextrabox}{Lemat o~małym łuku (kontur wcięty przy biegunach prostych na $\R$)}
+Gdy funkcja $f(z)$ ma \textbf{biegun prosty} $x_0 \in \R$, kontur półkolisty nie może przejść przez $x_0$. Omijamy punkt $x_0$ od góry małym półokręgiem $C_\eps^- = \setof{x_0 + \eps e^{i\theta}}{\theta \text{ od } \pi \text{ do } 0}$ (zorientowanym \emph{ujemnie}, czyli zgodnie z~ruchem wskazówek zegara, aby punkt $x_0$ pozostał na zewnątrz konturu).
+
+\textbf{Lemat o~małym łuku.}
+Jeżeli $x_0$ jest \textbf{biegunem prostym} funkcji $f$, a~$\gamma_\eps$ jest łukiem okręgu $\abs{z - x_0} = \eps$ o~kącie rozwartości $\alpha \in (0, 2\pi]$ zorientowanym dodatnio, to
+\[
+  \lim_{\eps \to 0^+} \int_{\gamma_\eps} f(z)\dz = i\alpha\,\Res_{x_0} f.
+\]
+W~szczególności dla górnego półokręgu $C_\eps^-$ zorientowanego ujemnie ($\alpha = \pi$, znak minus):
+\[
+  \lim_{\eps \to 0^+} \int_{C_\eps^-} f(z)\dz = -\pi i\,\Res_{x_0} f.
+\]
+\emph{Uzasadnienie:} w~otoczeniu bieguna prostego $f(z) = \frac{c_{-1}}{z - x_0} + g(z)$, gdzie $g$ jest holomorficzna (więc ograniczona); całka z~$g$ po łuku o~długości $\alpha\eps$ dąży do~$0$, zaś całka z~$\frac{c_{-1}}{z - x_0}$ wynosi dokładnie $\pm i\alpha c_{-1}$.
+Przenosząc $-\pi i\,\Res_{x_0} f$ na prawą stronę twierdzenia o~residuach, dostajemy regułę „połowy residuum” dla biegunów prostych na~$\R$:
+\[
+  \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} f + \pi i \sum_{j=1}^{m} \Res_{x_j} f.
+\]
+\textbf{Ostrzeżenie:} lemat o~małym łuku działa \emph{wyłącznie dla biegunów prostych} ($N = 1$)! Dla bieguna wyższego rzędu całka po $C_\eps^-$ rozbiega przy $\eps \to 0^+$.
+\end{teoriaextrabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Lemat Jordana i~całki Fouriera \zadref{D8.2}}
+Dla $\lambda > 0$, $S_R = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$ oraz $M_R = \max_{z \in S_R}\abs{f(z)} \to 0$:
+\begin{gather*}
+  \sin\theta \wlr \frac{2}{\pi}\theta \;\;\Bigl(\theta \in \bigl[0, \tfrac{\pi}{2}\bigr]\Bigr)
+  \quad\implies\quad
+  \abs{\int_{S_R} f(z) e^{i\lambda z}\dz} \mlr \frac{\pi M_R}{\lambda}\bigl(1 - e^{-\lambda R}\bigr) \xrightarrow{R\to+\infty} 0, \\
+  \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x) e^{i\lambda x}\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k}\!\bigl[f(z) e^{i\lambda z}\bigr]
+  \qquad (\text{brak biegunów na }\R).
+\end{gather*}
+Dla $f$ rzeczywistej na~$\R$: $\int f(x)\cos(\lambda x)\dx = \re(\dots)$, $\int f(x)\sin(\lambda x)\dx = \im(\dots)$.\\
+\extramark\; Dla $\lambda < 0$ zamykamy w~\textbf{dolnej} półpłaszczyźnie: $-2\pi i \sum_{\im z_k < 0}\Res_{z_k}\!\bigl[f(z)e^{i\lambda z}\bigr]$.
+\end{wykbox}
+
+\begin{extrabox}{Całki trygonometryczne na $[0, 2\pi]$ \zadref{D8.1}}
+Podstawienie $z = e^{i\theta}$ na dodatnio zorientowanym okręgu $\abs{z} = 1$:
+\[
+  \cos\theta = \frac{z^2 + 1}{2z}, \qquad
+  \sin\theta = \frac{z^2 - 1}{2iz}, \qquad
+  \dtheta = \frac{\dz}{iz}, \qquad
+  \int_{0}^{2\pi} R(\cos\theta, \sin\theta)\dtheta = 2\pi i \sum_{\abs{z_k} < 1} \Res_{z_k} F(z).
+\]
+\end{extrabox}
+
+\begin{extrabox}{Kontur wcięty (lemat o~małym łuku) i~całka Dirichleta \zadref{D8.3}}
+Dla bieguna prostego $x_0 \in \R$ i~górnego półokręgu $C_\eps^-$ zorientowanego ujemnie:
+\[
+  \lim_{\eps \to 0^+} \int_{C_\eps^-} f(z)\dz = -\pi i\,\Res_{x_0} f
+  \qquad \Bigl(\text{ogólnie dla dodatniego łuku o~kącie }\alpha\colon\; +i\alpha\,\Res_{x_0} f\Bigr).
+\]
+Przy biegunach prostych $x_1, \dots, x_m \in \R$ oraz $\int_{S_R} f(z)\dz \to 0$:
+\[
+  \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} f + \pi i \sum_{j=1}^{m} \Res_{x_j} f.
+\]
+\textbf{Całka Dirichleta:} dla $f(z) = \frac{e^{iz}}{z}$ mamy $\Res_0 f = 1$, brak biegunów dla $\im z > 0$ i~lemat Jordana daje $\int_{S_R} \to 0$, stąd
+\[
+  \operatorname{v.p.}\int_{-\infty}^{+\infty} \frac{e^{ix}}{x}\dx = \pi i
+  \quad\implies\quad
+  \int_{0}^{+\infty} \frac{\sin x}{x}\dx = \frac{1}{2}\im(\pi i) = \frac{\pi}{2}.
+\]
+\end{extrabox}
+
+\begin{tipbox}[Wybór właściwego konturu do całki rzeczywistej]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}p{4.3cm}p{5.2cm}p{5.0cm}@{}}
+\toprule
+\textbf{Typ całki} & \textbf{Kontur i~funkcja pomocnicza} & \textbf{Warunek znikania łuku} \\
+\midrule
+$\int_{-\infty}^{+\infty} \frac{P(x)}{Q(x)}\dx$ (bez zer na $\R$) & Górny półokrąg $\Gamma_R = [-R, R] \cup S_R$ & $\deg Q - \deg P \wlr 2$ ($f = o(1/z)$) \\
+$\int_{-\infty}^{+\infty} f(x)\,\substack{\cos(\lambda x)\\ \sin(\lambda x)}\dx$ ($\lambda > 0$) & $f(z)e^{i\lambda z}$ na górnym półokręgu $\Gamma_R$ & Lemat Jordana: $\max_{S_R}\abs{f} \to 0$ \\
+$\int_{0}^{2\pi} R(\cos\theta, \sin\theta)\dtheta$ & Okrąg jednostkowy $\abs{z} = 1$, $z = e^{i\theta}$ & Brak łuku (kontur zamknięty!) \\
+Biegun prosty $x_0 \in \R$ & Kontur półkolisty z~wcięciem $C_\eps^-$ nad $x_0$ & Lemat o~małym łuku ($-\pi i\,\Res_{x_0}$) \\
+\bottomrule
+\end{tabular}
+\end{tipbox}

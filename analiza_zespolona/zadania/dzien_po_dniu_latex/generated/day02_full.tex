@@ -1,0 +1,283 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 2 ===
+\dzienBaner{2}{Funkcje elementarne, logarytm, potęgi zespolone i konforemność}{$e^z$, $\sin z, \cos z$, $\Log z$, funkcja Żukowskiego, potęga $z^w$, zasada konforemności}{D2.1--D2.3, D3.1 (4 zadania / 9 podpunktów)}{Tydzień 1 --- Fundamenty}
+
+\input{days_content/day02}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_d2_1}
+\begin{zadbox}{Zadanie D2.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d2_1]{\color{white!90}Rozwiązanie $\to$}}}
+Wyznacz wszystkie rozwiązania $z \in \C$ następujących równań:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $e^{2z} = -1 + i\sqrt{3}$,
+  \item $\cos z = 2$.
+\end{enumerate}
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d2_2}
+\begin{zadbox}{Zadanie D2.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d2_2]{\color{white!90}Rozwiązanie $\to$}}}
+Rozważ liczby zespolone $z_1 = -1 + i$ oraz $z_2 = -\sqrt{3} + i$, należące do płaszczyzny rozciętej $\Omega = \C \setminus (-\infty, 0]$, na której określona jest holomorficzna gałąź główna logarytmu $\Log z = \ln\abs{z} + i\Arg z$ z argumentem głównym $\Arg z \in (-\pi, \pi)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Wyznacz wszystkie wartości wieloznacznego logarytmu $\ln z_1$ i $\ln z_2$ oraz wartości główne $\Log z_1$ i $\Log z_2$.
+  \item Oblicz $\Log(z_1 z_2)$ i rozstrzygnij, czy zachodzi równość $\Log(z_1 z_2) = \Log z_1 + \Log z_2$. Wyjaśnij przyczynę otrzymanego wyniku.
+\end{enumerate}
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d2_3}
+\begin{zadbox}{Zadanie D2.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d2_3]{\color{white!90}Rozwiązanie $\to$}}}
+Wyznacz wszystkie wartości oraz wartość główną (odpowiadającą gałęzi głównej logarytmu z $\Arg z \in (-\pi, \pi]$) następujących potęg zespolonych:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $i^i$,
+  \item $(1 - i)^{2i}$.
+\end{enumerate}
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d3_1}
+\begin{zadbox}{Zadanie D3.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d3_1]{\color{white!90}Rozwiązanie $\to$}}}
+Rozważ funkcję holomorficzną $f(z) = z^2 + 2iz$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Wyznacz zbiór wszystkich punktów płaszczyzny zespolonej, w których odwzorowanie $f$ jest konforemne, oraz wskaż punkt krytyczny tej funkcji.
+  \item W punkcie $z_0 = 1$ oblicz kąt obrotu kierunków stycznych $\alpha = \Arg f'(z_0)$ oraz skalę rozciągania liniowego $\lambda = \abs{f'(z_0)}$.
+  \item Wyznacz równanie obrazu osi rzeczywistej $\R$ przy przekształceniu $f$ i zweryfikuj wynik geometrycznie w punkcie $z_0 = 1$.
+\end{enumerate}
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_d2_1}{Zadanie D2.1}{zad:zadanie_d2_1}
+\krok{Krok 1. Rozwiązanie podpunktu (a): $e^{2z} = -1 + i\sqrt{3}$}
+Zapisujemy prawą stronę w postaci wykładniczej. Dla $w = -1 + i\sqrt{3}$ mamy:
+\[
+  \abs{w} = \sqrt{(-1)^2 + (\sqrt{3})^2} = 2, \qquad
+  \cos\varphi = -\frac{1}{2}, \quad \sin\varphi = \frac{\sqrt{3}}{2} \implies \Arg(w) = \frac{2\pi}{3}.
+\]
+Niech $2z = u + iv$ ($u, v \in \R$). Wówczas $e^{2z} = e^u e^{iv}$, gdzie $e^u > 0$ jest modułem, a $v$ argumentem liczby $e^{2z}$. Równość $e^u e^{iv} = 2 e^{i\frac{2\pi}{3}}$ jest równoważna układowi:
+\[
+  \begin{cases}
+    e^u = 2, \\
+    v = \dfrac{2\pi}{3} + 2k\pi, \quad k \in \Z,
+  \end{cases}
+  \iff
+  \begin{cases}
+    u = \ln 2, \\
+    v = \dfrac{2\pi}{3} + 2k\pi, \quad k \in \Z.
+  \end{cases}
+\]
+Zatem $2z = \ln 2 + i\left(\frac{2\pi}{3} + 2k\pi\right)$ dla $k \in \Z$. Dzieląc obie strony przez $2$, otrzymujemy pełną rodzinę rozwiązań:
+\[
+  z = \frac{1}{2}\ln 2 + i\left(\frac{\pi}{3} + k\pi\right), \qquad k \in \Z.
+\]
+
+\krok{Krok 2. Rozwiązanie podpunktu (b): $\cos z = 2$}
+Korzystamy ze wzoru Eulera definiującego funkcję cosinus w $\C$:
+\[
+  \cos z = \frac{e^{iz} + e^{-iz}}{2}.
+\]
+Równanie $\cos z = 2$ przyjmuje więc postać:
+\[
+  \frac{e^{iz} + e^{-iz}}{2} = 2 \iff e^{iz} + e^{-iz} = 4.
+\]
+Ponieważ $e^{iz} \neq 0$ dla każdego $z \in \C$, mnożymy obie strony równoważnie przez $e^{iz}$ i podstawiamy $t = e^{iz} \neq 0$:
+\[
+  t^2 - 4t + 1 = 0.
+\]
+Wyróżnik tego równania kwadratowego wynosi $\Delta = (-4)^2 - 4 \cdot 1 \cdot 1 = 12 = (2\sqrt{3})^2$, skąd:
+\[
+  t_1 = \frac{4 + 2\sqrt{3}}{2} = 2 + \sqrt{3}, \qquad t_2 = \frac{4 - 2\sqrt{3}}{2} = 2 - \sqrt{3}.
+\]
+Obie liczby są ściśle dodatnie rzeczywiste ($2 - \sqrt{3} > 0$, gdyż $4 > 3$), zatem ich argument główny wynosi $0$. Ponadto zauważmy, że
+\[
+  (2 + \sqrt{3})(2 - \sqrt{3}) = 4 - 3 = 1 \implies 2 - \sqrt{3} = (2 + \sqrt{3})^{-1} \implies \ln(2 - \sqrt{3}) = -\ln(2 + \sqrt{3}).
+\]
+Rozwiązujemy równanie $e^{iz} = t_{1,2}$ (tzn.\ $iz \in \ln t_{1,2}$):
+\[
+  iz = \ln\bigl(2 \pm \sqrt{3}\bigr) + 2k\pi i = \pm \ln(2 + \sqrt{3}) + 2k\pi i, \qquad k \in \Z.
+\]
+Dzieląc obie strony przez $i$ (czyli mnożąc przez $-i$, ponieważ $\frac{1}{i} = -i$ oraz $\mp$ daje ten sam zbiór znaków co $\pm$), dostajemy:
+\[
+  z = 2k\pi \pm i\ln(2 + \sqrt{3}), \qquad k \in \Z.
+\]
+Sprawdzenie: dla $z = 2k\pi + i\ln(2+\sqrt{3})$ mamy $e^{iz} = e^{2k\pi i} e^{-\ln(2+\sqrt{3})} = \frac{1}{2+\sqrt{3}} = 2 - \sqrt{3}$ oraz $e^{-iz} = 2 + \sqrt{3}$, więc $\cos z = \frac{(2-\sqrt{3}) + (2+\sqrt{3})}{2} = 2$. Dla znaku minus wartości $e^{iz}$ i $e^{-iz}$ zamieniają się rolami, dając tę samą sumę równą $2$.
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $z = \dfrac{1}{2}\ln 2 + i\left(\dfrac{\pi}{3} + k\pi\right)$, $k \in \Z$.
+  \item $z = 2k\pi \pm i\ln(2 + \sqrt{3})$, $k \in \Z$.
+\end{enumerate}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d2_2}{Zadanie D2.2}{zad:zadanie_d2_2}
+\krok{Krok 1. Wyznaczenie modułów, argumentów głównych i logarytmów $z_1$ oraz $z_2$}
+Przypomnijmy, że dla $z \in \C \setminus \{0\}$ wieloznaczny logarytm wyraża się wzorem $\ln z = \ln\abs{z} + i(\Arg z + 2k\pi)$ ($k \in \Z$), a na obszarze rozciętym $\Omega = \C \setminus (-\infty, 0]$ gałąź główna $\Log z = \ln\abs{z} + i\Arg z$ przyjmuje wartości z $\Arg z \in (-\pi, \pi)$ (odpowiada wartości $k = 0$).
+
+\textbf{Dla $z_1 = -1 + i$:}
+\[
+  \abs{z_1} = \sqrt{(-1)^2 + 1^2} = \sqrt{2}, \qquad
+  \cos\varphi_1 = -\frac{1}{\sqrt{2}} = -\frac{\sqrt{2}}{2}, \quad
+  \sin\varphi_1 = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}.
+\]
+Punkt $z_1$ leży w II ćwiartce, więc $\Arg z_1 = \frac{3\pi}{4} \in (-\pi, \pi)$. Zatem:
+\[
+  \Log z_1 = \ln\sqrt{2} + i\frac{3\pi}{4} = \frac{1}{2}\ln 2 + i\frac{3\pi}{4}, \qquad
+  \ln z_1 = \frac{1}{2}\ln 2 + i\left(\frac{3\pi}{4} + 2k\pi\right) \quad (k \in \Z).
+\]
+
+\textbf{Dla $z_2 = -\sqrt{3} + i$:}
+\[
+  \abs{z_2} = \sqrt{(-\sqrt{3})^2 + 1^2} = 2, \qquad
+  \cos\varphi_2 = -\frac{\sqrt{3}}{2}, \quad
+  \sin\varphi_2 = \frac{1}{2}.
+\]
+Punkt $z_2$ leży w II ćwiartce, więc $\Arg z_2 = \frac{5\pi}{6} \in (-\pi, \pi)$. Zatem:
+\[
+  \Log z_2 = \ln 2 + i\frac{5\pi}{6}, \qquad
+  \ln z_2 = \ln 2 + i\left(\frac{5\pi}{6} + 2k\pi\right) \quad (k \in \Z).
+\]
+
+\krok{Krok 2. Obliczenie iloczynu $z_1 z_2$ i wartości $\Log(z_1 z_2)$}
+Obliczamy iloczyn w postaci wykładniczej (a także sprawdzamy w postaci algebraicznej):
+\[
+  z_1 z_2 = \bigl(\sqrt{2}\,e^{i\frac{3\pi}{4}}\bigr)\bigl(2 e^{i\frac{5\pi}{6}}\bigr)
+  = 2\sqrt{2}\,e^{i\left(\frac{3\pi}{4} + \frac{5\pi}{6}\right)}
+  = 2\sqrt{2}\,e^{i\frac{9\pi + 10\pi}{12}}
+  = 2\sqrt{2}\,e^{i\frac{19\pi}{12}}.
+\]
+W postaci algebraicznej: $z_1 z_2 = (-1 + i)(-\sqrt{3} + i) = (\sqrt{3} - 1) - i(\sqrt{3} + 1)$, co potwierdza, że iloczyn leży w IV ćwiartce ($\re > 0$, $\im < 0$), czyli w szczególności $z_1 z_2 \in \Omega = \C \setminus (-\infty, 0]$.
+
+Ponieważ $\frac{19\pi}{12} > \pi$, nie jest to argument główny. Redukujemy kąt do przedziału $(-\pi, \pi)$ przez odjęcie $2\pi$:
+\[
+  \Arg(z_1 z_2) = \frac{19\pi}{12} - 2\pi = \frac{19\pi - 24\pi}{12} = -\frac{5\pi}{12} \in (-\pi, \pi).
+\]
+Ponieważ $\abs{z_1 z_2} = 2\sqrt{2} = 2^{3/2}$, mamy $\ln\abs{z_1 z_2} = \frac{3}{2}\ln 2$, a stąd:
+\[
+  \Log(z_1 z_2) = \frac{3}{2}\ln 2 - i\frac{5\pi}{12}.
+\]
+
+\krok{Krok 3. Porównanie $\Log(z_1 z_2)$ z $\Log z_1 + \Log z_2$ i wyjaśnienie różnicy}
+Z drugiej strony suma wartości głównych wynosi:
+\[
+  \Log z_1 + \Log z_2
+  = \left(\frac{1}{2}\ln 2 + i\frac{3\pi}{4}\right) + \left(\ln 2 + i\frac{5\pi}{6}\right)
+  = \frac{3}{2}\ln 2 + i\frac{19\pi}{12}.
+\]
+Widzimy zatem, że \textbf{równość nie zachodzi}:
+\[
+  \Log(z_1 z_2) = \Log z_1 + \Log z_2 - 2\pi i \neq \Log z_1 + \Log z_2.
+\]
+\textbf{Przyczyna:} przy mnożeniu liczb zespolonych argumenty się dodają, jednak suma argumentów głównych $\Arg z_1 + \Arg z_2 = \frac{19\pi}{12}$ przekroczyła górną granicę $\pi$ przedziału $(-\pi, \pi)$ (obrazowo: przy obrocie $z_1$ o kąt $\Arg z_2$ wektor przekroczył ujemną półoś rzeczywistą $(-\infty, 0]$, czyli linię cięcia gałęzi $\Log$, na której funkcja ma skok o $-2\pi i$). Dopiero na poziomie zbiorów wartości logarytmu wieloznacznego zachodzi zawsze równość zbiorów $\ln(z_1 z_2) = \ln z_1 + \ln z_2$.
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\Log z_1 = \dfrac{1}{2}\ln 2 + i\dfrac{3\pi}{4}$, $\ln z_1 = \dfrac{1}{2}\ln 2 + i\left(\dfrac{3\pi}{4} + 2k\pi\right)$ ($k \in \Z$);\\[3pt]
+  $\Log z_2 = \ln 2 + i\dfrac{5\pi}{6}$, $\ln z_2 = \ln 2 + i\left(\dfrac{5\pi}{6} + 2k\pi\right)$ ($k \in \Z$).
+  \item $\Log(z_1 z_2) = \dfrac{3}{2}\ln 2 - i\dfrac{5\pi}{12} \neq \dfrac{3}{2}\ln 2 + i\dfrac{19\pi}{12} = \Log z_1 + \Log z_2$ (różnica wynosi $-2\pi i$, ponieważ $\Arg z_1 + \Arg z_2 > \pi$).
+\end{enumerate}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d2_3}{Zadanie D2.3}{zad:zadanie_d2_3}
+\krok{Krok 1. Definicja potęgi zespolonej o podstawie zespolonej i wykładniku zespolonym}
+Dla $z \in \C \setminus \{0\}$ oraz $\alpha \in \C$ wieloznaczną potęgę zespoloną definiujemy wzorem:
+\[
+  z^{\alpha} := e^{\alpha \ln z} = \exp\Bigl(\alpha\bigl(\ln\abs{z} + i(\Arg z + 2k\pi)\bigr)\Bigr), \qquad k \in \Z.
+\]
+Wartość główna (oznaczana niekiedy $\mathrm{v.p.}\,z^\alpha$) odpowiada wyborowi gałęzi głównej logarytmu $\Log z$ (z $\Arg z \in (-\pi, \pi]$), czyli parametrowi $k = 0$: $e^{\alpha \Log z}$.
+
+\krok{Krok 2. Obliczenie wszystkich wartości i wartości głównej $i^i$}
+Dla podstawy $z = i$ mamy $\abs{i} = 1$ (skąd $\ln\abs{i} = \ln 1 = 0$) oraz $\Arg(i) = \frac{\pi}{2} \in (-\pi, \pi]$. Zatem:
+\[
+  \ln i = 0 + i\left(\frac{\pi}{2} + 2k\pi\right) = i\left(\frac{\pi}{2} + 2k\pi\right), \qquad k \in \Z.
+\]
+Podstawiamy do definicji $i^i = e^{i \ln i}$ i korzystamy z równości $i^2 = -1$:
+\[
+  i^i = \exp\!\left(i \cdot i\left(\frac{\pi}{2} + 2k\pi\right)\right) = e^{-\frac{\pi}{2} - 2k\pi}, \qquad k \in \Z.
+\]
+Wszystkie wartości $i^i$ są dodatnimi liczbami rzeczywistymi. Dla $k = 0$ dostajemy wartość główną:
+\[
+  \text{wartość główna } i^i = e^{-\frac{\pi}{2}}.
+\]
+
+\krok{Krok 3. Obliczenie wszystkich wartości i wartości głównej $(1 - i)^{2i}$}
+Dla podstawy $z = 1 - i$ obliczamy moduł i argument główny:
+\[
+  \abs{1 - i} = \sqrt{1^2 + (-1)^2} = \sqrt{2}, \qquad
+  \cos\varphi = \frac{1}{\sqrt{2}}, \quad \sin\varphi = -\frac{1}{\sqrt{2}} \implies \Arg(1 - i) = -\frac{\pi}{4} \in (-\pi, \pi].
+\]
+Wyznaczamy wieloznaczny logarytm podstawy:
+\[
+  \ln(1 - i) = \ln\sqrt{2} + i\left(-\frac{\pi}{4} + 2k\pi\right) = \frac{1}{2}\ln 2 + i\left(-\frac{\pi}{4} + 2k\pi\right), \qquad k \in \Z.
+\]
+Mnożymy przez wykładnik $\alpha = 2i$:
+\[
+  2i \ln(1 - i) = 2i \cdot \frac{1}{2}\ln 2 + 2i^2\left(-\frac{\pi}{4} + 2k\pi\right)
+  = \left(\frac{\pi}{2} - 4k\pi\right) + i\ln 2, \qquad k \in \Z.
+\]
+Wstawiając do funkcji wykładniczej i rozdzielając część rzeczywistą i urojoną wykładnika ($e^{a+ib} = e^a(\cos b + i\sin b)$), otrzymujemy:
+\[
+  (1 - i)^{2i} = e^{\frac{\pi}{2} - 4k\pi} e^{i\ln 2} = e^{\frac{\pi}{2} - 4k\pi}\bigl(\cos(\ln 2) + i\sin(\ln 2)\bigr), \qquad k \in \Z.
+\]
+Dla $k = 0$ (gałąź główna $\Log(1 - i) = \frac{1}{2}\ln 2 - i\frac{\pi}{4}$) dostajemy wartość główną:
+\[
+  \text{wartość główna } (1 - i)^{2i} = e^{\frac{\pi}{2}}\bigl(\cos(\ln 2) + i\sin(\ln 2)\bigr).
+\]
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Wszystkie wartości: $i^i = e^{-\frac{\pi}{2} - 2k\pi}$ ($k \in \Z$); wartość główna: $e^{-\frac{\pi}{2}}$.
+  \item Wszystkie wartości: $(1 - i)^{2i} = e^{\frac{\pi}{2} - 4k\pi}\bigl(\cos(\ln 2) + i\sin(\ln 2)\bigr)$ ($k \in \Z$); wartość główna: $e^{\frac{\pi}{2}}\bigl(\cos(\ln 2) + i\sin(\ln 2)\bigr)$.
+\end{enumerate}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d3_1}{Zadanie D3.1}{zad:zadanie_d3_1}
+\krok{Krok 1. Sprawdzenie warunku konforemności i wyznaczenie punktu krytycznego}
+Funkcja $f(z) = z^2 + 2iz$ jest wielomianem, więc jest holomorficzna w całej płaszczyźnie zespolonej $\C$. Na mocy twierdzenia o geometrycznej interpretacji pochodnej zespolonej funkcja holomorficzna $f$ jest \textbf{konforemna} (tzn.\ zachowuje kąty zorientowane między krzywymi gładkimi oraz lokalnie zachowuje kształt z jednakowym rozciąganiem w każdym kierunku) w punkcie $z_0$ wtedy i tylko wtedy, gdy $f'(z_0) \neq 0$.
+
+Obliczamy pochodną funkcji $f$:
+\[
+  f'(z) = 2z + 2i = 2(z + i).
+\]
+Rozwiązujemy równanie $f'(z) = 0$:
+\[
+  2(z + i) = 0 \iff z = -i.
+\]
+Zatem $f$ jest konforemna w zbiorze $\C \setminus \{-i\}$, a jej jedynym punktem krytycznym jest $z_c = -i$. (W punkcie $z_c = -i$ mamy $f(z) = (z+i)^2 + 1$, więc kąty w punkcie $z_c$ ulegają podwojeniu.)
+
+\krok{Krok 2. Kąt obrotu i skala rozciągania w punkcie $z_0 = 1$}
+Obliczamy pochodną w punkcie $z_0 = 1$:
+\[
+  f'(1) = 2 \cdot 1 + 2i = 2 + 2i.
+\]
+Skala rozciągania liniowego (moduł pochodnej) wynosi:
+\[
+  \lambda = \abs{f'(1)} = \sqrt{2^2 + 2^2} = \sqrt{8} = 2\sqrt{2}.
+\]
+Kąt obrotu kierunków stycznych (argument główny pochodnej) spełnia $\cos\alpha = \frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2}$ oraz $\sin\alpha = \frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2}$ (I ćwiartka), skąd:
+\[
+  \alpha = \Arg f'(1) = \frac{\pi}{4}.
+\]
+Oznacza to, że wektor styczny do dowolnej krzywej gładkiej przechodzącej przez $z_0 = 1$ zostaje przy odwzorowaniu $f$ obrócony przeciwnie do ruchu wskazówek zegara o kąt $\frac{\pi}{4}$ ($45^\circ$) oraz wydłużony $2\sqrt{2}$-krotnie.
+
+\krok{Krok 3. Obraz osi rzeczywistej $\R$ i weryfikacja geometryczna w punkcie $z_0 = 1$}
+Parametryzujemy oś rzeczywistą jako $z(x) = x$, $x \in \R$. Obrazem tej prostej jest krzywa:
+\[
+  w(x) = f(x) = x^2 + 2ix, \qquad x \in \R.
+\]
+Zapisując $w = u + iv$ ($u, v \in \R$), dostajemy równania parametryczne $u = x^2$ oraz $v = 2x$. Wyrugowawszy parametr $x = \frac{v}{2}$, otrzymujemy równanie kartezjańskie obrazu:
+\[
+  u = \frac{v^2}{4} \qquad (v \in \R).
+\]
+Obrazem osi rzeczywistej jest więc parabola o wierzchołku w początku układu i osi symetrii wzdłuż dodatniej półosi $\re w$.
+
+Weryfikujemy wynik w punkcie $z_0 = 1$ (tzn.\ $x = 1$):
+\begin{itemize}
+  \item Wektor styczny do osi rzeczywistej $\gamma(x) = x$ w punkcie $x = 1$ to $\gamma'(1) = 1$ (długość $1$, kąt $0$).
+  \item Wektor styczny do obrazu $w(x) = x^2 + 2ix$ w punkcie $x = 1$ (gdzie $w(1) = 1 + 2i$) to $w'(1) = 2x + 2i\big|_{x=1} = 2 + 2i$. Ma on długość $\abs{2 + 2i} = 2\sqrt{2} = \lambda \cdot 1$ oraz tworzy z dodatnią półosią rzeczywistą kąt $\frac{\pi}{4} = 0 + \alpha$, dokładnie zgodnie z wynikiem z kroku 2.
+\end{itemize}
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Funkcja $f$ jest konforemna na zbiorze $\C \setminus \{-i\}$; jedynym punktem krytycznym jest $z_c = -i$.
+  \item W punkcie $z_0 = 1$: kąt obrotu $\alpha = \dfrac{\pi}{4}$, skala rozciągania $\lambda = 2\sqrt{2}$.
+  \item Obrazem osi rzeczywistej $\R$ jest parabola $u = \dfrac{v^2}{4}$ ($w = u + iv$, $v \in \R$).
+\end{enumerate}
+\end{odpbox}

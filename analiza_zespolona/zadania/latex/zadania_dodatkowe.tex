@@ -1,0 +1,294 @@
+\input{preamble}
+\ustawNaglowek{Zestaw zadań dodatkowych}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Analiza zespolona --- Zestaw zadań dodatkowych}\\[6pt]
+  {\large Zagadnienia egzaminacyjne i kolokwialne nieobjęte zestawem \texttt{propI+II.pdf}}\\[4pt]
+  {\small\textit{Opracowanie na podstawie wykładu z Analizy zespolonej (UKSW, literatura: B.~W.~Szabat)}}
+\end{center}
+
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+\noindent
+Niniejszy zbiór zawiera \textbf{27 zadań} pogrupowanych w \textbf{9 działów tematycznych} (D1.1--D9.3). Stanowi on bezpośrednie uzupełnienie zestawu \texttt{propI+II.pdf} (w którym omówiono już potęgowanie wzorem de Moivre'a, obraz półpłaszczyzny przez homografię, badanie holomorficzności z równań Cauchy'ego--Riemanna, wyznaczanie funkcji harmonicznie sprzężonej, bezpośrednie całkowanie po odcinku, wzór całkowy Cauchy'ego, rozwinięcie Laurenta funkcji wymiernej na pierścieniu, bieguny z residuami oraz całkę niewłaściwą funkcji wymiernej).
+
+\tableofcontents
+\vspace{8pt}
+\hrule
+\vspace{6pt}
+
+% ======================================================================
+\section{Pierwiastkowanie liczb zespolonych i równania wielomianowe w \texorpdfstring{$\C$}{C}}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D1.1}
+Oblicz wszystkie wartości pierwiastka
+\[
+  \sqrt[4]{-8 + 8\sqrt{3}\,i}.
+\]
+Przedstaw otrzymane pierwiastki w postaci trygonometrycznej oraz algebraicznej, a także podaj ich interpretację geometryczną na płaszczyźnie zespolonej.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D1.2}
+Rozwiąż w zbiorze $\C$ równanie kwadratowe o współczynnikach zespolonych:
+\[
+  z^2 - (3 - 2i)z + (5 - 5i) = 0.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D1.3}
+Rozwiąż w zbiorze $\C$ równanie dwukwadratowe:
+\[
+  z^4 + 4z^2 + 16 = 0.
+\]
+\end{zadbox}
+
+% ======================================================================
+\section{Funkcje elementarne, równania zespolone, logarytm i potęgi zespolone}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D2.1}
+Wyznacz wszystkie rozwiązania $z \in \C$ następujących równań:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $e^{2z} = -1 + i\sqrt{3}$,
+  \item $\cos z = 2$.
+\end{enumerate}
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D2.2}
+Rozważ liczby zespolone $z_1 = -1 + i$ oraz $z_2 = -\sqrt{3} + i$, należące do płaszczyzny rozciętej $\Omega = \C \setminus (-\infty, 0]$, na której określona jest holomorficzna gałąź główna logarytmu $\Log z = \ln\abs{z} + i\Arg z$ z argumentem głównym $\Arg z \in (-\pi, \pi)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Wyznacz wszystkie wartości wieloznacznego logarytmu $\ln z_1$ i $\ln z_2$ oraz wartości główne $\Log z_1$ i $\Log z_2$.
+  \item Oblicz $\Log(z_1 z_2)$ i rozstrzygnij, czy zachodzi równość $\Log(z_1 z_2) = \Log z_1 + \Log z_2$. Wyjaśnij przyczynę otrzymanego wyniku.
+\end{enumerate}
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D2.3}
+Wyznacz wszystkie wartości oraz wartość główną (odpowiadającą gałęzi głównej logarytmu z $\Arg z \in (-\pi, \pi]$) następujących potęg zespolonych:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $i^i$,
+  \item $(1 - i)^{2i}$.
+\end{enumerate}
+\end{zadbox}
+
+% ======================================================================
+\section{Konforemność i wyznaczanie odwzorowań homograficznych}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D3.1}
+Rozważ funkcję holomorficzną $f(z) = z^2 + 2iz$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Wyznacz zbiór wszystkich punktów płaszczyzny zespolonej, w których odwzorowanie $f$ jest konforemne, oraz wskaż punkt krytyczny tej funkcji.
+  \item W punkcie $z_0 = 1$ oblicz kąt obrotu kierunków stycznych $\alpha = \Arg f'(z_0)$ oraz skalę rozciągania liniowego $\lambda = \abs{f'(z_0)}$.
+  \item Wyznacz równanie obrazu osi rzeczywistej $\R$ przy przekształceniu $f$ i zweryfikuj wynik geometrycznie w punkcie $z_0 = 1$.
+\end{enumerate}
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D3.2}
+Wyznacz odwzorowanie homograficzne $w = f(z)$, które przeprowadza punkty
+\[
+  z_1 = 0, \qquad z_2 = i, \qquad z_3 = -1
+\]
+odpowiednio na punkty
+\[
+  w_1 = 1, \qquad w_2 = \infty, \qquad w_3 = 0.
+\]
+Sprawdź, czy otrzymana homografia jest niezdegenerowana, oraz wyznacz obraz okręgu jednostkowego $\abs{z} = 1$ przy tym odwzorowaniu.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D3.3}
+Wyznacz odwzorowanie homograficzne $w = f(z)$ przekształcające górną półpłaszczyznę $\mathbb{H}_+ = \setof{z \in \C}{\im z > 0}$ na otwarte koło jednostkowe $\mathbb{D} = \setof{w \in \C}{\abs{w} < 1}$, spełniające warunki normalizacyjne:
+\[
+  f(i) = 0 \qquad \text{oraz} \qquad f'(i) > 0.
+\]
+Udowodnij algebraicznie, że wyznaczona homografia rzeczywiście spełnia $f(\mathbb{H}_+) = \mathbb{D}$ oraz przekształca brzeg $\R \cup \{\infty\}$ na okrąg $\partial\mathbb{D}$.
+\end{zadbox}
+
+% ======================================================================
+\section{Twierdzenie całkowe Cauchy'ego, niezależność od drogi i oszacowanie Darboux}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D4.1}
+Oblicz całkę krzywoliniową
+\[
+  \int_{\gamma} \left(z e^{z^2} + \frac{1}{(z-2)^2}\right)\dz,
+\]
+gdzie $\gamma$ jest dowolną krzywą kawałkami gładką zawartą w półpłaszczyźnie $D = \setof{z \in \C}{\re z < 1}$, o początku w punkcie $z_0 = 0$ i końcu w punkcie $z_1 = i$. Uzasadnij, dlaczego wartość całki nie zależy od wyboru drogi $\gamma$ w obszarze $D$.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D4.2}
+Niech $\log z = \ln\abs{z} + i\arg z$ oznacza holomorficzną gałąź logarytmu określoną w płaszczyźnie rozciętej wzdłuż ujemnej półosi urojonej $\Omega = \C \setminus \setof{iy}{y \mlr 0}$ warunkiem $\arg z \in \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right)$. Stosując nierówność Darboux (oszacowanie $ML$), udowodnij, że
+\[
+  \lim_{R \to \infty} \int_{\gamma_R} \frac{\log z}{z^2 + 1}\dz = 0,
+\]
+gdzie $\gamma_R$ jest dodatnio zorientowanym górnym półokręgiem $z(t) = R e^{it}$, $t \in [0, \pi]$ (dla $R > 1$).
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D4.3}
+Rozważ funkcję $f(z) = \dfrac{1}{z}$ określoną na obszarze $\C \setminus \{0\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Oblicz bezpośrednio z definicji całki $\int_{\gamma_1} \frac{\dz}{z}$ oraz $\int_{\gamma_2} \frac{\dz}{z}$, gdzie $\gamma_1$ jest górnym półokręgiem $\abs{z} = 1$ skierowanym od $z = 1$ do $z = -1$, natomiast $\gamma_2$ jest dolnym półokręgiem $\abs{z} = 1$ skierowanym od $z = 1$ do $z = -1$.
+  \item Wyjaśnij, dlaczego otrzymane całki są różne, mimo że funkcja $f(z) = \frac{1}{z}$ jest holomorficzna w całym $\C \setminus \{0\}$.
+  \item Uzasadnij, że na obszarze rozciętym $\Omega = \C \setminus (-\infty, 0]$ całka $\int_{\gamma} \frac{\dz}{z}$ nie zależy od drogi, i oblicz jej wartość dla dowolnej krzywej kawałkami gładkiej $\gamma \subset \Omega$ łączącej $z_0 = 1$ z $z_1 = i$.
+\end{enumerate}
+\end{zadbox}
+
+% ======================================================================
+\section{Szeregi potęgowe, promień zbieżności i szeregi Taylora}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D5.1}
+Wyznacz promień zbieżności $R$ oraz otwarte koło zbieżności szeregu potęgowego
+\[
+  \sum_{n=1}^{\infty} \frac{(z - 1 + 2i)^n}{n \cdot 3^n}.
+\]
+Zbadaj zbieżność tego szeregu w trzech punktach leżących na okręgu zbieżności: $z_1 = 4 - 2i$, $z_2 = -2 - 2i$ oraz $z_3 = 1 + i$.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D5.2}
+Korzystając ze wzoru Cauchy'ego--Hadamarda, wyznacz promień zbieżności $R$ szeregu potęgowego $\sum_{n=0}^{\infty} a_n z^n$, którego współczynniki dane są wzorem
+\[
+  a_n = \begin{cases}
+    2^n, & \text{gdy } n \text{ jest parzyste}, \\
+    3^n, & \text{gdy } n \text{ jest nieparzyste}.
+  \end{cases}
+\]
+Wyjaśnij, dlaczego do tego szeregu nie można zastosować granicznej wersji kryterium d'Alemberta, oraz zbadaj zbieżność szeregu na całym okręgu $\abs{z} = R$.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D5.3}
+Rozwiń funkcję wymierną
+\[
+  f(z) = \frac{1}{z^2 - 3z + 2}
+\]
+w szereg Taylora wokół punktu $z_0 = i$ (tzn.\ według potęg $(z - i)$). Wyznacz jawny wzór na współczynniki $c_n$ tego szeregu oraz określ jego dokładny promień zbieżności $R$ zarówno na podstawie położenia punktów osobliwych funkcji $f$, jak i bezpośrednio ze wzoru Cauchy'ego--Hadamarda.
+\end{zadbox}
+
+% ======================================================================
+\section{Twierdzenie Liouville'a, nierówności Cauchy'ego, zasada maksimum i zasada identyczności}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D6.1}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Niech $f \colon \C \to \C$ będzie funkcją całkowitą spełniającą dla pewnej stałej $M > 0$ i wszystkich $z \in \C$ nierówność
+  \[
+    \abs{f(z)} \mlr M\bigl(1 + \abs{z}^2\bigr).
+  \]
+  Korzystając z nierówności Cauchy'ego, udowodnij, że $f$ jest wielomianem stopnia co najwyżej $2$. Wyznacz jawny wzór funkcji $f$, jeśli dodatkowo $f(0) = 1$, $f'(0) = 2i$ oraz $f''(0) = -6$.
+  \item Korzystając z twierdzenia Liouville'a, udowodnij, że każda funkcja całkowita $g \colon \C \to \C$ spełniająca warunek $\re g(z) \mlr C$ dla pewnej stałej $C \in \R$ i wszystkich $z \in \C$ jest funkcją stałą.
+\end{enumerate}
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D6.2}
+Wyznacz największą oraz najmniejszą wartość modułu $\abs{f(z)}$ funkcji
+\[
+  f(z) = z^2 - 2z + 5
+\]
+na domkniętym kole jednostkowym $K = \setof{z \in \C}{\abs{z} \mlr 1}$, oraz wskaż wszystkie punkty koła $K$, w których wartości te są osiągane.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D6.3}
+Korzystając z zasady identyczności dla funkcji holomorficznych:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Udowodnij tożsamość $\sin^2 z + \cos^2 z = 1$ dla wszystkich $z \in \C$, zakładając wyłącznie jej prawdziwość dla argumentów rzeczywistych $x \in \R$.
+  \item Rozstrzygnij, czy istnieje funkcja $f$ holomorficzna w kole otwartym $D(0, 2) = \setof{z \in \C}{\abs{z} < 2}$, spełniająca dla każdej liczby naturalnej $n \in \N_+$ warunek
+  \[
+    f\!\left(\frac{1}{n}\right) = \frac{1}{n^2 + 1}.
+  \]
+  Jak zmieni się odpowiedź, jeśli dziedzinę zawęzimy do koła jednostkowego $D(0, 1)$ (wymagając warunku dla wszystkich $n \in \N_+$ spełniających $\frac{1}{n} \in D(0, 1)$, tj.\ $n \wlr 2$)?
+\end{enumerate}
+\end{zadbox}
+
+% ======================================================================
+\section{Osobliwości usuwalne i istotne, twierdzenie Sochockiego oraz residuum w nieskończoności}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D7.1}
+Sklasyfikuj izolowany punkt osobliwy $z_0 = 0$ każdej z poniższych funkcji, wyznaczając jej jawne rozwinięcie w szereg Laurenta w pierścieniu $0 < \abs{z} < \infty$ oraz obliczając $\Res_{z=0} f_j$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_1(z) = \dfrac{1 - \cos z}{z^2}$,
+  \item $f_2(z) = z^2 e^{1/z}$,
+  \item $f_3(z) = \sin\!\left(\dfrac{1}{z}\right)$.
+\end{enumerate}
+Dla funkcji $f_3$ wskaż ponadto (jako ilustrację twierdzenia Sochockiego / Casoratiego--Weierstrassa) dwa ciągi $a_n \to 0$ i $b_n \to 0$ o różnych skończonych granicach $\lim_{n\to\infty} f_3(a_n) \neq \lim_{n\to\infty} f_3(b_n)$, oraz ciąg $c_n \to 0$, dla którego $\lim_{n\to\infty} \abs{f_3(c_n)} = +\infty$.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D7.2}
+Oblicz residuum w nieskończoności $\Res_{\infty} f_j$ dla każdej z poniższych funkcji:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_1(z) = \dfrac{z^3 + 2z}{z^4 + 1}$,
+  \item $f_2(z) = z \sin\!\left(\dfrac{1}{z}\right)$,
+  \item $f_3(z) = \dfrac{z^2 e^{2/z}}{z - 1}$.
+\end{enumerate}
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D7.3}
+Wykorzystując twierdzenie o sumie residuów na sferze Riemanna $\Cinf$ (metodę residuum w nieskończoności), oblicz całkę konturową:
+\[
+  \oint_{\abs{z} = 3} \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}\dz,
+\]
+gdzie okrąg $\abs{z} = 3$ jest zorientowany dodatnio.
+\end{zadbox}
+
+% ======================================================================
+\section{Całki trygonometryczne na \texorpdfstring{$[0, 2\pi]$}{[0, 2pi]} oraz całki z lematem Jordana}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D8.1}
+Oblicz całkę trygonometryczną metodą residuów (stosując podstawienie $z = e^{i\theta}$):
+\[
+  I = \int_0^{2\pi} \frac{\dtheta}{5 + 3\cos\theta}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D8.2}
+Korzystając z twierdzenia Cauchy'ego o residuach oraz lematu Jordana (wraz z pełnym, rygorystycznym dowodem znikania całki po górnym półokręgu), oblicz całkę Fouriera:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D8.3}
+Stosując metodę konturu wciętego (omijającego biegun prosty na osi rzeczywistej) oraz lemat Jordana, oblicz całkę Dirichleta:
+\[
+  I = \int_0^{\infty} \frac{\sin x}{x}\dx.
+\]
+\end{zadbox}
+
+% ======================================================================
+\section{Twierdzenie Rouchégo i zasada argumentu}
+% ======================================================================
+
+\begin{zadbox}{Zadanie D9.1}
+Korzystając z twierdzenia Rouchégo, wyznacz liczbę pierwiastków (liczonych z krotnościami) wielomianu
+\[
+  P(z) = z^5 + 4z^2 + z + 1
+\]
+leżących:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item w otwartym kole jednostkowym $\abs{z} < 1$,
+  \item w otwartym pierścieniu $1 < \abs{z} < 2$.
+\end{enumerate}
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D9.2}
+Korzystając z twierdzenia Rouchégo, udowodnij, że równanie przestępne
+\[
+  e^z = 3z^2
+\]
+posiada dokładnie dwa rozwiązania (liczone z krotnościami) w otwartym kole jednostkowym $\abs{z} < 1$, a następnie rozstrzygnij, czy oba te rozwiązania są jednokrotne (proste).
+\end{zadbox}
+
+\begin{zadbox}{Zadanie D9.3}
+Stosując zasadę argumentu, wyznacz liczbę pierwiastków wielomianu
+\[
+  P(z) = z^3 + z + 1
+\]
+leżących w otwartej prawej półpłaszczyźnie $\setof{z \in \C}{\re z > 0}$.
+\end{zadbox}
+
+\end{document}

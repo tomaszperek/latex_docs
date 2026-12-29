@@ -1,0 +1,307 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 12 ===
+\dzienBaner{12}{Całki trygonometryczne, lemat Jordana i kontur wcięty}{Podstawienie $z=e^{i\theta}$, lemat Jordana (całki Fouriera), lemat o małym łuku (całka Dirichleta)}{D8.1--D8.3 (3 rozbudowane zadania)}{Tydzień 2 --- Zaawansowane całki konturowe}
+
+\input{days_content/day12}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_d8_1}
+\begin{zadbox}{Zadanie D8.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d8_1]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę trygonometryczną metodą residuów (stosując podstawienie $z = e^{i\theta}$):
+\[
+  I = \int_0^{2\pi} \frac{\dtheta}{5 + 3\cos\theta}.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d8_2}
+\begin{zadbox}{Zadanie D8.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d8_2]{\color{white!90}Rozwiązanie $\to$}}}
+Korzystając z twierdzenia Cauchy'ego o residuach oraz lematu Jordana (wraz z pełnym, rygorystycznym dowodem znikania całki po górnym półokręgu), oblicz całkę Fouriera:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d8_3}
+\begin{zadbox}{Zadanie D8.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d8_3]{\color{white!90}Rozwiązanie $\to$}}}
+Stosując metodę konturu wciętego (omijającego biegun prosty na osi rzeczywistej) oraz lemat Jordana, oblicz całkę Dirichleta:
+\[
+  I = \int_0^{\infty} \frac{\sin x}{x}\dx.
+\]
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_d8_1}{Zadanie D8.1}{zad:zadanie_d8_1}
+\krok{Krok 1. Sprawdzenie poprawności całki i sprowadzenie do całki konturowej po okręgu $\abs{z} = 1$}
+Dla wszystkich $\theta \in [0, 2\pi]$ zachodzi $\cos\theta \wlr -1$, więc $5 + 3\cos\theta \wlr 5 - 3 = 2 > 0$. Funkcja podcałkowa jest ciągła i dodatnia na przedziale domkniętym $[0, 2\pi]$, zatem całka $I$ jest dobrze określoną całką właściwą o wartości dodatniej.
+
+Wprowadzamy parametryzację dodatnio zorientowanego okręgu jednostkowego $C \colon \abs{z} = 1$:
+\[
+  z(\theta) = e^{i\theta}, \qquad \theta \in [0, 2\pi].
+\]
+Wówczas $\dz = i e^{i\theta}\dtheta = i z \dtheta$, skąd $\dtheta = \dfrac{\dz}{iz}$, a ze wzoru Eulera:
+\[
+  \cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2} = \frac{z + z^{-1}}{2} = \frac{z^2 + 1}{2z}.
+\]
+Podstawiając oba wyrażenia do całki $I$, przekształcamy ją w całkę krzywoliniową po dodatnio zorientowanym okręgu $C$:
+\begin{align*}
+  I &= \oint_C \frac{1}{5 + 3 \cdot \dfrac{z^2 + 1}{2z}} \cdot \frac{\dz}{iz}
+  = \oint_C \frac{2z}{10z + 3z^2 + 3} \cdot \frac{\dz}{iz}
+  = \frac{2}{i} \oint_C \frac{\dz}{3z^2 + 10z + 3}.
+\end{align*}
+
+\krok{Krok 2. Wyznaczenie biegunów i sprawdzenie, które leżą wewnątrz okręgu $C$}
+Rozkładamy mianownik $3z^2 + 10z + 3$ na czynniki liniowe. Wyróżnik wynosi $\Delta = 10^2 - 4 \cdot 3 \cdot 3 = 100 - 36 = 64 = 8^2$, skąd pierwiastki to:
+\[
+  z_1 = \frac{-10 + 8}{6} = -\frac{1}{3}, \qquad z_2 = \frac{-10 - 8}{6} = -3.
+\]
+Zatem $3z^2 + 10z + 3 = 3\left(z + \frac{1}{3}\right)(z + 3) = (3z + 1)(z + 3)$. Oznaczmy:
+\[
+  f(z) = \frac{1}{3z^2 + 10z + 3} = \frac{1}{(3z + 1)(z + 3)}.
+\]
+Sprawdzamy położenie obu biegunów prostych względem okręgu $C \colon \abs{z} = 1$:
+\begin{itemize}
+  \item $z_1 = -\dfrac{1}{3}$: $\abs{z_1} = \dfrac{1}{3} < 1$, więc $z_1$ leży \textbf{wewnątrz} okręgu $C$;
+  \item $z_2 = -3$: $\abs{z_2} = 3 > 1$, więc $z_2$ leży \textbf{na zewnątrz} okręgu $C$.
+\end{itemize}
+Na samym okręgu $C$ funkcja $f$ nie ma punktów osobliwych i jest holomorficzna na $\C \setminus \{-\frac{1}{3}, -3\}$.
+
+\krok{Krok 3. Obliczenie residuum w $z_1 = -\frac{1}{3}$ i zastosowanie twierdzenia o residuach}
+Ponieważ $z_1 = -\frac{1}{3}$ jest biegunem prostym funkcji $f(z) = \frac{1}{3\left(z + \frac{1}{3}\right)(z + 3)}$, korzystamy ze wzoru na residuum w biegunie prostym:
+\[
+  \Res_{z = -1/3} f = \lim_{z \to -1/3} \left(z + \frac{1}{3}\right) f(z)
+  = \lim_{z \to -1/3} \frac{1}{3(z + 3)}
+  = \frac{1}{3\left(-\frac{1}{3} + 3\right)}
+  = \frac{1}{3 \cdot \frac{8}{3}} = \frac{1}{8}.
+\]
+Na mocy twierdzenia Cauchy'ego o residuach:
+\[
+  \oint_C f(z)\dz = 2\pi i \, \Res_{z = -1/3} f = 2\pi i \cdot \frac{1}{8} = \frac{\pi i}{4}.
+\]
+Wstawiając do wzoru na $I$ z kroku 1, otrzymujemy:
+\[
+  I = \frac{2}{i} \cdot \frac{\pi i}{4} = \frac{\pi}{2}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_0^{2\pi} \frac{\dtheta}{5 + 3\cos\theta} = \frac{\pi}{2}.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d8_2}{Zadanie D8.2}{zad:zadanie_d8_2}
+\krok{Krok 1. Dowód zbieżności całki niewłaściwej}
+Funkcja podcałkowa $h(x) = \frac{x \sin(2x)}{x^2 + 9}$ jest ciągła na całym $\R$ oraz parzysta ($h(-x) = \frac{(-x)\sin(-2x)}{(-x)^2+9} = h(x)$). Wykażemy zbieżność całki $\int_0^{\infty} h(x)\dx$ z \textbf{kryterium Dirichleta} dla całek niewłaściwych (zauważmy, że na $[0, 3]$ funkcja jest ciągła, więc badamy zbieżność na $[3, \infty)$):
+\begin{itemize}
+  \item funkcja $\varphi(x) = \frac{x}{x^2 + 9}$ spełnia dla $x > 3$: $\varphi'(x) = \frac{(x^2+9) - 2x^2}{(x^2+9)^2} = \frac{9 - x^2}{(x^2+9)^2} < 0$, więc jest monotonicznie malejąca na $[3, \infty)$ oraz $\lim_{x\to\infty} \varphi(x) = 0$;
+  \item funkcja pierwotna czynnika $\sin(2x)$ jest wspólnie ograniczona na $[3, \infty)$:
+  \[
+    \abs{\int_3^T \sin(2x)\dx} = \abs{\frac{\cos(6) - \cos(2T)}{2}} \mlr 1 \qquad \text{dla wszystkich } T \wlr 3.
+  \]
+\end{itemize}
+Z kryterium Dirichleta wynika, że całka $\int_0^{\infty} h(x)\dx$ jest zbieżna. Z parzystości funkcji $h$ zbieżna jest również całka $\int_{-\infty}^{0} h(x)\dx = \int_0^{\infty} h(x)\dx$, zatem istnieje właściwa granica całki niewłaściwej:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx = \lim_{R \to \infty} \int_{-R}^{R} \frac{x \sin(2x)}{x^2 + 9}\dx.
+\]
+
+\krok{Krok 2. Wybór pomocniczej funkcji zespolonej i konturu półkolistego}
+Aby zastosować lemat Jordana w górnej półpłaszczyźnie $\im z \wlr 0$, zastępujemy $\sin(2x)$ przez $\im(e^{2iz})$ (ponieważ $\abs{e^{2iz}} = e^{-2\im z} \mlr 1$ dla $\im z \wlr 0$, podczas gdy sam $\sin(2z)$ rósłby wykładniczo przy $\im z \to +\infty$). Rozważamy funkcję meromorficzną:
+\[
+  f(z) = \frac{z e^{2iz}}{z^2 + 9} = \frac{z e^{2iz}}{(z - 3i)(z + 3i)}.
+\]
+Dla $x \in \R$ mamy $f(x) = \frac{x\cos(2x)}{x^2 + 9} + i\frac{x\sin(2x)}{x^2 + 9}$, a stąd:
+\[
+  \int_{-R}^{R} \frac{x \sin(2x)}{x^2 + 9}\dx = \im\!\left(\int_{-R}^{R} f(x)\dx\right).
+\]
+Dla każdego $R > 3$ definiujemy dodatnio zorientowany kontur zamknięty $\Gamma_R = [-R, R] \cup C_R^+$, gdzie $C_R^+ = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$ jest górnym półokręgiem.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=Latex]
+  \draw[->] (-3.8,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.4) -- (0,3.5) node[above] {$\im z$};
+  \fill[blue!7] (3,0) arc (0:180:3) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3,0) -- (3,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{>}}}] (3,0) arc (0:180:3);
+  \node[below] at (-3,0) {$-R$};
+  \node[below] at (3,0) {$R$};
+  \node[blue!70!black,above right] at (2.1,2.2) {$C_R^+$};
+  \fill[red!75!black] (0,1.7) circle (2.5pt) node[right] {$z_1 = 3i$ (wewn.)};
+  \fill[gray!70!black] (0,-1.7) circle (2.5pt) node[right] {$z_2 = -3i$ (zewn.)};
+\end{tikzpicture}
+\end{center}
+
+Jedynym punktem osobliwym funkcji $f$ wewnątrz konturu $\Gamma_R$ (dla $R > 3$) jest biegun prosty $z_1 = 3i$ (drugi biegun $z_2 = -3i$ leży w dolnej półpłaszczyźnie, na zewnątrz $\Gamma_R$). Na mocy twierdzenia Cauchy'ego o residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = \oint_{\Gamma_R} f(z)\dz = 2\pi i \, \Res_{z = 3i} f.
+\]
+
+\krok{Krok 3. Obliczenie residuum w biegunie prostym $z_1 = 3i$}
+Ponieważ w punkcie $z_1 = 3i$ licznik $3i e^{2i(3i)} = 3i e^{-6} \neq 0$, a mianownik ma zero jednokrotne, obliczamy residuum bezpośrednio:
+\[
+  \Res_{z = 3i} f = \lim_{z \to 3i} (z - 3i) f(z)
+  = \lim_{z \to 3i} \frac{z e^{2iz}}{z + 3i}
+  = \frac{3i \cdot e^{2i \cdot 3i}}{3i + 3i}
+  = \frac{3i e^{-6}}{6i} = \frac{1}{2}\, e^{-6}.
+\]
+Zatem całka po konturze $\Gamma_R$ wynosi dla każdego $R > 3$:
+\[
+  \oint_{\Gamma_R} f(z)\dz = 2\pi i \cdot \frac{1}{2}\, e^{-6} = \pi i e^{-6}.
+\]
+
+\krok{Krok 4. Pełny dowód znikania całki po półokręgu $C_R^+$ (lemat Jordana)}
+Zauważmy, że zwykłe oszacowanie Darboux z $\abs{e^{2iz}} \mlr 1$ tutaj nie wystarcza, gdyż $\abs{\frac{z}{z^2+9}} \approx \frac{1}{R}$, co po pomnożeniu przez długość $\pi R$ daje stałą $\pi \not\to 0$. Dlatego stosujemy pełne oszacowanie z dowodu \textbf{lematu Jordana}.
+
+Parametryzujemy $C_R^+$ jako $z(\theta) = R e^{i\theta}$, $\theta \in [0, \pi]$, skąd $\dz = i R e^{i\theta}\dtheta$ oraz $\abs{\dz} = R\dtheta$. Ponadto:
+\[
+  2iz = 2i R(\cos\theta + i\sin\theta) = -2R\sin\theta + 2i R\cos\theta \implies \abs{e^{2iz}} = e^{-2R\sin\theta}.
+\]
+Dla $R > 3$ mamy na całym łuku $C_R^+$: $\abs{z} = R$ oraz $\abs{z^2 + 9} \wlr R^2 - 9 > 0$. Z nierówności trójkąta dla całek otrzymujemy:
+\[
+  \abs{\int_{C_R^+} \frac{z e^{2iz}}{z^2 + 9}\dz}
+  \mlr \int_0^{\pi} \frac{R \cdot e^{-2R\sin\theta}}{R^2 - 9} \cdot R\dtheta
+  = \frac{R^2}{R^2 - 9} \int_0^{\pi} e^{-2R\sin\theta}\dtheta.
+\]
+Korzystamy z symetrii $\sin(\pi - \theta) = \sin\theta$, dzięki której $\int_0^{\pi} e^{-2R\sin\theta}\dtheta = 2 \int_0^{\pi/2} e^{-2R\sin\theta}\dtheta$.
+
+Na przedziale $\left[0, \frac{\pi}{2}\right]$ funkcja $\sin\theta$ jest wklęsła ($(\sin\theta)'' = -\sin\theta \mlr 0$), więc jej wykres leży powyżej siecznej łączącej punkty $(0, 0)$ oraz $\left(\frac{\pi}{2}, 1\right)$, czyli zachodzi klasyczna \textbf{nierówność Jordana}:
+\[
+  \sin\theta \wlr \frac{2}{\pi}\theta \qquad \text{dla każdego } \theta \in \left[0, \frac{\pi}{2}\right].
+\]
+Ponieważ $R > 0$, a funkcja $t \mapsto e^{-t}$ jest malejąca, wynika stąd $e^{-2R\sin\theta} \mlr e^{-\frac{4R}{\pi}\theta}$. Całkując jawnie po przedziale $\left[0, \frac{\pi}{2}\right]$, dostajemy:
+\begin{align*}
+  \abs{\int_{C_R^+} f(z)\dz}
+  &\mlr \frac{2R^2}{R^2 - 9} \int_0^{\pi/2} e^{-\frac{4R}{\pi}\theta}\dtheta
+  = \frac{2R^2}{R^2 - 9} \left[-\frac{\pi}{4R}\, e^{-\frac{4R}{\pi}\theta}\right]_0^{\pi/2} \\
+  &= \frac{2R^2}{R^2 - 9} \cdot \frac{\pi}{4R}\bigl(1 - e^{-2R}\bigr)
+  = \frac{\pi R}{2(R^2 - 9)}\bigl(1 - e^{-2R}\bigr).
+\end{align*}
+Ponieważ $\frac{\pi R}{2(R^2 - 9)} = \frac{\pi}{2R\left(1 - 9/R^2\right)} \xrightarrow{R\to\infty} 0$ oraz $1 - e^{-2R} \xrightarrow{R\to\infty} 1$, z twierdzenia o trzech funkcjach wynika:
+\[
+  \lim_{R \to \infty} \int_{C_R^+} f(z)\dz = 0.
+\]
+
+\krok{Krok 5. Przejście do granicy i odczytanie części urojonej}
+Przechodząc do granicy $R \to \infty$ w równości $\int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = \pi i e^{-6}$, otrzymujemy:
+\[
+  \lim_{R \to \infty} \int_{-R}^{R} \frac{x e^{2ix}}{x^2 + 9}\dx = \pi i e^{-6}.
+\]
+Biorąc część urojoną obu stron (korzystając z ciągłości operacji $\im$), dostajemy ostatecznie:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx = \im\bigl(\pi i e^{-6}\bigr) = \pi e^{-6}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx = \pi e^{-6}.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d8_3}{Zadanie D8.3}{zad:zadanie_d8_3}
+\krok{Krok 1. Zbieżność całki Dirichleta i związek z wartością główną na $\R$}
+Funkcja $h(x) = \frac{\sin x}{x}$ ma w punkcie $x = 0$ nieciągłość usuwalną ($\lim_{x\to 0} \frac{\sin x}{x} = 1$), więc jest całkowalna na każdym przedziale $[0, a]$. Na przedziale $[1, \infty)$ całka $\int_1^{\infty} \frac{\sin x}{x}\dx$ jest zbieżna z kryterium Dirichleta (ponieważ $\frac{1}{x} \downarrow 0$ oraz $\abs{\int_1^T \sin x\dx} = \abs{\cos 1 - \cos T} \mlr 2$). Zatem całka $I = \int_0^{\infty} \frac{\sin x}{x}\dx$ jest zbieżna (warunkowo) i na mocy parzystości funkcji $h$ zachodzi:
+\[
+  I = \lim_{\substack{\eps \to 0^+ \\ R \to \infty}} \int_{\eps}^{R} \frac{\sin x}{x}\dx
+  = \frac{1}{2} \lim_{\substack{\eps \to 0^+ \\ R \to \infty}} \left(\int_{-R}^{-\eps} \frac{\sin x}{x}\dx + \int_{\eps}^{R} \frac{\sin x}{x}\dx\right).
+\]
+
+\krok{Krok 2. Konstrukcja konturu wciętego $\Gamma_{\eps, R}$ i zastosowanie twierdzenia Cauchy'ego}
+Rozważamy funkcję meromorficzną
+\[
+  f(z) = \frac{e^{iz}}{z},
+\]
+która jest holomorficzna w $\C \setminus \{0\}$ i posiada biegun prosty w początku układu $z = 0$ (leżącym dokładnie na osi rzeczywistej!). Aby ominąć ten biegun, dla dowolnych $0 < \eps < R$ definiujemy dodatnio zorientowany, zamknięty kontur wcięty:
+\[
+  \Gamma_{\eps, R} = [-R, -\eps] \cup C_{\eps}^{-} \cup [\eps, R] \cup C_R^+,
+\]
+gdzie:
+\begin{itemize}
+  \item $C_{\eps}^{-}$ jest małym górnym półokręgiem o środku $0$ i promieniu $\eps$, zorientowanym \textbf{ujemnie} (zgodnie z ruchem wskazówek zegara, od $-\eps$ do $+\eps$), parametryzowanym jako $z(\theta) = \eps e^{i\theta}$ przy $\theta$ zmieniającym się od $\pi$ do $0$;
+  \item $C_R^{+}$ jest dużym górnym półokręgiem o środku $0$ i promieniu $R$, zorientowanym \textbf{dodatnio} (od $+R$ do $-R$), parametryzowanym jako $z(\theta) = R e^{i\theta}$ przy $\theta \in [0, \pi]$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=Latex]
+  \draw[->] (-4.0,0) -- (4.0,0) node[right] {$\re z$};
+  \draw[->] (0,-0.8) -- (0,3.8) node[above] {$\im z$};
+  \fill[blue!7] (3.2,0) arc (0:180:3.2) -- (-0.7,0) arc (180:0:0.7) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.2,0) -- (-0.7,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (0.7,0) -- (3.2,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{>}}}] (3.2,0) arc (0:180:3.2);
+  \draw[red!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-0.7,0) arc (180:0:0.7);
+  \node[below] at (-3.2,0) {$-R$};
+  \node[below] at (-0.7,0) {$-\eps$};
+  \node[below] at (0.7,0) {$\eps$};
+  \node[below] at (3.2,0) {$R$};
+  \node[blue!70!black,above right] at (2.25,2.35) {$C_R^+$};
+  \node[red!70!black,above] at (0.55,0.72) {$C_{\eps}^-$};
+  \fill[red!75!black] (0,0) circle (2.2pt) node[below] {$0$};
+\end{tikzpicture}
+\end{center}
+
+Punkt osobliwy $z = 0$ leży \textbf{na zewnątrz} krzywej Jordana $\Gamma_{\eps, R}$, a funkcja $f(z) = \frac{e^{iz}}{z}$ jest holomorficzna na zbiorze otwartym $\C \setminus \{0\}$ zawierającym wnętrze i brzeg $\Gamma_{\eps, R}$. Na mocy \textbf{twierdzenia całkowego Cauchy'ego}:
+\[
+  \oint_{\Gamma_{\eps, R}} \frac{e^{iz}}{z}\dz
+  = \int_{-R}^{-\eps} \frac{e^{ix}}{x}\dx + \int_{C_{\eps}^{-}} \frac{e^{iz}}{z}\dz + \int_{\eps}^{R} \frac{e^{ix}}{x}\dx + \int_{C_R^+} \frac{e^{iz}}{z}\dz = 0.
+\]
+
+\krok{Krok 3. Uproszczenie całek po odcinkach osi rzeczywistej}
+W całce $\int_{-R}^{-\eps} \frac{e^{ix}}{x}\dx$ wykonujemy podstawienie $x = -t$ ($\dx = -\dt$, granice od $t = R$ do $t = \eps$):
+\[
+  \int_{-R}^{-\eps} \frac{e^{ix}}{x}\dx = \int_{R}^{\eps} \frac{e^{-it}}{-t}(-\dt) = -\int_{\eps}^{R} \frac{e^{-it}}{t}\dt.
+\]
+Dodając ją do całki po $[\eps, R]$ (ze zmienną $t$ przemianowaną z powrotem na $x$), otrzymujemy dokładnie:
+\[
+  \int_{-R}^{-\eps} \frac{e^{ix}}{x}\dx + \int_{\eps}^{R} \frac{e^{ix}}{x}\dx
+  = \int_{\eps}^{R} \frac{e^{ix} - e^{-ix}}{x}\dx
+  = 2i \int_{\eps}^{R} \frac{\sin x}{x}\dx.
+\]
+(Zauważmy, że część rzeczywista $\frac{\cos x}{x}$ jest nieparzysta, więc jej całki po $[-R, -\eps]$ i $[\eps, R]$ zniosły się dokładnie już przed przejściem do granicy!)
+
+\krok{Krok 4. Oszacowanie całki po dużym półokręgu $C_R^+$ (lemat Jordana)}
+Na łuku $C_R^+$ ($z = R e^{i\theta}$, $\theta \in [0, \pi]$, $\dz = i R e^{i\theta}\dtheta$) mamy $\frac{\dz}{z} = i\dtheta$ oraz $\abs{e^{iz}} = e^{-R\sin\theta}$. Stosując symetrię $\sin(\pi - \theta) = \sin\theta$ oraz nierówność Jordana $\sin\theta \wlr \frac{2}{\pi}\theta$ na $\left[0, \frac{\pi}{2}\right]$:
+\begin{align*}
+  \abs{\int_{C_R^+} \frac{e^{iz}}{z}\dz}
+  &= \abs{\int_0^{\pi} e^{i R e^{i\theta}} \cdot i\dtheta}
+  \mlr \int_0^{\pi} e^{-R\sin\theta}\dtheta
+  = 2 \int_0^{\pi/2} e^{-R\sin\theta}\dtheta \\
+  &\mlr 2 \int_0^{\pi/2} e^{-\frac{2R}{\pi}\theta}\dtheta
+  = 2 \left[-\frac{\pi}{2R}\, e^{-\frac{2R}{\pi}\theta}\right]_0^{\pi/2}
+  = \frac{\pi}{R}\bigl(1 - e^{-R}\bigr) \xrightarrow{R \to \infty} 0.
+\end{align*}
+Zatem $\lim_{R\to\infty} \int_{C_R^+} \frac{e^{iz}}{z}\dz = 0$.
+
+\krok{Krok 5. Granica całki po małym wcięciu $C_{\eps}^{-}$ przy $\eps \to 0^+$}
+Rozbijamy $f(z) = \frac{1}{z} + g(z)$, gdzie
+\[
+  g(z) := \frac{e^{iz} - 1}{z} = \sum_{n=1}^{\infty} \frac{(iz)^n}{n!\, z} = i + \frac{i^2}{2!}z + \frac{i^3}{3!}z^2 + \dots
+\]
+Funkcja $g$ przedłuża się do funkcji całkowitej (w szczególności jest ciągła i ograniczona na kole domkniętym $\abs{z} \mlr 1$, tzn.\ istnieje stała $M > 0$ taka, że $\abs{g(z)} \mlr M$ dla wszystkich $\abs{z} \mlr 1$; jawnie dla $\abs{z} \mlr 1$: $\abs{g(z)} \mlr \sum_{n=1}^{\infty} \frac{1}{n!} = e - 1$).
+
+Obliczamy obie części całki po $C_{\eps}^{-}$ (dla $0 < \eps \mlr 1$):
+\begin{itemize}
+  \item Bezpośrednio z parametryzacji $z(\theta) = \eps e^{i\theta}$ ($\theta$ od $\pi$ do $0$, $\frac{\dz}{z} = i\dtheta$):
+  \[
+    \int_{C_{\eps}^{-}} \frac{\dz}{z} = \int_{\pi}^{0} i\dtheta = -\pi i.
+  \]
+  \item Z nierówności Darboux dla składnika regularnego $g(z)$ (długość $\ell(C_{\eps}^{-}) = \pi\eps$):
+  \[
+    \abs{\int_{C_{\eps}^{-}} g(z)\dz} \mlr (e - 1) \cdot \pi\eps \xrightarrow{\eps \to 0^+} 0.
+  \]
+\end{itemize}
+Łącząc oba wyniki, dostajemy (zgodnie z lematem o małym półokręgu $-\pi i \Res_{z=0} f$):
+\[
+  \lim_{\eps \to 0^+} \int_{C_{\eps}^{-}} \frac{e^{iz}}{z}\dz = -\pi i.
+\]
+
+\krok{Krok 6. Złożenie granic i wyznaczenie wartości całki Dirichleta}
+Z równania Cauchy'ego (krok 2) i uproszczenia (krok 3) mamy dla każdych $0 < \eps < R$:
+\[
+  2i \int_{\eps}^{R} \frac{\sin x}{x}\dx + \int_{C_{\eps}^{-}} \frac{e^{iz}}{z}\dz + \int_{C_R^+} \frac{e^{iz}}{z}\dz = 0.
+\]
+Przechodząc do granicy $\eps \to 0^+$ oraz $R \to \infty$ (każdy ze składników posiada skończoną granicę), otrzymujemy:
+\[
+  2i \int_0^{\infty} \frac{\sin x}{x}\dx - \pi i + 0 = 0
+  \implies 2i \cdot I = \pi i
+  \implies I = \frac{\pi}{2}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_0^{\infty} \frac{\sin x}{x}\dx = \frac{\pi}{2}.$
+\end{odpbox}

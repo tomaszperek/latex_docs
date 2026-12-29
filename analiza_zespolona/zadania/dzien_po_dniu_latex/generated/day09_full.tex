@@ -1,0 +1,322 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 9 ===
+\dzienBaner{9}{Własności funkcji holomorficznych i start szeregów Laurenta}{Wartość średnia, nierówności Cauchy'ego, Liouville, zasada maksimum, identyczność, Laurent ($z_0=0$)}{D6.1--D6.3, 7.1--7.2 (5 zadań)}{Tydzień 2 --- Własności funkcji holomorficznych}
+
+\input{days_content/day09}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_d6_1}
+\begin{zadbox}{Zadanie D6.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d6_1]{\color{white!90}Rozwiązanie $\to$}}}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Niech $f \colon \C \to \C$ będzie funkcją całkowitą spełniającą dla pewnej stałej $M > 0$ i wszystkich $z \in \C$ nierówność
+  \[
+    \abs{f(z)} \mlr M\bigl(1 + \abs{z}^2\bigr).
+  \]
+  Korzystając z nierówności Cauchy'ego, udowodnij, że $f$ jest wielomianem stopnia co najwyżej $2$. Wyznacz jawny wzór funkcji $f$, jeśli dodatkowo $f(0) = 1$, $f'(0) = 2i$ oraz $f''(0) = -6$.
+  \item Korzystając z twierdzenia Liouville'a, udowodnij, że każda funkcja całkowita $g \colon \C \to \C$ spełniająca warunek $\re g(z) \mlr C$ dla pewnej stałej $C \in \R$ i wszystkich $z \in \C$ jest funkcją stałą.
+\end{enumerate}
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d6_2}
+\begin{zadbox}{Zadanie D6.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d6_2]{\color{white!90}Rozwiązanie $\to$}}}
+Wyznacz największą oraz najmniejszą wartość modułu $\abs{f(z)}$ funkcji
+\[
+  f(z) = z^2 - 2z + 5
+\]
+na domkniętym kole jednostkowym $K = \setof{z \in \C}{\abs{z} \mlr 1}$, oraz wskaż wszystkie punkty koła $K$, w których wartości te są osiągane.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d6_3}
+\begin{zadbox}{Zadanie D6.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d6_3]{\color{white!90}Rozwiązanie $\to$}}}
+Korzystając z zasady identyczności dla funkcji holomorficznych:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Udowodnij tożsamość $\sin^2 z + \cos^2 z = 1$ dla wszystkich $z \in \C$, zakładając wyłącznie jej prawdziwość dla argumentów rzeczywistych $x \in \R$.
+  \item Rozstrzygnij, czy istnieje funkcja $f$ holomorficzna w kole otwartym $D(0, 2) = \setof{z \in \C}{\abs{z} < 2}$, spełniająca dla każdej liczby naturalnej $n \in \N_+$ warunek
+  \[
+    f\!\left(\frac{1}{n}\right) = \frac{1}{n^2 + 1}.
+  \]
+  Jak zmieni się odpowiedź, jeśli dziedzinę zawęzimy do koła jednostkowego $D(0, 1)$ (wymagając warunku dla wszystkich $n \in \N_+$ spełniających $\frac{1}{n} \in D(0, 1)$, tj.\ $n \wlr 2$)?
+\end{enumerate}
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_7_1}
+\begin{zadbox}{Zadanie 7.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_7_1]{\color{white!90}Rozwiązanie $\to$}}}
+Rozwiń funkcję $f(z)$ w szereg Laurenta na pierścieniu $P$:
+\[
+  f(z) = \frac{5z - 1}{(z - 1)(z + 4)}, \qquad P \colon 1 < \abs{z} < 4.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_7_2}
+\begin{zadbox}{Zadanie 7.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_7_2]{\color{white!90}Rozwiązanie $\to$}}}
+Rozwiń funkcję $f(z)$ w szereg Laurenta na pierścieniu $P$:
+\[
+  f(z) = \frac{2z + 3}{(z + 1)(z - 3)}, \qquad P \colon \abs{z} > 3.
+\]
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_d6_1}{Zadanie D6.1}{zad:zadanie_d6_1}
+\krok{Krok 1. Dowód podpunktu (a) za pomocą nierówności Cauchy'ego}
+Ponieważ $f$ jest funkcją całkowitą (holomorficzną na całym $\C$), posiada ona rozwinięcie w szereg Maclaurina zbieżny dla wszystkich $z \in \C$:
+\[
+  f(z) = \sum_{n=0}^{\infty} c_n z^n, \qquad c_n = \frac{f^{(n)}(0)}{n!}.
+\]
+Na mocy \textbf{nierówności Cauchy'ego} dla każdego promienia $R > 0$ i każdego $n \in \N$ zachodzi oszacowanie:
+\[
+  \abs{c_n} = \frac{\abs{f^{(n)}(0)}}{n!} \mlr \frac{M(R)}{R^n}, \qquad \text{gdzie} \quad M(R) := \max_{\abs{z} = R} \abs{f(z)}.
+\]
+Z założenia zadania dla każdego $z$ leżącego na okręgu $\abs{z} = R$ mamy $\abs{f(z)} \mlr M(1 + R^2)$, więc $M(R) \mlr M(1 + R^2)$. Podstawiając to do nierówności Cauchy'ego, otrzymujemy dla każdego $R > 0$ i każdego $n \in \N$:
+\[
+  0 \mlr \abs{c_n} \mlr \frac{M(1 + R^2)}{R^n} = M\left(\frac{1}{R^n} + \frac{1}{R^{n-2}}\right).
+\]
+Rozważmy dowolny indeks $n \wlr 3$. Wówczas zarówno $n > 0$, jak i $n - 2 \wlr 1 > 0$, więc przy $R \to +\infty$ mamy $\frac{1}{R^n} \to 0$ oraz $\frac{1}{R^{n-2}} \to 0$. Zatem dla każdego $n \wlr 3$:
+\[
+  0 \mlr \abs{c_n} \mlr \lim_{R \to +\infty} M\left(\frac{1}{R^n} + \frac{1}{R^{n-2}}\right) = 0 \implies c_n = 0.
+\]
+Wobec tego w szeregu Maclaurina funkcji $f$ znikają wszystkie wyrazy rzędu $n \wlr 3$, czyli dla każdego $z \in \C$:
+\[
+  f(z) = c_0 + c_1 z + c_2 z^2,
+\]
+co dowodzi, że $f$ jest wielomianem stopnia co najwyżej $2$.
+
+Wyznaczamy współczynniki z zadanych wartości pochodnych w zerze:
+\[
+  c_0 = f(0) = 1, \qquad c_1 = \frac{f'(0)}{1!} = 2i, \qquad c_2 = \frac{f''(0)}{2!} = \frac{-6}{2} = -3.
+\]
+Zatem $f(z) = -3z^2 + 2iz + 1$.
+
+\krok{Krok 2. Dowód podpunktu (b) za pomocą twierdzenia Liouville'a}
+Niech $g \colon \C \to \C$ będzie funkcją całkowitą spełniającą $\re g(z) \mlr C$ dla wszystkich $z \in \C$. Definiujemy funkcję pomocniczą:
+\[
+  h(z) := e^{g(z)}, \qquad z \in \C.
+\]
+Jako złożenie funkcji całkowitej $\exp$ z funkcją całkowitą $g$, funkcja $h$ jest \textbf{funkcją całkowitą}. Obliczamy jej moduł dla dowolnego $z \in \C$:
+\[
+  \abs{h(z)} = \abs{e^{g(z)}} = e^{\re g(z)} \mlr e^C,
+\]
+ponieważ rzeczywista funkcja wykładnicza $t \mapsto e^t$ jest ściśle rosnąca. Zatem funkcja całkowita $h$ jest ograniczona na całej płaszczyźnie $\C$ (przez stałą $e^C > 0$).
+
+Na mocy \textbf{twierdzenia Liouville'a} (każda ograniczona funkcja całkowita jest stała) istnieje stała $A \in \C$ taka, że $h(z) = A$ dla wszystkich $z \in \C$. Różniczkując tożsamość $e^{g(z)} = A$ względem $z$, dostajemy:
+\[
+  g'(z) \cdot e^{g(z)} = 0 \qquad \text{dla wszystkich } z \in \C.
+\]
+Ponieważ $e^{g(z)} \neq 0$ dla każdego $z \in \C$, dzieląc stronami otrzymujemy $g'(z) = 0$ dla wszystkich $z \in \C$. Ponieważ płaszczyzna $\C$ jest obszarem (zbiorem otwartym i spójnym), z zerowania się pochodnej wynika, że $g$ jest \textbf{funkcją stałą} na $\C$.
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Udowodniono, że $c_n = 0$ dla $n \wlr 3$, więc $f$ jest wielomianem stopnia co najwyżej $2$; dla zadanych warunków początkowych: $f(z) = -3z^2 + 2iz + 1$.
+  \item Zastosowanie twierdzenia Liouville'a do funkcji całkowitej $h(z) = e^{g(z)}$ (spełniającej $\abs{h(z)} \mlr e^C$) dowodzi, że $g$ jest stała.
+\end{enumerate}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d6_2}{Zadanie D6.2}{zad:zadanie_d6_2}
+\krok{Krok 1. Sprawdzenie założeń zasady maksimum i zasady minimum modułu}
+Funkcja $f(z) = z^2 - 2z + 5$ jest niestałym wielomianem, zatem jest holomorficzna w całej płaszczyźnie $\C$, a w szczególności holomorficzna w kole otwartym $\mathbb{D} = \setof{z \in \C}{\abs{z} < 1}$ i ciągła na zbiorze zwartym $K = \overline{\mathbb{D}}$. Z twierdzenia Weierstrassa ciągła funkcja $\abs{f}$ osiąga na zbiorze zwartym $K$ swoje maksimum i minimum globalne.
+
+Sprawdźmy najpierw, czy funkcja $f$ ma miejsca zerowe w kole $K$:
+\[
+  z^2 - 2z + 5 = 0 \iff (z - 1)^2 = -4 \iff z - 1 = \pm 2i \iff z = 1 + 2i \ \text{ lub }\ z = 1 - 2i.
+\]
+Dla obu pierwiastków zachodzi $\abs{1 \pm 2i} = \sqrt{1^2 + 2^2} = \sqrt{5} > 1$, zatem $f(z) \neq 0$ dla wszystkich $z \in K$.
+
+W konsekwencji:
+\begin{itemize}
+  \item Na mocy \textbf{zasady maksimum modułu} dla niestałej funkcji holomorficznej $f$ na obszarze $\mathbb{D}$ moduł $\abs{f(z)}$ nie może osiągać maksimum w żadnym punkcie wewnętrznym $\mathbb{D}$, więc osiąga swoją największą wartość \textbf{wyłącznie na brzegu} $\partial K = \setof{z \in \C}{\abs{z} = 1}$.
+  \item Ponieważ $f(z) \neq 0$ na $K$, funkcja odwrotna $g(z) = \frac{1}{f(z)}$ jest niestała, holomorficzna na pewnym otoczeniu koła $K$ (mianowicie w kole $\abs{z} < \sqrt{5}$) i ciągła na $K$. Zastosowanie zasady maksimum modułu do funkcji $g$ (czyli \textbf{zasady minimum modułu} dla $f$) oznacza, że $\abs{g(z)} = \frac{1}{\abs{f(z)}}$ osiąga maksimum — a zatem $\abs{f(z)}$ osiąga minimum — \textbf{wyłącznie na brzegu} $\partial K = \setof{z \in \C}{\abs{z} = 1}$.
+\end{itemize}
+
+\krok{Krok 2. Wyznaczenie ekstremów $\abs{f(z)}^2$ na okręgu brzegowym $\abs{z} = 1$}
+Parametryzujemy okrąg $\partial K$ wzorem $z = e^{i\theta}$, $\theta \in [-\pi, \pi]$. Ponieważ $\abs{f(z)} > 0$, znalezienie ekstremów $\abs{f(z)}$ jest równoważne znalezieniu ekstremów $\abs{f(z)}^2 = f(z)\conj{f(z)}$. Ponieważ $f$ ma współczynniki rzeczywiste, $\conj{f(e^{i\theta})} = f(e^{-i\theta})$, skąd:
+\begin{align*}
+  \abs{f(e^{i\theta})}^2
+  &= \bigl(e^{2i\theta} - 2e^{i\theta} + 5\bigr)\bigl(e^{-2i\theta} - 2e^{-i\theta} + 5\bigr) \\
+  &= 1 - 2e^{i\theta} + 5e^{2i\theta} - 2e^{-i\theta} + 4 - 10e^{i\theta} + 5e^{-2i\theta} - 10e^{-i\theta} + 25 \\
+  &= 30 - 12\bigl(e^{i\theta} + e^{-i\theta}\bigr) + 5\bigl(e^{2i\theta} + e^{-2i\theta}\bigr) \\
+  &= 30 - 24\cos\theta + 10\cos(2\theta).
+\end{align*}
+Korzystając ze wzoru $\cos(2\theta) = 2\cos^2\theta - 1$, sprowadzamy wyrażenie do trójmianu kwadratowego względem zmiennej $t = \cos\theta \in [-1, 1]$:
+\[
+  \abs{f(e^{i\theta})}^2 = 30 - 24\cos\theta + 10(2\cos^2\theta - 1) = 20\cos^2\theta - 24\cos\theta + 20.
+\]
+Definiujemy funkcję kwadratową $h(t) = 20t^2 - 24t + 20$ na przedziale domkniętym $t \in [-1, 1]$. Sprowadzamy ją do postaci kanonicznej:
+\[
+  h(t) = 20\left(t^2 - \frac{6}{5}t\right) + 20
+  = 20\left(t - \frac{3}{5}\right)^2 + 20 - 20 \cdot \frac{9}{25}
+  = 20\left(t - \frac{3}{5}\right)^2 + \frac{64}{5}.
+\]
+Analizujemy wartości $h(t)$ na przedziale $[-1, 1]$:
+\begin{itemize}
+  \item \textbf{Minimum:} wierzchołek paraboli $t_{\min} = \frac{3}{5}$ należy do wnętrza przedziału $[-1, 1]$, a współczynnik wiodący $20 > 0$. Zatem najmniejsza wartość $h(t)$ wynosi dokładnie:
+  \[
+    h\!\left(\frac{3}{5}\right) = \frac{64}{5},
+  \]
+  i jest osiągana wyłącznie dla $\cos\theta = \frac{3}{5}$. Wówczas $\sin\theta = \pm\sqrt{1 - \left(\frac{3}{5}\right)^2} = \pm\frac{4}{5}$, co daje dokładnie dwa punkty na okręgu jednostkowym:
+  \[
+    z_1 = \frac{3}{5} + \frac{4}{5}i, \qquad z_2 = \frac{3}{5} - \frac{4}{5}i.
+  \]
+  Najmniejsza wartość modułu wynosi $\sqrt{\frac{64}{5}} = \frac{8}{\sqrt{5}} = \frac{8\sqrt{5}}{5}$.
+
+  \item \textbf{Maksimum:} ponieważ $h(t)$ jest wypukłą parabolą z wierzchołkiem w $t_{\min} = \frac{3}{5}$, największą wartość na $[-1, 1]$ osiąga na końcu przedziału bardziej odległym od $\frac{3}{5}$. Porównujemy wartości na obu końcach:
+  \[
+    h(1) = 20 - 24 + 20 = 16, \qquad h(-1) = 20 + 24 + 20 = 64.
+  \]
+  Największą wartością jest więc $h(-1) = 64$, osiąganą wyłącznie dla $\cos\theta = -1$ (skąd $\sin\theta = 0$), czyli w jedynym punkcie $z_3 = -1$. Największa wartość modułu wynosi $\sqrt{64} = 8$.
+\end{itemize}
+Sprawdzenie bezpośrednie: $f(-1) = 1 + 2 + 5 = 8$, więc $\abs{f(-1)} = 8$; dla $z = \frac{3}{5} + \frac{4}{5}i$ mamy $z^2 = -\frac{7}{25} + \frac{24}{25}i$, więc $f(z) = \left(-\frac{7}{25} - \frac{6}{5} + 5\right) + i\left(\frac{24}{25} - \frac{8}{5}\right) = \frac{88}{25} - \frac{16}{25}i = \frac{8}{25}(11 - 2i)$, a stąd $\abs{f(z)} = \frac{8}{25}\sqrt{121 + 4} = \frac{8}{25}\cdot 5\sqrt{5} = \frac{8\sqrt{5}}{5}$.
+
+\begin{odpbox}
+Na domkniętym kole $K = \setof{z \in \C}{\abs{z} \mlr 1}$:
+\begin{itemize}
+  \item $\displaystyle\max_{z \in K} \abs{f(z)} = 8$, osiągane w jedynym punkcie $z = -1$;
+  \item $\displaystyle\min_{z \in K} \abs{f(z)} = \frac{8\sqrt{5}}{5}$, osiągane w dwóch punktach: $z = \dfrac{3}{5} + \dfrac{4}{5}i$ oraz $z = \dfrac{3}{5} - \dfrac{4}{5}i$.
+\end{itemize}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d6_3}{Zadanie D6.3}{zad:zadanie_d6_3}
+\krok{Krok 1. Przypomnienie zasady identyczności i dowód podpunktu (a)}
+\textbf{Zasada identyczności:} jeśli funkcje $f, g$ są holomorficzne na obszarze (zbiorze otwartym i spójnym) $D \subseteq \C$, a zbiór $A = \setof{z \in D}{f(z) = g(z)}$ ma co najmniej jeden punkt skupienia należący do $D$, to $f(z) = g(z)$ dla wszystkich $z \in D$.
+
+Rozważmy w podpunkcie (a) dwie funkcje na obszarze $D = \C$ (który jest otwarty i spójny):
+\[
+  F(z) = \sin^2 z + \cos^2 z, \qquad G(z) = 1.
+\]
+Obie funkcje $F$ i $G$ są funkcjami całkowitymi (holomorficznymi na całym $\C$). Z założenia dla każdego $x \in \R$ zachodzi $F(x) = G(x)$, zatem zbiór $\R$ zawiera się w zbiorze $A = \setof{z \in \C}{F(z) = G(z)}$. Każdy punkt osi rzeczywistej (np.\ $z_0 = 0 \in \C$) jest punktem skupienia zbioru $\R$ (bo $\frac{1}{n} \in \R \setminus \{0\}$ oraz $\frac{1}{n} \to 0$). Na mocy zasady identyczności wnioskujemy, że $F(z) = G(z)$ dla wszystkich $z \in \C$, czyli $\sin^2 z + \cos^2 z = 1$ dla każdego $z \in \C$.
+
+\krok{Krok 2. Analiza podpunktu (b) w kole $D(0, 1)$}
+Zauważmy, że dla każdego $n \in \N_+$, podstawiając $z_n = \frac{1}{n}$, możemy zapisać zadaną wartość w funkcji zmiennej $z_n$:
+\[
+  \frac{1}{n^2 + 1} = \frac{\frac{1}{n^2}}{1 + \frac{1}{n^2}} = \frac{z_n^2}{1 + z_n^2}.
+\]
+Zdefiniujmy funkcję wymierną:
+\[
+  g(z) := \frac{z^2}{1 + z^2}.
+\]
+Mianownik $1 + z^2 = (z - i)(z + i)$ zeruje się wyłącznie w punktach $z = i$ oraz $z = -i$, leżących na okręgu $\abs{z} = 1$. Zatem funkcja $g$ jest \textbf{holomorficzna w otwartym kole jednostkowym} $D(0, 1) = \setof{z \in \C}{\abs{z} < 1}$.
+
+Ponieważ ponadto dla każdego $n \wlr 2$ mamy $z_n = \frac{1}{n} \in D(0, 1)$ (oraz $z_1 = 1 \notin D(0,1)$ — uwaga: w $D(0,1)$ wystarczy rozważać $n \wlr 2$, zaś funkcja $g$ spełnia warunek także przy $z \to 1$, a nawet $g(1) = \frac{1}{2}$ w $\C \setminus \{\pm i\}$), w kole $D(0, 1)$ funkcja $g(z) = \frac{z^2}{1 + z^2}$ jest holomorficzna i spełnia $g(1/n) = \frac{1}{n^2 + 1}$ dla wszystkich $n \wlr 2$ (a jeśli warunek ma obejmować wszystkie $n \in \N_+$ z punktami w dziedzinie, to dla $D(0,1)$ dotyczy punktów $1/n \in D(0,1)$, czyli $n \wlr 2$). Co więcej, jest to \textbf{jedyna} taka funkcja holomorficzna w $D(0, 1)$: jeśli $f$ jest holomorficzna w $D(0, 1)$ i $f(1/n) = g(1/n)$ dla wszystkich $n \wlr 2$, to ciąg $z_n = \frac{1}{n}$ ma punkt skupienia $0 \in D(0, 1)$, więc z zasady identyczności w obszarze $D(0, 1)$ wynika $f(z) = g(z) = \frac{z^2}{1 + z^2}$ dla wszystkich $z \in D(0, 1)$.
+
+\krok{Krok 3. Dowód nieistnienia funkcji $f$ holomorficznej na większym kole $D(0, 2)$}
+Przypuśćmy nie wprost, że istnieje funkcja $f$ holomorficzna w kole otwartym $D(0, 2)$ taka, że $f\!\left(\frac{1}{n}\right) = \frac{1}{n^2 + 1}$ dla każdego $n \in \N_+$.
+
+Zawęźmy funkcję $f$ do mniejszego obszaru (koła otwartego) $D(0, 1) \subset D(0, 2)$. W obszarze $D(0, 1)$ obie funkcje $f$ oraz $g(z) = \frac{z^2}{1 + z^2}$ są holomorficzne i przyjmują równe wartości na ciągu punktów $z_n = \frac{1}{n}$ ($n \wlr 2$), który składa się z parami różnych punktów z $D(0, 1)$ i zbiega do punktu skupienia $0 \in D(0, 1)$. Na mocy zasady identyczności dla obszaru $D(0, 1)$ otrzymujemy:
+\[
+  f(z) = \frac{z^2}{1 + z^2} \qquad \text{dla wszystkich } z \in D(0, 1).
+\]
+Rozważmy teraz punkt $z = i$. Ponieważ $\abs{i} = 1 < 2$, punkt $i$ należy do obszaru $D(0, 2)$, więc z założenia funkcja $f$ jest w punkcie $i$ holomorficzna, a tym samym \textbf{ciągła}. Zatem dla punktów $z(t) = it \in D(0, 1)$ ($t \in (0, 1)$) dążących do $i$ przy $t \to 1^-$ musi istnieć skończona granica:
+\[
+  \lim_{t \to 1^-} f(it) = f(i) \in \C \implies \lim_{t \to 1^-} \abs{f(it)} = \abs{f(i)} < +\infty.
+\]
+Z drugiej strony, korzystając z wyznaczonego wzoru na $D(0, 1)$, obliczamy tę granicę jawnie:
+\[
+  \lim_{t \to 1^-} \abs{f(it)} = \lim_{t \to 1^-} \abs{\frac{(it)^2}{1 + (it)^2}}
+  = \lim_{t \to 1^-} \frac{t^2}{1 - t^2} = +\infty.
+\]
+Otrzymana sprzeczność ($\abs{f(i)} < +\infty$ wobec granicy $+\infty$) dowodzi, że \textbf{nie istnieje} żaden holomorficzny kandydat $f$ na kole $D(0, 2)$.
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Tożsamość $\sin^2 z + \cos^2 z = 1$ rozszerza się z $\R$ na całe $\C$ bezpośrednio z zasady identyczności.
+  \item Na kole $D(0, 2)$ taka funkcja holomorficzna \textbf{nie istnieje} (musiałaby pokrywać się w $D(0, 1)$ z $g(z) = \frac{z^2}{1+z^2}$, która ma bieguny w $\pm i \in D(0, 2)$). Po zawężeniu dziedziny do $D(0, 1)$ funkcja istnieje (dla $1/n \in D(0,1)$, tj.\ $n \wlr 2$) i jest wyznaczona jednoznacznie: $f(z) = \dfrac{z^2}{1 + z^2}$.
+\end{enumerate}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_7_1}{Zadanie 7.1}{zad:zadanie_7_1}
+\krok{Krok 1. Holomorficzność na pierścieniu i rozkład na ułamki proste}
+Jedynymi biegunami funkcji wymiernej $f$ są punkty $z_1 = 1$ (o module $\abs{1} = 1$) oraz $z_2 = -4$ (o module $\abs{-4} = 4$). Na otwartym pierścieniu $P = \{z \in \C \colon 1 < \abs{z} < 4\}$ funkcja $f$ jest holomorficzna, więc na mocy twierdzenia Laurenta ma jednoznaczne rozwinięcie w szereg Laurenta o środku w $z_0 = 0$, zbieżne niemal jednostajnie w całym $P$.
+
+Rozkładamy $f(z)$ na ułamki proste:
+\[
+  \frac{5z - 1}{(z - 1)(z + 4)} = \frac{A}{z - 1} + \frac{B}{z + 4}
+  \iff 5z - 1 = A(z + 4) + B(z - 1).
+\]
+Podstawiając kolejno $z = 1$ oraz $z = -4$:
+\begin{itemize}
+  \item dla $z = 1$: $5(1) - 1 = A(5) \implies 4 = 5A \implies A = \dfrac{4}{5}$;
+  \item dla $z = -4$: $5(-4) - 1 = B(-5) \implies -21 = -5B \implies B = \dfrac{21}{5}$.
+\end{itemize}
+Sprawdzenie: $\frac{4}{5}(z + 4) + \frac{21}{5}(z - 1) = \frac{25z - 5}{5} = 5z - 1$. Zatem:
+\[
+  f(z) = \frac{4}{5} \cdot \frac{1}{z - 1} + \frac{21}{5} \cdot \frac{1}{z + 4}.
+\]
+
+\krok{Krok 2. Rozwinięcie każdego ułamka w szereg geometryczny na $P$}
+Korzystamy ze wzoru $\frac{1}{1 - q} = \sum_{n=0}^{\infty} q^n$, zbieżnego dla $\abs{q} < 1$. W pierścieniu $P$ zachodzą jednocześnie nierówności $\abs{z} > 1$ oraz $\abs{z} < 4$.
+
+\textbf{Pierwszy składnik} (korzystamy z $\abs{z} > 1 \iff \abs{\frac{1}{z}} < 1$):
+\[
+  \frac{1}{z - 1} = \frac{1}{z\left(1 - \frac{1}{z}\right)}
+  = \frac{1}{z} \sum_{n=0}^{\infty} \left(\frac{1}{z}\right)^n
+  = \sum_{n=0}^{\infty} z^{-n-1}
+  = \sum_{k=1}^{\infty} z^{-k} \qquad (\text{podstawienie } k = n + 1).
+\]
+
+\textbf{Drugi składnik} (korzystamy z $\abs{z} < 4 \iff \abs{-\frac{z}{4}} < 1$):
+\[
+  \frac{1}{z + 4} = \frac{1}{4\left(1 - \left(-\frac{z}{4}\right)\right)}
+  = \frac{1}{4} \sum_{n=0}^{\infty} \left(-\frac{z}{4}\right)^n
+  = \sum_{n=0}^{\infty} \frac{(-1)^n}{4^{n+1}}\, z^n.
+\]
+
+\krok{Krok 3. Złożenie szeregu Laurenta}
+Na pierścieniu $P = \{z \in \C \colon 1 < \abs{z} < 4\}$ oba szeregi są zbieżne jednocześnie, więc ich kombinacja liniowa daje szukane rozwinięcie:
+\[
+  f(z) = \frac{4}{5}\sum_{k=1}^{\infty} z^{-k} + \frac{21}{5}\sum_{n=0}^{\infty} \frac{(-1)^n}{4^{n+1}}\, z^n.
+\]
+
+\begin{odpbox}
+Dla każdego $z \in P = \setof{z \in \C}{1 < \abs{z} < 4}$:
+\[
+  f(z) = \sum_{k=1}^{\infty} \frac{4}{5}\, z^{-k} + \sum_{n=0}^{\infty} \frac{21 (-1)^n}{5 \cdot 4^{n+1}}\, z^n.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_7_2}{Zadanie 7.2}{zad:zadanie_7_2}
+\krok{Krok 1. Holomorficzność na $P$ i rozkład na ułamki proste}
+Bieguny funkcji $f$ to $z_1 = -1$ ($\abs{-1} = 1$) oraz $z_2 = 3$ ($\abs{3} = 3$). Oba leżą poza otwartym pierścieniem zewnętrznym $P = \{z \in \C \colon 3 < \abs{z} < \infty\}$, więc $f$ jest holomorficzna na $P$ i posiada tam jednoznaczny szereg Laurenta o środku w $0$.
+
+Rozkładamy $f(z)$ na ułamki proste:
+\[
+  \frac{2z + 3}{(z + 1)(z - 3)} = \frac{A}{z + 1} + \frac{B}{z - 3}
+  \iff 2z + 3 = A(z - 3) + B(z + 1).
+\]
+Podstawiając $z = -1$ i $z = 3$:
+\begin{itemize}
+  \item dla $z = -1$: $2(-1) + 3 = A(-4) \implies 1 = -4A \implies A = -\dfrac{1}{4}$;
+  \item dla $z = 3$: $2(3) + 3 = B(4) \implies 9 = 4B \implies B = \dfrac{9}{4}$.
+\end{itemize}
+Sprawdzenie: $-\frac{1}{4}(z - 3) + \frac{9}{4}(z + 1) = \frac{8z + 12}{4} = 2z + 3$. Zatem:
+\[
+  f(z) = -\frac{1}{4} \cdot \frac{1}{z + 1} + \frac{9}{4} \cdot \frac{1}{z - 3}.
+\]
+
+\krok{Krok 2. Rozwinięcie obu składników w szeregi o potęgach ujemnych}
+Dla każdego $z \in P$ mamy $\abs{z} > 3$, skąd jednocześnie zachodzą dwie nierówności: $\abs{-\frac{1}{z}} < \frac{1}{3} < 1$ oraz $\abs{\frac{3}{z}} < 1$. Oba ułamki rozwijamy więc w szeregi geometryczne o ujemnych potęgach $z$:
+\begin{align*}
+  \frac{1}{z + 1} &= \frac{1}{z\left(1 - \left(-\frac{1}{z}\right)\right)}
+  = \frac{1}{z} \sum_{n=0}^{\infty} \left(-\frac{1}{z}\right)^n
+  = \sum_{n=0}^{\infty} (-1)^n z^{-n-1}
+  = \sum_{k=1}^{\infty} (-1)^{k-1} z^{-k}, \\[6pt]
+  \frac{1}{z - 3} &= \frac{1}{z\left(1 - \frac{3}{z}\right)}
+  = \frac{1}{z} \sum_{n=0}^{\infty} \left(\frac{3}{z}\right)^n
+  = \sum_{n=0}^{\infty} 3^n z^{-n-1}
+  = \sum_{k=1}^{\infty} 3^{k-1} z^{-k},
+\end{align*}
+gdzie w obu sumach podstawiliśmy $k = n + 1$.
+
+\krok{Krok 3. Połączenie szeregów w jedną sumę}
+Dla $\abs{z} > 3$ łączymy oba szeregi (zauważając, że $-(-1)^{k-1} = (-1)^k$ oraz $9 \cdot 3^{k-1} = 3^{k+1}$):
+\[
+  f(z) = \sum_{k=1}^{\infty} \left(-\frac{1}{4}(-1)^{k-1} + \frac{9}{4}\cdot 3^{k-1}\right) z^{-k}
+  = \sum_{k=1}^{\infty} \frac{3^{k+1} + (-1)^k}{4}\, z^{-k}.
+\]
+Część regularna szeregu Laurenta jest równa zeru (ponieważ $\lim_{z\to\infty} f(z) = 0$).
+
+\begin{odpbox}
+Dla każdego $z \in P = \setof{z \in \C}{\abs{z} > 3}$:
+\[
+  f(z) = \sum_{k=1}^{\infty} \frac{3^{k+1} + (-1)^k}{4}\, z^{-k}.
+\]
+\end{odpbox}

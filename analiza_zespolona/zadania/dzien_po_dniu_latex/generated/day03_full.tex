@@ -1,0 +1,439 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 3 ===
+\dzienBaner{3}{Odwzorowania homograficzne (Möbiusa)}{Homografia, własność okręgowa, obrazy zbiorów, dwustosunek, przekształcenie Cayleya}{2.1--2.5, D3.2--D3.3 (7 zadań)}{Tydzień 1 --- Fundamenty}
+
+\input{days_content/day03}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_2_1}
+\begin{zadbox}{Zadanie 2.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_2_1]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\re(z) > 0}, \qquad f(z) = \frac{z - 1}{z + 1}.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_2_2}
+\begin{zadbox}{Zadanie 2.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_2_2]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\im(z) < 2}, \qquad f(z) = \frac{z + i}{z - 2i}.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_2_3}
+\begin{zadbox}{Zadanie 2.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_2_3]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz obraz $f(E)$ zbioru $E$ (zarówno w $\C$, jak i na sferze Riemanna $\Cinf$), gdzie
+\[
+  E := \setof{z \in \C}{\re(z) + \im(z) > 1}, \qquad f(z) = \frac{z}{z - (1 + i)}.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_2_4}
+\begin{zadbox}{Zadanie 2.4 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_2_4]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\abs{z - 1} < 1}, \qquad f(z) = \frac{z + i}{z - 2}.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_2_5}
+\begin{zadbox}{Zadanie 2.5 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_2_5]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz obraz $f(E)$ zbioru $E$ (zarówno w $\C$, jak i na sferze Riemanna $\Cinf$), gdzie
+\[
+  E := \setof{z \in \C}{\abs{z} > 2}, \qquad f(z) = \frac{z + 2}{z - 1}.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d3_2}
+\begin{zadbox}{Zadanie D3.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d3_2]{\color{white!90}Rozwiązanie $\to$}}}
+Wyznacz odwzorowanie homograficzne $w = f(z)$, które przeprowadza punkty
+\[
+  z_1 = 0, \qquad z_2 = i, \qquad z_3 = -1
+\]
+odpowiednio na punkty
+\[
+  w_1 = 1, \qquad w_2 = \infty, \qquad w_3 = 0.
+\]
+Sprawdź, czy otrzymana homografia jest niezdegenerowana, oraz wyznacz obraz okręgu jednostkowego $\abs{z} = 1$ przy tym odwzorowaniu.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d3_3}
+\begin{zadbox}{Zadanie D3.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d3_3]{\color{white!90}Rozwiązanie $\to$}}}
+Wyznacz odwzorowanie homograficzne $w = f(z)$ przekształcające górną półpłaszczyznę $\mathbb{H}_+ = \setof{z \in \C}{\im z > 0}$ na otwarte koło jednostkowe $\mathbb{D} = \setof{w \in \C}{\abs{w} < 1}$, spełniające warunki normalizacyjne:
+\[
+  f(i) = 0 \qquad \text{oraz} \qquad f'(i) > 0.
+\]
+Udowodnij algebraicznie, że wyznaczona homografia rzeczywiście spełnia $f(\mathbb{H}_+) = \mathbb{D}$ oraz przekształca brzeg $\R \cup \{\infty\}$ na okrąg $\partial\mathbb{D}$.
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_2_1}{Zadanie 2.1}{zad:zadanie_2_1}
+\krok{Krok 1. Sprawdzenie niezdegenerowania homografii i położenia bieguna}
+Odwzorowanie $f(z) = \frac{az+b}{cz+d}$ ma współczynniki $a = 1$, $b = -1$, $c = 1$, $d = 1$. Jego wyznacznik wynosi:
+\[
+  ad - bc = 1 \cdot 1 - (-1) \cdot 1 = 2 \neq 0,
+\]
+zatem $f$ jest niezdegenerowaną homografią. Jedynym biegunem funkcji $f$ jest punkt $z_0 = -1$. Ponieważ $\re(-1) = -1 < 0$, biegun leży \textbf{na zewnątrz} zbioru $\overline{E}$, w szczególności $f$ jest dobrze określona na całym zbiorze $E$. Ponadto $f$ jest bijekcją $f \colon \C \setminus \{-1\} \to \C \setminus \{1\}$ (równanie $\frac{z-1}{z+1} = 1$ prowadzi do sprzeczności $-1 = 1$).
+
+\krok{Krok 2. Wyznaczenie funkcji odwrotnej i warunku na $w \in f(E)$}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy równanie $w = \frac{z-1}{z+1}$ względem $z$:
+\[
+  w(z + 1) = z - 1 \iff z(w - 1) = -(w + 1) \iff z = f^{-1}(w) = \frac{1 + w}{1 - w}.
+\]
+Z bijektywności $f$ dla każdego $w \in \C \setminus \{1\}$ zachodzi równoważność:
+\[
+  w \in f(E) \iff f^{-1}(w) \in E \iff \re\!\left(\frac{1 + w}{1 - w}\right) > 0.
+\]
+
+\krok{Krok 3. Przekształcenie nierówności we współrzędnych $w = u + iv$}
+Podstawiając $w = u + iv$ ($u, v \in \R$, $(u,v) \neq (1,0)$) i mnożąc licznik oraz mianownik przez sprzężenie mianownika $(1 - u) + iv$, otrzymujemy:
+\begin{align*}
+  \frac{1 + w}{1 - w} &= \frac{(1 + u) + iv}{(1 - u) - iv} \cdot \frac{(1 - u) + iv}{(1 - u) + iv} \\
+  &= \frac{\bigl[(1 + u)(1 - u) - v^2\bigr] + i\bigl[(1 + u)v + v(1 - u)\bigr]}{(1 - u)^2 + v^2} \\
+  &= \frac{(1 - u^2 - v^2) + 2iv}{(1 - u)^2 + v^2}.
+\end{align*}
+Ponieważ mianownik $(1 - u)^2 + v^2 > 0$ dla wszystkich $(u,v) \neq (1,0)$, mamy:
+\[
+  \re\!\left(\frac{1 + w}{1 - w}\right) > 0 \iff 1 - u^2 - v^2 > 0 \iff u^2 + v^2 < 1 \iff \abs{w} < 1.
+\]
+Wykluczony punkt $w = 1$ spełnia $\abs{1} = 1$, więc nie należy do koła otwartego $\abs{w} < 1$.
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Prosta brzegowa $\partial E = \{iy \colon y \in \R\} \cup \{\infty\}$ nie zawiera bieguna $-1$, więc przechodzi na okrąg w $\C$. Obliczamy obrazy trzech punktów z $\partial E$:
+\[
+  f(0) = -1, \qquad f(i) = \frac{i - 1}{i + 1} = \frac{(i - 1)(1 - i)}{2} = i, \qquad f(\infty) = 1.
+\]
+Wszystkie trzy leżą na okręgu jednostkowym $\abs{w} = 1$. Punkt wewnętrzny $z = 1 \in E$ przechodzi na $f(1) = 0$, dla którego $\abs{0} = 0 < 1$, co potwierdza, że obrazem $E$ jest wnętrze okręgu jednostkowego.
+
+\begin{odpbox}
+Obrazem prawej półpłaszczyzny $E$ jest otwarte koło jednostkowe:
+\[
+  f(E) = \setof{w \in \C}{\abs{w} < 1}.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_2_2}{Zadanie 2.2}{zad:zadanie_2_2}
+\krok{Krok 1. Sprawdzenie własności homografii i położenia bieguna}
+Homografia $f(z) = \frac{z + i}{z - 2i}$ ma wyznacznik:
+\[
+  ad - bc = 1 \cdot (-2i) - i \cdot 1 = -3i \neq 0,
+\]
+jest więc niezdegenerowana. Jej jedynym biegunem jest $z_0 = 2i$. Ponieważ $\im(2i) = 2$, biegun $z_0 = 2i$ leży \textbf{na brzegu} $\partial E$ (a nie wewnątrz $E$), więc $f$ jest określona na całym $E$, a obrazem brzegu $\partial E$ będzie prosta w $\C$ (bo $f(2i) = \infty$). Funkcja $f$ jest bijekcją $f \colon \C \setminus \{2i\} \to \C \setminus \{1\}$.
+
+\krok{Krok 2. Wyznaczenie odwzorowania odwrotnego}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy $w = \frac{z + i}{z - 2i}$:
+\[
+  w(z - 2i) = z + i \iff z(w - 1) = i(2w + 1) \iff z = f^{-1}(w) = \frac{i(2w + 1)}{w - 1}.
+\]
+Stąd dla $w \in \C \setminus \{1\}$:
+\[
+  w \in f(E) \iff \im\!\left(\frac{i(2w + 1)}{w - 1}\right) < 2.
+\]
+
+\krok{Krok 3. Przekształcenie algebraiczne nierówności}
+Dla $w = u + iv$ ($u, v \in \R$, $(u,v) \neq (1,0)$) mamy:
+\begin{align*}
+  f^{-1}(w) &= \frac{i(2u + 1 + 2iv)}{(u - 1) + iv}
+  = \frac{-2v + i(2u + 1)}{(u - 1) + iv} \cdot \frac{(u - 1) - iv}{(u - 1) - iv} \\
+  &= \frac{\bigl[-2v(u - 1) + v(2u + 1)\bigr] + i\bigl[(2u + 1)(u - 1) + 2v^2\bigr]}{(u - 1)^2 + v^2}.
+\end{align*}
+Ponieważ mianownik $(u - 1)^2 + v^2 > 0$, warunek $\im(f^{-1}(w)) < 2$ przyjmuje postać:
+\begin{align*}
+  \frac{(2u + 1)(u - 1) + 2v^2}{(u - 1)^2 + v^2} < 2
+  &\iff 2u^2 - u - 1 + 2v^2 < 2(u^2 - 2u + 1 + v^2) \\
+  &\iff 2u^2 - u - 1 + 2v^2 < 2u^2 - 4u + 2 + 2v^2 \\
+  &\iff 3u < 3 \iff u < 1 \iff \re(w) < 1.
+\end{align*}
+Wykluczony punkt $w = 1$ leży na prostej brzegowej $\re(w) = 1$, więc nie należy do półpłaszczyzny otwartej $\re(w) < 1$.
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Na brzegu $\partial E = \{x + 2i \colon x \in \R\} \cup \{\infty\}$ leży biegun $2i$ (przechodzący na $\infty$), więc $f(\partial E)$ jest prostą. Punkty $\infty \in \partial E$ oraz $1 + 2i \in \partial E$ przechodzą odpowiednio na:
+\[
+  f(\infty) = 1, \qquad f(1 + 2i) = \frac{1 + 3i}{1} = 1 + 3i,
+\]
+co wyznacza pionową prostą $\re(w) = 1$. Punkt wewnętrzny $z = 0 \in E$ przechodzi na $f(0) = \frac{i}{-2i} = -\frac{1}{2}$, dla którego $\re(-\frac{1}{2}) = -\frac{1}{2} < 1$, co potwierdza wynik.
+
+\begin{odpbox}
+Obrazem zbioru $E$ jest otwarta półpłaszczyzna:
+\[
+  f(E) = \setof{w \in \C}{\re(w) < 1}.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_2_3}{Zadanie 2.3}{zad:zadanie_2_3}
+\krok{Krok 1. Analiza homografii i położenia bieguna}
+Homografia $f(z) = \frac{z}{z - (1 + i)}$ ma współczynniki $a = 1$, $b = 0$, $c = 1$, $d = -(1+i)$, więc jej wyznacznik wynosi $ad - bc = -(1+i) \neq 0$. Jej jedynym biegunem jest $z_0 = 1 + i$. Sprawdzamy przynależność bieguna do $E$:
+\[
+  \re(1 + i) + \im(1 + i) = 1 + 1 = 2 > 1 \implies 1 + i \in E.
+\]
+Biegun leży \textbf{wewnątrz} zbioru $E$. Na płaszczyźnie otwartej $\C$ funkcja $f$ jest bijekcją $f \colon \C \setminus \{1+i\} \to \C \setminus \{1\}$, zaś na sferze Riemanna $\Cinf$ zachodzi $f(1+i) = \infty$ oraz $f(\infty) = 1$.
+
+\krok{Krok 2. Wyznaczenie funkcji odwrotnej i warunku na $w$}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy $w = \frac{z}{z - (1+i)}$ względem $z$:
+\[
+  w\bigl(z - (1 + i)\bigr) = z \iff z(w - 1) = (1 + i)w \iff z = f^{-1}(w) = \frac{(1 + i)w}{w - 1}.
+\]
+Zauważmy, że dla dowolnej liczby zespolonej $z = x + iy$ zachodzi tożsamość:
+\[
+  (1 - i)z = (1 - i)(x + iy) = (x + y) + i(y - x) \implies \re(z) + \im(z) = \re\bigl((1 - i)z\bigr).
+\]
+Podstawiając $z = f^{-1}(w)$ i korzystając z $(1 - i)(1 + i) = 1 - i^2 = 2$, otrzymujemy dla $w \in \C \setminus \{1\}$:
+\[
+  (1 - i)f^{-1}(w) = \frac{(1 - i)(1 + i)w}{w - 1} = \frac{2w}{w - 1}.
+\]
+
+\krok{Krok 3. Rozwiązanie nierówności we współrzędnych $w = u + iv$}
+Dla $w = u + iv$ ($(u,v) \neq (1,0)$) mamy:
+\[
+  \frac{2w}{w - 1} = \frac{2(u + iv)}{(u - 1) + iv} \cdot \frac{(u - 1) - iv}{(u - 1) - iv}
+  = \frac{2\bigl[u(u - 1) + v^2\bigr] + 2i\bigl[v(u - 1) - uv\bigr]}{(u - 1)^2 + v^2}.
+\]
+Stąd warunek $w \in f(E \setminus \{1+i\}) \iff \re\!\left(\frac{2w}{w-1}\right) > 1$ jest równoważny (bo $(u-1)^2 + v^2 > 0$):
+\begin{align*}
+  \frac{2(u^2 - u + v^2)}{(u - 1)^2 + v^2} > 1
+  &\iff 2u^2 - 2u + 2v^2 > u^2 - 2u + 1 + v^2 \\
+  &\iff u^2 + v^2 > 1 \iff \abs{w} > 1.
+\end{align*}
+Wykluczony punkt $w = 1$ spełnia $\abs{1} = 1$, więc leży na okręgu brzegowym i nie należy do zbioru $\abs{w} > 1$.
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Prosta $\partial E = \{x + iy \colon x + y = 1\} \cup \{\infty\}$ nie zawiera bieguna $1 + i$, więc przechodzi na okrąg. Dla trzech punktów z $\partial E$:
+\[
+  f(1) = \frac{1}{-i} = i, \qquad f(i) = \frac{i}{-1} = -i, \qquad f(\infty) = 1,
+\]
+wszystkie mają moduł $1$, co wyznacza okrąg $\abs{w} = 1$. Punkt wewnętrzny $z = 2 + 2i \in E$ przechodzi na $f(2+2i) = \frac{2+2i}{1+i} = 2$ ($\abs{2} = 2 > 1$), potwierdzając, że obrazem jest zewnętrze okręgu jednostkowego.
+
+\begin{odpbox}
+Dla $f \colon \C \setminus \{1+i\} \to \C$ obrazem zbioru $E \setminus \{1+i\}$ jest zewnętrze koła jednostkowego:
+\[
+  f(E \setminus \{1 + i\}) = \setof{w \in \C}{\abs{w} > 1}.
+\]
+Na sferze Riemanna $\Cinf$ (gdzie $f(1+i) = \infty$):
+\[
+  f(E) = \setof{w \in \C}{\abs{w} > 1} \cup \{\infty\}.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_2_4}{Zadanie 2.4}{zad:zadanie_2_4}
+\krok{Krok 1. Własności homografii i położenie bieguna}
+Wyznacznik homografii $f(z) = \frac{z + i}{z - 2}$ wynosi:
+\[
+  ad - bc = 1 \cdot (-2) - i \cdot 1 = -2 - i \neq 0,
+\]
+zatem $f$ jest niezdegenerowana i stanowi bijekcję $f \colon \C \setminus \{2\} \to \C \setminus \{1\}$. Jej jedynym biegunem jest $z_0 = 2$. Ponieważ $\abs{2 - 1} = 1$, punkt $z_0 = 2$ leży \textbf{na brzegu} $\partial E = \{z \in \C \colon \abs{z-1} = 1\}$, zatem $f$ jest dobrze określona na całym $E$, a okrąg $\partial E$ przejdzie na prostą w $\C$.
+
+\krok{Krok 2. Funkcja odwrotna i warunek na $w \in f(E)$}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy $w = \frac{z + i}{z - 2}$:
+\[
+  w(z - 2) = z + i \iff z(w - 1) = 2w + i \iff z = f^{-1}(w) = \frac{2w + i}{w - 1}.
+\]
+Odejmujemy $1$ od obu stron:
+\[
+  f^{-1}(w) - 1 = \frac{2w + i - (w - 1)}{w - 1} = \frac{w + 1 + i}{w - 1}.
+\]
+Dla każdego $w \in \C \setminus \{1\}$ mamy zatem równoważność:
+\[
+  w \in f(E) \iff \abs{f^{-1}(w) - 1} < 1 \iff \abs{\frac{w + 1 + i}{w - 1}} < 1 \iff \abs{w + 1 + i}^2 < \abs{w - 1}^2.
+\]
+
+\krok{Krok 3. Przekształcenie nierówności dla $w = u + iv$}
+Podstawiając $w = u + iv$ ($u, v \in \R$, $(u,v) \neq (1,0)$):
+\begin{align*}
+  \abs{(u + 1) + i(v + 1)}^2 < \abs{(u - 1) + iv}^2
+  &\iff (u + 1)^2 + (v + 1)^2 < (u - 1)^2 + v^2 \\
+  &\iff u^2 + 2u + 1 + v^2 + 2v + 1 < u^2 - 2u + 1 + v^2 \\
+  &\iff 4u + 2v + 1 < 0 \iff 4\re(w) + 2\im(w) < -1.
+\end{align*}
+Wykluczony punkt $w = 1$ spełnia $4\cdot 1 + 2\cdot 0 = 4 > -1$, więc nie należy do otrzymanej półpłaszczyzny.
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Biegun $z_0 = 2 \in \partial E$ przechodzi na $\infty$, więc $f(\partial E)$ jest prostą. Dwa pozostałe punkty z $\partial E$:
+\[
+  f(0) = \frac{i}{-2} = -\frac{i}{2}, \qquad
+  f(1 + i) = \frac{1 + 2i}{-1 + i} = \frac{(1 + 2i)(-1 - i)}{2} = \frac{1 - 3i}{2},
+\]
+spełniają równanie $4u + 2v = -1$ ($4\cdot 0 + 2\cdot(-\frac{1}{2}) = -1$ oraz $4\cdot\frac{1}{2} + 2\cdot(-\frac{3}{2}) = 2 - 3 = -1$). Punkt wewnętrzny $z = 1 \in E$ przechodzi na $f(1) = \frac{1 + i}{-1} = -1 - i$, dla którego $4(-1) + 2(-1) = -6 < -1$, co potwierdza wynik.
+
+\begin{odpbox}
+Obrazem koła $E$ jest otwarta ukośna półpłaszczyzna:
+\[
+  f(E) = \setof{w \in \C}{4\re(w) + 2\im(w) < -1}.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_2_5}{Zadanie 2.5}{zad:zadanie_2_5}
+\krok{Krok 1. Analiza homografii, położenia bieguna oraz punktu $w = f(\infty)$}
+Homografia $f(z) = \frac{z + 2}{z - 1}$ ma wyznacznik $ad - bc = 1 \cdot (-1) - 2 \cdot 1 = -3 \neq 0$, jest więc niezdegenerowana. Jej jedynym biegunem jest $z_0 = 1$, dla którego $\abs{1} = 1 < 2$, czyli biegun leży \textbf{na zewnątrz} zbioru $\overline{E}$. Na płaszczyźnie otwartej $\C$ funkcja $f$ jest bijekcją:
+\[
+  f \colon \C \setminus \{1\} \longrightarrow \C \setminus \{1\},
+\]
+ponieważ równanie $\frac{z + 2}{z - 1} = 1$ daje sprzeczność $2 = -1$. Na sferze Riemanna $\Cinf$ punkt $\infty$ należy do zewnętrza koła $E \cup \{\infty\}$ i przechodzi na $f(\infty) = 1$. Z tego powodu należy uważnie sprawdzić, czy punkt $w = 1$ należy do wyznaczonego poniżej zbioru!
+
+\krok{Krok 2. Wyznaczenie funkcji odwrotnej i warunku na $w$}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy $w = \frac{z + 2}{z - 1}$:
+\[
+  w(z - 1) = z + 2 \iff z(w - 1) = w + 2 \iff z = f^{-1}(w) = \frac{w + 2}{w - 1}.
+\]
+Zatem dla każdego $w \in \C \setminus \{1\}$ zachodzi równoważność:
+\[
+  w \in f(E) \iff \abs{f^{-1}(w)} > 2 \iff \abs{\frac{w + 2}{w - 1}} > 2 \iff \abs{w + 2}^2 > 4\abs{w - 1}^2.
+\]
+
+\krok{Krok 3. Przekształcenie nierówności dla $w = u + iv$}
+Podstawiając $w = u + iv$ ($u, v \in \R$, $(u,v) \neq (1,0)$):
+\begin{align*}
+  (u + 2)^2 + v^2 > 4\bigl((u - 1)^2 + v^2\bigr)
+  &\iff u^2 + 4u + 4 + v^2 > 4u^2 - 8u + 4 + 4v^2 \\
+  &\iff 3u^2 - 12u + 3v^2 < 0 \\
+  &\iff u^2 - 4u + v^2 < 0.
+\end{align*}
+Dopełniamy do pełnego kwadratu ($u^2 - 4u = (u - 2)^2 - 4$):
+\[
+  (u - 2)^2 + v^2 < 4 \iff \abs{w - 2} < 2.
+\]
+Sprawdzamy wykluczony punkt $w = 1$: mamy $\abs{1 - 2} = 1 < 2$, więc punkt $w = 1$ leży \textbf{wewnątrz} koła $\abs{w - 2} < 2$. Dla $z \in E \subset \C$ wartość $f(z) = 1$ nie jest nigdy osiągana (jest wartością dopiero w punkcie $\infty \in \Cinf$).
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Okrąg $\partial E = \{z \in \C \colon \abs{z} = 2\}$ nie zawiera bieguna $1$, więc przechodzi na okrąg. Dla trzech punktów z $\partial E$:
+\[
+  f(2) = \frac{4}{1} = 4, \qquad f(-2) = \frac{0}{-3} = 0, \qquad f(2i) = \frac{2i + 2}{2i - 1} = \frac{(2 + 2i)(-1 - 2i)}{5} = \frac{2 - 6i}{5},
+\]
+sprawdzamy odległość od środka $w_0 = 2$: $\abs{4 - 2} = 2$, $\abs{0 - 2} = 2$ oraz $\abs{\frac{2 - 6i}{5} - 2} = \abs{\frac{-8 - 6i}{5}} = \frac{10}{5} = 2$. Punkt wewnętrzny $z = 4 \in E$ przechodzi na $f(4) = \frac{6}{3} = 2$ ($\abs{2 - 2} = 0 < 2$), co potwierdza wnętrze koła.
+
+\begin{odpbox}
+W płaszczyźnie zespolonej $\C$ obrazem zbioru $E$ jest koło otwarte z wykluczonym punktem $w = 1 = f(\infty)$:
+\[
+  f(E) = \setof{w \in \C}{\abs{w - 2} < 2} \setminus \{1\}.
+\]
+Na sferze Riemanna $\Cinf$ (dla zbioru $E \cup \{\infty\}$) obrazem jest pełne koło otwarte:
+\[
+  f(E \cup \{\infty\}) = \setof{w \in \C}{\abs{w - 2} < 2}.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d3_2}{Zadanie D3.2}{zad:zadanie_d3_2}
+\krok{Krok 1. Wyznaczenie wzoru homografii z zachowania dwustosunku / warunków zerowania i bieguna}
+Szukana homografia $f(z) = \frac{az + b}{cz + d}$ (z $ad - bc \neq 0$) na rozszerzonej płaszczyźnie $\Cinf$ jest jednoznacznie wyznaczona przez obrazy trzech parami różnych punktów. Ponieważ:
+\begin{itemize}
+  \item $f(z_3) = f(-1) = 0$, licznik musi zerować się w punkcie $z = -1$, a więc jest postaci $A(z + 1)$ dla pewnego $A \in \C \setminus \{0\}$;
+  \item $f(z_2) = f(i) = \infty$, mianownik musi zerować się w punkcie $z = i$, a więc jest postaci $B(z - i)$ dla pewnego $B \in \C \setminus \{0\}$.
+\end{itemize}
+Wprowadzając stałą $k = \frac{A}{B} \in \C \setminus \{0\}$, zapisujemy:
+\[
+  f(z) = k \cdot \frac{z + 1}{z - i}.
+\]
+Wyznaczamy stałą $k$ z warunku $f(z_1) = f(0) = 1$:
+\[
+  1 = f(0) = k \cdot \frac{0 + 1}{0 - i} = \frac{k}{-i} \implies k = -i.
+\]
+Stąd szukane odwzorowanie homograficzne ma postać:
+\[
+  f(z) = \frac{-i(z + 1)}{z - i} = \frac{-iz - i}{z - i}.
+\]
+
+\krok{Krok 2. Sprawdzenie niezdegenerowania i weryfikacja wszystkich trzech warunków}
+Współczynniki homografii to $a = -i$, $b = -i$, $c = 1$, $d = -i$. Obliczamy wyznacznik:
+\[
+  ad - bc = (-i)(-i) - (-i)\cdot 1 = i^2 + i = -1 + i \neq 0.
+\]
+Homografia jest więc niezdegenerowana. Sprawdzamy obrazy zadanych punktów:
+\[
+  f(0) = \frac{-i}{-i} = 1, \qquad
+  f(i) = \infty \text{ (bo } c \cdot i + d = 0 \text{ i } a \cdot i + b = 1 - i \neq 0\text{)}, \qquad
+  f(-1) = \frac{-i \cdot 0}{-1 - i} = 0.
+\]
+
+\krok{Krok 3. Wyznaczenie obrazu okręgu jednostkowego $\abs{z} = 1$}
+Niezdegenerowana homografia przekształca okręgi uogólnione (okręgi i proste z dołączonym punktem $\infty$) na okręgi uogólnione. Ponieważ punkt $z_2 = i$ leży na okręgu $\abs{z} = 1$ (mamy $\abs{i} = 1$) oraz $f(i) = \infty$, obrazem okręgu jednostkowego na $\Cinf$ jest okrąg uogólniony przechodzący przez $\infty$, czyli \textbf{prosta} w $\C$ (z dołączonym punktem $\infty$).
+
+Aby wyznaczyć tę prostą, obliczamy obrazy dwóch różnych punktów okręgu $\abs{z} = 1$, innych niż $i$:
+\begin{itemize}
+  \item dla $z = -1$: $f(-1) = 0$;
+  \item dla $z = 1$:
+  \[
+    f(1) = \frac{-i(1 + 1)}{1 - i} = \frac{-2i}{1 - i} \cdot \frac{1 + i}{1 + i} = \frac{-2i - 2i^2}{1 + 1} = \frac{2 - 2i}{2} = 1 - i.
+  \]
+\end{itemize}
+Prosta w płaszczyźnie zespolonej przechodząca przez punkty $w = 0$ oraz $w = 1 - i$ ma równanie $\im(w) = -\re(w)$ (czyli $v = -u$ dla $w = u + iv$).
+
+\textbf{Niezależna weryfikacja algebraiczna:} wyznaczamy homografię odwrotną z $w(z - i) = -iz - i$:
+\[
+  z(w + i) = i(w - 1) \implies z = f^{-1}(w) = \frac{i(w - 1)}{w + i}.
+\]
+Warunek $\abs{z} = 1$ dla $w \neq -i$ (gdzie $w = -i = f(\infty)$ nie odpowiada żadnemu skończonemu $z$) jest równoważny:
+\begin{align*}
+  \abs{\frac{i(w - 1)}{w + i}} = 1
+  &\iff \abs{w - 1} = \abs{w + i}
+  \iff (u - 1)^2 + v^2 = u^2 + (v + 1)^2 \\
+  &\iff u^2 - 2u + 1 + v^2 = u^2 + v^2 + 2v + 1
+  \iff -2u = 2v \iff v = -u.
+\end{align*}
+Co potwierdza w pełni wynik geometryczny (zauważmy, że $w = -i$ nie spełnia $v = -u$, gdyż $-1 \neq 0$, więc cała prosta $v = -u$ leży w obrazie $\abs{z} = 1 \setminus \{i\}$).
+
+\begin{odpbox}
+Szukana (niezdegenerowana) homografia ma wzór:
+\[
+  f(z) = \frac{-iz - i}{z - i}.
+\]
+Obrazem okręgu $\abs{z} = 1$ (bez bieguna $z = i$) jest prosta $\setof{w \in \C}{\im w = -\re w}$, a na sferze Riemanna $\Cinf$ ta sama prosta wraz z punktem $\infty$.
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d3_3}{Zadanie D3.3}{zad:zadanie_d3_3}
+\krok{Krok 1. Wykorzystanie zasady symetrii dla homografii}
+Homografia $f$ ma przeprowadzać okrąg uogólniony $\partial\mathbb{H}_+ = \R \cup \{\infty\}$ na okrąg jednostkowy $\partial\mathbb{D}$, tj.\ $\abs{w} = 1$. Na mocy zasady symetrii (inwersji) dla odwzorowań homograficznych punkty symetryczne względem osi rzeczywistej przechodzą na punkty symetryczne względem okręgu jednostkowego.
+\begin{itemize}
+  \item Punktem symetrycznym do $z_0 = i$ względem osi rzeczywistej $\R$ jest jego sprzężenie $\conj{z_0} = -i$.
+  \item Punktem symetrycznym do $w_0 = f(i) = 0$ względem okręgu jednostkowego $\abs{w} = 1$ jest punkt $\infty$.
+\end{itemize}
+Zatem szukana homografia musi spełniać warunki $f(i) = 0$ oraz $f(-i) = \infty$, co oznacza, że jest postaci:
+\[
+  f(z) = c \cdot \frac{z - i}{z + i} \qquad \text{dla pewnej stałej } c \in \C \setminus \{0\}.
+\]
+
+\krok{Krok 2. Wyznaczenie modułu i argumentu stałej $c$}
+Ponieważ $f(\R \cup \{\infty\}) = \partial\mathbb{D}$, obraz punktu $z = 0 \in \R$ musi leżeć na okręgu jednostkowym:
+\[
+  1 = \abs{f(0)} = \abs{c \cdot \frac{-i}{i}} = \abs{-c} = \abs{c}.
+\]
+Zatem $c = e^{i\theta}$ dla pewnego $\theta \in \R$. Obliczamy teraz pochodną $f'(z)$ ze wzoru na pochodną ilorazu (dla $z \neq -i$):
+\[
+  f'(z) = c \cdot \frac{1 \cdot (z + i) - (z - i) \cdot 1}{(z + i)^2} = \frac{2ic}{(z + i)^2}.
+\]
+W punkcie $z = i$ otrzymujemy:
+\[
+  f'(i) = \frac{2ic}{(2i)^2} = \frac{2ic}{-4} = -\frac{i}{2}\, c.
+\]
+Warunek normalizacyjny $f'(i) > 0$ (tzn.\ liczba $f'(i)$ ma być rzeczywista i ściśle dodatnia) oznacza, że liczba $-i c$ musi być dodatnia rzeczywista. Skoro $\abs{-ic} = \abs{c} = 1$, jedyną taką liczbą jest $1$:
+\[
+  -i c = 1 \implies c = \frac{1}{-i} = i.
+\]
+Wówczas $f'(i) = \frac{1}{2} > 0$, a szukana homografia przyjmuje postać:
+\[
+  f(z) = i\,\frac{z - i}{z + i} = \frac{iz + 1}{z + i}.
+\]
+Sprawdzamy jej niezdegenerowanie: $ad - bc = i \cdot i - 1 \cdot 1 = -2 \neq 0$.
+
+\krok{Krok 3. Algebraiczny dowód równości $f(\mathbb{H}_+) = \mathbb{D}$ i $f(\R \cup \{\infty\}) = \partial\mathbb{D}$}
+Niech $z = x + iy \in \C \setminus \{-i\}$ ($x, y \in \R$). Obliczamy kwadrat modułu $f(z)$:
+\[
+  \abs{f(z)}^2 = \abs{i}^2 \cdot \frac{\abs{z - i}^2}{\abs{z + i}^2}
+  = \frac{\abs{x + i(y - 1)}^2}{\abs{x + i(y + 1)}^2}
+  = \frac{x^2 + (y - 1)^2}{x^2 + (y + 1)^2}.
+\]
+Ponieważ mianownik $x^2 + (y+1)^2$ jest ściśle dodatni dla $z \neq -i$, zachodzą równoważności:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\abs{f(z)} < 1 \iff x^2 + (y - 1)^2 < x^2 + (y + 1)^2 \iff y^2 - 2y + 1 < y^2 + 2y + 1 \iff 4y > 0 \iff y > 0 \iff z \in \mathbb{H}_+$.
+  \item $\abs{f(z)} = 1 \iff x^2 + (y - 1)^2 = x^2 + (y + 1)^2 \iff 4y = 0 \iff y = 0 \iff z \in \R$.
+\end{enumerate}
+Ponieważ $f \colon \Cinf \to \Cinf$ jest bijekcją (jako niezdegenerowana homografia), z punktu (1) wynika dokładnie $f(\mathbb{H}_+) = \mathbb{D}$ (każde $w \in \mathbb{D}$ ma przeciwobraz $z = f^{-1}(w) \neq -i$, gdyż $f(-i) = \infty \notin \mathbb{D}$, i z (1) należy on do $\mathbb{H}_+$). Ponadto dla $z = \infty$ mamy $f(\infty) = \lim_{z \to \infty} \frac{iz + 1}{z + i} = i \in \partial\mathbb{D}$, co wraz z (2) i bijektywnością $f$ daje $f(\R \cup \{\infty\}) = \partial\mathbb{D}$.
+
+\begin{odpbox}
+Szukaną homografią (przekształceniem Cayleya) jest
+\[
+  f(z) = i\,\frac{z - i}{z + i} = \frac{iz + 1}{z + i},
+\]
+dla której $f(i) = 0$, $f'(i) = \dfrac{1}{2} > 0$, $f(\mathbb{H}_+) = \mathbb{D}$ oraz $f(\R \cup \{\infty\}) = \partial\mathbb{D}$.
+\end{odpbox}

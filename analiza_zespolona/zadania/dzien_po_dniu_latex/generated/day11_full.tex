@@ -1,0 +1,483 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 11 ===
+\dzienBaner{11}{Residuum w nieskończoności i całki niewłaściwe funkcji wymiernych}{$\Res_\infty f$, tw.\ o sumie residuów na $\Cinf$, kontur półkolisty, całki niewłaściwe}{D7.2--D7.3, 9.1--9.4 (6 zadań)}{Tydzień 2 --- Zastosowania residuów}
+
+\input{days_content/day11}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_d7_2}
+\begin{zadbox}{Zadanie D7.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d7_2]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz residuum w nieskończoności $\Res_{\infty} f_j$ dla każdej z poniższych funkcji:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_1(z) = \dfrac{z^3 + 2z}{z^4 + 1}$,
+  \item $f_2(z) = z \sin\!\left(\dfrac{1}{z}\right)$,
+  \item $f_3(z) = \dfrac{z^2 e^{2/z}}{z - 1}$.
+\end{enumerate}
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d7_3}
+\begin{zadbox}{Zadanie D7.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d7_3]{\color{white!90}Rozwiązanie $\to$}}}
+Wykorzystując twierdzenie o sumie residuów na sferze Riemanna $\Cinf$ (metodę residuum w nieskończoności), oblicz całkę konturową:
+\[
+  \oint_{\abs{z} = 3} \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}\dz,
+\]
+gdzie okrąg $\abs{z} = 3$ jest zorientowany dodatnio.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_9_1}
+\begin{zadbox}{Zadanie 9.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_9_1]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x^2}{(x^2 + 1)(x^2 + 9)}\dx.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_9_2}
+\begin{zadbox}{Zadanie 9.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_9_2]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x^2 + 1}{(x^2 + 4)^2}\dx.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_9_3}
+\begin{zadbox}{Zadanie 9.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_9_3]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{1}{(x^2 - 2x + 2)(x^2 + 1)}\dx.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_9_4}
+\begin{zadbox}{Zadanie 9.4 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_9_4]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x + 2}{(x - 1 + 2i)^2 (x^2 + 1)}\dx.
+\]
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_d7_2}{Zadanie D7.2}{zad:zadanie_d7_2}
+\krok{Krok 1. Przypomnienie wzorów na residuum w nieskończoności}
+Jeżeli funkcja $f$ jest holomorficzna w pewnym otoczeniu nieskończoności $\setof{z \in \C}{\abs{z} > R}$, to posiada tam jednoznaczne rozwinięcie w szereg Laurenta $f(z) = \sum_{n=-\infty}^{\infty} c_n z^n$. Z definicji residuum w nieskończoności ($\Res_{\infty} f = -\frac{1}{2\pi i}\oint_{\abs{z}=R'} f(z)\dz$, gdzie $R' > R$ z orientacją dodatnią) wynikają dwa równoważne wzory rachunkowe:
+\[
+  \Res_{\infty} f = -c_{-1} = -\Res_{w=0}\!\left(\frac{1}{w^2}\, f\!\left(\frac{1}{w}\right)\right).
+\]
+(Należy szczególnie pamiętać o \textbf{znaku minus} przed $c_{-1}$!)
+
+\krok{Krok 2. Podpunkt (a): $f_1(z) = \dfrac{z^3 + 2z}{z^4 + 1}$}
+Bieguny funkcji $f_1$ leżą na okręgu $\abs{z} = 1$ (rozwiązania $z^4 = -1$), więc $f_1$ jest holomorficzna w obszarze $\abs{z} > 1$. Rozwijamy $f_1$ w szereg Laurenta dla $\abs{z} > 1$, korzystając z $\abs{\frac{1}{z^4}} < 1$:
+\begin{align*}
+  f_1(z) &= \frac{z^3\left(1 + \frac{2}{z^2}\right)}{z^4\left(1 + \frac{1}{z^4}\right)}
+  = \frac{1}{z}\left(1 + \frac{2}{z^2}\right) \sum_{k=0}^{\infty} \left(-\frac{1}{z^4}\right)^k \\
+  &= \frac{1}{z}\left(1 + \frac{2}{z^2}\right)\left(1 - \frac{1}{z^4} + \frac{1}{z^8} - \dots\right)
+  = \frac{1}{z} + \frac{2}{z^3} - \frac{1}{z^5} - \dots
+\end{align*}
+Współczynnik przy $z^{-1}$ wynosi $c_{-1} = 1$. Zatem:
+\[
+  \Res_{\infty} f_1 = -c_{-1} = -1.
+\]
+Sprawdzenie drugim wzorem: $\frac{1}{w^2} f_1\!\left(\frac{1}{w}\right) = \frac{1}{w^2}\cdot\frac{w^{-3} + 2w^{-1}}{w^{-4} + 1} = \frac{1 + 2w^2}{w(1 + w^4)}$, co ma biegun prosty w $w = 0$ z residuum $\lim_{w\to 0}\frac{1+2w^2}{1+w^4} = 1$, więc $\Res_{\infty} f_1 = -1$.
+
+\krok{Krok 3. Podpunkt (b): $f_2(z) = z \sin\!\left(\dfrac{1}{z}\right)$}
+Funkcja $f_2$ jest holomorficzna dla $\abs{z} > 0$. Mnożąc rozwinięcie Laurenta $\sin(1/z)$ (z zadania D7.1) przez $z$, otrzymujemy dla $\abs{z} > 0$:
+\[
+  f_2(z) = z \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!\, z^{2n+1}}
+  = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!\, z^{2n}}
+  = 1 - \frac{1}{6z^2} + \frac{1}{120z^4} - \dots
+\]
+Szereg zawiera wyłącznie parzyste potęgi $z$, więc współczynnik przy $z^{-1}$ wynosi $c_{-1} = 0$. Zatem:
+\[
+  \Res_{\infty} f_2 = -c_{-1} = 0.
+\]
+
+\krok{Krok 4. Podpunkt (c): $f_3(z) = \dfrac{z^2 e^{2/z}}{z - 1}$}
+Funkcja $f_3$ jest holomorficzna dla $\abs{z} > 1$ (jedyne punkty osobliwe w $\C$ to $z = 0$ oraz $z = 1$). Rozwijamy oba czynniki w szeregi zbieżne bezwzględnie w obszarze $\abs{z} > 1$:
+\begin{align*}
+  \frac{z^2}{z - 1} &= \frac{z^2}{z\left(1 - \frac{1}{z}\right)}
+  = z \sum_{m=0}^{\infty} \frac{1}{z^m}
+  = z + 1 + \frac{1}{z} + \frac{1}{z^2} + \frac{1}{z^3} + \dots, \\[4pt]
+  e^{2/z} &= \sum_{n=0}^{\infty} \frac{2^n}{n!\, z^n}
+  = 1 + \frac{2}{z} + \frac{4}{2!\, z^2} + \frac{8}{3!\, z^3} + \dots
+  = 1 + \frac{2}{z} + \frac{2}{z^2} + \frac{4}{3z^3} + \dots
+\end{align*}
+Mnożymy oba szeregi (iloczyn Cauchy'ego szeregów bezwzględnie zbieżnych) i zbieramy \textbf{wszystkie} pary wyrazów dające potęgę $z^{-1}$. Ponieważ w pierwszym czynniku najwyższa potęga to $z^1$, a w drugim czynniku najwyższa potęga to $z^0$, potęgę $z^{-1}$ można uzyskać dokładnie na trzy sposoby:
+\begin{itemize}
+  \item $z^1$ z pierwszego czynnika $\times$ $\dfrac{2}{z^2}$ z drugiego czynnika $= \dfrac{2}{z}$,
+  \item $1 = z^0$ z pierwszego czynnika $\times$ $\dfrac{2}{z}$ z drugiego czynnika $= \dfrac{2}{z}$,
+  \item $\dfrac{1}{z}$ z pierwszego czynnika $\times$ $1 = z^0$ z drugiego czynnika $= \dfrac{1}{z}$.
+\end{itemize}
+Wszystkie pozostałe iloczyny dają potęgi $z^k$ z $k \neq -1$ (dla $z^{-m} \cdot z^{-n}$ przy $m \wlr 2, n \wlr 0$ mamy $m + n \wlr 2$). Sumując otrzymane współczynniki, dostajemy:
+\[
+  c_{-1} = 2 + 2 + 1 = 5.
+\]
+Stąd:
+\[
+  \Res_{\infty} f_3 = -c_{-1} = -5.
+\]
+
+\begin{uwagabox}[Kontrola twierdzeniem o sumie residuów dla $f_3$]
+W biegunie prostym $z = 1$ mamy $\Res_{z=1} f_3 = \lim_{z\to 1} z^2 e^{2/z} = e^2$. W otoczeniu $0 < \abs{z} < 1$ mamy $\frac{z^2}{z-1} = -\sum_{m=2}^{\infty} z^m$, więc współczynnik przy $z^{-1}$ w iloczynie $-\left(\sum_{m=2}^{\infty} z^m\right)\left(\sum_{n=0}^{\infty} \frac{2^n}{n! z^n}\right)$ to $-\sum_{n=3}^{\infty} \frac{2^n}{n!} = -\left(e^2 - 1 - 2 - 2\right) = 5 - e^2 = \Res_{z=0} f_3$. Suma wszystkich residuów wynosi $(5 - e^2) + e^2 + (-5) = 0$.
+\end{uwagabox}
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\Res_{\infty} f_1 = -1$, \qquad
+  \textup{(b)} $\Res_{\infty} f_2 = 0$, \qquad
+  \textup{(c)} $\Res_{\infty} f_3 = -5$.
+\end{enumerate}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d7_3}{Zadanie D7.3}{zad:zadanie_d7_3}
+\krok{Krok 1. Lokalizacja wszystkich punktów osobliwych względem konturu $\abs{z} = 3$}
+Oznaczmy funkcję podcałkową:
+\[
+  f(z) = \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}.
+\]
+Jest to funkcja wymierna, której wszystkie punkty osobliwe w $\C$ są miejscami zerowymi mianownika:
+\begin{itemize}
+  \item $z_1 = 1$ (biegun podwójny): $\abs{1} = 1 < 3$;
+  \item $z_{2,3} = \pm i$ (bieguny proste): $\abs{\pm i} = 1 < 3$;
+  \item $z_{4,5} = \pm 2i$ (bieguny proste): $\abs{\pm 2i} = 2 < 3$.
+\end{itemize}
+Wszystkie pięć punktów osobliwych funkcji $f$ w $\C$ leży \textbf{ściśle wewnątrz} dodatnio zorientowanego okręgu $\gamma^+ \colon \abs{z} = 3$, a na zewnątrz tego okręgu ($\abs{z} > 2$) funkcja $f$ jest holomorficzna aż do izolowanego punktu osobliwego $z = \infty$.
+
+\krok{Krok 2. Zastosowanie twierdzenia Cauchy'ego o residuach oraz twierdzenia o sumie residuów na $\Cinf$}
+Na mocy twierdzenia Cauchy'ego o residuach oraz twierdzenia o sumie residuów na sferze Riemanna $\Cinf$ ($\sum_{k=1}^{5} \Res_{z_k} f + \Res_{\infty} f = 0$), mamy:
+\[
+  \oint_{\abs{z} = 3} f(z)\dz = 2\pi i \sum_{k=1}^{5} \Res_{z_k} f = -2\pi i \, \Res_{\infty} f.
+\]
+(Równoważnie wynika to bezpośrednio z samej definicji $\Res_{\infty} f = -\frac{1}{2\pi i}\oint_{\abs{z}=3} f(z)\dz$!) Zamiast obliczać pięć oddzielnych residuów (w tym w biegunie podwójnym), wystarczy wyznaczyć jedno residuum w nieskończoności.
+
+\krok{Krok 3. Rozwinięcie funkcji $f$ w otoczeniu nieskończoności $\abs{z} > 2$ i obliczenie $\Res_{\infty} f$}
+Dla $\abs{z} > 2$ wyłączamy najwyższe potęgi $z$ z każdego czynnika mianownika (łączny stopień mianownika wynosi $2 + 2 + 2 = 6$):
+\[
+  f(z) = \frac{z^7}{z^2\left(1 - \frac{1}{z}\right)^2 \cdot z^2\left(1 + \frac{1}{z^2}\right) \cdot z^2\left(1 + \frac{4}{z^2}\right)}
+  = z \cdot \left(1 - \frac{1}{z}\right)^{-2} \left(1 + \frac{1}{z^2}\right)^{-1} \left(1 + \frac{4}{z^2}\right)^{-1}.
+\]
+Oznaczmy $u = \frac{1}{z}$, przy czym dla $\abs{z} > 2$ zachodzi $\abs{u} < \frac{1}{2}$ (a stąd $\abs{u} < 1$, $\abs{u^2} < \frac{1}{4} < 1$ oraz $\abs{4u^2} < 1$, więc wszystkie poniższe szeregi potęgowe są zbieżne bezwzględnie). Ponieważ cały iloczyn mnożymy przez $z = u^{-1}$, aby znaleźć współczynnik $c_{-1}$ przy $z^{-1} = u^1$, musimy rozwinąć każdy z trzech czynników z dokładnością do wyrazu $u^2$ (pozostałe wyrazy rzędu $O(u^3)$ po pomnożeniu przez $u^{-1}$ dadzą $O(u^2) = O(z^{-2})$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Różniczkując szereg geometryczny $\frac{1}{1 - u} = \sum_{n=0}^{\infty} u^n$ dla $\abs{u} < 1$, dostajemy:
+  \[
+    (1 - u)^{-2} = \sum_{n=0}^{\infty} (n + 1) u^n = 1 + 2u + 3u^2 + O(u^3).
+  \]
+  \item Z rozwinięcia geometrycznego dla $\abs{u^2} < 1$:
+  \[
+    (1 + u^2)^{-1} = 1 - u^2 + O(u^4).
+  \]
+  \item Z rozwinięcia geometrycznego dla $\abs{4u^2} < 1$:
+  \[
+    (1 + 4u^2)^{-1} = 1 - 4u^2 + O(u^4).
+  \]
+\end{enumerate}
+Mnożymy najpierw dwa ostatnie czynniki:
+\[
+  \bigl(1 - u^2 + O(u^4)\bigr)\bigl(1 - 4u^2 + O(u^4)\bigr) = 1 - 5u^2 + O(u^4).
+\]
+Następnie mnożymy przez pierwszy czynnik, zachowując wszystkie wyrazy do $u^2$ włącznie:
+\begin{align*}
+  \bigl(1 + 2u + 3u^2 + O(u^3)\bigr)\bigl(1 - 5u^2 + O(u^4)\bigr)
+  &= 1 + 2u + (3 - 5)u^2 + O(u^3) \\
+  &= 1 + 2u - 2u^2 + O(u^3).
+\end{align*}
+Wracamy do zmiennej $z = u^{-1}$ i mnożymy przez $z$:
+\[
+  f(z) = z\left(1 + \frac{2}{z} - \frac{2}{z^2} + O\!\left(\frac{1}{z^3}\right)\right)
+  = z + 2 - \frac{2}{z} + O\!\left(\frac{1}{z^2}\right).
+\]
+Odczytujemy współczynnik przy $z^{-1}$: $c_{-1} = -2$, skąd:
+\[
+  \Res_{\infty} f = -c_{-1} = -(-2) = 2.
+\]
+
+\krok{Krok 4. Obliczenie wartości całki}
+Podstawiając $\Res_{\infty} f = 2$ do wzoru z kroku 2, otrzymujemy ostatecznie:
+\[
+  \oint_{\abs{z} = 3} \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}\dz
+  = -2\pi i \cdot 2 = -4\pi i.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_{\abs{z} = 3} \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}\dz = -4\pi i.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_9_1}{Zadanie 9.1}{zad:zadanie_9_1}
+\krok{Krok 1. Sprawdzenie zbieżności całki i wyznaczenie punktów osobliwych}
+Rozważamy funkcję wymierną $f(z) = \frac{z^2}{(z^2 + 1)(z^2 + 9)}$. Miejsca zerowe mianownika to:
+\[
+  z_1 = i, \qquad z_2 = 3i, \qquad z_3 = -i, \qquad z_4 = -3i.
+\]
+Wszystkie są jednokrotnymi zerami mianownika, żadne nie leży na osi rzeczywistej $\R$, więc funkcja $x \mapsto f(x)$ jest ciągła na całym $\R$. Ponadto dla $x \in \R$ mamy $f(x) \wlr 0$ oraz $f(x) = O(x^{-2})$ przy $\abs{x} \to \infty$ (stopień mianownika wynosi $4$, licznika $2$, różnica $4 - 2 = 2 \wlr 2$). Na mocy kryterium porównawczego całka $I$ jest bezwzględnie zbieżna i zachodzi:
+\[
+  I = \lim_{R \to \infty} \int_{-R}^{R} f(x)\dx.
+\]
+
+\krok{Krok 2. Kontur całkowania i twierdzenie o residuach}
+Dla $R > 3$ definiujemy dodatnio zorientowany zamknięty kontur $\Gamma_R = [-R, R] \cup C_R^+$, gdzie $C_R^+ = \{Re^{i\theta} \colon \theta \in [0, \pi]\}$. W górnej półpłaszczyźnie $\mathbb{H}_+ = \{z \in \C \colon \im(z) > 0\}$ leżą dokładnie dwa bieguny proste: $z_1 = i$ oraz $z_2 = 3i$ (dla $R > 3$ oba leżą wewnątrz $\Gamma_R$, natomiast $-i$ i $-3i$ leżą na zewnątrz).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68,>=Latex]
+  \draw[->] (-4.2,0) -- (4.2,0) node[right] {$\re z$};
+  \draw[->] (0,-3.0) -- (0,4.2) node[above] {$\im z$};
+  \fill[blue!7] (3.4,0) arc (0:180:3.4) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.4,0) -- (3.4,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.32 with {\arrow{>}}}] (3.4,0) arc (0:180:3.4);
+  \node[below] at (-3.4,0) {$-R$};
+  \node[below] at (3.4,0) {$R$};
+  \node[blue!70!black,above right] at (2.4,2.5) {$C_R^+$};
+  \fill[red!75!black] (0,0.85) circle (2.6pt) node[right] {$z_1 = i$};
+  \fill[red!75!black] (0,2.55) circle (2.6pt) node[right] {$z_2 = 3i$};
+  \fill[gray!70!black] (0,-0.85) circle (2.6pt) node[right] {$-i$};
+  \fill[gray!70!black] (0,-2.55) circle (2.6pt) node[right] {$-3i$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy twierdzenia Cauchy'ego o residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = 2\pi i\Bigl(\Res_{z=i} f + \Res_{z=3i} f\Bigr).
+\]
+
+\krok{Krok 3. Oszacowanie Darboux (ML) na półokręgu $C_R^+$}
+Dla $z \in C_R^+$ mamy $\abs{z} = R$. Dla $R > 3$ z nierówności trójkąta zachodzą oszacowania:
+\[
+  \abs{z^2 + 1} \wlr R^2 - 1 > 0, \qquad \abs{z^2 + 9} \wlr R^2 - 9 > 0, \qquad \abs{z^2} = R^2.
+\]
+Ponieważ długość łuku $C_R^+$ wynosi $\ell(C_R^+) = \pi R$, z nierówności Darboux mamy:
+\[
+  \abs{\int_{C_R^+} f(z)\dz} \mlr \pi R \cdot \frac{R^2}{(R^2 - 1)(R^2 - 9)}
+  = \frac{\pi}{R\left(1 - \frac{1}{R^2}\right)\left(1 - \frac{9}{R^2}\right)}
+  \xrightarrow{R \to \infty} 0.
+\]
+Przechodząc do granicy $R \to \infty$, otrzymujemy $I = 2\pi i\bigl(\Res_{z=i} f + \Res_{z=3i} f\bigr)$.
+
+\krok{Krok 4. Obliczenie residuów i wartości całki}
+Ponieważ $z^2 + 1 = (z - i)(z + i)$ oraz $z^2 + 9 = (z - 3i)(z + 3i)$, a licznik $z^2$ nie zeruje się w $i$ ani $3i$, oba punkty są biegunami prostymi:
+\begin{align*}
+  \Res_{z=i} f &= \lim_{z \to i} (z - i) f(z) = \frac{i^2}{(i + i)(i^2 + 9)} = \frac{-1}{2i \cdot 8} = -\frac{1}{16i} = \frac{i}{16}, \\[4pt]
+  \Res_{z=3i} f &= \lim_{z \to 3i} (z - 3i) f(z) = \frac{(3i)^2}{((3i)^2 + 1)(3i + 3i)} = \frac{-9}{(-8)\cdot 6i} = \frac{3}{16i} = -\frac{3i}{16}.
+\end{align*}
+Sumujemy residua i mnożymy przez $2\pi i$:
+\[
+  I = 2\pi i\left(\frac{i}{16} - \frac{3i}{16}\right) = 2\pi i\left(-\frac{i}{8}\right) = -\frac{2\pi i^2}{8} = \frac{\pi}{4}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{x^2}{(x^2 + 1)(x^2 + 9)}\dx = \frac{\pi}{4}.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_9_2}{Zadanie 9.2}{zad:zadanie_9_2}
+\krok{Krok 1. Zbieżność całki i punkty osobliwe}
+Dla funkcji wymiernej $f(z) = \frac{z^2 + 1}{(z^2 + 4)^2} = \frac{z^2 + 1}{(z - 2i)^2 (z + 2i)^2}$ jedynymi punktami osobliwymi w $\C$ są $z_1 = 2i$ ($\im(z_1) = 2 > 0$) oraz $z_2 = -2i$ ($\im(z_2) = -2 < 0$). Ponieważ w obu punktach licznik wynosi $(2i)^2 + 1 = -3 \neq 0$, oba punkty są \textbf{biegunami rzędu 2}.
+
+Żaden punkt osobliwy nie leży na osi rzeczywistej $\R$, a dla $\abs{x} \to \infty$ zachodzi $\abs{f(x)} = O(x^{-2})$ (różnica stopni mianownika i licznika wynosi $4 - 2 = 2 \wlr 2$). Całka $I$ jest więc bezwzględnie zbieżna i równa $\lim_{R\to\infty} \int_{-R}^{R} f(x)\dx$.
+
+\krok{Krok 2. Wybór konturu $\Gamma_R$ i oszacowanie na półokręgu $C_R^+$}
+Dla $R > 2$ bierzemy dodatnio zorientowany kontur $\Gamma_R = [-R, R] \cup C_R^+$. Wewnątrz $\Gamma_R$ leży jedyny biegun $z_1 = 2i$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=Latex]
+  \draw[->] (-3.8,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.4) -- (0,3.8) node[above] {$\im z$};
+  \fill[blue!7] (3.0,0) arc (0:180:3.0) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.0,0) -- (3.0,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.33 with {\arrow{>}}}] (3.0,0) arc (0:180:3.0);
+  \node[below] at (-3.0,0) {$-R$};
+  \node[below] at (3.0,0) {$R$};
+  \node[blue!70!black,above right] at (2.1,2.2) {$C_R^+$};
+  \fill[red!75!black] (0,1.6) circle (2.6pt) node[right] {$z_1 = 2i$ (rząd 2)};
+  \fill[gray!70!black] (0,-1.6) circle (2.6pt) node[right] {$z_2 = -2i$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy twierdzenia o residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = 2\pi i \, \Res_{z=2i} f.
+\]
+Na półokręgu $C_R^+$ ($\abs{z} = R > 2$) mamy $\abs{z^2 + 1} \mlr R^2 + 1$ oraz $\abs{z^2 + 4} \wlr R^2 - 4 > 0$, więc z nierówności Darboux ($\ell(C_R^+) = \pi R$):
+\[
+  \abs{\int_{C_R^+} f(z)\dz} \mlr \pi R \cdot \frac{R^2 + 1}{(R^2 - 4)^2}
+  = \frac{\pi\left(1 + \frac{1}{R^2}\right)}{R\left(1 - \frac{4}{R^2}\right)^2}
+  \xrightarrow{R \to \infty} 0.
+\]
+W granicy $R \to \infty$ otrzymujemy $I = 2\pi i \, \Res_{z=2i} f$.
+
+\krok{Krok 3. Obliczenie residuum w biegunie podwójnym $z_1 = 2i$ i wartości całki}
+Stosujemy wzór na residuum w biegunie rzędu $2$:
+\[
+  \Res_{z=2i} f = \lim_{z \to 2i} \frac{\dd}{\dz}\Bigl[(z - 2i)^2 f(z)\Bigr] = g'(2i), \qquad
+  g(z) := \frac{z^2 + 1}{(z + 2i)^2}.
+\]
+Różniczkujemy funkcję $g$:
+\begin{align*}
+  g'(z) &= \frac{2z(z + 2i)^2 - (z^2 + 1)\cdot 2(z + 2i)}{(z + 2i)^4}
+  = \frac{2z(z + 2i) - 2(z^2 + 1)}{(z + 2i)^3} \\
+  &= \frac{2z^2 + 4iz - 2z^2 - 2}{(z + 2i)^3}
+  = \frac{4iz - 2}{(z + 2i)^3}.
+\end{align*}
+Podstawiamy $z = 2i$ (mamy $(4i)^3 = 64i^3 = -64i$):
+\[
+  \Res_{z=2i} f = g'(2i) = \frac{4i(2i) - 2}{(4i)^3} = \frac{-8 - 2}{-64i} = \frac{-10}{-64i} = \frac{5}{32i} = -\frac{5i}{32}.
+\]
+Mnożąc przez $2\pi i$, otrzymujemy:
+\[
+  I = 2\pi i \cdot \left(-\frac{5i}{32}\right) = -\frac{10\pi i^2}{32} = \frac{5\pi}{16}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{x^2 + 1}{(x^2 + 4)^2}\dx = \frac{5\pi}{16}.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_9_3}{Zadanie 9.3}{zad:zadanie_9_3}
+\krok{Krok 1. Zbieżność całki i wyznaczenie biegunów}
+Rozważamy funkcję wymierną $f(z) = \frac{1}{(z^2 - 2z + 2)(z^2 + 1)}$. Rozkładamy oba czynniki mianownika:
+\begin{itemize}
+  \item $z^2 - 2z + 2 = (z - 1)^2 + 1 = 0 \iff z = 1 \pm i$,
+  \item $z^2 + 1 = 0 \iff z = \pm i$.
+\end{itemize}
+Wszystkie cztery punkty osobliwe ($i, -i, 1+i, 1-i$) są różne i leżą poza osią rzeczywistą $\R$, a licznik jest stały ($1 \neq 0$), więc są to cztery bieguny proste. Funkcja $x \mapsto f(x)$ jest ciągła na $\R$ i spełnia $\abs{f(x)} = O(x^{-4})$ przy $\abs{x} \to \infty$ (różnica stopni wynosi $4 - 0 = 4 \wlr 2$), skąd całka $I$ jest bezwzględnie zbieżna i równa $\lim_{R\to\infty} \int_{-R}^{R} f(x)\dx$.
+
+\krok{Krok 2. Kontur całkowania $\Gamma_R$ i oszacowanie Darboux na $C_R^+$}
+W górnej półpłaszczyźnie $\mathbb{H}_+$ leżą dwa bieguny proste: $z_1 = i$ ($\abs{z_1} = 1$) oraz $z_2 = 1 + i$ ($\abs{z_2} = \sqrt{2}$). Dla $R > 2$ (wówczas $R > \sqrt{2}$) zamykamy odcinek $[-R, R]$ górnym półokręgiem $C_R^+$, otrzymując dodatnio zorientowany kontur $\Gamma_R = [-R, R] \cup C_R^+$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=Latex]
+  \draw[->] (-3.8,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.0) -- (0,3.8) node[above] {$\im z$};
+  \fill[blue!7] (3.0,0) arc (0:180:3.0) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.0,0) -- (3.0,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.33 with {\arrow{>}}}] (3.0,0) arc (0:180:3.0);
+  \node[below] at (-3.0,0) {$-R$};
+  \node[below] at (3.0,0) {$R$};
+  \node[blue!70!black,above right] at (2.1,2.2) {$C_R^+$};
+  \fill[red!75!black] (0,1.2) circle (2.6pt) node[left] {$z_1 = i$};
+  \fill[red!75!black] (1.2,1.2) circle (2.6pt) node[right] {$z_2 = 1+i$};
+  \fill[gray!70!black] (0,-1.2) circle (2.6pt) node[left] {$-i$};
+  \fill[gray!70!black] (1.2,-1.2) circle (2.6pt) node[right] {$1-i$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy twierdzenia o residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = 2\pi i\Bigl(\Res_{z=i} f + \Res_{z=1+i} f\Bigr).
+\]
+Dla $z \in C_R^+$ ($\abs{z} = R > 3$) z nierówności trójkąta mamy:
+\[
+  \abs{z^2 - 2z + 2} \wlr R^2 - 2R - 2 > 0, \qquad \abs{z^2 + 1} \wlr R^2 - 1 > 0.
+\]
+Stąd z nierówności Darboux ($\ell(C_R^+) = \pi R$):
+\[
+  \abs{\int_{C_R^+} f(z)\dz} \mlr \frac{\pi R}{(R^2 - 2R - 2)(R^2 - 1)}
+  = \frac{\pi}{R^3\left(1 - \frac{2}{R} - \frac{2}{R^2}\right)\left(1 - \frac{1}{R^2}\right)}
+  \xrightarrow{R \to \infty} 0.
+\]
+W granicy $R \to \infty$ otrzymujemy $I = 2\pi i\bigl(\Res_{z=i} f + \Res_{z=1+i} f\bigr)$.
+
+\krok{Krok 3. Obliczenie obu residuów i wartości całki}
+Dla bieguna prostego $z_1 = i$:
+\begin{align*}
+  \Res_{z=i} f &= \lim_{z \to i} (z - i) f(z)
+  = \frac{1}{(i^2 - 2i + 2)(i + i)}
+  = \frac{1}{(1 - 2i)\cdot 2i} \\
+  &= \frac{1}{2i - 4i^2} = \frac{1}{4 + 2i} = \frac{4 - 2i}{4^2 + 2^2} = \frac{4 - 2i}{20} = \frac{2 - i}{10}.
+\end{align*}
+Dla bieguna prostego $z_2 = 1 + i$ korzystamy z rozkładu $z^2 - 2z + 2 = (z - (1+i))(z - (1-i))$, skąd $z_2 - (1 - i) = 2i$ oraz $(1+i)^2 + 1 = (1 + 2i - 1) + 1 = 1 + 2i$:
+\begin{align*}
+  \Res_{z=1+i} f &= \lim_{z \to 1+i} \bigl(z - (1 + i)\bigr) f(z)
+  = \frac{1}{\bigl((1 + i) - (1 - i)\bigr)\bigl((1 + i)^2 + 1\bigr)} \\
+  &= \frac{1}{2i(1 + 2i)} = \frac{1}{-4 + 2i} = \frac{-4 - 2i}{(-4)^2 + 2^2} = \frac{-4 - 2i}{20} = \frac{-2 - i}{10}.
+\end{align*}
+Sumujemy oba residua (części rzeczywiste znoszą się):
+\[
+  \Res_{z=i} f + \Res_{z=1+i} f = \frac{2 - i}{10} + \frac{-2 - i}{10} = -\frac{2i}{10} = -\frac{i}{5}.
+\]
+Ostatecznie:
+\[
+  I = 2\pi i \cdot \left(-\frac{i}{5}\right) = -\frac{2\pi i^2}{5} = \frac{2\pi}{5}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{1}{(x^2 - 2x + 2)(x^2 + 1)}\dx = \frac{2\pi}{5}.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_9_4}{Zadanie 9.4}{zad:zadanie_9_4}
+\krok{Krok 1. Sprawdzenie zbieżności i analiza punktów osobliwych}
+Rozważamy funkcję wymierną o zespolonych współczynnikach:
+\[
+  f(z) = \frac{z + 2}{(z - 1 + 2i)^2 (z^2 + 1)}.
+\]
+Miejscami zerowymi mianownika są:
+\begin{itemize}
+  \item $z_1 = 1 - 2i$ (zero dwukrotne mianownika; $\im(z_1) = -2 < 0$),
+  \item $z_2 = i$ (zero jednokrotne mianownika; $\im(z_2) = 1 > 0$),
+  \item $z_3 = -i$ (zero jednokrotne mianownika; $\im(z_3) = -1 < 0$).
+\end{itemize}
+Żaden z tych punktów nie leży na osi rzeczywistej $\R$, więc funkcja $x \mapsto f(x)$ jest ciągła na $\R$. Ponadto stopień mianownika wynosi $4$, a licznika $1$, skąd $\abs{f(x)} = O(\abs{x}^{-3})$ przy $\abs{x} \to \infty$ (różnica stopni $4 - 1 = 3 \wlr 2$). Na mocy kryterium porównawczego całka $\int_{-\infty}^{\infty} \abs{f(x)}\dx$ jest zbieżna, więc całka $I$ jest bezwzględnie zbieżna i równa $\lim_{R\to\infty} \int_{-R}^{R} f(x)\dx$.
+
+\krok{Krok 2. Wybór konturu w górnej półpłaszczyźnie $\mathbb{H}_+$ i twierdzenie o residuach}
+W górnej półpłaszczyźnie $\mathbb{H}_+$ leży \textbf{tylko jeden} punkt osobliwy — biegun prosty $z_2 = i$ (natomiast w dolnej półpłaszczyźnie leżą aż dwa punkty osobliwe, w tym biegun podwójny $1 - 2i$). Zamykamy więc odcinek $[-R, R]$ w górnej półpłaszczyźnie dla $R > 1$ konturem dodatnio zorientowanym $\Gamma_R = [-R, R] \cup C_R^+$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=Latex]
+  \draw[->] (-3.8,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.5) -- (0,3.8) node[above] {$\im z$};
+  \fill[blue!7] (3.0,0) arc (0:180:3.0) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.0,0) -- (3.0,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.33 with {\arrow{>}}}] (3.0,0) arc (0:180:3.0);
+  \node[below] at (-3.0,0) {$-R$};
+  \node[below] at (3.0,0) {$R$};
+  \node[blue!70!black,above right] at (2.1,2.2) {$C_R^+$};
+  \fill[red!75!black] (0,1.0) circle (2.6pt) node[right] {$z_2 = i$ (wewn.)};
+  \fill[gray!70!black] (0,-1.0) circle (2.6pt) node[left] {$z_3 = -i$};
+  \fill[gray!70!black] (1.0,-2.0) circle (2.6pt) node[right] {$z_1 = 1-2i$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy twierdzenia Cauchy'ego o residuach dla każdego $R > 1$:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = 2\pi i \, \Res_{z=i} f.
+\]
+
+\krok{Krok 3. Dowód znikania całki po $C_R^+$ (oszacowanie Darboux / ML)}
+Dla $z \in C_R^+$ ($\abs{z} = R$) przy $R > 3$ (w szczególności $R > \abs{1 - 2i} = \sqrt{5}$) stosujemy nierówności trójkąta:
+\begin{itemize}
+  \item $\abs{z + 2} \mlr \abs{z} + 2 = R + 2$,
+  \item $\abs{z - (1 - 2i)} \wlr \abs{z} - \abs{1 - 2i} = R - \sqrt{5} > 0$, więc $\abs{z - 1 + 2i}^2 \wlr (R - \sqrt{5})^2$,
+  \item $\abs{z^2 + 1} \wlr R^2 - 1 > 0$.
+\end{itemize}
+Ponieważ długość łuku $C_R^+$ wynosi $\ell(C_R^+) = \pi R$, z nierówności Darboux otrzymujemy:
+\[
+  \abs{\int_{C_R^+} f(z)\dz} \mlr \pi R \cdot \frac{R + 2}{(R - \sqrt{5})^2 (R^2 - 1)}
+  = \frac{\pi\left(1 + \frac{2}{R}\right)}{R^2\left(1 - \frac{\sqrt{5}}{R}\right)^2 \left(1 - \frac{1}{R^2}\right)}
+  \xrightarrow{R \to \infty} 0.
+\]
+Przechodząc do granicy $R \to \infty$, dostajemy $I = 2\pi i \, \Res_{z=i} f$.
+
+\krok{Krok 4. Obliczenie residuum w biegunie prostym $z_2 = i$ i wartości całki}
+W punkcie $z_2 = i$ licznik wynosi $i + 2 \neq 0$, a pozostałe czynniki mianownika nie zerują się, więc $z_2 = i$ jest biegunem prostym. Korzystając z $z^2 + 1 = (z - i)(z + i)$:
+\[
+  \Res_{z=i} f = \lim_{z \to i} (z - i) f(z)
+  = \frac{i + 2}{(i - 1 + 2i)^2 (i + i)}
+  = \frac{2 + i}{(-1 + 3i)^2 \cdot 2i}.
+\]
+Obliczamy mianownik krok po kroku:
+\[
+  (-1 + 3i)^2 = 1 - 6i + 9i^2 = -8 - 6i = -2(4 + 3i),
+\]
+\[
+  -2(4 + 3i) \cdot 2i = -4i(4 + 3i) = -16i - 12i^2 = 12 - 16i = 4(3 - 4i).
+\]
+Podstawiając i usuwając część urojoną z mianownika:
+\[
+  \Res_{z=i} f = \frac{2 + i}{4(3 - 4i)} = \frac{(2 + i)(3 + 4i)}{4(3^2 + 4^2)}
+  = \frac{6 + 8i + 3i + 4i^2}{4 \cdot 25} = \frac{2 + 11i}{100}.
+\]
+Mnożymy przez $2\pi i$:
+\[
+  I = 2\pi i \cdot \frac{2 + 11i}{100} = \frac{\pi i(2 + 11i)}{50} = \frac{2\pi i + 11\pi i^2}{50} = -\frac{11\pi}{50} + \frac{\pi}{25}i.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{x + 2}{(x - 1 + 2i)^2 (x^2 + 1)}\dx = -\frac{11\pi}{50} + \frac{\pi}{25}i.$
+\end{odpbox}

@@ -1,0 +1,326 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 7 ===
+\dzienBaner{7}{Próbne Kolokwium I i podsumowanie Tygodnia 1}{Powtórka Dni 1--6 + próbne kolokwium I na czas (ok.\ 60 min)}{propI+II: Zad. 1--5 (5 zadań)}{Tydzień 1 --- Sprawdzian wiedzy}
+
+\input{days_content/day07}
+
+\subsection{Zadania na dziś}
+
+\noindent\textit{Spróbuj rozwiązać poniższe 5 zadań z zestawu \texttt{propI+II.pdf} samodzielnie na czas (ok.\ 60 minut), bez zaglądania do rozwiązań. Po upływie czasu sprawdź dokładnie każdy krok na kolejnych stronach.}
+
+\phantomsection\label{zad:zadanie_1_3_p}
+\begin{zadbox}{propI+II --- Zadanie 1 (3 p.) \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_1_3_p]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz część rzeczywistą i urojoną liczby $\displaystyle\left(\frac{1}{2} - i\frac{\sqrt{3}}{2}\right)^{15}$.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_2_4_p}
+\begin{zadbox}{propI+II --- Zadanie 2 (4 p.) \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_2_4_p]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\im(z) > 1}, \qquad f(z) = \frac{z+1}{z-2i}.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_3_4_p}
+\begin{zadbox}{propI+II --- Zadanie 3 (4 p.) \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_3_4_p]{\color{white!90}Rozwiązanie $\to$}}}
+Sprawdź, czy następująca funkcja jest holomorficzna:
+\[
+  f(x + iy) = 5y^2 + (-10ix + i)y - 5x^2 + x.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_4_5_p}
+\begin{zadbox}{propI+II --- Zadanie 4 (5 p.) \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_4_5_p]{\color{white!90}Rozwiązanie $\to$}}}
+Znajdź część urojoną pewnej funkcji holomorficznej $f(z)$, jeśli znana jest jej część rzeczywista:
+\[
+  u(x,y) = -2x^6 + 30x^4 y^2 - 30x^2 y^4 + 2y^6 - x^5 + 10x^3 y^2 - 5x y^4 + 12x^2 - 12y^2.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_5_4_p}
+\begin{zadbox}{propI+II --- Zadanie 5 (4 p.) \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_5_4_p]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę
+\[
+  \int_K (3z - 2\conj{z}^2)\dz,
+\]
+gdzie $K$ jest odcinkiem łączącym punkty $2i + 2$ oraz $2 - 3i$.
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_1_3_p}{propI+II --- Zadanie 1 (3 p.)}{zad:zadanie_1_3_p}
+\krok{Krok 1. Wyznaczenie postaci trygonometrycznej podstawy}
+Oznaczmy $z = \frac{1}{2} - i\frac{\sqrt{3}}{2}$. Wówczas $\re(z) = \frac{1}{2}$ oraz $\im(z) = -\frac{\sqrt{3}}{2}$. Obliczamy moduł liczby $z$:
+\[
+  r = \abs{z} = \sqrt{\left(\frac{1}{2}\right)^2 + \left(-\frac{\sqrt{3}}{2}\right)^2}
+  = \sqrt{\frac{1}{4} + \frac{3}{4}} = \sqrt{1} = 1.
+\]
+Ponieważ $r = 1 > 0$, liczba $z$ ma jednoznacznie określony argument główny $\varphi = \Arg(z) \in (-\pi, \pi]$, spełniający układ równań:
+\[
+  \cos\varphi = \frac{\re(z)}{r} = \frac{1}{2}, \qquad \sin\varphi = \frac{\im(z)}{r} = -\frac{\sqrt{3}}{2}.
+\]
+Ponieważ $\cos\varphi > 0$ oraz $\sin\varphi < 0$, punkt $z$ leży w IV ćwiartce płaszczyzny zespolonej. Jedynym kątem w przedziale $(-\pi, \pi]$ spełniającym oba warunki jest $\varphi = -\frac{\pi}{3}$. Zatem postać trygonometryczna liczby $z$ ma postać:
+\[
+  z = 1 \cdot \left(\cos\!\left(-\frac{\pi}{3}\right) + i\sin\!\left(-\frac{\pi}{3}\right)\right).
+\]
+
+\krok{Krok 2. Zastosowanie wzoru de Moivre'a}
+Dla dowolnej liczby zespolonej $z = r(\cos\varphi + i\sin\varphi)$ oraz dowolnego wykładnika całkowitego $n \in \Z$ zachodzi wzór de Moivre'a:
+\[
+  z^n = r^n\bigl(\cos(n\varphi) + i\sin(n\varphi)\bigr).
+\]
+Stosując ten wzór dla $r = 1$, $\varphi = -\frac{\pi}{3}$ oraz $n = 15$, otrzymujemy:
+\[
+  z^{15} = 1^{15}\!\left(\cos\!\left(15 \cdot \left(-\frac{\pi}{3}\right)\right) + i\sin\!\left(15 \cdot \left(-\frac{\pi}{3}\right)\right)\right)
+  = \cos(-5\pi) + i\sin(-5\pi).
+\]
+
+\krok{Krok 3. Redukcja kątów i odczytanie części rzeczywistej oraz urojonej}
+Korzystając z parzystości funkcji cosinus, nieparzystości funkcji sinus oraz okresowości obu funkcji z okresem $2\pi$ (mamy $5\pi = 4\pi + \pi = 2 \cdot 2\pi + \pi$), obliczamy:
+\[
+  \cos(-5\pi) = \cos(5\pi) = \cos(\pi) = -1, \qquad
+  \sin(-5\pi) = -\sin(5\pi) = -\sin(\pi) = 0.
+\]
+Wobec tego $z^{15} = -1 + 0i = -1$.
+
+\begin{odpbox}
+$\displaystyle\re\!\left(\left(\frac{1}{2} - i\frac{\sqrt{3}}{2}\right)^{15}\right) = -1, \qquad \im\!\left(\left(\frac{1}{2} - i\frac{\sqrt{3}}{2}\right)^{15}\right) = 0.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_2_4_p}{propI+II --- Zadanie 2 (4 p.)}{zad:zadanie_2_4_p}
+\krok{Krok 1. Dziedzina funkcji i własności homografii}
+Funkcja $f(z) = \frac{z+1}{z-2i}$ jest odwzorowaniem homograficznym postaci $f(z) = \frac{az+b}{cz+d}$ ze współczynnikami $a = 1$, $b = 1$, $c = 1$, $d = -2i$. Sprawdzamy wyznacznik tej homografii:
+\[
+  ad - bc = 1 \cdot (-2i) - 1 \cdot 1 = -1 - 2i \neq 0.
+\]
+Homografia jest więc niezdegenerowana. Jej jedynym biegunem jest punkt $z_0 = 2i$, dla którego $\im(2i) = 2 > 1$, a zatem $2i \in E$. Na płaszczyźnie otwartej $\C$ funkcja $f$ jest określona na zbiorze $\C \setminus \{2i\}$ i jest bijekcją
+\[
+  f \colon \C \setminus \{2i\} \longrightarrow \C \setminus \{1\},
+\]
+ponieważ równanie $\frac{z+1}{z-2i} = 1$ prowadzi do $z + 1 = z - 2i$, czyli $1 = -2i$ (sprzeczność). Na rozszerzonej płaszczyźnie zespolonej (sferze Riemanna) $\Cinf = \C \cup \{\infty\}$ homografia $f$ rozszerza się do bijekcji $\Cinf \to \Cinf$ z wartościami $f(2i) = \infty$ oraz $f(\infty) = 1$.
+
+\krok{Krok 2. Wyznaczenie wzoru na funkcję odwrotną}
+Dla każdego $w \in \C \setminus \{1\}$ rozwiązujemy równanie $w = \frac{z+1}{z-2i}$ względem $z$:
+\[
+  w(z - 2i) = z + 1 \iff wz - z = 2iw + 1 \iff z(w - 1) = 2iw + 1 \iff z = f^{-1}(w) = \frac{2iw + 1}{w - 1}.
+\]
+Ponieważ $f \colon \C \setminus \{2i\} \to \C \setminus \{1\}$ jest bijekcją, dla dowolnego $w \in \C \setminus \{1\}$ zachodzi równoważność:
+\[
+  w \in f(E \setminus \{2i\}) \iff f^{-1}(w) \in E \iff \im\!\left(\frac{2iw + 1}{w - 1}\right) > 1.
+\]
+
+\krok{Krok 3. Przekształcenie nierówności do postaci algebraicznej we współrzędnych $w = u + iv$}
+Niech $w = u + iv$, gdzie $u, v \in \R$ oraz $(u,v) \neq (1,0)$. Podstawiamy $w = u + iv$ do $f^{-1}(w)$ i usuwamy część urojoną z mianownika, mnożąc licznik i mianownik przez sprzężenie $(u-1) - iv$:
+\begin{align*}
+  f^{-1}(w) &= \frac{2i(u + iv) + 1}{(u - 1) + iv}
+  = \frac{(1 - 2v) + 2iu}{(u - 1) + iv} \cdot \frac{(u - 1) - iv}{(u - 1) - iv} \\
+  &= \frac{\bigl[(1 - 2v)(u - 1) + 2uv\bigr] + i\bigl[2u(u - 1) - v(1 - 2v)\bigr]}{(u - 1)^2 + v^2}.
+\end{align*}
+Ponieważ mianownik $(u-1)^2 + v^2$ jest ściśle dodatni dla $(u,v) \neq (1,0)$, część urojona liczby $f^{-1}(w)$ wynosi:
+\[
+  \im\!\bigl(f^{-1}(w)\bigr) = \frac{2u^2 - 2u - v + 2v^2}{(u - 1)^2 + v^2}.
+\]
+Rozwiązujemy zatem nierówność $\im(f^{-1}(w)) > 1$:
+\begin{align*}
+  \frac{2u^2 - 2u - v + 2v^2}{(u - 1)^2 + v^2} > 1
+  &\iff 2u^2 - 2u - v + 2v^2 > (u - 1)^2 + v^2 \\
+  &\iff 2u^2 - 2u - v + 2v^2 > u^2 - 2u + 1 + v^2 \\
+  &\iff u^2 + v^2 - v > 1.
+\end{align*}
+Dopełniając wyrażenie $v^2 - v$ do pełnego kwadratu ($v^2 - v = (v - \frac{1}{2})^2 - \frac{1}{4}$), otrzymujemy równoważny warunek:
+\[
+  u^2 + \left(v - \frac{1}{2}\right)^2 > 1 + \frac{1}{4} = \frac{5}{4}
+  \iff \abs{w - \frac{i}{2}} > \frac{\sqrt{5}}{2}.
+\]
+Zauważmy jeszcze, że wykluczony punkt $w = 1$ (czyli $u = 1, v = 0$) spełnia równość $1^2 + (0 - \frac{1}{2})^2 = \frac{5}{4}$, czyli leży na brzegu (okręgu), a więc nie należy do zbioru określonego ostrą nierównością.
+
+\krok{Krok 4. Weryfikacja geometryczna (własność zachowania okręgów uogólnionych)}
+Brzeg $\partial E = \{z \in \C \colon \im(z) = 1\} \cup \{\infty\}$ jest prostą w $\C$, niezawierającą bieguna $2i$. Homografia przekształca zatem $\partial E$ na skończony okrąg w $\C$. Obliczając obrazy trzech punktów z $\partial E$:
+\[
+  f(\infty) = 1, \qquad
+  f(i) = \frac{i+1}{i-2i} = \frac{1+i}{-i} = -1 + i, \qquad
+  f(1+i) = \frac{2+i}{1-i} = \frac{(2+i)(1+i)}{2} = \frac{1}{2} + \frac{3}{2}i,
+\]
+sprawdzamy bezpośrednio, że wszystkie trzy punkty leżą w odległości $\frac{\sqrt{5}}{2}$ od środka $w_0 = \frac{i}{2}$:
+\[
+  \abs{1 - \frac{i}{2}} = \sqrt{1 + \frac{1}{4}} = \frac{\sqrt{5}}{2}, \quad
+  \abs{-1 + \frac{i}{2}} = \frac{\sqrt{5}}{2}, \quad
+  \abs{\frac{1}{2} + i} = \frac{\sqrt{5}}{2}.
+\]
+Ponieważ punkt wewnętrzny $z = 3i \in E$ przechodzi na $f(3i) = \frac{1+3i}{i} = 3 - i$, dla którego $\abs{(3-i) - \frac{i}{2}} = \sqrt{9 + \frac{9}{4}} = \frac{3\sqrt{5}}{2} > \frac{\sqrt{5}}{2}$, obrazem $E \setminus \{2i\}$ jest istotnie zewnętrze tego okręgu.
+
+\begin{odpbox}
+Dla $f \colon \C \setminus \{2i\} \to \C$ obrazem zbioru $E \setminus \{2i\}$ jest zewnętrze koła domkniętego o środku $w_0 = \frac{i}{2}$ i promieniu $R = \frac{\sqrt{5}}{2}$:
+\[
+  f(E \setminus \{2i\}) = \setof{w \in \C}{\abs{w - \frac{i}{2}} > \frac{\sqrt{5}}{2}}.
+\]
+W ujęciu na sferze Riemanna $\Cinf$ (gdzie $f(2i) = \infty$):
+\[
+  f(E) = \setof{w \in \C}{\abs{w - \frac{i}{2}} > \frac{\sqrt{5}}{2}} \cup \{\infty\}.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_3_4_p}{propI+II --- Zadanie 3 (4 p.)}{zad:zadanie_3_4_p}
+\krok{Krok 1. Wyodrębnienie części rzeczywistej $u(x,y)$ i urojonej $v(x,y)$}
+Porządkujemy wzór funkcji dla $z = x + iy$ ($x, y \in \R$), rozdzielając wyrazy rzeczywiste i urojone:
+\[
+  f(x + iy) = (-5x^2 + 5y^2 + x) + i(-10xy + y).
+\]
+Stąd:
+\[
+  u(x,y) = -5x^2 + 5y^2 + x, \qquad v(x,y) = -10xy + y.
+\]
+
+\krok{Krok 2. Sprawdzenie regularności ($C^1$) i warunków Cauchy'ego--Riemanna}
+Funkcje $u$ i $v$ są wielomianami dwóch zmiennych rzeczywistych $(x,y) \in \R^2$, zatem są klasy $C^\infty(\R^2)$ — w szczególności posiadają ciągłe pochodne cząstkowe pierwszego rzędu w całym $\R^2$. Obliczamy te pochodne:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= -10x + 1, & \pdv{u}{y}(x,y) &= 10y, \\
+  \pdv{v}{x}(x,y) &= -10y, & \pdv{v}{y}(x,y) &= -10x + 1.
+\end{align*}
+Porównujemy odpowiednie pochodne dla wszystkich $(x,y) \in \R^2$:
+\[
+  \pdv{u}{x}(x,y) = -10x + 1 = \pdv{v}{y}(x,y), \qquad
+  \pdv{u}{y}(x,y) = 10y = -\pdv{v}{x}(x,y).
+\]
+Oba równania Cauchy'ego--Riemanna są spełnione tożsamościowo na całej płaszczyźnie $\R^2$.
+
+\krok{Krok 3. Wniosek z twierdzenia o warunku wystarczającym holomorficzności}
+Na mocy twierdzenia o warunku wystarczającym różniczkowalności w sensie zespolonym: jeśli funkcje $u, v$ mają ciągłe pochodne cząstkowe pierwszego rzędu w zbiorze otwartym $U \subseteq \R^2$ (w szczególności są różniczkowalne w sensie $\R^2$ w każdym punkcie $U$) oraz spełniają równania Cauchy'ego--Riemanna w każdym punkcie $U$, to funkcja $f = u + iv$ jest holomorficzna w $U$. Tutaj $U = \C$, zatem $f$ jest holomorficzna w całej płaszczyźnie zespolonej $\C$ (jest funkcją całkowitą).
+
+\begin{uwagabox}[Postać jawna w zmiennej $z$]
+Bezpośrednie przekształcenie potwierdza wynik:
+\[
+  -5z^2 + z = -5(x + iy)^2 + (x + iy) = -5(x^2 + 2ixy - y^2) + x + iy = 5y^2 + (-10ix + i)y - 5x^2 + x = f(z).
+\]
+Funkcja $f$ jest wielomianem zmiennej zespolonej $z$, z pochodną $f'(z) = -10z + 1$.
+\end{uwagabox}
+
+\begin{odpbox}
+Tak — funkcja $f$ jest holomorficzna w całej płaszczyźnie zespolonej $\C$ (zachodzi $f(z) = -5z^2 + z$).
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_4_5_p}{propI+II --- Zadanie 4 (5 p.)}{zad:zadanie_4_5_p}
+\krok{Krok 1. Sprawdzenie warunku koniecznego i wystarczającego istnienia funkcji harmonicznie sprzężonej}
+Aby funkcja $u \in C^2(\R^2)$ była częścią rzeczywistą funkcji holomorficznej na obszarze $\C$, musi być funkcją harmoniczną, tzn. spełniać równanie Laplace'a $\lapl u = u_{xx} + u_{yy} = 0$. Ponieważ dziedzina $\C$ jest obszarem jednospójnym, harmoniczność $u$ jest także warunkiem wystarczającym istnienia funkcji harmonicznie sprzężonej $v$ (wyznaczonej jednoznacznie z dokładnością do stałej addytywnej $C \in \R$).
+
+Obliczamy najpierw pierwsze pochodne cząstkowe funkcji $u$:
+\begin{align*}
+  u_x(x,y) &= -12x^5 + 120x^3 y^2 - 60x y^4 - 5x^4 + 30x^2 y^2 - 5y^4 + 24x, \\
+  u_y(x,y) &= 60x^4 y - 120x^2 y^3 + 12y^5 + 20x^3 y - 20x y^3 - 24y.
+\end{align*}
+Następnie obliczamy drugie pochodne cząstkowe:
+\begin{align*}
+  u_{xx}(x,y) &= -60x^4 + 360x^2 y^2 - 60y^4 - 20x^3 + 60x y^2 + 24, \\
+  u_{yy}(x,y) &= 60x^4 - 360x^2 y^2 + 60y^4 + 20x^3 - 60x y^2 - 24.
+\end{align*}
+Dodając stronami, otrzymujemy:
+\[
+  \lapl u(x,y) = u_{xx}(x,y) + u_{yy}(x,y) = 0 \qquad \text{dla wszystkich } (x,y) \in \R^2.
+\]
+Funkcja $u$ jest więc harmoniczna na obszarze jednospójnym $\R^2$, zatem istnieje szukana część urojona $v$.
+
+\krok{Krok 2. Wyznaczenie $v(x,y)$ z równań Cauchy'ego--Riemanna}
+Funkcja $v$ musi spełniać układ równań Cauchy'ego--Riemanna:
+\[
+  (1)\;\; v_y(x,y) = u_x(x,y), \qquad (2)\;\; v_x(x,y) = -u_y(x,y).
+\]
+Całkujemy równanie (1) względem zmiennej $y$ (traktując $x$ jako parametr):
+\begin{align*}
+  v(x,y) &= \int u_x(x,y)\dy \\
+  &= \int \bigl(-12x^5 + 120x^3 y^2 - 60x y^4 - 5x^4 + 30x^2 y^2 - 5y^4 + 24x\bigr)\dy \\
+  &= -12x^5 y + 40x^3 y^3 - 12x y^5 - 5x^4 y + 10x^2 y^3 - y^5 + 24xy + \varphi(x),
+\end{align*}
+gdzie $\varphi \colon \R \to \R$ jest nieznaną funkcją klasy $C^1$ zależną wyłącznie od zmiennej $x$.
+
+\krok{Krok 3. Wyznaczenie funkcji $\varphi(x)$ z drugiego równania Cauchy'ego--Riemanna}
+Różniczkujemy otrzymany wzór na $v(x,y)$ względem zmiennej $x$:
+\[
+  v_x(x,y) = -60x^4 y + 120x^2 y^3 - 12y^5 - 20x^3 y + 20x y^3 + 24y + \varphi'(x).
+\]
+Z drugiej strony, na mocy równania (2) mamy:
+\[
+  -u_y(x,y) = -60x^4 y + 120x^2 y^3 - 12y^5 - 20x^3 y + 20x y^3 + 24y.
+\]
+Porównując oba wyrażenia na $v_x(x,y)$, dostajemy:
+\[
+  \varphi'(x) = 0 \quad \text{dla wszystkich } x \in \R \implies \varphi(x) = C,
+\]
+gdzie $C \in \R$ jest dowolną stałą rzeczywistą (ponieważ prosta $\R$ jest zbiorem spójnym).
+
+\begin{uwagabox}[Sprawdzenie poprzez zapis funkcji $f(z)$ w zmiennej zespolonej]
+Korzystając ze wzoru dwumianowego Newtona dla $z = x + iy$:
+\begin{align*}
+  -2z^6 &= -2\bigl(x^6 + 6ix^5y - 15x^4y^2 - 20ix^3y^3 + 15x^2y^4 + 6ixy^5 - y^6\bigr), \\
+  -z^5  &= -\bigl(x^5 + 5ix^4y - 10x^3y^2 - 10ix^2y^3 + 5xy^4 + iy^5\bigr), \\
+  12z^2 &= 12(x^2 + 2ixy - y^2).
+\end{align*}
+Zatem funkcja holomorficzna $f(z) = -2z^6 - z^5 + 12z^2 + iC$ ma dokładnie daną część rzeczywistą $u(x,y)$ oraz wyznaczoną powyżej część urojoną $v(x,y)$.
+\end{uwagabox}
+
+\begin{odpbox}
+Ogólna postać części urojonej szukanej funkcji holomorficznej $f(z)$ to:
+\[
+  v(x,y) = -12x^5 y + 40x^3 y^3 - 12x y^5 - 5x^4 y + 10x^2 y^3 - y^5 + 24xy + C, \qquad C \in \R.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_5_4_p}{propI+II --- Zadanie 5 (4 p.)}{zad:zadanie_5_4_p}
+\krok{Krok 1. Uwaga o holomorficzności funkcji podcałkowej i wybór parametryzacji}
+Funkcja podcałkowa $f(z) = 3z - 2\conj{z}^2$ nie jest holomorficzna (składnik $-2\conj{z}^2$ nie spełnia równań Cauchy'ego--Riemanna poza punktem $z = 0$), dlatego całki tej nie można obliczyć z samego twierdzenia Newtona--Leibniza w $\C$; obliczamy ją bezpośrednio z definicji całki krzywoliniowej zespolonej.
+
+Odcinek $K$ skierowany od punktu początkowego $z_0 = 2 + 2i$ do punktu końcowego $z_1 = 2 - 3i$ parametryzujemy w sposób liniowy (krzywa klasy $C^1$):
+\[
+  z(t) = z_0 + t(z_1 - z_0) = (2 + 2i) + t\bigl((2 - 3i) - (2 + 2i)\bigr) = 2 + i(2 - 5t), \qquad t \in [0, 1].
+\]
+Pochodna parametryzacji jest stała:
+\[
+  z'(t) = -5i.
+\]
+Sprzężenie zespolone wzdłuż krzywej wynosi:
+\[
+  \conj{z(t)} = 2 - i(2 - 5t).
+\]
+
+\krok{Krok 2. Podstawienie do definicji całki krzywoliniowej}
+Z definicji całki krzywoliniowej zespolonej dla krzywej kawałkami gładkiej $\gamma\colon [a,b] \to \C$ mamy $\int_\gamma f(z)\dz = \int_a^b f(\gamma(t))\gamma'(t)\dt$. Dla ułatwienia rachunków zastosujmy równoważną, szczególnie przejrzystą zamianę zmiennej całkowania $y = 2 - 5t$ (wówczas $\mathrm{d}y = -5\dt$, dla $t = 0$ mamy $y = 2$, a dla $t = 1$ mamy $y = -3$, skąd $z = 2 + iy$, $\conj{z} = 2 - iy$ oraz $\dz = -5i\dt = i\dy$):
+\[
+  \int_K (3z - 2\conj{z}^2)\dz = \int_{2}^{-3} \Bigl(3(2 + iy) - 2(2 - iy)^2\Bigr) i\dy.
+\]
+Rozwijamy wyrażenie podcałkowe:
+\begin{align*}
+  3(2 + iy) - 2(2 - iy)^2
+  &= 6 + 3iy - 2(4 - 4iy + i^2 y^2) \\
+  &= 6 + 3iy - 2(4 - 4iy - y^2) \\
+  &= 6 + 3iy - 8 + 8iy + 2y^2 \\
+  &= (2y^2 - 2) + 11iy.
+\end{align*}
+Mnożąc przez $i$, otrzymujemy:
+\[
+  \bigl((2y^2 - 2) + 11iy\bigr) \cdot i = -11y + i(2y^2 - 2).
+\]
+
+\krok{Krok 3. Obliczenie całek oznaczonych dla części rzeczywistej i urojonej}
+Rozdzielamy całkę zespoloną funkcji zmiennej rzeczywistej na część rzeczywistą i urojoną:
+\[
+  \int_K (3z - 2\conj{z}^2)\dz = \int_{2}^{-3} (-11y)\dy + i \int_{2}^{-3} (2y^2 - 2)\dy.
+\]
+Obliczamy każdą z całek osobno:
+\begin{align*}
+  \int_{2}^{-3} (-11y)\dy
+  &= \left[-\frac{11}{2} y^2\right]_{2}^{-3}
+  = -\frac{11}{2} \cdot (-3)^2 - \left(-\frac{11}{2} \cdot 2^2\right)
+  = -\frac{99}{2} + \frac{44}{2} = -\frac{55}{2}, \\[6pt]
+  \int_{2}^{-3} (2y^2 - 2)\dy
+  &= \left[\frac{2}{3} y^3 - 2y\right]_{2}^{-3}
+  = \left(\frac{2}{3}(-27) - 2(-3)\right) - \left(\frac{2}{3} \cdot 8 - 2 \cdot 2\right) \\
+  &= (-18 + 6) - \left(\frac{16}{3} - 4\right)
+  = -12 - \frac{4}{3} = -\frac{40}{3}.
+\end{align*}
+Łącząc obie części, otrzymujemy wartość całki:
+\[
+  \int_K (3z - 2\conj{z}^2)\dz = -\frac{55}{2} - \frac{40}{3}i.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_K (3z - 2\conj{z}^2)\dz = -\frac{55}{2} - \frac{40}{3}i.$
+\end{odpbox}

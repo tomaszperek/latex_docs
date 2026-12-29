@@ -1,0 +1,262 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 5 ===
+\dzienBaner{5}{Funkcje harmoniczne i funkcja harmonicznie sprzężona}{Równanie Laplace'a, harmoniczność $\re f$ i $\im f$, wyznaczanie funkcji sprzężonej}{4.1--4.4 (4 zadania)}{Tydzień 1 --- Rachunek różniczkowy w C}
+
+\input{days_content/day05}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_4_1}
+\begin{zadbox}{Zadanie 4.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_4_1]{\color{white!90}Rozwiązanie $\to$}}}
+Znajdź część urojoną $v(x,y)$ pewnej funkcji holomorficznej $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeśli znana jest jej część rzeczywista:
+\[
+  u(x,y) = x^4 - 6x^2 y^2 + y^4 - 3x^2 + 3y^2 + 2x.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_4_2}
+\begin{zadbox}{Zadanie 4.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_4_2]{\color{white!90}Rozwiązanie $\to$}}}
+Wyznacz funkcję holomorficzną $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeżeli jej część urojona dana jest wzorem
+\[
+  v(x,y) = 3x^2 y - y^3 + 2xy - y
+\]
+oraz spełniony jest warunek początkowy $f(1) = 3$. Zapisz wynik zarówno w postaci $u(x,y) + iv(x,y)$, jak i jawnie jako funkcję zmiennej $z$.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_4_3}
+\begin{zadbox}{Zadanie 4.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_4_3]{\color{white!90}Rozwiązanie $\to$}}}
+Wyznacz funkcję holomorficzną $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeżeli jej część rzeczywista wynosi
+\[
+  u(x,y) = e^x(x\cos y - y\sin y)
+\]
+oraz spełniony jest warunek początkowy $f(0) = i$.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_4_4}
+\begin{zadbox}{Zadanie 4.4 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_4_4]{\color{white!90}Rozwiązanie $\to$}}}
+Na półpłaszczyźnie $\Omega = \setof{z \in \C}{\re(z) > 0}$ rozważmy funkcję
+\[
+  u(x,y) = \frac{x}{x^2 + y^2} + \frac{1}{2}\ln(x^2 + y^2).
+\]
+Sprawdź, że $u$ jest harmoniczna w $\Omega$, i wyznacz ogólną postać funkcji harmonicznie sprzężonej $v(x,y)$ w $\Omega$ (oraz odpowiadającą jej funkcję holomorficzną $f(z)$).
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_4_1}{Zadanie 4.1}{zad:zadanie_4_1}
+\krok{Krok 1. Sprawdzenie harmoniczności $u$ i jednospójności dziedziny}
+Funkcja $u$ jest wielomianem dwóch zmiennych rzeczywistych, więc $u \in C^2(\R^2)$. Dziedzina $\C$ jest obszarem jednospójnym, dlatego warunek $\lapl u = u_{xx} + u_{yy} = 0$ na całym $\R^2$ jest warunkiem koniecznym i wystarczającym istnienia funkcji harmonicznie sprzężonej $v$ (wyznaczonej jednoznacznie z dokładnością do stałej addytywnej $C \in \R$).
+
+Obliczamy pierwsze pochodne cząstkowe:
+\begin{align*}
+  u_x(x,y) &= 4x^3 - 12xy^2 - 6x + 2, \\
+  u_y(x,y) &= -12x^2 y + 4y^3 + 6y.
+\end{align*}
+Następnie obliczamy drugie pochodne cząstkowe:
+\begin{align*}
+  u_{xx}(x,y) &= 12x^2 - 12y^2 - 6, \\
+  u_{yy}(x,y) &= -12x^2 + 12y^2 + 6.
+\end{align*}
+Dodając stronami, otrzymujemy $\lapl u(x,y) = u_{xx}(x,y) + u_{yy}(x,y) = 0$ dla wszystkich $(x,y) \in \R^2$. Funkcja $u$ jest więc harmoniczna na $\R^2$.
+
+\krok{Krok 2. Całkowanie pierwszego równania Cauchy'ego--Riemanna}
+Z równań Cauchy'ego--Riemanna mamy $v_y = u_x$ oraz $v_x = -u_y$. Całkując równanie $v_y(x,y) = u_x(x,y)$ względem zmiennej $y$ (przy ustalonym $x$):
+\begin{align*}
+  v(x,y) &= \int \bigl(4x^3 - 12xy^2 - 6x + 2\bigr)\dy \\
+  &= 4x^3 y - 4xy^3 - 6xy + 2y + \varphi(x),
+\end{align*}
+gdzie $\varphi \colon \R \to \R$ jest nieznaną funkcją klasy $C^1$.
+
+\krok{Krok 3. Wyznaczenie $\varphi(x)$ z drugiego równania Cauchy'ego--Riemanna}
+Różniczkujemy $v(x,y)$ względem $x$:
+\[
+  v_x(x,y) = 12x^2 y - 4y^3 - 6y + \varphi'(x).
+\]
+Porównując z $-u_y(x,y) = 12x^2 y - 4y^3 - 6y$, dostajemy $\varphi'(x) = 0$ dla wszystkich $x \in \R$. Ponieważ $\R$ jest przedziałem (zbiorem spójnym), $\varphi(x) = C$ dla pewnej stałej $C \in \R$.
+
+\begin{uwagabox}[Sprawdzenie w zmiennej $z$]
+Mamy $(x+iy)^4 - 3(x+iy)^2 + 2(x+iy) = (x^4 - 6x^2y^2 + y^4 - 3x^2 + 3y^2 + 2x) + i(4x^3y - 4xy^3 - 6xy + 2y)$, czyli $f(z) = z^4 - 3z^2 + 2z + iC$.
+\end{uwagabox}
+
+\begin{odpbox}
+Ogólna postać szukanej części urojonej to:
+\[
+  v(x,y) = 4x^3 y - 4xy^3 - 6xy + 2y + C, \qquad C \in \R.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_4_2}{Zadanie 4.2}{zad:zadanie_4_2}
+\krok{Krok 1. Sprawdzenie harmoniczności $v$ na obszarze jednospójnym $\C$}
+Funkcja $v$ jest wielomianem, więc $v \in C^2(\R^2)$. Obliczamy jej pierwsze i drugie pochodne cząstkowe:
+\begin{align*}
+  v_x(x,y) &= 6xy + 2y, & v_{xx}(x,y) &= 6y, \\
+  v_y(x,y) &= 3x^2 - 3y^2 + 2x - 1, & v_{yy}(x,y) &= -6y.
+\end{align*}
+Stąd $\lapl v(x,y) = v_{xx}(x,y) + v_{yy}(x,y) = 6y - 6y = 0$ na całym $\R^2$. Ponieważ $\C$ jest obszarem jednospójnym, istnieje funkcja harmoniczna $u$ taka, że $f = u + iv$ jest holomorficzna na $\C$ (wyznaczona jednoznacznie z dokładnością do stałej rzeczywistej $C$).
+
+\krok{Krok 2. Wyznaczenie $u(x,y)$ z równań Cauchy'ego--Riemanna}
+Równania Cauchy'ego--Riemanna mają postać $u_x = v_y$ oraz $u_y = -v_x$. Całkujemy pierwsze z nich względem $x$:
+\begin{align*}
+  u(x,y) &= \int v_y(x,y)\dx = \int \bigl(3x^2 - 3y^2 + 2x - 1\bigr)\dx \\
+  &= x^3 - 3xy^2 + x^2 - x + \psi(y),
+\end{align*}
+gdzie $\psi \colon \R \to \R$ jest funkcją klasy $C^1$. Różniczkując względem $y$ i porównując z $-v_x(x,y) = -6xy - 2y$, otrzymujemy:
+\[
+  u_y(x,y) = -6xy + \psi'(y) = -6xy - 2y \implies \psi'(y) = -2y \implies \psi(y) = -y^2 + C, \quad C \in \R.
+\]
+Zatem ogólna postać części rzeczywistej wynosi:
+\[
+  u(x,y) = x^3 - 3xy^2 + x^2 - y^2 - x + C.
+\]
+
+\krok{Krok 3. Uwzględnienie warunku początkowego $f(1) = 3$ i zapis w zmiennej $z$}
+Dla $z = 1$ mamy $x = 1$, $y = 0$, skąd $v(1,0) = 0$ oraz:
+\[
+  u(1,0) = 1^3 - 0 + 1^2 - 0 - 1 + C = 1 + C.
+\]
+Z warunku $f(1) = u(1,0) + iv(1,0) = 3$ dostajemy $1 + C = 3$, czyli $C = 2$. Zatem:
+\[
+  f(x + iy) = (x^3 - 3xy^2 + x^2 - y^2 - x + 2) + i(3x^2 y - y^3 + 2xy - y).
+\]
+Aby wyrazić $f$ jawnie w zmiennej $z$, zauważmy, że dla $z = x + iy$:
+\begin{align*}
+  z^3 &= (x^3 - 3xy^2) + i(3x^2 y - y^3), \\
+  z^2 &= (x^2 - y^2) + 2ixy, \\
+  -z + 2 &= (-x + 2) - iy.
+\end{align*}
+Sumując te trzy składniki, otrzymujemy dokładnie $f(z) = z^3 + z^2 - z + 2$. (Dodatkowe sprawdzenie z zasady identyczności: dla $x \in \R$ mamy $f(x) = u(x,0) = x^3 + x^2 - x + 2$, a dwie funkcje całkowite równe na osi rzeczywistej są tożsamościowo równe na całym $\C$.)
+
+\begin{odpbox}
+Szukana funkcja holomorficzna ma postać:
+\[
+  f(x + iy) = (x^3 - 3xy^2 + x^2 - y^2 - x + 2) + i(3x^2 y - y^3 + 2xy - y)
+  = z^3 + z^2 - z + 2.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_4_3}{Zadanie 4.3}{zad:zadanie_4_3}
+\krok{Krok 1. Sprawdzenie harmoniczności $u$ na $\C$}
+Funkcja $u$ jest klasy $C^\infty(\R^2)$. Obliczamy pierwsze pochodne cząstkowe:
+\begin{align*}
+  u_x(x,y) &= e^x(x\cos y - y\sin y) + e^x\cos y = e^x\bigl((x + 1)\cos y - y\sin y\bigr), \\
+  u_y(x,y) &= e^x(-x\sin y - \sin y - y\cos y) = -e^x\bigl((x + 1)\sin y + y\cos y\bigr).
+\end{align*}
+Obliczamy drugie pochodne cząstkowe:
+\begin{align*}
+  u_{xx}(x,y) &= e^x\bigl((x + 1)\cos y - y\sin y\bigr) + e^x\cos y = e^x\bigl((x + 2)\cos y - y\sin y\bigr), \\
+  u_{yy}(x,y) &= -e^x\bigl((x + 1)\cos y + \cos y - y\sin y\bigr) = -e^x\bigl((x + 2)\cos y - y\sin y\bigr).
+\end{align*}
+Zatem $\lapl u = u_{xx} + u_{yy} = 0$ na całym obszarze jednospójnym $\R^2$, więc istnieje funkcja harmonicznie sprzężona $v$.
+
+\krok{Krok 2. Całkowanie równań Cauchy'ego--Riemanna}
+Z warunku $v_y(x,y) = u_x(x,y)$ całkujemy względem $y$:
+\[
+  v(x,y) = e^x \int \bigl((x + 1)\cos y - y\sin y\bigr)\dy.
+\]
+Całkę $\int y\sin y\dy$ obliczamy przez części (biorąc $p = y$, $q' = \sin y$, skąd $p' = 1$, $q = -\cos y$):
+\[
+  \int y\sin y\dy = -y\cos y + \int \cos y\dy = -y\cos y + \sin y + \text{const.}
+\]
+Podstawiając ten wynik do wzoru na $v(x,y)$:
+\begin{align*}
+  v(x,y) &= e^x\bigl((x + 1)\sin y - (-y\cos y + \sin y)\bigr) + \varphi(x) \\
+  &= e^x(x\sin y + y\cos y) + \varphi(x),
+\end{align*}
+gdzie $\varphi \in C^1(\R)$. Różniczkujemy względem $x$:
+\[
+  v_x(x,y) = e^x(x\sin y + y\cos y) + e^x\sin y + \varphi'(x) = e^x\bigl((x + 1)\sin y + y\cos y\bigr) + \varphi'(x).
+\]
+Porównując z drugim równaniem Cauchy'ego--Riemanna $v_x(x,y) = -u_y(x,y) = e^x\bigl((x + 1)\sin y + y\cos y\bigr)$, otrzymujemy $\varphi'(x) = 0$ dla każdego $x \in \R$, czyli $\varphi(x) = C \in \R$.
+
+\krok{Krok 3. Warunek początkowy i zapis w zmiennej $z$}
+Dla $z = 0$ ($x = 0, y = 0$) mamy $u(0,0) = 0$ oraz $v(0,0) = C$. Warunek $f(0) = i$ daje $0 + iC = i$, skąd $C = 1$. Ostatecznie:
+\[
+  v(x,y) = e^x(x\sin y + y\cos y) + 1.
+\]
+Łącząc części rzeczywistą i urojoną:
+\begin{align*}
+  f(x + iy) &= e^x(x\cos y - y\sin y) + i e^x(x\sin y + y\cos y) + i \\
+  &= e^x(x + iy)(\cos y + i\sin y) + i = z e^z + i.
+\end{align*}
+
+\begin{odpbox}
+Szukana funkcja holomorficzna to:
+\[
+  f(x + iy) = e^x(x\cos y - y\sin y) + i\bigl(e^x(x\sin y + y\cos y) + 1\bigr) = z e^z + i.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_4_4}{Zadanie 4.4}{zad:zadanie_4_4}
+\krok{Krok 1. Dziedzina, regularność i sprawdzenie harmoniczności $u$ w $\Omega$}
+Na otwartej prawej półpłaszczyźnie $\Omega = \{(x,y) \in \R^2 \colon x > 0\}$ zachodzi $x^2 + y^2 \wlr x^2 > 0$, więc $u$ jest dobrze określona i klasy $C^\infty(\Omega)$. Zauważmy ponadto, że półpłaszczyzna $\Omega$ jest obszarem wypukłym, a zatem \textbf{jednospójnym}.
+
+Obliczamy pierwsze pochodne cząstkowe $u$:
+\begin{align*}
+  u_x(x,y) &= \frac{1\cdot(x^2 + y^2) - x\cdot 2x}{(x^2 + y^2)^2} + \frac{1}{2}\cdot\frac{2x}{x^2 + y^2}
+  = \frac{y^2 - x^2}{(x^2 + y^2)^2} + \frac{x}{x^2 + y^2}, \\
+  u_y(x,y) &= \frac{-x\cdot 2y}{(x^2 + y^2)^2} + \frac{1}{2}\cdot\frac{2y}{x^2 + y^2}
+  = \frac{-2xy}{(x^2 + y^2)^2} + \frac{y}{x^2 + y^2}.
+\end{align*}
+Obliczamy drugie pochodne cząstkowe:
+\begin{align*}
+  u_{xx}(x,y) &= \frac{-2x(x^2 + y^2)^2 - (y^2 - x^2)\cdot 4x(x^2 + y^2)}{(x^2 + y^2)^4} + \frac{(x^2 + y^2) - 2x^2}{(x^2 + y^2)^2} \\
+  &= \frac{-2x(x^2 + y^2) - 4x(y^2 - x^2)}{(x^2 + y^2)^3} + \frac{y^2 - x^2}{(x^2 + y^2)^2}
+  = \frac{2x^3 - 6xy^2}{(x^2 + y^2)^3} + \frac{y^2 - x^2}{(x^2 + y^2)^2}, \\[6pt]
+  u_{yy}(x,y) &= \frac{-2x(x^2 + y^2)^2 - (-2xy)\cdot 4y(x^2 + y^2)}{(x^2 + y^2)^4} + \frac{(x^2 + y^2) - 2y^2}{(x^2 + y^2)^2} \\
+  &= \frac{-2x(x^2 + y^2) + 8xy^2}{(x^2 + y^2)^3} + \frac{x^2 - y^2}{(x^2 + y^2)^2}
+  = \frac{-2x^3 + 6xy^2}{(x^2 + y^2)^3} + \frac{x^2 - y^2}{(x^2 + y^2)^2}.
+\end{align*}
+Po dodaniu stronami wszystkie wyrazy znoszą się:
+\[
+  \lapl u(x,y) = u_{xx}(x,y) + u_{yy}(x,y) = 0 \qquad \text{dla wszystkich } (x,y) \in \Omega.
+\]
+Funkcja $u$ jest więc harmoniczna na obszarze jednospójnym $\Omega$, co gwarantuje istnienie jednoznacznej (z dokładnością do stałej addytywnej) funkcji harmonicznie sprzężonej $v$ na całym $\Omega$.
+
+\krok{Krok 2. Wyznaczenie $v(x,y)$ z równań Cauchy'ego--Riemanna}
+Całkujemy pierwsze równanie $v_y(x,y) = u_x(x,y)$ względem $y$ przy ustalonym $x > 0$:
+\[
+  v(x,y) = \int \frac{y^2 - x^2}{(x^2 + y^2)^2}\dy + \int \frac{x}{x^2 + y^2}\dy.
+\]
+Obliczamy osobno każdą z dwóch całek:
+\begin{itemize}
+  \item Dla pierwszej całki zauważmy (lub rozbijmy $\frac{y^2 - x^2}{(x^2+y^2)^2} = \frac{2y^2}{(x^2+y^2)^2} - \frac{1}{x^2+y^2}$ i scałkujmy pierwszy składnik przez części z $p = y$, $q' = \frac{2y}{(x^2+y^2)^2}$):
+  \[
+    \pdv{}{y}\!\left(-\frac{y}{x^2 + y^2}\right)
+    = -\frac{1\cdot(x^2 + y^2) - y\cdot 2y}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2},
+  \]
+  więc $\displaystyle\int \frac{y^2 - x^2}{(x^2 + y^2)^2}\dy = -\frac{y}{x^2 + y^2} + \text{const.}$
+  \item Dla drugiej całki podstawiamy $t = \frac{y}{x}$ (poprawne, bo $x > 0$), skąd $\dy = x\dt$:
+  \[
+    \int \frac{x}{x^2 + y^2}\dy = \int \frac{x}{x^2(1 + t^2)} \cdot x\dt = \int \frac{\dt}{1 + t^2} = \arctan\!\left(\frac{y}{x}\right) + \text{const.}
+  \]
+\end{itemize}
+Łącząc wyniki, dostajemy:
+\[
+  v(x,y) = -\frac{y}{x^2 + y^2} + \arctan\!\left(\frac{y}{x}\right) + \varphi(x),
+\]
+gdzie $\varphi \in C^1((0, \infty))$.
+
+\krok{Krok 3. Sprawdzenie drugiego równania Cauchy'ego--Riemanna i zapis $f(z)$}
+Różniczkujemy $v(x,y)$ względem $x$ (dla $x > 0$):
+\begin{align*}
+  v_x(x,y) &= \frac{2xy}{(x^2 + y^2)^2} + \frac{1}{1 + \left(\frac{y}{x}\right)^2} \cdot \left(-\frac{y}{x^2}\right) + \varphi'(x) \\
+  &= \frac{2xy}{(x^2 + y^2)^2} - \frac{y}{x^2 + y^2} + \varphi'(x).
+\end{align*}
+Ponieważ $-u_y(x,y) = \frac{2xy}{(x^2 + y^2)^2} - \frac{y}{x^2 + y^2}$, równanie $v_x = -u_y$ daje $\varphi'(x) = 0$ dla wszystkich $x \in (0, \infty)$. Ponieważ $(0, \infty)$ jest przedziałem (zbiorem spójnym), mamy $\varphi(x) = C \in \R$.
+
+Na półpłaszczyźnie $\Omega = \{\re(z) > 0\}$ mamy $\frac{1}{z} = \frac{\conj{z}}{\abs{z}^2} = \frac{x - iy}{x^2 + y^2}$ oraz dla gałęzi głównej logarytmu $\Log(z) = \ln\abs{z} + i\Arg(z) = \frac{1}{2}\ln(x^2 + y^2) + i\arctan\!\left(\frac{y}{x}\right)$ (bo dla $x > 0$ zachodzi $\Arg(z) = \arctan(y/x) \in (-\frac{\pi}{2}, \frac{\pi}{2})$). Zatem:
+\[
+  f(z) = \frac{1}{z} + \Log(z) + iC, \qquad z \in \Omega.
+\]
+
+\begin{uwagabox}[Rola jednospójności dziedziny $\Omega$]
+Składnik $\frac{1}{2}\ln(x^2 + y^2) = \ln\abs{z}$ jest harmoniczny na całym $\C \setminus \{0\}$, lecz nie posiada jednoznacznej funkcji harmonicznie sprzężonej na pierścieniu $\C \setminus \{0\}$ (ponieważ argument wieloznaczny $\arg z$ przyrasta o $2\pi$ przy pełnym okrążeniu zera). Ograniczenie dziedziny do jednospójnej półpłaszczyzny $\re(z) > 0$ gwarantuje istnienie jednoznacznej funkcji $v(x,y)$.
+\end{uwagabox}
+
+\begin{odpbox}
+Dla $z = x + iy \in \Omega = \setof{z \in \C}{\re(z) > 0}$:
+\[
+  v(x,y) = -\frac{y}{x^2 + y^2} + \arctan\!\left(\frac{y}{x}\right) + C, \qquad
+  f(z) = \frac{1}{z} + \Log(z) + iC, \qquad C \in \R.
+\]
+\end{odpbox}

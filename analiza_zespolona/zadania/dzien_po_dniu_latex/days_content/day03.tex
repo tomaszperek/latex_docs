@@ -1,0 +1,95 @@
+% ======================================================================
+% DZIEŃ 3: Odwzorowania homograficzne (Möbiusa)
+% ======================================================================
+
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Odwzorowanie homograficzne (Möbiusa) na sferze Riemanna $\Cinf$}
+\textbf{Odwzorowaniem homograficznym} (lub \emph{przekształceniem Möbiusa}) nazywamy funkcję postaci
+\[
+  f(z) = \frac{az + b}{cz + d}, \qquad a, b, c, d \in \C, \quad ad - bc \neq 0.
+\]
+Warunek niezerowania się wyznacznika $ad - bc \neq 0$ gwarantuje, że funkcja nie redukuje się do stałej (gdy $ad - bc = 0$, licznik i mianownik są proporcjonalne). Ponieważ pochodna wynosi
+\[
+  f'(z) = \frac{ad - bc}{(cz + d)^2} \neq 0 \qquad \text{dla każdego } z \in \C \setminus \{-d/c\},
+\]
+każda homografia jest holomorficzna i \textbf{konforemna} w całej swojej dziedzinie w $\C$.
+
+Rozszerzając płaszczyznę o punkt w nieskończoności do \textbf{sfery Riemanna} $\Cinf = \C \cup \{\infty\}$, uzupełniamy definicję homografii (dla $c \neq 0$) o wartości graniczne:
+\[
+  f\!\left(-\frac{d}{c}\right) := \infty, \qquad f(\infty) := \lim_{z \to \infty} \frac{az + b}{cz + d} = \frac{a}{c}
+\]
+(a gdy $c = 0$, mamy funkcję afiniczną $f(z) = \frac{a}{d}z + \frac{b}{d}$ i przyjmujemy $f(\infty) := \infty$). Tak rozszerzona homografia jest bijekcją $\Cinf \to \Cinf$, a jej \textbf{odwzorowanie odwrotne} jest znowu homografią:
+\[
+  f^{-1}(w) = \frac{dw - b}{-cw + a}.
+\]
+Złożenie dwóch homografii jest homografią, więc tworzą one grupę przekształceń sfery Riemanna.
+\end{teoriabox}
+
+\begin{teoriabox}{Okręgi uogólnione i własność okręgowa homografii}
+\textbf{Okręgiem uogólnionym} na sferze Riemanna $\Cinf$ nazywamy każdy zwykły okrąg w $\C$ lub każdą prostą (traktowaną na $\Cinf$ jako okrąg przechodzący przez punkt $\infty$). W języku algebraicznym dokładnie tę rodzinę krzywych w $\C$ opisuje równanie
+\[
+  A\abs{z}^2 + \conj{B}z + B\conj{z} + C = 0, \qquad A, C \in \R,\; B \in \C,\; AC < \abs{B}^2,
+\]
+przy czym $A = 0$ odpowiada prostym, a $A \neq 0$ okręgom o środku $-B/A$ i promieniu $\sqrt{\abs{B}^2 - AC}/\abs{A}$.
+
+\textbf{Twierdzenie (własność okręgowa homografii):} Każda homografia przeprowadza okręgi uogólnione na $\Cinf$ na okręgi uogólnione. W szczególności dla homografii o $c \neq 0$ obrazem okręgu uogólnionego $\mathcal{O}$ jest:
+\begin{itemize}
+  \item \textbf{prosta} wtedy i tylko wtedy, gdy biegun $z_p = -\frac{d}{c}$ należy do $\mathcal{O}$ (bo wówczas $f(z_p) = \infty$ leży na obrazie);
+  \item \textbf{zwykły okrąg} wtedy i tylko wtedy, gdy biegun $z_p = -\frac{d}{c}$ \emph{nie} należy do $\mathcal{O}$.
+\end{itemize}
+\emph{Konsekwencja dla obszarów:} spójny obszar $E$ ograniczony okręgiem uogólnionym $\partial E$ przechodzi na jedną z dwóch składowych dopełnienia $f(\partial E)$ (wnętrze lub zewnętrze okręgu albo jedną z dwóch półpłaszczyzn). Którą dokładnie --- rozstrzyga obraz \emph{jednego punktu próbnego} $z_0 \in E$ (lub obecność bieguna $z_p \in E$: jeśli $z_p \in E$, to $\infty \in f(E)$, więc obrazem jest obszar nieograniczony!).
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Wyznaczanie homografii przez 3 punkty (dwustosunek) i odwzorowanie $\HH_+ \to \DD$}
+Każda homografia jest jednoznacznie wyznaczona przez obrazy trzech parami różnych punktów $z_1, z_2, z_3 \in \Cinf$, ponieważ zachowuje tzw.\ \textbf{dwustosunek} czterech punktów. Jeśli $f(z_k) = w_k$ ($k = 1, 2, 3$), to wzór na $w = f(z)$ otrzymujemy wprost z równości dwustosunków dla $(w, w_1, w_2, w_3)$ i $(z, z_1, z_2, z_3)$.
+
+Ważną klasą w zastosowaniach są homografie przeprowadzające górną półpłaszczyznę $\HH_+ = \{\im z > 0\}$ na koło jednostkowe $\DD = \{\abs{w} < 1\}$. Z własności okręgowej oś rzeczywista $\R \cup \{\infty\}$ musi przejść na okrąg $\partial\DD$, a dowolny wybrany punkt $a \in \HH_+$ przechodzi na $0 \in \DD$ wtedy i tylko wtedy, gdy jego odbicie symetryczne $\conj{a}$ przechodzi na $\infty$ (zasada symetrii). Prowadzi to do ogólnej postaci $f(z) = e^{i\theta}\frac{z - a}{z - \conj{a}}$ ($\im a > 0$, $\theta \in \R$), a po wyborze $a = i$ i normalizacji $f'(i) > 0$ do klasycznego \textbf{przekształcenia Cayleya}.
+\end{teoriaextrabox}
+
+\begin{uwagabox}[Pułapka z biegunem i punktem $f(\infty) = a/c$ przy zadaniach na $f(E)$]
+Gdy liczymy obraz zbioru $E \subs \C$ (na zwykłej płaszczyźnie $\C$, bez $\infty$!), punkt $z_p = -d/c$ nie należy do dziedziny $f$ w $\C$, natomiast punkt $w_\infty = f(\infty) = a/c$ nie ma przeciwobrazu w $\C$ (jest jedynie obrazem $\infty$). Dlatego jeśli $E$ jest nieograniczony (np.\ półpłaszczyzna lub zewnętrze okręgu), a $f(E)$ okazuje się kołem lub półpłaszczyzną zawierającą $w_\infty$, \textbf{punkt $w_\infty = a/c$ należy z obrazu $f(E)$ wykluczyć}!
+\end{uwagabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Homografia, pochodna, odwrotność i własność okręgowa \zadref{2.1--2.5}}
+\[
+  f(z) = \frac{az + b}{cz + d} \;\;(ad - bc \neq 0), \qquad
+  f'(z) = \frac{ad - bc}{(cz + d)^2} \neq 0, \qquad
+  f^{-1}(w) = \frac{dw - b}{-cw + a}.
+\]
+\begin{itemize}
+  \item \textbf{Punkty wyróżnione na $\Cinf$ (dla $c \neq 0$):} biegun $z_p = -\frac{d}{c} \mapsto \infty$ oraz $\infty \mapsto w_\infty = \frac{a}{c}$.
+  \item \textbf{Równanie okręgu uogólnionego:} $A\abs{z}^2 + \conj{B}z + B\conj{z} + C = 0$ ($A, C \in \R$, $AC < \abs{B}^2$).
+  \item \textbf{Kryterium obrazu brzegu $\mathcal{O}$ ($c \neq 0$):} $f(\mathcal{O})$ jest \textbf{prostą} $\iff -\frac{d}{c} \in \mathcal{O}$; w przeciwnym razie $f(\mathcal{O})$ jest \textbf{okręgiem}.
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Dwustosunek (3 punkty) oraz homografie $\HH_+ \to \DD$ i Cayleya \zadref{D3.2, D3.3}}
+\begin{itemize}
+  \item \textbf{Jedyna homografia spełniająca $f(z_k) = w_k$ ($k = 1, 2, 3$):}
+  \[
+    \frac{(w - w_1)(w_2 - w_3)}{(w - w_3)(w_2 - w_1)} = \frac{(z - z_1)(z_2 - z_3)}{(z - z_3)(z_2 - z_1)}
+  \]
+  \emph{Reguła dla $\infty$:} jeśli któryś z punktów $z_k$ lub $w_k$ jest równy $\infty$, wykreślamy z odpowiedniej strony oba czynniki zawierające ten punkt (np.\ dla $w_2 = \infty$ lewa strona to $\frac{w - w_1}{w - w_3}$).
+  \item \textbf{Wszystkie homografie $\HH_+ = \{\im z > 0\} \to \DD = \{\abs{w} < 1\}$:}
+  \[
+    f(z) = e^{i\theta}\,\frac{z - a}{z - \conj{a}}, \qquad \im a > 0,\quad \theta \in \R \qquad \bigl(f(a) = 0,\; f(\R \cup \{\infty\}) = \partial\DD\bigr).
+  \]
+  \item \textbf{Przekształcenie Cayleya} (normalizacja $f(i) = 0$, $f'(i) > 0$):
+  \[
+    f(z) = i\,\frac{z - i}{z + i} = \frac{iz + 1}{z + i}, \qquad f'(i) = \frac{1}{2} > 0.
+  \]
+\end{itemize}
+\end{extrabox}
+
+\begin{tipbox}[Dwuetapowy schemat wyznaczania obrazu $f(E)$ \zadref{2.1--2.5}]
+\textbf{Krok 1 (metoda algebraiczna --- daje dokładne równanie i nie gubi wykluczeń):}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+  \item Wyznacz funkcję odwrotną $z = f^{-1}(w) = \frac{dw - b}{-cw + a}$ (z zastrzeżeniem $w \neq a/c$, gdy $c \neq 0$).
+  \item Podstaw $z = f^{-1}(w)$ i $w = u + iv$ do warunku opisującego $E$ (np.\ $\re z > 0$, $\abs{z - z_0} < r$), przemnóż przez $\abs{-cw + a}^2 > 0$ i doprowadź nierówność do postaci równania koła, zewnętrza koła lub półpłaszczyzny.
+  \item Sprawdź, czy punkt $w_\infty = a/c$ spełnia uzyskaną nierówność --- jeśli tak, wyklucz go z $f(E)$!
+\end{enumerate}
+\textbf{Krok 2 (szybka weryfikacja geometryczna):} sprawdź, czy biegun $-d/c$ leży na $\partial E$ (prosta vs okrąg), policz obrazy 3 punktów z $\partial E$ (dla prostej jeden z nich to $\infty \mapsto a/c$) oraz 1 punktu próbnego z wnętrza $E$. Oba wyniki muszą się pokrywać!
+\end{tipbox}

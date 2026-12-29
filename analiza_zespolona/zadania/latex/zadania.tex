@@ -1,0 +1,364 @@
+\input{preamble}
+\ustawNaglowek{Zbiór zadań treningowych}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Analiza zespolona --- Zbiór zadań treningowych}\\[6pt]
+  {\large Zestaw 40 zadań odpowiadających zagadnieniom z \texttt{propI+II.pdf}}\\[4pt]
+  {\small\textit{Pełne rozwiązania krok po kroku znajdują się w pliku \texttt{zdania\_rozw.pdf}}}
+\end{center}
+
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\vspace{8pt}
+\hrule
+\vspace{6pt}
+
+% ======================================================================
+% SEKCJA 1
+% ======================================================================
+\section{Potęgowanie liczb zespolonych (wzór de Moivre'a)}
+
+\begin{zadbox}{Zadanie 1.1}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  \left(-\frac{\sqrt{3}}{2} + \frac{1}{2}i\right)^{20}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 1.2}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  (-1 - i)^{14}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 1.3}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  (\sqrt{3} - i)^{-9}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 1.4}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  \frac{(1 + i)^{12}}{(1 - i\sqrt{3})^{8}}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 1.5}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  \frac{(-1 + i\sqrt{3})^{7}}{(-\sqrt{2} - i\sqrt{2})^{6}}.
+\]
+\end{zadbox}
+
+% ======================================================================
+% SEKCJA 2
+% ======================================================================
+\section{Obraz zbioru przez odwzorowanie homograficzne}
+
+\begin{zadbox}{Zadanie 2.1}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\re(z) > 0}, \qquad f(z) = \frac{z - 1}{z + 1}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 2.2}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\im(z) < 2}, \qquad f(z) = \frac{z + i}{z - 2i}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 2.3}
+Oblicz obraz $f(E)$ zbioru $E$ (zarówno w $\C$, jak i na sferze Riemanna $\Cinf$), gdzie
+\[
+  E := \setof{z \in \C}{\re(z) + \im(z) > 1}, \qquad f(z) = \frac{z}{z - (1 + i)}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 2.4}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\abs{z - 1} < 1}, \qquad f(z) = \frac{z + i}{z - 2}.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 2.5}
+Oblicz obraz $f(E)$ zbioru $E$ (zarówno w $\C$, jak i na sferze Riemanna $\Cinf$), gdzie
+\[
+  E := \setof{z \in \C}{\abs{z} > 2}, \qquad f(z) = \frac{z + 2}{z - 1}.
+\]
+\end{zadbox}
+
+% ======================================================================
+% SEKCJA 3
+% ======================================================================
+\section{Sprawdzanie holomorficzności funkcji (warunki Cauchy'ego--Riemanna)}
+
+\begin{zadbox}{Zadanie 3.1}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = x^3 - 3xy^2 - 2x + 1 + i(3x^2 y - y^3 - 2y).
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 3.2}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = e^{2x}\cos(2y) - y + i\bigl(e^{2x}\sin(2y) + x\bigr).
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 3.3}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = (x^2 - y^2 - 2x) + i(-2xy + 2y).
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 3.4}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = x^2 + y^2 + 2x + i(2xy + 2y).
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 3.5}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = e^x \cos(y) - i e^x \sin(y).
+\]
+\end{zadbox}
+
+% ======================================================================
+% SEKCJA 4
+% ======================================================================
+\section{Wyznaczanie funkcji harmonicznie sprzężonej \texorpdfstring{$v(x,y)$}{v(x,y)} lub \texorpdfstring{$u(x,y)$}{u(x,y)}}
+
+\begin{zadbox}{Zadanie 4.1}
+Znajdź część urojoną $v(x,y)$ pewnej funkcji holomorficznej $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeśli znana jest jej część rzeczywista:
+\[
+  u(x,y) = x^4 - 6x^2 y^2 + y^4 - 3x^2 + 3y^2 + 2x.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 4.2}
+Wyznacz funkcję holomorficzną $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeżeli jej część urojona dana jest wzorem
+\[
+  v(x,y) = 3x^2 y - y^3 + 2xy - y
+\]
+oraz spełniony jest warunek początkowy $f(1) = 3$. Zapisz wynik zarówno w postaci $u(x,y) + iv(x,y)$, jak i jawnie jako funkcję zmiennej $z$.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 4.3}
+Wyznacz funkcję holomorficzną $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeżeli jej część rzeczywista wynosi
+\[
+  u(x,y) = e^x(x\cos y - y\sin y)
+\]
+oraz spełniony jest warunek początkowy $f(0) = i$.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 4.4}
+Na półpłaszczyźnie $\Omega = \setof{z \in \C}{\re(z) > 0}$ rozważmy funkcję
+\[
+  u(x,y) = \frac{x}{x^2 + y^2} + \frac{1}{2}\ln(x^2 + y^2).
+\]
+Sprawdź, że $u$ jest harmoniczna w $\Omega$, i wyznacz ogólną postać funkcji harmonicznie sprzężonej $v(x,y)$ w $\Omega$ (oraz odpowiadającą jej funkcję holomorficzną $f(z)$).
+\end{zadbox}
+
+% ======================================================================
+% SEKCJA 5
+% ======================================================================
+\section{Całka krzywoliniowa zespolona bezpośrednio z parametryzacji}
+
+\begin{zadbox}{Zadanie 5.1}
+Oblicz całkę krzywoliniową
+\[
+  \int_K \bigl(2\re(z) + i\im(z)\bigr)\dz,
+\]
+gdzie $K$ jest odcinkiem skierowanym od punktu $z_0 = 1 - i$ do punktu $z_1 = 3 + 3i$.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 5.2}
+Oblicz całkę krzywoliniową
+\[
+  \int_L \abs{z}^2 \dz,
+\]
+gdzie $L = L_1 \cup L_2$ jest łamaną złożoną z odcinka $L_1$ łączącego $0$ z $2$ oraz odcinka $L_2$ łączącego $2$ z $2 + 2i$.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 5.3}
+Oblicz całkę krzywoliniową
+\[
+  \int_\gamma \conj{z}^2 \dz,
+\]
+gdzie $\gamma$ jest górnym półokręgiem $\abs{z} = 2$, $\im(z) \wlr 0$, skierowanym przeciwnie do ruchu wskazówek zegara (od $2$ do $-2$).
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 5.4}
+Oblicz całkę krzywoliniową
+\[
+  \oint_C \im(z)\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 1} = 3$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 5.5}
+Oblicz całkę krzywoliniową
+\[
+  \oint_C z\conj{z}^2 \dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z} = 2$ skierowanym zgodnie z ruchem wskazówek zegara.
+\end{zadbox}
+
+% ======================================================================
+% SEKCJA 6
+% ======================================================================
+\section{Całki ze wzoru całkowego Cauchy'ego (i wzoru dla pochodnych)}
+
+\begin{zadbox}{Zadanie 6.1}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{2z}}{z^2 - 4}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 2} = 1$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 6.2}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 1} = 1$ skierowanym \textbf{zgodnie} z ruchem wskazówek zegara.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 6.3}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{iz}}{(z - i)^3 (z + 2i)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - i} = 2$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 6.4}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z} = 2$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+% ======================================================================
+% SEKCJA 7
+% ======================================================================
+\section{Rozwinięcia w szereg Laurenta w zadanych pierścieniach}
+
+\begin{zadbox}{Zadanie 7.1}
+Rozwiń funkcję $f(z)$ w szereg Laurenta na pierścieniu $P$:
+\[
+  f(z) = \frac{5z - 1}{(z - 1)(z + 4)}, \qquad P \colon 1 < \abs{z} < 4.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 7.2}
+Rozwiń funkcję $f(z)$ w szereg Laurenta na pierścieniu $P$:
+\[
+  f(z) = \frac{2z + 3}{(z + 1)(z - 3)}, \qquad P \colon \abs{z} > 3.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 7.3}
+Rozwiń funkcję $f(z)$ w szereg Laurenta o środku w punkcie $z_0 = 1$ na pierścieniu $P$:
+\[
+  f(z) = \frac{1}{(z - 2)(z + 3)}, \qquad P \colon 1 < \abs{z - 1} < 4.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 7.4}
+Rozwiń funkcję $f(z)$ w szereg Laurenta o środku w punkcie $z_0 = -2$ na pierścieniu $P$:
+\[
+  f(z) = \frac{z}{(z + 2)^2 (z - 3)}, \qquad P \colon 0 < \abs{z + 2} < 5.
+\]
+\end{zadbox}
+
+% ======================================================================
+% SEKCJA 8
+% ======================================================================
+\section{Punkty osobliwe, ich klasyfikacja i obliczanie residuów}
+
+\begin{zadbox}{Zadanie 8.1}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{\sin(\pi z)}{z(z - 1)^2 (2z - 1)},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 8.2}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{e^z (1 - \cos z)}{z^4},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 8.3}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{e^z}{(z - 1)^3 (z + 1)},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 8.4}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = (z^2 + 3z)\sin\!\left(\frac{1}{z}\right),
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+% ======================================================================
+% SEKCJA 9
+% ======================================================================
+\section{Całki niewłaściwe z funkcji wymiernych metodą residuów}
+
+\begin{zadbox}{Zadanie 9.1}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x^2}{(x^2 + 1)(x^2 + 9)}\dx.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 9.2}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x^2 + 1}{(x^2 + 4)^2}\dx.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 9.3}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{1}{(x^2 - 2x + 2)(x^2 + 1)}\dx.
+\]
+\end{zadbox}
+
+\begin{zadbox}{Zadanie 9.4}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x + 2}{(x - 1 + 2i)^2 (x^2 + 1)}\dx.
+\]
+\end{zadbox}
+
+\end{document}

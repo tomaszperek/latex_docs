@@ -1,0 +1,154 @@
+% ======================================================================
+% Wspólna preambuła LaTeX dla zestawów zadań i rozwiązań z Analizy zespolonej
+% ======================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{tgtermes}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\usepackage[a4paper,top=2.1cm,bottom=2.1cm,left=2.0cm,right=2.0cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.markings}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=green!45!black]{hyperref}
+
+\nonfrenchspacing
+\allowdisplaybreaks[3]
+
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=2em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+% ======================================================================
+% Makra matematyczne (spójne z wykładem az_wyk.tex)
+% ======================================================================
+\newcommand{\mlr}{\leqslant}
+\newcommand{\wlr}{\geqslant}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Cinf}{\widehat{\C}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\setof}[2]{\left\{#1 \colon #2\right\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dz}{\,\mathrm{d}z}
+\newcommand{\dt}{\,\mathrm{d}t}
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\dy}{\,\mathrm{d}y}
+\newcommand{\dtheta}{\,\mathrm{d}\theta}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pddv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdvmix}[3]{\frac{\partial^2 #1}{\partial #2 \partial #3}}
+\newcommand{\lapl}{\Delta}
+
+% ======================================================================
+% Kolory i środowiska do zadań, rozwiązań, odpowiedzi i uwag
+% ======================================================================
+\definecolor{zadFrame}{RGB}{28, 72, 130}
+\definecolor{zadBack}{RGB}{244, 248, 253}
+\definecolor{odpFrame}{RGB}{24, 110, 62}
+\definecolor{odpBack}{RGB}{243, 251, 246}
+\definecolor{uwagaFrame}{RGB}{150, 95, 20}
+\definecolor{uwagaBack}{RGB}{254, 250, 242}
+
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{zadbox}[2][]{
+  enhanced,
+  breakable,
+  colback=zadBack,
+  colframe=zadFrame,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title={#2},
+  boxrule=0.7pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=10pt,
+  after skip=6pt,
+  #1
+}
+
+\newtcolorbox{odpbox}[1][Odpowiedź]{
+  enhanced,
+  breakable,
+  colback=odpBack,
+  colframe=odpFrame,
+  coltitle=odpFrame,
+  fonttitle=\bfseries\small,
+  title={#1},
+  attach title to upper={\par\vspace{2pt}},
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  left=8pt,
+  right=6pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=10pt
+}
+
+\newtcolorbox{uwagabox}[1][Uwaga]{
+  enhanced,
+  breakable,
+  colback=uwagaBack,
+  colframe=uwagaFrame,
+  coltitle=uwagaFrame,
+  fonttitle=\bfseries\small,
+  title={#1},
+  attach title to upper={\par\vspace{2pt}},
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  left=8pt,
+  right=6pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=5pt,
+  after skip=6pt
+}
+
+\newcommand{\krok}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak\smallskip}
+
+% ======================================================================
+% Nagłówki i stopki
+% ======================================================================
+\newcommand{\ustawNaglowek}[1]{%
+  \pagestyle{fancy}%
+  \fancyhf{}%
+  \fancyhead[L]{\small\textit{Analiza zespolona --- #1}}%
+  \fancyhead[R]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\small\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+  }%
+}

@@ -1,0 +1,110 @@
+% ======================================================================
+% DZIEŃ 6: Całka krzywoliniowa, oszacowanie Darboux i niezależność od drogi
+% ======================================================================
+
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Krzywa kawałkami gładka i definicja całki krzywoliniowej zespolonej}
+Niech $U \subs \C$ będzie zbiorem otwartym, $f = u + iv \colon U \to \C$ funkcją ciągłą, a $\gamma \colon [a, b] \to U$ krzywą ciągłą i \textbf{kawałkami klasy $C^1$} (tzn.\ przedział $[a, b]$ daje się podzielić na skończenie wiele podprzedziałów, na których $\gamma(t) = \gamma_1(t) + i\gamma_2(t)$ ma ciągłą pochodną $\dot{\gamma}(t) = \dot{\gamma}_1(t) + i\dot{\gamma}_2(t)$). \textbf{Całkę krzywoliniową zorientowaną} z $f$ wzdłuż $\gamma$ definiujemy wzorem
+\[
+  \int_\gamma f(z)\dz := \int_a^b f\bigl(\gamma(t)\bigr)\,\dot{\gamma}(t)\dt.
+\]
+Rozpisując iloczyn $(u + iv)(\dot{\gamma}_1 + i\dot{\gamma}_2)$ (co formalnie odpowiada podstawieniu $\dz = \dx + i\dy$), otrzymujemy równoważny zapis przez dwie rzeczywiste całki krzywoliniowe zorientowane:
+\[
+  \int_\gamma f(z)\dz = \int_\gamma (u\dx - v\dy) + i\int_\gamma (v\dx + u\dy).
+\]
+Obok niej definiujemy \textbf{całkę niezorientowaną} (względem różniczki długości łuku $\abs{\dz} = \abs{\dot{\gamma}(t)}\dt$) oraz \textbf{długość krzywej} $\gamma$:
+\[
+  \int_\gamma \abs{f(z)}\,\abs{\dz} := \int_a^b \abs{f\bigl(\gamma(t)\bigr)}\,\abs{\dot{\gamma}(t)}\dt, \qquad
+  L(\gamma) := \int_\gamma \abs{\dz} = \int_a^b \abs{\dot{\gamma}(t)}\dt.
+\]
+\end{teoriabox}
+
+\begin{teoriabox}{Podstawowe własności, oszacowanie Darboux ($ML$) i całka podstawowa}
+Dla funkcji ciągłych $f, g \colon U \to \C$ oraz krzywych kawałkami klasy $C^1$ w $U$ zachodzą:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Zmiana orientacji:} jeśli $-\gamma$ oznacza krzywą przebieganą w przeciwną stronę, to $\int_{-\gamma} f(z)\dz = -\int_\gamma f(z)\dz$.
+  \item \textbf{$\C$-liniowość:} $\int_\gamma (\alpha f + \beta g)\dz = \alpha\int_\gamma f\dz + \beta\int_\gamma g\dz$ dla $\alpha, \beta \in \C$.
+  \item \textbf{Addytywność:} dla złożenia krzywych $\gamma \star \delta$ (gdzie koniec $\gamma$ jest początkiem $\delta$): $\int_{\gamma \star \delta} f\dz = \int_\gamma f\dz + \int_\delta f\dz$.
+  \item \textbf{Nierówność trójkąta i oszacowanie Darboux ($ML$):} jeśli $\abs{f(z)} \mlr M$ dla wszystkich $z \in \gamma([a, b])$, to
+  \[
+    \abs{\int_\gamma f(z)\dz} \mlr \int_\gamma \abs{f(z)}\,\abs{\dz} \mlr M \cdot L(\gamma).
+  \]
+\end{enumerate}
+\textbf{Fakt (całka podstawowa):} Dla dowolnego $z_0 \in \C$, $r > 0$ i dodatnio zorientowanego okręgu $\gamma_r = \partial K(z_0, r)$ (parametryzacja $z(t) = z_0 + r e^{it}$, $t \in [0, 2\pi]$) zachodzi dla każdego $k \in \Z$:
+\[
+  \oint_{\gamma_r} (z - z_0)^k \dz = \begin{cases} 2\pi i, & \text{gdy } k = -1, \\ 0, & \text{gdy } k \in \Z \setminus \{-1\}. \end{cases}
+\]
+W szczególności wartość $\oint_{\gamma_r} \frac{\dz}{z - z_0} = 2\pi i$ nie zależy od promienia $r$ ani od środka $z_0$.
+\end{teoriabox}
+
+\begin{teoriabox}{Twierdzenie całkowe Cauchy'ego (obszar jednospójny i wielospójny)}
+\textbf{Twierdzenie (twierdzenie Cauchy'ego dla obszaru jednospójnego):} Niech $D \subs \C$ będzie obszarem \textbf{jednospójnym}, a $f \in H(D)$. Wówczas dla każdej zamkniętej krzywej kawałkami gładkiej $\gamma \subs D$ zachodzi
+\[
+  \oint_\gamma f(z)\dz = 0.
+\]
+(Ogólniej: w dowolnym obszarze $D$ całka po zamkniętej krzywej Jordana $\gamma \subs D$ znika, o ile wnętrze $\gamma$ wraz z brzegiem całkowicie zawiera się w $D$.)
+
+\textbf{Wniosek (twierdzenie Cauchy'ego dla obszaru wielospójnego):} Niech $D \subs \C$ będzie obszarem, $f \in H(D)$, a $D'$ obszarem ograniczonym takim, że $\overline{D'} \subs D$ oraz brzeg $\partial D'$ składa się ze skończonej liczby rozłącznych, zamkniętych krzywych kawałkami gładkich: krzywej zewnętrznej $\gamma_0$ oraz krzywych wewnętrznych $\gamma_1, \dots, \gamma_n$. Jeśli brzeg $\partial D'$ jest \textbf{zorientowany dodatnio względem $D'$} (obszar $D'$ leży po lewej stronie: $\gamma_0$ przeciwnie do wskazówek zegara, zaś $\gamma_1, \dots, \gamma_n$ zgodnie ze wskazówkami zegara), to
+\[
+  \int_{\partial D'} f(z)\dz = \int_{\gamma_0} f(z)\dz + \sum_{k=1}^{n} \int_{\gamma_k} f(z)\dz = 0.
+\]
+\emph{Intuicja (deformacja konturu):} zmieniając orientację krzywych wewnętrznych na dodatnią ($\gamma_k^+ = -\gamma_k$), dostajemy $\oint_{\gamma_0} f(z)\dz = \sum_{k=1}^n \oint_{\gamma_k^+} f(z)\dz$. Kontur całkowania można więc swobodnie odkształcać w obszarze holomorficzności bez zmiany wartości całki!
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Niezależność całki od drogi i funkcja pierwotna (tw.\ Newtona--Leibniza w $\C$)}
+Niech $D \subs \C$ będzie obszarem, a $f \colon D \to \C$ funkcją ciągłą. Jeśli $f$ posiada w $D$ \textbf{funkcję pierwotną}, tzn.\ funkcję $F \in H(D)$ taką, że $F'(z) = f(z)$ dla wszystkich $z \in D$, to dla każdej krzywej kawałkami gładkiej $\gamma \subs D$ o początku $z_0$ i końcu $z_1$ obowiązuje wzór Newtona--Leibniza:
+\[
+  \int_\gamma f(z)\dz = F(z_1) - F(z_0),
+\]
+więc całka nie zależy od drogi (a po każdej krzywej zamkniętej w $D$ jest równa $0$). Co więcej, z twierdzenia Cauchy'ego wynika, że jeśli $D$ jest obszarem \textbf{jednospójnym} i $f \in H(D)$, to $f$ \emph{zawsze} posiada funkcję pierwotną w $D$.
+
+\emph{Uwaga:} dla funkcji \textbf{nieholomorficznych} (np.\ $\conj{z}$, $\re z$, $\im z$, $\abs{z}^2$) twierdzenie Cauchy'ego nie działa, funkcja pierwotna nie istnieje, a wartość całki istotnie zależy od kształtu drogi $\gamma$ --- takie całki zawsze obliczamy bezpośrednio z parametryzacji!
+\end{teoriaextrabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Całka krzywoliniowa, długość krzywej, oszacowanie Darboux i całka podstawowa \zadref{5.1--5.5, D4.2}}
+\begin{gather*}
+  \int_\gamma f(z)\dz := \int_a^b f\bigl(\gamma(t)\bigr)\,\dot{\gamma}(t)\dt
+  = \int_\gamma (u\dx - v\dy) + i\int_\gamma (v\dx + u\dy), \qquad
+  L(\gamma) = \int_a^b \abs{\dot{\gamma}(t)}\dt, \\
+  \abs{\int_\gamma f(z)\dz} \mlr \int_\gamma \abs{f(z)}\,\abs{\dz} \mlr M \cdot L(\gamma)
+  \qquad \Bigl(\text{gdzie } M \wlr \sup_{z \in \gamma} \abs{f(z)}\Bigr).
+\end{gather*}
+\textbf{Całka podstawowa} po dodatnio zorientowanym okręgu $\gamma_r = \partial K(z_0, r)$ ($r > 0$, $k \in \Z$):
+\[
+  \oint_{\gamma_r} (z - z_0)^k \dz = \begin{cases} 2\pi i, & k = -1, \\ 0, & k \in \Z \setminus \{-1\}. \end{cases}
+\]
+\textbf{Najczęstsze parametryzacje:}
+\begin{itemize}
+  \item \textbf{Odcinek od $z_1$ do $z_2$:} $\gamma(t) = (1 - t)z_1 + t z_2 = z_1 + t(z_2 - z_1)$, $t \in [0, 1]$, $\dot{\gamma}(t) = z_2 - z_1$, $L = \abs{z_2 - z_1}$.
+  \item \textbf{Okrąg $\abs{z - z_0} = r$ (dodatnio):} $\gamma(t) = z_0 + r e^{it}$, $t \in [0, 2\pi]$, $\dot{\gamma}(t) = i r e^{it}$, $L = 2\pi r$.
+  \item \textbf{Łuk okręgu od kąta $\alpha$ do $\beta$:} $\gamma(t) = z_0 + r e^{it}$, $t \in [\alpha, \beta]$ (dla orientacji ujemnej: $t$ maleje lub $\gamma(t) = z_0 + r e^{-it}$).
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Twierdzenie całkowe Cauchy'ego}
+\begin{itemize}
+  \item \textbf{Obszar jednospójny $D$:} $f \in H(D)$ oraz $\gamma \subs D$ zamknięta kawałkami gładka $\implies \displaystyle\oint_\gamma f(z)\dz = 0$.
+  \item \textbf{Obszar wielospójny $D'$ ($\overline{D'} \subs D$, $f \in H(D)$):} $\displaystyle\oint_{\partial D'} f(z)\dz = 0$ (brzeg $\partial D'$ zorientowany dodatnio względem $D'$, tj.\ $D'$ po lewej stronie).
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Niezależność od drogi i wzór Newtona--Leibniza w $\C$ \zadref{D4.1, D4.3}}
+Jeśli $f \in H(D)$ posiada funkcję pierwotną $F \in H(D)$ ($F' = f$) --- co zachodzi automatycznie, gdy $D$ jest \textbf{jednospójny} --- to dla każdej krzywej kawałkami gładkiej $\gamma \subs D$ od $z_0$ do $z_1$:
+\[
+  \int_\gamma f(z)\dz = F(z_1) - F(z_0).
+\]
+\end{extrabox}
+
+\begin{tipbox}[Szybki wybór metody obliczania lub szacowania całki $\int_\gamma f(z)\dz$ \zadref{5.1--5.5, D4.1--D4.3}]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Czy $f$ jest holomorficzna?}
+    \begin{itemize}
+      \item \emph{NIE} (np.\ zawiera $\conj{z}$, $\re z$, $\im z$, $\abs{z}$) $\implies$ \textbf{wyłącznie bezpośrednia parametryzacja} (pamiętaj o orientacji!).
+      \item \emph{TAK} na obszarze jednospójnym zawierającym $\gamma$: dla krzywej zamkniętej wynik to od razu \textbf{$0$} (tw.\ Cauchy'ego); dla krzywej otwartej od $z_0$ do $z_1$ użyj funkcji pierwotnej $F(z_1) - F(z_0)$ (pamiętając o wyborze właściwej gałęzi, np.\ $\Log z$, bez przecinania rozcięcia!).
+    \end{itemize}
+  \item \textbf{Oszacowanie modułu całki (Darboux $ML$):} oblicz długość $L(\gamma)$, oszacuj licznik z góry ($\abs{a + b} \mlr \abs{a} + \abs{b}$), a \textbf{mianownik z dołu} odwrotną nierównością trójkąta ($\abs{a - b} \wlr \bigl|\abs{a} - \abs{b}\bigr| > 0$).
+\end{enumerate}
+\end{tipbox}

@@ -1,0 +1,407 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 6 ===
+\dzienBaner{6}{Całka krzywoliniowa, oszacowanie Darboux i niezależność od drogi}{Parametryzacja, całka podstawowa, nierówność Darboux ($ML$), tw.\ Cauchy'ego, funkcja pierwotna}{5.1--5.5, D4.1--D4.3 (8 zadań)}{Tydzień 1 --- Całkowanie w C}
+
+\input{days_content/day06}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_5_1}
+\begin{zadbox}{Zadanie 5.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_5_1]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę krzywoliniową
+\[
+  \int_K \bigl(2\re(z) + i\im(z)\bigr)\dz,
+\]
+gdzie $K$ jest odcinkiem skierowanym od punktu $z_0 = 1 - i$ do punktu $z_1 = 3 + 3i$.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_5_2}
+\begin{zadbox}{Zadanie 5.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_5_2]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę krzywoliniową
+\[
+  \int_L \abs{z}^2 \dz,
+\]
+gdzie $L = L_1 \cup L_2$ jest łamaną złożoną z odcinka $L_1$ łączącego $0$ z $2$ oraz odcinka $L_2$ łączącego $2$ z $2 + 2i$.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_5_3}
+\begin{zadbox}{Zadanie 5.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_5_3]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę krzywoliniową
+\[
+  \int_\gamma \conj{z}^2 \dz,
+\]
+gdzie $\gamma$ jest górnym półokręgiem $\abs{z} = 2$, $\im(z) \wlr 0$, skierowanym przeciwnie do ruchu wskazówek zegara (od $2$ do $-2$).
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_5_4}
+\begin{zadbox}{Zadanie 5.4 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_5_4]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę krzywoliniową
+\[
+  \oint_C \im(z)\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 1} = 3$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_5_5}
+\begin{zadbox}{Zadanie 5.5 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_5_5]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę krzywoliniową
+\[
+  \oint_C z\conj{z}^2 \dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z} = 2$ skierowanym zgodnie z ruchem wskazówek zegara.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d4_1}
+\begin{zadbox}{Zadanie D4.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d4_1]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę krzywoliniową
+\[
+  \int_{\gamma} \left(z e^{z^2} + \frac{1}{(z-2)^2}\right)\dz,
+\]
+gdzie $\gamma$ jest dowolną krzywą kawałkami gładką zawartą w półpłaszczyźnie $D = \setof{z \in \C}{\re z < 1}$, o początku w punkcie $z_0 = 0$ i końcu w punkcie $z_1 = i$. Uzasadnij, dlaczego wartość całki nie zależy od wyboru drogi $\gamma$ w obszarze $D$.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d4_2}
+\begin{zadbox}{Zadanie D4.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d4_2]{\color{white!90}Rozwiązanie $\to$}}}
+Niech $\log z = \ln\abs{z} + i\arg z$ oznacza holomorficzną gałąź logarytmu określoną w płaszczyźnie rozciętej wzdłuż ujemnej półosi urojonej $\Omega = \C \setminus \setof{iy}{y \mlr 0}$ warunkiem $\arg z \in \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right)$. Stosując nierówność Darboux (oszacowanie $ML$), udowodnij, że
+\[
+  \lim_{R \to \infty} \int_{\gamma_R} \frac{\log z}{z^2 + 1}\dz = 0,
+\]
+gdzie $\gamma_R$ jest dodatnio zorientowanym górnym półokręgiem $z(t) = R e^{it}$, $t \in [0, \pi]$ (dla $R > 1$).
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d4_3}
+\begin{zadbox}{Zadanie D4.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d4_3]{\color{white!90}Rozwiązanie $\to$}}}
+Rozważ funkcję $f(z) = \dfrac{1}{z}$ określoną na obszarze $\C \setminus \{0\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Oblicz bezpośrednio z definicji całki $\int_{\gamma_1} \frac{\dz}{z}$ oraz $\int_{\gamma_2} \frac{\dz}{z}$, gdzie $\gamma_1$ jest górnym półokręgiem $\abs{z} = 1$ skierowanym od $z = 1$ do $z = -1$, natomiast $\gamma_2$ jest dolnym półokręgiem $\abs{z} = 1$ skierowanym od $z = 1$ do $z = -1$.
+  \item Wyjaśnij, dlaczego otrzymane całki są różne, mimo że funkcja $f(z) = \frac{1}{z}$ jest holomorficzna w całym $\C \setminus \{0\}$.
+  \item Uzasadnij, że na obszarze rozciętym $\Omega = \C \setminus (-\infty, 0]$ całka $\int_{\gamma} \frac{\dz}{z}$ nie zależy od drogi, i oblicz jej wartość dla dowolnej krzywej kawałkami gładkiej $\gamma \subset \Omega$ łączącej $z_0 = 1$ z $z_1 = i$.
+\end{enumerate}
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_5_1}{Zadanie 5.1}{zad:zadanie_5_1}
+\krok{Krok 1. Uwaga o nieholomorficzności i parametryzacja odcinka $K$}
+Funkcja podcałkowa $f(x + iy) = 2x + iy$ ma pochodne $u_x = 2 \neq 1 = v_y$, więc nie jest holomorficzna w żadnym punkcie $\C$. Całkę obliczamy bezpośrednio z definicji całki krzywoliniowej zespolonej $\int_\gamma f(z)\dz = \int_a^b f(\gamma(t))\gamma'(t)\dt$.
+
+Parametryzujemy odcinek $K$ od $z_0 = 1 - i$ do $z_1 = 3 + 3i$ liniowo (krzywa klasy $C^1$):
+\[
+  z(t) = z_0 + t(z_1 - z_0) = (1 - i) + t\bigl((3 + 3i) - (1 - i)\bigr) = (1 + 2t) + i(-1 + 4t), \qquad t \in [0, 1].
+\]
+Pochodna parametryzacji wynosi $z'(t) = 2 + 4i$, natomiast wzdłuż odcinka mamy:
+\[
+  \re\bigl(z(t)\bigr) = 1 + 2t, \qquad \im\bigl(z(t)\bigr) = -1 + 4t.
+\]
+
+\krok{Krok 2. Podstawienie do definicji i obliczenie całki}
+Podstawiając $z(t)$ i $z'(t)$ do definicji całki:
+\begin{align*}
+  \int_K \bigl(2\re(z) + i\im(z)\bigr)\dz
+  &= \int_0^1 \Bigl(2(1 + 2t) + i(-1 + 4t)\Bigr)(2 + 4i)\dt \\
+  &= (2 + 4i) \int_0^1 \bigl((2 + 4t) + i(-1 + 4t)\bigr)\dt.
+\end{align*}
+Całkujemy oddzielnie część rzeczywistą i urojoną:
+\begin{align*}
+  \int_0^1 (2 + 4t)\dt &= \bigl[2t + 2t^2\bigr]_0^1 = 2 + 2 = 4, \\
+  \int_0^1 (-1 + 4t)\dt &= \bigl[-t + 2t^2\bigr]_0^1 = -1 + 2 = 1.
+\end{align*}
+Mnożąc przez stały czynnik $2 + 4i$, otrzymujemy:
+\[
+  \int_K \bigl(2\re(z) + i\im(z)\bigr)\dz = (2 + 4i)(4 + i) = (8 - 4) + i(2 + 16) = 4 + 18i.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_K \bigl(2\re(z) + i\im(z)\bigr)\dz = 4 + 18i.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_5_2}{Zadanie 5.2}{zad:zadanie_5_2}
+\krok{Krok 1. Podział całki na dwa odcinki łamanej}
+Funkcja $f(z) = \abs{z}^2 = x^2 + y^2$ jest ciągła, lecz nie jest holomorficzna (równania Cauchy'ego--Riemanna zachodzą jedynie w punkcie $z = 0$). Korzystamy z addytywności całki krzywoliniowej względem łuku kawałkami gładkiego $L = L_1 \cup L_2$:
+\[
+  \int_L \abs{z}^2 \dz = \int_{L_1} \abs{z}^2 \dz + \int_{L_2} \abs{z}^2 \dz.
+\]
+
+\krok{Krok 2. Obliczenie całki po odcinku $L_1$ (od $0$ do $2$)}
+Parametryzacja klasy $C^1$: $z_1(t) = t$ dla $t \in [0, 2]$, skąd $z_1'(t) = 1$ oraz $\abs{z_1(t)}^2 = t^2$. Zatem:
+\[
+  \int_{L_1} \abs{z}^2 \dz = \int_0^2 t^2 \cdot 1\dt = \left[\frac{t^3}{3}\right]_0^2 = \frac{8}{3}.
+\]
+
+\krok{Krok 3. Obliczenie całki po odcinku $L_2$ (od $2$ do $2 + 2i$) i zsumowanie}
+Parametryzacja klasy $C^1$: $z_2(t) = 2 + it$ dla $t \in [0, 2]$, skąd $z_2'(t) = i$ oraz $\abs{z_2(t)}^2 = 2^2 + t^2 = 4 + t^2$. Obliczamy całkę:
+\[
+  \int_{L_2} \abs{z}^2 \dz = \int_0^2 (4 + t^2)i\dt = i\left[4t + \frac{t^3}{3}\right]_0^2
+  = i\left(8 + \frac{8}{3}\right) = \frac{32}{3}i.
+\]
+Dodając oba wyniki, otrzymujemy:
+\[
+  \int_L \abs{z}^2 \dz = \frac{8}{3} + \frac{32}{3}i.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_L \abs{z}^2 \dz = \frac{8}{3} + \frac{32}{3}i.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_5_3}{Zadanie 5.3}{zad:zadanie_5_3}
+\krok{Krok 1. Parametryzacja półokręgu $\gamma$}
+Funkcja $f(z) = \conj{z}^2$ nie jest holomorficzna. Górny półokrąg $\gamma$ o środku w $0$ i promieniu $R = 2$, zorientowany dodatnio od $2$ do $-2$, parametryzujemy w klasie $C^1$ wzorem:
+\[
+  z(t) = 2e^{it}, \qquad t \in [0, \pi].
+\]
+Wówczas:
+\[
+  z'(t) = 2ie^{it}, \qquad \conj{z(t)} = 2e^{-it}, \qquad \conj{z(t)}^2 = 4e^{-2it}.
+\]
+
+\krok{Krok 2. Podstawienie do definicji i obliczenie całki}
+Z definicji całki krzywoliniowej zespolonej:
+\begin{align*}
+  \int_\gamma \conj{z}^2 \dz
+  &= \int_0^\pi 4e^{-2it} \cdot 2ie^{it}\dt
+  = 8i \int_0^\pi e^{-it}\dt \\
+  &= 8i \int_0^\pi (\cos t - i\sin t)\dt
+  = 8i \int_0^\pi \cos t\dt + 8 \int_0^\pi \sin t\dt.
+\end{align*}
+Obliczamy obie całki oznaczone:
+\[
+  \int_0^\pi \cos t\dt = \bigl[\sin t\bigr]_0^\pi = 0 - 0 = 0, \qquad
+  \int_0^\pi \sin t\dt = \bigl[-\cos t\bigr]_0^\pi = -(-1) - (-1) = 2.
+\]
+Stąd:
+\[
+  \int_\gamma \conj{z}^2 \dz = 8i \cdot 0 + 8 \cdot 2 = 16.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_\gamma \conj{z}^2 \dz = 16.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_5_4}{Zadanie 5.4}{zad:zadanie_5_4}
+\krok{Krok 1. Parametryzacja okręgu $C$}
+Funkcja $f(z) = \im(z)$ nie jest holomorficzna (więc mimo zamkniętego konturu nie można zastosować twierdzenia Cauchy'ego). Okrąg $C = \{z \in \C \colon \abs{z - 1} = 3\}$ skierowany dodatnio (przeciwnie do ruchu wskazówek zegara) parametryzujemy wzorem:
+\[
+  z(t) = 1 + 3e^{it} = (1 + 3\cos t) + 3i\sin t, \qquad t \in [0, 2\pi].
+\]
+Pochodna parametryzacji oraz część urojona wzdłuż okręgu wynoszą:
+\[
+  z'(t) = 3ie^{it} = 3i(\cos t + i\sin t) = -3\sin t + 3i\cos t, \qquad \im\bigl(z(t)\bigr) = 3\sin t.
+\]
+
+\krok{Krok 2. Obliczenie całki oznaczonej}
+Podstawiając do definicji całki krzywoliniowej:
+\begin{align*}
+  \oint_C \im(z)\dz
+  &= \int_0^{2\pi} (3\sin t)(-3\sin t + 3i\cos t)\dt \\
+  &= -9 \int_0^{2\pi} \sin^2 t\dt + 9i \int_0^{2\pi} \sin t \cos t\dt.
+\end{align*}
+Korzystamy ze wzorów $\sin^2 t = \frac{1 - \cos(2t)}{2}$ oraz $\sin t \cos t = \frac{1}{2}\sin(2t)$:
+\begin{align*}
+  \int_0^{2\pi} \sin^2 t\dt &= \int_0^{2\pi} \frac{1 - \cos(2t)}{2}\dt = \left[\frac{t}{2} - \frac{\sin(2t)}{4}\right]_0^{2\pi} = \pi - 0 = \pi, \\
+  \int_0^{2\pi} \sin t \cos t\dt &= \int_0^{2\pi} \frac{\sin(2t)}{2}\dt = \left[-\frac{\cos(2t)}{4}\right]_0^{2\pi} = -\frac{1}{4} + \frac{1}{4} = 0.
+\end{align*}
+Zatem:
+\[
+  \oint_C \im(z)\dz = -9 \cdot \pi + 9i \cdot 0 = -9\pi.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \im(z)\dz = -9\pi.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_5_5}{Zadanie 5.5}{zad:zadanie_5_5}
+\krok{Krok 1. Parametryzacja okręgu ze skierowaniem ujemnym}
+Funkcja $f(z) = z\conj{z}^2$ nie jest holomorficzna. Okrąg $C = \{z \in \C \colon \abs{z} = 2\}$ skierowany \textbf{zgodnie} z ruchem wskazówek zegara (ujemnie) parametryzujemy wzorem klasy $C^1$:
+\[
+  z(t) = 2e^{-it}, \qquad t \in [0, 2\pi].
+\]
+(Dla $t = 0$ punkt startowy to $2$, dla $t = \frac{\pi}{2}$ mamy $-2i$, więc ruch przebiega zgodnie ze wskazówkami zegara.) Wyznaczamy pochodną i sprzężenie:
+\[
+  z'(t) = -2ie^{-it}, \qquad \conj{z(t)} = 2e^{it}, \qquad \conj{z(t)}^2 = 4e^{2it}.
+\]
+
+\krok{Krok 2. Podstawienie do definicji i obliczenie całki}
+Wyrażenie podcałkowe przyjmuje niezwykle prostą postać stałą:
+\[
+  z(t)\conj{z(t)}^2 z'(t) = (2e^{-it})(4e^{2it})(-2ie^{-it}) = -16i\, e^{(-1 + 2 - 1)it} = -16i\, e^0 = -16i.
+\]
+Całkując po przedziale $[0, 2\pi]$, otrzymujemy:
+\[
+  \oint_C z\conj{z}^2 \dz = \int_0^{2\pi} (-16i)\dt = -16i \cdot 2\pi = -32\pi i.
+\]
+
+\begin{uwagabox}[Niezależna weryfikacja na okręgu $\abs{z} = 2$]
+Na okręgu $\abs{z} = 2$ zachodzi $z\conj{z} = 4$, więc $\conj{z} = \frac{4}{z}$ oraz $z\conj{z}^2 = 4\conj{z} = \frac{16}{z}$. Ponieważ okrąg $C$ jest zorientowany ujemnie ($C = -C^+$), mamy $\oint_C \frac{16}{z}\dz = -\oint_{C^+} \frac{16}{z}\dz = -16 \cdot 2\pi i = -32\pi i$, co potwierdza wynik.
+\end{uwagabox}
+
+\begin{odpbox}
+$\displaystyle\oint_C z\conj{z}^2 \dz = -32\pi i.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d4_1}{Zadanie D4.1}{zad:zadanie_d4_1}
+\krok{Krok 1. Sprawdzenie założeń twierdzenia całkowego Cauchy'ego i niezależności od drogi}
+Oznaczmy funkcję podcałkową przez
+\[
+  f(z) = z e^{z^2} + \frac{1}{(z - 2)^2}.
+\]
+Składnik $z e^{z^2}$ jest funkcją całkowitą (iloczyn wielomianu i złożenia funkcji wykładniczej z wielomianem), natomiast składnik $\frac{1}{(z-2)^2}$ jest funkcją wymierną o jedynym punkcie osobliwym $z = 2$. Ponieważ $\re(2) = 2 \wlr 1$, punkt $z = 2$ nie należy do półpłaszczyzny $D = \setof{z \in \C}{\re z < 1}$. Zatem funkcja $f$ jest holomorficzna na całym obszarze $D$.
+
+Ponadto półpłaszczyzna $D$ jest zbiorem otwartym i wypukłym, a więc w szczególności \textbf{obszarem jednospójnym}. Z twierdzenia całkowego Cauchy'ego (w wersji dla obszarów jednospójnych) wynika, że dla każdej krzywej zamkniętej kawałkami gładkiej $\Gamma \subset D$ zachodzi $\oint_{\Gamma} f(z)\dz = 0$. To z kolei jest równoważne niezależności całki $\int_{\gamma} f(z)\dz$ od wyboru drogi $\gamma \subset D$ łączącej ustalone punkty $z_0, z_1 \in D$, jak również istnieniu globalnej holomorficznej funkcji pierwotnej $F \colon D \to \C$ spełniającej $F'(z) = f(z)$ dla wszystkich $z \in D$.
+
+\krok{Krok 2. Wyznaczenie funkcji pierwotnej $F(z)$ w obszarze $D$}
+Wskazujemy bezpośrednio funkcję pierwotną $F$ na zbiorze $D$:
+\[
+  F(z) = \frac{1}{2}\, e^{z^2} - \frac{1}{z - 2}.
+\]
+Ponieważ $2 \notin D$, funkcja $F$ jest holomorficzna na całym $D$. Sprawdzamy przez bezpośrednie różniczkowanie, że $F'(z) = f(z)$ dla każdego $z \in D$:
+\[
+  F'(z) = \frac{1}{2} \cdot e^{z^2} \cdot (2z) - \left(-\frac{1}{(z - 2)^2}\right)
+  = z e^{z^2} + \frac{1}{(z - 2)^2} = f(z).
+\]
+
+\krok{Krok 3. Zastosowanie wzoru Newtona--Leibniza w $\C$}
+Oba końce krzywej, $z_0 = 0$ ($\re(0) = 0 < 1$) oraz $z_1 = i$ ($\re(i) = 0 < 1$), należą do obszaru $D$. Na mocy twierdzenia Newtona--Leibniza dla funkcji holomorficznych z pierwotną $F$ w $D$:
+\[
+  \int_{\gamma} f(z)\dz = F(z_1) - F(z_0) = F(i) - F(0).
+\]
+Obliczamy wartości $F(i)$ oraz $F(0)$:
+\begin{align*}
+  F(i) &= \frac{1}{2}\, e^{i^2} - \frac{1}{i - 2}
+  = \frac{1}{2}\, e^{-1} - \frac{1}{-2 + i} \cdot \frac{-2 - i}{-2 - i}
+  = \frac{1}{2e} - \frac{-2 - i}{(-2)^2 + 1^2}
+  = \frac{1}{2e} + \frac{2 + i}{5}, \\[4pt]
+  F(0) &= \frac{1}{2}\, e^{0} - \frac{1}{0 - 2} = \frac{1}{2} + \frac{1}{2} = 1.
+\end{align*}
+Odejmując oba wyniki, dostajemy:
+\[
+  \int_{\gamma} \left(z e^{z^2} + \frac{1}{(z-2)^2}\right)\dz
+  = \left(\frac{1}{2e} + \frac{2}{5} + \frac{1}{5}i\right) - 1
+  = \frac{1}{2e} - \frac{3}{5} + \frac{1}{5}i.
+\]
+
+\begin{odpbox}
+Całka nie zależy od wyboru drogi $\gamma \subset D$ (funkcja podcałkowa jest holomorficzna w jednospójnej półpłaszczyźnie $D$), a jej wartość wynosi:
+\[
+  \int_{\gamma} \left(z e^{z^2} + \frac{1}{(z-2)^2}\right)\dz = \frac{1}{2e} - \frac{3}{5} + \frac{1}{5}i.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d4_2}{Zadanie D4.2}{zad:zadanie_d4_2}
+\krok{Krok 1. Sprawdzenie ciągłości funkcji podcałkowej na łuku $\gamma_R$}
+Dla ustalonego $R > 1$ każdy punkt $z(t) = R e^{it}$ ($t \in [0, \pi]$) leży w górnej domkniętej półpłaszczyźnie w odległości $R > 1$ od zera. W szczególności:
+\begin{itemize}
+  \item $z(t)$ nie należy do linii cięcia $\setof{iy}{y \mlr 0}$, ponieważ $\im z(t) = R\sin t \wlr 0$ oraz $\abs{z(t)} = R > 0$; zatem $\gamma_R \subset \Omega$, gdzie gałąź $\log z$ jest holomorficzna (a w szczególności ciągła) i dla $z(t) = R e^{it}$ ($t \in [0, \pi] \subset (-\frac{\pi}{2}, \frac{3\pi}{2})$) zachodzi $\arg z(t) = t$, czyli $\log(R e^{it}) = \ln R + it$;
+  \item miejsca zerowe mianownika $z^2 + 1 = 0$ to $z = \pm i$, o module $\abs{\pm i} = 1 < R$, więc mianownik nie zeruje się na $\gamma_R$.
+\end{itemize}
+Wobec tego funkcja podcałkowa $f(z) = \frac{\log z}{z^2 + 1}$ jest ciągła na gładkiej krzywej $\gamma_R$, zatem całka $\int_{\gamma_R} f(z)\dz$ istnieje i można zastosować nierówność Darboux.
+
+\krok{Krok 2. Oszacowanie modułu funkcji podcałkowej na $\gamma_R$ i długości łuku}
+Dla dowolnego $z = R e^{it} \in \gamma_R$ ($t \in [0, \pi]$, $R > 1$):
+\begin{itemize}
+  \item \textbf{Oszacowanie licznika z góry:} korzystając z nierówności trójkąta (oraz z faktu, że $\ln R > 0$ dla $R > 1$ i $0 \mlr t \mlr \pi$), dostajemy
+  \[
+    \abs{\log z} = \abs{\ln R + it} = \sqrt{(\ln R)^2 + t^2} \mlr \abs{\ln R} + \abs{t} \mlr \ln R + \pi.
+  \]
+  \item \textbf{Oszacowanie mianownika z dołu:} z odwrotnej nierówności trójkąta dla $\abs{z} = R > 1$ mamy
+  \[
+    \abs{z^2 + 1} \wlr \abs{\abs{z}^2 - 1} = R^2 - 1 > 0.
+  \]
+\end{itemize}
+Łącząc oba oszacowania, uzyskujemy na całym półokręgu $\gamma_R$ górne ograniczenie modułu funkcji podcałkowej:
+\[
+  \abs{\frac{\log z}{z^2 + 1}} \mlr M_R := \frac{\ln R + \pi}{R^2 - 1}.
+\]
+Długość łuku $\gamma_R$ wynosi:
+\[
+  L_R = \ell(\gamma_R) = \int_0^{\pi} \abs{z'(t)}\dt = \int_0^{\pi} \abs{i R e^{it}}\dt = \int_0^{\pi} R\dt = \pi R.
+\]
+
+\krok{Krok 3. Zastosowanie nierówności Darboux i przejście do granicy $R \to \infty$}
+Na mocy nierówności Darboux (oszacowania $ML$):
+\[
+  0 \mlr \abs{\int_{\gamma_R} \frac{\log z}{z^2 + 1}\dz}
+  \mlr M_R \cdot L_R
+  = \frac{\ln R + \pi}{R^2 - 1} \cdot \pi R
+  = \frac{\pi\left(\dfrac{\ln R}{R} + \dfrac{\pi}{R}\right)}{1 - \dfrac{1}{R^2}}.
+\]
+Obliczamy granice przy $R \to \infty$: na mocy reguły de l'Hôpitala (symbol nieoznaczony $\frac{\infty}{\infty}$):
+\[
+  \lim_{R \to \infty} \frac{\ln R}{R} = \lim_{R \to \infty} \frac{1/R}{1} = 0.
+\]
+Ponadto $\lim_{R \to \infty} \frac{\pi}{R} = 0$ oraz $\lim_{R \to \infty} \left(1 - \frac{1}{R^2}\right) = 1$. Stąd prawa strona oszacowania dąży do $0$:
+\[
+  \lim_{R \to \infty} \frac{\pi\left(\frac{\ln R}{R} + \frac{\pi}{R}\right)}{1 - \frac{1}{R^2}} = \frac{\pi(0 + 0)}{1} = 0.
+\]
+Na mocy twierdzenia o trzech ciągach (funkcjach) wnioskujemy, że $\lim_{R \to \infty} \abs{\int_{\gamma_R} \frac{\log z}{z^2+1}\dz} = 0$, co jest równoważne tezie $\lim_{R \to \infty} \int_{\gamma_R} \frac{\log z}{z^2 + 1}\dz = 0$.
+
+\begin{odpbox}
+Wykazano za pomocą oszacowania Darboux $\abs{\int_{\gamma_R} \frac{\log z}{z^2+1}\dz} \mlr \frac{\pi R(\ln R + \pi)}{R^2 - 1} \xrightarrow{R\to\infty} 0$, że szukana granica wynosi $0$.
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d4_3}{Zadanie D4.3}{zad:zadanie_d4_3}
+\krok{Krok 1. Bezpośrednie obliczenie całek po $\gamma_1$ i $\gamma_2$ z definicji}
+Parametryzujemy oba półokręgi jako krzywe gładkie klasy $C^1$:
+\begin{itemize}
+  \item \textbf{Górny półokrąg $\gamma_1$ (od $1$ do $-1$):}
+  \[
+    z_1(t) = e^{it}, \qquad t \in [0, \pi], \qquad z_1'(t) = i e^{it}.
+  \]
+  Sprawdzamy końce: $z_1(0) = 1$, $z_1(\pi) = -1$, oraz dla $t \in (0, \pi)$ mamy $\im z_1(t) = \sin t > 0$. Podstawiamy do definicji całki krzywoliniowej:
+  \[
+    \int_{\gamma_1} \frac{\dz}{z} = \int_0^{\pi} \frac{1}{e^{it}} \cdot i e^{it}\dt = \int_0^{\pi} i\dt = \pi i.
+  \]
+  \item \textbf{Dolny półokrąg $\gamma_2$ (od $1$ do $-1$):}
+  \[
+    z_2(t) = e^{-it}, \qquad t \in [0, \pi], \qquad z_2'(t) = -i e^{-it}.
+  \]
+  Sprawdzamy końce: $z_2(0) = 1$, $z_2(\pi) = -1$, oraz dla $t \in (0, \pi)$ mamy $\im z_2(t) = -\sin t < 0$. Podstawiamy do definicji całki:
+  \[
+    \int_{\gamma_2} \frac{\dz}{z} = \int_0^{\pi} \frac{1}{e^{-it}} \cdot \bigl(-i e^{-it}\bigr)\dt = \int_0^{\pi} (-i)\dt = -\pi i.
+  \]
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Latex]
+  \draw[->] (-2.4,0) -- (2.2,0) node[right] {$\re z$};
+  \draw[->] (0,-1.8) -- (0,1.8) node[above] {$\im z$};
+  \draw[red!75!black,ultra thick] (-2.3,0) -- (0,0);
+  \node[red!75!black,below,font=\scriptsize] at (-1.75,-0.08) {cięcie $(-\infty,0]$};
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (1,0) arc (0:180:1);
+  \draw[green!55!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (1,0) arc (0:-180:1);
+  \node[blue!70!black,above right] at (0.65,0.85) {$\gamma_1$};
+  \node[green!55!black,below right] at (0.65,-0.85) {$\gamma_2$};
+  \fill[black] (1,0) circle (2pt) node[below right] {$1$};
+  \fill[black] (-1,0) circle (2pt) node[above left] {$-1$};
+  \fill[white] (0,0) circle (2.5pt);
+  \draw[red!75!black,thick] (0,0) circle (2.5pt);
+  \node[above right,font=\scriptsize] at (0.04,0.04) {$0$};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Wyjaśnienie zależności od drogi w $\C \setminus \{0\}$ i roli cięcia gałęzi}
+Otrzymaliśmy $\int_{\gamma_1} \frac{\dz}{z} = \pi i \neq -\pi i = \int_{\gamma_2} \frac{\dz}{z}$. Nie stoi to w sprzeczności z twierdzeniem całkowym Cauchy'ego, ponieważ obszar $\C \setminus \{0\}$ \textbf{nie jest jednospójny} (posiada ,,dziurę'' w punkcie $z = 0$).
+
+Różnica obu całek jest dokładnie całką po pełnym dodatnio zorientowanym okręgu jednostkowym $\Gamma = \gamma_1 \cup (-\gamma_2)$ obiegającym osobliwość $z = 0$:
+\[
+  \int_{\gamma_1} \frac{\dz}{z} - \int_{\gamma_2} \frac{\dz}{z} = \oint_{\abs{z}=1} \frac{\dz}{z} = 2\pi i \neq 0.
+\]
+Z tego właśnie powodu funkcja $f(z) = \frac{1}{z}$ \textbf{nie posiada} globalnej holomorficznej funkcji pierwotnej na całym obszarze $\C \setminus \{0\}$. Co więcej, punkt końcowy $z = -1$ leży dokładnie na półprostej cięcia $(-\infty, 0]$ gałęzi głównej logarytmu $\Log z$, wzdłuż której granica $\lim_{z\to -1, \im z > 0} \Log z = i\pi$ różni się o $2\pi i$ od granicy $\lim_{z\to -1, \im z < 0} \Log z = -i\pi$.
+
+\krok{Krok 3. Niezależność od drogi i obliczenie całki na płaszczyźnie rozciętej $\Omega = \C \setminus (-\infty, 0]$}
+Obszar $\Omega = \C \setminus (-\infty, 0]$ jest gwiaździsty względem punktu $z = 1$ (każdy odcinek łączący $1$ z dowolnym $z \in \Omega$ leży w $\Omega$), a więc jest \textbf{obszarem jednospójnym}. W obszarze $\Omega$ funkcja $f(z) = \frac{1}{z}$ jest holomorficzna oraz posiada jawną globalną funkcję pierwotną — gałąź główną logarytmu:
+\[
+  F(z) = \Log z = \ln\abs{z} + i\Arg z, \qquad \Arg z \in (-\pi, \pi),
+\]
+spełniającą $F'(z) = \frac{1}{z}$ dla każdego $z \in \Omega$. Dlatego dla dowolnej krzywej kawałkami gładkiej $\gamma \subset \Omega$ łączącej $z_0 = 1 \in \Omega$ z $z_1 = i \in \Omega$ całka nie zależy od wyboru drogi i wyraża się wzorem Newtona--Leibniza:
+\[
+  \int_{\gamma} \frac{\dz}{z} = \Log(i) - \Log(1)
+  = \left(\ln 1 + i\frac{\pi}{2}\right) - \bigl(\ln 1 + i \cdot 0\bigr) = \frac{\pi i}{2}.
+\]
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\displaystyle\int_{\gamma_1} \frac{\dz}{z} = \pi i$, \qquad $\displaystyle\int_{\gamma_2} \frac{\dz}{z} = -\pi i$.
+  \item Całki są różne, ponieważ $\C \setminus \{0\}$ nie jest obszarem jednospójnym (a pętla $\gamma_1 - \gamma_2$ otacza punkt osobliwy $z = 0$, przez co $1/z$ nie ma pierwotnej na całym $\C \setminus \{0\}$).
+  \item Na jednospójnym obszarze $\Omega = \C \setminus (-\infty, 0]$ pierwotną jest $\Log z$, stąd $\displaystyle\int_{\gamma} \frac{\dz}{z} = \frac{\pi i}{2}$ dla każdej krzywej $\gamma \subset \Omega$ od $1$ do $i$.
+\end{enumerate}
+\end{odpbox}

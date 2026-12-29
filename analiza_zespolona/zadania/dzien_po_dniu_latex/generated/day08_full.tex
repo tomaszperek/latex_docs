@@ -1,0 +1,450 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 8 ===
+\dzienBaner{8}{Wzór całkowy Cauchy'ego, szeregi potęgowe i Taylora}{Uogólnione wzory Cauchy'ego, tw.\ Weierstrassa, Cauchy--Hadamard, szereg Taylora, brzeg koła}{6.1--6.4, D5.1--D5.3 (7 zadań)}{Tydzień 2 --- Wzór Cauchy'ego i szeregi}
+
+\input{days_content/day08}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_6_1}
+\begin{zadbox}{Zadanie 6.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_6_1]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{2z}}{z^2 - 4}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 2} = 1$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_6_2}
+\begin{zadbox}{Zadanie 6.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_6_2]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 1} = 1$ skierowanym \textbf{zgodnie} z ruchem wskazówek zegara.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_6_3}
+\begin{zadbox}{Zadanie 6.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_6_3]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{iz}}{(z - i)^3 (z + 2i)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - i} = 2$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_6_4}
+\begin{zadbox}{Zadanie 6.4 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_6_4]{\color{white!90}Rozwiązanie $\to$}}}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z} = 2$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d5_1}
+\begin{zadbox}{Zadanie D5.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d5_1]{\color{white!90}Rozwiązanie $\to$}}}
+Wyznacz promień zbieżności $R$ oraz otwarte koło zbieżności szeregu potęgowego
+\[
+  \sum_{n=1}^{\infty} \frac{(z - 1 + 2i)^n}{n \cdot 3^n}.
+\]
+Zbadaj zbieżność tego szeregu w trzech punktach leżących na okręgu zbieżności: $z_1 = 4 - 2i$, $z_2 = -2 - 2i$ oraz $z_3 = 1 + i$.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d5_2}
+\begin{zadbox}{Zadanie D5.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d5_2]{\color{white!90}Rozwiązanie $\to$}}}
+Korzystając ze wzoru Cauchy'ego--Hadamarda, wyznacz promień zbieżności $R$ szeregu potęgowego $\sum_{n=0}^{\infty} a_n z^n$, którego współczynniki dane są wzorem
+\[
+  a_n = \begin{cases}
+    2^n, & \text{gdy } n \text{ jest parzyste}, \\
+    3^n, & \text{gdy } n \text{ jest nieparzyste}.
+  \end{cases}
+\]
+Wyjaśnij, dlaczego do tego szeregu nie można zastosować granicznej wersji kryterium d'Alemberta, oraz zbadaj zbieżność szeregu na całym okręgu $\abs{z} = R$.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d5_3}
+\begin{zadbox}{Zadanie D5.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d5_3]{\color{white!90}Rozwiązanie $\to$}}}
+Rozwiń funkcję wymierną
+\[
+  f(z) = \frac{1}{z^2 - 3z + 2}
+\]
+w szereg Taylora wokół punktu $z_0 = i$ (tzn.\ według potęg $(z - i)$). Wyznacz jawny wzór na współczynniki $c_n$ tego szeregu oraz określ jego dokładny promień zbieżności $R$ zarówno na podstawie położenia punktów osobliwych funkcji $f$, jak i bezpośrednio ze wzoru Cauchy'ego--Hadamarda.
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_6_1}{Zadanie 6.1}{zad:zadanie_6_1}
+\krok{Krok 1. Analiza konturu i położenia punktów osobliwych}
+Kontur $C = \{z \in \C \colon \abs{z - 2} = 1\}$ jest dodatnio zorientowanym okręgiem o środku $z_c = 2$ i promieniu $R = 1$. Mianownik rozkłada się na czynniki: $z^2 - 4 = (z - 2)(z + 2)$, więc jedynymi punktami osobliwymi funkcji podcałkowej są $z_1 = 2$ oraz $z_2 = -2$. Sprawdzamy ich odległości od środka okręgu $z_c = 2$:
+\begin{itemize}
+  \item dla $z_1 = 2$: $\abs{2 - 2} = 0 < 1$, więc $z_1 = 2$ leży \textbf{wewnątrz} okręgu $C$;
+  \item dla $z_2 = -2$: $\abs{-2 - 2} = 4 > 1$, więc $z_2 = -2$ leży \textbf{na zewnątrz} okręgu $C$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=Latex]
+  \draw[->] (-3.2,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-1.6) -- (0,1.6) node[above] {$\im z$};
+  \fill[blue!8] (2,0) circle (1cm);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.2 with {\arrow{>}},mark=at position 0.7 with {\arrow{>}}}] (2,0) circle (1cm);
+  \node[blue!70!black,above right] at (2.7,0.8) {$C: \abs{z-2}=1$};
+  \fill[red!75!black] (2,0) circle (2.5pt) node[below] {$z_1=2$ (wewn.)};
+  \fill[gray!70!black] (-2,0) circle (2.5pt) node[above] {$z_2=-2$ (zewn.)};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Sprawdzenie założeń i zastosowanie wzoru całkowego Cauchy'ego}
+Zapisujemy funkcję podcałkową w postaci:
+\[
+  \frac{e^{2z}}{z^2 - 4} = \frac{g(z)}{z - 2}, \qquad \text{gdzie} \quad g(z) := \frac{e^{2z}}{z + 2}.
+\]
+Funkcja $g$ jest holomorficzna na zbiorze otwartym $\Omega = \C \setminus \{-2\}$, który zawiera domknięte koło $\overline{D(2, 1)}$ (bo $-2 \notin \overline{D(2, 1)}$). Kontur $C = \partial D(2, 1)$ jest krzywą Jordana zorientowaną dodatnio, a punkt $z_1 = 2 \in D(2, 1)$. Na mocy wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{g(z)}{z - 2}\dz = 2\pi i \, g(2).
+\]
+Obliczamy $g(2)$:
+\[
+  g(2) = \frac{e^{2\cdot 2}}{2 + 2} = \frac{e^4}{4}.
+\]
+Stąd:
+\[
+  \oint_C \frac{e^{2z}}{z^2 - 4}\dz = 2\pi i \cdot \frac{e^4}{4} = \frac{\pi i e^4}{2}.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \frac{e^{2z}}{z^2 - 4}\dz = \frac{\pi i e^4}{2}.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_6_2}{Zadanie 6.2}{zad:zadanie_6_2}
+\krok{Krok 1. Położenie punktów osobliwych i orientacja konturu}
+Okrąg $C$ ma środek $z_c = 1$ i promień $R = 1$, lecz jest skierowany \textbf{ujemnie} (zgodnie z ruchem wskazówek zegara). Oznaczmy przez $C^+$ ten sam okrąg skierowany dodatnio (przeciwnie do ruchu wskazówek zegara); wówczas $\oint_C = -\oint_{C^+}$.
+
+Miejsca zerowe mianownika to $z_1 = 1$ oraz $z_2 = -1$. Sprawdzamy ich odległości od środka $z_c = 1$:
+\begin{itemize}
+  \item dla $z_1 = 1$: $\abs{1 - 1} = 0 < 1$, więc $z_1 = 1$ leży \textbf{wewnątrz} koła $D(1, 1)$;
+  \item dla $z_2 = -1$: $\abs{-1 - 1} = 2 > 1$, więc $z_2 = -1$ leży \textbf{na zewnątrz} domkniętego koła $\overline{D(1, 1)}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Latex]
+  \draw[->] (-2.4,0) -- (2.9,0) node[right] {$\re z$};
+  \draw[->] (0,-1.4) -- (0,1.5) node[above] {$\im z$};
+  \fill[blue!8] (1,0) circle (1cm);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.2 with {\arrow{<}},mark=at position 0.7 with {\arrow{<}}}] (1,0) circle (1cm);
+  \node[blue!70!black,above right,font=\small] at (1.7,0.75) {$C$ (zgodnie z wsk.)};
+  \fill[red!75!black] (1,0) circle (2.2pt);
+  \node[red!75!black,font=\scriptsize,align=center] at (1,-0.45) {$z_1=1$\\(wewn.)};
+  \fill[gray!70!black] (-1,0) circle (2.2pt);
+  \node[gray!70!black,font=\scriptsize,align=center] at (-1.15,0.48) {$z_2=-1$\\(zewn.)};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Zastosowanie wzoru całkowego Cauchy'ego dla pierwszej pochodnej}
+Zapisujemy funkcję podcałkową jako:
+\[
+  \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)} = \frac{g(z)}{(z - 1)^{1+1}}, \qquad \text{gdzie} \quad g(z) := \frac{\sin(\pi z)}{z + 1}.
+\]
+Funkcja $g$ jest holomorficzna na zbiorze otwartym $\Omega = \C \setminus \{-1\}$, zawierającym domknięte koło $\overline{D(1, 1)}$. Stosujemy uogólniony wzór całkowy Cauchy'ego (dla $n = 1$ i konturu $C^+$), pamiętając o znaku minus wynikającym z ujemnej orientacji $C$:
+\[
+  \oint_C \frac{g(z)}{(z - 1)^2}\dz = -\oint_{C^+} \frac{g(z)}{(z - 1)^2}\dz = -\frac{2\pi i}{1!}\, g'(1) = -2\pi i\, g'(1).
+\]
+
+\krok{Krok 3. Obliczenie pochodnej $g'(1)$ i wartości całki}
+Różniczkujemy $g(z) = \frac{\sin(\pi z)}{z + 1}$ ze wzoru na pochodną ilorazu (dla $z \neq -1$):
+\[
+  g'(z) = \frac{\pi\cos(\pi z)(z + 1) - \sin(\pi z)}{(z + 1)^2}.
+\]
+Podstawiając $z = 1$ (mamy $\cos(\pi) = -1$ oraz $\sin(\pi) = 0$):
+\[
+  g'(1) = \frac{\pi(-1)(1 + 1) - 0}{(1 + 1)^2} = \frac{-2\pi}{4} = -\frac{\pi}{2}.
+\]
+Ostatecznie:
+\[
+  \oint_C \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)}\dz = -2\pi i \cdot \left(-\frac{\pi}{2}\right) = \pi^2 i.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)}\dz = \pi^2 i.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_6_3}{Zadanie 6.3}{zad:zadanie_6_3}
+\krok{Krok 1. Analiza położenia punktów osobliwych względem konturu $C$}
+Kontur $C = \{z \in \C \colon \abs{z - i} = 2\}$ jest dodatnio zorientowanym okręgiem o środku $z_c = i$ i promieniu $R = 2$. Miejsca zerowe mianownika to $z_1 = i$ oraz $z_2 = -2i$:
+\begin{itemize}
+  \item dla $z_1 = i$: $\abs{i - i} = 0 < 2$, więc $z_1 = i$ leży \textbf{wewnątrz} koła $D(i, 2)$;
+  \item dla $z_2 = -2i$: $\abs{-2i - i} = \abs{-3i} = 3 > 2$, więc $z_2 = -2i$ leży \textbf{na zewnątrz} koła $\overline{D(i, 2)}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68,>=Latex]
+  \draw[->] (-3.2,0) -- (3.2,0) node[right] {$\re z$};
+  \draw[->] (0,-2.8) -- (0,3.6) node[above] {$\im z$};
+  \fill[blue!8] (0,1) circle (2cm);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.18 with {\arrow{>}},mark=at position 0.68 with {\arrow{>}}}] (0,1) circle (2cm);
+  \node[blue!70!black,above right] at (1.5,2.5) {$C: \abs{z-i}=2$};
+  \fill[red!75!black] (0,1) circle (2.8pt) node[right] {$z_1=i$ (wewn.)};
+  \fill[gray!70!black] (0,-2) circle (2.8pt) node[right] {$z_2=-2i$ (zewn.)};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Zastosowanie wzoru całkowego Cauchy'ego dla drugiej pochodnej}
+Zapisujemy funkcję podcałkową jako:
+\[
+  \frac{e^{iz}}{(z - i)^3 (z + 2i)} = \frac{g(z)}{(z - i)^{2+1}}, \qquad \text{gdzie} \quad g(z) := \frac{e^{iz}}{z + 2i}.
+\]
+Funkcja $g$ jest holomorficzna na zbiorze otwartym $\Omega = \C \setminus \{-2i\} \supset \overline{D(i, 2)}$. Ponieważ $C = \partial D(i, 2)$ jest dodatnio zorientowanym okręgiem, z uogólnionego wzoru całkowego Cauchy'ego dla $n = 2$ mamy:
+\[
+  \oint_C \frac{g(z)}{(z - i)^3}\dz = \frac{2\pi i}{2!}\, g''(i) = \pi i\, g''(i).
+\]
+
+\krok{Krok 3. Obliczenie $g''(i)$ ze wzoru Leibniza i wartości całki}
+Zapiszmy $g(z) = h(z)\,p(z)$, gdzie $h(z) = e^{iz}$ oraz $p(z) = (z + 2i)^{-1}$. Obliczamy kolejno pochodne obu czynników:
+\begin{align*}
+  h(z) &= e^{iz}, & h'(z) &= ie^{iz}, & h''(z) &= i^2 e^{iz} = -e^{iz}, \\
+  p(z) &= (z + 2i)^{-1}, & p'(z) &= -(z + 2i)^{-2}, & p''(z) &= 2(z + 2i)^{-3}.
+\end{align*}
+Wyznaczamy wartości w punkcie $z = i$ (gdzie $i\cdot i = -1$, więc $e^{i\cdot i} = e^{-1}$, oraz $z + 2i = 3i$):
+\begin{align*}
+  h(i) &= e^{-1}, & h'(i) &= i e^{-1}, & h''(i) &= -e^{-1}, \\
+  p(i) &= \frac{1}{3i} = -\frac{i}{3}, & p'(i) &= -\frac{1}{(3i)^2} = \frac{1}{9}, & p''(i) &= \frac{2}{(3i)^3} = \frac{2}{-27i} = \frac{2i}{27}.
+\end{align*}
+Ze wzoru Leibniza $g''(i) = h''(i)p(i) + 2h'(i)p'(i) + h(i)p''(i)$ otrzymujemy:
+\begin{align*}
+  g''(i) &= (-e^{-1})\!\left(-\frac{i}{3}\right) + 2(i e^{-1})\!\left(\frac{1}{9}\right) + (e^{-1})\!\left(\frac{2i}{27}\right) \\
+  &= i e^{-1}\left(\frac{1}{3} + \frac{2}{9} + \frac{2}{27}\right)
+  = i e^{-1}\cdot\frac{9 + 6 + 2}{27} = \frac{17i}{27e}.
+\end{align*}
+Mnożąc przez $\pi i$ (pamiętając, że $i^2 = -1$):
+\[
+  \oint_C \frac{e^{iz}}{(z - i)^3 (z + 2i)}\dz = \pi i \cdot \frac{17i}{27e} = -\frac{17\pi}{27e}.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \frac{e^{iz}}{(z - i)^3 (z + 2i)}\dz = -\frac{17\pi}{27e}.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_6_4}{Zadanie 6.4}{zad:zadanie_6_4}
+\krok{Krok 1. Położenie punktów osobliwych}
+Kontur $C = \{z \in \C \colon \abs{z} = 2\}$ jest dodatnio zorientowanym okręgiem o środku w $0$ i promieniu $R = 2$. Mianownik zeruje się w punktach $z_1 = i$ oraz $z_2 = -i$. Sprawdzamy ich moduły:
+\[
+  \abs{i} = 1 < 2, \qquad \abs{-i} = 1 < 2.
+\]
+Oba punkty osobliwe $z_1 = i$ oraz $z_2 = -i$ leżą \textbf{wewnątrz} okręgu $C$. Nie możemy więc od razu wyłączyć jednego czynnika do holomorficznej funkcji $g(z)$ na całym $\overline{D(0, 2)}$ — najpierw rozdzielimy bieguny przez rozkład na ułamki proste.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=Latex]
+  \draw[->] (-2.8,0) -- (2.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.6) -- (0,2.6) node[above] {$\im z$};
+  \fill[blue!8] (0,0) circle (2cm);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.18 with {\arrow{>}},mark=at position 0.68 with {\arrow{>}}}] (0,0) circle (2cm);
+  \node[blue!70!black,above right] at (1.4,1.5) {$C: \abs{z}=2$};
+  \fill[red!75!black] (0,1) circle (2.6pt) node[right] {$z_1=i$ (wewn.)};
+  \fill[red!75!black] (0,-1) circle (2.6pt) node[right] {$z_2=-i$ (wewn.)};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Rozkład na ułamki proste i dwukrotne zastosowanie wzoru całkowego Cauchy'ego}
+Dla każdego $z \in \C \setminus \{i, -i\}$ zachodzi rozkład:
+\[
+  \frac{1}{(z - i)(z + i)} = \frac{1}{2i}\left(\frac{1}{z - i} - \frac{1}{z + i}\right),
+\]
+ponieważ $\frac{1}{z-i} - \frac{1}{z+i} = \frac{(z+i) - (z-i)}{(z-i)(z+i)} = \frac{2i}{(z-i)(z+i)}$. Z liniowości całki krzywoliniowej otrzymujemy:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz
+  = \frac{1}{2i} \oint_C \frac{e^{\frac{\pi}{2} z}}{z - i}\dz
+  - \frac{1}{2i} \oint_C \frac{e^{\frac{\pi}{2} z}}{z + i}\dz.
+\]
+Funkcja $g(z) = e^{\frac{\pi}{2} z}$ jest funkcją całkowitą, więc jest holomorficzna w szczególności na zbiorze otwartym zawierającym $\overline{D(0, 2)}$. Ponieważ $i \in D(0, 2)$, $-i \in D(0, 2)$, a okrąg $C$ jest skierowany dodatnio, do obu całek stosujemy wzór całkowy Cauchy'ego:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{z - i}\dz = 2\pi i \, e^{\frac{\pi}{2} i}, \qquad
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{z + i}\dz = 2\pi i \, e^{-\frac{\pi}{2} i}.
+\]
+
+\krok{Krok 3. Obliczenie końcowej wartości}
+Korzystając ze wzoru Eulera, mamy $e^{i\frac{\pi}{2}} = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2} = i$ oraz $e^{-i\frac{\pi}{2}} = -i$. Podstawiając do poprzedniej równości:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz
+  = \frac{1}{2i}\bigl(2\pi i \cdot i - 2\pi i \cdot (-i)\bigr)
+  = \pi\bigl(i - (-i)\bigr) = 2\pi i.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz = 2\pi i.$
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d5_1}{Zadanie D5.1}{zad:zadanie_d5_1}
+\krok{Krok 1. Wyznaczenie środka, promienia i koła zbieżności}
+Szereg ma postać $\sum_{n=1}^{\infty} a_n (z - z_0)^n$ o środku $z_0 = 1 - 2i$ oraz współczynnikach $a_n = \frac{1}{n \cdot 3^n}$ ($n \wlr 1$). Stosujemy wzór Cauchy'ego--Hadamarda:
+\[
+  \frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{\abs{a_n}}
+  = \limsup_{n \to \infty} \sqrt[n]{\frac{1}{n \cdot 3^n}}
+  = \lim_{n \to \infty} \frac{1}{\sqrt[n]{n} \cdot 3}
+  = \frac{1}{1 \cdot 3} = \frac{1}{3},
+\]
+ponieważ $\lim_{n\to\infty} \sqrt[n]{n} = 1$. Zatem promień zbieżności wynosi $R = 3$, a otwartym kołem zbieżności (w którym szereg jest zbieżny bezwzględnie, a na każdym podzbiorze zwartym — jednostajnie) jest:
+\[
+  D(1 - 2i, 3) = \setof{z \in \C}{\abs{z - (1 - 2i)} < 3} = \setof{z \in \C}{\abs{z - 1 + 2i} < 3}.
+\]
+
+\krok{Krok 2. Badanie zbieżności w trzech punktach okręgu $\abs{z - (1 - 2i)} = 3$}
+Sprawdzamy najpierw, że wszystkie trzy punkty leżą istotnie na okręgu zbieżności, a następnie podstawiamy je do szeregu:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Punkt $z_1 = 4 - 2i$:} mamy $z_1 - z_0 = (4 - 2i) - (1 - 2i) = 3$, więc $\abs{z_1 - z_0} = 3$. Szereg przyjmuje postać:
+  \[
+    \sum_{n=1}^{\infty} \frac{3^n}{n \cdot 3^n} = \sum_{n=1}^{\infty} \frac{1}{n}.
+  \]
+  Jest to szereg harmoniczny, który jest \textbf{rozbieżny} (do $+\infty$).
+
+  \item \textbf{Punkt $z_2 = -2 - 2i$:} mamy $z_2 - z_0 = (-2 - 2i) - (1 - 2i) = -3$, więc $\abs{z_2 - z_0} = 3$. Szereg przyjmuje postać:
+  \[
+    \sum_{n=1}^{\infty} \frac{(-3)^n}{n \cdot 3^n} = \sum_{n=1}^{\infty} \frac{(-1)^n}{n}.
+  \]
+  Ciąg $b_n = \frac{1}{n}$ jest dodatni, malejący i spełnia $\lim_{n\to\infty} b_n = 0$. Na mocy kryterium Leibniza dla szeregów naprzemiennych szereg ten jest \textbf{zbieżny} (warunkowo, gdyż szereg modułów $\sum_{n=1}^{\infty} \frac{1}{n}$ jest rozbieżny).
+
+  \item \textbf{Punkt $z_3 = 1 + i$:} mamy $z_3 - z_0 = (1 + i) - (1 - 2i) = 3i$, więc $\abs{z_3 - z_0} = 3$. Szereg przyjmuje postać:
+  \[
+    \sum_{n=1}^{\infty} \frac{(3i)^n}{n \cdot 3^n} = \sum_{n=1}^{\infty} \frac{i^n}{n}.
+  \]
+  Zastosujemy kryterium Dirichleta dla szeregów zespolonych $\sum_{n=1}^{\infty} u_n v_n$ z $u_n = i^n$ oraz $v_n = \frac{1}{n}$:
+  \begin{itemize}
+    \item sumy częściowe ciągu $u_n = i^n$ są wspólnie ograniczone, ponieważ dla każdego $N \wlr 1$:
+    \[
+      \abs{\sum_{k=1}^{N} i^k} = \abs{i \cdot \frac{1 - i^N}{1 - i}}
+      \mlr \frac{\abs{i}\bigl(1 + \abs{i}^N\bigr)}{\abs{1 - i}} = \frac{2}{\sqrt{2}} = \sqrt{2};
+    \]
+    \item ciąg rzeczywisty $v_n = \frac{1}{n}$ jest monotonicznie malejący do zera.
+  \end{itemize}
+  Z kryterium Dirichleta wynika, że szereg $\sum_{n=1}^{\infty} \frac{i^n}{n}$ jest \textbf{zbieżny} (warunkowo, gdyż szereg modułów $\sum_{n=1}^{\infty} \frac{1}{n}$ jest rozbieżny do $+\infty$).
+\end{enumerate}
+
+\begin{uwagabox}[Alternatywne badanie zbieżności dla $z_3 = 1 + i$ przez rozdział na $\re$ i $\im$]
+Rozdzielając wyrazy parzyste i nieparzyste, mamy:
+\[
+  \sum_{n=1}^{\infty} \frac{i^n}{n} = \sum_{k=1}^{\infty} \frac{(-1)^k}{2k} + i \sum_{k=0}^{\infty} \frac{(-1)^k}{2k + 1}.
+\]
+Oba szeregi rzeczywiste spełniają założenia kryterium Leibniza, więc oba są zbieżne, a zatem zbieżny jest cały szereg zespolony.
+\end{uwagabox}
+
+\begin{odpbox}
+Promień zbieżności $R = 3$, koło zbieżności $D(1 - 2i, 3) = \setof{z \in \C}{\abs{z - 1 + 2i} < 3}$.\\
+Na brzegu: w punkcie $z_1 = 4 - 2i$ szereg jest \textbf{rozbieżny}, natomiast w punktach $z_2 = -2 - 2i$ oraz $z_3 = 1 + i$ jest \textbf{zbieżny warunkowo}.
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d5_2}{Zadanie D5.2}{zad:zadanie_d5_2}
+\krok{Krok 1. Wyznaczenie promienia zbieżności ze wzoru Cauchy'ego--Hadamarda}
+Dla $n \wlr 1$ obliczamy $\sqrt[n]{\abs{a_n}}$:
+\[
+  \sqrt[n]{\abs{a_n}} = \begin{cases}
+    \sqrt[n]{2^n} = 2, & \text{gdy } n \text{ jest parzyste}, \\
+    \sqrt[n]{3^n} = 3, & \text{gdy } n \text{ jest nieparzyste}.
+  \end{cases}
+\]
+Ciąg $(\sqrt[n]{\abs{a_n}})_{n \wlr 1}$ ma dokładnie dwa punkty skupienia: $2$ (dla podciągu indeksów parzystych) oraz $3$ (dla podciągu indeksów nieparzystych). Jego granicą górną jest największy z punktów skupienia:
+\[
+  \frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{\abs{a_n}} = \max\{2, 3\} = 3.
+\]
+Stąd promień zbieżności wynosi:
+\[
+  R = \frac{1}{3}.
+\]
+
+\krok{Krok 2. Dlaczego graniczna wersja kryterium d'Alemberta nie ma zastosowania}
+Sprawdzamy ilorazy kolejnych współczynników $\abs{\frac{a_{n+1}}{a_n}}$:
+\begin{itemize}
+  \item dla $n = 2k$ (parzystego): $\abs{\dfrac{a_{2k+1}}{a_{2k}}} = \dfrac{3^{2k+1}}{2^{2k}} = 3 \cdot \left(\dfrac{3}{2}\right)^{2k} \xrightarrow{k \to \infty} +\infty$;
+  \item dla $n = 2k + 1$ (nieparzystego): $\abs{\dfrac{a_{2k+2}}{a_{2k+1}}} = \dfrac{2^{2k+2}}{3^{2k+1}} = 2 \cdot \left(\dfrac{2}{3}\right)^{2k+1} \xrightarrow{k \to \infty} 0$.
+\end{itemize}
+Ponieważ podciągi parzysty i nieparzysty ilorazów $\abs{a_{n+1}/a_n}$ dążą do różnych granic ($+\infty$ oraz $0$), granica $\lim_{n\to\infty} \abs{\frac{a_{n+1}}{a_n}}$ \textbf{nie istnieje}. Graniczna postać kryterium d'Alemberta ($R = \lim_{n\to\infty}\abs{\frac{a_n}{a_{n+1}}}$) nie może więc zostać zastosowana, w przeciwieństwie do uniwersalnego wzoru Cauchy'ego--Hadamarda z $\limsup$.
+
+\krok{Krok 3. Badanie zbieżności na okręgu $\abs{z} = \frac{1}{3}$}
+Niech $z \in \C$ będzie dowolnym punktem spełniającym $\abs{z} = R = \frac{1}{3}$. Dla każdego nieparzystego indeksu $n = 2k + 1$ ($k = 0, 1, 2, \dots$) moduł wyrazu ogólnego szeregu wynosi:
+\[
+  \abs{a_{2k+1} z^{2k+1}} = 3^{2k+1} \cdot \abs{z}^{2k+1} = 3^{2k+1} \cdot \left(\frac{1}{3}\right)^{2k+1} = 1.
+\]
+Zatem ciąg wyrazów ogólnych $a_n z^n$ posiada podciąg o module stale równym $1$, skąd wynika, że $\lim_{n\to\infty} a_n z^n \neq 0$. Nie jest spełniony warunek konieczny zbieżności szeregu, więc szereg jest \textbf{rozbieżny w każdym punkcie okręgu} $\abs{z} = \frac{1}{3}$.
+
+\begin{uwagabox}[Postać zamknięta sumy szeregu dla $\abs{z} < \frac{1}{3}$]
+Rozbijając szereg na sumę po indeksach parzystych i nieparzystych (zbieżnych bezwzględnie dla $\abs{z} < \frac{1}{3}$), dostajemy dwa szeregi geometryczne:
+\[
+  \sum_{n=0}^{\infty} a_n z^n
+  = \sum_{k=0}^{\infty} (2z)^{2k} + \sum_{k=0}^{\infty} (3z)^{2k+1}
+  = \frac{1}{1 - 4z^2} + \frac{3z}{1 - 9z^2}.
+\]
+Najbliższe zera bieguny sumy leżą w punktach $z = \pm \frac{1}{3}$, co niezależnie potwierdza $R = \frac{1}{3}$.
+\end{uwagabox}
+
+\begin{odpbox}
+Promień zbieżności wynosi $R = \dfrac{1}{3}$. Granica $\lim_{n\to\infty} \abs{a_{n+1}/a_n}$ nie istnieje (ilorazy oscylują między $0$ a $+\infty$), dlatego kryterium d'Alemberta nie działa. Na całym okręgu $\abs{z} = \dfrac{1}{3}$ szereg jest \textbf{rozbieżny} (nie spełnia warunku koniecznego).
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d5_3}{Zadanie D5.3}{zad:zadanie_d5_3}
+\krok{Krok 1. Rozkład na ułamki proste i wyznaczenie promienia zbieżności z położenia osobliwości}
+Rozkładamy mianownik na czynniki liniowe:
+\[
+  z^2 - 3z + 2 = (z - 1)(z - 2).
+\]
+Stąd natychmiast otrzymujemy rozkład na ułamki proste:
+\[
+  f(z) = \frac{1}{(z - 1)(z - 2)} = \frac{1}{z - 2} - \frac{1}{z - 1}.
+\]
+Sprawdzenie: $\frac{1}{z-2} - \frac{1}{z-1} = \frac{(z-1) - (z-2)}{(z-1)(z-2)} = \frac{1}{(z-1)(z-2)}$.
+
+Funkcja $f$ jest holomorficzna w $\C \setminus \{1, 2\}$ i posiada bieguny proste w punktach $z_1 = 1$ oraz $z_2 = 2$. Na mocy twierdzenia o szeregu Taylora promień zbieżności rozwinięcia wokół punktu regularnego $z_0 = i$ jest równy odległości $z_0$ od najbliższego punktu osobliwego (ponieważ na okręgu przechodzącym przez najbliższy biegun funkcja nie daje się przedłużyć holomorficznie). Obliczamy odległości $z_0 = i$ od obu biegunów:
+\[
+  \abs{1 - i} = \sqrt{1^2 + (-1)^2} = \sqrt{2}, \qquad
+  \abs{2 - i} = \sqrt{2^2 + (-1)^2} = \sqrt{5}.
+\]
+Ponieważ $\sqrt{2} < \sqrt{5}$, najbliższym punktem osobliwym jest $z_1 = 1$, zatem dokładny promień zbieżności wynosi:
+\[
+  R = \min\{\sqrt{2}, \sqrt{5}\} = \sqrt{2}.
+\]
+
+\krok{Krok 2. Rozwinięcie każdego z ułamków prostych według potęg $(z - i)$}
+Wprowadzamy zmienną pomocniczą $w = z - i$ (czyli $z = w + i$). Korzystamy z rozwinięcia szeregu geometrycznego $\frac{1}{1 - q} = \sum_{n=0}^{\infty} q^n$, zbieżnego dokładnie dla $\abs{q} < 1$:
+\begin{itemize}
+  \item \textbf{Składnik $-\dfrac{1}{z - 1}$:}
+  \[
+    -\frac{1}{z - 1} = -\frac{1}{w + i - 1} = \frac{1}{(1 - i) - w}
+    = \frac{1}{1 - i} \cdot \frac{1}{1 - \dfrac{w}{1 - i}}
+    = \sum_{n=0}^{\infty} \frac{w^n}{(1 - i)^{n+1}}
+    = \sum_{n=0}^{\infty} \frac{(z - i)^n}{(1 - i)^{n+1}},
+  \]
+  co zachodzi dla $\abs{\frac{w}{1 - i}} < 1 \iff \abs{z - i} < \abs{1 - i} = \sqrt{2}$.
+
+  \item \textbf{Składnik $\dfrac{1}{z - 2}$:}
+  \[
+    \frac{1}{z - 2} = \frac{1}{w + i - 2} = -\frac{1}{(2 - i) - w}
+    = -\frac{1}{2 - i} \cdot \frac{1}{1 - \dfrac{w}{2 - i}}
+    = -\sum_{n=0}^{\infty} \frac{w^n}{(2 - i)^{n+1}}
+    = -\sum_{n=0}^{\infty} \frac{(z - i)^n}{(2 - i)^{n+1}},
+  \]
+  co zachodzi dla $\abs{\frac{w}{2 - i}} < 1 \iff \abs{z - i} < \abs{2 - i} = \sqrt{5}$.
+\end{itemize}
+
+\krok{Krok 3. Złożenie szeregu Taylora i weryfikacja promienia ze wzoru Cauchy'ego--Hadamarda}
+Na części wspólnej obu kół zbieżności, czyli w kole $\abs{z - i} < \sqrt{2}$, oba szeregi są zbieżne jednocześnie, więc dodając je wyraz po wyrazie otrzymujemy (jedyne) rozwinięcie Taylora:
+\[
+  f(z) = \sum_{n=0}^{\infty} c_n (z - i)^n, \qquad
+  c_n = \frac{1}{(1 - i)^{n+1}} - \frac{1}{(2 - i)^{n+1}}.
+\]
+Zweryfikujmy teraz bezpośrednio ze wzoru Cauchy'ego--Hadamarda, że promień zbieżności wynosi dokładnie $\sqrt{2}$. Wyłączamy z $c_n$ wyraz dominujący $(1 - i)^{-(n+1)}$:
+\[
+  \abs{c_n} = \frac{1}{\abs{1 - i}^{n+1}} \cdot \abs{1 - \left(\frac{1 - i}{2 - i}\right)^{n+1}}
+  = \frac{1}{(\sqrt{2})^{n+1}} \cdot \abs{1 - \left(\frac{1 - i}{2 - i}\right)^{n+1}}.
+\]
+Ponieważ $\abs{\frac{1 - i}{2 - i}} = \frac{\sqrt{2}}{\sqrt{5}} < 1$, zachodzi $\lim_{n\to\infty} \left(\frac{1 - i}{2 - i}\right)^{n+1} = 0$, a stąd dla dostatecznie dużych $n$ drugi czynnik dąży do $1$. Zatem:
+\[
+  \lim_{n \to \infty} \sqrt[n]{\abs{c_n}}
+  = \lim_{n \to \infty} \frac{1}{\sqrt{2} \cdot 2^{\frac{1}{2n}}} \cdot \abs{1 - \left(\frac{1 - i}{2 - i}\right)^{n+1}}^{1/n}
+  = \frac{1}{\sqrt{2}} \cdot 1 \cdot 1 = \frac{1}{\sqrt{2}}.
+\]
+Ostatecznie $R = \frac{1}{1/\sqrt{2}} = \sqrt{2}$, w pełnej zgodności z interpretacją geometryczną.
+
+\begin{odpbox}
+Rozwinięcie Taylora funkcji $f$ wokół $z_0 = i$ ma postać:
+\[
+  f(z) = \sum_{n=0}^{\infty} \left(\frac{1}{(1 - i)^{n+1}} - \frac{1}{(2 - i)^{n+1}}\right)(z - i)^n,
+\]
+a jego dokładny promień zbieżności wynosi $R = \sqrt{2}$ (odległość $z_0 = i$ od najbliższego bieguna $z_1 = 1$).
+\end{odpbox}

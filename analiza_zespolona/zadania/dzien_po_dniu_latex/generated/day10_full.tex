@@ -1,0 +1,400 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 10 ===
+\dzienBaner{10}{Szeregi Laurenta (\texorpdfstring{$z_0 \neq 0$}{z0 != 0}), punkty osobliwe i residua w \texorpdfstring{$\C$}{C}}{Laurent wokół $z_0 \neq 0$, klasyfikacja osobliwości, Sochocki, zera a bieguny, wzory na residua}{7.3--7.4, 8.1--8.4, D7.1 (7 zadań)}{Tydzień 2 --- Osobliwości i residua}
+
+\input{days_content/day10}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_7_3}
+\begin{zadbox}{Zadanie 7.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_7_3]{\color{white!90}Rozwiązanie $\to$}}}
+Rozwiń funkcję $f(z)$ w szereg Laurenta o środku w punkcie $z_0 = 1$ na pierścieniu $P$:
+\[
+  f(z) = \frac{1}{(z - 2)(z + 3)}, \qquad P \colon 1 < \abs{z - 1} < 4.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_7_4}
+\begin{zadbox}{Zadanie 7.4 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_7_4]{\color{white!90}Rozwiązanie $\to$}}}
+Rozwiń funkcję $f(z)$ w szereg Laurenta o środku w punkcie $z_0 = -2$ na pierścieniu $P$:
+\[
+  f(z) = \frac{z}{(z + 2)^2 (z - 3)}, \qquad P \colon 0 < \abs{z + 2} < 5.
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_8_1}
+\begin{zadbox}{Zadanie 8.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_8_1]{\color{white!90}Rozwiązanie $\to$}}}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{\sin(\pi z)}{z(z - 1)^2 (2z - 1)},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_8_2}
+\begin{zadbox}{Zadanie 8.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_8_2]{\color{white!90}Rozwiązanie $\to$}}}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{e^z (1 - \cos z)}{z^4},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_8_3}
+\begin{zadbox}{Zadanie 8.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_8_3]{\color{white!90}Rozwiązanie $\to$}}}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{e^z}{(z - 1)^3 (z + 1)},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_8_4}
+\begin{zadbox}{Zadanie 8.4 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_8_4]{\color{white!90}Rozwiązanie $\to$}}}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = (z^2 + 3z)\sin\!\left(\frac{1}{z}\right),
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_d7_1}
+\begin{zadbox}{Zadanie D7.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_d7_1]{\color{white!90}Rozwiązanie $\to$}}}
+Sklasyfikuj izolowany punkt osobliwy $z_0 = 0$ każdej z poniższych funkcji, wyznaczając jej jawne rozwinięcie w szereg Laurenta w pierścieniu $0 < \abs{z} < \infty$ oraz obliczając $\Res_{z=0} f_j$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_1(z) = \dfrac{1 - \cos z}{z^2}$,
+  \item $f_2(z) = z^2 e^{1/z}$,
+  \item $f_3(z) = \sin\!\left(\dfrac{1}{z}\right)$.
+\end{enumerate}
+Dla funkcji $f_3$ wskaż ponadto (jako ilustrację twierdzenia Sochockiego / Casoratiego--Weierstrassa) dwa ciągi $a_n \to 0$ i $b_n \to 0$ o różnych skończonych granicach $\lim_{n\to\infty} f_3(a_n) \neq \lim_{n\to\infty} f_3(b_n)$, oraz ciąg $c_n \to 0$, dla którego $\lim_{n\to\infty} \abs{f_3(c_n)} = +\infty$.
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_7_3}{Zadanie 7.3}{zad:zadanie_7_3}
+\krok{Krok 1. Przesunięcie zmiennej do środka $z_0 = 1$ i rozkład na ułamki proste}
+Wprowadzamy nową zmienną $w := z - 1$, skąd $z = w + 1$. Pierścień $P$ odpowiada w zmiennej $w$ pierścieniowi $1 < \abs{w} < 4$, natomiast czynniki mianownika przyjmują postać:
+\[
+  z - 2 = (w + 1) - 2 = w - 1, \qquad z + 3 = (w + 1) + 3 = w + 4.
+\]
+Funkcja $f$ ma zatem w zmiennej $w$ bieguny $w_1 = 1$ ($\abs{w_1} = 1$) oraz $w_2 = -4$ ($\abs{w_2} = 4$), a na otwartym pierścieniu $1 < \abs{w} < 4$ jest holomorficzna. Rozkładamy na ułamki proste:
+\[
+  \frac{1}{(w - 1)(w + 4)} = \frac{A}{w - 1} + \frac{B}{w + 4}
+  \iff 1 = A(w + 4) + B(w - 1).
+\]
+Podstawiając $w = 1$ dostajemy $1 = 5A \implies A = \frac{1}{5}$; podstawiając $w = -4$ dostajemy $1 = -5B \implies B = -\frac{1}{5}$. Zatem:
+\[
+  f(w + 1) = \frac{1}{5}\cdot\frac{1}{w - 1} - \frac{1}{5}\cdot\frac{1}{w + 4}.
+\]
+
+\krok{Krok 2. Rozwinięcie każdego składnika w szereg geometryczny dla $1 < \abs{w} < 4$}
+Dla $1 < \abs{w} < 4$ mamy $\abs{\frac{1}{w}} < 1$ oraz $\abs{-\frac{w}{4}} < 1$:
+\begin{align*}
+  \frac{1}{w - 1} &= \frac{1}{w\left(1 - \frac{1}{w}\right)} = \frac{1}{w}\sum_{n=0}^{\infty} w^{-n} = \sum_{k=1}^{\infty} w^{-k} && (\abs{w} > 1), \\[6pt]
+  \frac{1}{w + 4} &= \frac{1}{4\left(1 - \left(-\frac{w}{4}\right)\right)} = \frac{1}{4}\sum_{n=0}^{\infty} \left(-\frac{w}{4}\right)^n = \sum_{n=0}^{\infty} \frac{(-1)^n}{4^{n+1}}\, w^n && (\abs{w} < 4).
+\end{align*}
+
+\krok{Krok 3. Powrót do zmiennej $z$ ($w = z - 1$)}
+Łącząc oba szeregi i podstawiając $w = z - 1$, otrzymujemy jednoznaczne rozwinięcie Laurenta na pierścieniu $P$:
+\[
+  f(z) = \frac{1}{5}\sum_{k=1}^{\infty} (z - 1)^{-k} - \frac{1}{5}\sum_{n=0}^{\infty} \frac{(-1)^n}{4^{n+1}}\,(z - 1)^n.
+\]
+
+\begin{odpbox}
+Dla każdego $z \in P = \setof{z \in \C}{1 < \abs{z - 1} < 4}$:
+\[
+  f(z) = \sum_{k=1}^{\infty} \frac{1}{5}\,(z - 1)^{-k} - \sum_{n=0}^{\infty} \frac{(-1)^n}{5 \cdot 4^{n+1}}\,(z - 1)^n.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_7_4}{Zadanie 7.4}{zad:zadanie_7_4}
+\krok{Krok 1. Przesunięcie zmiennej do środka $z_0 = -2$ i sprawdzenie holomorficzności}
+Podstawiamy $w := z + 2$, czyli $z = w - 2$. Pierścień $P$ (koło nakłute) przechodzi na $0 < \abs{w} < 5$, a funkcja przyjmuje postać:
+\[
+  f(w - 2) = \frac{w - 2}{w^2 (w - 5)}.
+\]
+Bieguny tej funkcji leżą w $w_1 = 0$ oraz $w_2 = 5$, więc na pierścieniu $0 < \abs{w} < 5$ funkcja jest holomorficzna i ma jednoznaczny szereg Laurenta o środku w $w = 0$ (czyli $z_0 = -2$).
+
+\krok{Krok 2. Rozkład na ułamki proste względem zmiennej $w$}
+Zapisujemy rozkład:
+\[
+  \frac{w - 2}{w^2 (w - 5)} = \frac{A}{w} + \frac{B}{w^2} + \frac{C}{w - 5}
+  \iff w - 2 = A w(w - 5) + B(w - 5) + C w^2.
+\]
+Wyznaczamy stałe $A, B, C$:
+\begin{itemize}
+  \item dla $w = 0$: $-2 = -5B \implies B = \dfrac{2}{5}$;
+  \item dla $w = 5$: $3 = 25C \implies C = \dfrac{3}{25}$;
+  \item porównując współczynniki przy $w^2$: $0 = A + C \implies A = -C = -\dfrac{3}{25}$.
+\end{itemize}
+Sprawdzenie dla współczynnika przy $w^1$: $-5A + B = \frac{15}{25} + \frac{2}{5} = \frac{3}{5} + \frac{2}{5} = 1$ (zgadza się z $w - 2$). Zatem:
+\[
+  \frac{w - 2}{w^2 (w - 5)} = \frac{2}{5}\, w^{-2} - \frac{3}{25}\, w^{-1} + \frac{3}{25}\cdot\frac{1}{w - 5}.
+\]
+
+\krok{Krok 3. Rozwinięcie w szereg geometryczny i powrót do zmiennej $z$}
+Pierwsze dwa wyrazy stanowią już kompletną część główną szeregu Laurenta. Dla trzeciego składnika w obszarze $0 < \abs{w} < 5$ zachodzi $\abs{\frac{w}{5}} < 1$, więc rozwijamy go w szereg geometryczny:
+\[
+  \frac{1}{w - 5} = -\frac{1}{5\left(1 - \frac{w}{5}\right)} = -\frac{1}{5}\sum_{n=0}^{\infty} \left(\frac{w}{5}\right)^n
+  = -\sum_{n=0}^{\infty} \frac{w^n}{5^{n+1}}.
+\]
+Mnożąc przez $\frac{3}{25} = \frac{3}{5^2}$ i podstawiając z powrotem $w = z + 2$, otrzymujemy:
+\[
+  f(z) = \frac{2}{5}\,(z + 2)^{-2} - \frac{3}{25}\,(z + 2)^{-1} - \sum_{n=0}^{\infty} \frac{3}{5^{n+3}}\,(z + 2)^n.
+\]
+
+\begin{odpbox}
+Dla każdego $z \in P = \setof{z \in \C}{0 < \abs{z + 2} < 5}$:
+\[
+  f(z) = \frac{2}{5}\,(z + 2)^{-2} - \frac{3}{25}\,(z + 2)^{-1} - \sum_{n=0}^{\infty} \frac{3}{5^{n+3}}\,(z + 2)^n.
+\]
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_8_1}{Zadanie 8.1}{zad:zadanie_8_1}
+\krok{Krok 1. Wyznaczenie izolowanych punktów osobliwych w $\C$}
+Licznik $h(z) = \sin(\pi z)$ i mianownik $m(z) = z(z - 1)^2(2z - 1)$ są funkcjami całkowitymi. Funkcja $f$ jest więc holomorficzna wszędzie poza miejscami zerowymi mianownika, tj. w $\C \setminus \{0, \frac{1}{2}, 1\}$. Jej jedynymi punktami osobliwymi w $\C$ są punkty izolowane:
+\[
+  z_1 = 0, \qquad z_2 = 1, \qquad z_3 = \frac{1}{2}.
+\]
+
+\krok{Krok 2. Klasyfikacja i residuum w punkcie $z_1 = 0$}
+Mianownik ma w $z_1 = 0$ zero jednokrotne (bo pozostałe czynniki dają $(0-1)^2(-1) = -1 \neq 0$). Licznik $h(z) = \sin(\pi z)$ również zeruje się w $0$, przy czym $h'(0) = \pi\cos(0) = \pi \neq 0$, więc ma w $0$ zero jednokrotne. Obliczamy granicę:
+\[
+  \lim_{z \to 0} f(z) = \lim_{z \to 0} \frac{\sin(\pi z)}{z} \cdot \frac{1}{(z - 1)^2 (2z - 1)}
+  = \pi \cdot \frac{1}{(-1)^2 \cdot (-1)} = -\pi \in \C.
+\]
+Ponieważ istnieje skończona granica $\lim_{z\to 0} f(z)$, punkt $z_1 = 0$ jest \textbf{punktem osobliwym usuwalnym}. W rozwinięciu Laurenta w otoczeniu $0$ nie występują ujemne potęgi $z$, a zatem:
+\[
+  \Res_{z=0} f = 0.
+\]
+
+\krok{Krok 3. Klasyfikacja i residuum w punkcie $z_2 = 1$}
+Mianownik ma w $z_2 = 1$ zero dwukrotne $(z - 1)^2$. Sprawdzamy krotność zera licznika $h(z) = \sin(\pi z)$ w punkcie $z_2 = 1$:
+\[
+  h(1) = \sin(\pi) = 0, \qquad h'(1) = \pi\cos(\pi) = -\pi \neq 0,
+\]
+zatem licznik ma w $z_2 = 1$ zero jednokrotne. Różnica krotności zer mianownika i licznika wynosi $2 - 1 = 1$, więc punkt $z_2 = 1$ jest \textbf{biegunem prostym (rzędu 1)}. Potwierdzamy to i jednocześnie wyznaczamy residuum ze wzoru dla bieguna prostego (używając $\sin(\pi z) = \sin(\pi(z-1) + \pi) = -\sin(\pi(z-1))$):
+\begin{align*}
+  \Res_{z=1} f &= \lim_{z \to 1} (z - 1) f(z)
+  = \lim_{z \to 1} \frac{\sin(\pi z)}{z - 1} \cdot \frac{1}{z(2z - 1)} \\
+  &= \lim_{z \to 1} \left(-\frac{\sin(\pi(z - 1))}{z - 1}\right) \cdot \frac{1}{1 \cdot (2 \cdot 1 - 1)}
+  = (-\pi) \cdot 1 = -\pi \neq 0.
+\end{align*}
+
+\krok{Krok 4. Klasyfikacja i residuum w punkcie $z_3 = \frac{1}{2}$}
+Mianownik $m(z) = 2z(z - 1)^2\bigl(z - \frac{1}{2}\bigr)$ ma w punkcie $z_3 = \frac{1}{2}$ zero jednokrotne. Licznik w tym punkcie nie zeruje się:
+\[
+  h\!\left(\frac{1}{2}\right) = \sin\!\left(\frac{\pi}{2}\right) = 1 \neq 0.
+\]
+Zatem $z_3 = \frac{1}{2}$ jest \textbf{biegunem prostym (rzędu 1)}. Obliczamy residuum:
+\[
+  \Res_{z=\frac{1}{2}} f = \lim_{z \to \frac{1}{2}} \left(z - \frac{1}{2}\right) f(z)
+  = \lim_{z \to \frac{1}{2}} \frac{\sin(\pi z)}{2z(z - 1)^2}
+  = \frac{\sin(\frac{\pi}{2})}{2 \cdot \frac{1}{2} \cdot \left(\frac{1}{2} - 1\right)^2}
+  = \frac{1}{1 \cdot \frac{1}{4}} = 4.
+\]
+
+\begin{odpbox}
+Punkty osobliwe funkcji $f$ w $\C$:
+\begin{itemize}
+  \item $z_1 = 0$ --- punkt osobliwy usuwalny, $\displaystyle\Res_{z=0} f = 0$,
+  \item $z_2 = 1$ --- biegun prosty (rzędu $1$), $\displaystyle\Res_{z=1} f = -\pi$,
+  \item $z_3 = \frac{1}{2}$ --- biegun prosty (rzędu $1$), $\displaystyle\Res_{z=\frac{1}{2}} f = 4$.
+\end{itemize}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_8_2}{Zadanie 8.2}{zad:zadanie_8_2}
+\krok{Krok 1. Wyznaczenie punktów osobliwych w $\C$}
+Licznik $h(z) = e^z(1 - \cos z)$ oraz mianownik $z^4$ są funkcjami całkowitymi. Jedynym punktem osobliwym funkcji $f$ w $\C$ jest zatem punkt izolowany $z_0 = 0$.
+
+\krok{Krok 2. Rozwinięcie w szereg Laurenta w otoczeniu $z_0 = 0$}
+Aby jednocześnie dokładnie ustalić rząd osobliwości i wyznaczyć residuum, rozwijamy czynniki licznika w szeregi Taylora w punkcie $z_0 = 0$ (zbieżne na całym $\C$):
+\begin{align*}
+  e^z &= 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots = 1 + z + \frac{1}{2}z^2 + O(z^3), \\
+  1 - \cos z &= 1 - \left(1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \dots\right) = \frac{1}{2}z^2 - \frac{1}{24}z^4 + O(z^6).
+\end{align*}
+Mnożymy oba szeregi (zbieżne bezwzględnie na całym $\C$), grupując kolejne potęgi $z$:
+\begin{align*}
+  e^z (1 - \cos z)
+  &= \left(1 + z + \frac{1}{2}z^2 + O(z^3)\right)\left(\frac{1}{2}z^2 - \frac{1}{24}z^4 + O(z^6)\right) \\
+  &= \frac{1}{2}z^2 + \frac{1}{2}z^3 + \left(\frac{1}{4} - \frac{1}{24}\right)z^4 + O(z^5) \\
+  &= \frac{1}{2}z^2 + \frac{1}{2}z^3 + \frac{5}{24}z^4 + O(z^5).
+\end{align*}
+Dzieląc wyraz po wyrazie przez $z^4$ (dla $z \in \C \setminus \{0\}$), otrzymujemy rozwinięcie Laurenta funkcji $f$ wokół $z_0 = 0$:
+\[
+  f(z) = \frac{1}{2}\, z^{-2} + \frac{1}{2}\, z^{-1} + \frac{5}{24} + O(z).
+\]
+
+\krok{Krok 3. Klasyfikacja punktu osobliwego i odczytanie residuum}
+Najniższą ujemną potęgą $z$ z niezerowym współczynnikiem w szeregu Laurenta jest $z^{-2}$ (ze współczynnikiem $c_{-2} = \frac{1}{2} \neq 0$). Oznacza to, że punkt $z_0 = 0$ jest \textbf{biegunem rzędu 2} (a nie rzędu $4$, gdyż czynnik $1 - \cos z$ ma w zerze pierwiastek dwukrotny). Residuum jest równe współczynnikowi $c_{-1}$ przy $z^{-1}$:
+\[
+  \Res_{z=0} f = c_{-1} = \frac{1}{2}.
+\]
+
+\begin{odpbox}
+Jedynym punktem osobliwym funkcji $f$ w $\C$ jest $z_0 = 0$ --- \textbf{biegun rzędu $2$}, oraz $\displaystyle\Res_{z=0} f = \frac{1}{2}$.
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_8_3}{Zadanie 8.3}{zad:zadanie_8_3}
+\krok{Krok 1. Wyznaczenie i klasyfikacja punktów osobliwych w $\C$}
+Licznik $e^z$ nie zeruje się w żadnym punkcie płaszczyzny zespolonej $\C$ ($e^z \neq 0$ dla każdego $z \in \C$). Mianownik $(z - 1)^3(z + 1)$ ma zero trzykrotne w $z_1 = 1$ oraz zero jednokrotne w $z_2 = -1$. Zatem jedynymi punktami osobliwymi funkcji $f$ w $\C$ są:
+\begin{itemize}
+  \item $z_1 = 1$ --- \textbf{biegun rzędu 3} (potrójny),
+  \item $z_2 = -1$ --- \textbf{biegun prosty (rzędu 1)}.
+\end{itemize}
+
+\krok{Krok 2. Obliczenie residuum w biegunie prostym $z_2 = -1$}
+Korzystamy ze wzoru na residuum w biegunie prostym:
+\[
+  \Res_{z=-1} f = \lim_{z \to -1} (z + 1) f(z)
+  = \lim_{z \to -1} \frac{e^z}{(z - 1)^3}
+  = \frac{e^{-1}}{(-1 - 1)^3} = \frac{e^{-1}}{-8} = -\frac{1}{8e}.
+\]
+
+\krok{Krok 3. Obliczenie residuum w biegunie rzędu 3 w punkcie $z_1 = 1$}
+Dla bieguna rzędu $k = 3$ stosujemy wzór:
+\[
+  \Res_{z=1} f = \frac{1}{(3 - 1)!} \lim_{z \to 1} \frac{\dd^2}{\dz^2}\Bigl[(z - 1)^3 f(z)\Bigr]
+  = \frac{1}{2}\, g''(1), \qquad \text{gdzie } g(z) := \frac{e^z}{z + 1} = e^z (z + 1)^{-1}.
+\]
+Funkcja $g$ jest holomorficzna w otoczeniu punktu $z_1 = 1$. Obliczamy $g''(z)$ ze wzoru Leibniza dla iloczynu $h(z) = e^z$ oraz $p(z) = (z + 1)^{-1}$:
+\begin{align*}
+  h(z) &= e^z, & h'(z) &= e^z, & h''(z) &= e^z, \\
+  p(z) &= (z + 1)^{-1}, & p'(z) &= -(z + 1)^{-2}, & p''(z) &= 2(z + 1)^{-3}.
+\end{align*}
+Stąd:
+\[
+  g''(z) = h''(z)p(z) + 2h'(z)p'(z) + h(z)p''(z)
+  = e^z \left(\frac{1}{z + 1} - \frac{2}{(z + 1)^2} + \frac{2}{(z + 1)^3}\right).
+\]
+Podstawiając $z = 1$ (gdzie $z + 1 = 2$):
+\[
+  g''(1) = e\left(\frac{1}{2} - \frac{2}{4} + \frac{2}{8}\right) = e\left(\frac{1}{2} - \frac{1}{2} + \frac{1}{4}\right) = \frac{e}{4}.
+\]
+Ostatecznie:
+\[
+  \Res_{z=1} f = \frac{1}{2}\, g''(1) = \frac{e}{8}.
+\]
+
+\begin{odpbox}
+Punkty osobliwe funkcji $f$ w $\C$:
+\begin{itemize}
+  \item $z_1 = 1$ --- biegun rzędu $3$, $\displaystyle\Res_{z=1} f = \frac{e}{8}$,
+  \item $z_2 = -1$ --- biegun prosty (rzędu $1$), $\displaystyle\Res_{z=-1} f = -\frac{1}{8e}$.
+\end{itemize}
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_8_4}{Zadanie 8.4}{zad:zadanie_8_4}
+\krok{Krok 1. Wyznaczenie punktów osobliwych w $\C$}
+Funkcja $z \mapsto \frac{1}{z}$ jest holomorficzna na $\C \setminus \{0\}$, a funkcja $\sin w$ jest całkowita, więc ich złożenie $\sin\!\left(\frac{1}{z}\right)$ jest holomorficzne na $\C \setminus \{0\}$. Iloczyn z wielomianem $z^2 + 3z$ jest zatem holomorficzny na $\C \setminus \{0\}$, a jedynym izolowanym punktem osobliwym funkcji $f$ w $\C$ jest $z_0 = 0$.
+
+\krok{Krok 2. Rozwinięcie w szereg Laurenta na $\C \setminus \{0\}$}
+Ponieważ szereg Taylora $\sin w = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k+1)!} w^{2k+1}$ jest zbieżny dla wszystkich $w \in \C$, podstawiając $w = \frac{1}{z}$ otrzymujemy szereg Laurenta zbieżny na całym pierścieniu $0 < \abs{z} < \infty$:
+\[
+  \sin\!\left(\frac{1}{z}\right) = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!}\, z^{-(2k+1)}
+  = \frac{1}{z} - \frac{1}{3!\, z^3} + \frac{1}{5!\, z^5} - \dots
+\]
+Mnożymy wyraz po wyrazie przez $z^2 + 3z$:
+\begin{align*}
+  f(z) &= z^2 \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!}\, z^{-(2k+1)}
+          + 3z \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!}\, z^{-(2k+1)} \\
+       &= \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!}\, z^{1 - 2k}
+          + \sum_{k=0}^{\infty} \frac{3(-1)^k}{(2k + 1)!}\, z^{-2k}.
+\end{align*}
+Wypisując początkowe wyrazy obu sum (pierwsza daje potęgi nieparzyste, druga potęgi parzyste):
+\[
+  f(z) = z + 3 - \frac{1}{6}\, z^{-1} - \frac{3}{6}\, z^{-2} + \frac{1}{120}\, z^{-3} + \frac{3}{120}\, z^{-4} - \dots
+\]
+
+\krok{Krok 3. Klasyfikacja osobliwości i wyznaczenie residuum}
+Ponieważ w części głównej rozwinięcia Laurenta wokół $z_0 = 0$ występuje nieskończenie wiele wyrazów o niezerowych współczynnikach (dla każdego $k \wlr 1$ współczynniki przy $z^{-(2k-1)}$ oraz $z^{-2k}$ są niezerowe), punkt $z_0 = 0$ jest \textbf{punktem osobliwym istotnym}.
+
+Z jednoznaczności szeregu Laurenta residuum w $z_0 = 0$ jest równe współczynnikowi $c_{-1}$ przy potędze $z^{-1}$. Potęga $z^{-1}$ występuje wyłącznie w pierwszej sumie dla $1 - 2k = -1$, czyli $k = 1$:
+\[
+  \Res_{z=0} f = c_{-1} = \frac{(-1)^1}{(2\cdot 1 + 1)!} = -\frac{1}{3!} = -\frac{1}{6}.
+\]
+
+\begin{odpbox}
+Jedynym punktem osobliwym funkcji $f$ w $\C$ jest $z_0 = 0$ --- \textbf{punkt osobliwy istotny}, oraz $\displaystyle\Res_{z=0} f = -\frac{1}{6}$.
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_d7_1}{Zadanie D7.1}{zad:zadanie_d7_1}
+\krok{Krok 1. Podpunkt (a): $f_1(z) = \dfrac{1 - \cos z}{z^2}$}
+Funkcja $f_1$ jest holomorficzna w $\C \setminus \{0\}$, więc $z_0 = 0$ jest jej izolowanym punktem osobliwym. Korzystamy ze znanego rozwinięcia Maclaurina funkcji cosinus, zbieżnego w całym $\C$:
+\[
+  \cos z = \sum_{n=0}^{\infty} \frac{(-1)^n z^{2n}}{(2n)!} = 1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \frac{z^6}{6!} + \dots
+\]
+Stąd dla $z \in \C$:
+\[
+  1 - \cos z = \sum_{n=1}^{\infty} \frac{(-1)^{n-1} z^{2n}}{(2n)!} = \frac{z^2}{2!} - \frac{z^4}{4!} + \frac{z^6}{6!} - \dots
+\]
+Dzieląc wyraz po wyrazie przez $z^2$ dla $0 < \abs{z} < \infty$, otrzymujemy jednoznaczne rozwinięcie Laurenta funkcji $f_1$ w pierścieniu $0 < \abs{z} < \infty$:
+\[
+  f_1(z) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1} z^{2n-2}}{(2n)!}
+  = \sum_{m=0}^{\infty} \frac{(-1)^m z^{2m}}{(2m+2)!}
+  = \frac{1}{2} - \frac{z^2}{24} + \frac{z^4}{720} - \dots
+\]
+Część główna szeregu Laurenta (ujemne potęgi $z$) jest tożsamościowo równa zeru ($c_k = 0$ dla wszystkich $k \mlr -1$). Zatem:
+\begin{itemize}
+  \item punkt $z_0 = 0$ jest \textbf{punktem osobliwym usuwalnym} (istnieje skończona granica $\lim_{z\to 0} f_1(z) = \frac{1}{2}$, którą można dookreślić $f_1(0) := \frac{1}{2}$ do funkcji całkowitej);
+  \item residuum wynosi $\Res_{z=0} f_1 = c_{-1} = 0$.
+\end{itemize}
+
+\krok{Krok 2. Podpunkt (b): $f_2(z) = z^2 e^{1/z}$}
+Funkcja $f_2$ jest holomorficzna w $\C \setminus \{0\}$. Korzystając z rozwinięcia $e^w = \sum_{n=0}^{\infty} \frac{w^n}{n!}$ (zbieżnego dla wszystkich $w \in \C$) dla $w = \frac{1}{z}$ ($z \neq 0$), dostajemy:
+\[
+  e^{1/z} = \sum_{n=0}^{\infty} \frac{1}{n!\, z^n} = 1 + \frac{1}{z} + \frac{1}{2!\, z^2} + \frac{1}{3!\, z^3} + \frac{1}{4!\, z^4} + \dots
+\]
+Mnożymy szereg przez $z^2$ dla $0 < \abs{z} < \infty$:
+\begin{align*}
+  f_2(z) &= z^2 \sum_{n=0}^{\infty} \frac{1}{n!\, z^n}
+  = \sum_{n=0}^{\infty} \frac{z^{2-n}}{n!} \\
+  &= z^2 + z + \frac{1}{2} + \sum_{k=1}^{\infty} \frac{1}{(k + 2)!\, z^k}
+  = z^2 + z + \frac{1}{2} + \frac{1}{6z} + \frac{1}{24z^2} + \frac{1}{120z^3} + \dots
+\end{align*}
+(w ostatniej sumie podstawiono $k = n - 2 \wlr 1$). Ponieważ dla każdego $k \wlr 1$ zachodzi $c_{-k} = \frac{1}{(k+2)!} \neq 0$, część główna zawiera \textbf{nieskończenie wiele} niezerowych wyrazów. Zatem:
+\begin{itemize}
+  \item punkt $z_0 = 0$ jest \textbf{punktem osobliwym istotnym};
+  \item współczynnik przy $z^{-1}$ (tzn.\ dla $k = 1$) daje residuum: $\Res_{z=0} f_2 = c_{-1} = \dfrac{1}{3!} = \dfrac{1}{6}$.
+\end{itemize}
+
+\krok{Krok 3. Podpunkt (c): $f_3(z) = \sin\!\left(\dfrac{1}{z}\right)$ i ilustracja twierdzenia Sochockiego}
+Funkcja $f_3$ jest holomorficzna w $\C \setminus \{0\}$. Korzystając ze znanego rozwinięcia Maclaurina sinusa, zbieżnego dla każdego $w \in \C$,
+\[
+  \sin w = \sum_{n=0}^{\infty} \frac{(-1)^n w^{2n+1}}{(2n+1)!},
+\]
+i podstawiając $w = \frac{1}{z}$ ($z \neq 0$), uzyskujemy jednoznaczny szereg Laurenta w pierścieniu $0 < \abs{z} < \infty$:
+\[
+  f_3(z) = \sin\!\left(\frac{1}{z}\right)
+  = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!\, z^{2n+1}}
+  = \frac{1}{z} - \frac{1}{6z^3} + \frac{1}{120z^5} - \dots
+\]
+Część główna zawiera nieskończenie wiele niezerowych wyrazów (dla wszystkich nieparzystych potęg ujemnych $z^{-(2n+1)}$, $n \wlr 0$). Zatem:
+\begin{itemize}
+  \item punkt $z_0 = 0$ jest \textbf{punktem osobliwym istotnym};
+  \item współczynnik przy $z^{-1}$ (dla $n = 0$) daje residuum: $\Res_{z=0} f_3 = c_{-1} = \dfrac{(-1)^0}{1!} = 1$.
+\end{itemize}
+
+Z \textbf{twierdzenia Sochockiego (Casoratiego--Weierstrassa)} wynika, że obraz dowolnego pierścienia nakłutego $0 < \abs{z} < \delta$ przez funkcję mającą w $0$ osobliwość istotną jest gęsty w $\C$ (w szczególności nie istnieje ani skończona, ani nieskończona granica $\lim_{z\to 0} f_3(z)$). Wskazujemy jawnie trzy wymagane ciągi zbieżne do $0$ (dla $n \in \N_+$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $a_n = \dfrac{1}{n\pi} \xrightarrow{n\to\infty} 0$: wówczas
+  \[
+    f_3(a_n) = \sin(n\pi) = 0 \xrightarrow{n\to\infty} 0.
+  \]
+  \item $b_n = \dfrac{1}{\frac{\pi}{2} + 2n\pi} \xrightarrow{n\to\infty} 0$: wówczas
+  \[
+    f_3(b_n) = \sin\!\left(\frac{\pi}{2} + 2n\pi\right) = 1 \xrightarrow{n\to\infty} 1 \neq 0.
+  \]
+  \item $c_n = \dfrac{i}{n} \xrightarrow{n\to\infty} 0$: ponieważ $\frac{1}{c_n} = -in$ oraz $\sin(-in) = \frac{e^{n} - e^{-n}}{2i} = -i\sinh n$, mamy
+  \[
+    \abs{f_3(c_n)} = \abs{-i\sinh n} = \sinh n = \frac{e^n - e^{-n}}{2} \xrightarrow{n\to\infty} +\infty.
+  \]
+\end{enumerate}
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_1(z) = \sum_{m=0}^{\infty} \frac{(-1)^m z^{2m}}{(2m+2)!}$: $z_0 = 0$ to \textbf{osobliwość usuwalna}, $\Res_{z=0} f_1 = 0$.
+  \item $f_2(z) = z^2 + z + \frac{1}{2} + \sum_{k=1}^{\infty} \frac{1}{(k+2)!\, z^k}$: $z_0 = 0$ to \textbf{osobliwość istotna}, $\Res_{z=0} f_2 = \dfrac{1}{6}$.
+  \item $f_3(z) = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!\, z^{2n+1}}$: $z_0 = 0$ to \textbf{osobliwość istotna}, $\Res_{z=0} f_3 = 1$; przykładowe ciągi: $a_n = \frac{1}{n\pi}$ ($f_3 \to 0$), $b_n = \frac{1}{\frac{\pi}{2}+2n\pi}$ ($f_3 \to 1$), $c_n = \frac{i}{n}$ ($\abs{f_3} \to +\infty$).
+\end{enumerate}
+\end{odpbox}

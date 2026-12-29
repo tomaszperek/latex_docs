@@ -1,0 +1,91 @@
+\subsection{Teoria (z wykładu)}
+
+Pierwsza część dzisiejszego materiału dotyczy lokalizacji zer funkcji holomorficznych i~wielomianów (\extratag, zadania \texttt{D9.1--D9.3}); druga część to \textbf{Próbne Kolokwium II} obejmujące trzon materiału wykładowego Tygodnia~2 (\texttt{propI+II}, Zad.\ 6--9).
+
+\begin{teoriaextrabox}{Zasada argumentu i~zliczanie zer w~półpłaszczyźnie}
+Pochodna logarytmiczna $\frac{f'(z)}{f(z)}$ zamienia zera i~bieguny funkcji meromorficznej na bieguny proste, których residua pamiętają krotność (ze znakiem plus dla zer i~minus dla biegunów):
+\begin{itemize}
+  \item jeśli $f$ ma w~$z_0$ zero rzędu $k$, tj.\ $f(z) = (z - z_0)^k g(z)$ ($g(z_0) \neq 0$), to $\frac{f'(z)}{f(z)} = \frac{k}{z - z_0} + \frac{g'(z)}{g(z)}$, więc $\Res_{z_0}\frac{f'}{f} = +k$;
+  \item jeśli $f$ ma w~$z_0$ biegun rzędu $m$, tj.\ $f(z) = (z - z_0)^{-m} h(z)$ ($h(z_0) \neq 0$), to $\Res_{z_0}\frac{f'}{f} = -m$.
+\end{itemize}
+Zastosowanie twierdzenia Cauchy'ego o~residuach do całki $\frac{1}{2\pi i}\oint_{\partial D'} \frac{f'(z)}{f(z)}\dz$ daje poniższe twierdzenie.
+
+\textbf{Twierdzenie (zasada argumentu).}
+Niech $D \subs \C$ będzie obszarem, $D'$ obszarem ograniczonym z~$\overline{D'} \subs D$ oraz kawałkami gładkim, dodatnio zorientowanym brzegiem $\partial D'$. Jeżeli funkcja $f$ jest meromorficzna w~$D$ oraz nie ma ani zer, ani biegunów na brzegu $\partial D'$, to
+\[
+  N - P = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f'(z)}{f(z)}\dz = \frac{1}{2\pi}\,\Delta_{\partial D'}\arg f(z),
+\]
+gdzie $N$ oznacza liczbę zer, a~$P$ liczbę biegunów funkcji $f$ wewnątrz $D'$ (liczonych z~krotnościami), natomiast $\Delta_{\partial D'}\arg f(z)$ to całkowity przyrost ciągłej gałęzi argumentu $f(z)$ przy jednokrotnym dodatnim obejściu brzegu $\partial D'$ (ponieważ $\dd\ln f(z) = \dd\ln\abs{f(z)} + i\dd\arg f(z)$, a~przyrost $\ln\abs{f(z)}$ wzdłuż krzywej zamkniętej wynosi~$0$). W~szczególności dla funkcji holomorficznej $f \in H(D)$ ($P = 0$) mamy $N = \frac{1}{2\pi}\Delta_{\partial D'}\arg f(z)$.
+
+\textbf{Schemat dla prawej półpłaszczyzny $\re z > 0$ (dla wielomianu $P(z)$ stopnia $n$):}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Sprawdź, że $P(z)$ nie ma zer na osi urojonej $i\R$ (podstaw $z = iy$ i~rozwiąż $\re P(iy) = 0$, $\im P(iy) = 0$).
+  \item Zamknij kontur dużym prawym półkolem $\Gamma_R = C_R \cup L_R$, gdzie $C_R\colon z = R e^{i\theta}$ ($\theta$ od $-\frac{\pi}{2}$ do $+\frac{\pi}{2}$), zaś $L_R\colon z = iy$ ($y$ maleje od $+R$ do $-R$).
+  \item Na półokręgu $C_R$ dominuje wyraz wiodący $a_n z^n$, skąd $\lim_{R\to\infty}\Delta_{C_R}\arg P(z) = n \cdot \pi$.
+  \item Na osi urojonej $L_R$ wyznacz znaki $\re P(iy)$ i~$\im P(iy)$ oraz prześledź trajektorię punktu $P(iy)$ między ćwiartkami, gdy $y$ spada z~$+\infty$ do~$-\infty$, otrzymując $\Delta_{L_R}\arg P(iy)$.
+  \item Oblicz liczbę zer w~$\re z > 0$: $N = \frac{1}{2\pi}\bigl(\Delta_{C_R}\arg P + \Delta_{L_R}\arg P\bigr)$.
+\end{enumerate}
+\end{teoriaextrabox}
+
+\begin{teoriaextrabox}{Twierdzenie Rouchégo i~lokalizacja zer w~kołach oraz pierścieniach}
+\textbf{Twierdzenie Rouchégo.}
+Niech $D \subs \C$ będzie obszarem, $D'$ obszarem ograniczonym z~$\overline{D'} \subs D$, którego brzeg $\partial D'$ jest zamkniętą krzywą Jordana, a~$f, g \in H(D)$. Jeżeli w~każdym punkcie brzegu $z \in \partial D'$ zachodzi \textbf{ostra} nierówność
+\[
+  \abs{g(z)} < \abs{f(z)} \qquad (\text{dla wszystkich } z \in \partial D'),
+\]
+to funkcje $f$ oraz $f + g$ mają w~obszarze $D'$ dokładnie tę samą liczbę zer (liczonych z~krotnościami).
+
+\textbf{Intuicja (człowiek z~psem na smyczy):} dla $z \in \partial D'$ punkt $f(z)$ obiega początek układu współrzędnych w~odległości $\abs{f(z)}$, a~punkt $f(z) + g(z)$ pozostaje w~odległości $\abs{g(z)} < \abs{f(z)}$ od~$f(z)$ — smycz jest zbyt krótka, by pies mógł dodatkowo obiec~$0$ albo przejść przez~$0$. Stąd $\Delta_{\partial D'}\arg(f + g) = \Delta_{\partial D'}\arg f$, czyli oba wyrażenia mają tyle samo zer wewnątrz $D'$.
+
+\textbf{Zastosowanie w~pierścieniach i~badanie krotności zer:}
+\begin{itemize}
+  \item \textbf{Pierścień $r_1 < \abs{z} < r_2$:} wyznaczamy liczbę zer $N_1$ w~kole $\abs{z} < r_1$ oraz $N_2$ w~kole $\abs{z} < r_2$. Ostra nierówność $\abs{g(z)} < \abs{f(z)}$ na okręgu $\abs{z} = r_1$ automatycznie gwarantuje, że $\abs{f(z) + g(z)} \wlr \abs{f(z)} - \abs{g(z)} > 0$, czyli na samym okręgu $\abs{z} = r_1$ \textbf{nie ma zer}. Stąd liczba zer w~pierścieniu wynosi dokładnie $N_2 - N_1$.
+  \item \textbf{Prostota (jednokrotność) zer:} aby sprawdzić, czy wszystkie zera funkcji $h$ w~obszarze $D'$ są jednokrotne, badamy układ równań $h(z) = 0$ i~$h'(z) = 0$. Brak wspólnych rozwiązań w~$D'$ oznacza, że każde zero w~$D'$ jest proste.
+\end{itemize}
+\end{teoriaextrabox}
+
+\begin{teoriabox}{Próbne Kolokwium II --- zasady i~zakres (\texttt{propI+II}, Zad.\ 6--9)}
+Po rozwiązaniu zadań \texttt{D9.1--D9.3} przeprowadź symulację II~kolokwium na zadaniach \textbf{6--9} z~zestawu \texttt{propI+II} w~reżimie egzaminacyjnym:
+\begin{itemize}
+  \item \textbf{Czas:} maksymalnie \textbf{60 minut} (ok.\ 15 minut na zadanie), bez korzystania z~notatek ani rozwiązań.
+  \item \textbf{Zakres:} Zad.\ 6 (wzór całkowy Cauchy'ego), Zad.\ 7 (rozwinięcie w~szereg Laurenta w~pierścieniu), Zad.\ 8 (klasyfikacja osobliwości i~obliczanie residuów / całki konturowej), Zad.\ 9 (całka niewłaściwa metodą residuów).
+  \item Po upływie czasu sprawdź krok po kroku swoje obliczenia z~rozwiązaniami w~sekcji~4 i~zanotuj wszystkie ewentualne potknięcia przed jutrzejszą powtórką finałową.
+\end{itemize}
+\end{teoriabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{extrabox}{Zasada argumentu \zadref{D9.3}}
+Dla funkcji $f$ meromorficznej w~$D$, bez zer i~biegunów na dodatnio zorientowanym brzegu $\partial D'$ ($\overline{D'} \subs D$):
+\[
+  N - P = \frac{1}{2\pi i}\oint_{\partial D'} \frac{f'(z)}{f(z)}\dz = \frac{1}{2\pi}\,\Delta_{\partial D'}\arg f(z)
+  \qquad \Bigl(\text{dla } f \in H(D)\colon\; N = \frac{1}{2\pi}\Delta_{\partial D'}\arg f(z)\Bigr).
+\]
+\textbf{Prawa półpłaszczyzna $\re z > 0$} (wielomian $P$ stopnia $n$, brak zer na~$i\R$):
+\[
+  \lim_{R\to\infty}\Delta_{C_R}\arg P(z) = n\pi, \qquad
+  N = \frac{1}{2\pi}\Bigl(n\pi + \lim_{R\to\infty}\Delta_{L_R}\arg P(iy)\Bigr)
+  \quad (L_R\colon y \text{ od } +R \text{ do } -R).
+\]
+\end{extrabox}
+
+\begin{extrabox}{Twierdzenie Rouchégo i~pierścienie \zadref{D9.1, D9.2}}
+Jeżeli $f, g \in H(D)$, $\overline{D'} \subs D$ oraz
+\[
+  \abs{g(z)} < \abs{f(z)} \qquad \text{dla każdego } z \in \partial D',
+\]
+to $f$ oraz $f + g$ mają w~$D'$ tę samą liczbę zer (z~krotnościami).
+\begin{itemize}
+  \item \textbf{Pierścień $r_1 < \abs{z} < r_2$:} $N_{\text{pierścień}} = N(\abs{z} < r_2) - N(\abs{z} < r_1)$ (ostra nierówność na $\abs{z} = r_1$ wyklucza zera na brzegu!).
+  \item \textbf{Zera proste:} brak wspólnych rozwiązań układu $h(z) = 0$ i~$h'(z) = 0$ w~$D'$.
+\end{itemize}
+\end{extrabox}
+
+\begin{tipbox}[Szybka checklista przed Próbnym Kolokwium II (\texttt{propI+II}, Zad.\ 6--9)]
+\begin{itemize}
+  \item \textbf{Zad.\ 6 (Cauchy):} sprawdź, które bieguny leżą \emph{wewnątrz} konturu, jego \textbf{orientację} (CW/CCW) oraz czynnik $\frac{2\pi i}{n!}$.
+  \item \textbf{Zad.\ 7 (Laurent):} podstaw $w = z - z_0$, wyłącz z~mianownika każdego ułamka prostego wyraz o~\textbf{większym module} i~sprawdź pierścień zbieżności.
+  \item \textbf{Zad.\ 8 (Osobliwości i~residua):} odróżnij osobliwość usuwalną, biegun rzędu $N$ (pamiętaj o~$\frac{1}{(N-1)!}$!) oraz osobliwość istotną (szereg Laurenta).
+  \item \textbf{Zad.\ 9 (Całka niewłaściwa):} uzasadnij zbieżność i~$\int_{S_R}\to 0$, bierz bieguny wyłącznie z~$\im z > 0$, sprawdź realność wyniku.
+\end{itemize}
+\end{tipbox}

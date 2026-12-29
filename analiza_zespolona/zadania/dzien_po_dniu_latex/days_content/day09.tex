@@ -1,0 +1,114 @@
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Twierdzenie o~wartości średniej, nierówności Cauchy'ego i~twierdzenie Liouville'a}
+Z~wzoru całkowego Cauchy'ego oraz rozwinięcia w~szereg Taylora wynikają fundamentalne własności „sztywności” funkcji holomorficznych, nieistniejące dla zwykłych funkcji klasy $C^\infty$ na~$\R$.
+
+\textbf{Twierdzenie o~wartości średniej.}
+Jeżeli $f \in H(D)$ oraz domknięte koło $\overline{K}(z_0, r)$ ($r > 0$) zawiera się w~obszarze $D$, to wartość funkcji w~środku koła jest średnią arytmetyczną jej wartości na okręgu:
+\[
+  f(z_0) = \frac{1}{2\pi} \int_{0}^{2\pi} f\bigl(z_0 + r e^{it}\bigr)\dt.
+\]
+W~szczególności wartość powyższej całki nie zależy od promienia $r$.
+
+\textbf{Twierdzenie (nierówności Cauchy'ego dla współczynników Taylora).}
+Niech $f \in H(D)$, $\overline{K}(z_0, r) \subs D$ ($r > 0$). Jeżeli istnieje stała $M \wlr 0$ taka, że $\abs{f(\zeta)} \mlr M$ dla wszystkich $\zeta$ na okręgu $\gamma_r = \partial K(z_0, r)$, to współczynniki $c_n = \frac{f^{(n)}(z_0)}{n!}$ rozwinięcia Taylora spełniają oszacowanie
+\[
+  \abs{c_n} = \frac{\abs{f^{(n)}(z_0)}}{n!} \mlr \frac{M}{r^n} \qquad \text{dla wszystkich } n = 0, 1, 2, \dots
+\]
+\emph{Dowód w~jednej linijce:} stosujemy oszacowanie $ML$ do wzoru całkowego $c_n = \frac{1}{2\pi i}\oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi$ (długość $2\pi r$, maksimum modułu podcałkowej $\mlr M/r^{n+1}$).
+
+\textbf{Twierdzenie Liouville'a.}
+Jeżeli funkcja całkowita $f \in H(\C)$ jest ograniczona na całej płaszczyźnie $\C$ (tzn.\ $\exists_{M \wlr 0}\,\forall_{z \in \C}\;\abs{f(z)} \mlr M$), to $f$ jest funkcją stałą.
+Istotnie, z~nierówności Cauchy'ego w~$z_0 = 0$ dla dowolnego $r > 0$ mamy $\abs{c_n} \mlr M/r^n \xrightarrow{r\to\infty} 0$ dla każdego $n \wlr 1$, skąd $f(z) \equiv c_0$.
+
+\textbf{Wniosek (wzrost wielomianowy).}
+Jeżeli $f \in H(\C)$ oraz istnieją stałe $M \wlr 0$ i~$k \in \N_0$ takie, że $\abs{f(z)} \mlr M(1 + \abs{z}^k)$ dla wszystkich $z \in \C$ (lub $\abs{f(z)} \mlr M\abs{z}^k$ dla dostatecznie dużych $\abs{z}$), to $f$ jest wielomianem stopnia co najwyżej $k$ (bo dla $n > k$: $\abs{c_n} \mlr M(1 + r^k)/r^n \to 0$).
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Zasada maksimum/minimum modułu oraz zasada identyczności}
+\textbf{Zasada maksimum modułu.}
+Niech $D \subs \C$ będzie obszarem ograniczonym, a~$f \in H(D) \cap C(\overline{D})$ funkcją niestałą. Wówczas maksimum modułu $\max_{z \in \overline{D}} \abs{f(z)}$ jest osiągane wyłącznie na brzegu $\partial D$ — nie może być osiągnięte w~żadnym punkcie wewnętrznym $z_0 \in D$.
+
+\textbf{Zasada minimum modułu.}
+Jeżeli przy powyższych założeniach dodatkowo $f(z) \neq 0$ dla wszystkich $z \in D$, to również minimum modułu $\min_{z \in \overline{D}} \abs{f(z)}$ jest osiągane wyłącznie na brzegu $\partial D$ (wynika z~zastosowania zasady maksimum do funkcji holomorficznej $1/f$).
+\emph{Uwaga:} jeżeli $f$ ma zero $z_0 \in D$, to zasada minimum \emph{nie} działa — minimum modułu wynosi wtedy $0$ i~jest osiągane w~punkcie wewnętrznym $z_0$.
+
+\textbf{Zasada identyczności.}
+Niech $D \subs \C$ będzie \textbf{obszarem} (zbiorem otwartym i~spójnym), a~$f, g \in H(D)$. Jeżeli zbiór punktów zgodności
+\[
+  A = \setof{z \in D}{f(z) = g(z)}
+\]
+posiada co najmniej jeden \textbf{punkt skupienia należący do $D$}, to $f(z) = g(z)$ dla wszystkich $z \in D$.\\
+\emph{Przestroga:} punkt skupienia zbioru $A$ musi należeć do \emph{wnętrza obszaru $D$}, a~nie tylko do jego brzegu $\partial D$! Na przykład funkcja $f(z) = \sin(\pi/z)$ zeruje się w~punktach $z_n = 1/n \to 0$, lecz $0 \notin \C \setminus \{0\}$, więc zasada identyczności nie wymusza $f \equiv 0$.
+\end{teoriaextrabox}
+
+\begin{teoriabox}{Szereg Laurenta i~twierdzenie Laurenta}
+Funkcja holomorficzna w~kole ma rozwinięcie w~szereg Taylora (same potęgi nieujemne). Jeżeli w~otoczeniu $z_0$ znajduje się „dziura” (np.\ punkt osobliwy), funkcję można rozwinąć w~pierścieniu w~szereg zawierający również ujemne potęgi $(z - z_0)$.
+
+\textbf{Twierdzenie Laurenta.}
+Niech $z_0 \in \C$ oraz $0 \mlr r < R \mlr +\infty$. Jeżeli funkcja $f$ jest holomorficzna w~pierścieniu otwartym
+\[
+  P = \setof{z \in \C}{r < \abs{z - z_0} < R},
+\]
+to dla każdego $z \in P$ funkcja $f$ posiada \emph{jednoznaczne} rozwinięcie w~\textbf{szereg Laurenta}:
+\[
+  f(z) = \sum_{n = -\infty}^{+\infty} c_n (z - z_0)^n
+  = \underbrace{\sum_{n=0}^{\infty} c_n (z - z_0)^n}_{\text{część regularna (Taylora)}}
+  + \underbrace{\sum_{k=1}^{\infty} c_{-k} (z - z_0)^{-k}}_{\text{część główna}},
+\]
+przy czym oba szeregi po prawej stronie są zbieżne bezwzględnie w~$P$ oraz niemal jednostajnie w~$P$ (jednostajnie w~każdym pierścieniu domkniętym $r_1 \mlr \abs{z - z_0} \mlr R_1$, gdzie $r < r_1 \mlr R_1 < R$). Współczynniki $c_n$ dane są wzorem
+\[
+  c_n = \frac{1}{2\pi i} \oint_{\gamma_\rho} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi \qquad (n \in \Z),
+\]
+gdzie $\gamma_\rho = \setof{\zeta \in \C}{\abs{\zeta - z_0} = \rho}$ jest dowolnym dodatnio zorientowanym okręgiem o~promieniu $\rho \in (r, R)$ (całka nie zależy od wyboru $\rho$).
+
+\textbf{Pierścień zbieżności szeregu Laurenta:} część regularna zbiega dla $\abs{z - z_0} < R = \bigl(\limsup_{n\to\infty}\sqrt[n]{\abs{c_n}}\bigr)^{-1}$, natomiast część główna (po podstawieniu $w = (z-z_0)^{-1}$) zbiega dla $\abs{z - z_0} > r = \limsup_{k\to\infty}\sqrt[k]{\abs{c_{-k}}}$.
+W~praktyce dla funkcji wymiernych wokół $z_0 = 0$ nie liczymy całek $c_n$: dzięki jednoznaczności rozwinięcia wystarczy rozłożyć funkcję na ułamki proste i~rozwinąć każdy składnik szeregiem geometrycznym stosownie do pierścienia.
+\end{teoriabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Wartość średnia, nierówności Cauchy'ego i~twierdzenie Liouville'a \zadref{D6.1}}
+\begin{itemize}
+  \item \textbf{Tw.\ o~wartości średniej} ($f \in H(D)$, $\overline{K}(z_0, r) \subs D$):
+  \[
+    f(z_0) = \frac{1}{2\pi}\int_{0}^{2\pi} f\bigl(z_0 + r e^{it}\bigr)\dt.
+  \]
+  \item \textbf{Nierówności Cauchy'ego} ($\abs{f(\zeta)} \mlr M$ na $\abs{\zeta - z_0} = r$):
+  \[
+    \abs{c_n} = \frac{\abs{f^{(n)}(z_0)}}{n!} \mlr \frac{M}{r^n} \qquad (n = 0, 1, 2, \dots).
+  \]
+  \item \textbf{Tw.\ Liouville'a:} $f \in H(\C)$ ograniczona $\implies f \equiv \text{const}$.
+  \item \textbf{Wniosek (wzrost wielomianowy):} $f \in H(\C)$ oraz $\abs{f(z)} \mlr M(1 + \abs{z}^k)$ $\implies f$ jest wielomianem stopnia $\mlr k$.
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Zasada maksimum/minimum modułu oraz zasada identyczności \zadref{D6.2, D6.3}}
+\begin{itemize}
+  \item \textbf{Maksimum modułu:} $D$ ograniczony, $f \in H(D)\cap C(\overline{D})$, $f \not\equiv \text{const}$ $\implies \max_{\overline{D}}\abs{f}$ osiągane tylko na $\partial D$.
+  \item \textbf{Minimum modułu:} jeśli dodatkowo $f(z) \neq 0$ w~$D$, to $\min_{\overline{D}}\abs{f}$ też osiągane tylko na $\partial D$ (jeśli $f$ ma zero w~$D$, to minimum wynosi $0$ i~leży w~tym zerze).
+  \item \textbf{Zasada identyczności:} $D$ obszar, $f, g \in H(D)$, zbiór $\setof{z \in D}{f(z) = g(z)}$ ma punkt skupienia w~$D$ $\implies f \equiv g$ w~$D$.
+\end{itemize}
+\end{extrabox}
+
+\begin{wykbox}{Twierdzenie Laurenta i~rozwinięcia wokół $z_0 = 0$ \zadref{7.1--7.2}}
+Dla $f \in H\bigl(\setof{z \in \C}{r < \abs{z - z_0} < R}\bigr)$:
+\[
+  f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n, \qquad
+  c_n = \frac{1}{2\pi i}\oint_{\abs{\zeta - z_0} = \rho} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi \quad (r < \rho < R).
+\]
+\textbf{Kluczowy wzór dla ułamka prostego wokół $z_0 = 0$ ($a \neq 0$):}
+\[
+  \text{dla } \abs{z} < \abs{a}\colon\; \frac{1}{z - a} = -\frac{1}{a}\cdot\frac{1}{1 - \frac{z}{a}} = -\sum_{n=0}^{\infty} \frac{z^n}{a^{n+1}},
+  \qquad
+  \text{dla } \abs{z} > \abs{a}\colon\; \frac{1}{z - a} = \frac{1}{z}\cdot\frac{1}{1 - \frac{a}{z}} = \sum_{k=1}^{\infty} \frac{a^{k-1}}{z^k}.
+\]
+\end{wykbox}
+
+\begin{tipbox}[Schemat rozwijania funkcji wymiernej wokół $z_0 = 0$ \zadref{7.1--7.2}]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Wyznacz wszystkie bieguny $a_1, \dots, a_m$ funkcji $f$; okręgi $\abs{z} = \abs{a_j}$ dzielą płaszczyznę na pierścienie holomorficzności wokół $0$.
+  \item Rozłóż $f(z)$ na ułamki proste postaci $\frac{A}{z - a}$ (lub $\frac{A}{(z-a)^k}$, które dostajesz przez różniczkowanie szeregu dla $\frac{1}{z-a}$).
+  \item W~każdym ułamku prostym, zależnie od zadanego pierścienia $r < \abs{z} < R$, \textbf{wyłącz z~mianownika składnik o~większym module}, aby otrzymać $\frac{1}{1 - q}$ z~$\abs{q} < 1$, a~następnie zastosuj $\frac{1}{1 - q} = \sum_{n=0}^{\infty} q^n$.
+\end{enumerate}
+\end{tipbox}

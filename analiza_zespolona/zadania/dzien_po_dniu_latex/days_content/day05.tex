@@ -1,0 +1,67 @@
+% ======================================================================
+% DZIEŃ 5: Funkcje harmoniczne i funkcja harmonicznie sprzężona
+% ======================================================================
+
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Funkcja harmoniczna i związek z funkcjami holomorficznymi}
+Funkcję $u \in C^2(U)$ o wartościach rzeczywistych, określoną na zbiorze otwartym $U \subs \R^2 \cong \C$, nazywamy \textbf{funkcją harmoniczną}, jeśli spełnia w całym $U$ \textbf{równanie Laplace'a}:
+\[
+  \lapl u := \pddv{u}{x} + \pddv{u}{y} = 0.
+\]
+\textbf{Twierdzenie (harmoniczność części rzeczywistej i urojonej):} Jeżeli funkcja $f(x + iy) = u(x, y) + i v(x, y)$ jest holomorficzna w zbiorze otwartym $U \subs \C$ oraz klasy $C^2(U)$, to zarówno jej część rzeczywista $u$, jak i część urojona $v$ są funkcjami harmonicznymi w $U$.
+
+\emph{Idea:} różniczkując pierwsze równanie Cauchy'ego--Riemanna $u_x = v_y$ po $x$ i drugie $u_y = -v_x$ po $y$, a następnie dodając je stronami, korzystamy z równości pochodnych mieszanych $v_{yx} = v_{xy}$ (twierdzenie Schwarza dla klasy $C^2$) i dostajemy $u_{xx} + u_{yy} = 0$. (W Dniu~8 okaże się, że każda funkcja $f \in H(U)$ jest automatycznie klasy $C^\infty(U)$, więc założenie $C^2$ w powyższym twierdzeniu jest zawsze spełnione.)
+
+\emph{Intuicja geometryczna:} w każdym punkcie, w którym $f'(z) \neq 0$, gradienty $\nabla u = (u_x, u_y)$ i $\nabla v = (v_x, v_y)$ są ortogonalne, gdyż z równań C--R mamy $\nabla u \cdot \nabla v = u_x v_x + u_y v_y = u_x(-u_y) + u_y u_x = 0$. Oznacza to, że rodziny warstwic $u(x, y) = c_1$ oraz $v(x, y) = c_2$ przecinają się wszędzie pod kątem prostym.
+\end{teoriabox}
+
+\begin{teoriabox}{Twierdzenie odwrotne: funkcja harmonicznie sprzężona i rola jednospójności}
+\textbf{Twierdzenie (istnienie funkcji harmonicznie sprzężonej):} Niech $D \subs \C$ będzie \textbf{obszarem jednospójnym} (tzn.\ zbiorem otwartym, spójnym i ,,bez dziur'', np.\ $D = \C$, koło, półpłaszczyzna, obszar wypukły lub płaszczyzna rozcięta $\C \setminus (-\infty, 0]$). Dla każdej funkcji harmonicznej $u \in C^2(D)$ istnieje funkcja harmoniczna $v \in C^2(D)$ --- zwana \textbf{funkcją harmonicznie sprzężoną} do $u$ --- taka, że
+\[
+  f(x + iy) = u(x, y) + i v(x, y)
+\]
+jest funkcją holomorficzną w $D$. Funkcja $v$ jest wyznaczona \textbf{jednoznacznie z dokładnością do addytywnej stałej rzeczywistej} $C \in \R$ (którą ustala warunek punktowy, np.\ $f(z_0) = w_0$ lub $v(x_0, y_0) = c$). Na dowolnym zbiorze otwartym $U \subs \C$ własność ta zachodzi \emph{lokalnie} (w pewnym kole wokół każdego punktu).
+
+\textbf{Dlaczego jednospójność obszaru $D$ jest niezbędna?} Rozważmy funkcję
+\[
+  u(x, y) = \ln\abs{z} = \frac{1}{2}\ln(x^2 + y^2),
+\]
+która jest harmoniczna na nakłutej płaszczyźnie $U = \C \setminus \{0\}$ (obszar \emph{dwuspójny} --- ma ,,dziurę'' w punkcie $0$). Lokalnie jej funkcją harmonicznie sprzężoną jest argument $\arg z$, ponieważ $u + i\arg z = \ln z$. Po pełnym okrążeniu zera wartość $\arg z$ wzrasta jednak o $2\pi$, więc na całym $U = \C \setminus \{0\}$ nie istnieje ciągła (tym bardziej holomorficzna) globalna funkcja sprzężona $v$. Dopiero po ograniczeniu do obszaru jednospójnego --- np.\ półpłaszczyzny $\{\re z > 0\}$ lub $\C \setminus (-\infty, 0]$ --- globalna funkcja sprzężona istnieje i wynosi $v(x, y) = \Arg(x + iy) + C$ (a $f(z) = \Log z + iC$).
+\end{teoriabox}
+
+\begin{uwagabox}[Relacja symetrii i najczęstszy błąd znakowy]
+Zwróć uwagę na asymetrię znakową! Jeśli $v$ jest funkcją harmonicznie sprzężoną do $u$ (czyli $u + iv \in H(D)$), to $-u$ jest harmonicznie sprzężone do $v$, ponieważ $-i(u + iv) = v + i(-u) \in H(D)$. Gdy w zadaniu dana jest część \emph{urojona} $v$ i szukamy części \emph{rzeczywistej} $u$, pamiętaj, że nadal rozwiązujemy ten sam układ C--R: $u_x = v_y$ oraz $u_y = -v_x$ --- nigdy nie myl znaku minus!
+\end{uwagabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Równanie Laplace'a i twierdzenia o funkcjach harmonicznych \zadref{4.1--4.4}}
+\begin{itemize}
+  \item \textbf{Warunek harmoniczności ($u \in C^2(U)$):}
+  \[
+    \lapl u = \pddv{u}{x} + \pddv{u}{y} = 0.
+  \]
+  \item \textbf{Implikacja prosta:} $f = u + iv \in H(U) \implies \lapl u = 0$ oraz $\lapl v = 0$ w $U$.
+  \item \textbf{Twierdzenie odwrotne:} $D$ \textbf{jednospójny} oraz $\lapl u = 0$ w $D \implies$ istnieje $v \in C^2(D)$ (jedyna z dokładnością do $+C$, $C \in \R$) taka, że $f = u + iv \in H(D)$.
+  \item \textbf{Równania Cauchy'ego--Riemanna wiążące $u$ i $v$:}
+  \[
+    v_y = u_x, \qquad v_x = -u_y \qquad\qquad \text{(równoważnie: } u_x = v_y,\; u_y = -v_x\text{)}.
+  \]
+\end{itemize}
+\end{wykbox}
+
+\begin{tipbox}[Schemat wyznaczania funkcji sprzężonej $v$ z danego $u$ (i odwrotnie) \zadref{4.1--4.4}]
+\textbf{Wariant A --- dane $u(x, y)$, szukamy $v(x, y)$ i $f(z) = u + iv$:}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Sprawdź harmoniczność: oblicz $u_{xx}$ i $u_{yy}$ i zweryfikuj, że $u_{xx} + u_{yy} = 0$ (jeśli $\lapl u \neq 0$, funkcja $f \in H(D)$ \emph{nie istnieje}!). Wskaż jednospójność dziedziny $D$.
+  \item Z pierwszego równania C--R ($v_y = u_x$) scałkuj względem $y$ (traktując $x$ jako stałą):
+  \[
+    v(x, y) = \int u_x(x, y)\dy + \varphi(x).
+  \]
+  \item Zróżniczkuj otrzymane $v(x, y)$ po $x$ i wstaw do drugiego równania C--R: $v_x(x, y) = -u_y(x, y)$. \emph{Kontrola poprawności:} w równaniu na $\varphi'(x)$ zmienna $y$ \textbf{musi się całkowicie uprościć}!
+  \item Scałkuj $\varphi'(x)$, wyznaczając $\varphi(x) + C$ ($C \in \R$). Jeśli podano warunek początkowy $f(z_0) = w_0$, wylicz dokładną wartość stałej $C$.
+  \item Zapisz $f(z) = u(x, y) + i v(x, y)$ w zmiennej $z$ (szybki trik weryfikacyjny: sprawdź wzór na osi rzeczywistej $y = 0$, podstawiając $x \to z$, tj.\ $f(z) = u(z, 0) + i v(z, 0)$ --- a potem potwierdź algebraicznie!).
+\end{enumerate}
+\textbf{Wariant B --- dane $v(x, y)$, szukamy $u(x, y)$:} po sprawdzeniu $\lapl v = 0$ całkuj $u(x, y) = \int v_y(x, y)\dx + \psi(y)$, a następnie wyznacz $\psi'(y)$ z warunku $u_y(x, y) = -v_x(x, y)$ (zmienna $x$ musi zniknąć!).
+\end{tipbox}

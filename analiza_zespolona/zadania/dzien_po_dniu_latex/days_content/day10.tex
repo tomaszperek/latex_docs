@@ -1,0 +1,107 @@
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Szereg Laurenta wokół punktu $z_0 \neq 0$}
+Gdy rozwijamy funkcję $f(z)$ w~pierścieniu $r < \abs{z - z_0} < R$ o~środku $z_0 \neq 0$, najwygodniej wprowadzić zmienną przesuniętą
+\[
+  w = z - z_0 \qquad (\text{czyli } z = w + z_0).
+\]
+Wówczas pierścień przyjmuje postać $r < \abs{w} < R$ o~środku w~$0$, a~każdy biegun $a$ funkcji $f$ przesuwa się do punktu $\tilde{a} = a - z_0$ (odległość bieguna od środka rozwinięcia wynosi $\abs{a - z_0}$). Po rozłożeniu na ułamki proste względem~$w$ (lub podstawieniu $z = w + z_0$ do znanych szeregów $e^w$, $\sin w$, $\cos w$) i~rozwinięciu w~potęgi~$w$, wracamy na końcu do zmiennej $z - z_0$. Dzięki jednoznaczności rozwinięcia Laurenta uzyskany szereg jest jedynym szeregiem Laurenta funkcji~$f$ w~danym pierścieniu.
+\end{teoriabox}
+
+\begin{teoriabox}{Klasyfikacja izolowanych punktów osobliwych, zera i~twierdzenie Sochockiego}
+Niech $D \subs \C$ będzie zbiorem otwartym, $z_0 \in D$ oraz $f \in H(D \setminus \{z_0\})$. Punkt $z_0$ nazywamy wówczas \textbf{izolowanym punktem osobliwym} funkcji $f$. Istnieją dokładnie trzy typy takich osobliwości, w~pełni scharakteryzowane zarówno przez granicę $\lim_{z\to z_0} f(z)$, jak i~przez część główną rozwinięcia Laurenta $f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n$ w~pierścieniu nakłutym $0 < \abs{z - z_0} < R$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Punkt osobliwy usuwalny (nieistotny):} istnieje skończona granica $\lim_{z\to z_0} f(z) = a \in \C$ $\iff$ część główna szeregu Laurenta znika ($c_n = 0$ dla wszystkich $n < 0$). Po dookreśleniu $f(z_0) := a = c_0$ funkcja staje się holomorficzna w~$z_0$.
+  \item \textbf{Biegun rzędu (krotności) $N \in \N_+$:} $\lim_{z\to z_0} f(z) = \infty$ (tzn.\ $\lim_{z\to z_0}\abs{f(z)} = +\infty$) $\iff$ część główna jest skończona i~niezerowa: $c_{-N} \neq 0$ oraz $c_n = 0$ dla wszystkich $n < -N$.
+  \item \textbf{Istotny punkt osobliwy:} granica $\lim_{z\to z_0} f(z)$ nie istnieje ani w~$\C$, ani jako $\infty$ $\iff$ nieskończenie wiele współczynników $c_n$ dla $n < 0$ jest niezerowych (np.\ $e^{1/z}$ w~$z_0 = 0$).
+\end{enumerate}
+
+\textbf{Zera rzędu $N$ a~bieguny.}
+Funkcja $f$ holomorficzna w~otoczeniu $z_0$ ma w~$z_0$ \textbf{zero rzędu $N \in \N_+$}, jeśli istnieje funkcja $g$ holomorficzna w~otoczeniu $z_0$ taka, że $g(z_0) \neq 0$ oraz $f(z) = (z - z_0)^N g(z)$ (równoważnie $f(z_0) = \dots = f^{(N-1)}(z_0) = 0 \neq f^{(N)}(z_0)$).
+\textbf{Twierdzenie:} $f$ ma w~$z_0$ zero rzędu $N$ wtedy i~tylko wtedy, gdy funkcja $\frac{1}{f}$ ma w~$z_0$ biegun rzędu $N$.
+
+\textbf{Twierdzenie Sochockiego (Casoratiego--Weierstrassa).}
+Jeżeli $z_0 \in \C$ jest istotnym punktem osobliwym funkcji $f$ (holomorficznej w~$0 < \abs{z - z_0} < R$), to dla każdego $a \in \Cinf = \C \cup \{\infty\}$ istnieje ciąg punktów $z_n \to z_0$ ($0 < \abs{z_n - z_0} < R$) taki, że $\lim_{n\to\infty} f(z_n) = a$. Równoważnie: obraz każdego nakłutego otoczenia $z_0$ jest zbiorem gęstym w~$\C$.
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Twierdzenie Riemanna o~osobliwości usuwalnej}
+Jeżeli funkcja $f$ jest holomorficzna w~pierścieniu nakłutym $0 < \abs{z - z_0} < R$ oraz jest \textbf{ograniczona} w~pewnym otoczeniu punktu $z_0$ (istnieją $M > 0$ i~$\delta > 0$ takie, że $\abs{f(z)} \mlr M$ dla $0 < \abs{z - z_0} < \delta$), to $z_0$ jest punktem osobliwym usuwalnym funkcji $f$.
+Jest to wygodne kryterium: zamiast wyznaczać granicę $\lim_{z\to z_0} f(z)$, wystarczy pokazać ograniczoność $\abs{f(z)}$ w~pobliżu $z_0$.
+\end{teoriaextrabox}
+
+\begin{teoriabox}{Residuum w~punkcie skończonym i~twierdzenie Cauchy'ego o~residuach}
+Niech $f$ będzie holomorficzna w~pierścieniu nakłutym $0 < \abs{z - z_0} < R$. \textbf{Residuum} funkcji $f$ w~punkcie $z_0$ definiujemy jako
+\[
+  \Res_{z_0} f = \Res_{z=z_0} f(z) := \frac{1}{2\pi i} \oint_{\gamma_r} f(z)\dz,
+\]
+gdzie $\gamma_r = \setof{z \in \C}{\abs{z - z_0} = r}$ ($0 < r < R$) jest okręgiem zorientowanym dodatnio. Bezpośrednio z~wzoru na współczynniki szeregu Laurenta wynika równość $\Res_{z_0} f = c_{-1}$ (współczynnik przy $(z - z_0)^{-1}$).
+
+\textbf{Twierdzenie Cauchy'ego o~residuach.}
+Niech $D \subs \C$ będzie obszarem ograniczonym, którego brzeg $\partial D$ składa się ze skończonej liczby rozłącznych, zamkniętych, kawałkami gładkich krzywych Jordana, zorientowanych dodatnio względem~$D$. Jeżeli $f$ jest holomorficzna w~$D \setminus \{z_1, \dots, z_n\}$ (gdzie $z_1, \dots, z_n \in D$ są parami różne) oraz ciągła na $\overline{D} \setminus \{z_1, \dots, z_n\}$, to
+\[
+  \oint_{\partial D} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f.
+\]
+\emph{Uwaga:} dla bieguna rzędu $N$ residuum obliczamy ze wzorów różniczkowych (poniżej), natomiast w~\textbf{istotnym punkcie osobliwym} wzory na bieguny \emph{nie działają} — residuum trzeba odczytać bezpośrednio jako współczynnik $c_{-1}$ z~rozwinięcia Laurenta!
+\end{teoriabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Przesunięcie $w = z - z_0$ w~szeregach Laurenta \zadref{7.3--7.4}}
+Aby rozwinąć funkcję wymierną w~pierścieniu $r < \abs{z - z_0} < R$: podstaw $w = z - z_0$ ($z = w + z_0$), rozłóż na ułamki proste $\frac{A}{w - \tilde{a}}$ ($\tilde{a} = a - z_0$) i~zastosuj:
+\[
+  \abs{w} < \abs{\tilde{a}}\colon\; \frac{1}{w - \tilde{a}} = -\sum_{n=0}^{\infty} \frac{(z - z_0)^n}{\tilde{a}^{n+1}},
+  \qquad\qquad
+  \abs{w} > \abs{\tilde{a}}\colon\; \frac{1}{w - \tilde{a}} = \sum_{k=1}^{\infty} \frac{\tilde{a}^{k-1}}{(z - z_0)^k}.
+\]
+\end{wykbox}
+
+\begin{wykbox}{Klasyfikacja izolowanych punktów osobliwych i~tw.\ Sochockiego \zadref{8.1--8.4, D7.1}}
+Dla $f(z) = \sum_{n=-\infty}^{\infty} c_n(z - z_0)^n$ w~pierścieniu nakłutym $0 < \abs{z - z_0} < R$:
+
+\vspace{2pt}
+\centering
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{4.1cm}p{4.8cm}p{3.0cm}@{}}
+\toprule
+\textbf{Typ osobliwości} & \textbf{Granica $\lim_{z\to z_0} f(z)$} & \textbf{Część główna szeregu Laurenta} & \textbf{Residuum $\Res_{z_0} f$} \\
+\midrule
+Usuwalna & skończona $a \in \C$ & brak ($c_n = 0$ dla $n < 0$) & zawsze $0$ \\
+Biegun rzędu $N$ & $\infty$ (tj.\ $\abs{f(z)} \to +\infty$) & skończona: $c_{-N}\neq 0$, $c_n = 0$ ($n < -N$) & wzory (1)--(3) poniżej \\
+Istotna & brak granicy w~$\Cinf$ & nieskończenie wiele $c_{-k} \neq 0$ & $c_{-1}$ z~szeregu Laurenta \\
+\bottomrule
+\end{tabular}
+\raggedright\normalsize\vspace{3pt}
+\begin{itemize}
+  \item \textbf{Zero a~biegun:} $z_0$ jest zerem rzędu $N$ funkcji $f$ $\iff$ $f(z_0)=\dots=f^{(N-1)}(z_0)=0 \neq f^{(N)}(z_0)$ $\iff$ $z_0$ jest biegunem rzędu $N$ funkcji $1/f$.
+  \item \textbf{Tw.\ Sochockiego:} w~istotnym punkcie osobliwym obraz każdego nakłutego otoczenia $z_0$ jest gęsty w~$\C$.
+  \item \extramark\; \textbf{Tw.\ Riemanna:} $f$ ograniczona w~$0 < \abs{z - z_0} < \delta \implies z_0$ jest osobliwością usuwalną.
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Twierdzenie Cauchy'ego o~residuach i~3 wzory w~biegunach \zadref{8.1--8.4}}
+\[
+  \Res_{z_0} f = \frac{1}{2\pi i}\oint_{\abs{z-z_0}=r} f(z)\dz = c_{-1},
+  \qquad\qquad
+  \oint_{\partial D} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f \quad (\partial D\text{ zorientowany dodatnio}).
+\]
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Biegun prosty ($N = 1$):} $\displaystyle\Res_{z_0} f = \lim_{z\to z_0} (z - z_0) f(z)$.
+  \item \textbf{Iloraz $f = \varphi/\psi$ przy prostym zerze mianownika} ($\psi(z_0) = 0$, $\psi'(z_0) \neq 0$, $\varphi, \psi$ holomorficzne):
+  \[
+    \Res_{z_0} \frac{\varphi(z)}{\psi(z)} = \frac{\varphi(z_0)}{\psi'(z_0)} \qquad \text{(działa też dla $\varphi(z_0)=0$, dając $0$)}.
+  \]
+  \item \textbf{Biegun rzędu $N$ (lub $\mlr N$):}
+  \[
+    \Res_{z_0} f = \frac{1}{(N - 1)!}\lim_{z\to z_0} \frac{\dd^{N-1}}{\dz^{N-1}}\Bigl[(z - z_0)^N f(z)\Bigr].
+  \]
+\end{enumerate}
+\end{wykbox}
+
+\begin{tipbox}[Jak najszybciej wyznaczyć $\Res_{z_0} f$? \zadref{8.1--8.4, D7.1}]
+\begin{itemize}
+  \item \textbf{Biegun prosty w~ilorazie $\varphi/\psi$:} użyj wzoru (2) $\varphi(z_0)/\psi'(z_0)$ (nie rozkładaj mianownika na czynniki, np.\ dla $z^n - 1$ albo $\sin z$).
+  \item \textbf{Biegun rzędu $N = 2$ lub $3$:} stosuj wzór (3) — \textbf{nie zapomnij o~$\frac{1}{(N-1)!}$}! Dla dużego $N$ ($N \wlr 4$) zwykle szybciej jest wyznaczyć $c_{-1}$ z~mnożenia 2--3 pierwszych wyrazów szeregów Taylora/Laurenta.
+  \item \textbf{Osobliwość istotna} (np.\ $e^{1/z}$, $\sin(1/z)$): rozwiń w~szereg Laurenta i~odczytaj współczynnik $c_{-1}$.
+\end{itemize}
+\end{tipbox}

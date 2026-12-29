@@ -1,0 +1,2042 @@
+\input{preamble}
+\ustawNaglowek{Zadania dodatkowe --- rozwiązania}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Analiza zespolona --- Zadania dodatkowe}\\[6pt]
+  {\large Pełne, rygorystyczne rozwiązania krok po kroku (D1.1--D9.3)}\\[4pt]
+  {\small\textit{Uzupełnienie zestawu \texttt{propI+II.pdf} na podstawie wykładu (UKSW, B.~W.~Szabat)}}
+\end{center}
+
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+\tableofcontents
+\vspace{8pt}
+\hrule
+\vspace{6pt}
+
+% ======================================================================
+\section{Pierwiastkowanie liczb zespolonych i równania wielomianowe w \texorpdfstring{$\C$}{C}}
+% ======================================================================
+
+% --- D1.1 ---
+\begin{zadbox}{Zadanie D1.1}
+Oblicz wszystkie wartości pierwiastka
+\[
+  \sqrt[4]{-8 + 8\sqrt{3}\,i}.
+\]
+Przedstaw otrzymane pierwiastki w postaci trygonometrycznej oraz algebraicznej, a także podaj ich interpretację geometryczną na płaszczyźnie zespolonej.
+\end{zadbox}
+
+\krok{Krok 1. Przedstawienie liczby podpierwiastkowej w postaci trygonometrycznej}
+Oznaczmy $w = -8 + 8\sqrt{3}\,i$. Mamy $\re(w) = -8$ oraz $\im(w) = 8\sqrt{3}$. Obliczamy moduł liczby $w$:
+\[
+  r = \abs{w} = \sqrt{(-8)^2 + \bigl(8\sqrt{3}\bigr)^2} = \sqrt{64 + 64 \cdot 3} = \sqrt{256} = 16.
+\]
+Ponieważ $r = 16 > 0$, wyznaczamy jednoznaczny argument główny $\varphi = \Arg(w) \in (-\pi, \pi]$ z układu równań:
+\[
+  \cos\varphi = \frac{\re(w)}{r} = \frac{-8}{16} = -\frac{1}{2}, \qquad
+  \sin\varphi = \frac{\im(w)}{r} = \frac{8\sqrt{3}}{16} = \frac{\sqrt{3}}{2}.
+\]
+Ponieważ $\cos\varphi < 0$ i $\sin\varphi > 0$, punkt $w$ leży w II ćwiartce płaszczyzny zespolonej. Jedynym kątem w przedziale $(-\pi, \pi]$ spełniającym oba warunki jest $\varphi = \frac{2\pi}{3}$. Zatem:
+\[
+  w = 16\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right).
+\]
+
+\krok{Krok 2. Zastosowanie wzoru de Moivre'a na pierwiastki $n$-tego stopnia}
+Dla liczby zespolonej $w = r(\cos\varphi + i\sin\varphi) \neq 0$ oraz stopnia $n \in \N$, $n \wlr 2$, równanie $z^n = w$ posiada dokładnie $n$ parami różnych rozwiązań danych wzorem:
+\[
+  z_k = \sqrt[n]{r}\left(\cos\frac{\varphi + 2k\pi}{n} + i\sin\frac{\varphi + 2k\pi}{n}\right), \qquad k = 0, 1, \dots, n - 1.
+\]
+Tutaj $n = 4$, $\sqrt[4]{r} = \sqrt[4]{16} = 2$ oraz
+\[
+  \theta_k = \frac{\frac{2\pi}{3} + 2k\pi}{4} = \frac{\pi}{6} + \frac{k\pi}{2}, \qquad k \in \{0, 1, 2, 3\}.
+\]
+Wyznaczamy kolejno wszystkie cztery pierwiastki w postaci trygonometrycznej i algebraicznej:
+\begin{itemize}
+  \item dla $k = 0$: $\theta_0 = \dfrac{\pi}{6}$,
+  \[
+    z_0 = 2\left(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\right)
+    = 2\left(\frac{\sqrt{3}}{2} + i\cdot\frac{1}{2}\right) = \sqrt{3} + i;
+  \]
+  \item dla $k = 1$: $\theta_1 = \dfrac{\pi}{6} + \dfrac{\pi}{2} = \dfrac{2\pi}{3}$,
+  \[
+    z_1 = 2\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right)
+    = 2\left(-\frac{1}{2} + i\cdot\frac{\sqrt{3}}{2}\right) = -1 + \sqrt{3}\,i;
+  \]
+  \item dla $k = 2$: $\theta_2 = \dfrac{\pi}{6} + \pi = \dfrac{7\pi}{6}$,
+  \[
+    z_2 = 2\left(\cos\frac{7\pi}{6} + i\sin\frac{7\pi}{6}\right)
+    = 2\left(-\frac{\sqrt{3}}{2} - i\cdot\frac{1}{2}\right) = -\sqrt{3} - i;
+  \]
+  \item dla $k = 3$: $\theta_3 = \dfrac{\pi}{6} + \dfrac{3\pi}{2} = \dfrac{5\pi}{3}$,
+  \[
+    z_3 = 2\left(\cos\frac{5\pi}{3} + i\sin\frac{5\pi}{3}\right)
+    = 2\left(\frac{1}{2} - i\cdot\frac{\sqrt{3}}{2}\right) = 1 - \sqrt{3}\,i.
+  \]
+\end{itemize}
+Możemy zweryfikować bezpośrednio: $z_0^2 = (\sqrt{3}+i)^2 = 2 + 2\sqrt{3}\,i$, skąd $z_0^4 = (2 + 2\sqrt{3}\,i)^2 = 4 + 8\sqrt{3}\,i - 12 = -8 + 8\sqrt{3}\,i = w$. Ponadto $z_1 = i z_0$, $z_2 = -z_0$, $z_3 = -i z_0$, a ponieważ $(i^k)^4 = 1$, dla każdego $k \in \{0,1,2,3\}$ zachodzi $z_k^4 = z_0^4 = w$.
+
+\krok{Krok 3. Interpretacja geometryczna}
+Wszystkie cztery pierwiastki mają ten sam moduł $\abs{z_k} = 2$, więc leżą na okręgu $\abs{z} = 2$ o środku w początku układu współrzędnych. Ich argumenty różnią się kolejno o $\frac{2\pi}{4} = \frac{\pi}{2}$ (tj.\ o $90^\circ$), co oznacza, że punkty $z_0, z_1, z_2, z_3$ są wierzchołkami \textbf{kwadratu} wpisanego w okrąg o środku $0$ i promieniu $R = 2$, obróconego o kąt $\frac{\pi}{6}$ ($30^\circ$) względem dodatniej półosi rzeczywistej.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Latex]
+  \draw[->] (-2.8,0) -- (2.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.8) -- (0,2.8) node[above] {$\im z$};
+  \draw[dashed,gray] (0,0) circle (2cm);
+  \coordinate (Z0) at (30:2);
+  \coordinate (Z1) at (120:2);
+  \coordinate (Z2) at (210:2);
+  \coordinate (Z3) at (300:2);
+  \draw[blue!70!black,thick] (Z0) -- (Z1) -- (Z2) -- (Z3) -- cycle;
+  \draw[gray!70,thin] (0,0) -- (Z0);
+  \draw[->,red!70!black] (0.65,0) arc (0:30:0.65);
+  \node[red!70!black,font=\scriptsize] at (15:0.95) {$\frac{\pi}{6}$};
+  \fill[blue!70!black] (Z0) circle (2.2pt) node[above right] {$z_0 = \sqrt{3}+i$};
+  \fill[blue!70!black] (Z1) circle (2.2pt) node[above left] {$z_1 = -1+\sqrt{3}\,i$};
+  \fill[blue!70!black] (Z2) circle (2.2pt) node[below left] {$z_2 = -\sqrt{3}-i$};
+  \fill[blue!70!black] (Z3) circle (2.2pt) node[below right] {$z_3 = 1-\sqrt{3}\,i$};
+\end{tikzpicture}
+\end{center}
+
+\begin{odpbox}
+Wartościami pierwiastka $\sqrt[4]{-8 + 8\sqrt{3}\,i}$ są cztery liczby zespolone:
+\begin{align*}
+  z_0 &= 2\left(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\right) = \sqrt{3} + i, &
+  z_1 &= 2\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right) = -1 + \sqrt{3}\,i, \\
+  z_2 &= 2\left(\cos\frac{7\pi}{6} + i\sin\frac{7\pi}{6}\right) = -\sqrt{3} - i, &
+  z_3 &= 2\left(\cos\frac{5\pi}{3} + i\sin\frac{5\pi}{3}\right) = 1 - \sqrt{3}\,i.
+\end{align*}
+Geometrycznie tworzą one wierzchołki kwadratu wpisanego w okrąg $\abs{z} = 2$.
+\end{odpbox}
+
+% --- D1.2 ---
+\begin{zadbox}{Zadanie D1.2}
+Rozwiąż w zbiorze $\C$ równanie kwadratowe o współczynnikach zespolonych:
+\[
+  z^2 - (3 - 2i)z + (5 - 5i) = 0.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Obliczenie wyróżnika $\Delta$}
+Równanie ma postać $az^2 + bz + c = 0$ ze współczynnikami $a = 1$, $b = -(3 - 2i) = -3 + 2i$, $c = 5 - 5i$. Obliczamy wyróżnik $\Delta = b^2 - 4ac$:
+\begin{align*}
+  \Delta &= (-3 + 2i)^2 - 4 \cdot 1 \cdot (5 - 5i) \\
+  &= \bigl(9 - 12i + 4i^2\bigr) - (20 - 20i) \\
+  &= (5 - 12i) - 20 + 20i = -15 + 8i.
+\end{align*}
+
+\krok{Krok 2. Wyznaczenie pierwiastków kwadratowych z wyróżnika $\Delta = -15 + 8i$}
+Szukamy liczb zespolonych $w = x + iy$ ($x, y \in \R$) takich, że $w^2 = -15 + 8i$. Ponieważ $w^2 = (x^2 - y^2) + 2ixy$, porównując części rzeczywiste, części urojone oraz moduły obu stron (co ułatwia rozwiązanie układu), dostajemy:
+\[
+  \begin{cases}
+    x^2 - y^2 = -15, \\
+    2xy = 8, \\
+    x^2 + y^2 = \abs{-15 + 8i} = \sqrt{(-15)^2 + 8^2} = \sqrt{225 + 64} = \sqrt{289} = 17.
+  \end{cases}
+\]
+Dodając pierwsze i trzecie równanie stronami, otrzymujemy:
+\[
+  2x^2 = -15 + 17 = 2 \implies x^2 = 1 \implies x = 1 \ \text{ lub }\ x = -1.
+\]
+Odejmując pierwsze równanie od trzeciego, dostajemy:
+\[
+  2y^2 = 17 - (-15) = 32 \implies y^2 = 16 \implies y = 4 \ \text{ lub }\ y = -4.
+\]
+Z drugiego równania mamy $xy = 4 > 0$, zatem $x$ oraz $y$ muszą mieć ten sam znak. Stąd jedynymi parami $(x, y)$ spełniającymi układ są $(1, 4)$ oraz $(-1, -4)$, czyli oba pierwiastki kwadratowe z $\Delta$ wynoszą:
+\[
+  w_1 = 1 + 4i, \qquad w_2 = -1 - 4i.
+\]
+Sprawdzenie: $(1 + 4i)^2 = 1 + 8i + 16i^2 = -15 + 8i = \Delta$.
+
+\krok{Krok 3. Wyznaczenie rozwiązań równania kwadratowego}
+Korzystamy ze wzoru na pierwiastki równania kwadratowego w $\C$:
+\[
+  z_{1,2} = \frac{-b \pm w_1}{2a} = \frac{(3 - 2i) \pm (1 + 4i)}{2}.
+\]
+Obliczamy oba pierwiastki osobno:
+\begin{align*}
+  z_1 &= \frac{(3 - 2i) + (1 + 4i)}{2} = \frac{4 + 2i}{2} = 2 + i, \\
+  z_2 &= \frac{(3 - 2i) - (1 + 4i)}{2} = \frac{2 - 6i}{2} = 1 - 3i.
+\end{align*}
+Kontrola wzorami Viète'a: $z_1 + z_2 = (2 + i) + (1 - 3i) = 3 - 2i = -\frac{b}{a}$ oraz $z_1 z_2 = (2 + i)(1 - 3i) = 2 - 6i + i - 3i^2 = 5 - 5i = \frac{c}{a}$.
+
+\begin{odpbox}
+Równanie ma dwa rozwiązania w $\C$: $z_1 = 2 + i$ oraz $z_2 = 1 - 3i$.
+\end{odpbox}
+
+% --- D1.3 ---
+\begin{zadbox}{Zadanie D1.3}
+Rozwiąż w zbiorze $\C$ równanie dwukwadratowe:
+\[
+  z^4 + 4z^2 + 16 = 0.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Podstawienie pomocnicze i rozwiązanie równania kwadratowego}
+Wprowadzamy zmienną pomocniczą $t = z^2 \in \C$. Równanie przyjmuje postać kwadratową względem $t$:
+\[
+  t^2 + 4t + 16 = 0.
+\]
+Obliczamy wyróżnik:
+\[
+  \Delta_t = 4^2 - 4 \cdot 1 \cdot 16 = 16 - 64 = -48 = (4\sqrt{3}\,i)^2.
+\]
+Stąd otrzymujemy dwa rozwiązania dla $t$:
+\[
+  t_1 = \frac{-4 + 4\sqrt{3}\,i}{2} = -2 + 2\sqrt{3}\,i, \qquad
+  t_2 = \frac{-4 - 4\sqrt{3}\,i}{2} = -2 - 2\sqrt{3}\,i.
+\]
+
+\krok{Krok 2. Rozwiązanie równania $z^2 = t_1$}
+Zapisujemy $t_1 = -2 + 2\sqrt{3}\,i$ w postaci trygonometrycznej. Jego moduł wynosi:
+\[
+  \abs{t_1} = \sqrt{(-2)^2 + \bigl(2\sqrt{3}\bigr)^2} = \sqrt{4 + 12} = 4.
+\]
+Argument główny $\varphi_1 \in (-\pi, \pi]$ spełnia $\cos\varphi_1 = -\frac{2}{4} = -\frac{1}{2}$ oraz $\sin\varphi_1 = \frac{2\sqrt{3}}{4} = \frac{\sqrt{3}}{2}$, więc $\varphi_1 = \frac{2\pi}{3}$ (II ćwiartka). Zatem $t_1 = 4\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right)$. Ze wzoru na pierwiastki kwadratowe ($\sqrt{4} = 2$):
+\begin{align*}
+  z_1 &= 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right) = 2\left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = 1 + i\sqrt{3}, \\
+  z_2 &= 2\left(\cos\left(\frac{\pi}{3} + \pi\right) + i\sin\left(\frac{\pi}{3} + \pi\right)\right) = -z_1 = -1 - i\sqrt{3}.
+\end{align*}
+
+\krok{Krok 3. Rozwiązanie równania $z^2 = t_2$}
+Dla $t_2 = -2 - 2\sqrt{3}\,i = \conj{t_1}$ mamy ten sam moduł $\abs{t_2} = 4$ oraz argument główny $\varphi_2 = -\frac{2\pi}{3}$ (III ćwiartka: $\cos\varphi_2 = -\frac{1}{2}$, $\sin\varphi_2 = -\frac{\sqrt{3}}{2}$). Zatem $t_2 = 4\left(\cos\!\left(-\frac{2\pi}{3}\right) + i\sin\!\left(-\frac{2\pi}{3}\right)\right)$, skąd ze wzoru na pierwiastki kwadratowe:
+\begin{align*}
+  z_3 &= 2\left(\cos\!\left(-\frac{\pi}{3}\right) + i\sin\!\left(-\frac{\pi}{3}\right)\right) = 2\left(\frac{1}{2} - i\frac{\sqrt{3}}{2}\right) = 1 - i\sqrt{3}, \\
+  z_4 &= -z_3 = -1 + i\sqrt{3}.
+\end{align*}
+Sprawdzenie: dla $z = \pm 1 \pm i\sqrt{3}$ mamy $z^2 = (1 - 3) \pm 2i\sqrt{3} = -2 \pm 2i\sqrt{3}$, a stąd $z^4 + 4z^2 + 16 = (4 - 12 \mp 8i\sqrt{3}) + (-8 \pm 8i\sqrt{3}) + 16 = 0$.
+
+\begin{uwagabox}[Alternatywna faktoryzacja nad $\R$]
+Zauważmy, że $z^4 + 4z^2 + 16 = (z^2 + 4)^2 - (2z)^2 = (z^2 - 2z + 4)(z^2 + 2z + 4)$. Rozwiązując dwa równania kwadratowe o współczynnikach rzeczywistych, dostajemy te same cztery pierwiastki $z = 1 \pm i\sqrt{3}$ oraz $z = -1 \pm i\sqrt{3}$.
+\end{uwagabox}
+
+\begin{odpbox}
+Zbiór rozwiązań równania $z^4 + 4z^2 + 16 = 0$ w $\C$ składa się z czterech liczb:
+\[
+  z_1 = 1 + i\sqrt{3}, \qquad z_2 = -1 - i\sqrt{3}, \qquad z_3 = 1 - i\sqrt{3}, \qquad z_4 = -1 + i\sqrt{3}.
+\]
+\end{odpbox}
+
+% ======================================================================
+\section{Funkcje elementarne, równania zespolone, logarytm i potęgi zespolone}
+% ======================================================================
+
+% --- D2.1 ---
+\begin{zadbox}{Zadanie D2.1}
+Wyznacz wszystkie rozwiązania $z \in \C$ następujących równań:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $e^{2z} = -1 + i\sqrt{3}$,
+  \item $\cos z = 2$.
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Rozwiązanie podpunktu (a): $e^{2z} = -1 + i\sqrt{3}$}
+Zapisujemy prawą stronę w postaci wykładniczej. Dla $w = -1 + i\sqrt{3}$ mamy:
+\[
+  \abs{w} = \sqrt{(-1)^2 + (\sqrt{3})^2} = 2, \qquad
+  \cos\varphi = -\frac{1}{2}, \quad \sin\varphi = \frac{\sqrt{3}}{2} \implies \Arg(w) = \frac{2\pi}{3}.
+\]
+Niech $2z = u + iv$ ($u, v \in \R$). Wówczas $e^{2z} = e^u e^{iv}$, gdzie $e^u > 0$ jest modułem, a $v$ argumentem liczby $e^{2z}$. Równość $e^u e^{iv} = 2 e^{i\frac{2\pi}{3}}$ jest równoważna układowi:
+\[
+  \begin{cases}
+    e^u = 2, \\
+    v = \dfrac{2\pi}{3} + 2k\pi, \quad k \in \Z,
+  \end{cases}
+  \iff
+  \begin{cases}
+    u = \ln 2, \\
+    v = \dfrac{2\pi}{3} + 2k\pi, \quad k \in \Z.
+  \end{cases}
+\]
+Zatem $2z = \ln 2 + i\left(\frac{2\pi}{3} + 2k\pi\right)$ dla $k \in \Z$. Dzieląc obie strony przez $2$, otrzymujemy pełną rodzinę rozwiązań:
+\[
+  z = \frac{1}{2}\ln 2 + i\left(\frac{\pi}{3} + k\pi\right), \qquad k \in \Z.
+\]
+
+\krok{Krok 2. Rozwiązanie podpunktu (b): $\cos z = 2$}
+Korzystamy ze wzoru Eulera definiującego funkcję cosinus w $\C$:
+\[
+  \cos z = \frac{e^{iz} + e^{-iz}}{2}.
+\]
+Równanie $\cos z = 2$ przyjmuje więc postać:
+\[
+  \frac{e^{iz} + e^{-iz}}{2} = 2 \iff e^{iz} + e^{-iz} = 4.
+\]
+Ponieważ $e^{iz} \neq 0$ dla każdego $z \in \C$, mnożymy obie strony równoważnie przez $e^{iz}$ i podstawiamy $t = e^{iz} \neq 0$:
+\[
+  t^2 - 4t + 1 = 0.
+\]
+Wyróżnik tego równania kwadratowego wynosi $\Delta = (-4)^2 - 4 \cdot 1 \cdot 1 = 12 = (2\sqrt{3})^2$, skąd:
+\[
+  t_1 = \frac{4 + 2\sqrt{3}}{2} = 2 + \sqrt{3}, \qquad t_2 = \frac{4 - 2\sqrt{3}}{2} = 2 - \sqrt{3}.
+\]
+Obie liczby są ściśle dodatnie rzeczywiste ($2 - \sqrt{3} > 0$, gdyż $4 > 3$), zatem ich argument główny wynosi $0$. Ponadto zauważmy, że
+\[
+  (2 + \sqrt{3})(2 - \sqrt{3}) = 4 - 3 = 1 \implies 2 - \sqrt{3} = (2 + \sqrt{3})^{-1} \implies \ln(2 - \sqrt{3}) = -\ln(2 + \sqrt{3}).
+\]
+Rozwiązujemy równanie $e^{iz} = t_{1,2}$ (tzn.\ $iz \in \ln t_{1,2}$):
+\[
+  iz = \ln\bigl(2 \pm \sqrt{3}\bigr) + 2k\pi i = \pm \ln(2 + \sqrt{3}) + 2k\pi i, \qquad k \in \Z.
+\]
+Dzieląc obie strony przez $i$ (czyli mnożąc przez $-i$, ponieważ $\frac{1}{i} = -i$ oraz $\mp$ daje ten sam zbiór znaków co $\pm$), dostajemy:
+\[
+  z = 2k\pi \pm i\ln(2 + \sqrt{3}), \qquad k \in \Z.
+\]
+Sprawdzenie: dla $z = 2k\pi + i\ln(2+\sqrt{3})$ mamy $e^{iz} = e^{2k\pi i} e^{-\ln(2+\sqrt{3})} = \frac{1}{2+\sqrt{3}} = 2 - \sqrt{3}$ oraz $e^{-iz} = 2 + \sqrt{3}$, więc $\cos z = \frac{(2-\sqrt{3}) + (2+\sqrt{3})}{2} = 2$. Dla znaku minus wartości $e^{iz}$ i $e^{-iz}$ zamieniają się rolami, dając tę samą sumę równą $2$.
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $z = \dfrac{1}{2}\ln 2 + i\left(\dfrac{\pi}{3} + k\pi\right)$, $k \in \Z$.
+  \item $z = 2k\pi \pm i\ln(2 + \sqrt{3})$, $k \in \Z$.
+\end{enumerate}
+\end{odpbox}
+
+% --- D2.2 ---
+\begin{zadbox}{Zadanie D2.2}
+Rozważ liczby zespolone $z_1 = -1 + i$ oraz $z_2 = -\sqrt{3} + i$, należące do płaszczyzny rozciętej $\Omega = \C \setminus (-\infty, 0]$, na której określona jest holomorficzna gałąź główna logarytmu $\Log z = \ln\abs{z} + i\Arg z$ z argumentem głównym $\Arg z \in (-\pi, \pi)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Wyznacz wszystkie wartości wieloznacznego logarytmu $\ln z_1$ i $\ln z_2$ oraz wartości główne $\Log z_1$ i $\Log z_2$.
+  \item Oblicz $\Log(z_1 z_2)$ i rozstrzygnij, czy zachodzi równość $\Log(z_1 z_2) = \Log z_1 + \Log z_2$. Wyjaśnij przyczynę otrzymanego wyniku.
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie modułów, argumentów głównych i logarytmów $z_1$ oraz $z_2$}
+Przypomnijmy, że dla $z \in \C \setminus \{0\}$ wieloznaczny logarytm wyraża się wzorem $\ln z = \ln\abs{z} + i(\Arg z + 2k\pi)$ ($k \in \Z$), a na obszarze rozciętym $\Omega = \C \setminus (-\infty, 0]$ gałąź główna $\Log z = \ln\abs{z} + i\Arg z$ przyjmuje wartości z $\Arg z \in (-\pi, \pi)$ (odpowiada wartości $k = 0$).
+
+\textbf{Dla $z_1 = -1 + i$:}
+\[
+  \abs{z_1} = \sqrt{(-1)^2 + 1^2} = \sqrt{2}, \qquad
+  \cos\varphi_1 = -\frac{1}{\sqrt{2}} = -\frac{\sqrt{2}}{2}, \quad
+  \sin\varphi_1 = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}.
+\]
+Punkt $z_1$ leży w II ćwiartce, więc $\Arg z_1 = \frac{3\pi}{4} \in (-\pi, \pi)$. Zatem:
+\[
+  \Log z_1 = \ln\sqrt{2} + i\frac{3\pi}{4} = \frac{1}{2}\ln 2 + i\frac{3\pi}{4}, \qquad
+  \ln z_1 = \frac{1}{2}\ln 2 + i\left(\frac{3\pi}{4} + 2k\pi\right) \quad (k \in \Z).
+\]
+
+\textbf{Dla $z_2 = -\sqrt{3} + i$:}
+\[
+  \abs{z_2} = \sqrt{(-\sqrt{3})^2 + 1^2} = 2, \qquad
+  \cos\varphi_2 = -\frac{\sqrt{3}}{2}, \quad
+  \sin\varphi_2 = \frac{1}{2}.
+\]
+Punkt $z_2$ leży w II ćwiartce, więc $\Arg z_2 = \frac{5\pi}{6} \in (-\pi, \pi)$. Zatem:
+\[
+  \Log z_2 = \ln 2 + i\frac{5\pi}{6}, \qquad
+  \ln z_2 = \ln 2 + i\left(\frac{5\pi}{6} + 2k\pi\right) \quad (k \in \Z).
+\]
+
+\krok{Krok 2. Obliczenie iloczynu $z_1 z_2$ i wartości $\Log(z_1 z_2)$}
+Obliczamy iloczyn w postaci wykładniczej (a także sprawdzamy w postaci algebraicznej):
+\[
+  z_1 z_2 = \bigl(\sqrt{2}\,e^{i\frac{3\pi}{4}}\bigr)\bigl(2 e^{i\frac{5\pi}{6}}\bigr)
+  = 2\sqrt{2}\,e^{i\left(\frac{3\pi}{4} + \frac{5\pi}{6}\right)}
+  = 2\sqrt{2}\,e^{i\frac{9\pi + 10\pi}{12}}
+  = 2\sqrt{2}\,e^{i\frac{19\pi}{12}}.
+\]
+W postaci algebraicznej: $z_1 z_2 = (-1 + i)(-\sqrt{3} + i) = (\sqrt{3} - 1) - i(\sqrt{3} + 1)$, co potwierdza, że iloczyn leży w IV ćwiartce ($\re > 0$, $\im < 0$), czyli w szczególności $z_1 z_2 \in \Omega = \C \setminus (-\infty, 0]$.
+
+Ponieważ $\frac{19\pi}{12} > \pi$, nie jest to argument główny. Redukujemy kąt do przedziału $(-\pi, \pi)$ przez odjęcie $2\pi$:
+\[
+  \Arg(z_1 z_2) = \frac{19\pi}{12} - 2\pi = \frac{19\pi - 24\pi}{12} = -\frac{5\pi}{12} \in (-\pi, \pi).
+\]
+Ponieważ $\abs{z_1 z_2} = 2\sqrt{2} = 2^{3/2}$, mamy $\ln\abs{z_1 z_2} = \frac{3}{2}\ln 2$, a stąd:
+\[
+  \Log(z_1 z_2) = \frac{3}{2}\ln 2 - i\frac{5\pi}{12}.
+\]
+
+\krok{Krok 3. Porównanie $\Log(z_1 z_2)$ z $\Log z_1 + \Log z_2$ i wyjaśnienie różnicy}
+Z drugiej strony suma wartości głównych wynosi:
+\[
+  \Log z_1 + \Log z_2
+  = \left(\frac{1}{2}\ln 2 + i\frac{3\pi}{4}\right) + \left(\ln 2 + i\frac{5\pi}{6}\right)
+  = \frac{3}{2}\ln 2 + i\frac{19\pi}{12}.
+\]
+Widzimy zatem, że \textbf{równość nie zachodzi}:
+\[
+  \Log(z_1 z_2) = \Log z_1 + \Log z_2 - 2\pi i \neq \Log z_1 + \Log z_2.
+\]
+\textbf{Przyczyna:} przy mnożeniu liczb zespolonych argumenty się dodają, jednak suma argumentów głównych $\Arg z_1 + \Arg z_2 = \frac{19\pi}{12}$ przekroczyła górną granicę $\pi$ przedziału $(-\pi, \pi)$ (obrazowo: przy obrocie $z_1$ o kąt $\Arg z_2$ wektor przekroczył ujemną półoś rzeczywistą $(-\infty, 0]$, czyli linię cięcia gałęzi $\Log$, na której funkcja ma skok o $-2\pi i$). Dopiero na poziomie zbiorów wartości logarytmu wieloznacznego zachodzi zawsze równość zbiorów $\ln(z_1 z_2) = \ln z_1 + \ln z_2$.
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\Log z_1 = \dfrac{1}{2}\ln 2 + i\dfrac{3\pi}{4}$, $\ln z_1 = \dfrac{1}{2}\ln 2 + i\left(\dfrac{3\pi}{4} + 2k\pi\right)$ ($k \in \Z$);\\[3pt]
+  $\Log z_2 = \ln 2 + i\dfrac{5\pi}{6}$, $\ln z_2 = \ln 2 + i\left(\dfrac{5\pi}{6} + 2k\pi\right)$ ($k \in \Z$).
+  \item $\Log(z_1 z_2) = \dfrac{3}{2}\ln 2 - i\dfrac{5\pi}{12} \neq \dfrac{3}{2}\ln 2 + i\dfrac{19\pi}{12} = \Log z_1 + \Log z_2$ (różnica wynosi $-2\pi i$, ponieważ $\Arg z_1 + \Arg z_2 > \pi$).
+\end{enumerate}
+\end{odpbox}
+
+% --- D2.3 ---
+\begin{zadbox}{Zadanie D2.3}
+Wyznacz wszystkie wartości oraz wartość główną (odpowiadającą gałęzi głównej logarytmu z $\Arg z \in (-\pi, \pi]$) następujących potęg zespolonych:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $i^i$,
+  \item $(1 - i)^{2i}$.
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Definicja potęgi zespolonej o podstawie zespolonej i wykładniku zespolonym}
+Dla $z \in \C \setminus \{0\}$ oraz $\alpha \in \C$ wieloznaczną potęgę zespoloną definiujemy wzorem:
+\[
+  z^{\alpha} := e^{\alpha \ln z} = \exp\Bigl(\alpha\bigl(\ln\abs{z} + i(\Arg z + 2k\pi)\bigr)\Bigr), \qquad k \in \Z.
+\]
+Wartość główna (oznaczana niekiedy $\mathrm{v.p.}\,z^\alpha$) odpowiada wyborowi gałęzi głównej logarytmu $\Log z$ (z $\Arg z \in (-\pi, \pi]$), czyli parametrowi $k = 0$: $e^{\alpha \Log z}$.
+
+\krok{Krok 2. Obliczenie wszystkich wartości i wartości głównej $i^i$}
+Dla podstawy $z = i$ mamy $\abs{i} = 1$ (skąd $\ln\abs{i} = \ln 1 = 0$) oraz $\Arg(i) = \frac{\pi}{2} \in (-\pi, \pi]$. Zatem:
+\[
+  \ln i = 0 + i\left(\frac{\pi}{2} + 2k\pi\right) = i\left(\frac{\pi}{2} + 2k\pi\right), \qquad k \in \Z.
+\]
+Podstawiamy do definicji $i^i = e^{i \ln i}$ i korzystamy z równości $i^2 = -1$:
+\[
+  i^i = \exp\!\left(i \cdot i\left(\frac{\pi}{2} + 2k\pi\right)\right) = e^{-\frac{\pi}{2} - 2k\pi}, \qquad k \in \Z.
+\]
+Wszystkie wartości $i^i$ są dodatnimi liczbami rzeczywistymi. Dla $k = 0$ dostajemy wartość główną:
+\[
+  \text{wartość główna } i^i = e^{-\frac{\pi}{2}}.
+\]
+
+\krok{Krok 3. Obliczenie wszystkich wartości i wartości głównej $(1 - i)^{2i}$}
+Dla podstawy $z = 1 - i$ obliczamy moduł i argument główny:
+\[
+  \abs{1 - i} = \sqrt{1^2 + (-1)^2} = \sqrt{2}, \qquad
+  \cos\varphi = \frac{1}{\sqrt{2}}, \quad \sin\varphi = -\frac{1}{\sqrt{2}} \implies \Arg(1 - i) = -\frac{\pi}{4} \in (-\pi, \pi].
+\]
+Wyznaczamy wieloznaczny logarytm podstawy:
+\[
+  \ln(1 - i) = \ln\sqrt{2} + i\left(-\frac{\pi}{4} + 2k\pi\right) = \frac{1}{2}\ln 2 + i\left(-\frac{\pi}{4} + 2k\pi\right), \qquad k \in \Z.
+\]
+Mnożymy przez wykładnik $\alpha = 2i$:
+\[
+  2i \ln(1 - i) = 2i \cdot \frac{1}{2}\ln 2 + 2i^2\left(-\frac{\pi}{4} + 2k\pi\right)
+  = \left(\frac{\pi}{2} - 4k\pi\right) + i\ln 2, \qquad k \in \Z.
+\]
+Wstawiając do funkcji wykładniczej i rozdzielając część rzeczywistą i urojoną wykładnika ($e^{a+ib} = e^a(\cos b + i\sin b)$), otrzymujemy:
+\[
+  (1 - i)^{2i} = e^{\frac{\pi}{2} - 4k\pi} e^{i\ln 2} = e^{\frac{\pi}{2} - 4k\pi}\bigl(\cos(\ln 2) + i\sin(\ln 2)\bigr), \qquad k \in \Z.
+\]
+Dla $k = 0$ (gałąź główna $\Log(1 - i) = \frac{1}{2}\ln 2 - i\frac{\pi}{4}$) dostajemy wartość główną:
+\[
+  \text{wartość główna } (1 - i)^{2i} = e^{\frac{\pi}{2}}\bigl(\cos(\ln 2) + i\sin(\ln 2)\bigr).
+\]
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Wszystkie wartości: $i^i = e^{-\frac{\pi}{2} - 2k\pi}$ ($k \in \Z$); wartość główna: $e^{-\frac{\pi}{2}}$.
+  \item Wszystkie wartości: $(1 - i)^{2i} = e^{\frac{\pi}{2} - 4k\pi}\bigl(\cos(\ln 2) + i\sin(\ln 2)\bigr)$ ($k \in \Z$); wartość główna: $e^{\frac{\pi}{2}}\bigl(\cos(\ln 2) + i\sin(\ln 2)\bigr)$.
+\end{enumerate}
+\end{odpbox}
+
+% ======================================================================
+\section{Konforemność i wyznaczanie odwzorowań homograficznych}
+% ======================================================================
+
+% --- D3.1 ---
+\begin{zadbox}{Zadanie D3.1}
+Rozważ funkcję holomorficzną $f(z) = z^2 + 2iz$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Wyznacz zbiór wszystkich punktów płaszczyzny zespolonej, w których odwzorowanie $f$ jest konforemne, oraz wskaż punkt krytyczny tej funkcji.
+  \item W punkcie $z_0 = 1$ oblicz kąt obrotu kierunków stycznych $\alpha = \Arg f'(z_0)$ oraz skalę rozciągania liniowego $\lambda = \abs{f'(z_0)}$.
+  \item Wyznacz równanie obrazu osi rzeczywistej $\R$ przy przekształceniu $f$ i zweryfikuj wynik geometrycznie w punkcie $z_0 = 1$.
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie warunku konforemności i wyznaczenie punktu krytycznego}
+Funkcja $f(z) = z^2 + 2iz$ jest wielomianem, więc jest holomorficzna w całej płaszczyźnie zespolonej $\C$. Na mocy twierdzenia o geometrycznej interpretacji pochodnej zespolonej funkcja holomorficzna $f$ jest \textbf{konforemna} (tzn.\ zachowuje kąty zorientowane między krzywymi gładkimi oraz lokalnie zachowuje kształt z jednakowym rozciąganiem w każdym kierunku) w punkcie $z_0$ wtedy i tylko wtedy, gdy $f'(z_0) \neq 0$.
+
+Obliczamy pochodną funkcji $f$:
+\[
+  f'(z) = 2z + 2i = 2(z + i).
+\]
+Rozwiązujemy równanie $f'(z) = 0$:
+\[
+  2(z + i) = 0 \iff z = -i.
+\]
+Zatem $f$ jest konforemna w zbiorze $\C \setminus \{-i\}$, a jej jedynym punktem krytycznym jest $z_c = -i$. (W punkcie $z_c = -i$ mamy $f(z) = (z+i)^2 + 1$, więc kąty w punkcie $z_c$ ulegają podwojeniu.)
+
+\krok{Krok 2. Kąt obrotu i skala rozciągania w punkcie $z_0 = 1$}
+Obliczamy pochodną w punkcie $z_0 = 1$:
+\[
+  f'(1) = 2 \cdot 1 + 2i = 2 + 2i.
+\]
+Skala rozciągania liniowego (moduł pochodnej) wynosi:
+\[
+  \lambda = \abs{f'(1)} = \sqrt{2^2 + 2^2} = \sqrt{8} = 2\sqrt{2}.
+\]
+Kąt obrotu kierunków stycznych (argument główny pochodnej) spełnia $\cos\alpha = \frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2}$ oraz $\sin\alpha = \frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2}$ (I ćwiartka), skąd:
+\[
+  \alpha = \Arg f'(1) = \frac{\pi}{4}.
+\]
+Oznacza to, że wektor styczny do dowolnej krzywej gładkiej przechodzącej przez $z_0 = 1$ zostaje przy odwzorowaniu $f$ obrócony przeciwnie do ruchu wskazówek zegara o kąt $\frac{\pi}{4}$ ($45^\circ$) oraz wydłużony $2\sqrt{2}$-krotnie.
+
+\krok{Krok 3. Obraz osi rzeczywistej $\R$ i weryfikacja geometryczna w punkcie $z_0 = 1$}
+Parametryzujemy oś rzeczywistą jako $z(x) = x$, $x \in \R$. Obrazem tej prostej jest krzywa:
+\[
+  w(x) = f(x) = x^2 + 2ix, \qquad x \in \R.
+\]
+Zapisując $w = u + iv$ ($u, v \in \R$), dostajemy równania parametryczne $u = x^2$ oraz $v = 2x$. Wyrugowawszy parametr $x = \frac{v}{2}$, otrzymujemy równanie kartezjańskie obrazu:
+\[
+  u = \frac{v^2}{4} \qquad (v \in \R).
+\]
+Obrazem osi rzeczywistej jest więc parabola o wierzchołku w początku układu i osi symetrii wzdłuż dodatniej półosi $\re w$.
+
+Weryfikujemy wynik w punkcie $z_0 = 1$ (tzn.\ $x = 1$):
+\begin{itemize}
+  \item Wektor styczny do osi rzeczywistej $\gamma(x) = x$ w punkcie $x = 1$ to $\gamma'(1) = 1$ (długość $1$, kąt $0$).
+  \item Wektor styczny do obrazu $w(x) = x^2 + 2ix$ w punkcie $x = 1$ (gdzie $w(1) = 1 + 2i$) to $w'(1) = 2x + 2i\big|_{x=1} = 2 + 2i$. Ma on długość $\abs{2 + 2i} = 2\sqrt{2} = \lambda \cdot 1$ oraz tworzy z dodatnią półosią rzeczywistą kąt $\frac{\pi}{4} = 0 + \alpha$, dokładnie zgodnie z wynikiem z kroku 2.
+\end{itemize}
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Funkcja $f$ jest konforemna na zbiorze $\C \setminus \{-i\}$; jedynym punktem krytycznym jest $z_c = -i$.
+  \item W punkcie $z_0 = 1$: kąt obrotu $\alpha = \dfrac{\pi}{4}$, skala rozciągania $\lambda = 2\sqrt{2}$.
+  \item Obrazem osi rzeczywistej $\R$ jest parabola $u = \dfrac{v^2}{4}$ ($w = u + iv$, $v \in \R$).
+\end{enumerate}
+\end{odpbox}
+
+% --- D3.2 ---
+\begin{zadbox}{Zadanie D3.2}
+Wyznacz odwzorowanie homograficzne $w = f(z)$, które przeprowadza punkty
+\[
+  z_1 = 0, \qquad z_2 = i, \qquad z_3 = -1
+\]
+odpowiednio na punkty
+\[
+  w_1 = 1, \qquad w_2 = \infty, \qquad w_3 = 0.
+\]
+Sprawdź, czy otrzymana homografia jest niezdegenerowana, oraz wyznacz obraz okręgu jednostkowego $\abs{z} = 1$ przy tym odwzorowaniu.
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie wzoru homografii z zachowania dwustosunku / warunków zerowania i bieguna}
+Szukana homografia $f(z) = \frac{az + b}{cz + d}$ (z $ad - bc \neq 0$) na rozszerzonej płaszczyźnie $\Cinf$ jest jednoznacznie wyznaczona przez obrazy trzech parami różnych punktów. Ponieważ:
+\begin{itemize}
+  \item $f(z_3) = f(-1) = 0$, licznik musi zerować się w punkcie $z = -1$, a więc jest postaci $A(z + 1)$ dla pewnego $A \in \C \setminus \{0\}$;
+  \item $f(z_2) = f(i) = \infty$, mianownik musi zerować się w punkcie $z = i$, a więc jest postaci $B(z - i)$ dla pewnego $B \in \C \setminus \{0\}$.
+\end{itemize}
+Wprowadzając stałą $k = \frac{A}{B} \in \C \setminus \{0\}$, zapisujemy:
+\[
+  f(z) = k \cdot \frac{z + 1}{z - i}.
+\]
+Wyznaczamy stałą $k$ z warunku $f(z_1) = f(0) = 1$:
+\[
+  1 = f(0) = k \cdot \frac{0 + 1}{0 - i} = \frac{k}{-i} \implies k = -i.
+\]
+Stąd szukane odwzorowanie homograficzne ma postać:
+\[
+  f(z) = \frac{-i(z + 1)}{z - i} = \frac{-iz - i}{z - i}.
+\]
+
+\krok{Krok 2. Sprawdzenie niezdegenerowania i weryfikacja wszystkich trzech warunków}
+Współczynniki homografii to $a = -i$, $b = -i$, $c = 1$, $d = -i$. Obliczamy wyznacznik:
+\[
+  ad - bc = (-i)(-i) - (-i)\cdot 1 = i^2 + i = -1 + i \neq 0.
+\]
+Homografia jest więc niezdegenerowana. Sprawdzamy obrazy zadanych punktów:
+\[
+  f(0) = \frac{-i}{-i} = 1, \qquad
+  f(i) = \infty \text{ (bo } c \cdot i + d = 0 \text{ i } a \cdot i + b = 1 - i \neq 0\text{)}, \qquad
+  f(-1) = \frac{-i \cdot 0}{-1 - i} = 0.
+\]
+
+\krok{Krok 3. Wyznaczenie obrazu okręgu jednostkowego $\abs{z} = 1$}
+Niezdegenerowana homografia przekształca okręgi uogólnione (okręgi i proste z dołączonym punktem $\infty$) na okręgi uogólnione. Ponieważ punkt $z_2 = i$ leży na okręgu $\abs{z} = 1$ (mamy $\abs{i} = 1$) oraz $f(i) = \infty$, obrazem okręgu jednostkowego na $\Cinf$ jest okrąg uogólniony przechodzący przez $\infty$, czyli \textbf{prosta} w $\C$ (z dołączonym punktem $\infty$).
+
+Aby wyznaczyć tę prostą, obliczamy obrazy dwóch różnych punktów okręgu $\abs{z} = 1$, innych niż $i$:
+\begin{itemize}
+  \item dla $z = -1$: $f(-1) = 0$;
+  \item dla $z = 1$:
+  \[
+    f(1) = \frac{-i(1 + 1)}{1 - i} = \frac{-2i}{1 - i} \cdot \frac{1 + i}{1 + i} = \frac{-2i - 2i^2}{1 + 1} = \frac{2 - 2i}{2} = 1 - i.
+  \]
+\end{itemize}
+Prosta w płaszczyźnie zespolonej przechodząca przez punkty $w = 0$ oraz $w = 1 - i$ ma równanie $\im(w) = -\re(w)$ (czyli $v = -u$ dla $w = u + iv$).
+
+\textbf{Niezależna weryfikacja algebraiczna:} wyznaczamy homografię odwrotną z $w(z - i) = -iz - i$:
+\[
+  z(w + i) = i(w - 1) \implies z = f^{-1}(w) = \frac{i(w - 1)}{w + i}.
+\]
+Warunek $\abs{z} = 1$ dla $w \neq -i$ (gdzie $w = -i = f(\infty)$ nie odpowiada żadnemu skończonemu $z$) jest równoważny:
+\begin{align*}
+  \abs{\frac{i(w - 1)}{w + i}} = 1
+  &\iff \abs{w - 1} = \abs{w + i}
+  \iff (u - 1)^2 + v^2 = u^2 + (v + 1)^2 \\
+  &\iff u^2 - 2u + 1 + v^2 = u^2 + v^2 + 2v + 1
+  \iff -2u = 2v \iff v = -u.
+\end{align*}
+Co potwierdza w pełni wynik geometryczny (zauważmy, że $w = -i$ nie spełnia $v = -u$, gdyż $-1 \neq 0$, więc cała prosta $v = -u$ leży w obrazie $\abs{z} = 1 \setminus \{i\}$).
+
+\begin{odpbox}
+Szukana (niezdegenerowana) homografia ma wzór:
+\[
+  f(z) = \frac{-iz - i}{z - i}.
+\]
+Obrazem okręgu $\abs{z} = 1$ (bez bieguna $z = i$) jest prosta $\setof{w \in \C}{\im w = -\re w}$, a na sferze Riemanna $\Cinf$ ta sama prosta wraz z punktem $\infty$.
+\end{odpbox}
+
+% --- D3.3 ---
+\begin{zadbox}{Zadanie D3.3}
+Wyznacz odwzorowanie homograficzne $w = f(z)$ przekształcające górną półpłaszczyznę $\mathbb{H}_+ = \setof{z \in \C}{\im z > 0}$ na otwarte koło jednostkowe $\mathbb{D} = \setof{w \in \C}{\abs{w} < 1}$, spełniające warunki normalizacyjne:
+\[
+  f(i) = 0 \qquad \text{oraz} \qquad f'(i) > 0.
+\]
+Udowodnij algebraicznie, że wyznaczona homografia rzeczywiście spełnia $f(\mathbb{H}_+) = \mathbb{D}$ oraz przekształca brzeg $\R \cup \{\infty\}$ na okrąg $\partial\mathbb{D}$.
+\end{zadbox}
+
+\krok{Krok 1. Wykorzystanie zasady symetrii dla homografii}
+Homografia $f$ ma przeprowadzać okrąg uogólniony $\partial\mathbb{H}_+ = \R \cup \{\infty\}$ na okrąg jednostkowy $\partial\mathbb{D}$, tj.\ $\abs{w} = 1$. Na mocy zasady symetrii (inwersji) dla odwzorowań homograficznych punkty symetryczne względem osi rzeczywistej przechodzą na punkty symetryczne względem okręgu jednostkowego.
+\begin{itemize}
+  \item Punktem symetrycznym do $z_0 = i$ względem osi rzeczywistej $\R$ jest jego sprzężenie $\conj{z_0} = -i$.
+  \item Punktem symetrycznym do $w_0 = f(i) = 0$ względem okręgu jednostkowego $\abs{w} = 1$ jest punkt $\infty$.
+\end{itemize}
+Zatem szukana homografia musi spełniać warunki $f(i) = 0$ oraz $f(-i) = \infty$, co oznacza, że jest postaci:
+\[
+  f(z) = c \cdot \frac{z - i}{z + i} \qquad \text{dla pewnej stałej } c \in \C \setminus \{0\}.
+\]
+
+\krok{Krok 2. Wyznaczenie modułu i argumentu stałej $c$}
+Ponieważ $f(\R \cup \{\infty\}) = \partial\mathbb{D}$, obraz punktu $z = 0 \in \R$ musi leżeć na okręgu jednostkowym:
+\[
+  1 = \abs{f(0)} = \abs{c \cdot \frac{-i}{i}} = \abs{-c} = \abs{c}.
+\]
+Zatem $c = e^{i\theta}$ dla pewnego $\theta \in \R$. Obliczamy teraz pochodną $f'(z)$ ze wzoru na pochodną ilorazu (dla $z \neq -i$):
+\[
+  f'(z) = c \cdot \frac{1 \cdot (z + i) - (z - i) \cdot 1}{(z + i)^2} = \frac{2ic}{(z + i)^2}.
+\]
+W punkcie $z = i$ otrzymujemy:
+\[
+  f'(i) = \frac{2ic}{(2i)^2} = \frac{2ic}{-4} = -\frac{i}{2}\, c.
+\]
+Warunek normalizacyjny $f'(i) > 0$ (tzn.\ liczba $f'(i)$ ma być rzeczywista i ściśle dodatnia) oznacza, że liczba $-i c$ musi być dodatnia rzeczywista. Skoro $\abs{-ic} = \abs{c} = 1$, jedyną taką liczbą jest $1$:
+\[
+  -i c = 1 \implies c = \frac{1}{-i} = i.
+\]
+Wówczas $f'(i) = \frac{1}{2} > 0$, a szukana homografia przyjmuje postać:
+\[
+  f(z) = i\,\frac{z - i}{z + i} = \frac{iz + 1}{z + i}.
+\]
+Sprawdzamy jej niezdegenerowanie: $ad - bc = i \cdot i - 1 \cdot 1 = -2 \neq 0$.
+
+\krok{Krok 3. Algebraiczny dowód równości $f(\mathbb{H}_+) = \mathbb{D}$ i $f(\R \cup \{\infty\}) = \partial\mathbb{D}$}
+Niech $z = x + iy \in \C \setminus \{-i\}$ ($x, y \in \R$). Obliczamy kwadrat modułu $f(z)$:
+\[
+  \abs{f(z)}^2 = \abs{i}^2 \cdot \frac{\abs{z - i}^2}{\abs{z + i}^2}
+  = \frac{\abs{x + i(y - 1)}^2}{\abs{x + i(y + 1)}^2}
+  = \frac{x^2 + (y - 1)^2}{x^2 + (y + 1)^2}.
+\]
+Ponieważ mianownik $x^2 + (y+1)^2$ jest ściśle dodatni dla $z \neq -i$, zachodzą równoważności:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\abs{f(z)} < 1 \iff x^2 + (y - 1)^2 < x^2 + (y + 1)^2 \iff y^2 - 2y + 1 < y^2 + 2y + 1 \iff 4y > 0 \iff y > 0 \iff z \in \mathbb{H}_+$.
+  \item $\abs{f(z)} = 1 \iff x^2 + (y - 1)^2 = x^2 + (y + 1)^2 \iff 4y = 0 \iff y = 0 \iff z \in \R$.
+\end{enumerate}
+Ponieważ $f \colon \Cinf \to \Cinf$ jest bijekcją (jako niezdegenerowana homografia), z punktu (1) wynika dokładnie $f(\mathbb{H}_+) = \mathbb{D}$ (każde $w \in \mathbb{D}$ ma przeciwobraz $z = f^{-1}(w) \neq -i$, gdyż $f(-i) = \infty \notin \mathbb{D}$, i z (1) należy on do $\mathbb{H}_+$). Ponadto dla $z = \infty$ mamy $f(\infty) = \lim_{z \to \infty} \frac{iz + 1}{z + i} = i \in \partial\mathbb{D}$, co wraz z (2) i bijektywnością $f$ daje $f(\R \cup \{\infty\}) = \partial\mathbb{D}$.
+
+\begin{odpbox}
+Szukaną homografią (przekształceniem Cayleya) jest
+\[
+  f(z) = i\,\frac{z - i}{z + i} = \frac{iz + 1}{z + i},
+\]
+dla której $f(i) = 0$, $f'(i) = \dfrac{1}{2} > 0$, $f(\mathbb{H}_+) = \mathbb{D}$ oraz $f(\R \cup \{\infty\}) = \partial\mathbb{D}$.
+\end{odpbox}
+
+% ======================================================================
+\section{Twierdzenie całkowe Cauchy'ego, niezależność od drogi i oszacowanie Darboux}
+% ======================================================================
+
+% --- D4.1 ---
+\begin{zadbox}{Zadanie D4.1}
+Oblicz całkę krzywoliniową
+\[
+  \int_{\gamma} \left(z e^{z^2} + \frac{1}{(z-2)^2}\right)\dz,
+\]
+gdzie $\gamma$ jest dowolną krzywą kawałkami gładką zawartą w półpłaszczyźnie $D = \setof{z \in \C}{\re z < 1}$, o początku w punkcie $z_0 = 0$ i końcu w punkcie $z_1 = i$. Uzasadnij, dlaczego wartość całki nie zależy od wyboru drogi $\gamma$ w obszarze $D$.
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie założeń twierdzenia całkowego Cauchy'ego i niezależności od drogi}
+Oznaczmy funkcję podcałkową przez
+\[
+  f(z) = z e^{z^2} + \frac{1}{(z - 2)^2}.
+\]
+Składnik $z e^{z^2}$ jest funkcją całkowitą (iloczyn wielomianu i złożenia funkcji wykładniczej z wielomianem), natomiast składnik $\frac{1}{(z-2)^2}$ jest funkcją wymierną o jedynym punkcie osobliwym $z = 2$. Ponieważ $\re(2) = 2 \wlr 1$, punkt $z = 2$ nie należy do półpłaszczyzny $D = \setof{z \in \C}{\re z < 1}$. Zatem funkcja $f$ jest holomorficzna na całym obszarze $D$.
+
+Ponadto półpłaszczyzna $D$ jest zbiorem otwartym i wypukłym, a więc w szczególności \textbf{obszarem jednospójnym}. Z twierdzenia całkowego Cauchy'ego (w wersji dla obszarów jednospójnych) wynika, że dla każdej krzywej zamkniętej kawałkami gładkiej $\Gamma \subset D$ zachodzi $\oint_{\Gamma} f(z)\dz = 0$. To z kolei jest równoważne niezależności całki $\int_{\gamma} f(z)\dz$ od wyboru drogi $\gamma \subset D$ łączącej ustalone punkty $z_0, z_1 \in D$, jak również istnieniu globalnej holomorficznej funkcji pierwotnej $F \colon D \to \C$ spełniającej $F'(z) = f(z)$ dla wszystkich $z \in D$.
+
+\krok{Krok 2. Wyznaczenie funkcji pierwotnej $F(z)$ w obszarze $D$}
+Wskazujemy bezpośrednio funkcję pierwotną $F$ na zbiorze $D$:
+\[
+  F(z) = \frac{1}{2}\, e^{z^2} - \frac{1}{z - 2}.
+\]
+Ponieważ $2 \notin D$, funkcja $F$ jest holomorficzna na całym $D$. Sprawdzamy przez bezpośrednie różniczkowanie, że $F'(z) = f(z)$ dla każdego $z \in D$:
+\[
+  F'(z) = \frac{1}{2} \cdot e^{z^2} \cdot (2z) - \left(-\frac{1}{(z - 2)^2}\right)
+  = z e^{z^2} + \frac{1}{(z - 2)^2} = f(z).
+\]
+
+\krok{Krok 3. Zastosowanie wzoru Newtona--Leibniza w $\C$}
+Oba końce krzywej, $z_0 = 0$ ($\re(0) = 0 < 1$) oraz $z_1 = i$ ($\re(i) = 0 < 1$), należą do obszaru $D$. Na mocy twierdzenia Newtona--Leibniza dla funkcji holomorficznych z pierwotną $F$ w $D$:
+\[
+  \int_{\gamma} f(z)\dz = F(z_1) - F(z_0) = F(i) - F(0).
+\]
+Obliczamy wartości $F(i)$ oraz $F(0)$:
+\begin{align*}
+  F(i) &= \frac{1}{2}\, e^{i^2} - \frac{1}{i - 2}
+  = \frac{1}{2}\, e^{-1} - \frac{1}{-2 + i} \cdot \frac{-2 - i}{-2 - i}
+  = \frac{1}{2e} - \frac{-2 - i}{(-2)^2 + 1^2}
+  = \frac{1}{2e} + \frac{2 + i}{5}, \\[4pt]
+  F(0) &= \frac{1}{2}\, e^{0} - \frac{1}{0 - 2} = \frac{1}{2} + \frac{1}{2} = 1.
+\end{align*}
+Odejmując oba wyniki, dostajemy:
+\[
+  \int_{\gamma} \left(z e^{z^2} + \frac{1}{(z-2)^2}\right)\dz
+  = \left(\frac{1}{2e} + \frac{2}{5} + \frac{1}{5}i\right) - 1
+  = \frac{1}{2e} - \frac{3}{5} + \frac{1}{5}i.
+\]
+
+\begin{odpbox}
+Całka nie zależy od wyboru drogi $\gamma \subset D$ (funkcja podcałkowa jest holomorficzna w jednospójnej półpłaszczyźnie $D$), a jej wartość wynosi:
+\[
+  \int_{\gamma} \left(z e^{z^2} + \frac{1}{(z-2)^2}\right)\dz = \frac{1}{2e} - \frac{3}{5} + \frac{1}{5}i.
+\]
+\end{odpbox}
+
+% --- D4.2 ---
+\begin{zadbox}{Zadanie D4.2}
+Niech $\log z = \ln\abs{z} + i\arg z$ oznacza holomorficzną gałąź logarytmu określoną w płaszczyźnie rozciętej wzdłuż ujemnej półosi urojonej $\Omega = \C \setminus \setof{iy}{y \mlr 0}$ warunkiem $\arg z \in \left(-\frac{\pi}{2}, \frac{3\pi}{2}\right)$. Stosując nierówność Darboux (oszacowanie $ML$), udowodnij, że
+\[
+  \lim_{R \to \infty} \int_{\gamma_R} \frac{\log z}{z^2 + 1}\dz = 0,
+\]
+gdzie $\gamma_R$ jest dodatnio zorientowanym górnym półokręgiem $z(t) = R e^{it}$, $t \in [0, \pi]$ (dla $R > 1$).
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie ciągłości funkcji podcałkowej na łuku $\gamma_R$}
+Dla ustalonego $R > 1$ każdy punkt $z(t) = R e^{it}$ ($t \in [0, \pi]$) leży w górnej domkniętej półpłaszczyźnie w odległości $R > 1$ od zera. W szczególności:
+\begin{itemize}
+  \item $z(t)$ nie należy do linii cięcia $\setof{iy}{y \mlr 0}$, ponieważ $\im z(t) = R\sin t \wlr 0$ oraz $\abs{z(t)} = R > 0$; zatem $\gamma_R \subset \Omega$, gdzie gałąź $\log z$ jest holomorficzna (a w szczególności ciągła) i dla $z(t) = R e^{it}$ ($t \in [0, \pi] \subset (-\frac{\pi}{2}, \frac{3\pi}{2})$) zachodzi $\arg z(t) = t$, czyli $\log(R e^{it}) = \ln R + it$;
+  \item miejsca zerowe mianownika $z^2 + 1 = 0$ to $z = \pm i$, o module $\abs{\pm i} = 1 < R$, więc mianownik nie zeruje się na $\gamma_R$.
+\end{itemize}
+Wobec tego funkcja podcałkowa $f(z) = \frac{\log z}{z^2 + 1}$ jest ciągła na gładkiej krzywej $\gamma_R$, zatem całka $\int_{\gamma_R} f(z)\dz$ istnieje i można zastosować nierówność Darboux.
+
+\krok{Krok 2. Oszacowanie modułu funkcji podcałkowej na $\gamma_R$ i długości łuku}
+Dla dowolnego $z = R e^{it} \in \gamma_R$ ($t \in [0, \pi]$, $R > 1$):
+\begin{itemize}
+  \item \textbf{Oszacowanie licznika z góry:} korzystając z nierówności trójkąta (oraz z faktu, że $\ln R > 0$ dla $R > 1$ i $0 \mlr t \mlr \pi$), dostajemy
+  \[
+    \abs{\log z} = \abs{\ln R + it} = \sqrt{(\ln R)^2 + t^2} \mlr \abs{\ln R} + \abs{t} \mlr \ln R + \pi.
+  \]
+  \item \textbf{Oszacowanie mianownika z dołu:} z odwrotnej nierówności trójkąta dla $\abs{z} = R > 1$ mamy
+  \[
+    \abs{z^2 + 1} \wlr \abs{\abs{z}^2 - 1} = R^2 - 1 > 0.
+  \]
+\end{itemize}
+Łącząc oba oszacowania, uzyskujemy na całym półokręgu $\gamma_R$ górne ograniczenie modułu funkcji podcałkowej:
+\[
+  \abs{\frac{\log z}{z^2 + 1}} \mlr M_R := \frac{\ln R + \pi}{R^2 - 1}.
+\]
+Długość łuku $\gamma_R$ wynosi:
+\[
+  L_R = \ell(\gamma_R) = \int_0^{\pi} \abs{z'(t)}\dt = \int_0^{\pi} \abs{i R e^{it}}\dt = \int_0^{\pi} R\dt = \pi R.
+\]
+
+\krok{Krok 3. Zastosowanie nierówności Darboux i przejście do granicy $R \to \infty$}
+Na mocy nierówności Darboux (oszacowania $ML$):
+\[
+  0 \mlr \abs{\int_{\gamma_R} \frac{\log z}{z^2 + 1}\dz}
+  \mlr M_R \cdot L_R
+  = \frac{\ln R + \pi}{R^2 - 1} \cdot \pi R
+  = \frac{\pi\left(\dfrac{\ln R}{R} + \dfrac{\pi}{R}\right)}{1 - \dfrac{1}{R^2}}.
+\]
+Obliczamy granice przy $R \to \infty$: na mocy reguły de l'Hôpitala (symbol nieoznaczony $\frac{\infty}{\infty}$):
+\[
+  \lim_{R \to \infty} \frac{\ln R}{R} = \lim_{R \to \infty} \frac{1/R}{1} = 0.
+\]
+Ponadto $\lim_{R \to \infty} \frac{\pi}{R} = 0$ oraz $\lim_{R \to \infty} \left(1 - \frac{1}{R^2}\right) = 1$. Stąd prawa strona oszacowania dąży do $0$:
+\[
+  \lim_{R \to \infty} \frac{\pi\left(\frac{\ln R}{R} + \frac{\pi}{R}\right)}{1 - \frac{1}{R^2}} = \frac{\pi(0 + 0)}{1} = 0.
+\]
+Na mocy twierdzenia o trzech ciągach (funkcjach) wnioskujemy, że $\lim_{R \to \infty} \abs{\int_{\gamma_R} \frac{\log z}{z^2+1}\dz} = 0$, co jest równoważne tezie $\lim_{R \to \infty} \int_{\gamma_R} \frac{\log z}{z^2 + 1}\dz = 0$.
+
+\begin{odpbox}
+Wykazano za pomocą oszacowania Darboux $\abs{\int_{\gamma_R} \frac{\log z}{z^2+1}\dz} \mlr \frac{\pi R(\ln R + \pi)}{R^2 - 1} \xrightarrow{R\to\infty} 0$, że szukana granica wynosi $0$.
+\end{odpbox}
+
+% --- D4.3 ---
+\begin{zadbox}{Zadanie D4.3}
+Rozważ funkcję $f(z) = \dfrac{1}{z}$ określoną na obszarze $\C \setminus \{0\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Oblicz bezpośrednio z definicji całki $\int_{\gamma_1} \frac{\dz}{z}$ oraz $\int_{\gamma_2} \frac{\dz}{z}$, gdzie $\gamma_1$ jest górnym półokręgiem $\abs{z} = 1$ skierowanym od $z = 1$ do $z = -1$, natomiast $\gamma_2$ jest dolnym półokręgiem $\abs{z} = 1$ skierowanym od $z = 1$ do $z = -1$.
+  \item Wyjaśnij, dlaczego otrzymane całki są różne, mimo że funkcja $f(z) = \frac{1}{z}$ jest holomorficzna w całym $\C \setminus \{0\}$.
+  \item Uzasadnij, że na obszarze rozciętym $\Omega = \C \setminus (-\infty, 0]$ całka $\int_{\gamma} \frac{\dz}{z}$ nie zależy od drogi, i oblicz jej wartość dla dowolnej krzywej kawałkami gładkiej $\gamma \subset \Omega$ łączącej $z_0 = 1$ z $z_1 = i$.
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Bezpośrednie obliczenie całek po $\gamma_1$ i $\gamma_2$ z definicji}
+Parametryzujemy oba półokręgi jako krzywe gładkie klasy $C^1$:
+\begin{itemize}
+  \item \textbf{Górny półokrąg $\gamma_1$ (od $1$ do $-1$):}
+  \[
+    z_1(t) = e^{it}, \qquad t \in [0, \pi], \qquad z_1'(t) = i e^{it}.
+  \]
+  Sprawdzamy końce: $z_1(0) = 1$, $z_1(\pi) = -1$, oraz dla $t \in (0, \pi)$ mamy $\im z_1(t) = \sin t > 0$. Podstawiamy do definicji całki krzywoliniowej:
+  \[
+    \int_{\gamma_1} \frac{\dz}{z} = \int_0^{\pi} \frac{1}{e^{it}} \cdot i e^{it}\dt = \int_0^{\pi} i\dt = \pi i.
+  \]
+  \item \textbf{Dolny półokrąg $\gamma_2$ (od $1$ do $-1$):}
+  \[
+    z_2(t) = e^{-it}, \qquad t \in [0, \pi], \qquad z_2'(t) = -i e^{-it}.
+  \]
+  Sprawdzamy końce: $z_2(0) = 1$, $z_2(\pi) = -1$, oraz dla $t \in (0, \pi)$ mamy $\im z_2(t) = -\sin t < 0$. Podstawiamy do definicji całki:
+  \[
+    \int_{\gamma_2} \frac{\dz}{z} = \int_0^{\pi} \frac{1}{e^{-it}} \cdot \bigl(-i e^{-it}\bigr)\dt = \int_0^{\pi} (-i)\dt = -\pi i.
+  \]
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Latex]
+  \draw[->] (-2.4,0) -- (2.2,0) node[right] {$\re z$};
+  \draw[->] (0,-1.8) -- (0,1.8) node[above] {$\im z$};
+  \draw[red!75!black,ultra thick] (-2.3,0) -- (0,0);
+  \node[red!75!black,below,font=\scriptsize] at (-1.75,-0.08) {cięcie $(-\infty,0]$};
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (1,0) arc (0:180:1);
+  \draw[green!55!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (1,0) arc (0:-180:1);
+  \node[blue!70!black,above right] at (0.65,0.85) {$\gamma_1$};
+  \node[green!55!black,below right] at (0.65,-0.85) {$\gamma_2$};
+  \fill[black] (1,0) circle (2pt) node[below right] {$1$};
+  \fill[black] (-1,0) circle (2pt) node[above left] {$-1$};
+  \fill[white] (0,0) circle (2.5pt);
+  \draw[red!75!black,thick] (0,0) circle (2.5pt);
+  \node[above right,font=\scriptsize] at (0.04,0.04) {$0$};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Wyjaśnienie zależności od drogi w $\C \setminus \{0\}$ i roli cięcia gałęzi}
+Otrzymaliśmy $\int_{\gamma_1} \frac{\dz}{z} = \pi i \neq -\pi i = \int_{\gamma_2} \frac{\dz}{z}$. Nie stoi to w sprzeczności z twierdzeniem całkowym Cauchy'ego, ponieważ obszar $\C \setminus \{0\}$ \textbf{nie jest jednospójny} (posiada ,,dziurę'' w punkcie $z = 0$).
+
+Różnica obu całek jest dokładnie całką po pełnym dodatnio zorientowanym okręgu jednostkowym $\Gamma = \gamma_1 \cup (-\gamma_2)$ obiegającym osobliwość $z = 0$:
+\[
+  \int_{\gamma_1} \frac{\dz}{z} - \int_{\gamma_2} \frac{\dz}{z} = \oint_{\abs{z}=1} \frac{\dz}{z} = 2\pi i \neq 0.
+\]
+Z tego właśnie powodu funkcja $f(z) = \frac{1}{z}$ \textbf{nie posiada} globalnej holomorficznej funkcji pierwotnej na całym obszarze $\C \setminus \{0\}$. Co więcej, punkt końcowy $z = -1$ leży dokładnie na półprostej cięcia $(-\infty, 0]$ gałęzi głównej logarytmu $\Log z$, wzdłuż której granica $\lim_{z\to -1, \im z > 0} \Log z = i\pi$ różni się o $2\pi i$ od granicy $\lim_{z\to -1, \im z < 0} \Log z = -i\pi$.
+
+\krok{Krok 3. Niezależność od drogi i obliczenie całki na płaszczyźnie rozciętej $\Omega = \C \setminus (-\infty, 0]$}
+Obszar $\Omega = \C \setminus (-\infty, 0]$ jest gwiaździsty względem punktu $z = 1$ (każdy odcinek łączący $1$ z dowolnym $z \in \Omega$ leży w $\Omega$), a więc jest \textbf{obszarem jednospójnym}. W obszarze $\Omega$ funkcja $f(z) = \frac{1}{z}$ jest holomorficzna oraz posiada jawną globalną funkcję pierwotną — gałąź główną logarytmu:
+\[
+  F(z) = \Log z = \ln\abs{z} + i\Arg z, \qquad \Arg z \in (-\pi, \pi),
+\]
+spełniającą $F'(z) = \frac{1}{z}$ dla każdego $z \in \Omega$. Dlatego dla dowolnej krzywej kawałkami gładkiej $\gamma \subset \Omega$ łączącej $z_0 = 1 \in \Omega$ z $z_1 = i \in \Omega$ całka nie zależy od wyboru drogi i wyraża się wzorem Newtona--Leibniza:
+\[
+  \int_{\gamma} \frac{\dz}{z} = \Log(i) - \Log(1)
+  = \left(\ln 1 + i\frac{\pi}{2}\right) - \bigl(\ln 1 + i \cdot 0\bigr) = \frac{\pi i}{2}.
+\]
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\displaystyle\int_{\gamma_1} \frac{\dz}{z} = \pi i$, \qquad $\displaystyle\int_{\gamma_2} \frac{\dz}{z} = -\pi i$.
+  \item Całki są różne, ponieważ $\C \setminus \{0\}$ nie jest obszarem jednospójnym (a pętla $\gamma_1 - \gamma_2$ otacza punkt osobliwy $z = 0$, przez co $1/z$ nie ma pierwotnej na całym $\C \setminus \{0\}$).
+  \item Na jednospójnym obszarze $\Omega = \C \setminus (-\infty, 0]$ pierwotną jest $\Log z$, stąd $\displaystyle\int_{\gamma} \frac{\dz}{z} = \frac{\pi i}{2}$ dla każdej krzywej $\gamma \subset \Omega$ od $1$ do $i$.
+\end{enumerate}
+\end{odpbox}
+
+% ======================================================================
+\section{Szeregi potęgowe, promień zbieżności i szeregi Taylora}
+% ======================================================================
+
+% --- D5.1 ---
+\begin{zadbox}{Zadanie D5.1}
+Wyznacz promień zbieżności $R$ oraz otwarte koło zbieżności szeregu potęgowego
+\[
+  \sum_{n=1}^{\infty} \frac{(z - 1 + 2i)^n}{n \cdot 3^n}.
+\]
+Zbadaj zbieżność tego szeregu w trzech punktach leżących na okręgu zbieżności: $z_1 = 4 - 2i$, $z_2 = -2 - 2i$ oraz $z_3 = 1 + i$.
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie środka, promienia i koła zbieżności}
+Szereg ma postać $\sum_{n=1}^{\infty} a_n (z - z_0)^n$ o środku $z_0 = 1 - 2i$ oraz współczynnikach $a_n = \frac{1}{n \cdot 3^n}$ ($n \wlr 1$). Stosujemy wzór Cauchy'ego--Hadamarda:
+\[
+  \frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{\abs{a_n}}
+  = \limsup_{n \to \infty} \sqrt[n]{\frac{1}{n \cdot 3^n}}
+  = \lim_{n \to \infty} \frac{1}{\sqrt[n]{n} \cdot 3}
+  = \frac{1}{1 \cdot 3} = \frac{1}{3},
+\]
+ponieważ $\lim_{n\to\infty} \sqrt[n]{n} = 1$. Zatem promień zbieżności wynosi $R = 3$, a otwartym kołem zbieżności (w którym szereg jest zbieżny bezwzględnie, a na każdym podzbiorze zwartym — jednostajnie) jest:
+\[
+  D(1 - 2i, 3) = \setof{z \in \C}{\abs{z - (1 - 2i)} < 3} = \setof{z \in \C}{\abs{z - 1 + 2i} < 3}.
+\]
+
+\krok{Krok 2. Badanie zbieżności w trzech punktach okręgu $\abs{z - (1 - 2i)} = 3$}
+Sprawdzamy najpierw, że wszystkie trzy punkty leżą istotnie na okręgu zbieżności, a następnie podstawiamy je do szeregu:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Punkt $z_1 = 4 - 2i$:} mamy $z_1 - z_0 = (4 - 2i) - (1 - 2i) = 3$, więc $\abs{z_1 - z_0} = 3$. Szereg przyjmuje postać:
+  \[
+    \sum_{n=1}^{\infty} \frac{3^n}{n \cdot 3^n} = \sum_{n=1}^{\infty} \frac{1}{n}.
+  \]
+  Jest to szereg harmoniczny, który jest \textbf{rozbieżny} (do $+\infty$).
+
+  \item \textbf{Punkt $z_2 = -2 - 2i$:} mamy $z_2 - z_0 = (-2 - 2i) - (1 - 2i) = -3$, więc $\abs{z_2 - z_0} = 3$. Szereg przyjmuje postać:
+  \[
+    \sum_{n=1}^{\infty} \frac{(-3)^n}{n \cdot 3^n} = \sum_{n=1}^{\infty} \frac{(-1)^n}{n}.
+  \]
+  Ciąg $b_n = \frac{1}{n}$ jest dodatni, malejący i spełnia $\lim_{n\to\infty} b_n = 0$. Na mocy kryterium Leibniza dla szeregów naprzemiennych szereg ten jest \textbf{zbieżny} (warunkowo, gdyż szereg modułów $\sum_{n=1}^{\infty} \frac{1}{n}$ jest rozbieżny).
+
+  \item \textbf{Punkt $z_3 = 1 + i$:} mamy $z_3 - z_0 = (1 + i) - (1 - 2i) = 3i$, więc $\abs{z_3 - z_0} = 3$. Szereg przyjmuje postać:
+  \[
+    \sum_{n=1}^{\infty} \frac{(3i)^n}{n \cdot 3^n} = \sum_{n=1}^{\infty} \frac{i^n}{n}.
+  \]
+  Zastosujemy kryterium Dirichleta dla szeregów zespolonych $\sum_{n=1}^{\infty} u_n v_n$ z $u_n = i^n$ oraz $v_n = \frac{1}{n}$:
+  \begin{itemize}
+    \item sumy częściowe ciągu $u_n = i^n$ są wspólnie ograniczone, ponieważ dla każdego $N \wlr 1$:
+    \[
+      \abs{\sum_{k=1}^{N} i^k} = \abs{i \cdot \frac{1 - i^N}{1 - i}}
+      \mlr \frac{\abs{i}\bigl(1 + \abs{i}^N\bigr)}{\abs{1 - i}} = \frac{2}{\sqrt{2}} = \sqrt{2};
+    \]
+    \item ciąg rzeczywisty $v_n = \frac{1}{n}$ jest monotonicznie malejący do zera.
+  \end{itemize}
+  Z kryterium Dirichleta wynika, że szereg $\sum_{n=1}^{\infty} \frac{i^n}{n}$ jest \textbf{zbieżny} (warunkowo, gdyż szereg modułów $\sum_{n=1}^{\infty} \frac{1}{n}$ jest rozbieżny do $+\infty$).
+\end{enumerate}
+
+\begin{uwagabox}[Alternatywne badanie zbieżności dla $z_3 = 1 + i$ przez rozdział na $\re$ i $\im$]
+Rozdzielając wyrazy parzyste i nieparzyste, mamy:
+\[
+  \sum_{n=1}^{\infty} \frac{i^n}{n} = \sum_{k=1}^{\infty} \frac{(-1)^k}{2k} + i \sum_{k=0}^{\infty} \frac{(-1)^k}{2k + 1}.
+\]
+Oba szeregi rzeczywiste spełniają założenia kryterium Leibniza, więc oba są zbieżne, a zatem zbieżny jest cały szereg zespolony.
+\end{uwagabox}
+
+\begin{odpbox}
+Promień zbieżności $R = 3$, koło zbieżności $D(1 - 2i, 3) = \setof{z \in \C}{\abs{z - 1 + 2i} < 3}$.\\
+Na brzegu: w punkcie $z_1 = 4 - 2i$ szereg jest \textbf{rozbieżny}, natomiast w punktach $z_2 = -2 - 2i$ oraz $z_3 = 1 + i$ jest \textbf{zbieżny warunkowo}.
+\end{odpbox}
+
+% --- D5.2 ---
+\begin{zadbox}{Zadanie D5.2}
+Korzystając ze wzoru Cauchy'ego--Hadamarda, wyznacz promień zbieżności $R$ szeregu potęgowego $\sum_{n=0}^{\infty} a_n z^n$, którego współczynniki dane są wzorem
+\[
+  a_n = \begin{cases}
+    2^n, & \text{gdy } n \text{ jest parzyste}, \\
+    3^n, & \text{gdy } n \text{ jest nieparzyste}.
+  \end{cases}
+\]
+Wyjaśnij, dlaczego do tego szeregu nie można zastosować granicznej wersji kryterium d'Alemberta, oraz zbadaj zbieżność szeregu na całym okręgu $\abs{z} = R$.
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie promienia zbieżności ze wzoru Cauchy'ego--Hadamarda}
+Dla $n \wlr 1$ obliczamy $\sqrt[n]{\abs{a_n}}$:
+\[
+  \sqrt[n]{\abs{a_n}} = \begin{cases}
+    \sqrt[n]{2^n} = 2, & \text{gdy } n \text{ jest parzyste}, \\
+    \sqrt[n]{3^n} = 3, & \text{gdy } n \text{ jest nieparzyste}.
+  \end{cases}
+\]
+Ciąg $(\sqrt[n]{\abs{a_n}})_{n \wlr 1}$ ma dokładnie dwa punkty skupienia: $2$ (dla podciągu indeksów parzystych) oraz $3$ (dla podciągu indeksów nieparzystych). Jego granicą górną jest największy z punktów skupienia:
+\[
+  \frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{\abs{a_n}} = \max\{2, 3\} = 3.
+\]
+Stąd promień zbieżności wynosi:
+\[
+  R = \frac{1}{3}.
+\]
+
+\krok{Krok 2. Dlaczego graniczna wersja kryterium d'Alemberta nie ma zastosowania}
+Sprawdzamy ilorazy kolejnych współczynników $\abs{\frac{a_{n+1}}{a_n}}$:
+\begin{itemize}
+  \item dla $n = 2k$ (parzystego): $\abs{\dfrac{a_{2k+1}}{a_{2k}}} = \dfrac{3^{2k+1}}{2^{2k}} = 3 \cdot \left(\dfrac{3}{2}\right)^{2k} \xrightarrow{k \to \infty} +\infty$;
+  \item dla $n = 2k + 1$ (nieparzystego): $\abs{\dfrac{a_{2k+2}}{a_{2k+1}}} = \dfrac{2^{2k+2}}{3^{2k+1}} = 2 \cdot \left(\dfrac{2}{3}\right)^{2k+1} \xrightarrow{k \to \infty} 0$.
+\end{itemize}
+Ponieważ podciągi parzysty i nieparzysty ilorazów $\abs{a_{n+1}/a_n}$ dążą do różnych granic ($+\infty$ oraz $0$), granica $\lim_{n\to\infty} \abs{\frac{a_{n+1}}{a_n}}$ \textbf{nie istnieje}. Graniczna postać kryterium d'Alemberta ($R = \lim_{n\to\infty}\abs{\frac{a_n}{a_{n+1}}}$) nie może więc zostać zastosowana, w przeciwieństwie do uniwersalnego wzoru Cauchy'ego--Hadamarda z $\limsup$.
+
+\krok{Krok 3. Badanie zbieżności na okręgu $\abs{z} = \frac{1}{3}$}
+Niech $z \in \C$ będzie dowolnym punktem spełniającym $\abs{z} = R = \frac{1}{3}$. Dla każdego nieparzystego indeksu $n = 2k + 1$ ($k = 0, 1, 2, \dots$) moduł wyrazu ogólnego szeregu wynosi:
+\[
+  \abs{a_{2k+1} z^{2k+1}} = 3^{2k+1} \cdot \abs{z}^{2k+1} = 3^{2k+1} \cdot \left(\frac{1}{3}\right)^{2k+1} = 1.
+\]
+Zatem ciąg wyrazów ogólnych $a_n z^n$ posiada podciąg o module stale równym $1$, skąd wynika, że $\lim_{n\to\infty} a_n z^n \neq 0$. Nie jest spełniony warunek konieczny zbieżności szeregu, więc szereg jest \textbf{rozbieżny w każdym punkcie okręgu} $\abs{z} = \frac{1}{3}$.
+
+\begin{uwagabox}[Postać zamknięta sumy szeregu dla $\abs{z} < \frac{1}{3}$]
+Rozbijając szereg na sumę po indeksach parzystych i nieparzystych (zbieżnych bezwzględnie dla $\abs{z} < \frac{1}{3}$), dostajemy dwa szeregi geometryczne:
+\[
+  \sum_{n=0}^{\infty} a_n z^n
+  = \sum_{k=0}^{\infty} (2z)^{2k} + \sum_{k=0}^{\infty} (3z)^{2k+1}
+  = \frac{1}{1 - 4z^2} + \frac{3z}{1 - 9z^2}.
+\]
+Najbliższe zera bieguny sumy leżą w punktach $z = \pm \frac{1}{3}$, co niezależnie potwierdza $R = \frac{1}{3}$.
+\end{uwagabox}
+
+\begin{odpbox}
+Promień zbieżności wynosi $R = \dfrac{1}{3}$. Granica $\lim_{n\to\infty} \abs{a_{n+1}/a_n}$ nie istnieje (ilorazy oscylują między $0$ a $+\infty$), dlatego kryterium d'Alemberta nie działa. Na całym okręgu $\abs{z} = \dfrac{1}{3}$ szereg jest \textbf{rozbieżny} (nie spełnia warunku koniecznego).
+\end{odpbox}
+
+% --- D5.3 ---
+\begin{zadbox}{Zadanie D5.3}
+Rozwiń funkcję wymierną
+\[
+  f(z) = \frac{1}{z^2 - 3z + 2}
+\]
+w szereg Taylora wokół punktu $z_0 = i$ (tzn.\ według potęg $(z - i)$). Wyznacz jawny wzór na współczynniki $c_n$ tego szeregu oraz określ jego dokładny promień zbieżności $R$ zarówno na podstawie położenia punktów osobliwych funkcji $f$, jak i bezpośrednio ze wzoru Cauchy'ego--Hadamarda.
+\end{zadbox}
+
+\krok{Krok 1. Rozkład na ułamki proste i wyznaczenie promienia zbieżności z położenia osobliwości}
+Rozkładamy mianownik na czynniki liniowe:
+\[
+  z^2 - 3z + 2 = (z - 1)(z - 2).
+\]
+Stąd natychmiast otrzymujemy rozkład na ułamki proste:
+\[
+  f(z) = \frac{1}{(z - 1)(z - 2)} = \frac{1}{z - 2} - \frac{1}{z - 1}.
+\]
+Sprawdzenie: $\frac{1}{z-2} - \frac{1}{z-1} = \frac{(z-1) - (z-2)}{(z-1)(z-2)} = \frac{1}{(z-1)(z-2)}$.
+
+Funkcja $f$ jest holomorficzna w $\C \setminus \{1, 2\}$ i posiada bieguny proste w punktach $z_1 = 1$ oraz $z_2 = 2$. Na mocy twierdzenia o szeregu Taylora promień zbieżności rozwinięcia wokół punktu regularnego $z_0 = i$ jest równy odległości $z_0$ od najbliższego punktu osobliwego (ponieważ na okręgu przechodzącym przez najbliższy biegun funkcja nie daje się przedłużyć holomorficznie). Obliczamy odległości $z_0 = i$ od obu biegunów:
+\[
+  \abs{1 - i} = \sqrt{1^2 + (-1)^2} = \sqrt{2}, \qquad
+  \abs{2 - i} = \sqrt{2^2 + (-1)^2} = \sqrt{5}.
+\]
+Ponieważ $\sqrt{2} < \sqrt{5}$, najbliższym punktem osobliwym jest $z_1 = 1$, zatem dokładny promień zbieżności wynosi:
+\[
+  R = \min\{\sqrt{2}, \sqrt{5}\} = \sqrt{2}.
+\]
+
+\krok{Krok 2. Rozwinięcie każdego z ułamków prostych według potęg $(z - i)$}
+Wprowadzamy zmienną pomocniczą $w = z - i$ (czyli $z = w + i$). Korzystamy z rozwinięcia szeregu geometrycznego $\frac{1}{1 - q} = \sum_{n=0}^{\infty} q^n$, zbieżnego dokładnie dla $\abs{q} < 1$:
+\begin{itemize}
+  \item \textbf{Składnik $-\dfrac{1}{z - 1}$:}
+  \[
+    -\frac{1}{z - 1} = -\frac{1}{w + i - 1} = \frac{1}{(1 - i) - w}
+    = \frac{1}{1 - i} \cdot \frac{1}{1 - \dfrac{w}{1 - i}}
+    = \sum_{n=0}^{\infty} \frac{w^n}{(1 - i)^{n+1}}
+    = \sum_{n=0}^{\infty} \frac{(z - i)^n}{(1 - i)^{n+1}},
+  \]
+  co zachodzi dla $\abs{\frac{w}{1 - i}} < 1 \iff \abs{z - i} < \abs{1 - i} = \sqrt{2}$.
+
+  \item \textbf{Składnik $\dfrac{1}{z - 2}$:}
+  \[
+    \frac{1}{z - 2} = \frac{1}{w + i - 2} = -\frac{1}{(2 - i) - w}
+    = -\frac{1}{2 - i} \cdot \frac{1}{1 - \dfrac{w}{2 - i}}
+    = -\sum_{n=0}^{\infty} \frac{w^n}{(2 - i)^{n+1}}
+    = -\sum_{n=0}^{\infty} \frac{(z - i)^n}{(2 - i)^{n+1}},
+  \]
+  co zachodzi dla $\abs{\frac{w}{2 - i}} < 1 \iff \abs{z - i} < \abs{2 - i} = \sqrt{5}$.
+\end{itemize}
+
+\krok{Krok 3. Złożenie szeregu Taylora i weryfikacja promienia ze wzoru Cauchy'ego--Hadamarda}
+Na części wspólnej obu kół zbieżności, czyli w kole $\abs{z - i} < \sqrt{2}$, oba szeregi są zbieżne jednocześnie, więc dodając je wyraz po wyrazie otrzymujemy (jedyne) rozwinięcie Taylora:
+\[
+  f(z) = \sum_{n=0}^{\infty} c_n (z - i)^n, \qquad
+  c_n = \frac{1}{(1 - i)^{n+1}} - \frac{1}{(2 - i)^{n+1}}.
+\]
+Zweryfikujmy teraz bezpośrednio ze wzoru Cauchy'ego--Hadamarda, że promień zbieżności wynosi dokładnie $\sqrt{2}$. Wyłączamy z $c_n$ wyraz dominujący $(1 - i)^{-(n+1)}$:
+\[
+  \abs{c_n} = \frac{1}{\abs{1 - i}^{n+1}} \cdot \abs{1 - \left(\frac{1 - i}{2 - i}\right)^{n+1}}
+  = \frac{1}{(\sqrt{2})^{n+1}} \cdot \abs{1 - \left(\frac{1 - i}{2 - i}\right)^{n+1}}.
+\]
+Ponieważ $\abs{\frac{1 - i}{2 - i}} = \frac{\sqrt{2}}{\sqrt{5}} < 1$, zachodzi $\lim_{n\to\infty} \left(\frac{1 - i}{2 - i}\right)^{n+1} = 0$, a stąd dla dostatecznie dużych $n$ drugi czynnik dąży do $1$. Zatem:
+\[
+  \lim_{n \to \infty} \sqrt[n]{\abs{c_n}}
+  = \lim_{n \to \infty} \frac{1}{\sqrt{2} \cdot 2^{\frac{1}{2n}}} \cdot \abs{1 - \left(\frac{1 - i}{2 - i}\right)^{n+1}}^{1/n}
+  = \frac{1}{\sqrt{2}} \cdot 1 \cdot 1 = \frac{1}{\sqrt{2}}.
+\]
+Ostatecznie $R = \frac{1}{1/\sqrt{2}} = \sqrt{2}$, w pełnej zgodności z interpretacją geometryczną.
+
+\begin{odpbox}
+Rozwinięcie Taylora funkcji $f$ wokół $z_0 = i$ ma postać:
+\[
+  f(z) = \sum_{n=0}^{\infty} \left(\frac{1}{(1 - i)^{n+1}} - \frac{1}{(2 - i)^{n+1}}\right)(z - i)^n,
+\]
+a jego dokładny promień zbieżności wynosi $R = \sqrt{2}$ (odległość $z_0 = i$ od najbliższego bieguna $z_1 = 1$).
+\end{odpbox}
+
+% ======================================================================
+\section{Twierdzenie Liouville'a, nierówności Cauchy'ego, zasada maksimum i zasada identyczności}
+% ======================================================================
+
+% --- D6.1 ---
+\begin{zadbox}{Zadanie D6.1}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Niech $f \colon \C \to \C$ będzie funkcją całkowitą spełniającą dla pewnej stałej $M > 0$ i wszystkich $z \in \C$ nierówność
+  \[
+    \abs{f(z)} \mlr M\bigl(1 + \abs{z}^2\bigr).
+  \]
+  Korzystając z nierówności Cauchy'ego, udowodnij, że $f$ jest wielomianem stopnia co najwyżej $2$. Wyznacz jawny wzór funkcji $f$, jeśli dodatkowo $f(0) = 1$, $f'(0) = 2i$ oraz $f''(0) = -6$.
+  \item Korzystając z twierdzenia Liouville'a, udowodnij, że każda funkcja całkowita $g \colon \C \to \C$ spełniająca warunek $\re g(z) \mlr C$ dla pewnej stałej $C \in \R$ i wszystkich $z \in \C$ jest funkcją stałą.
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Dowód podpunktu (a) za pomocą nierówności Cauchy'ego}
+Ponieważ $f$ jest funkcją całkowitą (holomorficzną na całym $\C$), posiada ona rozwinięcie w szereg Maclaurina zbieżny dla wszystkich $z \in \C$:
+\[
+  f(z) = \sum_{n=0}^{\infty} c_n z^n, \qquad c_n = \frac{f^{(n)}(0)}{n!}.
+\]
+Na mocy \textbf{nierówności Cauchy'ego} dla każdego promienia $R > 0$ i każdego $n \in \N$ zachodzi oszacowanie:
+\[
+  \abs{c_n} = \frac{\abs{f^{(n)}(0)}}{n!} \mlr \frac{M(R)}{R^n}, \qquad \text{gdzie} \quad M(R) := \max_{\abs{z} = R} \abs{f(z)}.
+\]
+Z założenia zadania dla każdego $z$ leżącego na okręgu $\abs{z} = R$ mamy $\abs{f(z)} \mlr M(1 + R^2)$, więc $M(R) \mlr M(1 + R^2)$. Podstawiając to do nierówności Cauchy'ego, otrzymujemy dla każdego $R > 0$ i każdego $n \in \N$:
+\[
+  0 \mlr \abs{c_n} \mlr \frac{M(1 + R^2)}{R^n} = M\left(\frac{1}{R^n} + \frac{1}{R^{n-2}}\right).
+\]
+Rozważmy dowolny indeks $n \wlr 3$. Wówczas zarówno $n > 0$, jak i $n - 2 \wlr 1 > 0$, więc przy $R \to +\infty$ mamy $\frac{1}{R^n} \to 0$ oraz $\frac{1}{R^{n-2}} \to 0$. Zatem dla każdego $n \wlr 3$:
+\[
+  0 \mlr \abs{c_n} \mlr \lim_{R \to +\infty} M\left(\frac{1}{R^n} + \frac{1}{R^{n-2}}\right) = 0 \implies c_n = 0.
+\]
+Wobec tego w szeregu Maclaurina funkcji $f$ znikają wszystkie wyrazy rzędu $n \wlr 3$, czyli dla każdego $z \in \C$:
+\[
+  f(z) = c_0 + c_1 z + c_2 z^2,
+\]
+co dowodzi, że $f$ jest wielomianem stopnia co najwyżej $2$.
+
+Wyznaczamy współczynniki z zadanych wartości pochodnych w zerze:
+\[
+  c_0 = f(0) = 1, \qquad c_1 = \frac{f'(0)}{1!} = 2i, \qquad c_2 = \frac{f''(0)}{2!} = \frac{-6}{2} = -3.
+\]
+Zatem $f(z) = -3z^2 + 2iz + 1$.
+
+\krok{Krok 2. Dowód podpunktu (b) za pomocą twierdzenia Liouville'a}
+Niech $g \colon \C \to \C$ będzie funkcją całkowitą spełniającą $\re g(z) \mlr C$ dla wszystkich $z \in \C$. Definiujemy funkcję pomocniczą:
+\[
+  h(z) := e^{g(z)}, \qquad z \in \C.
+\]
+Jako złożenie funkcji całkowitej $\exp$ z funkcją całkowitą $g$, funkcja $h$ jest \textbf{funkcją całkowitą}. Obliczamy jej moduł dla dowolnego $z \in \C$:
+\[
+  \abs{h(z)} = \abs{e^{g(z)}} = e^{\re g(z)} \mlr e^C,
+\]
+ponieważ rzeczywista funkcja wykładnicza $t \mapsto e^t$ jest ściśle rosnąca. Zatem funkcja całkowita $h$ jest ograniczona na całej płaszczyźnie $\C$ (przez stałą $e^C > 0$).
+
+Na mocy \textbf{twierdzenia Liouville'a} (każda ograniczona funkcja całkowita jest stała) istnieje stała $A \in \C$ taka, że $h(z) = A$ dla wszystkich $z \in \C$. Różniczkując tożsamość $e^{g(z)} = A$ względem $z$, dostajemy:
+\[
+  g'(z) \cdot e^{g(z)} = 0 \qquad \text{dla wszystkich } z \in \C.
+\]
+Ponieważ $e^{g(z)} \neq 0$ dla każdego $z \in \C$, dzieląc stronami otrzymujemy $g'(z) = 0$ dla wszystkich $z \in \C$. Ponieważ płaszczyzna $\C$ jest obszarem (zbiorem otwartym i spójnym), z zerowania się pochodnej wynika, że $g$ jest \textbf{funkcją stałą} na $\C$.
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Udowodniono, że $c_n = 0$ dla $n \wlr 3$, więc $f$ jest wielomianem stopnia co najwyżej $2$; dla zadanych warunków początkowych: $f(z) = -3z^2 + 2iz + 1$.
+  \item Zastosowanie twierdzenia Liouville'a do funkcji całkowitej $h(z) = e^{g(z)}$ (spełniającej $\abs{h(z)} \mlr e^C$) dowodzi, że $g$ jest stała.
+\end{enumerate}
+\end{odpbox}
+
+% --- D6.2 ---
+\begin{zadbox}{Zadanie D6.2}
+Wyznacz największą oraz najmniejszą wartość modułu $\abs{f(z)}$ funkcji
+\[
+  f(z) = z^2 - 2z + 5
+\]
+na domkniętym kole jednostkowym $K = \setof{z \in \C}{\abs{z} \mlr 1}$, oraz wskaż wszystkie punkty koła $K$, w których wartości te są osiągane.
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie założeń zasady maksimum i zasady minimum modułu}
+Funkcja $f(z) = z^2 - 2z + 5$ jest niestałym wielomianem, zatem jest holomorficzna w całej płaszczyźnie $\C$, a w szczególności holomorficzna w kole otwartym $\mathbb{D} = \setof{z \in \C}{\abs{z} < 1}$ i ciągła na zbiorze zwartym $K = \overline{\mathbb{D}}$. Z twierdzenia Weierstrassa ciągła funkcja $\abs{f}$ osiąga na zbiorze zwartym $K$ swoje maksimum i minimum globalne.
+
+Sprawdźmy najpierw, czy funkcja $f$ ma miejsca zerowe w kole $K$:
+\[
+  z^2 - 2z + 5 = 0 \iff (z - 1)^2 = -4 \iff z - 1 = \pm 2i \iff z = 1 + 2i \ \text{ lub }\ z = 1 - 2i.
+\]
+Dla obu pierwiastków zachodzi $\abs{1 \pm 2i} = \sqrt{1^2 + 2^2} = \sqrt{5} > 1$, zatem $f(z) \neq 0$ dla wszystkich $z \in K$.
+
+W konsekwencji:
+\begin{itemize}
+  \item Na mocy \textbf{zasady maksimum modułu} dla niestałej funkcji holomorficznej $f$ na obszarze $\mathbb{D}$ moduł $\abs{f(z)}$ nie może osiągać maksimum w żadnym punkcie wewnętrznym $\mathbb{D}$, więc osiąga swoją największą wartość \textbf{wyłącznie na brzegu} $\partial K = \setof{z \in \C}{\abs{z} = 1}$.
+  \item Ponieważ $f(z) \neq 0$ na $K$, funkcja odwrotna $g(z) = \frac{1}{f(z)}$ jest niestała, holomorficzna na pewnym otoczeniu koła $K$ (mianowicie w kole $\abs{z} < \sqrt{5}$) i ciągła na $K$. Zastosowanie zasady maksimum modułu do funkcji $g$ (czyli \textbf{zasady minimum modułu} dla $f$) oznacza, że $\abs{g(z)} = \frac{1}{\abs{f(z)}}$ osiąga maksimum — a zatem $\abs{f(z)}$ osiąga minimum — \textbf{wyłącznie na brzegu} $\partial K = \setof{z \in \C}{\abs{z} = 1}$.
+\end{itemize}
+
+\krok{Krok 2. Wyznaczenie ekstremów $\abs{f(z)}^2$ na okręgu brzegowym $\abs{z} = 1$}
+Parametryzujemy okrąg $\partial K$ wzorem $z = e^{i\theta}$, $\theta \in [-\pi, \pi]$. Ponieważ $\abs{f(z)} > 0$, znalezienie ekstremów $\abs{f(z)}$ jest równoważne znalezieniu ekstremów $\abs{f(z)}^2 = f(z)\conj{f(z)}$. Ponieważ $f$ ma współczynniki rzeczywiste, $\conj{f(e^{i\theta})} = f(e^{-i\theta})$, skąd:
+\begin{align*}
+  \abs{f(e^{i\theta})}^2
+  &= \bigl(e^{2i\theta} - 2e^{i\theta} + 5\bigr)\bigl(e^{-2i\theta} - 2e^{-i\theta} + 5\bigr) \\
+  &= 1 - 2e^{i\theta} + 5e^{2i\theta} - 2e^{-i\theta} + 4 - 10e^{i\theta} + 5e^{-2i\theta} - 10e^{-i\theta} + 25 \\
+  &= 30 - 12\bigl(e^{i\theta} + e^{-i\theta}\bigr) + 5\bigl(e^{2i\theta} + e^{-2i\theta}\bigr) \\
+  &= 30 - 24\cos\theta + 10\cos(2\theta).
+\end{align*}
+Korzystając ze wzoru $\cos(2\theta) = 2\cos^2\theta - 1$, sprowadzamy wyrażenie do trójmianu kwadratowego względem zmiennej $t = \cos\theta \in [-1, 1]$:
+\[
+  \abs{f(e^{i\theta})}^2 = 30 - 24\cos\theta + 10(2\cos^2\theta - 1) = 20\cos^2\theta - 24\cos\theta + 20.
+\]
+Definiujemy funkcję kwadratową $h(t) = 20t^2 - 24t + 20$ na przedziale domkniętym $t \in [-1, 1]$. Sprowadzamy ją do postaci kanonicznej:
+\[
+  h(t) = 20\left(t^2 - \frac{6}{5}t\right) + 20
+  = 20\left(t - \frac{3}{5}\right)^2 + 20 - 20 \cdot \frac{9}{25}
+  = 20\left(t - \frac{3}{5}\right)^2 + \frac{64}{5}.
+\]
+Analizujemy wartości $h(t)$ na przedziale $[-1, 1]$:
+\begin{itemize}
+  \item \textbf{Minimum:} wierzchołek paraboli $t_{\min} = \frac{3}{5}$ należy do wnętrza przedziału $[-1, 1]$, a współczynnik wiodący $20 > 0$. Zatem najmniejsza wartość $h(t)$ wynosi dokładnie:
+  \[
+    h\!\left(\frac{3}{5}\right) = \frac{64}{5},
+  \]
+  i jest osiągana wyłącznie dla $\cos\theta = \frac{3}{5}$. Wówczas $\sin\theta = \pm\sqrt{1 - \left(\frac{3}{5}\right)^2} = \pm\frac{4}{5}$, co daje dokładnie dwa punkty na okręgu jednostkowym:
+  \[
+    z_1 = \frac{3}{5} + \frac{4}{5}i, \qquad z_2 = \frac{3}{5} - \frac{4}{5}i.
+  \]
+  Najmniejsza wartość modułu wynosi $\sqrt{\frac{64}{5}} = \frac{8}{\sqrt{5}} = \frac{8\sqrt{5}}{5}$.
+
+  \item \textbf{Maksimum:} ponieważ $h(t)$ jest wypukłą parabolą z wierzchołkiem w $t_{\min} = \frac{3}{5}$, największą wartość na $[-1, 1]$ osiąga na końcu przedziału bardziej odległym od $\frac{3}{5}$. Porównujemy wartości na obu końcach:
+  \[
+    h(1) = 20 - 24 + 20 = 16, \qquad h(-1) = 20 + 24 + 20 = 64.
+  \]
+  Największą wartością jest więc $h(-1) = 64$, osiąganą wyłącznie dla $\cos\theta = -1$ (skąd $\sin\theta = 0$), czyli w jedynym punkcie $z_3 = -1$. Największa wartość modułu wynosi $\sqrt{64} = 8$.
+\end{itemize}
+Sprawdzenie bezpośrednie: $f(-1) = 1 + 2 + 5 = 8$, więc $\abs{f(-1)} = 8$; dla $z = \frac{3}{5} + \frac{4}{5}i$ mamy $z^2 = -\frac{7}{25} + \frac{24}{25}i$, więc $f(z) = \left(-\frac{7}{25} - \frac{6}{5} + 5\right) + i\left(\frac{24}{25} - \frac{8}{5}\right) = \frac{88}{25} - \frac{16}{25}i = \frac{8}{25}(11 - 2i)$, a stąd $\abs{f(z)} = \frac{8}{25}\sqrt{121 + 4} = \frac{8}{25}\cdot 5\sqrt{5} = \frac{8\sqrt{5}}{5}$.
+
+\begin{odpbox}
+Na domkniętym kole $K = \setof{z \in \C}{\abs{z} \mlr 1}$:
+\begin{itemize}
+  \item $\displaystyle\max_{z \in K} \abs{f(z)} = 8$, osiągane w jedynym punkcie $z = -1$;
+  \item $\displaystyle\min_{z \in K} \abs{f(z)} = \frac{8\sqrt{5}}{5}$, osiągane w dwóch punktach: $z = \dfrac{3}{5} + \dfrac{4}{5}i$ oraz $z = \dfrac{3}{5} - \dfrac{4}{5}i$.
+\end{itemize}
+\end{odpbox}
+
+% --- D6.3 ---
+\begin{zadbox}{Zadanie D6.3}
+Korzystając z zasady identyczności dla funkcji holomorficznych:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Udowodnij tożsamość $\sin^2 z + \cos^2 z = 1$ dla wszystkich $z \in \C$, zakładając wyłącznie jej prawdziwość dla argumentów rzeczywistych $x \in \R$.
+  \item Rozstrzygnij, czy istnieje funkcja $f$ holomorficzna w kole otwartym $D(0, 2) = \setof{z \in \C}{\abs{z} < 2}$, spełniająca dla każdej liczby naturalnej $n \in \N_+$ warunek
+  \[
+    f\!\left(\frac{1}{n}\right) = \frac{1}{n^2 + 1}.
+  \]
+  Jak zmieni się odpowiedź, jeśli dziedzinę zawęzimy do koła jednostkowego $D(0, 1)$ (wymagając warunku dla wszystkich $n \in \N_+$ spełniających $\frac{1}{n} \in D(0, 1)$, tj.\ $n \wlr 2$)?
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Przypomnienie zasady identyczności i dowód podpunktu (a)}
+\textbf{Zasada identyczności:} jeśli funkcje $f, g$ są holomorficzne na obszarze (zbiorze otwartym i spójnym) $D \subseteq \C$, a zbiór $A = \setof{z \in D}{f(z) = g(z)}$ ma co najmniej jeden punkt skupienia należący do $D$, to $f(z) = g(z)$ dla wszystkich $z \in D$.
+
+Rozważmy w podpunkcie (a) dwie funkcje na obszarze $D = \C$ (który jest otwarty i spójny):
+\[
+  F(z) = \sin^2 z + \cos^2 z, \qquad G(z) = 1.
+\]
+Obie funkcje $F$ i $G$ są funkcjami całkowitymi (holomorficznymi na całym $\C$). Z założenia dla każdego $x \in \R$ zachodzi $F(x) = G(x)$, zatem zbiór $\R$ zawiera się w zbiorze $A = \setof{z \in \C}{F(z) = G(z)}$. Każdy punkt osi rzeczywistej (np.\ $z_0 = 0 \in \C$) jest punktem skupienia zbioru $\R$ (bo $\frac{1}{n} \in \R \setminus \{0\}$ oraz $\frac{1}{n} \to 0$). Na mocy zasady identyczności wnioskujemy, że $F(z) = G(z)$ dla wszystkich $z \in \C$, czyli $\sin^2 z + \cos^2 z = 1$ dla każdego $z \in \C$.
+
+\krok{Krok 2. Analiza podpunktu (b) w kole $D(0, 1)$}
+Zauważmy, że dla każdego $n \in \N_+$, podstawiając $z_n = \frac{1}{n}$, możemy zapisać zadaną wartość w funkcji zmiennej $z_n$:
+\[
+  \frac{1}{n^2 + 1} = \frac{\frac{1}{n^2}}{1 + \frac{1}{n^2}} = \frac{z_n^2}{1 + z_n^2}.
+\]
+Zdefiniujmy funkcję wymierną:
+\[
+  g(z) := \frac{z^2}{1 + z^2}.
+\]
+Mianownik $1 + z^2 = (z - i)(z + i)$ zeruje się wyłącznie w punktach $z = i$ oraz $z = -i$, leżących na okręgu $\abs{z} = 1$. Zatem funkcja $g$ jest \textbf{holomorficzna w otwartym kole jednostkowym} $D(0, 1) = \setof{z \in \C}{\abs{z} < 1}$.
+
+Ponieważ ponadto dla każdego $n \wlr 2$ mamy $z_n = \frac{1}{n} \in D(0, 1)$ (oraz $z_1 = 1 \notin D(0,1)$ — uwaga: w $D(0,1)$ wystarczy rozważać $n \wlr 2$, zaś funkcja $g$ spełnia warunek także przy $z \to 1$, a nawet $g(1) = \frac{1}{2}$ w $\C \setminus \{\pm i\}$), w kole $D(0, 1)$ funkcja $g(z) = \frac{z^2}{1 + z^2}$ jest holomorficzna i spełnia $g(1/n) = \frac{1}{n^2 + 1}$ dla wszystkich $n \wlr 2$ (a jeśli warunek ma obejmować wszystkie $n \in \N_+$ z punktami w dziedzinie, to dla $D(0,1)$ dotyczy punktów $1/n \in D(0,1)$, czyli $n \wlr 2$). Co więcej, jest to \textbf{jedyna} taka funkcja holomorficzna w $D(0, 1)$: jeśli $f$ jest holomorficzna w $D(0, 1)$ i $f(1/n) = g(1/n)$ dla wszystkich $n \wlr 2$, to ciąg $z_n = \frac{1}{n}$ ma punkt skupienia $0 \in D(0, 1)$, więc z zasady identyczności w obszarze $D(0, 1)$ wynika $f(z) = g(z) = \frac{z^2}{1 + z^2}$ dla wszystkich $z \in D(0, 1)$.
+
+\krok{Krok 3. Dowód nieistnienia funkcji $f$ holomorficznej na większym kole $D(0, 2)$}
+Przypuśćmy nie wprost, że istnieje funkcja $f$ holomorficzna w kole otwartym $D(0, 2)$ taka, że $f\!\left(\frac{1}{n}\right) = \frac{1}{n^2 + 1}$ dla każdego $n \in \N_+$.
+
+Zawęźmy funkcję $f$ do mniejszego obszaru (koła otwartego) $D(0, 1) \subset D(0, 2)$. W obszarze $D(0, 1)$ obie funkcje $f$ oraz $g(z) = \frac{z^2}{1 + z^2}$ są holomorficzne i przyjmują równe wartości na ciągu punktów $z_n = \frac{1}{n}$ ($n \wlr 2$), który składa się z parami różnych punktów z $D(0, 1)$ i zbiega do punktu skupienia $0 \in D(0, 1)$. Na mocy zasady identyczności dla obszaru $D(0, 1)$ otrzymujemy:
+\[
+  f(z) = \frac{z^2}{1 + z^2} \qquad \text{dla wszystkich } z \in D(0, 1).
+\]
+Rozważmy teraz punkt $z = i$. Ponieważ $\abs{i} = 1 < 2$, punkt $i$ należy do obszaru $D(0, 2)$, więc z założenia funkcja $f$ jest w punkcie $i$ holomorficzna, a tym samym \textbf{ciągła}. Zatem dla punktów $z(t) = it \in D(0, 1)$ ($t \in (0, 1)$) dążących do $i$ przy $t \to 1^-$ musi istnieć skończona granica:
+\[
+  \lim_{t \to 1^-} f(it) = f(i) \in \C \implies \lim_{t \to 1^-} \abs{f(it)} = \abs{f(i)} < +\infty.
+\]
+Z drugiej strony, korzystając z wyznaczonego wzoru na $D(0, 1)$, obliczamy tę granicę jawnie:
+\[
+  \lim_{t \to 1^-} \abs{f(it)} = \lim_{t \to 1^-} \abs{\frac{(it)^2}{1 + (it)^2}}
+  = \lim_{t \to 1^-} \frac{t^2}{1 - t^2} = +\infty.
+\]
+Otrzymana sprzeczność ($\abs{f(i)} < +\infty$ wobec granicy $+\infty$) dowodzi, że \textbf{nie istnieje} żaden holomorficzny kandydat $f$ na kole $D(0, 2)$.
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Tożsamość $\sin^2 z + \cos^2 z = 1$ rozszerza się z $\R$ na całe $\C$ bezpośrednio z zasady identyczności.
+  \item Na kole $D(0, 2)$ taka funkcja holomorficzna \textbf{nie istnieje} (musiałaby pokrywać się w $D(0, 1)$ z $g(z) = \frac{z^2}{1+z^2}$, która ma bieguny w $\pm i \in D(0, 2)$). Po zawężeniu dziedziny do $D(0, 1)$ funkcja istnieje (dla $1/n \in D(0,1)$, tj.\ $n \wlr 2$) i jest wyznaczona jednoznacznie: $f(z) = \dfrac{z^2}{1 + z^2}$.
+\end{enumerate}
+\end{odpbox}
+
+% ======================================================================
+\section{Osobliwości usuwalne i istotne, twierdzenie Sochockiego oraz residuum w nieskończoności}
+% ======================================================================
+
+% --- D7.1 ---
+\begin{zadbox}{Zadanie D7.1}
+Sklasyfikuj izolowany punkt osobliwy $z_0 = 0$ każdej z poniższych funkcji, wyznaczając jej jawne rozwinięcie w szereg Laurenta w pierścieniu $0 < \abs{z} < \infty$ oraz obliczając $\Res_{z=0} f_j$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_1(z) = \dfrac{1 - \cos z}{z^2}$,
+  \item $f_2(z) = z^2 e^{1/z}$,
+  \item $f_3(z) = \sin\!\left(\dfrac{1}{z}\right)$.
+\end{enumerate}
+Dla funkcji $f_3$ wskaż ponadto (jako ilustrację twierdzenia Sochockiego / Casoratiego--Weierstrassa) dwa ciągi $a_n \to 0$ i $b_n \to 0$ o różnych skończonych granicach $\lim_{n\to\infty} f_3(a_n) \neq \lim_{n\to\infty} f_3(b_n)$, oraz ciąg $c_n \to 0$, dla którego $\lim_{n\to\infty} \abs{f_3(c_n)} = +\infty$.
+\end{zadbox}
+
+\krok{Krok 1. Podpunkt (a): $f_1(z) = \dfrac{1 - \cos z}{z^2}$}
+Funkcja $f_1$ jest holomorficzna w $\C \setminus \{0\}$, więc $z_0 = 0$ jest jej izolowanym punktem osobliwym. Korzystamy ze znanego rozwinięcia Maclaurina funkcji cosinus, zbieżnego w całym $\C$:
+\[
+  \cos z = \sum_{n=0}^{\infty} \frac{(-1)^n z^{2n}}{(2n)!} = 1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \frac{z^6}{6!} + \dots
+\]
+Stąd dla $z \in \C$:
+\[
+  1 - \cos z = \sum_{n=1}^{\infty} \frac{(-1)^{n-1} z^{2n}}{(2n)!} = \frac{z^2}{2!} - \frac{z^4}{4!} + \frac{z^6}{6!} - \dots
+\]
+Dzieląc wyraz po wyrazie przez $z^2$ dla $0 < \abs{z} < \infty$, otrzymujemy jednoznaczne rozwinięcie Laurenta funkcji $f_1$ w pierścieniu $0 < \abs{z} < \infty$:
+\[
+  f_1(z) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1} z^{2n-2}}{(2n)!}
+  = \sum_{m=0}^{\infty} \frac{(-1)^m z^{2m}}{(2m+2)!}
+  = \frac{1}{2} - \frac{z^2}{24} + \frac{z^4}{720} - \dots
+\]
+Część główna szeregu Laurenta (ujemne potęgi $z$) jest tożsamościowo równa zeru ($c_k = 0$ dla wszystkich $k \mlr -1$). Zatem:
+\begin{itemize}
+  \item punkt $z_0 = 0$ jest \textbf{punktem osobliwym usuwalnym} (istnieje skończona granica $\lim_{z\to 0} f_1(z) = \frac{1}{2}$, którą można dookreślić $f_1(0) := \frac{1}{2}$ do funkcji całkowitej);
+  \item residuum wynosi $\Res_{z=0} f_1 = c_{-1} = 0$.
+\end{itemize}
+
+\krok{Krok 2. Podpunkt (b): $f_2(z) = z^2 e^{1/z}$}
+Funkcja $f_2$ jest holomorficzna w $\C \setminus \{0\}$. Korzystając z rozwinięcia $e^w = \sum_{n=0}^{\infty} \frac{w^n}{n!}$ (zbieżnego dla wszystkich $w \in \C$) dla $w = \frac{1}{z}$ ($z \neq 0$), dostajemy:
+\[
+  e^{1/z} = \sum_{n=0}^{\infty} \frac{1}{n!\, z^n} = 1 + \frac{1}{z} + \frac{1}{2!\, z^2} + \frac{1}{3!\, z^3} + \frac{1}{4!\, z^4} + \dots
+\]
+Mnożymy szereg przez $z^2$ dla $0 < \abs{z} < \infty$:
+\begin{align*}
+  f_2(z) &= z^2 \sum_{n=0}^{\infty} \frac{1}{n!\, z^n}
+  = \sum_{n=0}^{\infty} \frac{z^{2-n}}{n!} \\
+  &= z^2 + z + \frac{1}{2} + \sum_{k=1}^{\infty} \frac{1}{(k + 2)!\, z^k}
+  = z^2 + z + \frac{1}{2} + \frac{1}{6z} + \frac{1}{24z^2} + \frac{1}{120z^3} + \dots
+\end{align*}
+(w ostatniej sumie podstawiono $k = n - 2 \wlr 1$). Ponieważ dla każdego $k \wlr 1$ zachodzi $c_{-k} = \frac{1}{(k+2)!} \neq 0$, część główna zawiera \textbf{nieskończenie wiele} niezerowych wyrazów. Zatem:
+\begin{itemize}
+  \item punkt $z_0 = 0$ jest \textbf{punktem osobliwym istotnym};
+  \item współczynnik przy $z^{-1}$ (tzn.\ dla $k = 1$) daje residuum: $\Res_{z=0} f_2 = c_{-1} = \dfrac{1}{3!} = \dfrac{1}{6}$.
+\end{itemize}
+
+\krok{Krok 3. Podpunkt (c): $f_3(z) = \sin\!\left(\dfrac{1}{z}\right)$ i ilustracja twierdzenia Sochockiego}
+Funkcja $f_3$ jest holomorficzna w $\C \setminus \{0\}$. Korzystając ze znanego rozwinięcia Maclaurina sinusa, zbieżnego dla każdego $w \in \C$,
+\[
+  \sin w = \sum_{n=0}^{\infty} \frac{(-1)^n w^{2n+1}}{(2n+1)!},
+\]
+i podstawiając $w = \frac{1}{z}$ ($z \neq 0$), uzyskujemy jednoznaczny szereg Laurenta w pierścieniu $0 < \abs{z} < \infty$:
+\[
+  f_3(z) = \sin\!\left(\frac{1}{z}\right)
+  = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!\, z^{2n+1}}
+  = \frac{1}{z} - \frac{1}{6z^3} + \frac{1}{120z^5} - \dots
+\]
+Część główna zawiera nieskończenie wiele niezerowych wyrazów (dla wszystkich nieparzystych potęg ujemnych $z^{-(2n+1)}$, $n \wlr 0$). Zatem:
+\begin{itemize}
+  \item punkt $z_0 = 0$ jest \textbf{punktem osobliwym istotnym};
+  \item współczynnik przy $z^{-1}$ (dla $n = 0$) daje residuum: $\Res_{z=0} f_3 = c_{-1} = \dfrac{(-1)^0}{1!} = 1$.
+\end{itemize}
+
+Z \textbf{twierdzenia Sochockiego (Casoratiego--Weierstrassa)} wynika, że obraz dowolnego pierścienia nakłutego $0 < \abs{z} < \delta$ przez funkcję mającą w $0$ osobliwość istotną jest gęsty w $\C$ (w szczególności nie istnieje ani skończona, ani nieskończona granica $\lim_{z\to 0} f_3(z)$). Wskazujemy jawnie trzy wymagane ciągi zbieżne do $0$ (dla $n \in \N_+$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $a_n = \dfrac{1}{n\pi} \xrightarrow{n\to\infty} 0$: wówczas
+  \[
+    f_3(a_n) = \sin(n\pi) = 0 \xrightarrow{n\to\infty} 0.
+  \]
+  \item $b_n = \dfrac{1}{\frac{\pi}{2} + 2n\pi} \xrightarrow{n\to\infty} 0$: wówczas
+  \[
+    f_3(b_n) = \sin\!\left(\frac{\pi}{2} + 2n\pi\right) = 1 \xrightarrow{n\to\infty} 1 \neq 0.
+  \]
+  \item $c_n = \dfrac{i}{n} \xrightarrow{n\to\infty} 0$: ponieważ $\frac{1}{c_n} = -in$ oraz $\sin(-in) = \frac{e^{n} - e^{-n}}{2i} = -i\sinh n$, mamy
+  \[
+    \abs{f_3(c_n)} = \abs{-i\sinh n} = \sinh n = \frac{e^n - e^{-n}}{2} \xrightarrow{n\to\infty} +\infty.
+  \]
+\end{enumerate}
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_1(z) = \sum_{m=0}^{\infty} \frac{(-1)^m z^{2m}}{(2m+2)!}$: $z_0 = 0$ to \textbf{osobliwość usuwalna}, $\Res_{z=0} f_1 = 0$.
+  \item $f_2(z) = z^2 + z + \frac{1}{2} + \sum_{k=1}^{\infty} \frac{1}{(k+2)!\, z^k}$: $z_0 = 0$ to \textbf{osobliwość istotna}, $\Res_{z=0} f_2 = \dfrac{1}{6}$.
+  \item $f_3(z) = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!\, z^{2n+1}}$: $z_0 = 0$ to \textbf{osobliwość istotna}, $\Res_{z=0} f_3 = 1$; przykładowe ciągi: $a_n = \frac{1}{n\pi}$ ($f_3 \to 0$), $b_n = \frac{1}{\frac{\pi}{2}+2n\pi}$ ($f_3 \to 1$), $c_n = \frac{i}{n}$ ($\abs{f_3} \to +\infty$).
+\end{enumerate}
+\end{odpbox}
+
+% --- D7.2 ---
+\begin{zadbox}{Zadanie D7.2}
+Oblicz residuum w nieskończoności $\Res_{\infty} f_j$ dla każdej z poniższych funkcji:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f_1(z) = \dfrac{z^3 + 2z}{z^4 + 1}$,
+  \item $f_2(z) = z \sin\!\left(\dfrac{1}{z}\right)$,
+  \item $f_3(z) = \dfrac{z^2 e^{2/z}}{z - 1}$.
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Przypomnienie wzorów na residuum w nieskończoności}
+Jeżeli funkcja $f$ jest holomorficzna w pewnym otoczeniu nieskończoności $\setof{z \in \C}{\abs{z} > R}$, to posiada tam jednoznaczne rozwinięcie w szereg Laurenta $f(z) = \sum_{n=-\infty}^{\infty} c_n z^n$. Z definicji residuum w nieskończoności ($\Res_{\infty} f = -\frac{1}{2\pi i}\oint_{\abs{z}=R'} f(z)\dz$, gdzie $R' > R$ z orientacją dodatnią) wynikają dwa równoważne wzory rachunkowe:
+\[
+  \Res_{\infty} f = -c_{-1} = -\Res_{w=0}\!\left(\frac{1}{w^2}\, f\!\left(\frac{1}{w}\right)\right).
+\]
+(Należy szczególnie pamiętać o \textbf{znaku minus} przed $c_{-1}$!)
+
+\krok{Krok 2. Podpunkt (a): $f_1(z) = \dfrac{z^3 + 2z}{z^4 + 1}$}
+Bieguny funkcji $f_1$ leżą na okręgu $\abs{z} = 1$ (rozwiązania $z^4 = -1$), więc $f_1$ jest holomorficzna w obszarze $\abs{z} > 1$. Rozwijamy $f_1$ w szereg Laurenta dla $\abs{z} > 1$, korzystając z $\abs{\frac{1}{z^4}} < 1$:
+\begin{align*}
+  f_1(z) &= \frac{z^3\left(1 + \frac{2}{z^2}\right)}{z^4\left(1 + \frac{1}{z^4}\right)}
+  = \frac{1}{z}\left(1 + \frac{2}{z^2}\right) \sum_{k=0}^{\infty} \left(-\frac{1}{z^4}\right)^k \\
+  &= \frac{1}{z}\left(1 + \frac{2}{z^2}\right)\left(1 - \frac{1}{z^4} + \frac{1}{z^8} - \dots\right)
+  = \frac{1}{z} + \frac{2}{z^3} - \frac{1}{z^5} - \dots
+\end{align*}
+Współczynnik przy $z^{-1}$ wynosi $c_{-1} = 1$. Zatem:
+\[
+  \Res_{\infty} f_1 = -c_{-1} = -1.
+\]
+Sprawdzenie drugim wzorem: $\frac{1}{w^2} f_1\!\left(\frac{1}{w}\right) = \frac{1}{w^2}\cdot\frac{w^{-3} + 2w^{-1}}{w^{-4} + 1} = \frac{1 + 2w^2}{w(1 + w^4)}$, co ma biegun prosty w $w = 0$ z residuum $\lim_{w\to 0}\frac{1+2w^2}{1+w^4} = 1$, więc $\Res_{\infty} f_1 = -1$.
+
+\krok{Krok 3. Podpunkt (b): $f_2(z) = z \sin\!\left(\dfrac{1}{z}\right)$}
+Funkcja $f_2$ jest holomorficzna dla $\abs{z} > 0$. Mnożąc rozwinięcie Laurenta $\sin(1/z)$ (z zadania D7.1) przez $z$, otrzymujemy dla $\abs{z} > 0$:
+\[
+  f_2(z) = z \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!\, z^{2n+1}}
+  = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!\, z^{2n}}
+  = 1 - \frac{1}{6z^2} + \frac{1}{120z^4} - \dots
+\]
+Szereg zawiera wyłącznie parzyste potęgi $z$, więc współczynnik przy $z^{-1}$ wynosi $c_{-1} = 0$. Zatem:
+\[
+  \Res_{\infty} f_2 = -c_{-1} = 0.
+\]
+
+\krok{Krok 4. Podpunkt (c): $f_3(z) = \dfrac{z^2 e^{2/z}}{z - 1}$}
+Funkcja $f_3$ jest holomorficzna dla $\abs{z} > 1$ (jedyne punkty osobliwe w $\C$ to $z = 0$ oraz $z = 1$). Rozwijamy oba czynniki w szeregi zbieżne bezwzględnie w obszarze $\abs{z} > 1$:
+\begin{align*}
+  \frac{z^2}{z - 1} &= \frac{z^2}{z\left(1 - \frac{1}{z}\right)}
+  = z \sum_{m=0}^{\infty} \frac{1}{z^m}
+  = z + 1 + \frac{1}{z} + \frac{1}{z^2} + \frac{1}{z^3} + \dots, \\[4pt]
+  e^{2/z} &= \sum_{n=0}^{\infty} \frac{2^n}{n!\, z^n}
+  = 1 + \frac{2}{z} + \frac{4}{2!\, z^2} + \frac{8}{3!\, z^3} + \dots
+  = 1 + \frac{2}{z} + \frac{2}{z^2} + \frac{4}{3z^3} + \dots
+\end{align*}
+Mnożymy oba szeregi (iloczyn Cauchy'ego szeregów bezwzględnie zbieżnych) i zbieramy \textbf{wszystkie} pary wyrazów dające potęgę $z^{-1}$. Ponieważ w pierwszym czynniku najwyższa potęga to $z^1$, a w drugim czynniku najwyższa potęga to $z^0$, potęgę $z^{-1}$ można uzyskać dokładnie na trzy sposoby:
+\begin{itemize}
+  \item $z^1$ z pierwszego czynnika $\times$ $\dfrac{2}{z^2}$ z drugiego czynnika $= \dfrac{2}{z}$,
+  \item $1 = z^0$ z pierwszego czynnika $\times$ $\dfrac{2}{z}$ z drugiego czynnika $= \dfrac{2}{z}$,
+  \item $\dfrac{1}{z}$ z pierwszego czynnika $\times$ $1 = z^0$ z drugiego czynnika $= \dfrac{1}{z}$.
+\end{itemize}
+Wszystkie pozostałe iloczyny dają potęgi $z^k$ z $k \neq -1$ (dla $z^{-m} \cdot z^{-n}$ przy $m \wlr 2, n \wlr 0$ mamy $m + n \wlr 2$). Sumując otrzymane współczynniki, dostajemy:
+\[
+  c_{-1} = 2 + 2 + 1 = 5.
+\]
+Stąd:
+\[
+  \Res_{\infty} f_3 = -c_{-1} = -5.
+\]
+
+\begin{uwagabox}[Kontrola twierdzeniem o sumie residuów dla $f_3$]
+W biegunie prostym $z = 1$ mamy $\Res_{z=1} f_3 = \lim_{z\to 1} z^2 e^{2/z} = e^2$. W otoczeniu $0 < \abs{z} < 1$ mamy $\frac{z^2}{z-1} = -\sum_{m=2}^{\infty} z^m$, więc współczynnik przy $z^{-1}$ w iloczynie $-\left(\sum_{m=2}^{\infty} z^m\right)\left(\sum_{n=0}^{\infty} \frac{2^n}{n! z^n}\right)$ to $-\sum_{n=3}^{\infty} \frac{2^n}{n!} = -\left(e^2 - 1 - 2 - 2\right) = 5 - e^2 = \Res_{z=0} f_3$. Suma wszystkich residuów wynosi $(5 - e^2) + e^2 + (-5) = 0$.
+\end{uwagabox}
+
+\begin{odpbox}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\Res_{\infty} f_1 = -1$, \qquad
+  \textup{(b)} $\Res_{\infty} f_2 = 0$, \qquad
+  \textup{(c)} $\Res_{\infty} f_3 = -5$.
+\end{enumerate}
+\end{odpbox}
+
+% --- D7.3 ---
+\begin{zadbox}{Zadanie D7.3}
+Wykorzystując twierdzenie o sumie residuów na sferze Riemanna $\Cinf$ (metodę residuum w nieskończoności), oblicz całkę konturową:
+\[
+  \oint_{\abs{z} = 3} \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}\dz,
+\]
+gdzie okrąg $\abs{z} = 3$ jest zorientowany dodatnio.
+\end{zadbox}
+
+\krok{Krok 1. Lokalizacja wszystkich punktów osobliwych względem konturu $\abs{z} = 3$}
+Oznaczmy funkcję podcałkową:
+\[
+  f(z) = \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}.
+\]
+Jest to funkcja wymierna, której wszystkie punkty osobliwe w $\C$ są miejscami zerowymi mianownika:
+\begin{itemize}
+  \item $z_1 = 1$ (biegun podwójny): $\abs{1} = 1 < 3$;
+  \item $z_{2,3} = \pm i$ (bieguny proste): $\abs{\pm i} = 1 < 3$;
+  \item $z_{4,5} = \pm 2i$ (bieguny proste): $\abs{\pm 2i} = 2 < 3$.
+\end{itemize}
+Wszystkie pięć punktów osobliwych funkcji $f$ w $\C$ leży \textbf{ściśle wewnątrz} dodatnio zorientowanego okręgu $\gamma^+ \colon \abs{z} = 3$, a na zewnątrz tego okręgu ($\abs{z} > 2$) funkcja $f$ jest holomorficzna aż do izolowanego punktu osobliwego $z = \infty$.
+
+\krok{Krok 2. Zastosowanie twierdzenia Cauchy'ego o residuach oraz twierdzenia o sumie residuów na $\Cinf$}
+Na mocy twierdzenia Cauchy'ego o residuach oraz twierdzenia o sumie residuów na sferze Riemanna $\Cinf$ ($\sum_{k=1}^{5} \Res_{z_k} f + \Res_{\infty} f = 0$), mamy:
+\[
+  \oint_{\abs{z} = 3} f(z)\dz = 2\pi i \sum_{k=1}^{5} \Res_{z_k} f = -2\pi i \, \Res_{\infty} f.
+\]
+(Równoważnie wynika to bezpośrednio z samej definicji $\Res_{\infty} f = -\frac{1}{2\pi i}\oint_{\abs{z}=3} f(z)\dz$!) Zamiast obliczać pięć oddzielnych residuów (w tym w biegunie podwójnym), wystarczy wyznaczyć jedno residuum w nieskończoności.
+
+\krok{Krok 3. Rozwinięcie funkcji $f$ w otoczeniu nieskończoności $\abs{z} > 2$ i obliczenie $\Res_{\infty} f$}
+Dla $\abs{z} > 2$ wyłączamy najwyższe potęgi $z$ z każdego czynnika mianownika (łączny stopień mianownika wynosi $2 + 2 + 2 = 6$):
+\[
+  f(z) = \frac{z^7}{z^2\left(1 - \frac{1}{z}\right)^2 \cdot z^2\left(1 + \frac{1}{z^2}\right) \cdot z^2\left(1 + \frac{4}{z^2}\right)}
+  = z \cdot \left(1 - \frac{1}{z}\right)^{-2} \left(1 + \frac{1}{z^2}\right)^{-1} \left(1 + \frac{4}{z^2}\right)^{-1}.
+\]
+Oznaczmy $u = \frac{1}{z}$, przy czym dla $\abs{z} > 2$ zachodzi $\abs{u} < \frac{1}{2}$ (a stąd $\abs{u} < 1$, $\abs{u^2} < \frac{1}{4} < 1$ oraz $\abs{4u^2} < 1$, więc wszystkie poniższe szeregi potęgowe są zbieżne bezwzględnie). Ponieważ cały iloczyn mnożymy przez $z = u^{-1}$, aby znaleźć współczynnik $c_{-1}$ przy $z^{-1} = u^1$, musimy rozwinąć każdy z trzech czynników z dokładnością do wyrazu $u^2$ (pozostałe wyrazy rzędu $O(u^3)$ po pomnożeniu przez $u^{-1}$ dadzą $O(u^2) = O(z^{-2})$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Różniczkując szereg geometryczny $\frac{1}{1 - u} = \sum_{n=0}^{\infty} u^n$ dla $\abs{u} < 1$, dostajemy:
+  \[
+    (1 - u)^{-2} = \sum_{n=0}^{\infty} (n + 1) u^n = 1 + 2u + 3u^2 + O(u^3).
+  \]
+  \item Z rozwinięcia geometrycznego dla $\abs{u^2} < 1$:
+  \[
+    (1 + u^2)^{-1} = 1 - u^2 + O(u^4).
+  \]
+  \item Z rozwinięcia geometrycznego dla $\abs{4u^2} < 1$:
+  \[
+    (1 + 4u^2)^{-1} = 1 - 4u^2 + O(u^4).
+  \]
+\end{enumerate}
+Mnożymy najpierw dwa ostatnie czynniki:
+\[
+  \bigl(1 - u^2 + O(u^4)\bigr)\bigl(1 - 4u^2 + O(u^4)\bigr) = 1 - 5u^2 + O(u^4).
+\]
+Następnie mnożymy przez pierwszy czynnik, zachowując wszystkie wyrazy do $u^2$ włącznie:
+\begin{align*}
+  \bigl(1 + 2u + 3u^2 + O(u^3)\bigr)\bigl(1 - 5u^2 + O(u^4)\bigr)
+  &= 1 + 2u + (3 - 5)u^2 + O(u^3) \\
+  &= 1 + 2u - 2u^2 + O(u^3).
+\end{align*}
+Wracamy do zmiennej $z = u^{-1}$ i mnożymy przez $z$:
+\[
+  f(z) = z\left(1 + \frac{2}{z} - \frac{2}{z^2} + O\!\left(\frac{1}{z^3}\right)\right)
+  = z + 2 - \frac{2}{z} + O\!\left(\frac{1}{z^2}\right).
+\]
+Odczytujemy współczynnik przy $z^{-1}$: $c_{-1} = -2$, skąd:
+\[
+  \Res_{\infty} f = -c_{-1} = -(-2) = 2.
+\]
+
+\krok{Krok 4. Obliczenie wartości całki}
+Podstawiając $\Res_{\infty} f = 2$ do wzoru z kroku 2, otrzymujemy ostatecznie:
+\[
+  \oint_{\abs{z} = 3} \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}\dz
+  = -2\pi i \cdot 2 = -4\pi i.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_{\abs{z} = 3} \frac{z^7}{(z - 1)^2 (z^2 + 1)(z^2 + 4)}\dz = -4\pi i.$
+\end{odpbox}
+
+% ======================================================================
+\section{Całki trygonometryczne na \texorpdfstring{$[0, 2\pi]$}{[0, 2pi]} oraz całki z lematem Jordana}
+% ======================================================================
+
+% --- D8.1 ---
+\begin{zadbox}{Zadanie D8.1}
+Oblicz całkę trygonometryczną metodą residuów (stosując podstawienie $z = e^{i\theta}$):
+\[
+  I = \int_0^{2\pi} \frac{\dtheta}{5 + 3\cos\theta}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie poprawności całki i sprowadzenie do całki konturowej po okręgu $\abs{z} = 1$}
+Dla wszystkich $\theta \in [0, 2\pi]$ zachodzi $\cos\theta \wlr -1$, więc $5 + 3\cos\theta \wlr 5 - 3 = 2 > 0$. Funkcja podcałkowa jest ciągła i dodatnia na przedziale domkniętym $[0, 2\pi]$, zatem całka $I$ jest dobrze określoną całką właściwą o wartości dodatniej.
+
+Wprowadzamy parametryzację dodatnio zorientowanego okręgu jednostkowego $C \colon \abs{z} = 1$:
+\[
+  z(\theta) = e^{i\theta}, \qquad \theta \in [0, 2\pi].
+\]
+Wówczas $\dz = i e^{i\theta}\dtheta = i z \dtheta$, skąd $\dtheta = \dfrac{\dz}{iz}$, a ze wzoru Eulera:
+\[
+  \cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2} = \frac{z + z^{-1}}{2} = \frac{z^2 + 1}{2z}.
+\]
+Podstawiając oba wyrażenia do całki $I$, przekształcamy ją w całkę krzywoliniową po dodatnio zorientowanym okręgu $C$:
+\begin{align*}
+  I &= \oint_C \frac{1}{5 + 3 \cdot \dfrac{z^2 + 1}{2z}} \cdot \frac{\dz}{iz}
+  = \oint_C \frac{2z}{10z + 3z^2 + 3} \cdot \frac{\dz}{iz}
+  = \frac{2}{i} \oint_C \frac{\dz}{3z^2 + 10z + 3}.
+\end{align*}
+
+\krok{Krok 2. Wyznaczenie biegunów i sprawdzenie, które leżą wewnątrz okręgu $C$}
+Rozkładamy mianownik $3z^2 + 10z + 3$ na czynniki liniowe. Wyróżnik wynosi $\Delta = 10^2 - 4 \cdot 3 \cdot 3 = 100 - 36 = 64 = 8^2$, skąd pierwiastki to:
+\[
+  z_1 = \frac{-10 + 8}{6} = -\frac{1}{3}, \qquad z_2 = \frac{-10 - 8}{6} = -3.
+\]
+Zatem $3z^2 + 10z + 3 = 3\left(z + \frac{1}{3}\right)(z + 3) = (3z + 1)(z + 3)$. Oznaczmy:
+\[
+  f(z) = \frac{1}{3z^2 + 10z + 3} = \frac{1}{(3z + 1)(z + 3)}.
+\]
+Sprawdzamy położenie obu biegunów prostych względem okręgu $C \colon \abs{z} = 1$:
+\begin{itemize}
+  \item $z_1 = -\dfrac{1}{3}$: $\abs{z_1} = \dfrac{1}{3} < 1$, więc $z_1$ leży \textbf{wewnątrz} okręgu $C$;
+  \item $z_2 = -3$: $\abs{z_2} = 3 > 1$, więc $z_2$ leży \textbf{na zewnątrz} okręgu $C$.
+\end{itemize}
+Na samym okręgu $C$ funkcja $f$ nie ma punktów osobliwych i jest holomorficzna na $\C \setminus \{-\frac{1}{3}, -3\}$.
+
+\krok{Krok 3. Obliczenie residuum w $z_1 = -\frac{1}{3}$ i zastosowanie twierdzenia o residuach}
+Ponieważ $z_1 = -\frac{1}{3}$ jest biegunem prostym funkcji $f(z) = \frac{1}{3\left(z + \frac{1}{3}\right)(z + 3)}$, korzystamy ze wzoru na residuum w biegunie prostym:
+\[
+  \Res_{z = -1/3} f = \lim_{z \to -1/3} \left(z + \frac{1}{3}\right) f(z)
+  = \lim_{z \to -1/3} \frac{1}{3(z + 3)}
+  = \frac{1}{3\left(-\frac{1}{3} + 3\right)}
+  = \frac{1}{3 \cdot \frac{8}{3}} = \frac{1}{8}.
+\]
+Na mocy twierdzenia Cauchy'ego o residuach:
+\[
+  \oint_C f(z)\dz = 2\pi i \, \Res_{z = -1/3} f = 2\pi i \cdot \frac{1}{8} = \frac{\pi i}{4}.
+\]
+Wstawiając do wzoru na $I$ z kroku 1, otrzymujemy:
+\[
+  I = \frac{2}{i} \cdot \frac{\pi i}{4} = \frac{\pi}{2}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_0^{2\pi} \frac{\dtheta}{5 + 3\cos\theta} = \frac{\pi}{2}.$
+\end{odpbox}
+
+% --- D8.2 ---
+\begin{zadbox}{Zadanie D8.2}
+Korzystając z twierdzenia Cauchy'ego o residuach oraz lematu Jordana (wraz z pełnym, rygorystycznym dowodem znikania całki po górnym półokręgu), oblicz całkę Fouriera:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Dowód zbieżności całki niewłaściwej}
+Funkcja podcałkowa $h(x) = \frac{x \sin(2x)}{x^2 + 9}$ jest ciągła na całym $\R$ oraz parzysta ($h(-x) = \frac{(-x)\sin(-2x)}{(-x)^2+9} = h(x)$). Wykażemy zbieżność całki $\int_0^{\infty} h(x)\dx$ z \textbf{kryterium Dirichleta} dla całek niewłaściwych (zauważmy, że na $[0, 3]$ funkcja jest ciągła, więc badamy zbieżność na $[3, \infty)$):
+\begin{itemize}
+  \item funkcja $\varphi(x) = \frac{x}{x^2 + 9}$ spełnia dla $x > 3$: $\varphi'(x) = \frac{(x^2+9) - 2x^2}{(x^2+9)^2} = \frac{9 - x^2}{(x^2+9)^2} < 0$, więc jest monotonicznie malejąca na $[3, \infty)$ oraz $\lim_{x\to\infty} \varphi(x) = 0$;
+  \item funkcja pierwotna czynnika $\sin(2x)$ jest wspólnie ograniczona na $[3, \infty)$:
+  \[
+    \abs{\int_3^T \sin(2x)\dx} = \abs{\frac{\cos(6) - \cos(2T)}{2}} \mlr 1 \qquad \text{dla wszystkich } T \wlr 3.
+  \]
+\end{itemize}
+Z kryterium Dirichleta wynika, że całka $\int_0^{\infty} h(x)\dx$ jest zbieżna. Z parzystości funkcji $h$ zbieżna jest również całka $\int_{-\infty}^{0} h(x)\dx = \int_0^{\infty} h(x)\dx$, zatem istnieje właściwa granica całki niewłaściwej:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx = \lim_{R \to \infty} \int_{-R}^{R} \frac{x \sin(2x)}{x^2 + 9}\dx.
+\]
+
+\krok{Krok 2. Wybór pomocniczej funkcji zespolonej i konturu półkolistego}
+Aby zastosować lemat Jordana w górnej półpłaszczyźnie $\im z \wlr 0$, zastępujemy $\sin(2x)$ przez $\im(e^{2iz})$ (ponieważ $\abs{e^{2iz}} = e^{-2\im z} \mlr 1$ dla $\im z \wlr 0$, podczas gdy sam $\sin(2z)$ rósłby wykładniczo przy $\im z \to +\infty$). Rozważamy funkcję meromorficzną:
+\[
+  f(z) = \frac{z e^{2iz}}{z^2 + 9} = \frac{z e^{2iz}}{(z - 3i)(z + 3i)}.
+\]
+Dla $x \in \R$ mamy $f(x) = \frac{x\cos(2x)}{x^2 + 9} + i\frac{x\sin(2x)}{x^2 + 9}$, a stąd:
+\[
+  \int_{-R}^{R} \frac{x \sin(2x)}{x^2 + 9}\dx = \im\!\left(\int_{-R}^{R} f(x)\dx\right).
+\]
+Dla każdego $R > 3$ definiujemy dodatnio zorientowany kontur zamknięty $\Gamma_R = [-R, R] \cup C_R^+$, gdzie $C_R^+ = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$ jest górnym półokręgiem.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=Latex]
+  \draw[->] (-3.8,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.4) -- (0,3.5) node[above] {$\im z$};
+  \fill[blue!7] (3,0) arc (0:180:3) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3,0) -- (3,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{>}}}] (3,0) arc (0:180:3);
+  \node[below] at (-3,0) {$-R$};
+  \node[below] at (3,0) {$R$};
+  \node[blue!70!black,above right] at (2.1,2.2) {$C_R^+$};
+  \fill[red!75!black] (0,1.7) circle (2.5pt) node[right] {$z_1 = 3i$ (wewn.)};
+  \fill[gray!70!black] (0,-1.7) circle (2.5pt) node[right] {$z_2 = -3i$ (zewn.)};
+\end{tikzpicture}
+\end{center}
+
+Jedynym punktem osobliwym funkcji $f$ wewnątrz konturu $\Gamma_R$ (dla $R > 3$) jest biegun prosty $z_1 = 3i$ (drugi biegun $z_2 = -3i$ leży w dolnej półpłaszczyźnie, na zewnątrz $\Gamma_R$). Na mocy twierdzenia Cauchy'ego o residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = \oint_{\Gamma_R} f(z)\dz = 2\pi i \, \Res_{z = 3i} f.
+\]
+
+\krok{Krok 3. Obliczenie residuum w biegunie prostym $z_1 = 3i$}
+Ponieważ w punkcie $z_1 = 3i$ licznik $3i e^{2i(3i)} = 3i e^{-6} \neq 0$, a mianownik ma zero jednokrotne, obliczamy residuum bezpośrednio:
+\[
+  \Res_{z = 3i} f = \lim_{z \to 3i} (z - 3i) f(z)
+  = \lim_{z \to 3i} \frac{z e^{2iz}}{z + 3i}
+  = \frac{3i \cdot e^{2i \cdot 3i}}{3i + 3i}
+  = \frac{3i e^{-6}}{6i} = \frac{1}{2}\, e^{-6}.
+\]
+Zatem całka po konturze $\Gamma_R$ wynosi dla każdego $R > 3$:
+\[
+  \oint_{\Gamma_R} f(z)\dz = 2\pi i \cdot \frac{1}{2}\, e^{-6} = \pi i e^{-6}.
+\]
+
+\krok{Krok 4. Pełny dowód znikania całki po półokręgu $C_R^+$ (lemat Jordana)}
+Zauważmy, że zwykłe oszacowanie Darboux z $\abs{e^{2iz}} \mlr 1$ tutaj nie wystarcza, gdyż $\abs{\frac{z}{z^2+9}} \approx \frac{1}{R}$, co po pomnożeniu przez długość $\pi R$ daje stałą $\pi \not\to 0$. Dlatego stosujemy pełne oszacowanie z dowodu \textbf{lematu Jordana}.
+
+Parametryzujemy $C_R^+$ jako $z(\theta) = R e^{i\theta}$, $\theta \in [0, \pi]$, skąd $\dz = i R e^{i\theta}\dtheta$ oraz $\abs{\dz} = R\dtheta$. Ponadto:
+\[
+  2iz = 2i R(\cos\theta + i\sin\theta) = -2R\sin\theta + 2i R\cos\theta \implies \abs{e^{2iz}} = e^{-2R\sin\theta}.
+\]
+Dla $R > 3$ mamy na całym łuku $C_R^+$: $\abs{z} = R$ oraz $\abs{z^2 + 9} \wlr R^2 - 9 > 0$. Z nierówności trójkąta dla całek otrzymujemy:
+\[
+  \abs{\int_{C_R^+} \frac{z e^{2iz}}{z^2 + 9}\dz}
+  \mlr \int_0^{\pi} \frac{R \cdot e^{-2R\sin\theta}}{R^2 - 9} \cdot R\dtheta
+  = \frac{R^2}{R^2 - 9} \int_0^{\pi} e^{-2R\sin\theta}\dtheta.
+\]
+Korzystamy z symetrii $\sin(\pi - \theta) = \sin\theta$, dzięki której $\int_0^{\pi} e^{-2R\sin\theta}\dtheta = 2 \int_0^{\pi/2} e^{-2R\sin\theta}\dtheta$.
+
+Na przedziale $\left[0, \frac{\pi}{2}\right]$ funkcja $\sin\theta$ jest wklęsła ($(\sin\theta)'' = -\sin\theta \mlr 0$), więc jej wykres leży powyżej siecznej łączącej punkty $(0, 0)$ oraz $\left(\frac{\pi}{2}, 1\right)$, czyli zachodzi klasyczna \textbf{nierówność Jordana}:
+\[
+  \sin\theta \wlr \frac{2}{\pi}\theta \qquad \text{dla każdego } \theta \in \left[0, \frac{\pi}{2}\right].
+\]
+Ponieważ $R > 0$, a funkcja $t \mapsto e^{-t}$ jest malejąca, wynika stąd $e^{-2R\sin\theta} \mlr e^{-\frac{4R}{\pi}\theta}$. Całkując jawnie po przedziale $\left[0, \frac{\pi}{2}\right]$, dostajemy:
+\begin{align*}
+  \abs{\int_{C_R^+} f(z)\dz}
+  &\mlr \frac{2R^2}{R^2 - 9} \int_0^{\pi/2} e^{-\frac{4R}{\pi}\theta}\dtheta
+  = \frac{2R^2}{R^2 - 9} \left[-\frac{\pi}{4R}\, e^{-\frac{4R}{\pi}\theta}\right]_0^{\pi/2} \\
+  &= \frac{2R^2}{R^2 - 9} \cdot \frac{\pi}{4R}\bigl(1 - e^{-2R}\bigr)
+  = \frac{\pi R}{2(R^2 - 9)}\bigl(1 - e^{-2R}\bigr).
+\end{align*}
+Ponieważ $\frac{\pi R}{2(R^2 - 9)} = \frac{\pi}{2R\left(1 - 9/R^2\right)} \xrightarrow{R\to\infty} 0$ oraz $1 - e^{-2R} \xrightarrow{R\to\infty} 1$, z twierdzenia o trzech funkcjach wynika:
+\[
+  \lim_{R \to \infty} \int_{C_R^+} f(z)\dz = 0.
+\]
+
+\krok{Krok 5. Przejście do granicy i odczytanie części urojonej}
+Przechodząc do granicy $R \to \infty$ w równości $\int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = \pi i e^{-6}$, otrzymujemy:
+\[
+  \lim_{R \to \infty} \int_{-R}^{R} \frac{x e^{2ix}}{x^2 + 9}\dx = \pi i e^{-6}.
+\]
+Biorąc część urojoną obu stron (korzystając z ciągłości operacji $\im$), dostajemy ostatecznie:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx = \im\bigl(\pi i e^{-6}\bigr) = \pi e^{-6}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{x \sin(2x)}{x^2 + 9}\dx = \pi e^{-6}.$
+\end{odpbox}
+
+% --- D8.3 ---
+\begin{zadbox}{Zadanie D8.3}
+Stosując metodę konturu wciętego (omijającego biegun prosty na osi rzeczywistej) oraz lemat Jordana, oblicz całkę Dirichleta:
+\[
+  I = \int_0^{\infty} \frac{\sin x}{x}\dx.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Zbieżność całki Dirichleta i związek z wartością główną na $\R$}
+Funkcja $h(x) = \frac{\sin x}{x}$ ma w punkcie $x = 0$ nieciągłość usuwalną ($\lim_{x\to 0} \frac{\sin x}{x} = 1$), więc jest całkowalna na każdym przedziale $[0, a]$. Na przedziale $[1, \infty)$ całka $\int_1^{\infty} \frac{\sin x}{x}\dx$ jest zbieżna z kryterium Dirichleta (ponieważ $\frac{1}{x} \downarrow 0$ oraz $\abs{\int_1^T \sin x\dx} = \abs{\cos 1 - \cos T} \mlr 2$). Zatem całka $I = \int_0^{\infty} \frac{\sin x}{x}\dx$ jest zbieżna (warunkowo) i na mocy parzystości funkcji $h$ zachodzi:
+\[
+  I = \lim_{\substack{\eps \to 0^+ \\ R \to \infty}} \int_{\eps}^{R} \frac{\sin x}{x}\dx
+  = \frac{1}{2} \lim_{\substack{\eps \to 0^+ \\ R \to \infty}} \left(\int_{-R}^{-\eps} \frac{\sin x}{x}\dx + \int_{\eps}^{R} \frac{\sin x}{x}\dx\right).
+\]
+
+\krok{Krok 2. Konstrukcja konturu wciętego $\Gamma_{\eps, R}$ i zastosowanie twierdzenia Cauchy'ego}
+Rozważamy funkcję meromorficzną
+\[
+  f(z) = \frac{e^{iz}}{z},
+\]
+która jest holomorficzna w $\C \setminus \{0\}$ i posiada biegun prosty w początku układu $z = 0$ (leżącym dokładnie na osi rzeczywistej!). Aby ominąć ten biegun, dla dowolnych $0 < \eps < R$ definiujemy dodatnio zorientowany, zamknięty kontur wcięty:
+\[
+  \Gamma_{\eps, R} = [-R, -\eps] \cup C_{\eps}^{-} \cup [\eps, R] \cup C_R^+,
+\]
+gdzie:
+\begin{itemize}
+  \item $C_{\eps}^{-}$ jest małym górnym półokręgiem o środku $0$ i promieniu $\eps$, zorientowanym \textbf{ujemnie} (zgodnie z ruchem wskazówek zegara, od $-\eps$ do $+\eps$), parametryzowanym jako $z(\theta) = \eps e^{i\theta}$ przy $\theta$ zmieniającym się od $\pi$ do $0$;
+  \item $C_R^{+}$ jest dużym górnym półokręgiem o środku $0$ i promieniu $R$, zorientowanym \textbf{dodatnio} (od $+R$ do $-R$), parametryzowanym jako $z(\theta) = R e^{i\theta}$ przy $\theta \in [0, \pi]$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=Latex]
+  \draw[->] (-4.0,0) -- (4.0,0) node[right] {$\re z$};
+  \draw[->] (0,-0.8) -- (0,3.8) node[above] {$\im z$};
+  \fill[blue!7] (3.2,0) arc (0:180:3.2) -- (-0.7,0) arc (180:0:0.7) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.2,0) -- (-0.7,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (0.7,0) -- (3.2,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.35 with {\arrow{>}}}] (3.2,0) arc (0:180:3.2);
+  \draw[red!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-0.7,0) arc (180:0:0.7);
+  \node[below] at (-3.2,0) {$-R$};
+  \node[below] at (-0.7,0) {$-\eps$};
+  \node[below] at (0.7,0) {$\eps$};
+  \node[below] at (3.2,0) {$R$};
+  \node[blue!70!black,above right] at (2.25,2.35) {$C_R^+$};
+  \node[red!70!black,above] at (0.55,0.72) {$C_{\eps}^-$};
+  \fill[red!75!black] (0,0) circle (2.2pt) node[below] {$0$};
+\end{tikzpicture}
+\end{center}
+
+Punkt osobliwy $z = 0$ leży \textbf{na zewnątrz} krzywej Jordana $\Gamma_{\eps, R}$, a funkcja $f(z) = \frac{e^{iz}}{z}$ jest holomorficzna na zbiorze otwartym $\C \setminus \{0\}$ zawierającym wnętrze i brzeg $\Gamma_{\eps, R}$. Na mocy \textbf{twierdzenia całkowego Cauchy'ego}:
+\[
+  \oint_{\Gamma_{\eps, R}} \frac{e^{iz}}{z}\dz
+  = \int_{-R}^{-\eps} \frac{e^{ix}}{x}\dx + \int_{C_{\eps}^{-}} \frac{e^{iz}}{z}\dz + \int_{\eps}^{R} \frac{e^{ix}}{x}\dx + \int_{C_R^+} \frac{e^{iz}}{z}\dz = 0.
+\]
+
+\krok{Krok 3. Uproszczenie całek po odcinkach osi rzeczywistej}
+W całce $\int_{-R}^{-\eps} \frac{e^{ix}}{x}\dx$ wykonujemy podstawienie $x = -t$ ($\dx = -\dt$, granice od $t = R$ do $t = \eps$):
+\[
+  \int_{-R}^{-\eps} \frac{e^{ix}}{x}\dx = \int_{R}^{\eps} \frac{e^{-it}}{-t}(-\dt) = -\int_{\eps}^{R} \frac{e^{-it}}{t}\dt.
+\]
+Dodając ją do całki po $[\eps, R]$ (ze zmienną $t$ przemianowaną z powrotem na $x$), otrzymujemy dokładnie:
+\[
+  \int_{-R}^{-\eps} \frac{e^{ix}}{x}\dx + \int_{\eps}^{R} \frac{e^{ix}}{x}\dx
+  = \int_{\eps}^{R} \frac{e^{ix} - e^{-ix}}{x}\dx
+  = 2i \int_{\eps}^{R} \frac{\sin x}{x}\dx.
+\]
+(Zauważmy, że część rzeczywista $\frac{\cos x}{x}$ jest nieparzysta, więc jej całki po $[-R, -\eps]$ i $[\eps, R]$ zniosły się dokładnie już przed przejściem do granicy!)
+
+\krok{Krok 4. Oszacowanie całki po dużym półokręgu $C_R^+$ (lemat Jordana)}
+Na łuku $C_R^+$ ($z = R e^{i\theta}$, $\theta \in [0, \pi]$, $\dz = i R e^{i\theta}\dtheta$) mamy $\frac{\dz}{z} = i\dtheta$ oraz $\abs{e^{iz}} = e^{-R\sin\theta}$. Stosując symetrię $\sin(\pi - \theta) = \sin\theta$ oraz nierówność Jordana $\sin\theta \wlr \frac{2}{\pi}\theta$ na $\left[0, \frac{\pi}{2}\right]$:
+\begin{align*}
+  \abs{\int_{C_R^+} \frac{e^{iz}}{z}\dz}
+  &= \abs{\int_0^{\pi} e^{i R e^{i\theta}} \cdot i\dtheta}
+  \mlr \int_0^{\pi} e^{-R\sin\theta}\dtheta
+  = 2 \int_0^{\pi/2} e^{-R\sin\theta}\dtheta \\
+  &\mlr 2 \int_0^{\pi/2} e^{-\frac{2R}{\pi}\theta}\dtheta
+  = 2 \left[-\frac{\pi}{2R}\, e^{-\frac{2R}{\pi}\theta}\right]_0^{\pi/2}
+  = \frac{\pi}{R}\bigl(1 - e^{-R}\bigr) \xrightarrow{R \to \infty} 0.
+\end{align*}
+Zatem $\lim_{R\to\infty} \int_{C_R^+} \frac{e^{iz}}{z}\dz = 0$.
+
+\krok{Krok 5. Granica całki po małym wcięciu $C_{\eps}^{-}$ przy $\eps \to 0^+$}
+Rozbijamy $f(z) = \frac{1}{z} + g(z)$, gdzie
+\[
+  g(z) := \frac{e^{iz} - 1}{z} = \sum_{n=1}^{\infty} \frac{(iz)^n}{n!\, z} = i + \frac{i^2}{2!}z + \frac{i^3}{3!}z^2 + \dots
+\]
+Funkcja $g$ przedłuża się do funkcji całkowitej (w szczególności jest ciągła i ograniczona na kole domkniętym $\abs{z} \mlr 1$, tzn.\ istnieje stała $M > 0$ taka, że $\abs{g(z)} \mlr M$ dla wszystkich $\abs{z} \mlr 1$; jawnie dla $\abs{z} \mlr 1$: $\abs{g(z)} \mlr \sum_{n=1}^{\infty} \frac{1}{n!} = e - 1$).
+
+Obliczamy obie części całki po $C_{\eps}^{-}$ (dla $0 < \eps \mlr 1$):
+\begin{itemize}
+  \item Bezpośrednio z parametryzacji $z(\theta) = \eps e^{i\theta}$ ($\theta$ od $\pi$ do $0$, $\frac{\dz}{z} = i\dtheta$):
+  \[
+    \int_{C_{\eps}^{-}} \frac{\dz}{z} = \int_{\pi}^{0} i\dtheta = -\pi i.
+  \]
+  \item Z nierówności Darboux dla składnika regularnego $g(z)$ (długość $\ell(C_{\eps}^{-}) = \pi\eps$):
+  \[
+    \abs{\int_{C_{\eps}^{-}} g(z)\dz} \mlr (e - 1) \cdot \pi\eps \xrightarrow{\eps \to 0^+} 0.
+  \]
+\end{itemize}
+Łącząc oba wyniki, dostajemy (zgodnie z lematem o małym półokręgu $-\pi i \Res_{z=0} f$):
+\[
+  \lim_{\eps \to 0^+} \int_{C_{\eps}^{-}} \frac{e^{iz}}{z}\dz = -\pi i.
+\]
+
+\krok{Krok 6. Złożenie granic i wyznaczenie wartości całki Dirichleta}
+Z równania Cauchy'ego (krok 2) i uproszczenia (krok 3) mamy dla każdych $0 < \eps < R$:
+\[
+  2i \int_{\eps}^{R} \frac{\sin x}{x}\dx + \int_{C_{\eps}^{-}} \frac{e^{iz}}{z}\dz + \int_{C_R^+} \frac{e^{iz}}{z}\dz = 0.
+\]
+Przechodząc do granicy $\eps \to 0^+$ oraz $R \to \infty$ (każdy ze składników posiada skończoną granicę), otrzymujemy:
+\[
+  2i \int_0^{\infty} \frac{\sin x}{x}\dx - \pi i + 0 = 0
+  \implies 2i \cdot I = \pi i
+  \implies I = \frac{\pi}{2}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_0^{\infty} \frac{\sin x}{x}\dx = \frac{\pi}{2}.$
+\end{odpbox}
+
+% ======================================================================
+\section{Twierdzenie Rouchégo i zasada argumentu}
+% ======================================================================
+
+% --- D9.1 ---
+\begin{zadbox}{Zadanie D9.1}
+Korzystając z twierdzenia Rouchégo, wyznacz liczbę pierwiastków (liczonych z krotnościami) wielomianu
+\[
+  P(z) = z^5 + 4z^2 + z + 1
+\]
+leżących:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item w otwartym kole jednostkowym $\abs{z} < 1$,
+  \item w otwartym pierścieniu $1 < \abs{z} < 2$.
+\end{enumerate}
+\end{zadbox}
+
+\krok{Krok 1. Przypomnienie twierdzenia Rouchégo}
+\textbf{Twierdzenie Rouchégo:} niech $D$ będzie obszarem ograniczonym krzywą Jordana $\gamma = \partial D$, a funkcje $f, g$ będą holomorficzne w pewnym otwartym otoczeniu zbioru $\overline{D} = D \cup \gamma$. Jeżeli na całym brzegu $\gamma$ zachodzi \textbf{ostra} nierówność
+\[
+  \abs{g(z)} < \abs{f(z)} \qquad \text{dla wszystkich } z \in \gamma,
+\]
+to funkcje $f$ oraz $f + g$ nie mają zer na brzegu $\gamma$ i posiadają \textbf{tę samą liczbę zer} (liczonych z krotnościami) wewnątrz obszaru $D$.
+
+\krok{Krok 2. Podpunkt (a): liczba pierwiastków $P(z)$ w otwartym kole $\abs{z} < 1$}
+Rozkładamy wielomian $P(z)$ na sumę wyrazu dominującego na okręgu $\abs{z} = 1$ oraz reszty:
+\[
+  P(z) = f_1(z) + g_1(z), \qquad \text{gdzie} \quad f_1(z) = 4z^2, \quad g_1(z) = z^5 + z + 1.
+\]
+Obie funkcje $f_1$ i $g_1$ są wielomianami, więc są holomorficzne na całej płaszczyźnie $\C$ (w szczególności w otoczeniu koła domkniętego $\abs{z} \mlr 1$).
+
+Sprawdzamy ostrą nierówność na brzegu $\gamma_1 \colon \abs{z} = 1$. Dla każdego $z \in \C$ spełniającego $\abs{z} = 1$:
+\begin{align*}
+  \abs{f_1(z)} &= \abs{4z^2} = 4 \cdot \abs{z}^2 = 4 \cdot 1^2 = 4, \\
+  \abs{g_1(z)} &= \abs{z^5 + z + 1} \mlr \abs{z}^5 + \abs{z} + 1 = 1 + 1 + 1 = 3.
+\end{align*}
+Ponieważ $3 < 4$, na całym okręgu $\abs{z} = 1$ zachodzi ostra nierówność $\abs{g_1(z)} \mlr 3 < 4 = \abs{f_1(z)}$. Ponadto z odwrotnej nierówności trójkąta $\abs{P(z)} \wlr \abs{f_1(z)} - \abs{g_1(z)} \wlr 4 - 3 = 1 > 0$, więc $P$ \textbf{nie ma żadnych zer na okręgu $\abs{z} = 1$}.
+
+Funkcja $f_1(z) = 4z^2$ ma wewnątrz koła $\abs{z} < 1$ dokładnie jedno miejsce zerowe $z = 0$ krotności $2$, czyli łącznie \textbf{2 zera} (liczone z krotnościami). Na mocy twierdzenia Rouchégo wielomian $P = f_1 + g_1$ posiada dokładnie \textbf{2 pierwiastki} (liczone z krotnościami) w otwartym kole $\abs{z} < 1$.
+
+\krok{Krok 3. Podpunkt (b): liczba pierwiastków $P(z)$ w kole $\abs{z} < 2$ oraz w pierścieniu $1 < \abs{z} < 2$}
+Na większym okręgu $\gamma_2 \colon \abs{z} = 2$ wyrazem dominującym jest $z^5$, więc przyjmujemy rozkład:
+\[
+  P(z) = f_2(z) + g_2(z), \qquad \text{gdzie} \quad f_2(z) = z^5, \quad g_2(z) = 4z^2 + z + 1.
+\]
+Obie funkcje $f_2$ i $g_2$ są całkowite. Dla każdego $z \in \C$ leżącego na okręgu $\abs{z} = 2$:
+\begin{align*}
+  \abs{f_2(z)} &= \abs{z}^5 = 2^5 = 32, \\
+  \abs{g_2(z)} &= \abs{4z^2 + z + 1} \mlr 4\abs{z}^2 + \abs{z} + 1 = 4 \cdot 4 + 2 + 1 = 19.
+\end{align*}
+Ponieważ $19 < 32$, na całym okręgu $\abs{z} = 2$ zachodzi ostra nierówność $\abs{g_2(z)} \mlr 19 < 32 = \abs{f_2(z)}$.
+
+Funkcja $f_2(z) = z^5$ posiada wewnątrz koła $\abs{z} < 2$ zero pięciokrotne $z = 0$, czyli \textbf{5 zer} (liczonych z krotnościami). Na mocy twierdzenia Rouchégo wielomian $P = f_2 + g_2$ posiada dokładnie \textbf{5 pierwiastków} w otwartym kole $\abs{z} < 2$ (a więc wszystkie swoje pierwiastki, jako wielomian stopnia $5$).
+
+Koło otwarte $\abs{z} < 2$ rozkłada się na trzy zbiory parami rozłączne:
+\[
+  \setof{z}{\abs{z} < 2} = \setof{z}{\abs{z} < 1} \;\cup\; \setof{z}{\abs{z} = 1} \;\cup\; \setof{z}{1 < \abs{z} < 2}.
+\]
+Ponieważ w kroku 2 wykazaliśmy, że $P$ ma dokładnie $2$ pierwiastki w $\abs{z} < 1$ oraz \textbf{0 pierwiastków na okręgu $\abs{z} = 1$}, liczba pierwiastków (liczonych z krotnościami) w otwartym pierścieniu $1 < \abs{z} < 2$ wynosi:
+\[
+  5 - 2 - 0 = 3.
+\]
+
+\begin{odpbox}
+Wielomian $P(z) = z^5 + 4z^2 + z + 1$ ma (licząc z krotnościami):
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item dokładnie \textbf{2 pierwiastki} w otwartym kole $\abs{z} < 1$,
+  \item dokładnie \textbf{3 pierwiastki} w otwartym pierścieniu $1 < \abs{z} < 2$.
+\end{enumerate}
+\end{odpbox}
+
+% --- D9.2 ---
+\begin{zadbox}{Zadanie D9.2}
+Korzystając z twierdzenia Rouchégo, udowodnij, że równanie przestępne
+\[
+  e^z = 3z^2
+\]
+posiada dokładnie dwa rozwiązania (liczone z krotnościami) w otwartym kole jednostkowym $\abs{z} < 1$, a następnie rozstrzygnij, czy oba te rozwiązania są jednokrotne (proste).
+\end{zadbox}
+
+\krok{Krok 1. Zastosowanie twierdzenia Rouchégo na okręgu $\abs{z} = 1$}
+Równanie $e^z = 3z^2$ zapisujemy w równoważnej postaci $h(z) = 0$, gdzie
+\[
+  h(z) = 3z^2 - e^z = f(z) + g(z), \qquad f(z) := 3z^2, \quad g(z) := -e^z.
+\]
+Zarówno $f$, jak i $g$ są funkcjami całkowitymi (holomorficznymi na całym $\C$, w szczególności w otoczeniu domkniętego koła $\abs{z} \mlr 1$).
+
+Sprawdzamy ostrą nierówność $\abs{g(z)} < \abs{f(z)}$ dla wszystkich punktów $z = x + iy$ na okręgu jednostkowym $\abs{z} = 1$:
+\begin{itemize}
+  \item $\abs{f(z)} = \abs{3z^2} = 3\abs{z}^2 = 3 \cdot 1^2 = 3$;
+  \item ponieważ $x = \re z \mlr \abs{z} = 1$ oraz funkcja wykładnicza $t \mapsto e^t$ jest rosnąca, mamy
+  \[
+    \abs{g(z)} = \abs{-e^z} = \abs{e^{x + iy}} = e^x \mlr e^1 = e.
+  \]
+\end{itemize}
+Ponieważ $e \approx 2{,}71828 < 3$, na całym okręgu $\abs{z} = 1$ zachodzi \textbf{ostra nierówność}:
+\[
+  \abs{g(z)} \mlr e < 3 = \abs{f(z)}.
+\]
+Funkcja $f(z) = 3z^2$ posiada w kole otwartym $\abs{z} < 1$ dokładnie jedno miejsce zerowe $z = 0$ krotności $2$, czyli łącznie \textbf{2 zera} (liczone z krotnościami). Na mocy twierdzenia Rouchégo funkcja $h(z) = 3z^2 - e^z$ posiada w otwartym kole $\abs{z} < 1$ dokładnie \textbf{2 zera} (liczone z krotnościami).
+
+\krok{Krok 2. Rozstrzygnięcie krotności rozwiązań}
+Przypuśćmy nie wprost, że równanie $h(z) = 0$ ma w kole otwartym $\abs{z} < 1$ rozwiązanie wielokrotne (krotności co najmniej $2$), oznaczmy je przez $z_0$ ($\abs{z_0} < 1$).
+
+Z definicji krotności zera funkcji holomorficznej oznacza to, że jednocześnie zerują się $h(z_0)$ oraz jej pierwsza pochodna $h'(z_0) = 6z_0 - e^{z_0}$:
+\[
+  \begin{cases}
+    h(z_0) = 3z_0^2 - e^{z_0} = 0, \\
+    h'(z_0) = 6z_0 - e^{z_0} = 0.
+  \end{cases}
+\]
+Odejmując równania stronami (rugowanie $e^{z_0}$), dostajemy:
+\[
+  3z_0^2 - 6z_0 = 0 \iff 3z_0(z_0 - 2) = 0 \iff z_0 = 0 \ \text{ lub }\ z_0 = 2.
+\]
+Sprawdzamy oba kandydaty:
+\begin{itemize}
+  \item $z_0 = 0$: nie spełnia równania $h(z_0) = 0$, ponieważ $h(0) = 3 \cdot 0^2 - e^0 = -1 \neq 0$;
+  \item $z_0 = 2$: nie należy do koła otwartego $\abs{z} < 1$, ponieważ $\abs{2} = 2 \wlr 1$ (a ponadto $3 \cdot 2^2 = 12 \neq e^2 \approx 7{,}39$).
+\end{itemize}
+Otrzymana sprzeczność dowodzi, że żadne rozwiązanie równania $e^z = 3z^2$ w kole $\abs{z} < 1$ nie może być wielokrotne. Zatem oba rozwiązania w $\abs{z} < 1$ są \textbf{jednokrotne (proste)} — w szczególności są to dwa \emph{różne} punkty koła jednostkowego.
+
+\begin{uwagabox}[Dodatkowa obserwacja: oba rozwiązania są rzeczywiste]
+Rozważając ciągłą funkcję rzeczywistą $h(x) = 3x^2 - e^x$ na $[-1, 1]$, mamy $h(-1) = 3 - e^{-1} > 0$, $h(0) = -1 < 0$ oraz $h(1) = 3 - e > 0$. Z własności Darboux $h$ ma co najmniej jedno zero w $(-1, 0)$ oraz co najmniej jedno w $(0, 1)$. Ponieważ w całym kole $\abs{z} < 1$ są dokładnie dwa zera, oba rozwiązania w kole jednostkowym są rzeczywiste!
+\end{uwagabox}
+
+\begin{odpbox}
+Równanie $e^z = 3z^2$ posiada w kole $\abs{z} < 1$ dokładnie \textbf{dwa rozwiązania}, i oba są \textbf{jednokrotne (proste)} (a więc różne).
+\end{odpbox}
+
+% --- D9.3 ---
+\begin{zadbox}{Zadanie D9.3}
+Stosując zasadę argumentu, wyznacz liczbę pierwiastków wielomianu
+\[
+  P(z) = z^3 + z + 1
+\]
+leżących w otwartej prawej półpłaszczyźnie $\setof{z \in \C}{\re z > 0}$.
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie braku pierwiastków na osi urojonej i wybór konturu $\Gamma_R$}
+Badamy najpierw wartości wielomianu $P$ na osi urojonej $z = iy$ ($y \in \R$):
+\[
+  P(iy) = (iy)^3 + iy + 1 = -iy^3 + iy + 1 = 1 + i(y - y^3).
+\]
+Dla każdego $y \in \R$ część rzeczywista tej liczby wynosi:
+\[
+  \re P(iy) = 1 > 0.
+\]
+W szczególności $P(iy) \neq 0$ dla wszystkich $y \in \R$, zatem wielomian $P$ \textbf{nie ma żadnych pierwiastków na osi urojonej}.
+
+Ponieważ wielomian $P$ ma skończoną liczbę pierwiastków ($3$), wszystkie jego pierwiastki leżą w pewnym kole $\abs{z} < R_0$ (np.\ dla $\abs{z} \wlr 2$ mamy $\abs{P(z)} \wlr \abs{z}^3 - \abs{z} - 1 \wlr 8 - 2 - 1 = 5 > 0$, więc wszystkie pierwiastki leżą w kole $\abs{z} < 2$). Dla dowolnego $R > 2$ rozważamy dodatnio zorientowany brzeg prawego półkola o promieniu $R$:
+\[
+  \Gamma_R = C_R \cup L_R,
+\]
+gdzie:
+\begin{itemize}
+  \item $C_R$ jest prawym półokręgiem parametryzowanym w górę: $z(\theta) = R e^{i\theta}$, $\theta \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ (od $-iR$ do $+iR$);
+  \item $L_R$ jest odcinkiem osi urojonej skierowanym w dół od $+iR$ do $-iR$: $z(y) = iy$, gdzie $y$ maleje od $+R$ do $-R$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=Latex]
+  \draw[->] (-1.2,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-3.4) -- (0,3.5) node[above] {$\im z$};
+  \fill[blue!7] (0,-2.6) arc (-90:90:2.6) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (0,-2.6) arc (-90:90:2.6);
+  \draw[red!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (0,2.6) -- (0,-2.6);
+  \node[left] at (0,2.6) {$iR$};
+  \node[left] at (0,-2.6) {$-iR$};
+  \node[blue!70!black,right] at (2.4,1.2) {$C_R$};
+  \node[red!70!black,left] at (-0.05,0.6) {$L_R$};
+  \node[blue!70!black,font=\small] at (1.25,0.35) {$\re z > 0$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy \textbf{zasady argumentu} dla funkcji holomorficznej (wielomianu, a więc bez biegunów) $P$, niezerującej się na brzegu $\Gamma_R$, liczba zer $N$ wielomianu $P$ wewnątrz $\Gamma_R$ (a dla $R > 2$ — w całej otwartej prawej półpłaszczyźnie $\re z > 0$) jest liczbą całkowitą równą:
+\[
+  N = \frac{1}{2\pi}\, \Delta_{\Gamma_R} \arg P(z)
+  = \frac{1}{2\pi}\Bigl(\Delta_{C_R} \arg P(z) + \Delta_{L_R} \arg P(z)\Bigr),
+\]
+gdzie $\Delta_\gamma \arg P(z)$ oznacza całkowity przyrost ciągłej gałęzi argumentu $P(z)$ wzdłuż krzywej $\gamma$.
+
+\krok{Krok 2. Obliczenie przyrostu argumentu wzdłuż prawego półokręgu $C_R$ przy $R \to \infty$}
+Dla $z = R e^{i\theta} \in C_R$ ($\theta \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, $R > 2$) zapisujemy:
+\[
+  P(z) = z^3\left(1 + \frac{1}{z^2} + \frac{1}{z^3}\right) = z^3 \cdot \bigl(1 + \eta(z)\bigr), \qquad \text{gdzie } \eta(z) := \frac{1}{z^2} + \frac{1}{z^3}.
+\]
+Dla $R > 2$ zachodzi na całym półokręgu $C_R$:
+\[
+  \abs{\eta(z)} \mlr \frac{1}{R^2} + \frac{1}{R^3} \mlr \frac{1}{4} + \frac{1}{8} = \frac{3}{8} < 1,
+\]
+więc punkt $1 + \eta(z)$ leży stale w otwartym kole $\abs{w - 1} < 1$, czyli w prawej półpłaszczyźnie $\re w > 0$, gdzie argument główny $\Arg(1 + \eta(z))$ jest ciągły i spełnia $\abs{\Arg(1 + \eta(z))} \mlr \arcsin\left(\frac{1}{R^2} + \frac{1}{R^3}\right) \xrightarrow{R\to\infty} 0$.
+
+Przyrost argumentu iloczynu równa się sumie przyrostów argumentu czynników. Dla $z^3 = R^3 e^{3i\theta}$ przy zmianie $\theta$ od $-\frac{\pi}{2}$ do $+\frac{\pi}{2}$ mamy $\Delta_{C_R} \arg(z^3) = 3\left(\frac{\pi}{2} - \left(-\frac{\pi}{2}\right)\right) = 3\pi$. Stąd:
+\[
+  \Delta_{C_R} \arg P(z) = 3\pi + \Arg\bigl(1 + \eta(iR)\bigr) - \Arg\bigl(1 + \eta(-iR)\bigr) \xrightarrow{R \to \infty} 3\pi.
+\]
+
+\krok{Krok 3. Obliczenie przyrostu argumentu wzdłuż odcinka osi urojonej $L_R$}
+Na odcinku $L_R$ mamy $z = iy$, przy czym $y$ zmienia się w sposób ciągły od $+R$ do $-R$, oraz:
+\[
+  P(iy) = 1 + i(y - y^3).
+\]
+Ponieważ $\re P(iy) = 1 > 0$ dla \textbf{każdego} $y \in \R$, krzywa $y \mapsto P(iy)$ leży w całości w otwartej prawej półpłaszczyźnie $\re w > 0$. W tej półpłaszczyźnie ciągłą (nawet holomorficzną) gałęzią argumentu jest dokładnie funkcja:
+\[
+  \arg P(iy) = \arctan\!\left(\frac{\im P(iy)}{\re P(iy)}\right) = \arctan\bigl(y - y^3\bigr) \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right).
+\]
+Dlatego przyrost argumentu przy przejściu wzdłuż $L_R$ od punktu początkowego $y = +R$ do punktu końcowego $y = -R$ wynosi dokładnie:
+\begin{align*}
+  \Delta_{L_R} \arg P(z)
+  &= \arg P(-iR) - \arg P(iR) \\
+  &= \arctan\bigl((-R) - (-R)^3\bigr) - \arctan\bigl(R - R^3\bigr) \\
+  &= \arctan\bigl(R^3 - R\bigr) - \arctan\bigl(-(R^3 - R)\bigr) \\
+  &= 2\arctan\bigl(R^3 - R\bigr).
+\end{align*}
+Ponieważ $\lim_{R\to\infty} (R^3 - R) = +\infty$ oraz $\lim_{t \to +\infty} \arctan t = \frac{\pi}{2}$, otrzymujemy:
+\[
+  \lim_{R \to \infty} \Delta_{L_R} \arg P(z) = 2 \cdot \frac{\pi}{2} = \pi.
+\]
+
+\krok{Krok 4. Wyznaczenie liczby pierwiastków $N$}
+Ponieważ $N$ jest stałą liczbą całkowitą niezależną od $R$ (dla wszystkich $R > 2$), możemy przejść do granicy $R \to \infty$ we wzorze z zasady argumentu:
+\[
+  N = \lim_{R \to \infty} \frac{\Delta_{C_R} \arg P(z) + \Delta_{L_R} \arg P(z)}{2\pi}
+  = \frac{3\pi + \pi}{2\pi} = \frac{4\pi}{2\pi} = 2.
+\]
+Wielomian $P(z) = z^3 + z + 1$ ma więc dokładnie \textbf{2 pierwiastki} w otwartej prawej półpłaszczyźnie $\re z > 0$.
+
+\begin{uwagabox}[Elementarna weryfikacja algebraiczna]
+Dla $x \in \R$ mamy $P'(x) = 3x^2 + 1 > 0$, więc $P$ jest ściśle rosnący na $\R$ i ma dokładnie jeden pierwiastek rzeczywisty $x_0$. Ponieważ $P(-1) = -1 < 0$ oraz $P(0) = 1 > 0$, zachodzi $x_0 \in (-1, 0)$ (czyli $\re(x_0) < 0$). Dwa pozostałe pierwiastki są parą liczb zespolonych sprzężonych $z_1, \conj{z_1}$. Ze wzoru Viète'a na sumę pierwiastków (współczynnik przy $z^2$ wynosi $0$): $x_0 + z_1 + \conj{z_1} = 0 \implies 2\re(z_1) = -x_0 > 0 \implies \re(z_1) = \re(\conj{z_1}) > 0$. Potwierdza to niezależnie, że dokładnie $2$ pierwiastki leżą w prawej półpłaszczyźnie $\re z > 0$.
+\end{uwagabox}
+
+\begin{odpbox}
+Wielomian $P(z) = z^3 + z + 1$ posiada dokładnie \textbf{2 pierwiastki} w otwartej prawej półpłaszczyźnie $\setof{z \in \C}{\re z > 0}$.
+\end{odpbox}
+
+\end{document}

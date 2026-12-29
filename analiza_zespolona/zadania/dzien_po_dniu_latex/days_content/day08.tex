@@ -1,0 +1,129 @@
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Wzór całkowy Cauchy'ego i uogólnione wzory dla pochodnych}
+Twierdzenie całkowe Cauchy'ego (z~Dnia~6) ma niezwykłą konsekwencję: wartości funkcji holomorficznej we wnętrzu obszaru są w~pełni zdeterminowane przez jej wartości na brzegu, a~istnienie pierwszej pochodnej zespolonej w~zbiorze otwartym automatycznie pociąga za sobą nieskończoną różniczkowalność.
+
+\textbf{Twierdzenie (wzór całkowy Cauchy'ego).}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$, a~$D'$ będzie obszarem ograniczonym takim, że $\overline{D'} \subs D$ (lub słabiej: $f \in H(D') \cap C(\overline{D'})$), przy czym brzeg $\partial D'$ składa się ze skończonej liczby wzajemnie rozłącznych, zamkniętych krzywych kawałkami gładkich i~jest \emph{zorientowany dodatnio względem $D'$} (obszar $D'$ leży po lewej stronie konturu). Wówczas dla każdego punktu $z \in D'$ zachodzi wzór
+\[
+  f(z) = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{\zeta - z}\dxi.
+\]
+
+\textbf{Twierdzenie (uogólnione wzory całkowe Cauchy'ego).}
+Przy powyższych założeniach funkcja $f$ ma w~$D$ pochodne zespolone wszystkich rzędów $n \in \N_0$ (tzn.\ $f \in C^\infty(D)$ oraz $f^{(n)} \in H(D)$ dla każdego $n \wlr 0$), a~dla każdego $z \in D'$ oraz $n \in \N_0$ zachodzi
+\[
+  \frac{f^{(n)}(z)}{n!} = \frac{1}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\dxi,
+  \qquad\text{czyli}\qquad
+  f^{(n)}(z) = \frac{n!}{2\pi i} \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z)^{n+1}}\dxi.
+\]
+\textbf{Uwaga o~orientacji i~położeniu bieguna:} jeżeli punkt $z_0$ leży \emph{na zewnątrz} domkniętego obszaru $\overline{D'}$, to funkcja $\zeta \mapsto \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ jest holomorficzna w~otoczeniu $\overline{D'}$, więc całka po $\partial D'$ wynosi $0$ (z~tw.\ Cauchy'ego). Jeżeli natomiast kontur jest zorientowany \textbf{zgodnie} z~ruchem wskazówek zegara (ujemnie), przed wynikiem pojawia się znak \textbf{minus}: $-\frac{2\pi i}{n!} f^{(n)}(z_0)$.
+\end{teoriabox}
+
+\begin{teoriabox}{Szeregi funkcyjne, całkowanie wyraz po wyrazie i~twierdzenie Weierstrassa}
+Rozważmy szereg funkcyjny $\sum_{n=0}^{\infty} f_n(z)$ na zbiorze $D \subs \C$ o~ciągu sum częściowych $F_n(z) = \sum_{k=0}^{n} f_k(z)$.
+\begin{itemize}
+  \item Szereg jest \textbf{zbieżny punktowo} na $D$ do $f$, jeśli dla każdego $z \in D$ zachodzi $\lim_{n\to\infty} F_n(z) = f(z)$.
+  \item Szereg jest \textbf{zbieżny jednostajnie} na $D$ do $f$, jeśli $\lim_{n\to\infty} \sup_{z\in D} \abs{f(z) - F_n(z)} = 0$ (wskaźnik $N$ w~definicji $\eps$--$N$ nie zależy od~$z$).
+  \item W~zbiorze otwartym $D \subs \C$ szereg jest \textbf{zbieżny niemal jednostajnie}, jeśli jest zbieżny jednostajnie na każdym podzbiorze zwartym $K \subs D$.
+\end{itemize}
+\textbf{Twierdzenie (całkowanie wyraz po wyrazie).}
+Jeżeli $\gamma \subs D$ jest krzywą kawałkami gładką o~skończonej długości $L(\gamma) < \infty$, funkcje $f_n$ są ciągłe na $\gamma$, a~szereg $\sum_{n=0}^{\infty} f_n(z)$ zbiega jednostajnie na $\gamma$ do~$f$, to
+\[
+  \int_{\gamma} f(z)\dz = \sum_{n=0}^{\infty} \int_{\gamma} f_n(z)\dz.
+\]
+\textbf{Twierdzenie Weierstrassa.}
+Niech $D \subs \C$ będzie obszarem oraz $f_n \in H(D)$ dla $n \wlr 0$. Jeżeli szereg $\sum_{n=0}^{\infty} f_n(z)$ jest zbieżny niemal jednostajnie w~$D$ do funkcji $f$, to $f \in H(D)$ oraz dla każdego $k \in \N_+$ szereg pochodnych $\sum_{n=0}^{\infty} f_n^{(k)}(z)$ jest zbieżny niemal jednostajnie w~$D$ do~$f^{(k)}(z)$.
+\emph{Komentarz:} w~analizie rzeczywistej zbieżność jednostajna samych funkcji nie gwarantuje różniczkowalności granicy; w~$\C$ wystarczy zbieżność niemal jednostajna funkcji holomorficznych (wynika to ze wzorów całkowych Cauchy'ego).
+\end{teoriabox}
+
+\begin{teoriabox}{Szeregi potęgowe, twierdzenie Cauchy'ego--Hadamarda i~szereg Taylora}
+\textbf{Szeregiem potęgowym} o~środku $z_0 \in \C$ nazywamy szereg $\sum_{n=0}^{\infty} c_n (z - z_0)^n$ ($c_n \in \C$). Jego \textbf{promień zbieżności} $R \in [0, +\infty]$ zadaje \emph{wzór Cauchy'ego--Hadamarda}:
+\[
+  R = \frac{1}{\limsup\limits_{n\to\infty} \sqrt[n]{\abs{c_n}}}
+  \qquad\left(\text{konwencje: } \frac{1}{0} = +\infty,\; \frac{1}{+\infty} = 0\right).
+\]
+Jeżeli $c_n \neq 0$ dla dużych $n$ i~\emph{istnieje granica} $\lim_{n\to\infty}\abs{\frac{c_{n+1}}{c_n}} \in [0, +\infty]$, to równoważnie $R = \lim_{n\to\infty}\abs{\frac{c_n}{c_{n+1}}}$ (kryterium d'Alemberta).
+
+\textbf{Twierdzenie Cauchy'ego--Hadamarda.}
+Dla szeregu potęgowego $\sum_{n=0}^{\infty} c_n(z - z_0)^n$ o~promieniu zbieżności $R \in [0, +\infty]$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item dla każdego $z$ z~koła otwartego $K(z_0, R) = \setof{z \in \C}{\abs{z - z_0} < R}$ szereg zbiega bezwzględnie;
+  \item dla każdego $z$ spełniającego $\abs{z - z_0} > R$ szereg jest rozbieżny;
+  \item dla $R > 0$ szereg zbiega jednostajnie na każdym kole domkniętym $\overline{K}(z_0, r)$ ($0 < r < R$), czyli niemal jednostajnie w~$K(z_0, R)$, a~jego suma jest funkcją holomorficzną w~$K(z_0, R)$ (i~można ją różniczkować oraz całkować wyraz po wyrazie wewnątrz $K(z_0, R)$).
+\end{enumerate}
+
+\textbf{Twierdzenie Taylora.}
+Niech $D \subs \C$ będzie obszarem, $f \in H(D)$ oraz $K(z_0, R) \subs D$ ($R > 0$). Wówczas funkcję $f$ można \emph{jednoznacznie} rozwinąć w~szereg potęgowy w~$K(z_0, R)$:
+\[
+  f(z) = \sum_{n=0}^{\infty} c_n (z - z_0)^n, \qquad
+  c_n = \frac{f^{(n)}(z_0)}{n!} = \frac{1}{2\pi i}\oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi \quad (0 < r < R).
+\]
+\textbf{Własność geometryczna promienia:} dla funkcji meromorficznej (w~szczególności wymiernej) dokładny promień zbieżności szeregu Taylora wokół $z_0$ jest równy odległości punktu $z_0$ od najbliższego punktu osobliwego tej funkcji w~$\C$.
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Zbieżność szeregu potęgowego na brzegu koła $\abs{z - z_0} = R$}
+Twierdzenie Cauchy'ego--Hadamarda nie rozstrzyga zachowania szeregu na okręgu $\abs{z - z_0} = R$: w~różnych punktach tego okręgu szereg może być zbieżny bezwzględnie, zbieżny warunkowo albo rozbieżny.
+\begin{itemize}
+  \item \textbf{Warunek konieczny:} jeżeli $\abs{c_n} R^n \not\to 0$, to szereg rozbiega w~każdym punkcie okręgu $\abs{z - z_0} = R$.
+  \item \textbf{Kryterium Dirichleta:} jeżeli ciąg rzeczywisty $(b_n)$ maleje monotonicznie do~$0$ ($b_n \searrow 0$), a~sumy częściowe $A_N = \sum_{k=1}^{N} a_k$ ($a_k \in \C$) są wspólnie ograniczone ($\abs{A_N} \mlr M$ dla wszystkich $N$), to szereg $\sum_{n=1}^{\infty} a_n b_n$ jest zbieżny.
+  \item \textbf{Zastosowanie na okręgu:} podstawiając $z - z_0 = R e^{i\theta}$, otrzymujemy $a_k = e^{ik\theta}$. Dla $\theta \notin 2\pi\Z$ mamy $e^{i\theta} \neq 1$, więc sumy częściowe są ograniczone:
+  \[
+    \abs{\sum_{k=1}^{N} e^{ik\theta}} = \abs{\frac{e^{i\theta}(1 - e^{iN\theta})}{1 - e^{i\theta}}} \mlr \frac{2}{\abs{1 - e^{i\theta}}}.
+  \]
+  Dla $\theta = \pi$ ($a_k = (-1)^k$) dostajemy klasyczne \textbf{kryterium Leibniza} dla szeregów naprzemiennych.
+\end{itemize}
+\end{teoriaextrabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Wzór całkowy Cauchy'ego i~wzory dla pochodnych \zadref{6.1--6.4}}
+Dla $f \in H(D)$, $\overline{D'} \subs D$ ($\partial D'$ zorientowany \textbf{dodatnio}), $z_0 \in D'$ oraz $n \in \N_0$:
+\begin{gather*}
+  f(z_0) = \frac{1}{2\pi i}\oint_{\partial D'} \frac{f(\zeta)}{\zeta - z_0}\dxi, \qquad
+  f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi, \\
+  \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi = \frac{2\pi i}{n!}\, f^{(n)}(z_0).
+\end{gather*}
+\emph{Uwaga:} dla orientacji \textbf{zgodnej} z~ruchem wskazówek zegara (ujemnej) wstaw znak \textbf{minus}: $-\frac{2\pi i}{n!} f^{(n)}(z_0)$. Gdy $z_0 \notin \overline{D'}$, całka wynosi $0$.
+\end{wykbox}
+
+\begin{wykbox}{Zbieżność szeregów funkcyjnych i~twierdzenie Weierstrassa}
+\begin{itemize}
+  \item Zbieżność jednostajna na $D$: $\displaystyle\sup_{z\in D}\abs{f(z) - \sum_{k=0}^{n} f_k(z)} \xrightarrow{n\to\infty} 0$.
+  \item Całkowanie wyraz po wyrazie (zbieżność jednostajna na $\gamma$): $\displaystyle\int_\gamma \sum_{n=0}^\infty f_n(z)\dz = \sum_{n=0}^\infty \int_\gamma f_n(z)\dz$.
+  \item Tw.\ Weierstrassa ($f_n \in H(D)$, zbieżność niemal jednostajna w~$D$): $f \in H(D)$ oraz $f^{(k)}(z) = \sum_{n=0}^{\infty} f_n^{(k)}(z)$ niemal jednostajnie w~$D$.
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Promień zbieżności, szereg Taylora i~rozwinięcia Maclaurina \zadref{D5.1--D5.3}}
+Dla szeregu $\sum_{n=0}^{\infty} c_n(z - z_0)^n$:
+\[
+  R = \frac{1}{\limsup\limits_{n\to\infty} \sqrt[n]{\abs{c_n}}}
+  \qquad\text{(lub } R = \lim_{n\to\infty}\abs{\frac{c_n}{c_{n+1}}},\text{ o~ile granica istnieje)}.
+\]
+Dla $f \in H(K(z_0, R))$: $f(z) = \sum_{n=0}^{\infty} \frac{f^{(n)}(z_0)}{n!}(z - z_0)^n$, przy czym dla funkcji meromorficznej dokładny promień $R$ to odległość $z_0$ od najbliższej osobliwości.\\[2pt]
+\textbf{Standardowe rozwinięcia Maclaurina:}
+\begin{gather*}
+  e^z = \sum_{n=0}^{\infty} \frac{z^n}{n!}, \qquad
+  \cos z = \sum_{k=0}^{\infty} (-1)^k \frac{z^{2k}}{(2k)!}, \qquad
+  \sin z = \sum_{k=0}^{\infty} (-1)^k \frac{z^{2k+1}}{(2k+1)!} \qquad (z \in \C), \\
+  \frac{1}{1 - z} = \sum_{n=0}^{\infty} z^n \;\;(\abs{z} < 1), \qquad
+  (1 + z)^\alpha = \sum_{n=0}^{\infty} \binom{\alpha}{n} z^n \;\;(\abs{z} < 1,\;\alpha \in \C).
+\end{gather*}
+\end{wykbox}
+
+\begin{extrabox}{Badanie zbieżności na okręgu $\abs{z - z_0} = R$ \zadref{D5.1}}
+\begin{itemize}
+  \item $\abs{c_n} R^n \not\to 0 \implies$ rozbieżność w~każdym punkcie okręgu.
+  \item \textbf{Kryterium Dirichleta:} $b_n \searrow 0$ oraz $\abs{\sum_{k=1}^N a_k} \mlr M \implies \sum a_n b_n$ zbieżny. W~szczególności dla $z - z_0 = R e^{i\theta}$ ($\theta \notin 2\pi\Z$): $\abs{\sum_{k=1}^N e^{ik\theta}} \mlr \frac{2}{\abs{1 - e^{i\theta}}}$.
+  \item \textbf{Kryterium Leibniza} ($\theta = \pi$): $b_n \searrow 0 \implies \sum (-1)^n b_n$ zbieżny.
+\end{itemize}
+\end{extrabox}
+
+\begin{tipbox}[Schemat obliczania całek wzorem całkowym Cauchy'ego \zadref{6.1--6.4}]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Znajdź wszystkie punkty osobliwe funkcji podcałkowej (zera mianownika) i~sprawdź, które leżą \emph{wewnątrz} konturu $\gamma$ (i~czy żaden nie leży na $\gamma$).
+  \item Jeśli w~wnętrzu jest \textbf{jeden} biegun $z_0$ krotności $n+1$, wydziel czynnik $\frac{1}{(z - z_0)^{n+1}}$ i~zdefiniuj $f(z)$ jako resztę funkcji podcałkowej (holomorficzną na~$\overline{D'}$).
+  \item Jeśli w~wnętrzu jest \textbf{kilka} biegunów, rozłóż ułamek na ułamki proste lub rozdziel kontur na rozłączne małe okręgi z~tw.\ Cauchy'ego dla obszaru wielospójnego.
+  \item Sprawdź \textbf{orientację} konturu (CCW: $+$, CW: $-$) i~zastosuj $\pm\frac{2\pi i}{n!} f^{(n)}(z_0)$.
+\end{enumerate}
+\end{tipbox}

@@ -1,0 +1,100 @@
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Residuum w~nieskończoności i~twierdzenie o~sumie residuów na $\Cinf$}
+Punkt w~nieskończoności $\infty \in \Cinf$ traktujemy jako izolowany punkt osobliwy funkcji $f$, jeżeli istnieje $R \wlr 0$ takie, że $f$ jest holomorficzna na zewnątrz koła $\abs{z} > R$. Otoczeniem punktu $\infty$ na sferze Riemanna jest właśnie obszar $\abs{z} > R$, więc jego \emph{dodatnio} zorientowanym brzegiem (obszar $\abs{z} > R$ po lewej stronie!) jest okrąg $\gamma^- = \setof{z \in \C}{\abs{z} = R'}$ ($R' > R$) obiegany \textbf{zgodnie z~ruchem wskazówek zegara} (ujemnie w~$\C$).
+
+\textbf{Definicja (residuum w~nieskończoności).}
+Dla funkcji $f$ holomorficznej w~$\abs{z} > R$ definiujemy
+\[
+  \Res_{\infty} f := \frac{1}{2\pi i} \oint_{\gamma^-} f(z)\dz = -\frac{1}{2\pi i} \oint_{\gamma^+} f(z)\dz,
+\]
+gdzie $\gamma^+ = -\gamma^-$ oznacza okrąg $\abs{z} = R'$ ($R' > R$) zorientowany dodatnio.
+
+\textbf{Stwierdzenie (wzory wykładowe na $\Res_\infty f$).}
+Jeżeli $f(z) = \sum_{n=-\infty}^{\infty} c_n z^n$ jest rozwinięciem Laurenta w~pierścieniu $R < \abs{z} < +\infty$, to:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\Res_{\infty} f = -c_{-1}$ (znak minus pochodzi ze zmiany orientacji okręgu!);
+  \item jeżeli ponadto funkcja $h(w) := f(1/w)$ daje się przedłużyć do funkcji holomorficznej w~otoczeniu $w = 0$ (tzn.\ $f$ jest ograniczona przy $z \to \infty$, czyli $c_n = 0$ dla wszystkich $n \wlr 1$), to $h(w) = c_0 + c_{-1} w + c_{-2} w^2 + \dots$, skąd
+  \[
+    \Res_{\infty} f = -h'(0).
+  \]
+\end{enumerate}
+
+\textbf{Twierdzenie (o~sumie residuów na sferze Riemanna $\Cinf$).}
+Jeżeli funkcja $f$ jest holomorficzna w~całej płaszczyźnie $\C$ poza skończoną liczbą punktów osobliwych $z_1, z_2, \dots, z_n \in \C$, to
+\[
+  \sum_{k=1}^{n} \Res_{z_k} f + \Res_{\infty} f = 0.
+\]
+\textbf{Zastosowanie praktyczne:} gdy kontur $\gamma^+$ obejmuje \emph{wszystkie} skończone osobliwości funkcji $f$, zamiast sumować wiele uciążliwych residuów wewnątrz, obliczamy pojedyncze residuum w~$\infty$:
+\[
+  \oint_{\gamma^+} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f = -2\pi i\,\Res_{\infty} f.
+\]
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Wzór ogólny na $\Res_\infty f$ i~pułapka funkcji holomorficznej w~$\infty$}
+Podstawiając w~definicji $z = 1/w$ ($\dz = -\frac{1}{w^2}\dd w$), otrzymujemy wzór działający \textbf{zawsze} — bez założenia, że $f$ jest ograniczona przy $z \to \infty$ (tj.\ także gdy $\infty$ jest biegunem lub osobliwością istotną):
+\[
+  \Res_{\infty} f(z) = -\Res_{w=0}\!\left[\frac{1}{w^2}\,f\!\left(\frac{1}{w}\right)\right].
+\]
+\textbf{Ważna pułapka:} w~punkcie skończonym $z_0 \in \C$ funkcja holomorficzna ma zawsze residuum równe~$0$. W~punkcie $\infty$ tak \textbf{nie jest}! Funkcja $f(z) = 1/z$ jest holomorficzna w~$\infty$ (nawet $\lim_{z\to\infty} f(z) = 0$), a~mimo to $\Res_\infty(1/z) = -1 \neq 0$. Dopiero warunek $f(z) = O(1/z^2)$ przy $z \to \infty$ (czyli $c_{-1} = 0$ i~brak dodatnich potęg) wymusza $\Res_\infty f = 0$.
+\end{teoriaextrabox}
+
+\begin{teoriabox}{Całki niewłaściwe, wartość główna Cauchy'ego i~metoda konturu półkolistego}
+Dla funkcji $f$ całkowalnej na każdym przedziale domkniętym $[c, b] \subs \R$ rozróżniamy dwa pojęcia:
+\begin{itemize}
+  \item \textbf{Całka niewłaściwa na $\R$:} $\int_{-\infty}^{+\infty} f(x)\dx := \lim_{c\to-\infty}\int_c^a f(x)\dx + \lim_{b\to+\infty}\int_a^b f(x)\dx$ — jest zbieżna wtedy i~tylko wtedy, gdy \emph{obie} granice istnieją i~są skończone niezależnie od siebie.
+  \item \textbf{Wartość główna w~sensie Cauchy'ego:} $\operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx := \lim_{R\to+\infty}\int_{-R}^{R} f(x)\dx$.
+\end{itemize}
+Jeśli całka niewłaściwa jest zbieżna, to jest równa swojej wartości głównej; implikacja odwrotna nie zachodzi (np.\ $\operatorname{v.p.}\int_{-\infty}^{+\infty} x\dx = 0$, choć całka niewłaściwa jest rozbieżna).
+
+\textbf{Metoda konturu półkolistego.}
+Aby obliczyć $\int_{-\infty}^{+\infty} f(x)\dx$, rozważamy zamknięty, dodatnio zorientowany kontur $\Gamma_R = [-R, R] \cup S_R$, gdzie $S_R = \setof{R e^{i\theta}}{\theta \in [0, \pi]}$ jest górnym półokręgiem o~promieniu $R$ tak dużym, że wszystkie osobliwości $z_1, \dots, z_n$ z~górnej półpłaszczyzny $\im z > 0$ leżą wewnątrz $\Gamma_R$ (na osi $\R$ nie ma osobliwości). Z~tw.\ o~residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{S_R} f(z)\dz = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} f.
+\]
+\textbf{Stwierdzenie (warunek $f(z) = o(1/z)$).}
+Jeżeli $\lim_{\substack{z\to\infty \\ \im z \wlr 0}} z f(z) = 0$, to z~oszacowania $ML$ (długość $L(S_R) = \pi R$) zachodzi $\lim_{R\to+\infty}\int_{S_R} f(z)\dz = 0$. W~szczególności dla funkcji wymiernej $f(z) = P(z)/Q(z)$ bez biegunów na~$\R$ oraz z~$\deg Q - \deg P \wlr 2$ warunek $f(z) = o(1/z)$ jest spełniony, całka niewłaściwa jest bezwzględnie zbieżna i~zachodzi
+\[
+  \int_{-\infty}^{+\infty} f(x)\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} f.
+\]
+\end{teoriabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Residuum w~nieskończoności i~twierdzenie o~sumie residuów \zadref{D7.2, D7.3}}
+Dla $f(z) = \sum_{n=-\infty}^{\infty} c_n z^n$ w~$\abs{z} > R$:
+\[
+  \Res_{\infty} f := \frac{1}{2\pi i}\oint_{\gamma^-} f(z)\dz = -\frac{1}{2\pi i}\oint_{\gamma^+} f(z)\dz = -c_{-1}.
+\]
+\begin{itemize}
+  \item Gdy $h(w) := f(1/w)$ jest holomorficzna w~$w = 0$: $\Res_{\infty} f = -h'(0)$.
+  \item \extramark\; \textbf{Wzór ogólny:} $\displaystyle\Res_{\infty} f(z) = -\Res_{w=0}\!\left[\frac{1}{w^2}\,f\!\left(\frac{1}{w}\right)\right]$.
+  \item \textbf{Suma residuów na $\Cinf$} (skończenie wiele osobliwości $z_1, \dots, z_n \in \C$):
+  \[
+    \sum_{k=1}^{n} \Res_{z_k} f + \Res_{\infty} f = 0,
+    \qquad\qquad
+    \oint_{\gamma^+} f(z)\dz = -2\pi i\,\Res_{\infty} f \quad (\text{gdy }\gamma^+\text{ obejmuje wszystkie }z_k).
+  \]
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Całki niewłaściwe metodą konturu półkolistego \zadref{9.1--9.4}}
+Jeżeli $f$ jest holomorficzna dla $\im z \wlr 0$ poza skończoną liczbą osobliwości o~$\im z_k > 0$ (brak osobliwości na~$\R$) oraz $f(z) = o(1/z)$ przy $z \to \infty$ w~$\im z \wlr 0$ (dla $P/Q$: $\deg Q - \deg P \wlr 2$):
+\[
+  \lim_{R\to+\infty}\int_{S_R} f(z)\dz = 0,
+  \qquad\qquad
+  \int_{-\infty}^{+\infty} f(x)\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} f
+  = -2\pi i \sum_{\im z_k < 0} \Res_{z_k} f.
+\]
+Dla funkcji parzystej ($f(-x) = f(x)$): $\displaystyle\int_{0}^{+\infty} f(x)\dx = \frac{1}{2}\int_{-\infty}^{+\infty} f(x)\dx$.
+\end{wykbox}
+
+\begin{tipbox}[5 kroków obliczania $\int_{-\infty}^{+\infty} \frac{P(x)}{Q(x)}\dx$ metodą residuów \zadref{9.1--9.4}]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Zbieżność i~warunek $o(1/z)$:} sprawdź, że $Q(x) \neq 0$ dla $x \in \R$ oraz $\deg Q - \deg P \wlr 2$. (Jeśli całka jest na $[0, +\infty)$, sprawdź parzystość funkcji podcałkowej i~zapisz $\frac{1}{2}\int_{-\infty}^{+\infty}$.)
+  \item \textbf{Bieguny:} rozwiąż $Q(z) = 0$ w~$\C$ i~wybierz wyłącznie pierwiastki leżące w~\textbf{górnej} półpłaszczyźnie ($\im z_k > 0$).
+  \item \textbf{Oszacowanie na $S_R$:} uzasadnij $\abs{\int_{S_R} f(z)\dz} \mlr \pi R \max_{S_R}\abs{f} \to 0$ (lub powołaj się na $f(z) = o(1/z)$).
+  \item \textbf{Residua:} oblicz $\Res_{z_k} f$ dla wybranych biegunów (pamiętając o~krotności!).
+  \item \textbf{Wynik i~kontrola:} pomnóż sumę residuów przez $2\pi i$; dla rzeczywistej funkcji podcałkowej wynik końcowy musi być \textbf{rzeczywisty} (a~dla $f(x) > 0$ — ściśle dodatni!).
+\end{enumerate}
+\end{tipbox}

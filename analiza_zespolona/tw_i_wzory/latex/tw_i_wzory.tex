@@ -1,0 +1,447 @@
+\input{preamble}
+
+\begin{document}
+
+% ======================================================================
+% NAGŁÓWEK I LEGENDA
+% ======================================================================
+\begin{center}
+  {\Large\bfseries Analiza zespolona --- ściągawka z twierdzeń i wzorów}\\[2pt]
+  {\small Zwięzłe zestawienie bez dowodów na podstawie wykładów (\texttt{az\_wyk.pdf}) oraz wszystkich zestawów zadań (\texttt{propI+II}, \texttt{zadania}, \texttt{zadania\_dodatkowe})}
+\end{center}
+
+\vspace{2pt}
+\begin{tcolorbox}[enhanced,colback=black!3,colframe=black!25,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=2pt,after skip=5pt]
+  \small\textbf{Legenda oznaczeń:}
+  \quad\textcolor{wykFrame}{\rule[0.5pt]{6pt}{6pt}}\; \textbf{Niebieskie ramki} --- twierdzenia, definicje i wzory z wykładów i ćwiczeń kursowych;
+  \quad\textcolor{extraFrame}{\rule[0.5pt]{6pt}{6pt}}\; \textbf{\extramark\; Czerwono-pomarańczowe ramki i znacznik \extramark} --- twierdzenia, wzory lub warianty \textbf{spoza podstawowych wykładów} (lub z rozszerzeń redakcyjnych), wykorzystywane w zadaniach (zwłaszcza dodatkowych \texttt{D1--D9});
+  \quad\textcolor{tipFrame}{\rule[0.5pt]{6pt}{6pt}}\; \textbf{Zielone ramki} --- skrótowe schematy rachunkowe.
+\end{tcolorbox}
+
+% ======================================================================
+\section{Liczby zespolone, potęgowanie i pierwiastkowanie}
+% ======================================================================
+
+\begin{wykbox}{Postać algebraiczna, moduł, sprzężenie i nierówność trójkąta}
+Dla $z = x + iy \in \C$ ($x = \re z$, $y = \im z \in \R$):
+\[
+  \abs{z} = \sqrt{x^2 + y^2}, \qquad
+  \conj{z} = x - iy, \qquad
+  z\conj{z} = \abs{z}^2, \qquad
+  z^{-1} = \frac{1}{z} = \frac{\conj{z}}{\abs{z}^2} = \frac{x - iy}{x^2 + y^2} \quad (z \neq 0).
+\]
+\textbf{Własności:}
+$\re z = \frac{z + \conj{z}}{2}$,\quad
+$\im z = \frac{z - \conj{z}}{2i}$,\quad
+$\conj{z \pm w} = \conj{z} \pm \conj{w}$,\quad
+$\conj{zw} = \conj{z}\conj{w}$,\quad
+$\conj{(z^n)} = (\conj{z})^n$,\quad
+$\abs{zw} = \abs{z}\abs{w}$,\quad
+$\abs{\frac{z}{w}} = \frac{\abs{z}}{\abs{w}}$.\\
+\textbf{Nierówności trójkąta} (kluczowe w oszacowaniach całek i w tw.\ Rouchégo):
+\[
+  \bigl|\abs{z} - \abs{w}\bigr| \mlr \abs{z \pm w} \mlr \abs{z} + \abs{w}.
+\]
+\end{wykbox}
+
+\begin{wykbox}{Postać trygonometryczna, wykładnicza, wzór de Moivre'a i pierwiastki \zadref{Zad.~1, 1.1--1.5, D1.1}}
+Symbol Eulera: $e^{i\varphi} := \cos\varphi + i\sin\varphi$ ($\abs{e^{i\varphi}} = 1$, $e^{-i\varphi} = \conj{e^{i\varphi}}$, $e^{i(\varphi+\psi)} = e^{i\varphi}e^{i\psi}$).
+Każde $z \neq 0$ zapisuje się jako
+\[
+  z = r(\cos\varphi + i\sin\varphi) = r e^{i\varphi}, \qquad r = \abs{z} > 0, \qquad \cos\varphi = \frac{x}{r},\quad \sin\varphi = \frac{y}{r}.
+\]
+\emph{Konwencja argumentu głównego:} na wykładzie $\Arg z \in [0, 2\pi)$, natomiast dla gałęzi głównej logarytmu $\Log z$ na $\C \setminus (-\infty, 0]$ przyjmuje się $\Arg z \in (-\pi, \pi]$ (zawsze $\arg z = \setof{\Arg z + 2k\pi}{k \in \Z}$).
+\begin{itemize}
+  \item \textbf{Mnożenie i dzielenie:} $r_1 e^{i\varphi_1} \cdot r_2 e^{i\varphi_2} = (r_1 r_2) e^{i(\varphi_1 + \varphi_2)}$, \qquad $\dfrac{r_1 e^{i\varphi_1}}{r_2 e^{i\varphi_2}} = \dfrac{r_1}{r_2} e^{i(\varphi_1 - \varphi_2)}$.
+  \item \textbf{Wzór de Moivre'a ($n \in \Z$):} $z^n = r^n e^{in\varphi} = r^n\bigl(\cos(n\varphi) + i\sin(n\varphi)\bigr)$.
+  \item \textbf{Pierwiastki $n$-tego stopnia ($n \in \N_+$, $z = r e^{i\varphi} \neq 0$):} dokładnie $n$ różnych rozwiązań równania $w^n = z$:
+  \[
+    w_k = \sqrt[n]{r}\, e^{i\frac{\varphi + 2k\pi}{n}} = \sqrt[n]{r}\left(\cos\frac{\varphi + 2k\pi}{n} + i\sin\frac{\varphi + 2k\pi}{n}\right), \qquad k = 0, 1, \dots, n - 1.
+  \]
+  Geometrycznie tworzą one wierzchołki $n$-kąta foremnego wpisanego w okrąg $\abs{w} = \sqrt[n]{r}$ (kolejne powstają przez obrót o $\frac{2\pi}{n}$).
+\end{itemize}
+\vspace{1pt}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}c|ccccc|cccc@{}}
+\toprule
+$\varphi$ & $0$ & $\pi/6$ & $\pi/4$ & $\pi/3$ & $\pi/2$ & $\pi$ & $3\pi/2$ & $-\pi/3$ & $-\pi/4$ \\
+\midrule
+$\cos\varphi$ & $1$ & $\sqrt{3}/2$ & $\sqrt{2}/2$ & $1/2$ & $0$ & $-1$ & $0$ & $1/2$ & $\sqrt{2}/2$ \\
+$\sin\varphi$ & $0$ & $1/2$ & $\sqrt{2}/2$ & $\sqrt{3}/2$ & $1$ & $0$ & $-1$ & $-\sqrt{3}/2$ & $-\sqrt{2}/2$ \\
+\bottomrule
+\end{tabular}
+\end{wykbox}
+
+\begin{extrabox}{Równanie kwadratowe w $\C$ i algebraiczny wzór na $\sqrt{a + bi}$ \zadref{D1.2, D1.3}}
+Dla $az^2 + bz + c = 0$ ($a, b, c \in \C$, $a \neq 0$) obliczamy $\Delta = b^2 - 4ac$; rozwiązania to $z_{1,2} = \dfrac{-b \pm w}{2a}$, gdzie $w^2 = \Delta$.\\
+Gdy $\Delta = a + bi$ ($a, b \in \R$) nie ma ,,ładnego'' kąta, pierwiastek $w = u + iv$ ($u, v \in \R$) wyznaczamy z układu $u^2 - v^2 = a$, $2uv = b$, $u^2 + v^2 = \sqrt{a^2 + b^2}$, skąd:
+\[
+  u = \pm\sqrt{\frac{\sqrt{a^2 + b^2} + a}{2}}, \qquad v = \pm\sqrt{\frac{\sqrt{a^2 + b^2} - a}{2}}, \qquad \text{ze znakami dobranymi tak, aby } \sgn(uv) = \sgn(b).
+\]
+\end{extrabox}
+
+% ======================================================================
+\section{Funkcje elementarne, logarytm i potęgi zespolone}
+% ======================================================================
+
+\begin{wykbox}{Funkcja wykładnicza, trygonometryczne, logarytm i funkcja Żukowskiego \zadref{D2.1, D2.2}}
+\begin{itemize}
+  \item \textbf{Funkcja wykładnicza:} $e^z = e^{x+iy} = e^x(\cos y + i\sin y)$ jest całkowita, $(e^z)' = e^z \neq 0$, okresowa o okresie $2\pi i$, $\abs{e^z} = e^{\re z}$, $\arg(e^z) = \im z + 2k\pi$. Pas $0 \mlr y < 2\pi$ przechodzi bijektywnie na $\C \setminus \{0\}$ (prosta $y=y_0 \mapsto$ półprosta o kącie $y_0$; odcinek $x=x_0 \mapsto$ okrąg $\abs{w}=e^{x_0}$).
+  \item \textbf{Funkcje trygonometryczne:}
+  \[
+    \cos z = \frac{e^{iz} + e^{-iz}}{2}, \qquad \sin z = \frac{e^{iz} - e^{-iz}}{2i}, \qquad \tg z = \frac{\sin z}{\cos z}, \qquad \ctg z = \frac{\cos z}{\sin z}.
+  \]
+  Zera wyłącznie rzeczywiste: $\sin z = 0 \iff z = k\pi$, $\cos z = 0 \iff z = \frac{\pi}{2} + k\pi$ ($k \in \Z$).
+  \extramark\; $(\sin z)' = \cos z$, $(\cos z)' = -\sin z$, $\sin^2 z + \cos^2 z = 1$; funkcje $\sin z, \cos z$ są \textbf{nieograniczone} na $\C$: $\cos(iy) = \cosh y$, $\sin(iy) = i\sinh y$.
+  \item \textbf{Logarytm zespolony ($z \neq 0$):} wieloznaczny $\ln z = \ln\abs{z} + i(\Arg z + 2k\pi)$ ($k \in \Z$).\\
+  \textbf{Gałąź główna:} $\Log z = \ln\abs{z} + i\Arg z$ z $\Arg z \in (-\pi, \pi)$ jest holomorficzna na płaszczyźnie rozciętej $\Omega = \C \setminus (-\infty, 0]$ oraz \extramark\; $(\Log z)' = \frac{1}{z}$.
+  \textbf{Uwaga:} $\Log(z_1 z_2) = \Log z_1 + \Log z_2 + 2\pi i m$ ($m \in \{-1, 0, 1\}$), bo $\Arg z_1 + \Arg z_2$ może wyjść poza $(-\pi, \pi]$.
+  \item \textbf{Funkcja Żukowskiego:} $f(z) = \frac{1}{2}\bigl(z + \frac{1}{z}\bigr)$ ($z \neq 0$), $f'(z) = \frac{1}{2}\bigl(1 - \frac{1}{z^2}\bigr)$, punkty krytyczne $z = \pm 1$. Okrąg $\abs{z} = r_0 \neq 1$ przechodzi na elipsę o półosiach $a = \frac{1}{2}(r_0 + r_0^{-1})$, $b = \frac{1}{2}\abs{r_0 - r_0^{-1}}$ i ogniskach $\pm 1$; okrąg $\abs{z} = 1$ przechodzi na odcinek $[-1, 1]$; półprosta $\arg z = \varphi_0$ przechodzi na gałąź hiperboli współogniskowej.
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Potęga zespolona ogólna $z^w$ \zadref{D2.3}}
+Dla $z \in \C \setminus \{0\}$ oraz $w \in \C$ definiujemy wieloznaczną potęgę zespoloną oraz jej wartość główną (dla $k = 0$, $\Arg z \in (-\pi, \pi]$):
+\[
+  z^w := e^{w \ln z} = \exp\!\Bigl(w\bigl(\ln\abs{z} + i(\Arg z + 2k\pi)\bigr)\Bigr) \quad (k \in \Z),
+  \qquad\qquad
+  \text{wartość główna: } e^{w \Log z}.
+\]
+\emph{Uwaga:} potęga $z^w$ ma nieskończenie wiele wartości, gdy $w \notin \Q$; skończenie wiele ($q$), gdy $w = p/q \in \Q \setminus \Z$; jedną, gdy $w \in \Z$.
+\end{extrabox}
+
+% ======================================================================
+\section{Różniczkowalność zespolona, warunki Cauchy'ego--Riemanna i funkcje harmoniczne}
+% ======================================================================
+
+\begin{wykbox}{Pochodna zespolona, równania Cauchy'ego--Riemanna i operatory Wirtingera \zadref{Zad.~3, 3.1--3.5}}
+Funkcja $f = u + iv \colon U \to \C$ ($U$ otwarty) jest \textbf{różniczkowalna w sensie zespolonym w punkcie $z_0 = x_0 + iy_0 \in U$}, gdy istnieje skończona granica $f'(z_0) = \lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z}$. Funkcja $f$ jest \textbf{holomorficzna w $z_0$}, jeśli jest $\C$-różniczkowalna w pewnym \emph{otoczeniu} $z_0$ (a \emph{holomorficzna w $U$}, zapis $f \in H(U)$, gdy jest $\C$-różniczkowalna w każdym punkcie $U$).\\[2pt]
+\textbf{Twierdzenie Cauchy'ego--Riemanna:} $f = u + iv$ jest $\C$-różniczkowalna w $z_0$ wtedy i tylko wtedy, gdy $(u, v)$ jest różniczkowalne w sensie $\R^2$ (Frécheta) w $(x_0, y_0)$ \emph{(warunek wystarczający: ciągłość $u_x, u_y, v_x, v_y$ w otoczeniu)} oraz zachodzą \textbf{równania Cauchy'ego--Riemanna}:
+\[
+  \pdv{u}{x} = \pdv{v}{y}, \qquad \pdv{u}{y} = -\pdv{v}{x}
+  \qquad\Longleftrightarrow\qquad
+  \pdv{f}{\conj{z}} = 0,
+\]
+gdzie \textbf{operatory Wirtingera} to $\pdv{}{z} := \frac{1}{2}\!\left(\pdv{}{x} - i\pdv{}{y}\right)$ oraz $\pdv{}{\conj{z}} := \frac{1}{2}\!\left(\pdv{}{x} + i\pdv{}{y}\right)$. Gdy warunki zachodzą:
+\[
+  f'(z_0) = \pdv{f}{z}(z_0) = u_x(x_0, y_0) + i v_x(x_0, y_0) = v_y(x_0, y_0) - i u_y(x_0, y_0).
+\]
+\textbf{Reguły różniczkowania:} $(\alpha f + \beta g)' = \alpha f' + \beta g'$, $(fg)' = f'g + fg'$, $(f/g)' = \frac{f'g - fg'}{g^2}$, $(h\circ f)'(z) = h'(f(z))f'(z)$.\\
+\extramark\; \textbf{Tw.\ o funkcji odwrotnej:} jeśli $f\in H(D)$ i $f'(z_0)\neq 0$, to lokalnie istnieje holomorficzna odwrotność $g = f^{-1}$ z $g'(w) = \frac{1}{f'(g(w))}$.
+\end{wykbox}
+
+\begin{wykbox}{Funkcje harmoniczne i funkcja harmonicznie sprzężona \zadref{Zad.~4, 4.1--4.4}}
+Funkcja $u \in C^2(U)$ ($U \subs \R^2$ otwarty) jest \textbf{harmoniczna}, gdy spełnia równanie Laplace'a $\lapl u := u_{xx} + u_{yy} = 0$.
+\begin{itemize}
+  \item Jeśli $f = u + iv \in H(U)$, to zarówno $u$, jak i $v$ są funkcjami harmonicznymi w $U$.
+  \item \textbf{Twierdzenie odwrotne:} jeżeli $D \subs \C$ jest obszarem \textbf{jednospójnym} (np.\ $\C$, koło, półpłaszczyzna), to dla każdej funkcji harmonicznej $u \in C^2(D)$ istnieje funkcja harmonicznie sprzężona $v \in C^2(D)$ (wyznaczona z dokładnością do stałej $C \in \R$) taka, że $f = u + iv \in H(D)$.
+\end{itemize}
+\textbf{Schemat wyznaczania $v$ z danego $u$:} (1) sprawdź $\lapl u = 0$ i jednospójność $D$; (2) scałkuj $v(x, y) = \int u_x(x,y)\dy + \varphi(x)$; (3) zrównaj $v_x(x,y) = -u_y(x,y)$, wyznaczając $\varphi'(x)$ i $\varphi(x)$ (analogicznie dla $u$ z danego $v$: $u = \int v_y\dx + \psi(y)$ oraz $u_y = -v_x$).
+\end{wykbox}
+
+% ======================================================================
+\section{Konforemność i odwzorowania homograficzne (Möbiusa)}
+% ======================================================================
+
+\begin{wykbox}{Zasada konforemności i odwzorowania homograficzne \zadref{Zad.~2, 2.1--2.5, D3.1}}
+\begin{itemize}
+  \item \textbf{Zasada konforemności:} jeśli $f \in H(U)$ i $f'(z_0) \neq 0$, to $f$ jest \emph{konforemne} w $z_0$: zachowuje kąty zorientowane między krzywymi przecinającymi się w $z_0$. Każda styczna w $z_0$ ulega obrotowi o kąt $\alpha = \Arg f'(z_0)$ i rozciągnięciu liniowemu w skali $\lambda = \abs{f'(z_0)}$. Punkty, w których $f'(z_0) = 0$, to \textbf{punkty krytyczne} (gdy $f'(z_0)=\dots=f^{(k-1)}(z_0)=0 \neq f^{(k)}(z_0)$, kąty w $z_0$ mnożą się przez $k$).
+  \item \textbf{Homografia (przekształcenie Möbiusa):}
+  \[
+    f(z) = \frac{az + b}{cz + d}, \qquad a, b, c, d \in \C, \quad ad - bc \neq 0, \qquad
+    f'(z) = \frac{ad - bc}{(cz + d)^2} \neq 0, \qquad
+    f^{-1}(w) = \frac{dw - b}{-cw + a}.
+  \]
+  Na sferze Riemanna $\Cinf = \C \cup \{\infty\}$ jest bijekcją z $f(-d/c) = \infty$ oraz $f(\infty) = a/c$ (dla $c \neq 0$; dla $c = 0$: $f(\infty) = \infty$).
+  \item \textbf{Własność okręgowa homografii:} każdy okrąg uogólniony (okrąg lub prosta na $\Cinf$, o równaniu $A\abs{z}^2 + B\conj{z} + \conj{B}z + C = 0$, $A, C \in \R$, $AC < \abs{B}^2$) przechodzi na okrąg uogólniony. Dla $c \neq 0$ obrazem okręgu uogólnionego $\mathcal{O}$ jest \textbf{prosta} $\iff$ biegun $-d/c \in \mathcal{O}$.
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Wyznaczanie homografii przez 3 punkty (dwustosunek) i odwzorowanie $\HH_+ \to \DD$ \zadref{D3.2, D3.3}}
+\begin{itemize}
+  \item \textbf{Niezmienniczość dwustosunku:} jedyną homografię przeprowadzającą trzy parami różne punkty $z_1, z_2, z_3 \in \Cinf$ na trzy parami różne punkty $w_1, w_2, w_3 \in \Cinf$ wyznacza równanie
+  \[
+    \frac{(w - w_1)(w_2 - w_3)}{(w - w_3)(w_2 - w_1)} = \frac{(z - z_1)(z_2 - z_3)}{(z - z_3)(z_2 - z_1)}
+  \]
+  (jeśli któryś z punktów $z_k$ lub $w_k$ jest równy $\infty$, pomijamy oba czynniki zawierające ten punkt; np.\ dla $w_2 = \infty$: $\frac{w - w_1}{w - w_3}$).
+  \item \textbf{Odwzorowania górnej półpłaszczyzny $\HH_+ = \{\im z > 0\}$ na koło jednostkowe $\DD = \{\abs{w} < 1\}$:} każda taka homografia ma postać
+  \[
+    f(z) = e^{i\theta}\,\frac{z - a}{z - \conj{a}}, \qquad \im a > 0,\quad \theta \in \R
+  \]
+  (w szczególności $f(a) = 0$ oraz $f(\R \cup \{\infty\}) = \partial\DD$). Dla normalizacji $f(i) = 0$, $f'(i) > 0$ otrzymujemy \textbf{przekształcenie Cayleya}:
+  \[
+    f(z) = i\,\frac{z - i}{z + i} = \frac{iz + 1}{z + i} \qquad \left(f'(i) = \frac{1}{2} > 0\right).
+  \]
+\end{itemize}
+\end{extrabox}
+
+\begin{tipbox}[Schemat wyznaczania obrazu $f(E)$ przez homografię \zadref{Zad.~2, 2.1--2.5}]
+\textbf{Metoda algebraiczna:} wyznacz $z = f^{-1}(w)$, podstaw $w = u + iv$ do warunku definiującego $E$ (pamiętając o wykluczeniu bieguna $-d/c$ w $\C$ oraz punktu $f(\infty) = a/c$!).\quad
+\textbf{Weryfikacja geometryczna:} sprawdź czy biegun $-d/c \in \partial E$ (prosta vs okrąg), oblicz obrazy 3 punktów z $\partial E$ (w tym $f(\infty)$ dla prostej) i 1 punktu próbnego z wnętrza $E$.
+\end{tipbox}
+
+% ======================================================================
+\section{Całka krzywoliniowa, twierdzenie Cauchy'ego i wzór całkowy Cauchy'ego}
+% ======================================================================
+
+\begin{wykbox}{Całka krzywoliniowa zespolona i oszacowanie Darboux ($ML$) \zadref{Zad.~5, 5.1--5.5, D4.2}}
+Dla funkcji ciągłej $f = u + iv$ i krzywej kawałkami klasy $C^1$, $\gamma \colon [a, b] \to U$, $\gamma(t) = \gamma_1(t) + i\gamma_2(t)$:
+\[
+  \int_\gamma f(z)\dz := \int_a^b f\bigl(\gamma(t)\bigr)\,\dot{\gamma}(t)\dt
+  = \int_\gamma (u\dx - v\dy) + i\int_\gamma (v\dx + u\dy), \qquad
+  L(\gamma) := \int_\gamma \abs{\dz} = \int_a^b \abs{\dot{\gamma}(t)}\dt.
+\]
+\textbf{Własności:} $\int_{-\gamma} f\dz = -\int_\gamma f\dz$, $\C$-liniowość, addytywność $\int_{\gamma_1 \star \gamma_2} = \int_{\gamma_1} + \int_{\gamma_2}$.\\
+\textbf{Nierówność Darboux (oszacowanie $ML$):} jeśli $\abs{f(z)} \mlr M$ dla wszystkich $z \in \gamma$, to
+\[
+  \abs{\int_\gamma f(z)\dz} \mlr \int_\gamma \abs{f(z)}\,\abs{\dz} \mlr M \cdot L(\gamma).
+\]
+\textbf{Całka podstawowa} po dodatnio zorientowanym okręgu $\gamma_r = \partial K(z_0, r)$ ($r > 0$, $k \in \Z$):
+\[
+  \oint_{\gamma_r} (z - z_0)^k \dz = \begin{cases} 2\pi i, & k = -1, \\ 0, & k \in \Z \setminus \{-1\}. \end{cases}
+\]
+\end{wykbox}
+
+\begin{wykbox}{Twierdzenie całkowe Cauchy'ego i uogólnione wzory całkowe Cauchy'ego \zadref{Zad.~6, 6.1--6.4}}
+\begin{itemize}
+  \item \textbf{Twierdzenie Cauchy'ego (obszar jednospójny):} jeśli $D$ jest obszarem jednospójnym i $f \in H(D)$, to dla każdej zamkniętej krzywej kawałkami gładkiej $\gamma \subs D$ zachodzi $\oint_\gamma f(z)\dz = 0$.
+  \item \textbf{Twierdzenie Cauchy'ego (obszar wielospójny):} jeśli $f \in H(D)$, $\overline{D'} \subs D$, a brzeg $\partial D' = \gamma_0 \cup \gamma_1 \cup \dots \cup \gamma_n$ jest zorientowany dodatnio względem $D'$ (obszar $D'$ po lewej stronie: $\gamma_0$ przeciwnie, $\gamma_1, \dots, \gamma_n$ zgodnie z ruchem wskazówek zegara), to $\oint_{\partial D'} f(z)\dz = 0$.
+  \item \textbf{Wzór całkowy Cauchy'ego i uogólnione wzory dla pochodnych:} przy powyższych założeniach ($f \in H(D)$, $\overline{D'} \subs D$, brzeg $\partial D'$ zorientowany dodatnio) funkcja $f$ ma pochodne zespolone wszystkich rzędów w $D$ (czyli $f \in H(D) \implies f \in C^\infty(D)$ i $f^{(n)} \in H(D)$) oraz dla każdego $z_0 \in D'$ i $n \in \N_0$:
+  \begin{gather*}
+    f(z_0) = \frac{1}{2\pi i}\oint_{\partial D'} \frac{f(\zeta)}{\zeta - z_0}\dxi, \qquad
+    f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi, \\
+    \oint_{\partial D'} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi = \frac{2\pi i}{n!}\, f^{(n)}(z_0).
+  \end{gather*}
+  \emph{Uwaga o orientacji:} dla konturu zorientowanego \textbf{zgodnie} z ruchem wskazówek zegara przed wynikiem pojawia się znak \textbf{minus} ($-\frac{2\pi i}{n!} f^{(n)}(z_0)$).
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Niezależność całki od drogi i funkcja pierwotna (tw.\ Newtona--Leibniza w $\C$) \zadref{D4.1, D4.3}}
+Niech $D \subs \C$ będzie obszarem, a $f \colon D \to \C$ funkcją ciągłą.
+\begin{itemize}
+  \item Jeżeli $f$ posiada w $D$ funkcję pierwotną $F \in H(D)$ ($F'(z) = f(z)$), to całka $\int_\gamma f(z)\dz$ zależy wyłącznie od końców krzywej $\gamma \subs D$ (od $z_0$ do $z_1$) i wynosi
+  \[
+    \int_\gamma f(z)\dz = F(z_1) - F(z_0).
+  \]
+  \item Jeżeli $D$ jest obszarem \textbf{jednospójnym} i $f \in H(D)$, to $f$ \emph{zawsze} posiada funkcję pierwotną w $D$, a więc całka $\int_\gamma f(z)\dz$ nie zależy od wyboru krzywej kawałkami gładkiej $\gamma \subs D$ łączącej $z_0$ z $z_1$.
+\end{itemize}
+\end{extrabox}
+
+% ======================================================================
+\section{Szeregi funkcyjne, szeregi potęgowe, Taylora oraz własności funkcji holomorficznych}
+% ======================================================================
+
+\begin{wykbox}{Zbieżność szeregów funkcyjnych i twierdzenie Weierstrassa}
+Szereg $\sum_{n=0}^\infty f_n(z)$ o sumach częściowych $F_n(z) = \sum_{k=0}^n f_k(z)$ jest zbieżny \textbf{jednostajnie} na $D$ do $f$ $\iff \sup_{z\in D}\abs{f(z) - F_n(z)} \to 0$; \textbf{niemal jednostajnie} w otwartym $D$, gdy jest zbieżny jednostajnie na każdym zwartym $K \subs D$.
+\begin{itemize}
+  \item \textbf{Całkowanie wyraz po wyrazie:} dla szeregu zbieżnego jednostajnie na kawałkami gładkiej krzywej $\gamma$ (funkcje $f_n$ ciągłe): $\int_\gamma \sum_{n=0}^\infty f_n(z)\dz = \sum_{n=0}^\infty \int_\gamma f_n(z)\dz$.
+  \item \textbf{Twierdzenie Weierstrassa:} jeśli $f_n \in H(D)$ i $\sum_{n=0}^\infty f_n$ zbiega niemal jednostajnie w $D$ do $f$, to $f \in H(D)$ oraz dla każdego $k \in \N_+$ szereg pochodnych $\sum_{n=0}^\infty f_n^{(k)}$ zbiega niemal jednostajnie w $D$ do $f^{(k)}$.
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Szeregi potęgowe, twierdzenie Cauchy'ego--Hadamarda i szereg Taylora \zadref{D5.1, D5.2, D5.3}}
+Dla szeregu potęgowego $\sum_{n=0}^\infty c_n(z - z_0)^n$ \textbf{promień zbieżności} $R \in [0, +\infty]$ dany jest wzorem \textbf{Cauchy'ego--Hadamarda} (oraz wzorem d'Alemberta, \emph{o ile granica istnieje}):
+\[
+  R = \frac{1}{\limsup\limits_{n\to\infty}\sqrt[n]{\abs{c_n}}}
+  \qquad\left(\text{konwencje: } \frac{1}{0} = +\infty,\; \frac{1}{+\infty} = 0\right),
+  \qquad\qquad
+  R = \lim_{n\to\infty}\abs{\frac{c_n}{c_{n+1}}} \quad (\text{gdy granica istnieje}).
+\]
+\textbf{Tw.\ Cauchy'ego--Hadamarda:} szereg zbiega bezwzględnie dla $\abs{z-z_0} < R$, rozbiega dla $\abs{z-z_0} > R$, zbiega niemal jednostajnie w kole $K(z_0, R)$ (jednostajnie na każdym $\overline{K}(z_0, r)$, $r < R$), a jego suma jest holomorficzna w $K(z_0, R)$.\\[2pt]
+\textbf{Tw.\ Taylora:} jeśli $f \in H(D)$ oraz $K(z_0, R) \subs D$, to w $K(z_0, R)$ funkcja $f$ ma jednoznaczne rozwinięcie
+\[
+  f(z) = \sum_{n=0}^\infty c_n(z - z_0)^n, \qquad
+  c_n = \frac{f^{(n)}(z_0)}{n!} = \frac{1}{2\pi i}\oint_{\gamma_r} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi \quad (0 < r < R).
+\]
+Dokładny promień zbieżności szeregu Taylora funkcji meromorficznej wokół $z_0$ to odległość $z_0$ od najbliższego punktu osobliwego.\\[2pt]
+\textbf{Podstawowe rozwinięcia Maclaurina:}
+\begin{gather*}
+  e^z = \sum_{n=0}^\infty \frac{z^n}{n!}, \qquad
+  \cos z = \sum_{k=0}^\infty (-1)^k \frac{z^{2k}}{(2k)!}, \qquad
+  \sin z = \sum_{k=0}^\infty (-1)^k \frac{z^{2k+1}}{(2k+1)!}, \\
+  \frac{1}{1 - z} = \sum_{n=0}^\infty z^n \;\;(\abs{z} < 1), \qquad\qquad
+  (1 + z)^\alpha = \sum_{n=0}^\infty \binom{\alpha}{n} z^n \;\;(\abs{z} < 1).
+\end{gather*}
+\end{wykbox}
+
+\begin{extrabox}{Zbieżność na okręgu $\abs{z - z_0} = R$: kryterium Dirichleta i Leibniza \zadref{D5.1}}
+Na okręgu zbieżności $\abs{z - z_0} = R$ kryterium Cauchy'ego--Hadamarda nie rozstrzyga — badamy szereg bezpośrednio:
+\begin{itemize}
+  \item \textbf{Warunek konieczny:} jeśli $\abs{c_n} R^n \not\to 0$, szereg rozbiega w każdym punkcie okręgu $\abs{z - z_0} = R$.
+  \item \textbf{Kryterium Dirichleta:} jeśli $b_n \in \R$ maleje monotonicznie do $0$ ($b_n \searrow 0$), a sumy częściowe $A_N = \sum_{k=1}^N a_k$ ($a_k \in \C$) są wspólnie ograniczone ($\abs{A_N} \mlr M$), to szereg $\sum a_n b_n$ jest zbieżny. W szczególności dla $a_k = e^{ik\theta}$ ($\theta \notin 2\pi\Z$): $\abs{\sum_{k=1}^N e^{ik\theta}} = \abs{\frac{e^{i\theta}(1 - e^{iN\theta})}{1 - e^{i\theta}}} \mlr \frac{2}{\abs{1 - e^{i\theta}}}$. (Przypadek $\theta = \pi$, tj.\ $a_k = (-1)^k$, daje klasyczne \textbf{kryterium Leibniza}.)
+\end{itemize}
+\end{extrabox}
+
+\begin{wykbox}{Twierdzenie o wartości średniej, nierówności Cauchy'ego i twierdzenie Liouville'a \zadref{D6.1}}
+\begin{itemize}
+  \item \textbf{Tw.\ o wartości średniej:} jeśli $f \in H(D)$ i $\overline{K}(z_0, r) \subs D$, to $f(z_0) = \dfrac{1}{2\pi}\int_0^{2\pi} f(z_0 + r e^{it})\dt$.
+  \item \textbf{Nierówności Cauchy'ego:} jeśli $f \in H(D)$, $\overline{K}(z_0, r) \subs D$ oraz $\abs{f(\zeta)} \mlr M$ na okręgu $\abs{\zeta - z_0} = r$, to
+  \[
+    \abs{c_n} = \frac{\abs{f^{(n)}(z_0)}}{n!} \mlr \frac{M}{r^n} \qquad \text{dla wszystkich } n = 0, 1, 2, \dots
+  \]
+  \item \textbf{Twierdzenie Liouville'a:} każda ograniczona funkcja całkowita $f \in H(\C)$ jest funkcją stałą.\\
+  \emph{Wniosek (wzrost wielomianowy):} jeśli $f \in H(\C)$ i $\abs{f(z)} \mlr M(1 + \abs{z}^k)$ dla wszystkich $z \in \C$, to $f$ jest wielomianem stopnia $\mlr k$.
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Zasada maksimum/minimum modułu oraz zasada identyczności \zadref{D6.2, D6.3}}
+\begin{itemize}
+  \item \textbf{Zasada maksimum modułu:} jeśli $D$ jest obszarem ograniczonym, $f \in H(D) \cap C(\overline{D})$ i $f$ nie jest stała, to $\max_{z \in \overline{D}} \abs{f(z)}$ jest osiągane wyłącznie na brzegu $\partial D$ (nie może być osiągnięte w żadnym punkcie wewnętrznym $z_0 \in D$).
+  \item \textbf{Zasada minimum modułu:} jeśli dodatkowo $f(z) \neq 0$ dla wszystkich $z \in D$, to również $\min_{z \in \overline{D}} \abs{f(z)}$ jest osiągane wyłącznie na brzegu $\partial D$. (Jeżeli $f$ ma zero w $D$, to minimum wynosi $0$ i jest osiągane w tym zerze.)
+  \item \textbf{Zasada identyczności:} niech $D \subs \C$ będzie \textbf{obszarem} (zbiorem otwartym i spójnym), a $f, g \in H(D)$. Jeżeli zbiór $A = \setof{z \in D}{f(z) = g(z)}$ ma co najmniej jeden \textbf{punkt skupienia należący do $D$}, to $f(z) = g(z)$ dla wszystkich $z \in D$.
+\end{itemize}
+\end{extrabox}
+
+% ======================================================================
+\section{Szereg Laurenta, punkty osobliwe i twierdzenie Sochockiego}
+% ======================================================================
+
+\begin{wykbox}{Twierdzenie Laurenta \zadref{Zad.~7, 7.1--7.4, D7.1}}
+Jeżeli $f$ jest holomorficzna w pierścieniu $P = \setof{z \in \C}{r < \abs{z - z_0} < R}$ ($0 \mlr r < R \mlr +\infty$), to w $P$ ma jednoznaczne rozwinięcie w \textbf{szereg Laurenta} (zbieżne bezwzględnie i niemal jednostajnie w $P$):
+\begin{gather*}
+  f(z) = \sum_{n = -\infty}^{+\infty} c_n (z - z_0)^n
+  = \underbrace{\sum_{n=0}^{\infty} c_n (z - z_0)^n}_{\text{część regularna (Taylora)}} + \underbrace{\sum_{k=1}^{\infty} c_{-k} (z - z_0)^{-k}}_{\text{część główna}}, \\
+  c_n = \frac{1}{2\pi i}\oint_{\abs{\zeta - z_0} = \rho} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\dxi \qquad (r < \rho < R,\; n \in \Z).
+\end{gather*}
+\emph{Rozwijanie funkcji wymiernych:} podstaw $w = z - z_0$, rozłóż na ułamki proste $\frac{A}{w - a}$, a następnie w każdym ułamku wyłącz z mianownika wyraz o \textbf{większym module} i użyj $\frac{1}{1 - q} = \sum_{n=0}^\infty q^n$ ($\abs{q} < 1$):
+\[
+  \text{dla } \abs{w} < \abs{a}\colon\; \frac{1}{w - a} = -\frac{1}{a}\sum_{n=0}^{\infty}\left(\frac{w}{a}\right)^n,
+  \qquad\qquad
+  \text{dla } \abs{w} > \abs{a}\colon\; \frac{1}{w - a} = \frac{1}{w}\sum_{n=0}^{\infty}\left(\frac{a}{w}\right)^n = \sum_{k=1}^{\infty} a^{k-1} w^{-k}.
+\]
+\end{wykbox}
+
+\begin{wykbox}{Klasyfikacja izolowanych punktów osobliwych, zera i twierdzenie Sochockiego \zadref{Zad.~8, 8.1--8.4, D7.1}}
+Niech $f \in H\bigl(P(z_0; 0, R)\bigr)$ ma rozwinięcie Laurenta $f(z) = \sum_{n=-\infty}^\infty c_n(z - z_0)^n$ w pierścieniu nakłutym $0 < \abs{z - z_0} < R$:
+
+\vspace{2pt}
+\centering
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{4.3cm}p{5.1cm}p{3.1cm}@{}}
+\toprule
+\textbf{Rodzaj osobliwości} & \textbf{Zachowanie granicy $\lim_{z\to z_0} f(z)$} & \textbf{Część główna szeregu Laurenta} & \textbf{Residuum $\Res_{z_0} f$} \\
+\midrule
+Usuwalna & istnieje skończona granica $a \in \C$ & brak ($c_n = 0$ dla wszystkich $n < 0$) & zawsze $0$ \\
+Biegun rzędu $N \wlr 1$ & $\lim_{z\to z_0}\abs{f(z)} = +\infty$ & skończona: $c_{-N} \neq 0$, $c_n = 0$ dla $n < -N$ & wzory w sekcji~\ref{sec:residua} ($c_{-1}$) \\
+Istotna & brak granicy w $\Cinf$ & nieskończenie wiele $c_{-k} \neq 0$ & $c_{-1}$ (z szeregu Laurenta) \\
+\bottomrule
+\end{tabular}
+\raggedright\normalsize\vspace{3pt}
+\begin{itemize}
+  \item \textbf{Zero rzędu $N$ a biegun:} $f$ ma w $z_0$ zero rzędu $N \iff f(z) = (z - z_0)^N g(z)$ z $g(z_0) \neq 0 \iff f(z_0) = \dots = f^{(N-1)}(z_0) = 0 \neq f^{(N)}(z_0) \iff \dfrac{1}{f}$ ma w $z_0$ biegun rzędu $N$.
+  \item \textbf{Tw.\ Sochockiego (Casoratiego--Weierstrassa):} jeśli $z_0$ jest osobliwością istotną funkcji $f$, to dla każdego $a \in \Cinf$ istnieje ciąg $z_n \to z_0$ taki, że $f(z_n) \to a$ (obraz dowolnego nakłutego otoczenia $z_0$ jest gęsty w $\C$).
+  \item \extramark\; \textbf{Tw.\ Riemanna o osobliwości usuwalnej:} jeśli $f \in H(0 < \abs{z-z_0} < R)$ jest ograniczona w otoczeniu $z_0$, to $z_0$ jest osobliwością usuwalną.
+\end{itemize}
+\end{wykbox}
+
+% ======================================================================
+\section{Residua, residuum w nieskończoności i obliczanie całek}\label{sec:residua}
+% ======================================================================
+
+\begin{wykbox}{Residuum, twierdzenie Cauchy'ego o residuach i wzory w biegunach \zadref{Zad.~8, 8.1--8.4}}
+Dla izolowanego punktu osobliwego $z_0 \in \C$ definiujemy $\Res_{z_0} f := \dfrac{1}{2\pi i}\oint_{\abs{z-z_0}=r} f(z)\dz = c_{-1}$ (współczynnik przy $(z - z_0)^{-1}$ w szeregu Laurenta).
+\begin{itemize}
+  \item \textbf{Twierdzenie Cauchy'ego o residuach:} jeśli $f$ jest holomorficzna w ograniczonym obszarze $D$ poza skończoną liczbą punktów osobliwych $z_1, \dots, z_n \in D$ i ciągła na $\overline{D} \setminus \{z_1, \dots, z_n\}$, a brzeg $\partial D$ jest zorientowany dodatnio względem $D$, to
+  \[
+    \oint_{\partial D} f(z)\dz = 2\pi i \sum_{k=1}^{n} \Res_{z_k} f.
+  \]
+  \item \textbf{Wzory rachunkowe na residuum w biegunach:}
+  \begin{enumerate}[label=\textup{(\arabic*)}]
+    \item \textbf{Biegun prosty ($N = 1$):} $\displaystyle\Res_{z_0} f = \lim_{z \to z_0} (z - z_0) f(z)$.
+    \item \textbf{Iloraz $f = \varphi/\psi$ przy prostym zerze mianownika} ($\psi(z_0) = 0$, $\psi'(z_0) \neq 0$, $\varphi, \psi$ holom.): $\displaystyle\Res_{z_0} \frac{\varphi(z)}{\psi(z)} = \frac{\varphi(z_0)}{\psi'(z_0)}$ \emph{(działa też gdy $\varphi(z_0) = 0$: daje $0$)}.
+    \item \textbf{Biegun rzędu $N$ (lub $\mlr N$):} $\displaystyle\Res_{z_0} f = \frac{1}{(N - 1)!}\lim_{z \to z_0} \frac{\dd^{N-1}}{\dz^{N-1}}\Bigl[(z - z_0)^N f(z)\Bigr]$.
+  \end{enumerate}
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Residuum w nieskończoności i twierdzenie o sumie residuów na $\Cinf$ \zadref{D7.2, D7.3}}
+Niech $f$ będzie holomorficzna dla $\abs{z} > R$ z rozwinięciem Laurenta $f(z) = \sum_{n=-\infty}^\infty c_n z^n$. Wówczas
+\[
+  \Res_\infty f := \frac{1}{2\pi i}\oint_{\gamma^-} f(z)\dz = -\frac{1}{2\pi i}\oint_{\gamma^+} f(z)\dz = -c_{-1},
+\]
+gdzie $\gamma^+$ to okrąg $\abs{z} = R' > R$ zorientowany dodatnio.
+\begin{itemize}
+  \item Jeśli $h(w) := f(1/w)$ jest holomorficzna w otoczeniu $w = 0$ (czyli $f$ ograniczona przy $z\to\infty$), to $\Res_\infty f = -h'(0)$.
+  \item \extramark\; \textbf{Wzór ogólny (bez założenia ograniczoności):} $\displaystyle\Res_\infty f(z) = -\Res_{w=0}\!\left[\frac{1}{w^2}\,f\!\left(\frac{1}{w}\right)\right]$.\\
+  \emph{Pułapka:} funkcja holomorficzna w $\infty$ może mieć niezerowe residuum (np.\ $\Res_\infty(1/z) = -1$); dopiero $f(z) = O(1/z^2)$ wymusza $\Res_\infty f = 0$.
+  \item \textbf{Twierdzenie o sumie residuów na $\Cinf$:} jeśli $f$ ma w $\C$ jedynie skończenie wiele osobliwości $z_1, \dots, z_n$, to
+  \[
+    \sum_{k=1}^{n} \Res_{z_k} f + \Res_\infty f = 0.
+  \]
+  W szczególności, gdy okrąg $\gamma^+$ obejmuje wszystkie osobliwości $z_1, \dots, z_n$, to $\displaystyle\oint_{\gamma^+} f(z)\dz = -2\pi i\,\Res_\infty f$.
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Całki niewłaściwe funkcji wymiernych i lemat Jordana \zadref{Zad.~9, 9.1--9.4, D8.2}}
+Wartość główna Cauchy'ego: $\operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx := \lim_{R\to+\infty}\int_{-R}^R f(x)\dx$ (równa całce niewłaściwej, gdy ta jest zbieżna).
+\begin{itemize}
+  \item \textbf{Metoda konturu półkolistego:} jeśli $f$ jest holomorficzna na $\im z \wlr 0$ poza skończoną liczbą osobliwości $z_1, \dots, z_n$ z $\im z_k > 0$ (brak osobliwości na $\R$) oraz $f(z) = o(1/z)$ przy $z \to \infty$ w $\im z \wlr 0$ (dla funkcji wymiernej $P/Q$: $\deg Q - \deg P \wlr 2$), to $\lim_{R\to\infty}\int_{S_R} f(z)\dz = 0$ i
+  \[
+    \int_{-\infty}^{+\infty} f(x)\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} f
+    \qquad\left(= -2\pi i \sum_{\im z_k < 0} \Res_{z_k} f,\text{ przy zamykaniu w dolnej półpłaszczyźnie}\right).
+  \]
+  \item \textbf{Lemat Jordana ($\lambda > 0$):} jeśli $M_R := \max_{z \in S_R}\abs{f(z)} \xrightarrow{R\to+\infty} 0$ na górnym półokręgu $S_R = \{Re^{i\theta} \colon \theta \in [0, \pi]\}$, to
+  \[
+    \lim_{R\to+\infty} \int_{S_R} f(z) e^{i\lambda z}\dz = 0
+  \]
+  \emph{Oszacowanie} (z nierówności $\sin\theta \wlr \frac{2}{\pi}\theta$ na $[0, \frac{\pi}{2}]$): $\displaystyle\abs{\int_{S_R} f(z)e^{i\lambda z}\dz} \mlr \frac{\pi M_R}{\lambda}\bigl(1 - e^{-\lambda R}\bigr) \to 0$.\\[2pt]
+  \textbf{Wniosek (całki Fouriera, $\lambda > 0$, brak biegunów na $\R$):} $\displaystyle\operatorname{v.p.}\int_{-\infty}^{+\infty} f(x) e^{i\lambda x}\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k}\!\bigl[f(z)e^{i\lambda z}\bigr]$.\\
+  Dla $\cos(\lambda x)$ lub $\sin(\lambda x)$ (gdy $f$ rzeczywista na $\R$) bierzemy odpowiednio część rzeczywistą $\re$ lub urojoną $\im$.\\
+  \extramark\; \textbf{Wersja dla $\lambda < 0$:} zamykamy dolnym półokręgiem $S_R^-$ i otrzymujemy $-2\pi i \sum_{\im z_k < 0}\Res_{z_k}[f(z)e^{i\lambda z}]$.
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Całki trygonometryczne na $[0, 2\pi]$ i metoda konturu wciętego \zadref{D8.1, D8.3}}
+\begin{itemize}
+  \item \textbf{Całki wymierne z $\cos\theta, \sin\theta$ na $[0, 2\pi]$:} podstawiamy $z = e^{i\theta}$ (dodatnio zorientowany okrąg jednostkowy $\abs{z} = 1$):
+  \[
+    \cos\theta = \frac{z + z^{-1}}{2} = \frac{z^2 + 1}{2z}, \qquad
+    \sin\theta = \frac{z - z^{-1}}{2i} = \frac{z^2 - 1}{2iz}, \qquad
+    \dtheta = \frac{\dz}{iz},
+  \]
+  a następnie obliczamy $\oint_{\abs{z}=1} F(z)\dz = 2\pi i \sum_{\abs{z_k} < 1} \Res_{z_k} F$.
+  \item \textbf{Lemat o małym łuku (kontur wcięty przy biegunie prostym na $\R$):} jeśli $x_0 \in \R$ jest \textbf{biegunem prostym} funkcji $f$, a $C_\eps^-$ jest górnym półokręgiem $\abs{z - x_0} = \eps$ zorientowanym \emph{ujemnie} (od $x_0 - \eps$ do $x_0 + \eps$, tj.\ omijającym $x_0$ od góry), to
+  \[
+    \lim_{\eps \to 0^+} \int_{C_\eps^-} f(z)\dz = -\pi i\,\Res_{x_0} f
+    \qquad \Bigl(\text{dla łuku o kącie rozwartości }\alpha\text{ skierowanego dodatnio: } +i\alpha\,\Res_{x_0} f\Bigr).
+  \]
+  Stąd przy biegunach prostych $x_1, \dots, x_m \in \R$ (i warunkach na znikanie całki po $S_R$):
+  \[
+    \operatorname{v.p.}\int_{-\infty}^{+\infty} f(x)\dx = 2\pi i \sum_{\im z_k > 0} \Res_{z_k} f + \pi i \sum_{j=1}^{m} \Res_{x_j} f.
+  \]
+  \emph{Klasyczny przykład (całka Dirichleta):} $\displaystyle\int_0^{\infty} \frac{\sin x}{x}\dx = \frac{1}{2}\im\left(\operatorname{v.p.}\int_{-\infty}^{\infty}\frac{e^{ix}}{x}\dx\right) = \frac{1}{2}\im(\pi i) = \frac{\pi}{2}$.
+\end{itemize}
+\end{extrabox}
+
+% ======================================================================
+\section{\texorpdfstring{\extramark\;}{★ }Lokalizacja zer: zasada argumentu i twierdzenie Rouchégo \texorpdfstring{\extratag}{[spoza wykładu]}}
+% ======================================================================
+
+\begin{extrabox}{Zasada argumentu (liczba zer w obszarze) \zadref{D9.3}}
+Niech $D \subs \C$ będzie obszarem, $\overline{D'} \subs D$ ($D'$ ograniczony o dodatnio zorientowanym, kawałkami gładkim brzegu $\partial D'$). Jeżeli funkcja $f$ jest meromorficzna w $D$ oraz nie ma ani zer, ani biegunów na brzegu $\partial D'$, to
+\[
+  N - P = \frac{1}{2\pi i}\oint_{\partial D'} \frac{f'(z)}{f(z)}\dz = \frac{1}{2\pi}\,\Delta_{\partial D'}\arg f(z),
+\]
+gdzie $N$ oznacza liczbę zer, a $P$ liczbę biegunów funkcji $f$ wewnątrz $D'$ (liczonych z krotnościami), zaś $\Delta_{\partial D'}\arg f(z)$ to całkowity przyrost ciągłej gałęzi argumentu $f(z)$ wzdłuż dodatnio zorientowanego konturu $\partial D'$.\\
+W szczególności dla funkcji holomorficznej $f \in H(D)$ (w tym wielomianu): $N = \dfrac{1}{2\pi}\,\Delta_{\partial D'}\arg f(z)$.\\[2pt]
+\textbf{Schemat dla prawej półpłaszczyzny $\re z > 0$:} zamknij kontur półkolem $\Gamma_R = C_R \cup L_R$ ($C_R$: $z = Re^{i\theta}$, $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$; $L_R$: $z = iy$, $y$ od $R$ do $-R$), sprawdź brak zer na osi urojonej $i\R$, oblicz $\lim_{R\to\infty}\Delta_{C_R}\arg P(z) = (\deg P)\cdot\pi$ oraz $\lim_{R\to\infty}\Delta_{L_R}\arg P(iy)$, a potem $N = \frac{1}{2\pi}(\Delta_{C_R} + \Delta_{L_R})$.
+\end{extrabox}
+
+\begin{extrabox}{Twierdzenie Rouchégo \zadref{D9.1, D9.2}}
+Niech $D \subs \C$ będzie obszarem, $\overline{D'} \subs D$ ($D'$ ograniczony o brzegu $\partial D'$ będącym zamkniętą krzywą Jordana), a $f, g \in H(D)$. Jeżeli w każdym punkcie brzegu $z \in \partial D'$ zachodzi ostra nierówność
+\[
+  \abs{g(z)} < \abs{f(z)} \qquad (\text{dla wszystkich } z \in \partial D'),
+\]
+to funkcje $f$ oraz $f + g$ mają w obszarze $D'$ dokładnie tę samą liczbę zer (liczonych z krotnościami).\\[2pt]
+\textbf{Wskazówki rachunkowe:}
+\begin{itemize}
+  \item Wybieramy jako $f(z)$ składnik ,,dominujący'' na zadanym okręgu $\abs{z} = r$ (najczęściej pojedynczy jednomian $a_k z^k$, który ma dokładnie $k$ zer w $z = 0$), a resztę oznaczamy przez $g(z)$ i szacujemy z góry z nierówności trójkąta.
+  \item \textbf{Liczba zer w pierścieniu $r_1 < \abs{z} < r_2$:} wyznaczamy liczbę zer $N_1$ w kole $\abs{z} < r_1$ oraz $N_2$ w kole $\abs{z} < r_2$; ponieważ ostra nierówność $\abs{g} < \abs{f}$ na $\abs{z} = r_1$ wyklucza istnienie zer na samym okręgu $\abs{z} = r_1$, szukana liczba zer w pierścieniu wynosi $N_2 - N_1$.
+  \item \textbf{Krotność zer:} zero $z_0$ jest jednokrotne (proste) $\iff$ nie istnieje rozwiązanie układu $h(z_0) = 0$ i $h'(z_0) = 0$.
+\end{itemize}
+\end{extrabox}
+
+\end{document}

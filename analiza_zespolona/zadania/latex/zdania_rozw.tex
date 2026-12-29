@@ -1,0 +1,2158 @@
+\input{preamble}
+\ustawNaglowek{Zbiór zadań treningowych --- rozwiązania}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Analiza zespolona --- Zbiór zadań treningowych}\\[6pt]
+  {\large Pełne, rygorystyczne rozwiązania krok po kroku (40 zadań)}\\[4pt]
+  {\small\textit{Rozwiązania do zestawu \texttt{zadania.pdf}}}
+\end{center}
+
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\vspace{8pt}
+\hrule
+\vspace{6pt}
+
+% ======================================================================
+% SEKCJA 1
+% ======================================================================
+\section{Potęgowanie liczb zespolonych (wzór de Moivre'a)}
+
+% --- Zadanie 1.1 ---
+\begin{zadbox}{Zadanie 1.1}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  \left(-\frac{\sqrt{3}}{2} + \frac{1}{2}i\right)^{20}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie postaci trygonometrycznej podstawy}
+Oznaczmy $z = -\frac{\sqrt{3}}{2} + \frac{1}{2}i$. Wówczas $\re(z) = -\frac{\sqrt{3}}{2}$ oraz $\im(z) = \frac{1}{2}$. Obliczamy moduł liczby $z$:
+\[
+  r = \abs{z} = \sqrt{\left(-\frac{\sqrt{3}}{2}\right)^2 + \left(\frac{1}{2}\right)^2}
+  = \sqrt{\frac{3}{4} + \frac{1}{4}} = \sqrt{1} = 1.
+\]
+Ponieważ $r = 1 > 0$, argument główny $\varphi = \Arg(z) \in (-\pi, \pi]$ jest wyznaczony jednoznacznie przez układ:
+\[
+  \cos\varphi = \frac{\re(z)}{r} = -\frac{\sqrt{3}}{2}, \qquad \sin\varphi = \frac{\im(z)}{r} = \frac{1}{2}.
+\]
+Ponieważ $\cos\varphi < 0$ i $\sin\varphi > 0$, punkt $z$ leży w II ćwiartce płaszczyzny zespolonej. Jedynym kątem w $(-\pi, \pi]$ spełniającym oba warunki jest $\varphi = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$. Postać trygonometryczna liczby $z$ ma więc postać:
+\[
+  z = \cos\!\left(\frac{5\pi}{6}\right) + i\sin\!\left(\frac{5\pi}{6}\right).
+\]
+
+\krok{Krok 2. Zastosowanie wzoru de Moivre'a i redukcja kątów}
+Ze wzoru de Moivre'a $z^n = r^n\bigl(\cos(n\varphi) + i\sin(n\varphi)\bigr)$ dla $r = 1$, $\varphi = \frac{5\pi}{6}$ oraz $n = 20$ otrzymujemy:
+\[
+  z^{20} = 1^{20}\!\left(\cos\!\left(20 \cdot \frac{5\pi}{6}\right) + i\sin\!\left(20 \cdot \frac{5\pi}{6}\right)\right)
+  = \cos\!\left(\frac{50\pi}{3}\right) + i\sin\!\left(\frac{50\pi}{3}\right).
+\]
+Zauważmy, że $\frac{50\pi}{3} = \frac{48\pi + 2\pi}{3} = 16\pi + \frac{2\pi}{3} = 8 \cdot 2\pi + \frac{2\pi}{3}$. Z okresowości funkcji sinus i cosinus z okresem $2\pi$ dostajemy:
+\[
+  \cos\!\left(\frac{50\pi}{3}\right) = \cos\!\left(\frac{2\pi}{3}\right) = -\frac{1}{2}, \qquad
+  \sin\!\left(\frac{50\pi}{3}\right) = \sin\!\left(\frac{2\pi}{3}\right) = \frac{\sqrt{3}}{2}.
+\]
+Zatem $z^{20} = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$.
+
+\begin{odpbox}
+$\displaystyle\re\!\left(\left(-\frac{\sqrt{3}}{2} + \frac{1}{2}i\right)^{20}\right) = -\frac{1}{2}, \qquad \im\!\left(\left(-\frac{\sqrt{3}}{2} + \frac{1}{2}i\right)^{20}\right) = \frac{\sqrt{3}}{2}.$
+\end{odpbox}
+
+% --- Zadanie 1.2 ---
+\begin{zadbox}{Zadanie 1.2}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  (-1 - i)^{14}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Postać trygonometryczna podstawy}
+Niech $z = -1 - i$, czyli $\re(z) = -1$ oraz $\im(z) = -1$. Moduł liczby $z$ wynosi:
+\[
+  r = \abs{z} = \sqrt{(-1)^2 + (-1)^2} = \sqrt{2}.
+\]
+Argument główny $\varphi = \Arg(z) \in (-\pi, \pi]$ spełnia warunki:
+\[
+  \cos\varphi = -\frac{1}{\sqrt{2}} = -\frac{\sqrt{2}}{2}, \qquad \sin\varphi = -\frac{1}{\sqrt{2}} = -\frac{\sqrt{2}}{2}.
+\]
+Punkt $z$ leży w III ćwiartce ($\cos\varphi < 0$, $\sin\varphi < 0$), skąd jedynym rozwiązaniem w $(-\pi, \pi]$ jest $\varphi = -\frac{3\pi}{4}$. Zatem:
+\[
+  z = \sqrt{2}\left(\cos\!\left(-\frac{3\pi}{4}\right) + i\sin\!\left(-\frac{3\pi}{4}\right)\right).
+\]
+
+\krok{Krok 2. Zastosowanie wzoru de Moivre'a i obliczenie wartości}
+Dla $n = 14$ mamy $r^{14} = (\sqrt{2})^{14} = 2^7 = 128$ oraz $n\varphi = 14 \cdot \left(-\frac{3\pi}{4}\right) = -\frac{21\pi}{2}$. Ze wzoru de Moivre'a:
+\[
+  (-1 - i)^{14} = 128\left(\cos\!\left(-\frac{21\pi}{2}\right) + i\sin\!\left(-\frac{21\pi}{2}\right)\right).
+\]
+Ponieważ $-\frac{21\pi}{2} = -10\pi - \frac{\pi}{2} = (-5)\cdot 2\pi - \frac{\pi}{2}$, z okresowości funkcji trygonometrycznych mamy:
+\[
+  \cos\!\left(-\frac{21\pi}{2}\right) = \cos\!\left(-\frac{\pi}{2}\right) = 0, \qquad
+  \sin\!\left(-\frac{21\pi}{2}\right) = \sin\!\left(-\frac{\pi}{2}\right) = -1.
+\]
+Stąd $(-1 - i)^{14} = 128(0 - i) = -128i$.
+
+\begin{odpbox}
+$\displaystyle\re\!\bigl((-1 - i)^{14}\bigr) = 0, \qquad \im\!\bigl((-1 - i)^{14}\bigr) = -128.$
+\end{odpbox}
+
+% --- Zadanie 1.3 ---
+\begin{zadbox}{Zadanie 1.3}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  (\sqrt{3} - i)^{-9}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Postać trygonometryczna podstawy}
+Oznaczmy $z = \sqrt{3} - i$. Wówczas $\re(z) = \sqrt{3}$ oraz $\im(z) = -1$, więc moduł wynosi:
+\[
+  r = \abs{z} = \sqrt{(\sqrt{3})^2 + (-1)^2} = \sqrt{3 + 1} = 2.
+\]
+Ponieważ $r = 2 \neq 0$, wyrażenie $z^{-9}$ jest dobrze określone. Argument główny $\varphi = \Arg(z) \in (-\pi, \pi]$ spełnia układ:
+\[
+  \cos\varphi = \frac{\sqrt{3}}{2}, \qquad \sin\varphi = -\frac{1}{2}.
+\]
+Punkt $z$ leży w IV ćwiartce ($\cos\varphi > 0$, $\sin\varphi < 0$), zatem $\varphi = -\frac{\pi}{6}$ oraz:
+\[
+  z = 2\left(\cos\!\left(-\frac{\pi}{6}\right) + i\sin\!\left(-\frac{\pi}{6}\right)\right).
+\]
+
+\krok{Krok 2. Zastosowanie wzoru de Moivre'a dla wykładnika ujemnego}
+Wzór de Moivre'a $z^n = r^n\bigl(\cos(n\varphi) + i\sin(n\varphi)\bigr)$ obowiązuje dla każdej liczby zespolonej $z \neq 0$ oraz każdego wykładnika całkowitego $n \in \Z$ (w szczególności dla $n = -9$). Podstawiając $r = 2$, $\varphi = -\frac{\pi}{6}$ oraz $n = -9$, otrzymujemy:
+\[
+  z^{-9} = 2^{-9}\left(\cos\!\left((-9)\cdot\left(-\frac{\pi}{6}\right)\right) + i\sin\!\left((-9)\cdot\left(-\frac{\pi}{6}\right)\right)\right)
+  = \frac{1}{512}\left(\cos\!\left(\frac{3\pi}{2}\right) + i\sin\!\left(\frac{3\pi}{2}\right)\right).
+\]
+Ponieważ $\cos\!\left(\frac{3\pi}{2}\right) = 0$ oraz $\sin\!\left(\frac{3\pi}{2}\right) = -1$, otrzymujemy:
+\[
+  (\sqrt{3} - i)^{-9} = -\frac{1}{512}i.
+\]
+
+\begin{odpbox}
+$\displaystyle\re\!\bigl((\sqrt{3} - i)^{-9}\bigr) = 0, \qquad \im\!\bigl((\sqrt{3} - i)^{-9}\bigr) = -\frac{1}{512}.$
+\end{odpbox}
+
+% --- Zadanie 1.4 ---
+\begin{zadbox}{Zadanie 1.4}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  \frac{(1 + i)^{12}}{(1 - i\sqrt{3})^{8}}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Postaci trygonometryczne podstaw w liczniku i mianowniku}
+Niech $z_1 = 1 + i$ oraz $z_2 = 1 - i\sqrt{3}$.
+\begin{itemize}
+  \item Dla $z_1 = 1 + i$ (I ćwiartka): $r_1 = \abs{z_1} = \sqrt{1^2 + 1^2} = \sqrt{2}$, a argument główny $\varphi_1 \in (-\pi, \pi]$ spełnia $\cos\varphi_1 = \frac{\sqrt{2}}{2}$, $\sin\varphi_1 = \frac{\sqrt{2}}{2}$, skąd $\varphi_1 = \frac{\pi}{4}$. Zatem $z_1 = \sqrt{2}\bigl(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\bigr)$.
+  \item Dla $z_2 = 1 - i\sqrt{3}$ (IV ćwiartka): $r_2 = \abs{z_2} = \sqrt{1^2 + (-\sqrt{3})^2} = 2$, a argument główny $\varphi_2 \in (-\pi, \pi]$ spełnia $\cos\varphi_2 = \frac{1}{2}$, $\sin\varphi_2 = -\frac{\sqrt{3}}{2}$, skąd $\varphi_2 = -\frac{\pi}{3}$. Zatem $z_2 = 2\bigl(\cos(-\frac{\pi}{3}) + i\sin(-\frac{\pi}{3})\bigr)$.
+\end{itemize}
+
+\krok{Krok 2. Potęgowanie i dzielenie w postaci trygonometrycznej}
+Ze wzoru de Moivre'a obliczamy licznik i mianownik:
+\begin{align*}
+  z_1^{12} &= (\sqrt{2})^{12}\left(\cos\!\left(12\cdot\frac{\pi}{4}\right) + i\sin\!\left(12\cdot\frac{\pi}{4}\right)\right)
+  = 2^6\bigl(\cos(3\pi) + i\sin(3\pi)\bigr), \\
+  z_2^{8} &= 2^8\left(\cos\!\left(8\cdot\left(-\frac{\pi}{3}\right)\right) + i\sin\!\left(8\cdot\left(-\frac{\pi}{3}\right)\right)\right)
+  = 2^8\left(\cos\!\left(-\frac{8\pi}{3}\right) + i\sin\!\left(-\frac{8\pi}{3}\right)\right).
+\end{align*}
+Przy dzieleniu liczb zespolonych w postaci trygonometrycznej (mianownik $z_2^8 \neq 0$) dzielimy moduły i odejmujemy argumenty:
+\begin{align*}
+  \frac{z_1^{12}}{z_2^{8}} &= \frac{2^6}{2^8}\left(\cos\!\left(3\pi - \left(-\frac{8\pi}{3}\right)\right) + i\sin\!\left(3\pi - \left(-\frac{8\pi}{3}\right)\right)\right) \\
+  &= \frac{1}{4}\left(\cos\!\left(\frac{17\pi}{3}\right) + i\sin\!\left(\frac{17\pi}{3}\right)\right).
+\end{align*}
+
+\krok{Krok 3. Redukcja kąta i postać algebraiczna}
+Zauważmy, że $\frac{17\pi}{3} = \frac{18\pi - \pi}{3} = 6\pi - \frac{\pi}{3} = 3\cdot 2\pi - \frac{\pi}{3}$. Stąd:
+\[
+  \cos\!\left(\frac{17\pi}{3}\right) = \cos\!\left(-\frac{\pi}{3}\right) = \frac{1}{2}, \qquad
+  \sin\!\left(\frac{17\pi}{3}\right) = \sin\!\left(-\frac{\pi}{3}\right) = -\frac{\sqrt{3}}{2}.
+\]
+Ostatecznie:
+\[
+  \frac{(1 + i)^{12}}{(1 - i\sqrt{3})^{8}} = \frac{1}{4}\left(\frac{1}{2} - i\frac{\sqrt{3}}{2}\right) = \frac{1}{8} - i\frac{\sqrt{3}}{8}.
+\]
+
+\begin{odpbox}
+$\displaystyle\re\!\left(\frac{(1 + i)^{12}}{(1 - i\sqrt{3})^{8}}\right) = \frac{1}{8}, \qquad \im\!\left(\frac{(1 + i)^{12}}{(1 - i\sqrt{3})^{8}}\right) = -\frac{\sqrt{3}}{8}.$
+\end{odpbox}
+
+% --- Zadanie 1.5 ---
+\begin{zadbox}{Zadanie 1.5}
+Oblicz część rzeczywistą i urojoną liczby
+\[
+  \frac{(-1 + i\sqrt{3})^{7}}{(-\sqrt{2} - i\sqrt{2})^{6}}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Postaci trygonometryczne podstaw}
+Oznaczmy $z_1 = -1 + i\sqrt{3}$ oraz $z_2 = -\sqrt{2} - i\sqrt{2}$.
+\begin{itemize}
+  \item Dla $z_1$ (II ćwiartka): $r_1 = \sqrt{(-1)^2 + (\sqrt{3})^2} = 2$, $\cos\varphi_1 = -\frac{1}{2}$, $\sin\varphi_1 = \frac{\sqrt{3}}{2}$, zatem $\varphi_1 = \frac{2\pi}{3}$.
+  \item Dla $z_2$ (III ćwiartka): $r_2 = \sqrt{(-\sqrt{2})^2 + (-\sqrt{2})^2} = \sqrt{4} = 2$, $\cos\varphi_2 = -\frac{\sqrt{2}}{2}$, $\sin\varphi_2 = -\frac{\sqrt{2}}{2}$, zatem $\varphi_2 = -\frac{3\pi}{4}$.
+\end{itemize}
+
+\krok{Krok 2. Zastosowanie wzoru de Moivre'a i dzielenie}
+Ponieważ $z_2 \neq 0$, otrzymujemy:
+\begin{align*}
+  z_1^7 &= 2^7\left(\cos\!\left(\frac{14\pi}{3}\right) + i\sin\!\left(\frac{14\pi}{3}\right)\right), \\
+  z_2^6 &= 2^6\left(\cos\!\left(-\frac{18\pi}{4}\right) + i\sin\!\left(-\frac{18\pi}{4}\right)\right)
+  = 2^6\left(\cos\!\left(-\frac{9\pi}{2}\right) + i\sin\!\left(-\frac{9\pi}{2}\right)\right).
+\end{align*}
+Dzieląc moduły i odejmując argumenty, dostajemy:
+\[
+  \frac{z_1^7}{z_2^6} = \frac{2^7}{2^6}\left(\cos\!\left(\frac{14\pi}{3} + \frac{9\pi}{2}\right) + i\sin\!\left(\frac{14\pi}{3} + \frac{9\pi}{2}\right)\right)
+  = 2\left(\cos\!\left(\frac{55\pi}{6}\right) + i\sin\!\left(\frac{55\pi}{6}\right)\right).
+\]
+
+\krok{Krok 3. Redukcja kąta i odczytanie wyniku}
+Ponieważ $\frac{55\pi}{6} = \frac{48\pi + 7\pi}{6} = 8\pi + \frac{7\pi}{6} = 4\cdot 2\pi + \frac{7\pi}{6}$, mamy:
+\[
+  \cos\!\left(\frac{55\pi}{6}\right) = \cos\!\left(\frac{7\pi}{6}\right) = -\frac{\sqrt{3}}{2}, \qquad
+  \sin\!\left(\frac{55\pi}{6}\right) = \sin\!\left(\frac{7\pi}{6}\right) = -\frac{1}{2}.
+\]
+Stąd:
+\[
+  \frac{(-1 + i\sqrt{3})^{7}}{(-\sqrt{2} - i\sqrt{2})^{6}} = 2\left(-\frac{\sqrt{3}}{2} - \frac{1}{2}i\right) = -\sqrt{3} - i.
+\]
+
+\begin{odpbox}
+$\displaystyle\re\!\left(\frac{(-1 + i\sqrt{3})^{7}}{(-\sqrt{2} - i\sqrt{2})^{6}}\right) = -\sqrt{3}, \qquad \im\!\left(\frac{(-1 + i\sqrt{3})^{7}}{(-\sqrt{2} - i\sqrt{2})^{6}}\right) = -1.$
+\end{odpbox}
+
+% ======================================================================
+% SEKCJA 2
+% ======================================================================
+\section{Obraz zbioru przez odwzorowanie homograficzne}
+
+% --- Zadanie 2.1 ---
+\begin{zadbox}{Zadanie 2.1}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\re(z) > 0}, \qquad f(z) = \frac{z - 1}{z + 1}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie niezdegenerowania homografii i położenia bieguna}
+Odwzorowanie $f(z) = \frac{az+b}{cz+d}$ ma współczynniki $a = 1$, $b = -1$, $c = 1$, $d = 1$. Jego wyznacznik wynosi:
+\[
+  ad - bc = 1 \cdot 1 - (-1) \cdot 1 = 2 \neq 0,
+\]
+zatem $f$ jest niezdegenerowaną homografią. Jedynym biegunem funkcji $f$ jest punkt $z_0 = -1$. Ponieważ $\re(-1) = -1 < 0$, biegun leży \textbf{na zewnątrz} zbioru $\overline{E}$, w szczególności $f$ jest dobrze określona na całym zbiorze $E$. Ponadto $f$ jest bijekcją $f \colon \C \setminus \{-1\} \to \C \setminus \{1\}$ (równanie $\frac{z-1}{z+1} = 1$ prowadzi do sprzeczności $-1 = 1$).
+
+\krok{Krok 2. Wyznaczenie funkcji odwrotnej i warunku na $w \in f(E)$}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy równanie $w = \frac{z-1}{z+1}$ względem $z$:
+\[
+  w(z + 1) = z - 1 \iff z(w - 1) = -(w + 1) \iff z = f^{-1}(w) = \frac{1 + w}{1 - w}.
+\]
+Z bijektywności $f$ dla każdego $w \in \C \setminus \{1\}$ zachodzi równoważność:
+\[
+  w \in f(E) \iff f^{-1}(w) \in E \iff \re\!\left(\frac{1 + w}{1 - w}\right) > 0.
+\]
+
+\krok{Krok 3. Przekształcenie nierówności we współrzędnych $w = u + iv$}
+Podstawiając $w = u + iv$ ($u, v \in \R$, $(u,v) \neq (1,0)$) i mnożąc licznik oraz mianownik przez sprzężenie mianownika $(1 - u) + iv$, otrzymujemy:
+\begin{align*}
+  \frac{1 + w}{1 - w} &= \frac{(1 + u) + iv}{(1 - u) - iv} \cdot \frac{(1 - u) + iv}{(1 - u) + iv} \\
+  &= \frac{\bigl[(1 + u)(1 - u) - v^2\bigr] + i\bigl[(1 + u)v + v(1 - u)\bigr]}{(1 - u)^2 + v^2} \\
+  &= \frac{(1 - u^2 - v^2) + 2iv}{(1 - u)^2 + v^2}.
+\end{align*}
+Ponieważ mianownik $(1 - u)^2 + v^2 > 0$ dla wszystkich $(u,v) \neq (1,0)$, mamy:
+\[
+  \re\!\left(\frac{1 + w}{1 - w}\right) > 0 \iff 1 - u^2 - v^2 > 0 \iff u^2 + v^2 < 1 \iff \abs{w} < 1.
+\]
+Wykluczony punkt $w = 1$ spełnia $\abs{1} = 1$, więc nie należy do koła otwartego $\abs{w} < 1$.
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Prosta brzegowa $\partial E = \{iy \colon y \in \R\} \cup \{\infty\}$ nie zawiera bieguna $-1$, więc przechodzi na okrąg w $\C$. Obliczamy obrazy trzech punktów z $\partial E$:
+\[
+  f(0) = -1, \qquad f(i) = \frac{i - 1}{i + 1} = \frac{(i - 1)(1 - i)}{2} = i, \qquad f(\infty) = 1.
+\]
+Wszystkie trzy leżą na okręgu jednostkowym $\abs{w} = 1$. Punkt wewnętrzny $z = 1 \in E$ przechodzi na $f(1) = 0$, dla którego $\abs{0} = 0 < 1$, co potwierdza, że obrazem $E$ jest wnętrze okręgu jednostkowego.
+
+\begin{odpbox}
+Obrazem prawej półpłaszczyzny $E$ jest otwarte koło jednostkowe:
+\[
+  f(E) = \setof{w \in \C}{\abs{w} < 1}.
+\]
+\end{odpbox}
+
+% --- Zadanie 2.2 ---
+\begin{zadbox}{Zadanie 2.2}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\im(z) < 2}, \qquad f(z) = \frac{z + i}{z - 2i}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie własności homografii i położenia bieguna}
+Homografia $f(z) = \frac{z + i}{z - 2i}$ ma wyznacznik:
+\[
+  ad - bc = 1 \cdot (-2i) - i \cdot 1 = -3i \neq 0,
+\]
+jest więc niezdegenerowana. Jej jedynym biegunem jest $z_0 = 2i$. Ponieważ $\im(2i) = 2$, biegun $z_0 = 2i$ leży \textbf{na brzegu} $\partial E$ (a nie wewnątrz $E$), więc $f$ jest określona na całym $E$, a obrazem brzegu $\partial E$ będzie prosta w $\C$ (bo $f(2i) = \infty$). Funkcja $f$ jest bijekcją $f \colon \C \setminus \{2i\} \to \C \setminus \{1\}$.
+
+\krok{Krok 2. Wyznaczenie odwzorowania odwrotnego}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy $w = \frac{z + i}{z - 2i}$:
+\[
+  w(z - 2i) = z + i \iff z(w - 1) = i(2w + 1) \iff z = f^{-1}(w) = \frac{i(2w + 1)}{w - 1}.
+\]
+Stąd dla $w \in \C \setminus \{1\}$:
+\[
+  w \in f(E) \iff \im\!\left(\frac{i(2w + 1)}{w - 1}\right) < 2.
+\]
+
+\krok{Krok 3. Przekształcenie algebraiczne nierówności}
+Dla $w = u + iv$ ($u, v \in \R$, $(u,v) \neq (1,0)$) mamy:
+\begin{align*}
+  f^{-1}(w) &= \frac{i(2u + 1 + 2iv)}{(u - 1) + iv}
+  = \frac{-2v + i(2u + 1)}{(u - 1) + iv} \cdot \frac{(u - 1) - iv}{(u - 1) - iv} \\
+  &= \frac{\bigl[-2v(u - 1) + v(2u + 1)\bigr] + i\bigl[(2u + 1)(u - 1) + 2v^2\bigr]}{(u - 1)^2 + v^2}.
+\end{align*}
+Ponieważ mianownik $(u - 1)^2 + v^2 > 0$, warunek $\im(f^{-1}(w)) < 2$ przyjmuje postać:
+\begin{align*}
+  \frac{(2u + 1)(u - 1) + 2v^2}{(u - 1)^2 + v^2} < 2
+  &\iff 2u^2 - u - 1 + 2v^2 < 2(u^2 - 2u + 1 + v^2) \\
+  &\iff 2u^2 - u - 1 + 2v^2 < 2u^2 - 4u + 2 + 2v^2 \\
+  &\iff 3u < 3 \iff u < 1 \iff \re(w) < 1.
+\end{align*}
+Wykluczony punkt $w = 1$ leży na prostej brzegowej $\re(w) = 1$, więc nie należy do półpłaszczyzny otwartej $\re(w) < 1$.
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Na brzegu $\partial E = \{x + 2i \colon x \in \R\} \cup \{\infty\}$ leży biegun $2i$ (przechodzący na $\infty$), więc $f(\partial E)$ jest prostą. Punkty $\infty \in \partial E$ oraz $1 + 2i \in \partial E$ przechodzą odpowiednio na:
+\[
+  f(\infty) = 1, \qquad f(1 + 2i) = \frac{1 + 3i}{1} = 1 + 3i,
+\]
+co wyznacza pionową prostą $\re(w) = 1$. Punkt wewnętrzny $z = 0 \in E$ przechodzi na $f(0) = \frac{i}{-2i} = -\frac{1}{2}$, dla którego $\re(-\frac{1}{2}) = -\frac{1}{2} < 1$, co potwierdza wynik.
+
+\begin{odpbox}
+Obrazem zbioru $E$ jest otwarta półpłaszczyzna:
+\[
+  f(E) = \setof{w \in \C}{\re(w) < 1}.
+\]
+\end{odpbox}
+
+% --- Zadanie 2.3 ---
+\begin{zadbox}{Zadanie 2.3}
+Oblicz obraz $f(E)$ zbioru $E$ (zarówno w $\C$, jak i na sferze Riemanna $\Cinf$), gdzie
+\[
+  E := \setof{z \in \C}{\re(z) + \im(z) > 1}, \qquad f(z) = \frac{z}{z - (1 + i)}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Analiza homografii i położenia bieguna}
+Homografia $f(z) = \frac{z}{z - (1 + i)}$ ma współczynniki $a = 1$, $b = 0$, $c = 1$, $d = -(1+i)$, więc jej wyznacznik wynosi $ad - bc = -(1+i) \neq 0$. Jej jedynym biegunem jest $z_0 = 1 + i$. Sprawdzamy przynależność bieguna do $E$:
+\[
+  \re(1 + i) + \im(1 + i) = 1 + 1 = 2 > 1 \implies 1 + i \in E.
+\]
+Biegun leży \textbf{wewnątrz} zbioru $E$. Na płaszczyźnie otwartej $\C$ funkcja $f$ jest bijekcją $f \colon \C \setminus \{1+i\} \to \C \setminus \{1\}$, zaś na sferze Riemanna $\Cinf$ zachodzi $f(1+i) = \infty$ oraz $f(\infty) = 1$.
+
+\krok{Krok 2. Wyznaczenie funkcji odwrotnej i warunku na $w$}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy $w = \frac{z}{z - (1+i)}$ względem $z$:
+\[
+  w\bigl(z - (1 + i)\bigr) = z \iff z(w - 1) = (1 + i)w \iff z = f^{-1}(w) = \frac{(1 + i)w}{w - 1}.
+\]
+Zauważmy, że dla dowolnej liczby zespolonej $z = x + iy$ zachodzi tożsamość:
+\[
+  (1 - i)z = (1 - i)(x + iy) = (x + y) + i(y - x) \implies \re(z) + \im(z) = \re\bigl((1 - i)z\bigr).
+\]
+Podstawiając $z = f^{-1}(w)$ i korzystając z $(1 - i)(1 + i) = 1 - i^2 = 2$, otrzymujemy dla $w \in \C \setminus \{1\}$:
+\[
+  (1 - i)f^{-1}(w) = \frac{(1 - i)(1 + i)w}{w - 1} = \frac{2w}{w - 1}.
+\]
+
+\krok{Krok 3. Rozwiązanie nierówności we współrzędnych $w = u + iv$}
+Dla $w = u + iv$ ($(u,v) \neq (1,0)$) mamy:
+\[
+  \frac{2w}{w - 1} = \frac{2(u + iv)}{(u - 1) + iv} \cdot \frac{(u - 1) - iv}{(u - 1) - iv}
+  = \frac{2\bigl[u(u - 1) + v^2\bigr] + 2i\bigl[v(u - 1) - uv\bigr]}{(u - 1)^2 + v^2}.
+\]
+Stąd warunek $w \in f(E \setminus \{1+i\}) \iff \re\!\left(\frac{2w}{w-1}\right) > 1$ jest równoważny (bo $(u-1)^2 + v^2 > 0$):
+\begin{align*}
+  \frac{2(u^2 - u + v^2)}{(u - 1)^2 + v^2} > 1
+  &\iff 2u^2 - 2u + 2v^2 > u^2 - 2u + 1 + v^2 \\
+  &\iff u^2 + v^2 > 1 \iff \abs{w} > 1.
+\end{align*}
+Wykluczony punkt $w = 1$ spełnia $\abs{1} = 1$, więc leży na okręgu brzegowym i nie należy do zbioru $\abs{w} > 1$.
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Prosta $\partial E = \{x + iy \colon x + y = 1\} \cup \{\infty\}$ nie zawiera bieguna $1 + i$, więc przechodzi na okrąg. Dla trzech punktów z $\partial E$:
+\[
+  f(1) = \frac{1}{-i} = i, \qquad f(i) = \frac{i}{-1} = -i, \qquad f(\infty) = 1,
+\]
+wszystkie mają moduł $1$, co wyznacza okrąg $\abs{w} = 1$. Punkt wewnętrzny $z = 2 + 2i \in E$ przechodzi na $f(2+2i) = \frac{2+2i}{1+i} = 2$ ($\abs{2} = 2 > 1$), potwierdzając, że obrazem jest zewnętrze okręgu jednostkowego.
+
+\begin{odpbox}
+Dla $f \colon \C \setminus \{1+i\} \to \C$ obrazem zbioru $E \setminus \{1+i\}$ jest zewnętrze koła jednostkowego:
+\[
+  f(E \setminus \{1 + i\}) = \setof{w \in \C}{\abs{w} > 1}.
+\]
+Na sferze Riemanna $\Cinf$ (gdzie $f(1+i) = \infty$):
+\[
+  f(E) = \setof{w \in \C}{\abs{w} > 1} \cup \{\infty\}.
+\]
+\end{odpbox}
+
+% --- Zadanie 2.4 ---
+\begin{zadbox}{Zadanie 2.4}
+Oblicz obraz $f(E)$ zbioru $E$, gdzie
+\[
+  E := \setof{z \in \C}{\abs{z - 1} < 1}, \qquad f(z) = \frac{z + i}{z - 2}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Własności homografii i położenie bieguna}
+Wyznacznik homografii $f(z) = \frac{z + i}{z - 2}$ wynosi:
+\[
+  ad - bc = 1 \cdot (-2) - i \cdot 1 = -2 - i \neq 0,
+\]
+zatem $f$ jest niezdegenerowana i stanowi bijekcję $f \colon \C \setminus \{2\} \to \C \setminus \{1\}$. Jej jedynym biegunem jest $z_0 = 2$. Ponieważ $\abs{2 - 1} = 1$, punkt $z_0 = 2$ leży \textbf{na brzegu} $\partial E = \{z \in \C \colon \abs{z-1} = 1\}$, zatem $f$ jest dobrze określona na całym $E$, a okrąg $\partial E$ przejdzie na prostą w $\C$.
+
+\krok{Krok 2. Funkcja odwrotna i warunek na $w \in f(E)$}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy $w = \frac{z + i}{z - 2}$:
+\[
+  w(z - 2) = z + i \iff z(w - 1) = 2w + i \iff z = f^{-1}(w) = \frac{2w + i}{w - 1}.
+\]
+Odejmujemy $1$ od obu stron:
+\[
+  f^{-1}(w) - 1 = \frac{2w + i - (w - 1)}{w - 1} = \frac{w + 1 + i}{w - 1}.
+\]
+Dla każdego $w \in \C \setminus \{1\}$ mamy zatem równoważność:
+\[
+  w \in f(E) \iff \abs{f^{-1}(w) - 1} < 1 \iff \abs{\frac{w + 1 + i}{w - 1}} < 1 \iff \abs{w + 1 + i}^2 < \abs{w - 1}^2.
+\]
+
+\krok{Krok 3. Przekształcenie nierówności dla $w = u + iv$}
+Podstawiając $w = u + iv$ ($u, v \in \R$, $(u,v) \neq (1,0)$):
+\begin{align*}
+  \abs{(u + 1) + i(v + 1)}^2 < \abs{(u - 1) + iv}^2
+  &\iff (u + 1)^2 + (v + 1)^2 < (u - 1)^2 + v^2 \\
+  &\iff u^2 + 2u + 1 + v^2 + 2v + 1 < u^2 - 2u + 1 + v^2 \\
+  &\iff 4u + 2v + 1 < 0 \iff 4\re(w) + 2\im(w) < -1.
+\end{align*}
+Wykluczony punkt $w = 1$ spełnia $4\cdot 1 + 2\cdot 0 = 4 > -1$, więc nie należy do otrzymanej półpłaszczyzny.
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Biegun $z_0 = 2 \in \partial E$ przechodzi na $\infty$, więc $f(\partial E)$ jest prostą. Dwa pozostałe punkty z $\partial E$:
+\[
+  f(0) = \frac{i}{-2} = -\frac{i}{2}, \qquad
+  f(1 + i) = \frac{1 + 2i}{-1 + i} = \frac{(1 + 2i)(-1 - i)}{2} = \frac{1 - 3i}{2},
+\]
+spełniają równanie $4u + 2v = -1$ ($4\cdot 0 + 2\cdot(-\frac{1}{2}) = -1$ oraz $4\cdot\frac{1}{2} + 2\cdot(-\frac{3}{2}) = 2 - 3 = -1$). Punkt wewnętrzny $z = 1 \in E$ przechodzi na $f(1) = \frac{1 + i}{-1} = -1 - i$, dla którego $4(-1) + 2(-1) = -6 < -1$, co potwierdza wynik.
+
+\begin{odpbox}
+Obrazem koła $E$ jest otwarta ukośna półpłaszczyzna:
+\[
+  f(E) = \setof{w \in \C}{4\re(w) + 2\im(w) < -1}.
+\]
+\end{odpbox}
+
+% --- Zadanie 2.5 ---
+\begin{zadbox}{Zadanie 2.5}
+Oblicz obraz $f(E)$ zbioru $E$ (zarówno w $\C$, jak i na sferze Riemanna $\Cinf$), gdzie
+\[
+  E := \setof{z \in \C}{\abs{z} > 2}, \qquad f(z) = \frac{z + 2}{z - 1}.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Analiza homografii, położenia bieguna oraz punktu $w = f(\infty)$}
+Homografia $f(z) = \frac{z + 2}{z - 1}$ ma wyznacznik $ad - bc = 1 \cdot (-1) - 2 \cdot 1 = -3 \neq 0$, jest więc niezdegenerowana. Jej jedynym biegunem jest $z_0 = 1$, dla którego $\abs{1} = 1 < 2$, czyli biegun leży \textbf{na zewnątrz} zbioru $\overline{E}$. Na płaszczyźnie otwartej $\C$ funkcja $f$ jest bijekcją:
+\[
+  f \colon \C \setminus \{1\} \longrightarrow \C \setminus \{1\},
+\]
+ponieważ równanie $\frac{z + 2}{z - 1} = 1$ daje sprzeczność $2 = -1$. Na sferze Riemanna $\Cinf$ punkt $\infty$ należy do zewnętrza koła $E \cup \{\infty\}$ i przechodzi na $f(\infty) = 1$. Z tego powodu należy uważnie sprawdzić, czy punkt $w = 1$ należy do wyznaczonego poniżej zbioru!
+
+\krok{Krok 2. Wyznaczenie funkcji odwrotnej i warunku na $w$}
+Dla $w \in \C \setminus \{1\}$ rozwiązujemy $w = \frac{z + 2}{z - 1}$:
+\[
+  w(z - 1) = z + 2 \iff z(w - 1) = w + 2 \iff z = f^{-1}(w) = \frac{w + 2}{w - 1}.
+\]
+Zatem dla każdego $w \in \C \setminus \{1\}$ zachodzi równoważność:
+\[
+  w \in f(E) \iff \abs{f^{-1}(w)} > 2 \iff \abs{\frac{w + 2}{w - 1}} > 2 \iff \abs{w + 2}^2 > 4\abs{w - 1}^2.
+\]
+
+\krok{Krok 3. Przekształcenie nierówności dla $w = u + iv$}
+Podstawiając $w = u + iv$ ($u, v \in \R$, $(u,v) \neq (1,0)$):
+\begin{align*}
+  (u + 2)^2 + v^2 > 4\bigl((u - 1)^2 + v^2\bigr)
+  &\iff u^2 + 4u + 4 + v^2 > 4u^2 - 8u + 4 + 4v^2 \\
+  &\iff 3u^2 - 12u + 3v^2 < 0 \\
+  &\iff u^2 - 4u + v^2 < 0.
+\end{align*}
+Dopełniamy do pełnego kwadratu ($u^2 - 4u = (u - 2)^2 - 4$):
+\[
+  (u - 2)^2 + v^2 < 4 \iff \abs{w - 2} < 2.
+\]
+Sprawdzamy wykluczony punkt $w = 1$: mamy $\abs{1 - 2} = 1 < 2$, więc punkt $w = 1$ leży \textbf{wewnątrz} koła $\abs{w - 2} < 2$. Dla $z \in E \subset \C$ wartość $f(z) = 1$ nie jest nigdy osiągana (jest wartością dopiero w punkcie $\infty \in \Cinf$).
+
+\krok{Krok 4. Weryfikacja geometryczna}
+Okrąg $\partial E = \{z \in \C \colon \abs{z} = 2\}$ nie zawiera bieguna $1$, więc przechodzi na okrąg. Dla trzech punktów z $\partial E$:
+\[
+  f(2) = \frac{4}{1} = 4, \qquad f(-2) = \frac{0}{-3} = 0, \qquad f(2i) = \frac{2i + 2}{2i - 1} = \frac{(2 + 2i)(-1 - 2i)}{5} = \frac{2 - 6i}{5},
+\]
+sprawdzamy odległość od środka $w_0 = 2$: $\abs{4 - 2} = 2$, $\abs{0 - 2} = 2$ oraz $\abs{\frac{2 - 6i}{5} - 2} = \abs{\frac{-8 - 6i}{5}} = \frac{10}{5} = 2$. Punkt wewnętrzny $z = 4 \in E$ przechodzi na $f(4) = \frac{6}{3} = 2$ ($\abs{2 - 2} = 0 < 2$), co potwierdza wnętrze koła.
+
+\begin{odpbox}
+W płaszczyźnie zespolonej $\C$ obrazem zbioru $E$ jest koło otwarte z wykluczonym punktem $w = 1 = f(\infty)$:
+\[
+  f(E) = \setof{w \in \C}{\abs{w - 2} < 2} \setminus \{1\}.
+\]
+Na sferze Riemanna $\Cinf$ (dla zbioru $E \cup \{\infty\}$) obrazem jest pełne koło otwarte:
+\[
+  f(E \cup \{\infty\}) = \setof{w \in \C}{\abs{w - 2} < 2}.
+\]
+\end{odpbox}
+
+% ======================================================================
+% SEKCJA 3
+% ======================================================================
+\section{Sprawdzanie holomorficzności funkcji (warunki Cauchy'ego--Riemanna)}
+
+% --- Zadanie 3.1 ---
+\begin{zadbox}{Zadanie 3.1}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = x^3 - 3xy^2 - 2x + 1 + i(3x^2 y - y^3 - 2y).
+\]
+\end{zadbox}
+
+\krok{Krok 1. Wyodrębnienie części rzeczywistej $u$ i urojonej $v$}
+Dla $z = x + iy$ ($x, y \in \R$) mamy:
+\[
+  u(x,y) = x^3 - 3xy^2 - 2x + 1, \qquad v(x,y) = 3x^2 y - y^3 - 2y.
+\]
+
+\krok{Krok 2. Sprawdzenie regularności $C^1$ i równań Cauchy'ego--Riemanna}
+Funkcje $u$ i $v$ są wielomianami dwóch zmiennych rzeczywistych, zatem są klasy $C^\infty(\R^2)$ (w szczególności klasy $C^1(\R^2)$, więc są różniczkowalne w sensie $\R^2$ w każdym punkcie płaszczyzny). Obliczamy pierwsze pochodne cząstkowe:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= 3x^2 - 3y^2 - 2, & \pdv{u}{y}(x,y) &= -6xy, \\
+  \pdv{v}{x}(x,y) &= 6xy, & \pdv{v}{y}(x,y) &= 3x^2 - 3y^2 - 2.
+\end{align*}
+Dla każdego $(x,y) \in \R^2$ zachodzą obie tożsamości Cauchy'ego--Riemanna:
+\[
+  \pdv{u}{x}(x,y) = 3x^2 - 3y^2 - 2 = \pdv{v}{y}(x,y), \qquad
+  \pdv{u}{y}(x,y) = -6xy = -\pdv{v}{x}(x,y).
+\]
+
+\krok{Krok 3. Wniosek o różniczkowalności i holomorficzności}
+Ponieważ $u, v \in C^1(\R^2)$ spełniają równania Cauchy'ego--Riemanna w każdym punkcie $\R^2$, na mocy twierdzenia o warunku wystarczającym różniczkowalności w sensie zespolonym funkcja $f$ jest różniczkowalna w sensie zespolonym w każdym punkcie $\C$, a więc jest \textbf{holomorficzna na całej płaszczyźnie $\C$} (jest funkcją całkowitą). Jej pochodna wynosi $f'(z) = u_x + iv_x = (3x^2 - 3y^2 - 2) + 6ixy = 3z^2 - 2$.
+
+\begin{uwagabox}[Postać jawna]
+Rozwijając $z^3 - 2z + 1 = (x + iy)^3 - 2(x + iy) + 1 = (x^3 - 3xy^2 - 2x + 1) + i(3x^2 y - y^3 - 2y)$, widzimy, że $f(z) = z^3 - 2z + 1$.
+\end{uwagabox}
+
+\begin{odpbox}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym w każdym punkcie $z \in \C$, a zatem jest \textbf{holomorficzna na całym $\C$} (zachodzi $f(z) = z^3 - 2z + 1$).
+\end{odpbox}
+
+% --- Zadanie 3.2 ---
+\begin{zadbox}{Zadanie 3.2}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = e^{2x}\cos(2y) - y + i\bigl(e^{2x}\sin(2y) + x\bigr).
+\]
+\end{zadbox}
+
+\krok{Krok 1. Wyodrębnienie $u(x,y)$ i $v(x,y)$ oraz sprawdzenie regularności}
+Dla $z = x + iy$ ($x, y \in \R$) mamy:
+\[
+  u(x,y) = e^{2x}\cos(2y) - y, \qquad v(x,y) = e^{2x}\sin(2y) + x.
+\]
+Obie funkcje są kombinacjami elementarnych funkcji gładkich na całym $\R^2$, zatem $u, v \in C^\infty(\R^2)$ (w szczególności $u, v \in C^1(\R^2)$).
+
+\krok{Krok 2. Obliczenie pochodnych cząstkowych i weryfikacja równań Cauchy'ego--Riemanna}
+Obliczamy pochodne pierwszego rzędu:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= 2e^{2x}\cos(2y), & \pdv{u}{y}(x,y) &= -2e^{2x}\sin(2y) - 1, \\
+  \pdv{v}{x}(x,y) &= 2e^{2x}\sin(2y) + 1, & \pdv{v}{y}(x,y) &= 2e^{2x}\cos(2y).
+\end{align*}
+Porównujemy odpowiadające sobie pochodne dla wszystkich $(x,y) \in \R^2$:
+\[
+  \pdv{u}{x}(x,y) = 2e^{2x}\cos(2y) = \pdv{v}{y}(x,y), \qquad
+  \pdv{u}{y}(x,y) = -\bigl(2e^{2x}\sin(2y) + 1\bigr) = -\pdv{v}{x}(x,y).
+\]
+Równania Cauchy'ego--Riemanna są spełnione tożsamościowo na całej płaszczyźnie $\R^2$.
+
+\krok{Krok 3. Wniosek}
+Ponieważ $u, v \in C^1(\R^2)$ i spełniają warunki Cauchy'ego--Riemanna w każdym punkcie $\R^2$, funkcja $f$ jest różniczkowalna w sensie zespolonym w całym $\C$, a więc jest \textbf{holomorficzna w całym $\C$}. Zauważmy też, że $e^{2z} + iz = e^{2x}(\cos 2y + i\sin 2y) + i(x + iy) = e^{2x}\cos(2y) - y + i(e^{2x}\sin(2y) + x) = f(z)$.
+
+\begin{odpbox}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym w każdym punkcie $\C$, zatem jest \textbf{holomorficzna na całym $\C$} (zachodzi $f(z) = e^{2z} + iz$).
+\end{odpbox}
+
+% --- Zadanie 3.3 ---
+\begin{zadbox}{Zadanie 3.3}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = (x^2 - y^2 - 2x) + i(-2xy + 2y).
+\]
+\end{zadbox}
+
+\krok{Krok 1. Wyodrębnienie $u, v$ i sprawdzenie regularności}
+Mamy:
+\[
+  u(x,y) = x^2 - y^2 - 2x, \qquad v(x,y) = -2xy + 2y.
+\]
+Funkcje $u$ i $v$ są wielomianami, więc $u, v \in C^1(\R^2)$ (są różniczkowalne w sensie $\R^2$ w każdym punkcie płaszczyzny). Dzięki temu warunek Cauchy'ego--Riemanna w punkcie $(x,y)$ jest warunkiem \emph{koniecznym i wystarczającym} istnienia pochodnej zespolonej $f'(x+iy)$.
+
+\krok{Krok 2. Rozwiązanie układu równań Cauchy'ego--Riemanna}
+Obliczamy pierwsze pochodne cząstkowe:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= 2x - 2, & \pdv{u}{y}(x,y) &= -2y, \\
+  \pdv{v}{x}(x,y) &= -2y, & \pdv{v}{y}(x,y) &= -2x + 2.
+\end{align*}
+Zapisujemy układ równań Cauchy'ego--Riemanna:
+\[
+  \begin{cases}
+    u_x = v_y, \\
+    u_y = -v_x
+  \end{cases}
+  \iff
+  \begin{cases}
+    2x - 2 = -2x + 2, \\
+    -2y = 2y
+  \end{cases}
+  \iff
+  \begin{cases}
+    4x = 4, \\
+    4y = 0
+  \end{cases}
+  \iff
+  \begin{cases}
+    x = 1, \\
+    y = 0.
+  \end{cases}
+\]
+Układ ma dokładnie jedno rozwiązanie: $(x,y) = (1, 0)$, czyli $z_0 = 1$.
+
+\krok{Krok 3. Wniosek o różniczkowalności i holomorficzności}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym \textbf{wyłącznie} w punkcie $z_0 = 1$, gdzie jej pochodna wynosi $f'(1) = u_x(1,0) + i v_x(1,0) = 0 + 0i = 0$.
+
+Przypomnijmy definicję: funkcja $f$ jest holomorficzna w punkcie $z_0$ wtedy i tylko wtedy, gdy jest różniczkowalna w sensie zespolonym w pewnym otwartym otoczeniu $D(z_0, r)$ ($r > 0$) tego punktu. Ponieważ zbiór punktów różniczkowalności $\{1\}$ ma puste wnętrze (nie zawiera żadnego koła otwartego), funkcja $f$ \textbf{nie jest holomorficzna w żadnym punkcie} płaszczyzny zespolonej. (W zmiennej $z$ mamy $f(z) = \conj{z}^2 - 2\conj{z}$.)
+
+\begin{odpbox}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym wyłącznie w jednym punkcie $z_0 = 1$ (z pochodną $f'(1) = 0$). Funkcja $f$ \textbf{nie jest holomorficzna w żadnym punkcie $\C$}.
+\end{odpbox}
+
+% --- Zadanie 3.4 ---
+\begin{zadbox}{Zadanie 3.4}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = x^2 + y^2 + 2x + i(2xy + 2y).
+\]
+\end{zadbox}
+
+\krok{Krok 1. Wyodrębnienie $u, v$ i regularność $C^1$}
+Dla $z = x + iy$ mamy wielomianowe (więc klasy $C^1(\R^2)$) składowe:
+\[
+  u(x,y) = x^2 + y^2 + 2x, \qquad v(x,y) = 2xy + 2y.
+\]
+Ponieważ $u, v$ są różniczkowalne w sensie $\R^2$ w każdym punkcie, istnienie pochodnej zespolonej $f'(x+iy)$ jest równoważne spełnieniu równań Cauchy'ego--Riemanna w punkcie $(x,y)$.
+
+\krok{Krok 2. Sprawdzenie równań Cauchy'ego--Riemanna}
+Obliczamy pochodne cząstkowe pierwszego rzędu:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= 2x + 2, & \pdv{u}{y}(x,y) &= 2y, \\
+  \pdv{v}{x}(x,y) &= 2y, & \pdv{v}{y}(x,y) &= 2x + 2.
+\end{align*}
+Sprawdzamy układ równań Cauchy'ego--Riemanna:
+\[
+  \begin{cases}
+    u_x = v_y, \\
+    u_y = -v_x
+  \end{cases}
+  \iff
+  \begin{cases}
+    2x + 2 = 2x + 2, \\
+    2y = -2y
+  \end{cases}
+  \iff
+  \begin{cases}
+    x \in \R \text{ (dowolne)}, \\
+    4y = 0 \iff y = 0.
+  \end{cases}
+\]
+
+\krok{Krok 3. Wniosek o różniczkowalności i holomorficzności}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym dokładnie na osi rzeczywistej $\R = \setof{z \in \C}{\im(z) = 0}$ (w punkcie $z = x \in \R$ jej pochodna wynosi $f'(x) = u_x(x,0) + i v_x(x,0) = 2x + 2$).
+
+Ponieważ prosta $\R \subset \C$ nie zawiera żadnego otwartego koła $D(z_0, r)$ ($r > 0$), funkcja $f$ nie jest różniczkowalna na żadnym niepustym zbiorze otwartym, a zatem \textbf{nie jest holomorficzna w żadnym punkcie $\C$}.
+
+\begin{odpbox}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym dokładnie dla $z \in \R$ (tj. na prostej $\im(z) = 0$, z pochodną $f'(x) = 2x + 2$), lecz \textbf{nie jest holomorficzna w żadnym punkcie $\C$}.
+\end{odpbox}
+
+% --- Zadanie 3.5 ---
+\begin{zadbox}{Zadanie 3.5}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = e^x \cos(y) - i e^x \sin(y).
+\]
+\end{zadbox}
+
+\krok{Krok 1. Wyodrębnienie $u, v$ i obliczenie pochodnych cząstkowych}
+Mamy funkcje klasy $C^\infty(\R^2)$:
+\[
+  u(x,y) = e^x \cos(y), \qquad v(x,y) = -e^x \sin(y).
+\]
+Obliczamy ich pierwsze pochodne cząstkowe:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= e^x \cos(y), & \pdv{u}{y}(x,y) &= -e^x \sin(y), \\
+  \pdv{v}{x}(x,y) &= -e^x \sin(y), & \pdv{v}{y}(x,y) &= -e^x \cos(y).
+\end{align*}
+
+\krok{Krok 2. Analiza układu równań Cauchy'ego--Riemanna}
+Warunkiem koniecznym różniczkowalności $f$ w sensie zespolonym w punkcie $(x,y)$ są równania Cauchy'ego--Riemanna:
+\[
+  \begin{cases}
+    u_x = v_y, \\
+    u_y = -v_x
+  \end{cases}
+  \iff
+  \begin{cases}
+    e^x \cos(y) = -e^x \cos(y), \\
+    -e^x \sin(y) = e^x \sin(y)
+  \end{cases}
+  \iff
+  \begin{cases}
+    2e^x \cos(y) = 0, \\
+    2e^x \sin(y) = 0.
+  \end{cases}
+\]
+Ponieważ $e^x > 0$ dla każdego $x \in \R$, układ redukuje się do $\cos(y) = 0$ oraz $\sin(y) = 0$. Jednak z jedynki trygonometrycznej $\sin^2(y) + \cos^2(y) = 1 \neq 0$, więc układ ten jest \textbf{sprzeczny} dla każdego $(x,y) \in \R^2$.
+
+\krok{Krok 3. Wniosek}
+Warunek konieczny różniczkowalności w sensie zespolonym nie jest spełniony w żadnym punkcie płaszczyzny. Funkcja $f(z) = e^{\conj{z}}$ jest zatem \textbf{nigdzie nieróżniczkowalna w sensie zespolonym}, a w szczególności nigdzie nie jest holomorficzna.
+
+\begin{odpbox}
+Funkcja $f$ \textbf{nie jest różniczkowalna w sensie zespolonym w żadnym punkcie $\C$}, a tym samym \textbf{nigdzie nie jest holomorficzna}.
+\end{odpbox}
+
+% ======================================================================
+% SEKCJA 4
+% ======================================================================
+\section{Wyznaczanie funkcji harmonicznie sprzężonej \texorpdfstring{$v(x,y)$}{v(x,y)} lub \texorpdfstring{$u(x,y)$}{u(x,y)}}
+
+% --- Zadanie 4.1 ---
+\begin{zadbox}{Zadanie 4.1}
+Znajdź część urojoną $v(x,y)$ pewnej funkcji holomorficznej $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeśli znana jest jej część rzeczywista:
+\[
+  u(x,y) = x^4 - 6x^2 y^2 + y^4 - 3x^2 + 3y^2 + 2x.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie harmoniczności $u$ i jednospójności dziedziny}
+Funkcja $u$ jest wielomianem dwóch zmiennych rzeczywistych, więc $u \in C^2(\R^2)$. Dziedzina $\C$ jest obszarem jednospójnym, dlatego warunek $\lapl u = u_{xx} + u_{yy} = 0$ na całym $\R^2$ jest warunkiem koniecznym i wystarczającym istnienia funkcji harmonicznie sprzężonej $v$ (wyznaczonej jednoznacznie z dokładnością do stałej addytywnej $C \in \R$).
+
+Obliczamy pierwsze pochodne cząstkowe:
+\begin{align*}
+  u_x(x,y) &= 4x^3 - 12xy^2 - 6x + 2, \\
+  u_y(x,y) &= -12x^2 y + 4y^3 + 6y.
+\end{align*}
+Następnie obliczamy drugie pochodne cząstkowe:
+\begin{align*}
+  u_{xx}(x,y) &= 12x^2 - 12y^2 - 6, \\
+  u_{yy}(x,y) &= -12x^2 + 12y^2 + 6.
+\end{align*}
+Dodając stronami, otrzymujemy $\lapl u(x,y) = u_{xx}(x,y) + u_{yy}(x,y) = 0$ dla wszystkich $(x,y) \in \R^2$. Funkcja $u$ jest więc harmoniczna na $\R^2$.
+
+\krok{Krok 2. Całkowanie pierwszego równania Cauchy'ego--Riemanna}
+Z równań Cauchy'ego--Riemanna mamy $v_y = u_x$ oraz $v_x = -u_y$. Całkując równanie $v_y(x,y) = u_x(x,y)$ względem zmiennej $y$ (przy ustalonym $x$):
+\begin{align*}
+  v(x,y) &= \int \bigl(4x^3 - 12xy^2 - 6x + 2\bigr)\dy \\
+  &= 4x^3 y - 4xy^3 - 6xy + 2y + \varphi(x),
+\end{align*}
+gdzie $\varphi \colon \R \to \R$ jest nieznaną funkcją klasy $C^1$.
+
+\krok{Krok 3. Wyznaczenie $\varphi(x)$ z drugiego równania Cauchy'ego--Riemanna}
+Różniczkujemy $v(x,y)$ względem $x$:
+\[
+  v_x(x,y) = 12x^2 y - 4y^3 - 6y + \varphi'(x).
+\]
+Porównując z $-u_y(x,y) = 12x^2 y - 4y^3 - 6y$, dostajemy $\varphi'(x) = 0$ dla wszystkich $x \in \R$. Ponieważ $\R$ jest przedziałem (zbiorem spójnym), $\varphi(x) = C$ dla pewnej stałej $C \in \R$.
+
+\begin{uwagabox}[Sprawdzenie w zmiennej $z$]
+Mamy $(x+iy)^4 - 3(x+iy)^2 + 2(x+iy) = (x^4 - 6x^2y^2 + y^4 - 3x^2 + 3y^2 + 2x) + i(4x^3y - 4xy^3 - 6xy + 2y)$, czyli $f(z) = z^4 - 3z^2 + 2z + iC$.
+\end{uwagabox}
+
+\begin{odpbox}
+Ogólna postać szukanej części urojonej to:
+\[
+  v(x,y) = 4x^3 y - 4xy^3 - 6xy + 2y + C, \qquad C \in \R.
+\]
+\end{odpbox}
+
+% --- Zadanie 4.2 ---
+\begin{zadbox}{Zadanie 4.2}
+Wyznacz funkcję holomorficzną $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeżeli jej część urojona dana jest wzorem
+\[
+  v(x,y) = 3x^2 y - y^3 + 2xy - y
+\]
+oraz spełniony jest warunek początkowy $f(1) = 3$. Zapisz wynik zarówno w postaci $u(x,y) + iv(x,y)$, jak i jawnie jako funkcję zmiennej $z$.
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie harmoniczności $v$ na obszarze jednospójnym $\C$}
+Funkcja $v$ jest wielomianem, więc $v \in C^2(\R^2)$. Obliczamy jej pierwsze i drugie pochodne cząstkowe:
+\begin{align*}
+  v_x(x,y) &= 6xy + 2y, & v_{xx}(x,y) &= 6y, \\
+  v_y(x,y) &= 3x^2 - 3y^2 + 2x - 1, & v_{yy}(x,y) &= -6y.
+\end{align*}
+Stąd $\lapl v(x,y) = v_{xx}(x,y) + v_{yy}(x,y) = 6y - 6y = 0$ na całym $\R^2$. Ponieważ $\C$ jest obszarem jednospójnym, istnieje funkcja harmoniczna $u$ taka, że $f = u + iv$ jest holomorficzna na $\C$ (wyznaczona jednoznacznie z dokładnością do stałej rzeczywistej $C$).
+
+\krok{Krok 2. Wyznaczenie $u(x,y)$ z równań Cauchy'ego--Riemanna}
+Równania Cauchy'ego--Riemanna mają postać $u_x = v_y$ oraz $u_y = -v_x$. Całkujemy pierwsze z nich względem $x$:
+\begin{align*}
+  u(x,y) &= \int v_y(x,y)\dx = \int \bigl(3x^2 - 3y^2 + 2x - 1\bigr)\dx \\
+  &= x^3 - 3xy^2 + x^2 - x + \psi(y),
+\end{align*}
+gdzie $\psi \colon \R \to \R$ jest funkcją klasy $C^1$. Różniczkując względem $y$ i porównując z $-v_x(x,y) = -6xy - 2y$, otrzymujemy:
+\[
+  u_y(x,y) = -6xy + \psi'(y) = -6xy - 2y \implies \psi'(y) = -2y \implies \psi(y) = -y^2 + C, \quad C \in \R.
+\]
+Zatem ogólna postać części rzeczywistej wynosi:
+\[
+  u(x,y) = x^3 - 3xy^2 + x^2 - y^2 - x + C.
+\]
+
+\krok{Krok 3. Uwzględnienie warunku początkowego $f(1) = 3$ i zapis w zmiennej $z$}
+Dla $z = 1$ mamy $x = 1$, $y = 0$, skąd $v(1,0) = 0$ oraz:
+\[
+  u(1,0) = 1^3 - 0 + 1^2 - 0 - 1 + C = 1 + C.
+\]
+Z warunku $f(1) = u(1,0) + iv(1,0) = 3$ dostajemy $1 + C = 3$, czyli $C = 2$. Zatem:
+\[
+  f(x + iy) = (x^3 - 3xy^2 + x^2 - y^2 - x + 2) + i(3x^2 y - y^3 + 2xy - y).
+\]
+Aby wyrazić $f$ jawnie w zmiennej $z$, zauważmy, że dla $z = x + iy$:
+\begin{align*}
+  z^3 &= (x^3 - 3xy^2) + i(3x^2 y - y^3), \\
+  z^2 &= (x^2 - y^2) + 2ixy, \\
+  -z + 2 &= (-x + 2) - iy.
+\end{align*}
+Sumując te trzy składniki, otrzymujemy dokładnie $f(z) = z^3 + z^2 - z + 2$. (Dodatkowe sprawdzenie z zasady identyczności: dla $x \in \R$ mamy $f(x) = u(x,0) = x^3 + x^2 - x + 2$, a dwie funkcje całkowite równe na osi rzeczywistej są tożsamościowo równe na całym $\C$.)
+
+\begin{odpbox}
+Szukana funkcja holomorficzna ma postać:
+\[
+  f(x + iy) = (x^3 - 3xy^2 + x^2 - y^2 - x + 2) + i(3x^2 y - y^3 + 2xy - y)
+  = z^3 + z^2 - z + 2.
+\]
+\end{odpbox}
+
+% --- Zadanie 4.3 ---
+\begin{zadbox}{Zadanie 4.3}
+Wyznacz funkcję holomorficzną $f(z) = u(x,y) + i v(x,y)$ na $\C$, jeżeli jej część rzeczywista wynosi
+\[
+  u(x,y) = e^x(x\cos y - y\sin y)
+\]
+oraz spełniony jest warunek początkowy $f(0) = i$.
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie harmoniczności $u$ na $\C$}
+Funkcja $u$ jest klasy $C^\infty(\R^2)$. Obliczamy pierwsze pochodne cząstkowe:
+\begin{align*}
+  u_x(x,y) &= e^x(x\cos y - y\sin y) + e^x\cos y = e^x\bigl((x + 1)\cos y - y\sin y\bigr), \\
+  u_y(x,y) &= e^x(-x\sin y - \sin y - y\cos y) = -e^x\bigl((x + 1)\sin y + y\cos y\bigr).
+\end{align*}
+Obliczamy drugie pochodne cząstkowe:
+\begin{align*}
+  u_{xx}(x,y) &= e^x\bigl((x + 1)\cos y - y\sin y\bigr) + e^x\cos y = e^x\bigl((x + 2)\cos y - y\sin y\bigr), \\
+  u_{yy}(x,y) &= -e^x\bigl((x + 1)\cos y + \cos y - y\sin y\bigr) = -e^x\bigl((x + 2)\cos y - y\sin y\bigr).
+\end{align*}
+Zatem $\lapl u = u_{xx} + u_{yy} = 0$ na całym obszarze jednospójnym $\R^2$, więc istnieje funkcja harmonicznie sprzężona $v$.
+
+\krok{Krok 2. Całkowanie równań Cauchy'ego--Riemanna}
+Z warunku $v_y(x,y) = u_x(x,y)$ całkujemy względem $y$:
+\[
+  v(x,y) = e^x \int \bigl((x + 1)\cos y - y\sin y\bigr)\dy.
+\]
+Całkę $\int y\sin y\dy$ obliczamy przez części (biorąc $p = y$, $q' = \sin y$, skąd $p' = 1$, $q = -\cos y$):
+\[
+  \int y\sin y\dy = -y\cos y + \int \cos y\dy = -y\cos y + \sin y + \text{const.}
+\]
+Podstawiając ten wynik do wzoru na $v(x,y)$:
+\begin{align*}
+  v(x,y) &= e^x\bigl((x + 1)\sin y - (-y\cos y + \sin y)\bigr) + \varphi(x) \\
+  &= e^x(x\sin y + y\cos y) + \varphi(x),
+\end{align*}
+gdzie $\varphi \in C^1(\R)$. Różniczkujemy względem $x$:
+\[
+  v_x(x,y) = e^x(x\sin y + y\cos y) + e^x\sin y + \varphi'(x) = e^x\bigl((x + 1)\sin y + y\cos y\bigr) + \varphi'(x).
+\]
+Porównując z drugim równaniem Cauchy'ego--Riemanna $v_x(x,y) = -u_y(x,y) = e^x\bigl((x + 1)\sin y + y\cos y\bigr)$, otrzymujemy $\varphi'(x) = 0$ dla każdego $x \in \R$, czyli $\varphi(x) = C \in \R$.
+
+\krok{Krok 3. Warunek początkowy i zapis w zmiennej $z$}
+Dla $z = 0$ ($x = 0, y = 0$) mamy $u(0,0) = 0$ oraz $v(0,0) = C$. Warunek $f(0) = i$ daje $0 + iC = i$, skąd $C = 1$. Ostatecznie:
+\[
+  v(x,y) = e^x(x\sin y + y\cos y) + 1.
+\]
+Łącząc części rzeczywistą i urojoną:
+\begin{align*}
+  f(x + iy) &= e^x(x\cos y - y\sin y) + i e^x(x\sin y + y\cos y) + i \\
+  &= e^x(x + iy)(\cos y + i\sin y) + i = z e^z + i.
+\end{align*}
+
+\begin{odpbox}
+Szukana funkcja holomorficzna to:
+\[
+  f(x + iy) = e^x(x\cos y - y\sin y) + i\bigl(e^x(x\sin y + y\cos y) + 1\bigr) = z e^z + i.
+\]
+\end{odpbox}
+
+% --- Zadanie 4.4 ---
+\begin{zadbox}{Zadanie 4.4}
+Na półpłaszczyźnie $\Omega = \setof{z \in \C}{\re(z) > 0}$ rozważmy funkcję
+\[
+  u(x,y) = \frac{x}{x^2 + y^2} + \frac{1}{2}\ln(x^2 + y^2).
+\]
+Sprawdź, że $u$ jest harmoniczna w $\Omega$, i wyznacz ogólną postać funkcji harmonicznie sprzężonej $v(x,y)$ w $\Omega$ (oraz odpowiadającą jej funkcję holomorficzną $f(z)$).
+\end{zadbox}
+
+\krok{Krok 1. Dziedzina, regularność i sprawdzenie harmoniczności $u$ w $\Omega$}
+Na otwartej prawej półpłaszczyźnie $\Omega = \{(x,y) \in \R^2 \colon x > 0\}$ zachodzi $x^2 + y^2 \wlr x^2 > 0$, więc $u$ jest dobrze określona i klasy $C^\infty(\Omega)$. Zauważmy ponadto, że półpłaszczyzna $\Omega$ jest obszarem wypukłym, a zatem \textbf{jednospójnym}.
+
+Obliczamy pierwsze pochodne cząstkowe $u$:
+\begin{align*}
+  u_x(x,y) &= \frac{1\cdot(x^2 + y^2) - x\cdot 2x}{(x^2 + y^2)^2} + \frac{1}{2}\cdot\frac{2x}{x^2 + y^2}
+  = \frac{y^2 - x^2}{(x^2 + y^2)^2} + \frac{x}{x^2 + y^2}, \\
+  u_y(x,y) &= \frac{-x\cdot 2y}{(x^2 + y^2)^2} + \frac{1}{2}\cdot\frac{2y}{x^2 + y^2}
+  = \frac{-2xy}{(x^2 + y^2)^2} + \frac{y}{x^2 + y^2}.
+\end{align*}
+Obliczamy drugie pochodne cząstkowe:
+\begin{align*}
+  u_{xx}(x,y) &= \frac{-2x(x^2 + y^2)^2 - (y^2 - x^2)\cdot 4x(x^2 + y^2)}{(x^2 + y^2)^4} + \frac{(x^2 + y^2) - 2x^2}{(x^2 + y^2)^2} \\
+  &= \frac{-2x(x^2 + y^2) - 4x(y^2 - x^2)}{(x^2 + y^2)^3} + \frac{y^2 - x^2}{(x^2 + y^2)^2}
+  = \frac{2x^3 - 6xy^2}{(x^2 + y^2)^3} + \frac{y^2 - x^2}{(x^2 + y^2)^2}, \\[6pt]
+  u_{yy}(x,y) &= \frac{-2x(x^2 + y^2)^2 - (-2xy)\cdot 4y(x^2 + y^2)}{(x^2 + y^2)^4} + \frac{(x^2 + y^2) - 2y^2}{(x^2 + y^2)^2} \\
+  &= \frac{-2x(x^2 + y^2) + 8xy^2}{(x^2 + y^2)^3} + \frac{x^2 - y^2}{(x^2 + y^2)^2}
+  = \frac{-2x^3 + 6xy^2}{(x^2 + y^2)^3} + \frac{x^2 - y^2}{(x^2 + y^2)^2}.
+\end{align*}
+Po dodaniu stronami wszystkie wyrazy znoszą się:
+\[
+  \lapl u(x,y) = u_{xx}(x,y) + u_{yy}(x,y) = 0 \qquad \text{dla wszystkich } (x,y) \in \Omega.
+\]
+Funkcja $u$ jest więc harmoniczna na obszarze jednospójnym $\Omega$, co gwarantuje istnienie jednoznacznej (z dokładnością do stałej addytywnej) funkcji harmonicznie sprzężonej $v$ na całym $\Omega$.
+
+\krok{Krok 2. Wyznaczenie $v(x,y)$ z równań Cauchy'ego--Riemanna}
+Całkujemy pierwsze równanie $v_y(x,y) = u_x(x,y)$ względem $y$ przy ustalonym $x > 0$:
+\[
+  v(x,y) = \int \frac{y^2 - x^2}{(x^2 + y^2)^2}\dy + \int \frac{x}{x^2 + y^2}\dy.
+\]
+Obliczamy osobno każdą z dwóch całek:
+\begin{itemize}
+  \item Dla pierwszej całki zauważmy (lub rozbijmy $\frac{y^2 - x^2}{(x^2+y^2)^2} = \frac{2y^2}{(x^2+y^2)^2} - \frac{1}{x^2+y^2}$ i scałkujmy pierwszy składnik przez części z $p = y$, $q' = \frac{2y}{(x^2+y^2)^2}$):
+  \[
+    \pdv{}{y}\!\left(-\frac{y}{x^2 + y^2}\right)
+    = -\frac{1\cdot(x^2 + y^2) - y\cdot 2y}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2},
+  \]
+  więc $\displaystyle\int \frac{y^2 - x^2}{(x^2 + y^2)^2}\dy = -\frac{y}{x^2 + y^2} + \text{const.}$
+  \item Dla drugiej całki podstawiamy $t = \frac{y}{x}$ (poprawne, bo $x > 0$), skąd $\dy = x\dt$:
+  \[
+    \int \frac{x}{x^2 + y^2}\dy = \int \frac{x}{x^2(1 + t^2)} \cdot x\dt = \int \frac{\dt}{1 + t^2} = \arctan\!\left(\frac{y}{x}\right) + \text{const.}
+  \]
+\end{itemize}
+Łącząc wyniki, dostajemy:
+\[
+  v(x,y) = -\frac{y}{x^2 + y^2} + \arctan\!\left(\frac{y}{x}\right) + \varphi(x),
+\]
+gdzie $\varphi \in C^1((0, \infty))$.
+
+\krok{Krok 3. Sprawdzenie drugiego równania Cauchy'ego--Riemanna i zapis $f(z)$}
+Różniczkujemy $v(x,y)$ względem $x$ (dla $x > 0$):
+\begin{align*}
+  v_x(x,y) &= \frac{2xy}{(x^2 + y^2)^2} + \frac{1}{1 + \left(\frac{y}{x}\right)^2} \cdot \left(-\frac{y}{x^2}\right) + \varphi'(x) \\
+  &= \frac{2xy}{(x^2 + y^2)^2} - \frac{y}{x^2 + y^2} + \varphi'(x).
+\end{align*}
+Ponieważ $-u_y(x,y) = \frac{2xy}{(x^2 + y^2)^2} - \frac{y}{x^2 + y^2}$, równanie $v_x = -u_y$ daje $\varphi'(x) = 0$ dla wszystkich $x \in (0, \infty)$. Ponieważ $(0, \infty)$ jest przedziałem (zbiorem spójnym), mamy $\varphi(x) = C \in \R$.
+
+Na półpłaszczyźnie $\Omega = \{\re(z) > 0\}$ mamy $\frac{1}{z} = \frac{\conj{z}}{\abs{z}^2} = \frac{x - iy}{x^2 + y^2}$ oraz dla gałęzi głównej logarytmu $\Log(z) = \ln\abs{z} + i\Arg(z) = \frac{1}{2}\ln(x^2 + y^2) + i\arctan\!\left(\frac{y}{x}\right)$ (bo dla $x > 0$ zachodzi $\Arg(z) = \arctan(y/x) \in (-\frac{\pi}{2}, \frac{\pi}{2})$). Zatem:
+\[
+  f(z) = \frac{1}{z} + \Log(z) + iC, \qquad z \in \Omega.
+\]
+
+\begin{uwagabox}[Rola jednospójności dziedziny $\Omega$]
+Składnik $\frac{1}{2}\ln(x^2 + y^2) = \ln\abs{z}$ jest harmoniczny na całym $\C \setminus \{0\}$, lecz nie posiada jednoznacznej funkcji harmonicznie sprzężonej na pierścieniu $\C \setminus \{0\}$ (ponieważ argument wieloznaczny $\arg z$ przyrasta o $2\pi$ przy pełnym okrążeniu zera). Ograniczenie dziedziny do jednospójnej półpłaszczyzny $\re(z) > 0$ gwarantuje istnienie jednoznacznej funkcji $v(x,y)$.
+\end{uwagabox}
+
+\begin{odpbox}
+Dla $z = x + iy \in \Omega = \setof{z \in \C}{\re(z) > 0}$:
+\[
+  v(x,y) = -\frac{y}{x^2 + y^2} + \arctan\!\left(\frac{y}{x}\right) + C, \qquad
+  f(z) = \frac{1}{z} + \Log(z) + iC, \qquad C \in \R.
+\]
+\end{odpbox}
+
+% ======================================================================
+% SEKCJA 5
+% ======================================================================
+\section{Całka krzywoliniowa zespolona bezpośrednio z parametryzacji}
+
+% --- Zadanie 5.1 ---
+\begin{zadbox}{Zadanie 5.1}
+Oblicz całkę krzywoliniową
+\[
+  \int_K \bigl(2\re(z) + i\im(z)\bigr)\dz,
+\]
+gdzie $K$ jest odcinkiem skierowanym od punktu $z_0 = 1 - i$ do punktu $z_1 = 3 + 3i$.
+\end{zadbox}
+
+\krok{Krok 1. Uwaga o nieholomorficzności i parametryzacja odcinka $K$}
+Funkcja podcałkowa $f(x + iy) = 2x + iy$ ma pochodne $u_x = 2 \neq 1 = v_y$, więc nie jest holomorficzna w żadnym punkcie $\C$. Całkę obliczamy bezpośrednio z definicji całki krzywoliniowej zespolonej $\int_\gamma f(z)\dz = \int_a^b f(\gamma(t))\gamma'(t)\dt$.
+
+Parametryzujemy odcinek $K$ od $z_0 = 1 - i$ do $z_1 = 3 + 3i$ liniowo (krzywa klasy $C^1$):
+\[
+  z(t) = z_0 + t(z_1 - z_0) = (1 - i) + t\bigl((3 + 3i) - (1 - i)\bigr) = (1 + 2t) + i(-1 + 4t), \qquad t \in [0, 1].
+\]
+Pochodna parametryzacji wynosi $z'(t) = 2 + 4i$, natomiast wzdłuż odcinka mamy:
+\[
+  \re\bigl(z(t)\bigr) = 1 + 2t, \qquad \im\bigl(z(t)\bigr) = -1 + 4t.
+\]
+
+\krok{Krok 2. Podstawienie do definicji i obliczenie całki}
+Podstawiając $z(t)$ i $z'(t)$ do definicji całki:
+\begin{align*}
+  \int_K \bigl(2\re(z) + i\im(z)\bigr)\dz
+  &= \int_0^1 \Bigl(2(1 + 2t) + i(-1 + 4t)\Bigr)(2 + 4i)\dt \\
+  &= (2 + 4i) \int_0^1 \bigl((2 + 4t) + i(-1 + 4t)\bigr)\dt.
+\end{align*}
+Całkujemy oddzielnie część rzeczywistą i urojoną:
+\begin{align*}
+  \int_0^1 (2 + 4t)\dt &= \bigl[2t + 2t^2\bigr]_0^1 = 2 + 2 = 4, \\
+  \int_0^1 (-1 + 4t)\dt &= \bigl[-t + 2t^2\bigr]_0^1 = -1 + 2 = 1.
+\end{align*}
+Mnożąc przez stały czynnik $2 + 4i$, otrzymujemy:
+\[
+  \int_K \bigl(2\re(z) + i\im(z)\bigr)\dz = (2 + 4i)(4 + i) = (8 - 4) + i(2 + 16) = 4 + 18i.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_K \bigl(2\re(z) + i\im(z)\bigr)\dz = 4 + 18i.$
+\end{odpbox}
+
+% --- Zadanie 5.2 ---
+\begin{zadbox}{Zadanie 5.2}
+Oblicz całkę krzywoliniową
+\[
+  \int_L \abs{z}^2 \dz,
+\]
+gdzie $L = L_1 \cup L_2$ jest łamaną złożoną z odcinka $L_1$ łączącego $0$ z $2$ oraz odcinka $L_2$ łączącego $2$ z $2 + 2i$.
+\end{zadbox}
+
+\krok{Krok 1. Podział całki na dwa odcinki łamanej}
+Funkcja $f(z) = \abs{z}^2 = x^2 + y^2$ jest ciągła, lecz nie jest holomorficzna (równania Cauchy'ego--Riemanna zachodzą jedynie w punkcie $z = 0$). Korzystamy z addytywności całki krzywoliniowej względem łuku kawałkami gładkiego $L = L_1 \cup L_2$:
+\[
+  \int_L \abs{z}^2 \dz = \int_{L_1} \abs{z}^2 \dz + \int_{L_2} \abs{z}^2 \dz.
+\]
+
+\krok{Krok 2. Obliczenie całki po odcinku $L_1$ (od $0$ do $2$)}
+Parametryzacja klasy $C^1$: $z_1(t) = t$ dla $t \in [0, 2]$, skąd $z_1'(t) = 1$ oraz $\abs{z_1(t)}^2 = t^2$. Zatem:
+\[
+  \int_{L_1} \abs{z}^2 \dz = \int_0^2 t^2 \cdot 1\dt = \left[\frac{t^3}{3}\right]_0^2 = \frac{8}{3}.
+\]
+
+\krok{Krok 3. Obliczenie całki po odcinku $L_2$ (od $2$ do $2 + 2i$) i zsumowanie}
+Parametryzacja klasy $C^1$: $z_2(t) = 2 + it$ dla $t \in [0, 2]$, skąd $z_2'(t) = i$ oraz $\abs{z_2(t)}^2 = 2^2 + t^2 = 4 + t^2$. Obliczamy całkę:
+\[
+  \int_{L_2} \abs{z}^2 \dz = \int_0^2 (4 + t^2)i\dt = i\left[4t + \frac{t^3}{3}\right]_0^2
+  = i\left(8 + \frac{8}{3}\right) = \frac{32}{3}i.
+\]
+Dodając oba wyniki, otrzymujemy:
+\[
+  \int_L \abs{z}^2 \dz = \frac{8}{3} + \frac{32}{3}i.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_L \abs{z}^2 \dz = \frac{8}{3} + \frac{32}{3}i.$
+\end{odpbox}
+
+% --- Zadanie 5.3 ---
+\begin{zadbox}{Zadanie 5.3}
+Oblicz całkę krzywoliniową
+\[
+  \int_\gamma \conj{z}^2 \dz,
+\]
+gdzie $\gamma$ jest górnym półokręgiem $\abs{z} = 2$, $\im(z) \wlr 0$, skierowanym przeciwnie do ruchu wskazówek zegara (od $2$ do $-2$).
+\end{zadbox}
+
+\krok{Krok 1. Parametryzacja półokręgu $\gamma$}
+Funkcja $f(z) = \conj{z}^2$ nie jest holomorficzna. Górny półokrąg $\gamma$ o środku w $0$ i promieniu $R = 2$, zorientowany dodatnio od $2$ do $-2$, parametryzujemy w klasie $C^1$ wzorem:
+\[
+  z(t) = 2e^{it}, \qquad t \in [0, \pi].
+\]
+Wówczas:
+\[
+  z'(t) = 2ie^{it}, \qquad \conj{z(t)} = 2e^{-it}, \qquad \conj{z(t)}^2 = 4e^{-2it}.
+\]
+
+\krok{Krok 2. Podstawienie do definicji i obliczenie całki}
+Z definicji całki krzywoliniowej zespolonej:
+\begin{align*}
+  \int_\gamma \conj{z}^2 \dz
+  &= \int_0^\pi 4e^{-2it} \cdot 2ie^{it}\dt
+  = 8i \int_0^\pi e^{-it}\dt \\
+  &= 8i \int_0^\pi (\cos t - i\sin t)\dt
+  = 8i \int_0^\pi \cos t\dt + 8 \int_0^\pi \sin t\dt.
+\end{align*}
+Obliczamy obie całki oznaczone:
+\[
+  \int_0^\pi \cos t\dt = \bigl[\sin t\bigr]_0^\pi = 0 - 0 = 0, \qquad
+  \int_0^\pi \sin t\dt = \bigl[-\cos t\bigr]_0^\pi = -(-1) - (-1) = 2.
+\]
+Stąd:
+\[
+  \int_\gamma \conj{z}^2 \dz = 8i \cdot 0 + 8 \cdot 2 = 16.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_\gamma \conj{z}^2 \dz = 16.$
+\end{odpbox}
+
+% --- Zadanie 5.4 ---
+\begin{zadbox}{Zadanie 5.4}
+Oblicz całkę krzywoliniową
+\[
+  \oint_C \im(z)\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 1} = 3$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\krok{Krok 1. Parametryzacja okręgu $C$}
+Funkcja $f(z) = \im(z)$ nie jest holomorficzna (więc mimo zamkniętego konturu nie można zastosować twierdzenia Cauchy'ego). Okrąg $C = \{z \in \C \colon \abs{z - 1} = 3\}$ skierowany dodatnio (przeciwnie do ruchu wskazówek zegara) parametryzujemy wzorem:
+\[
+  z(t) = 1 + 3e^{it} = (1 + 3\cos t) + 3i\sin t, \qquad t \in [0, 2\pi].
+\]
+Pochodna parametryzacji oraz część urojona wzdłuż okręgu wynoszą:
+\[
+  z'(t) = 3ie^{it} = 3i(\cos t + i\sin t) = -3\sin t + 3i\cos t, \qquad \im\bigl(z(t)\bigr) = 3\sin t.
+\]
+
+\krok{Krok 2. Obliczenie całki oznaczonej}
+Podstawiając do definicji całki krzywoliniowej:
+\begin{align*}
+  \oint_C \im(z)\dz
+  &= \int_0^{2\pi} (3\sin t)(-3\sin t + 3i\cos t)\dt \\
+  &= -9 \int_0^{2\pi} \sin^2 t\dt + 9i \int_0^{2\pi} \sin t \cos t\dt.
+\end{align*}
+Korzystamy ze wzorów $\sin^2 t = \frac{1 - \cos(2t)}{2}$ oraz $\sin t \cos t = \frac{1}{2}\sin(2t)$:
+\begin{align*}
+  \int_0^{2\pi} \sin^2 t\dt &= \int_0^{2\pi} \frac{1 - \cos(2t)}{2}\dt = \left[\frac{t}{2} - \frac{\sin(2t)}{4}\right]_0^{2\pi} = \pi - 0 = \pi, \\
+  \int_0^{2\pi} \sin t \cos t\dt &= \int_0^{2\pi} \frac{\sin(2t)}{2}\dt = \left[-\frac{\cos(2t)}{4}\right]_0^{2\pi} = -\frac{1}{4} + \frac{1}{4} = 0.
+\end{align*}
+Zatem:
+\[
+  \oint_C \im(z)\dz = -9 \cdot \pi + 9i \cdot 0 = -9\pi.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \im(z)\dz = -9\pi.$
+\end{odpbox}
+
+% --- Zadanie 5.5 ---
+\begin{zadbox}{Zadanie 5.5}
+Oblicz całkę krzywoliniową
+\[
+  \oint_C z\conj{z}^2 \dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z} = 2$ skierowanym zgodnie z ruchem wskazówek zegara.
+\end{zadbox}
+
+\krok{Krok 1. Parametryzacja okręgu ze skierowaniem ujemnym}
+Funkcja $f(z) = z\conj{z}^2$ nie jest holomorficzna. Okrąg $C = \{z \in \C \colon \abs{z} = 2\}$ skierowany \textbf{zgodnie} z ruchem wskazówek zegara (ujemnie) parametryzujemy wzorem klasy $C^1$:
+\[
+  z(t) = 2e^{-it}, \qquad t \in [0, 2\pi].
+\]
+(Dla $t = 0$ punkt startowy to $2$, dla $t = \frac{\pi}{2}$ mamy $-2i$, więc ruch przebiega zgodnie ze wskazówkami zegara.) Wyznaczamy pochodną i sprzężenie:
+\[
+  z'(t) = -2ie^{-it}, \qquad \conj{z(t)} = 2e^{it}, \qquad \conj{z(t)}^2 = 4e^{2it}.
+\]
+
+\krok{Krok 2. Podstawienie do definicji i obliczenie całki}
+Wyrażenie podcałkowe przyjmuje niezwykle prostą postać stałą:
+\[
+  z(t)\conj{z(t)}^2 z'(t) = (2e^{-it})(4e^{2it})(-2ie^{-it}) = -16i\, e^{(-1 + 2 - 1)it} = -16i\, e^0 = -16i.
+\]
+Całkując po przedziale $[0, 2\pi]$, otrzymujemy:
+\[
+  \oint_C z\conj{z}^2 \dz = \int_0^{2\pi} (-16i)\dt = -16i \cdot 2\pi = -32\pi i.
+\]
+
+\begin{uwagabox}[Niezależna weryfikacja na okręgu $\abs{z} = 2$]
+Na okręgu $\abs{z} = 2$ zachodzi $z\conj{z} = 4$, więc $\conj{z} = \frac{4}{z}$ oraz $z\conj{z}^2 = 4\conj{z} = \frac{16}{z}$. Ponieważ okrąg $C$ jest zorientowany ujemnie ($C = -C^+$), mamy $\oint_C \frac{16}{z}\dz = -\oint_{C^+} \frac{16}{z}\dz = -16 \cdot 2\pi i = -32\pi i$, co potwierdza wynik.
+\end{uwagabox}
+
+\begin{odpbox}
+$\displaystyle\oint_C z\conj{z}^2 \dz = -32\pi i.$
+\end{odpbox}
+
+% ======================================================================
+% SEKCJA 6
+% ======================================================================
+\section{Całki ze wzoru całkowego Cauchy'ego (i wzoru dla pochodnych)}
+
+% --- Zadanie 6.1 ---
+\begin{zadbox}{Zadanie 6.1}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{2z}}{z^2 - 4}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 2} = 1$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\krok{Krok 1. Analiza konturu i położenia punktów osobliwych}
+Kontur $C = \{z \in \C \colon \abs{z - 2} = 1\}$ jest dodatnio zorientowanym okręgiem o środku $z_c = 2$ i promieniu $R = 1$. Mianownik rozkłada się na czynniki: $z^2 - 4 = (z - 2)(z + 2)$, więc jedynymi punktami osobliwymi funkcji podcałkowej są $z_1 = 2$ oraz $z_2 = -2$. Sprawdzamy ich odległości od środka okręgu $z_c = 2$:
+\begin{itemize}
+  \item dla $z_1 = 2$: $\abs{2 - 2} = 0 < 1$, więc $z_1 = 2$ leży \textbf{wewnątrz} okręgu $C$;
+  \item dla $z_2 = -2$: $\abs{-2 - 2} = 4 > 1$, więc $z_2 = -2$ leży \textbf{na zewnątrz} okręgu $C$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=Latex]
+  \draw[->] (-3.2,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-1.6) -- (0,1.6) node[above] {$\im z$};
+  \fill[blue!8] (2,0) circle (1cm);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.2 with {\arrow{>}},mark=at position 0.7 with {\arrow{>}}}] (2,0) circle (1cm);
+  \node[blue!70!black,above right] at (2.7,0.8) {$C: \abs{z-2}=1$};
+  \fill[red!75!black] (2,0) circle (2.5pt) node[below] {$z_1=2$ (wewn.)};
+  \fill[gray!70!black] (-2,0) circle (2.5pt) node[above] {$z_2=-2$ (zewn.)};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Sprawdzenie założeń i zastosowanie wzoru całkowego Cauchy'ego}
+Zapisujemy funkcję podcałkową w postaci:
+\[
+  \frac{e^{2z}}{z^2 - 4} = \frac{g(z)}{z - 2}, \qquad \text{gdzie} \quad g(z) := \frac{e^{2z}}{z + 2}.
+\]
+Funkcja $g$ jest holomorficzna na zbiorze otwartym $\Omega = \C \setminus \{-2\}$, który zawiera domknięte koło $\overline{D(2, 1)}$ (bo $-2 \notin \overline{D(2, 1)}$). Kontur $C = \partial D(2, 1)$ jest krzywą Jordana zorientowaną dodatnio, a punkt $z_1 = 2 \in D(2, 1)$. Na mocy wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{g(z)}{z - 2}\dz = 2\pi i \, g(2).
+\]
+Obliczamy $g(2)$:
+\[
+  g(2) = \frac{e^{2\cdot 2}}{2 + 2} = \frac{e^4}{4}.
+\]
+Stąd:
+\[
+  \oint_C \frac{e^{2z}}{z^2 - 4}\dz = 2\pi i \cdot \frac{e^4}{4} = \frac{\pi i e^4}{2}.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \frac{e^{2z}}{z^2 - 4}\dz = \frac{\pi i e^4}{2}.$
+\end{odpbox}
+
+% --- Zadanie 6.2 ---
+\begin{zadbox}{Zadanie 6.2}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - 1} = 1$ skierowanym \textbf{zgodnie} z ruchem wskazówek zegara.
+\end{zadbox}
+
+\krok{Krok 1. Położenie punktów osobliwych i orientacja konturu}
+Okrąg $C$ ma środek $z_c = 1$ i promień $R = 1$, lecz jest skierowany \textbf{ujemnie} (zgodnie z ruchem wskazówek zegara). Oznaczmy przez $C^+$ ten sam okrąg skierowany dodatnio (przeciwnie do ruchu wskazówek zegara); wówczas $\oint_C = -\oint_{C^+}$.
+
+Miejsca zerowe mianownika to $z_1 = 1$ oraz $z_2 = -1$. Sprawdzamy ich odległości od środka $z_c = 1$:
+\begin{itemize}
+  \item dla $z_1 = 1$: $\abs{1 - 1} = 0 < 1$, więc $z_1 = 1$ leży \textbf{wewnątrz} koła $D(1, 1)$;
+  \item dla $z_2 = -1$: $\abs{-1 - 1} = 2 > 1$, więc $z_2 = -1$ leży \textbf{na zewnątrz} domkniętego koła $\overline{D(1, 1)}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Latex]
+  \draw[->] (-2.4,0) -- (2.9,0) node[right] {$\re z$};
+  \draw[->] (0,-1.4) -- (0,1.5) node[above] {$\im z$};
+  \fill[blue!8] (1,0) circle (1cm);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.2 with {\arrow{<}},mark=at position 0.7 with {\arrow{<}}}] (1,0) circle (1cm);
+  \node[blue!70!black,above right,font=\small] at (1.7,0.75) {$C$ (zgodnie z wsk.)};
+  \fill[red!75!black] (1,0) circle (2.2pt);
+  \node[red!75!black,font=\scriptsize,align=center] at (1,-0.45) {$z_1=1$\\(wewn.)};
+  \fill[gray!70!black] (-1,0) circle (2.2pt);
+  \node[gray!70!black,font=\scriptsize,align=center] at (-1.15,0.48) {$z_2=-1$\\(zewn.)};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Zastosowanie wzoru całkowego Cauchy'ego dla pierwszej pochodnej}
+Zapisujemy funkcję podcałkową jako:
+\[
+  \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)} = \frac{g(z)}{(z - 1)^{1+1}}, \qquad \text{gdzie} \quad g(z) := \frac{\sin(\pi z)}{z + 1}.
+\]
+Funkcja $g$ jest holomorficzna na zbiorze otwartym $\Omega = \C \setminus \{-1\}$, zawierającym domknięte koło $\overline{D(1, 1)}$. Stosujemy uogólniony wzór całkowy Cauchy'ego (dla $n = 1$ i konturu $C^+$), pamiętając o znaku minus wynikającym z ujemnej orientacji $C$:
+\[
+  \oint_C \frac{g(z)}{(z - 1)^2}\dz = -\oint_{C^+} \frac{g(z)}{(z - 1)^2}\dz = -\frac{2\pi i}{1!}\, g'(1) = -2\pi i\, g'(1).
+\]
+
+\krok{Krok 3. Obliczenie pochodnej $g'(1)$ i wartości całki}
+Różniczkujemy $g(z) = \frac{\sin(\pi z)}{z + 1}$ ze wzoru na pochodną ilorazu (dla $z \neq -1$):
+\[
+  g'(z) = \frac{\pi\cos(\pi z)(z + 1) - \sin(\pi z)}{(z + 1)^2}.
+\]
+Podstawiając $z = 1$ (mamy $\cos(\pi) = -1$ oraz $\sin(\pi) = 0$):
+\[
+  g'(1) = \frac{\pi(-1)(1 + 1) - 0}{(1 + 1)^2} = \frac{-2\pi}{4} = -\frac{\pi}{2}.
+\]
+Ostatecznie:
+\[
+  \oint_C \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)}\dz = -2\pi i \cdot \left(-\frac{\pi}{2}\right) = \pi^2 i.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \frac{\sin(\pi z)}{(z - 1)^2 (z + 1)}\dz = \pi^2 i.$
+\end{odpbox}
+
+% --- Zadanie 6.3 ---
+\begin{zadbox}{Zadanie 6.3}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{iz}}{(z - i)^3 (z + 2i)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z - i} = 2$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\krok{Krok 1. Analiza położenia punktów osobliwych względem konturu $C$}
+Kontur $C = \{z \in \C \colon \abs{z - i} = 2\}$ jest dodatnio zorientowanym okręgiem o środku $z_c = i$ i promieniu $R = 2$. Miejsca zerowe mianownika to $z_1 = i$ oraz $z_2 = -2i$:
+\begin{itemize}
+  \item dla $z_1 = i$: $\abs{i - i} = 0 < 2$, więc $z_1 = i$ leży \textbf{wewnątrz} koła $D(i, 2)$;
+  \item dla $z_2 = -2i$: $\abs{-2i - i} = \abs{-3i} = 3 > 2$, więc $z_2 = -2i$ leży \textbf{na zewnątrz} koła $\overline{D(i, 2)}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68,>=Latex]
+  \draw[->] (-3.2,0) -- (3.2,0) node[right] {$\re z$};
+  \draw[->] (0,-2.8) -- (0,3.6) node[above] {$\im z$};
+  \fill[blue!8] (0,1) circle (2cm);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.18 with {\arrow{>}},mark=at position 0.68 with {\arrow{>}}}] (0,1) circle (2cm);
+  \node[blue!70!black,above right] at (1.5,2.5) {$C: \abs{z-i}=2$};
+  \fill[red!75!black] (0,1) circle (2.8pt) node[right] {$z_1=i$ (wewn.)};
+  \fill[gray!70!black] (0,-2) circle (2.8pt) node[right] {$z_2=-2i$ (zewn.)};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Zastosowanie wzoru całkowego Cauchy'ego dla drugiej pochodnej}
+Zapisujemy funkcję podcałkową jako:
+\[
+  \frac{e^{iz}}{(z - i)^3 (z + 2i)} = \frac{g(z)}{(z - i)^{2+1}}, \qquad \text{gdzie} \quad g(z) := \frac{e^{iz}}{z + 2i}.
+\]
+Funkcja $g$ jest holomorficzna na zbiorze otwartym $\Omega = \C \setminus \{-2i\} \supset \overline{D(i, 2)}$. Ponieważ $C = \partial D(i, 2)$ jest dodatnio zorientowanym okręgiem, z uogólnionego wzoru całkowego Cauchy'ego dla $n = 2$ mamy:
+\[
+  \oint_C \frac{g(z)}{(z - i)^3}\dz = \frac{2\pi i}{2!}\, g''(i) = \pi i\, g''(i).
+\]
+
+\krok{Krok 3. Obliczenie $g''(i)$ ze wzoru Leibniza i wartości całki}
+Zapiszmy $g(z) = h(z)\,p(z)$, gdzie $h(z) = e^{iz}$ oraz $p(z) = (z + 2i)^{-1}$. Obliczamy kolejno pochodne obu czynników:
+\begin{align*}
+  h(z) &= e^{iz}, & h'(z) &= ie^{iz}, & h''(z) &= i^2 e^{iz} = -e^{iz}, \\
+  p(z) &= (z + 2i)^{-1}, & p'(z) &= -(z + 2i)^{-2}, & p''(z) &= 2(z + 2i)^{-3}.
+\end{align*}
+Wyznaczamy wartości w punkcie $z = i$ (gdzie $i\cdot i = -1$, więc $e^{i\cdot i} = e^{-1}$, oraz $z + 2i = 3i$):
+\begin{align*}
+  h(i) &= e^{-1}, & h'(i) &= i e^{-1}, & h''(i) &= -e^{-1}, \\
+  p(i) &= \frac{1}{3i} = -\frac{i}{3}, & p'(i) &= -\frac{1}{(3i)^2} = \frac{1}{9}, & p''(i) &= \frac{2}{(3i)^3} = \frac{2}{-27i} = \frac{2i}{27}.
+\end{align*}
+Ze wzoru Leibniza $g''(i) = h''(i)p(i) + 2h'(i)p'(i) + h(i)p''(i)$ otrzymujemy:
+\begin{align*}
+  g''(i) &= (-e^{-1})\!\left(-\frac{i}{3}\right) + 2(i e^{-1})\!\left(\frac{1}{9}\right) + (e^{-1})\!\left(\frac{2i}{27}\right) \\
+  &= i e^{-1}\left(\frac{1}{3} + \frac{2}{9} + \frac{2}{27}\right)
+  = i e^{-1}\cdot\frac{9 + 6 + 2}{27} = \frac{17i}{27e}.
+\end{align*}
+Mnożąc przez $\pi i$ (pamiętając, że $i^2 = -1$):
+\[
+  \oint_C \frac{e^{iz}}{(z - i)^3 (z + 2i)}\dz = \pi i \cdot \frac{17i}{27e} = -\frac{17\pi}{27e}.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \frac{e^{iz}}{(z - i)^3 (z + 2i)}\dz = -\frac{17\pi}{27e}.$
+\end{odpbox}
+
+% --- Zadanie 6.4 ---
+\begin{zadbox}{Zadanie 6.4}
+Oblicz całkę ze wzoru całkowego Cauchy'ego:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz,
+\]
+gdzie $C$ jest okręgiem $\abs{z} = 2$ skierowanym przeciwnie do ruchu wskazówek zegara.
+\end{zadbox}
+
+\krok{Krok 1. Położenie punktów osobliwych}
+Kontur $C = \{z \in \C \colon \abs{z} = 2\}$ jest dodatnio zorientowanym okręgiem o środku w $0$ i promieniu $R = 2$. Mianownik zeruje się w punktach $z_1 = i$ oraz $z_2 = -i$. Sprawdzamy ich moduły:
+\[
+  \abs{i} = 1 < 2, \qquad \abs{-i} = 1 < 2.
+\]
+Oba punkty osobliwe $z_1 = i$ oraz $z_2 = -i$ leżą \textbf{wewnątrz} okręgu $C$. Nie możemy więc od razu wyłączyć jednego czynnika do holomorficznej funkcji $g(z)$ na całym $\overline{D(0, 2)}$ — najpierw rozdzielimy bieguny przez rozkład na ułamki proste.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=Latex]
+  \draw[->] (-2.8,0) -- (2.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.6) -- (0,2.6) node[above] {$\im z$};
+  \fill[blue!8] (0,0) circle (2cm);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.18 with {\arrow{>}},mark=at position 0.68 with {\arrow{>}}}] (0,0) circle (2cm);
+  \node[blue!70!black,above right] at (1.4,1.5) {$C: \abs{z}=2$};
+  \fill[red!75!black] (0,1) circle (2.6pt) node[right] {$z_1=i$ (wewn.)};
+  \fill[red!75!black] (0,-1) circle (2.6pt) node[right] {$z_2=-i$ (wewn.)};
+\end{tikzpicture}
+\end{center}
+
+\krok{Krok 2. Rozkład na ułamki proste i dwukrotne zastosowanie wzoru całkowego Cauchy'ego}
+Dla każdego $z \in \C \setminus \{i, -i\}$ zachodzi rozkład:
+\[
+  \frac{1}{(z - i)(z + i)} = \frac{1}{2i}\left(\frac{1}{z - i} - \frac{1}{z + i}\right),
+\]
+ponieważ $\frac{1}{z-i} - \frac{1}{z+i} = \frac{(z+i) - (z-i)}{(z-i)(z+i)} = \frac{2i}{(z-i)(z+i)}$. Z liniowości całki krzywoliniowej otrzymujemy:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz
+  = \frac{1}{2i} \oint_C \frac{e^{\frac{\pi}{2} z}}{z - i}\dz
+  - \frac{1}{2i} \oint_C \frac{e^{\frac{\pi}{2} z}}{z + i}\dz.
+\]
+Funkcja $g(z) = e^{\frac{\pi}{2} z}$ jest funkcją całkowitą, więc jest holomorficzna w szczególności na zbiorze otwartym zawierającym $\overline{D(0, 2)}$. Ponieważ $i \in D(0, 2)$, $-i \in D(0, 2)$, a okrąg $C$ jest skierowany dodatnio, do obu całek stosujemy wzór całkowy Cauchy'ego:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{z - i}\dz = 2\pi i \, e^{\frac{\pi}{2} i}, \qquad
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{z + i}\dz = 2\pi i \, e^{-\frac{\pi}{2} i}.
+\]
+
+\krok{Krok 3. Obliczenie końcowej wartości}
+Korzystając ze wzoru Eulera, mamy $e^{i\frac{\pi}{2}} = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2} = i$ oraz $e^{-i\frac{\pi}{2}} = -i$. Podstawiając do poprzedniej równości:
+\[
+  \oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz
+  = \frac{1}{2i}\bigl(2\pi i \cdot i - 2\pi i \cdot (-i)\bigr)
+  = \pi\bigl(i - (-i)\bigr) = 2\pi i.
+\]
+
+\begin{odpbox}
+$\displaystyle\oint_C \frac{e^{\frac{\pi}{2} z}}{(z - i)(z + i)}\dz = 2\pi i.$
+\end{odpbox}
+
+% ======================================================================
+% SEKCJA 7
+% ======================================================================
+\section{Rozwinięcia w szereg Laurenta w zadanych pierścieniach}
+
+% --- Zadanie 7.1 ---
+\begin{zadbox}{Zadanie 7.1}
+Rozwiń funkcję $f(z)$ w szereg Laurenta na pierścieniu $P$:
+\[
+  f(z) = \frac{5z - 1}{(z - 1)(z + 4)}, \qquad P \colon 1 < \abs{z} < 4.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Holomorficzność na pierścieniu i rozkład na ułamki proste}
+Jedynymi biegunami funkcji wymiernej $f$ są punkty $z_1 = 1$ (o module $\abs{1} = 1$) oraz $z_2 = -4$ (o module $\abs{-4} = 4$). Na otwartym pierścieniu $P = \{z \in \C \colon 1 < \abs{z} < 4\}$ funkcja $f$ jest holomorficzna, więc na mocy twierdzenia Laurenta ma jednoznaczne rozwinięcie w szereg Laurenta o środku w $z_0 = 0$, zbieżne niemal jednostajnie w całym $P$.
+
+Rozkładamy $f(z)$ na ułamki proste:
+\[
+  \frac{5z - 1}{(z - 1)(z + 4)} = \frac{A}{z - 1} + \frac{B}{z + 4}
+  \iff 5z - 1 = A(z + 4) + B(z - 1).
+\]
+Podstawiając kolejno $z = 1$ oraz $z = -4$:
+\begin{itemize}
+  \item dla $z = 1$: $5(1) - 1 = A(5) \implies 4 = 5A \implies A = \dfrac{4}{5}$;
+  \item dla $z = -4$: $5(-4) - 1 = B(-5) \implies -21 = -5B \implies B = \dfrac{21}{5}$.
+\end{itemize}
+Sprawdzenie: $\frac{4}{5}(z + 4) + \frac{21}{5}(z - 1) = \frac{25z - 5}{5} = 5z - 1$. Zatem:
+\[
+  f(z) = \frac{4}{5} \cdot \frac{1}{z - 1} + \frac{21}{5} \cdot \frac{1}{z + 4}.
+\]
+
+\krok{Krok 2. Rozwinięcie każdego ułamka w szereg geometryczny na $P$}
+Korzystamy ze wzoru $\frac{1}{1 - q} = \sum_{n=0}^{\infty} q^n$, zbieżnego dla $\abs{q} < 1$. W pierścieniu $P$ zachodzą jednocześnie nierówności $\abs{z} > 1$ oraz $\abs{z} < 4$.
+
+\textbf{Pierwszy składnik} (korzystamy z $\abs{z} > 1 \iff \abs{\frac{1}{z}} < 1$):
+\[
+  \frac{1}{z - 1} = \frac{1}{z\left(1 - \frac{1}{z}\right)}
+  = \frac{1}{z} \sum_{n=0}^{\infty} \left(\frac{1}{z}\right)^n
+  = \sum_{n=0}^{\infty} z^{-n-1}
+  = \sum_{k=1}^{\infty} z^{-k} \qquad (\text{podstawienie } k = n + 1).
+\]
+
+\textbf{Drugi składnik} (korzystamy z $\abs{z} < 4 \iff \abs{-\frac{z}{4}} < 1$):
+\[
+  \frac{1}{z + 4} = \frac{1}{4\left(1 - \left(-\frac{z}{4}\right)\right)}
+  = \frac{1}{4} \sum_{n=0}^{\infty} \left(-\frac{z}{4}\right)^n
+  = \sum_{n=0}^{\infty} \frac{(-1)^n}{4^{n+1}}\, z^n.
+\]
+
+\krok{Krok 3. Złożenie szeregu Laurenta}
+Na pierścieniu $P = \{z \in \C \colon 1 < \abs{z} < 4\}$ oba szeregi są zbieżne jednocześnie, więc ich kombinacja liniowa daje szukane rozwinięcie:
+\[
+  f(z) = \frac{4}{5}\sum_{k=1}^{\infty} z^{-k} + \frac{21}{5}\sum_{n=0}^{\infty} \frac{(-1)^n}{4^{n+1}}\, z^n.
+\]
+
+\begin{odpbox}
+Dla każdego $z \in P = \setof{z \in \C}{1 < \abs{z} < 4}$:
+\[
+  f(z) = \sum_{k=1}^{\infty} \frac{4}{5}\, z^{-k} + \sum_{n=0}^{\infty} \frac{21 (-1)^n}{5 \cdot 4^{n+1}}\, z^n.
+\]
+\end{odpbox}
+
+% --- Zadanie 7.2 ---
+\begin{zadbox}{Zadanie 7.2}
+Rozwiń funkcję $f(z)$ w szereg Laurenta na pierścieniu $P$:
+\[
+  f(z) = \frac{2z + 3}{(z + 1)(z - 3)}, \qquad P \colon \abs{z} > 3.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Holomorficzność na $P$ i rozkład na ułamki proste}
+Bieguny funkcji $f$ to $z_1 = -1$ ($\abs{-1} = 1$) oraz $z_2 = 3$ ($\abs{3} = 3$). Oba leżą poza otwartym pierścieniem zewnętrznym $P = \{z \in \C \colon 3 < \abs{z} < \infty\}$, więc $f$ jest holomorficzna na $P$ i posiada tam jednoznaczny szereg Laurenta o środku w $0$.
+
+Rozkładamy $f(z)$ na ułamki proste:
+\[
+  \frac{2z + 3}{(z + 1)(z - 3)} = \frac{A}{z + 1} + \frac{B}{z - 3}
+  \iff 2z + 3 = A(z - 3) + B(z + 1).
+\]
+Podstawiając $z = -1$ i $z = 3$:
+\begin{itemize}
+  \item dla $z = -1$: $2(-1) + 3 = A(-4) \implies 1 = -4A \implies A = -\dfrac{1}{4}$;
+  \item dla $z = 3$: $2(3) + 3 = B(4) \implies 9 = 4B \implies B = \dfrac{9}{4}$.
+\end{itemize}
+Sprawdzenie: $-\frac{1}{4}(z - 3) + \frac{9}{4}(z + 1) = \frac{8z + 12}{4} = 2z + 3$. Zatem:
+\[
+  f(z) = -\frac{1}{4} \cdot \frac{1}{z + 1} + \frac{9}{4} \cdot \frac{1}{z - 3}.
+\]
+
+\krok{Krok 2. Rozwinięcie obu składników w szeregi o potęgach ujemnych}
+Dla każdego $z \in P$ mamy $\abs{z} > 3$, skąd jednocześnie zachodzą dwie nierówności: $\abs{-\frac{1}{z}} < \frac{1}{3} < 1$ oraz $\abs{\frac{3}{z}} < 1$. Oba ułamki rozwijamy więc w szeregi geometryczne o ujemnych potęgach $z$:
+\begin{align*}
+  \frac{1}{z + 1} &= \frac{1}{z\left(1 - \left(-\frac{1}{z}\right)\right)}
+  = \frac{1}{z} \sum_{n=0}^{\infty} \left(-\frac{1}{z}\right)^n
+  = \sum_{n=0}^{\infty} (-1)^n z^{-n-1}
+  = \sum_{k=1}^{\infty} (-1)^{k-1} z^{-k}, \\[6pt]
+  \frac{1}{z - 3} &= \frac{1}{z\left(1 - \frac{3}{z}\right)}
+  = \frac{1}{z} \sum_{n=0}^{\infty} \left(\frac{3}{z}\right)^n
+  = \sum_{n=0}^{\infty} 3^n z^{-n-1}
+  = \sum_{k=1}^{\infty} 3^{k-1} z^{-k},
+\end{align*}
+gdzie w obu sumach podstawiliśmy $k = n + 1$.
+
+\krok{Krok 3. Połączenie szeregów w jedną sumę}
+Dla $\abs{z} > 3$ łączymy oba szeregi (zauważając, że $-(-1)^{k-1} = (-1)^k$ oraz $9 \cdot 3^{k-1} = 3^{k+1}$):
+\[
+  f(z) = \sum_{k=1}^{\infty} \left(-\frac{1}{4}(-1)^{k-1} + \frac{9}{4}\cdot 3^{k-1}\right) z^{-k}
+  = \sum_{k=1}^{\infty} \frac{3^{k+1} + (-1)^k}{4}\, z^{-k}.
+\]
+Część regularna szeregu Laurenta jest równa zeru (ponieważ $\lim_{z\to\infty} f(z) = 0$).
+
+\begin{odpbox}
+Dla każdego $z \in P = \setof{z \in \C}{\abs{z} > 3}$:
+\[
+  f(z) = \sum_{k=1}^{\infty} \frac{3^{k+1} + (-1)^k}{4}\, z^{-k}.
+\]
+\end{odpbox}
+
+% --- Zadanie 7.3 ---
+\begin{zadbox}{Zadanie 7.3}
+Rozwiń funkcję $f(z)$ w szereg Laurenta o środku w punkcie $z_0 = 1$ na pierścieniu $P$:
+\[
+  f(z) = \frac{1}{(z - 2)(z + 3)}, \qquad P \colon 1 < \abs{z - 1} < 4.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Przesunięcie zmiennej do środka $z_0 = 1$ i rozkład na ułamki proste}
+Wprowadzamy nową zmienną $w := z - 1$, skąd $z = w + 1$. Pierścień $P$ odpowiada w zmiennej $w$ pierścieniowi $1 < \abs{w} < 4$, natomiast czynniki mianownika przyjmują postać:
+\[
+  z - 2 = (w + 1) - 2 = w - 1, \qquad z + 3 = (w + 1) + 3 = w + 4.
+\]
+Funkcja $f$ ma zatem w zmiennej $w$ bieguny $w_1 = 1$ ($\abs{w_1} = 1$) oraz $w_2 = -4$ ($\abs{w_2} = 4$), a na otwartym pierścieniu $1 < \abs{w} < 4$ jest holomorficzna. Rozkładamy na ułamki proste:
+\[
+  \frac{1}{(w - 1)(w + 4)} = \frac{A}{w - 1} + \frac{B}{w + 4}
+  \iff 1 = A(w + 4) + B(w - 1).
+\]
+Podstawiając $w = 1$ dostajemy $1 = 5A \implies A = \frac{1}{5}$; podstawiając $w = -4$ dostajemy $1 = -5B \implies B = -\frac{1}{5}$. Zatem:
+\[
+  f(w + 1) = \frac{1}{5}\cdot\frac{1}{w - 1} - \frac{1}{5}\cdot\frac{1}{w + 4}.
+\]
+
+\krok{Krok 2. Rozwinięcie każdego składnika w szereg geometryczny dla $1 < \abs{w} < 4$}
+Dla $1 < \abs{w} < 4$ mamy $\abs{\frac{1}{w}} < 1$ oraz $\abs{-\frac{w}{4}} < 1$:
+\begin{align*}
+  \frac{1}{w - 1} &= \frac{1}{w\left(1 - \frac{1}{w}\right)} = \frac{1}{w}\sum_{n=0}^{\infty} w^{-n} = \sum_{k=1}^{\infty} w^{-k} && (\abs{w} > 1), \\[6pt]
+  \frac{1}{w + 4} &= \frac{1}{4\left(1 - \left(-\frac{w}{4}\right)\right)} = \frac{1}{4}\sum_{n=0}^{\infty} \left(-\frac{w}{4}\right)^n = \sum_{n=0}^{\infty} \frac{(-1)^n}{4^{n+1}}\, w^n && (\abs{w} < 4).
+\end{align*}
+
+\krok{Krok 3. Powrót do zmiennej $z$ ($w = z - 1$)}
+Łącząc oba szeregi i podstawiając $w = z - 1$, otrzymujemy jednoznaczne rozwinięcie Laurenta na pierścieniu $P$:
+\[
+  f(z) = \frac{1}{5}\sum_{k=1}^{\infty} (z - 1)^{-k} - \frac{1}{5}\sum_{n=0}^{\infty} \frac{(-1)^n}{4^{n+1}}\,(z - 1)^n.
+\]
+
+\begin{odpbox}
+Dla każdego $z \in P = \setof{z \in \C}{1 < \abs{z - 1} < 4}$:
+\[
+  f(z) = \sum_{k=1}^{\infty} \frac{1}{5}\,(z - 1)^{-k} - \sum_{n=0}^{\infty} \frac{(-1)^n}{5 \cdot 4^{n+1}}\,(z - 1)^n.
+\]
+\end{odpbox}
+
+% --- Zadanie 7.4 ---
+\begin{zadbox}{Zadanie 7.4}
+Rozwiń funkcję $f(z)$ w szereg Laurenta o środku w punkcie $z_0 = -2$ na pierścieniu $P$:
+\[
+  f(z) = \frac{z}{(z + 2)^2 (z - 3)}, \qquad P \colon 0 < \abs{z + 2} < 5.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Przesunięcie zmiennej do środka $z_0 = -2$ i sprawdzenie holomorficzności}
+Podstawiamy $w := z + 2$, czyli $z = w - 2$. Pierścień $P$ (koło nakłute) przechodzi na $0 < \abs{w} < 5$, a funkcja przyjmuje postać:
+\[
+  f(w - 2) = \frac{w - 2}{w^2 (w - 5)}.
+\]
+Bieguny tej funkcji leżą w $w_1 = 0$ oraz $w_2 = 5$, więc na pierścieniu $0 < \abs{w} < 5$ funkcja jest holomorficzna i ma jednoznaczny szereg Laurenta o środku w $w = 0$ (czyli $z_0 = -2$).
+
+\krok{Krok 2. Rozkład na ułamki proste względem zmiennej $w$}
+Zapisujemy rozkład:
+\[
+  \frac{w - 2}{w^2 (w - 5)} = \frac{A}{w} + \frac{B}{w^2} + \frac{C}{w - 5}
+  \iff w - 2 = A w(w - 5) + B(w - 5) + C w^2.
+\]
+Wyznaczamy stałe $A, B, C$:
+\begin{itemize}
+  \item dla $w = 0$: $-2 = -5B \implies B = \dfrac{2}{5}$;
+  \item dla $w = 5$: $3 = 25C \implies C = \dfrac{3}{25}$;
+  \item porównując współczynniki przy $w^2$: $0 = A + C \implies A = -C = -\dfrac{3}{25}$.
+\end{itemize}
+Sprawdzenie dla współczynnika przy $w^1$: $-5A + B = \frac{15}{25} + \frac{2}{5} = \frac{3}{5} + \frac{2}{5} = 1$ (zgadza się z $w - 2$). Zatem:
+\[
+  \frac{w - 2}{w^2 (w - 5)} = \frac{2}{5}\, w^{-2} - \frac{3}{25}\, w^{-1} + \frac{3}{25}\cdot\frac{1}{w - 5}.
+\]
+
+\krok{Krok 3. Rozwinięcie w szereg geometryczny i powrót do zmiennej $z$}
+Pierwsze dwa wyrazy stanowią już kompletną część główną szeregu Laurenta. Dla trzeciego składnika w obszarze $0 < \abs{w} < 5$ zachodzi $\abs{\frac{w}{5}} < 1$, więc rozwijamy go w szereg geometryczny:
+\[
+  \frac{1}{w - 5} = -\frac{1}{5\left(1 - \frac{w}{5}\right)} = -\frac{1}{5}\sum_{n=0}^{\infty} \left(\frac{w}{5}\right)^n
+  = -\sum_{n=0}^{\infty} \frac{w^n}{5^{n+1}}.
+\]
+Mnożąc przez $\frac{3}{25} = \frac{3}{5^2}$ i podstawiając z powrotem $w = z + 2$, otrzymujemy:
+\[
+  f(z) = \frac{2}{5}\,(z + 2)^{-2} - \frac{3}{25}\,(z + 2)^{-1} - \sum_{n=0}^{\infty} \frac{3}{5^{n+3}}\,(z + 2)^n.
+\]
+
+\begin{odpbox}
+Dla każdego $z \in P = \setof{z \in \C}{0 < \abs{z + 2} < 5}$:
+\[
+  f(z) = \frac{2}{5}\,(z + 2)^{-2} - \frac{3}{25}\,(z + 2)^{-1} - \sum_{n=0}^{\infty} \frac{3}{5^{n+3}}\,(z + 2)^n.
+\]
+\end{odpbox}
+
+% ======================================================================
+% SEKCJA 8
+% ======================================================================
+\section{Punkty osobliwe, ich klasyfikacja i obliczanie residuów}
+
+% --- Zadanie 8.1 ---
+\begin{zadbox}{Zadanie 8.1}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{\sin(\pi z)}{z(z - 1)^2 (2z - 1)},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie izolowanych punktów osobliwych w $\C$}
+Licznik $h(z) = \sin(\pi z)$ i mianownik $m(z) = z(z - 1)^2(2z - 1)$ są funkcjami całkowitymi. Funkcja $f$ jest więc holomorficzna wszędzie poza miejscami zerowymi mianownika, tj. w $\C \setminus \{0, \frac{1}{2}, 1\}$. Jej jedynymi punktami osobliwymi w $\C$ są punkty izolowane:
+\[
+  z_1 = 0, \qquad z_2 = 1, \qquad z_3 = \frac{1}{2}.
+\]
+
+\krok{Krok 2. Klasyfikacja i residuum w punkcie $z_1 = 0$}
+Mianownik ma w $z_1 = 0$ zero jednokrotne (bo pozostałe czynniki dają $(0-1)^2(-1) = -1 \neq 0$). Licznik $h(z) = \sin(\pi z)$ również zeruje się w $0$, przy czym $h'(0) = \pi\cos(0) = \pi \neq 0$, więc ma w $0$ zero jednokrotne. Obliczamy granicę:
+\[
+  \lim_{z \to 0} f(z) = \lim_{z \to 0} \frac{\sin(\pi z)}{z} \cdot \frac{1}{(z - 1)^2 (2z - 1)}
+  = \pi \cdot \frac{1}{(-1)^2 \cdot (-1)} = -\pi \in \C.
+\]
+Ponieważ istnieje skończona granica $\lim_{z\to 0} f(z)$, punkt $z_1 = 0$ jest \textbf{punktem osobliwym usuwalnym}. W rozwinięciu Laurenta w otoczeniu $0$ nie występują ujemne potęgi $z$, a zatem:
+\[
+  \Res_{z=0} f = 0.
+\]
+
+\krok{Krok 3. Klasyfikacja i residuum w punkcie $z_2 = 1$}
+Mianownik ma w $z_2 = 1$ zero dwukrotne $(z - 1)^2$. Sprawdzamy krotność zera licznika $h(z) = \sin(\pi z)$ w punkcie $z_2 = 1$:
+\[
+  h(1) = \sin(\pi) = 0, \qquad h'(1) = \pi\cos(\pi) = -\pi \neq 0,
+\]
+zatem licznik ma w $z_2 = 1$ zero jednokrotne. Różnica krotności zer mianownika i licznika wynosi $2 - 1 = 1$, więc punkt $z_2 = 1$ jest \textbf{biegunem prostym (rzędu 1)}. Potwierdzamy to i jednocześnie wyznaczamy residuum ze wzoru dla bieguna prostego (używając $\sin(\pi z) = \sin(\pi(z-1) + \pi) = -\sin(\pi(z-1))$):
+\begin{align*}
+  \Res_{z=1} f &= \lim_{z \to 1} (z - 1) f(z)
+  = \lim_{z \to 1} \frac{\sin(\pi z)}{z - 1} \cdot \frac{1}{z(2z - 1)} \\
+  &= \lim_{z \to 1} \left(-\frac{\sin(\pi(z - 1))}{z - 1}\right) \cdot \frac{1}{1 \cdot (2 \cdot 1 - 1)}
+  = (-\pi) \cdot 1 = -\pi \neq 0.
+\end{align*}
+
+\krok{Krok 4. Klasyfikacja i residuum w punkcie $z_3 = \frac{1}{2}$}
+Mianownik $m(z) = 2z(z - 1)^2\bigl(z - \frac{1}{2}\bigr)$ ma w punkcie $z_3 = \frac{1}{2}$ zero jednokrotne. Licznik w tym punkcie nie zeruje się:
+\[
+  h\!\left(\frac{1}{2}\right) = \sin\!\left(\frac{\pi}{2}\right) = 1 \neq 0.
+\]
+Zatem $z_3 = \frac{1}{2}$ jest \textbf{biegunem prostym (rzędu 1)}. Obliczamy residuum:
+\[
+  \Res_{z=\frac{1}{2}} f = \lim_{z \to \frac{1}{2}} \left(z - \frac{1}{2}\right) f(z)
+  = \lim_{z \to \frac{1}{2}} \frac{\sin(\pi z)}{2z(z - 1)^2}
+  = \frac{\sin(\frac{\pi}{2})}{2 \cdot \frac{1}{2} \cdot \left(\frac{1}{2} - 1\right)^2}
+  = \frac{1}{1 \cdot \frac{1}{4}} = 4.
+\]
+
+\begin{odpbox}
+Punkty osobliwe funkcji $f$ w $\C$:
+\begin{itemize}
+  \item $z_1 = 0$ --- punkt osobliwy usuwalny, $\displaystyle\Res_{z=0} f = 0$,
+  \item $z_2 = 1$ --- biegun prosty (rzędu $1$), $\displaystyle\Res_{z=1} f = -\pi$,
+  \item $z_3 = \frac{1}{2}$ --- biegun prosty (rzędu $1$), $\displaystyle\Res_{z=\frac{1}{2}} f = 4$.
+\end{itemize}
+\end{odpbox}
+
+% --- Zadanie 8.2 ---
+\begin{zadbox}{Zadanie 8.2}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{e^z (1 - \cos z)}{z^4},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie punktów osobliwych w $\C$}
+Licznik $h(z) = e^z(1 - \cos z)$ oraz mianownik $z^4$ są funkcjami całkowitymi. Jedynym punktem osobliwym funkcji $f$ w $\C$ jest zatem punkt izolowany $z_0 = 0$.
+
+\krok{Krok 2. Rozwinięcie w szereg Laurenta w otoczeniu $z_0 = 0$}
+Aby jednocześnie dokładnie ustalić rząd osobliwości i wyznaczyć residuum, rozwijamy czynniki licznika w szeregi Taylora w punkcie $z_0 = 0$ (zbieżne na całym $\C$):
+\begin{align*}
+  e^z &= 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots = 1 + z + \frac{1}{2}z^2 + O(z^3), \\
+  1 - \cos z &= 1 - \left(1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \dots\right) = \frac{1}{2}z^2 - \frac{1}{24}z^4 + O(z^6).
+\end{align*}
+Mnożymy oba szeregi (zbieżne bezwzględnie na całym $\C$), grupując kolejne potęgi $z$:
+\begin{align*}
+  e^z (1 - \cos z)
+  &= \left(1 + z + \frac{1}{2}z^2 + O(z^3)\right)\left(\frac{1}{2}z^2 - \frac{1}{24}z^4 + O(z^6)\right) \\
+  &= \frac{1}{2}z^2 + \frac{1}{2}z^3 + \left(\frac{1}{4} - \frac{1}{24}\right)z^4 + O(z^5) \\
+  &= \frac{1}{2}z^2 + \frac{1}{2}z^3 + \frac{5}{24}z^4 + O(z^5).
+\end{align*}
+Dzieląc wyraz po wyrazie przez $z^4$ (dla $z \in \C \setminus \{0\}$), otrzymujemy rozwinięcie Laurenta funkcji $f$ wokół $z_0 = 0$:
+\[
+  f(z) = \frac{1}{2}\, z^{-2} + \frac{1}{2}\, z^{-1} + \frac{5}{24} + O(z).
+\]
+
+\krok{Krok 3. Klasyfikacja punktu osobliwego i odczytanie residuum}
+Najniższą ujemną potęgą $z$ z niezerowym współczynnikiem w szeregu Laurenta jest $z^{-2}$ (ze współczynnikiem $c_{-2} = \frac{1}{2} \neq 0$). Oznacza to, że punkt $z_0 = 0$ jest \textbf{biegunem rzędu 2} (a nie rzędu $4$, gdyż czynnik $1 - \cos z$ ma w zerze pierwiastek dwukrotny). Residuum jest równe współczynnikowi $c_{-1}$ przy $z^{-1}$:
+\[
+  \Res_{z=0} f = c_{-1} = \frac{1}{2}.
+\]
+
+\begin{odpbox}
+Jedynym punktem osobliwym funkcji $f$ w $\C$ jest $z_0 = 0$ --- \textbf{biegun rzędu $2$}, oraz $\displaystyle\Res_{z=0} f = \frac{1}{2}$.
+\end{odpbox}
+
+% --- Zadanie 8.3 ---
+\begin{zadbox}{Zadanie 8.3}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = \frac{e^z}{(z - 1)^3 (z + 1)},
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie i klasyfikacja punktów osobliwych w $\C$}
+Licznik $e^z$ nie zeruje się w żadnym punkcie płaszczyzny zespolonej $\C$ ($e^z \neq 0$ dla każdego $z \in \C$). Mianownik $(z - 1)^3(z + 1)$ ma zero trzykrotne w $z_1 = 1$ oraz zero jednokrotne w $z_2 = -1$. Zatem jedynymi punktami osobliwymi funkcji $f$ w $\C$ są:
+\begin{itemize}
+  \item $z_1 = 1$ --- \textbf{biegun rzędu 3} (potrójny),
+  \item $z_2 = -1$ --- \textbf{biegun prosty (rzędu 1)}.
+\end{itemize}
+
+\krok{Krok 2. Obliczenie residuum w biegunie prostym $z_2 = -1$}
+Korzystamy ze wzoru na residuum w biegunie prostym:
+\[
+  \Res_{z=-1} f = \lim_{z \to -1} (z + 1) f(z)
+  = \lim_{z \to -1} \frac{e^z}{(z - 1)^3}
+  = \frac{e^{-1}}{(-1 - 1)^3} = \frac{e^{-1}}{-8} = -\frac{1}{8e}.
+\]
+
+\krok{Krok 3. Obliczenie residuum w biegunie rzędu 3 w punkcie $z_1 = 1$}
+Dla bieguna rzędu $k = 3$ stosujemy wzór:
+\[
+  \Res_{z=1} f = \frac{1}{(3 - 1)!} \lim_{z \to 1} \frac{\dd^2}{\dz^2}\Bigl[(z - 1)^3 f(z)\Bigr]
+  = \frac{1}{2}\, g''(1), \qquad \text{gdzie } g(z) := \frac{e^z}{z + 1} = e^z (z + 1)^{-1}.
+\]
+Funkcja $g$ jest holomorficzna w otoczeniu punktu $z_1 = 1$. Obliczamy $g''(z)$ ze wzoru Leibniza dla iloczynu $h(z) = e^z$ oraz $p(z) = (z + 1)^{-1}$:
+\begin{align*}
+  h(z) &= e^z, & h'(z) &= e^z, & h''(z) &= e^z, \\
+  p(z) &= (z + 1)^{-1}, & p'(z) &= -(z + 1)^{-2}, & p''(z) &= 2(z + 1)^{-3}.
+\end{align*}
+Stąd:
+\[
+  g''(z) = h''(z)p(z) + 2h'(z)p'(z) + h(z)p''(z)
+  = e^z \left(\frac{1}{z + 1} - \frac{2}{(z + 1)^2} + \frac{2}{(z + 1)^3}\right).
+\]
+Podstawiając $z = 1$ (gdzie $z + 1 = 2$):
+\[
+  g''(1) = e\left(\frac{1}{2} - \frac{2}{4} + \frac{2}{8}\right) = e\left(\frac{1}{2} - \frac{1}{2} + \frac{1}{4}\right) = \frac{e}{4}.
+\]
+Ostatecznie:
+\[
+  \Res_{z=1} f = \frac{1}{2}\, g''(1) = \frac{e}{8}.
+\]
+
+\begin{odpbox}
+Punkty osobliwe funkcji $f$ w $\C$:
+\begin{itemize}
+  \item $z_1 = 1$ --- biegun rzędu $3$, $\displaystyle\Res_{z=1} f = \frac{e}{8}$,
+  \item $z_2 = -1$ --- biegun prosty (rzędu $1$), $\displaystyle\Res_{z=-1} f = -\frac{1}{8e}$.
+\end{itemize}
+\end{odpbox}
+
+% --- Zadanie 8.4 ---
+\begin{zadbox}{Zadanie 8.4}
+Znajdź wszystkie punkty osobliwe w $\C$ funkcji
+\[
+  f(z) = (z^2 + 3z)\sin\!\left(\frac{1}{z}\right),
+\]
+określ ich rodzaj oraz oblicz residuum funkcji $f$ w każdym z nich.
+\end{zadbox}
+
+\krok{Krok 1. Wyznaczenie punktów osobliwych w $\C$}
+Funkcja $z \mapsto \frac{1}{z}$ jest holomorficzna na $\C \setminus \{0\}$, a funkcja $\sin w$ jest całkowita, więc ich złożenie $\sin\!\left(\frac{1}{z}\right)$ jest holomorficzne na $\C \setminus \{0\}$. Iloczyn z wielomianem $z^2 + 3z$ jest zatem holomorficzny na $\C \setminus \{0\}$, a jedynym izolowanym punktem osobliwym funkcji $f$ w $\C$ jest $z_0 = 0$.
+
+\krok{Krok 2. Rozwinięcie w szereg Laurenta na $\C \setminus \{0\}$}
+Ponieważ szereg Taylora $\sin w = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k+1)!} w^{2k+1}$ jest zbieżny dla wszystkich $w \in \C$, podstawiając $w = \frac{1}{z}$ otrzymujemy szereg Laurenta zbieżny na całym pierścieniu $0 < \abs{z} < \infty$:
+\[
+  \sin\!\left(\frac{1}{z}\right) = \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!}\, z^{-(2k+1)}
+  = \frac{1}{z} - \frac{1}{3!\, z^3} + \frac{1}{5!\, z^5} - \dots
+\]
+Mnożymy wyraz po wyrazie przez $z^2 + 3z$:
+\begin{align*}
+  f(z) &= z^2 \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!}\, z^{-(2k+1)}
+          + 3z \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!}\, z^{-(2k+1)} \\
+       &= \sum_{k=0}^{\infty} \frac{(-1)^k}{(2k + 1)!}\, z^{1 - 2k}
+          + \sum_{k=0}^{\infty} \frac{3(-1)^k}{(2k + 1)!}\, z^{-2k}.
+\end{align*}
+Wypisując początkowe wyrazy obu sum (pierwsza daje potęgi nieparzyste, druga potęgi parzyste):
+\[
+  f(z) = z + 3 - \frac{1}{6}\, z^{-1} - \frac{3}{6}\, z^{-2} + \frac{1}{120}\, z^{-3} + \frac{3}{120}\, z^{-4} - \dots
+\]
+
+\krok{Krok 3. Klasyfikacja osobliwości i wyznaczenie residuum}
+Ponieważ w części głównej rozwinięcia Laurenta wokół $z_0 = 0$ występuje nieskończenie wiele wyrazów o niezerowych współczynnikach (dla każdego $k \wlr 1$ współczynniki przy $z^{-(2k-1)}$ oraz $z^{-2k}$ są niezerowe), punkt $z_0 = 0$ jest \textbf{punktem osobliwym istotnym}.
+
+Z jednoznaczności szeregu Laurenta residuum w $z_0 = 0$ jest równe współczynnikowi $c_{-1}$ przy potędze $z^{-1}$. Potęga $z^{-1}$ występuje wyłącznie w pierwszej sumie dla $1 - 2k = -1$, czyli $k = 1$:
+\[
+  \Res_{z=0} f = c_{-1} = \frac{(-1)^1}{(2\cdot 1 + 1)!} = -\frac{1}{3!} = -\frac{1}{6}.
+\]
+
+\begin{odpbox}
+Jedynym punktem osobliwym funkcji $f$ w $\C$ jest $z_0 = 0$ --- \textbf{punkt osobliwy istotny}, oraz $\displaystyle\Res_{z=0} f = -\frac{1}{6}$.
+\end{odpbox}
+
+% ======================================================================
+% SEKCJA 9
+% ======================================================================
+\section{Całki niewłaściwe z funkcji wymiernych metodą residuów}
+
+% --- Zadanie 9.1 ---
+\begin{zadbox}{Zadanie 9.1}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x^2}{(x^2 + 1)(x^2 + 9)}\dx.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie zbieżności całki i wyznaczenie punktów osobliwych}
+Rozważamy funkcję wymierną $f(z) = \frac{z^2}{(z^2 + 1)(z^2 + 9)}$. Miejsca zerowe mianownika to:
+\[
+  z_1 = i, \qquad z_2 = 3i, \qquad z_3 = -i, \qquad z_4 = -3i.
+\]
+Wszystkie są jednokrotnymi zerami mianownika, żadne nie leży na osi rzeczywistej $\R$, więc funkcja $x \mapsto f(x)$ jest ciągła na całym $\R$. Ponadto dla $x \in \R$ mamy $f(x) \wlr 0$ oraz $f(x) = O(x^{-2})$ przy $\abs{x} \to \infty$ (stopień mianownika wynosi $4$, licznika $2$, różnica $4 - 2 = 2 \wlr 2$). Na mocy kryterium porównawczego całka $I$ jest bezwzględnie zbieżna i zachodzi:
+\[
+  I = \lim_{R \to \infty} \int_{-R}^{R} f(x)\dx.
+\]
+
+\krok{Krok 2. Kontur całkowania i twierdzenie o residuach}
+Dla $R > 3$ definiujemy dodatnio zorientowany zamknięty kontur $\Gamma_R = [-R, R] \cup C_R^+$, gdzie $C_R^+ = \{Re^{i\theta} \colon \theta \in [0, \pi]\}$. W górnej półpłaszczyźnie $\mathbb{H}_+ = \{z \in \C \colon \im(z) > 0\}$ leżą dokładnie dwa bieguny proste: $z_1 = i$ oraz $z_2 = 3i$ (dla $R > 3$ oba leżą wewnątrz $\Gamma_R$, natomiast $-i$ i $-3i$ leżą na zewnątrz).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68,>=Latex]
+  \draw[->] (-4.2,0) -- (4.2,0) node[right] {$\re z$};
+  \draw[->] (0,-3.0) -- (0,4.2) node[above] {$\im z$};
+  \fill[blue!7] (3.4,0) arc (0:180:3.4) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.4,0) -- (3.4,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.32 with {\arrow{>}}}] (3.4,0) arc (0:180:3.4);
+  \node[below] at (-3.4,0) {$-R$};
+  \node[below] at (3.4,0) {$R$};
+  \node[blue!70!black,above right] at (2.4,2.5) {$C_R^+$};
+  \fill[red!75!black] (0,0.85) circle (2.6pt) node[right] {$z_1 = i$};
+  \fill[red!75!black] (0,2.55) circle (2.6pt) node[right] {$z_2 = 3i$};
+  \fill[gray!70!black] (0,-0.85) circle (2.6pt) node[right] {$-i$};
+  \fill[gray!70!black] (0,-2.55) circle (2.6pt) node[right] {$-3i$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy twierdzenia Cauchy'ego o residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = 2\pi i\Bigl(\Res_{z=i} f + \Res_{z=3i} f\Bigr).
+\]
+
+\krok{Krok 3. Oszacowanie Darboux (ML) na półokręgu $C_R^+$}
+Dla $z \in C_R^+$ mamy $\abs{z} = R$. Dla $R > 3$ z nierówności trójkąta zachodzą oszacowania:
+\[
+  \abs{z^2 + 1} \wlr R^2 - 1 > 0, \qquad \abs{z^2 + 9} \wlr R^2 - 9 > 0, \qquad \abs{z^2} = R^2.
+\]
+Ponieważ długość łuku $C_R^+$ wynosi $\ell(C_R^+) = \pi R$, z nierówności Darboux mamy:
+\[
+  \abs{\int_{C_R^+} f(z)\dz} \mlr \pi R \cdot \frac{R^2}{(R^2 - 1)(R^2 - 9)}
+  = \frac{\pi}{R\left(1 - \frac{1}{R^2}\right)\left(1 - \frac{9}{R^2}\right)}
+  \xrightarrow{R \to \infty} 0.
+\]
+Przechodząc do granicy $R \to \infty$, otrzymujemy $I = 2\pi i\bigl(\Res_{z=i} f + \Res_{z=3i} f\bigr)$.
+
+\krok{Krok 4. Obliczenie residuów i wartości całki}
+Ponieważ $z^2 + 1 = (z - i)(z + i)$ oraz $z^2 + 9 = (z - 3i)(z + 3i)$, a licznik $z^2$ nie zeruje się w $i$ ani $3i$, oba punkty są biegunami prostymi:
+\begin{align*}
+  \Res_{z=i} f &= \lim_{z \to i} (z - i) f(z) = \frac{i^2}{(i + i)(i^2 + 9)} = \frac{-1}{2i \cdot 8} = -\frac{1}{16i} = \frac{i}{16}, \\[4pt]
+  \Res_{z=3i} f &= \lim_{z \to 3i} (z - 3i) f(z) = \frac{(3i)^2}{((3i)^2 + 1)(3i + 3i)} = \frac{-9}{(-8)\cdot 6i} = \frac{3}{16i} = -\frac{3i}{16}.
+\end{align*}
+Sumujemy residua i mnożymy przez $2\pi i$:
+\[
+  I = 2\pi i\left(\frac{i}{16} - \frac{3i}{16}\right) = 2\pi i\left(-\frac{i}{8}\right) = -\frac{2\pi i^2}{8} = \frac{\pi}{4}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{x^2}{(x^2 + 1)(x^2 + 9)}\dx = \frac{\pi}{4}.$
+\end{odpbox}
+
+% --- Zadanie 9.2 ---
+\begin{zadbox}{Zadanie 9.2}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x^2 + 1}{(x^2 + 4)^2}\dx.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Zbieżność całki i punkty osobliwe}
+Dla funkcji wymiernej $f(z) = \frac{z^2 + 1}{(z^2 + 4)^2} = \frac{z^2 + 1}{(z - 2i)^2 (z + 2i)^2}$ jedynymi punktami osobliwymi w $\C$ są $z_1 = 2i$ ($\im(z_1) = 2 > 0$) oraz $z_2 = -2i$ ($\im(z_2) = -2 < 0$). Ponieważ w obu punktach licznik wynosi $(2i)^2 + 1 = -3 \neq 0$, oba punkty są \textbf{biegunami rzędu 2}.
+
+Żaden punkt osobliwy nie leży na osi rzeczywistej $\R$, a dla $\abs{x} \to \infty$ zachodzi $\abs{f(x)} = O(x^{-2})$ (różnica stopni mianownika i licznika wynosi $4 - 2 = 2 \wlr 2$). Całka $I$ jest więc bezwzględnie zbieżna i równa $\lim_{R\to\infty} \int_{-R}^{R} f(x)\dx$.
+
+\krok{Krok 2. Wybór konturu $\Gamma_R$ i oszacowanie na półokręgu $C_R^+$}
+Dla $R > 2$ bierzemy dodatnio zorientowany kontur $\Gamma_R = [-R, R] \cup C_R^+$. Wewnątrz $\Gamma_R$ leży jedyny biegun $z_1 = 2i$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=Latex]
+  \draw[->] (-3.8,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.4) -- (0,3.8) node[above] {$\im z$};
+  \fill[blue!7] (3.0,0) arc (0:180:3.0) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.0,0) -- (3.0,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.33 with {\arrow{>}}}] (3.0,0) arc (0:180:3.0);
+  \node[below] at (-3.0,0) {$-R$};
+  \node[below] at (3.0,0) {$R$};
+  \node[blue!70!black,above right] at (2.1,2.2) {$C_R^+$};
+  \fill[red!75!black] (0,1.6) circle (2.6pt) node[right] {$z_1 = 2i$ (rząd 2)};
+  \fill[gray!70!black] (0,-1.6) circle (2.6pt) node[right] {$z_2 = -2i$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy twierdzenia o residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = 2\pi i \, \Res_{z=2i} f.
+\]
+Na półokręgu $C_R^+$ ($\abs{z} = R > 2$) mamy $\abs{z^2 + 1} \mlr R^2 + 1$ oraz $\abs{z^2 + 4} \wlr R^2 - 4 > 0$, więc z nierówności Darboux ($\ell(C_R^+) = \pi R$):
+\[
+  \abs{\int_{C_R^+} f(z)\dz} \mlr \pi R \cdot \frac{R^2 + 1}{(R^2 - 4)^2}
+  = \frac{\pi\left(1 + \frac{1}{R^2}\right)}{R\left(1 - \frac{4}{R^2}\right)^2}
+  \xrightarrow{R \to \infty} 0.
+\]
+W granicy $R \to \infty$ otrzymujemy $I = 2\pi i \, \Res_{z=2i} f$.
+
+\krok{Krok 3. Obliczenie residuum w biegunie podwójnym $z_1 = 2i$ i wartości całki}
+Stosujemy wzór na residuum w biegunie rzędu $2$:
+\[
+  \Res_{z=2i} f = \lim_{z \to 2i} \frac{\dd}{\dz}\Bigl[(z - 2i)^2 f(z)\Bigr] = g'(2i), \qquad
+  g(z) := \frac{z^2 + 1}{(z + 2i)^2}.
+\]
+Różniczkujemy funkcję $g$:
+\begin{align*}
+  g'(z) &= \frac{2z(z + 2i)^2 - (z^2 + 1)\cdot 2(z + 2i)}{(z + 2i)^4}
+  = \frac{2z(z + 2i) - 2(z^2 + 1)}{(z + 2i)^3} \\
+  &= \frac{2z^2 + 4iz - 2z^2 - 2}{(z + 2i)^3}
+  = \frac{4iz - 2}{(z + 2i)^3}.
+\end{align*}
+Podstawiamy $z = 2i$ (mamy $(4i)^3 = 64i^3 = -64i$):
+\[
+  \Res_{z=2i} f = g'(2i) = \frac{4i(2i) - 2}{(4i)^3} = \frac{-8 - 2}{-64i} = \frac{-10}{-64i} = \frac{5}{32i} = -\frac{5i}{32}.
+\]
+Mnożąc przez $2\pi i$, otrzymujemy:
+\[
+  I = 2\pi i \cdot \left(-\frac{5i}{32}\right) = -\frac{10\pi i^2}{32} = \frac{5\pi}{16}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{x^2 + 1}{(x^2 + 4)^2}\dx = \frac{5\pi}{16}.$
+\end{odpbox}
+
+% --- Zadanie 9.3 ---
+\begin{zadbox}{Zadanie 9.3}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{1}{(x^2 - 2x + 2)(x^2 + 1)}\dx.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Zbieżność całki i wyznaczenie biegunów}
+Rozważamy funkcję wymierną $f(z) = \frac{1}{(z^2 - 2z + 2)(z^2 + 1)}$. Rozkładamy oba czynniki mianownika:
+\begin{itemize}
+  \item $z^2 - 2z + 2 = (z - 1)^2 + 1 = 0 \iff z = 1 \pm i$,
+  \item $z^2 + 1 = 0 \iff z = \pm i$.
+\end{itemize}
+Wszystkie cztery punkty osobliwe ($i, -i, 1+i, 1-i$) są różne i leżą poza osią rzeczywistą $\R$, a licznik jest stały ($1 \neq 0$), więc są to cztery bieguny proste. Funkcja $x \mapsto f(x)$ jest ciągła na $\R$ i spełnia $\abs{f(x)} = O(x^{-4})$ przy $\abs{x} \to \infty$ (różnica stopni wynosi $4 - 0 = 4 \wlr 2$), skąd całka $I$ jest bezwzględnie zbieżna i równa $\lim_{R\to\infty} \int_{-R}^{R} f(x)\dx$.
+
+\krok{Krok 2. Kontur całkowania $\Gamma_R$ i oszacowanie Darboux na $C_R^+$}
+W górnej półpłaszczyźnie $\mathbb{H}_+$ leżą dwa bieguny proste: $z_1 = i$ ($\abs{z_1} = 1$) oraz $z_2 = 1 + i$ ($\abs{z_2} = \sqrt{2}$). Dla $R > 2$ (wówczas $R > \sqrt{2}$) zamykamy odcinek $[-R, R]$ górnym półokręgiem $C_R^+$, otrzymując dodatnio zorientowany kontur $\Gamma_R = [-R, R] \cup C_R^+$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=Latex]
+  \draw[->] (-3.8,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.0) -- (0,3.8) node[above] {$\im z$};
+  \fill[blue!7] (3.0,0) arc (0:180:3.0) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.0,0) -- (3.0,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.33 with {\arrow{>}}}] (3.0,0) arc (0:180:3.0);
+  \node[below] at (-3.0,0) {$-R$};
+  \node[below] at (3.0,0) {$R$};
+  \node[blue!70!black,above right] at (2.1,2.2) {$C_R^+$};
+  \fill[red!75!black] (0,1.2) circle (2.6pt) node[left] {$z_1 = i$};
+  \fill[red!75!black] (1.2,1.2) circle (2.6pt) node[right] {$z_2 = 1+i$};
+  \fill[gray!70!black] (0,-1.2) circle (2.6pt) node[left] {$-i$};
+  \fill[gray!70!black] (1.2,-1.2) circle (2.6pt) node[right] {$1-i$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy twierdzenia o residuach:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = 2\pi i\Bigl(\Res_{z=i} f + \Res_{z=1+i} f\Bigr).
+\]
+Dla $z \in C_R^+$ ($\abs{z} = R > 3$) z nierówności trójkąta mamy:
+\[
+  \abs{z^2 - 2z + 2} \wlr R^2 - 2R - 2 > 0, \qquad \abs{z^2 + 1} \wlr R^2 - 1 > 0.
+\]
+Stąd z nierówności Darboux ($\ell(C_R^+) = \pi R$):
+\[
+  \abs{\int_{C_R^+} f(z)\dz} \mlr \frac{\pi R}{(R^2 - 2R - 2)(R^2 - 1)}
+  = \frac{\pi}{R^3\left(1 - \frac{2}{R} - \frac{2}{R^2}\right)\left(1 - \frac{1}{R^2}\right)}
+  \xrightarrow{R \to \infty} 0.
+\]
+W granicy $R \to \infty$ otrzymujemy $I = 2\pi i\bigl(\Res_{z=i} f + \Res_{z=1+i} f\bigr)$.
+
+\krok{Krok 3. Obliczenie obu residuów i wartości całki}
+Dla bieguna prostego $z_1 = i$:
+\begin{align*}
+  \Res_{z=i} f &= \lim_{z \to i} (z - i) f(z)
+  = \frac{1}{(i^2 - 2i + 2)(i + i)}
+  = \frac{1}{(1 - 2i)\cdot 2i} \\
+  &= \frac{1}{2i - 4i^2} = \frac{1}{4 + 2i} = \frac{4 - 2i}{4^2 + 2^2} = \frac{4 - 2i}{20} = \frac{2 - i}{10}.
+\end{align*}
+Dla bieguna prostego $z_2 = 1 + i$ korzystamy z rozkładu $z^2 - 2z + 2 = (z - (1+i))(z - (1-i))$, skąd $z_2 - (1 - i) = 2i$ oraz $(1+i)^2 + 1 = (1 + 2i - 1) + 1 = 1 + 2i$:
+\begin{align*}
+  \Res_{z=1+i} f &= \lim_{z \to 1+i} \bigl(z - (1 + i)\bigr) f(z)
+  = \frac{1}{\bigl((1 + i) - (1 - i)\bigr)\bigl((1 + i)^2 + 1\bigr)} \\
+  &= \frac{1}{2i(1 + 2i)} = \frac{1}{-4 + 2i} = \frac{-4 - 2i}{(-4)^2 + 2^2} = \frac{-4 - 2i}{20} = \frac{-2 - i}{10}.
+\end{align*}
+Sumujemy oba residua (części rzeczywiste znoszą się):
+\[
+  \Res_{z=i} f + \Res_{z=1+i} f = \frac{2 - i}{10} + \frac{-2 - i}{10} = -\frac{2i}{10} = -\frac{i}{5}.
+\]
+Ostatecznie:
+\[
+  I = 2\pi i \cdot \left(-\frac{i}{5}\right) = -\frac{2\pi i^2}{5} = \frac{2\pi}{5}.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{1}{(x^2 - 2x + 2)(x^2 + 1)}\dx = \frac{2\pi}{5}.$
+\end{odpbox}
+
+% --- Zadanie 9.4 ---
+\begin{zadbox}{Zadanie 9.4}
+Oblicz całkę niewłaściwą metodą residuów:
+\[
+  I = \int_{-\infty}^{\infty} \frac{x + 2}{(x - 1 + 2i)^2 (x^2 + 1)}\dx.
+\]
+\end{zadbox}
+
+\krok{Krok 1. Sprawdzenie zbieżności i analiza punktów osobliwych}
+Rozważamy funkcję wymierną o zespolonych współczynnikach:
+\[
+  f(z) = \frac{z + 2}{(z - 1 + 2i)^2 (z^2 + 1)}.
+\]
+Miejscami zerowymi mianownika są:
+\begin{itemize}
+  \item $z_1 = 1 - 2i$ (zero dwukrotne mianownika; $\im(z_1) = -2 < 0$),
+  \item $z_2 = i$ (zero jednokrotne mianownika; $\im(z_2) = 1 > 0$),
+  \item $z_3 = -i$ (zero jednokrotne mianownika; $\im(z_3) = -1 < 0$).
+\end{itemize}
+Żaden z tych punktów nie leży na osi rzeczywistej $\R$, więc funkcja $x \mapsto f(x)$ jest ciągła na $\R$. Ponadto stopień mianownika wynosi $4$, a licznika $1$, skąd $\abs{f(x)} = O(\abs{x}^{-3})$ przy $\abs{x} \to \infty$ (różnica stopni $4 - 1 = 3 \wlr 2$). Na mocy kryterium porównawczego całka $\int_{-\infty}^{\infty} \abs{f(x)}\dx$ jest zbieżna, więc całka $I$ jest bezwzględnie zbieżna i równa $\lim_{R\to\infty} \int_{-R}^{R} f(x)\dx$.
+
+\krok{Krok 2. Wybór konturu w górnej półpłaszczyźnie $\mathbb{H}_+$ i twierdzenie o residuach}
+W górnej półpłaszczyźnie $\mathbb{H}_+$ leży \textbf{tylko jeden} punkt osobliwy — biegun prosty $z_2 = i$ (natomiast w dolnej półpłaszczyźnie leżą aż dwa punkty osobliwe, w tym biegun podwójny $1 - 2i$). Zamykamy więc odcinek $[-R, R]$ w górnej półpłaszczyźnie dla $R > 1$ konturem dodatnio zorientowanym $\Gamma_R = [-R, R] \cup C_R^+$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=Latex]
+  \draw[->] (-3.8,0) -- (3.8,0) node[right] {$\re z$};
+  \draw[->] (0,-2.5) -- (0,3.8) node[above] {$\im z$};
+  \fill[blue!7] (3.0,0) arc (0:180:3.0) -- cycle;
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}] (-3.0,0) -- (3.0,0);
+  \draw[blue!70!black,thick,postaction={decorate},decoration={markings,mark=at position 0.33 with {\arrow{>}}}] (3.0,0) arc (0:180:3.0);
+  \node[below] at (-3.0,0) {$-R$};
+  \node[below] at (3.0,0) {$R$};
+  \node[blue!70!black,above right] at (2.1,2.2) {$C_R^+$};
+  \fill[red!75!black] (0,1.0) circle (2.6pt) node[right] {$z_2 = i$ (wewn.)};
+  \fill[gray!70!black] (0,-1.0) circle (2.6pt) node[left] {$z_3 = -i$};
+  \fill[gray!70!black] (1.0,-2.0) circle (2.6pt) node[right] {$z_1 = 1-2i$};
+\end{tikzpicture}
+\end{center}
+
+Na mocy twierdzenia Cauchy'ego o residuach dla każdego $R > 1$:
+\[
+  \int_{-R}^{R} f(x)\dx + \int_{C_R^+} f(z)\dz = 2\pi i \, \Res_{z=i} f.
+\]
+
+\krok{Krok 3. Dowód znikania całki po $C_R^+$ (oszacowanie Darboux / ML)}
+Dla $z \in C_R^+$ ($\abs{z} = R$) przy $R > 3$ (w szczególności $R > \abs{1 - 2i} = \sqrt{5}$) stosujemy nierówności trójkąta:
+\begin{itemize}
+  \item $\abs{z + 2} \mlr \abs{z} + 2 = R + 2$,
+  \item $\abs{z - (1 - 2i)} \wlr \abs{z} - \abs{1 - 2i} = R - \sqrt{5} > 0$, więc $\abs{z - 1 + 2i}^2 \wlr (R - \sqrt{5})^2$,
+  \item $\abs{z^2 + 1} \wlr R^2 - 1 > 0$.
+\end{itemize}
+Ponieważ długość łuku $C_R^+$ wynosi $\ell(C_R^+) = \pi R$, z nierówności Darboux otrzymujemy:
+\[
+  \abs{\int_{C_R^+} f(z)\dz} \mlr \pi R \cdot \frac{R + 2}{(R - \sqrt{5})^2 (R^2 - 1)}
+  = \frac{\pi\left(1 + \frac{2}{R}\right)}{R^2\left(1 - \frac{\sqrt{5}}{R}\right)^2 \left(1 - \frac{1}{R^2}\right)}
+  \xrightarrow{R \to \infty} 0.
+\]
+Przechodząc do granicy $R \to \infty$, dostajemy $I = 2\pi i \, \Res_{z=i} f$.
+
+\krok{Krok 4. Obliczenie residuum w biegunie prostym $z_2 = i$ i wartości całki}
+W punkcie $z_2 = i$ licznik wynosi $i + 2 \neq 0$, a pozostałe czynniki mianownika nie zerują się, więc $z_2 = i$ jest biegunem prostym. Korzystając z $z^2 + 1 = (z - i)(z + i)$:
+\[
+  \Res_{z=i} f = \lim_{z \to i} (z - i) f(z)
+  = \frac{i + 2}{(i - 1 + 2i)^2 (i + i)}
+  = \frac{2 + i}{(-1 + 3i)^2 \cdot 2i}.
+\]
+Obliczamy mianownik krok po kroku:
+\[
+  (-1 + 3i)^2 = 1 - 6i + 9i^2 = -8 - 6i = -2(4 + 3i),
+\]
+\[
+  -2(4 + 3i) \cdot 2i = -4i(4 + 3i) = -16i - 12i^2 = 12 - 16i = 4(3 - 4i).
+\]
+Podstawiając i usuwając część urojoną z mianownika:
+\[
+  \Res_{z=i} f = \frac{2 + i}{4(3 - 4i)} = \frac{(2 + i)(3 + 4i)}{4(3^2 + 4^2)}
+  = \frac{6 + 8i + 3i + 4i^2}{4 \cdot 25} = \frac{2 + 11i}{100}.
+\]
+Mnożymy przez $2\pi i$:
+\[
+  I = 2\pi i \cdot \frac{2 + 11i}{100} = \frac{\pi i(2 + 11i)}{50} = \frac{2\pi i + 11\pi i^2}{50} = -\frac{11\pi}{50} + \frac{\pi}{25}i.
+\]
+
+\begin{odpbox}
+$\displaystyle\int_{-\infty}^{\infty} \frac{x + 2}{(x - 1 + 2i)^2 (x^2 + 1)}\dx = -\frac{11\pi}{50} + \frac{\pi}{25}i.$
+\end{odpbox}
+
+\end{document}

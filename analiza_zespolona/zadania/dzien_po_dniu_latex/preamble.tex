@@ -1,0 +1,314 @@
+% ======================================================================
+% Zunifikowana preambuła LaTeX dla kompilacji „Dzień po dniu”
+% Analiza zespolona (UKSW, studia NS)
+% ======================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{tgtermes}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\usepackage[a4paper,top=1.85cm,bottom=1.85cm,left=1.65cm,right=1.65cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.markings,patterns}
+\usepackage[colorlinks=true,linkcolor=wykFrame,urlcolor=wykFrame,citecolor=tipFrame,bookmarksnumbered=true,bookmarksdepth=2]{hyperref}
+
+\nonfrenchspacing
+\allowdisplaybreaks[3]
+
+\setlist{itemsep=2pt,topsep=3.5pt,parsep=0pt,leftmargin=1.8em}
+\setlength{\parskip}{2.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+% ======================================================================
+% Paleta kolorów
+% ======================================================================
+\definecolor{wykFrame}{RGB}{28, 72, 130}
+\definecolor{wykBack}{RGB}{245, 249, 254}
+\definecolor{teoriaFrame}{RGB}{52, 92, 138}
+\definecolor{teoriaBack}{RGB}{250, 252, 255}
+\definecolor{extraFrame}{RGB}{178, 56, 16}
+\definecolor{extraBack}{RGB}{255, 247, 240}
+\definecolor{tipFrame}{RGB}{24, 110, 62}
+\definecolor{tipBack}{RGB}{243, 251, 246}
+\definecolor{zadFrame}{RGB}{28, 72, 130}
+\definecolor{zadBack}{RGB}{244, 248, 253}
+\definecolor{odpFrame}{RGB}{24, 110, 62}
+\definecolor{odpBack}{RGB}{243, 251, 246}
+\definecolor{uwagaFrame}{RGB}{150, 95, 20}
+\definecolor{uwagaBack}{RGB}{254, 250, 242}
+\definecolor{dayBanner}{RGB}{22, 56, 104}
+
+% ======================================================================
+% Nagłówki sekcji i podsekcji
+% ======================================================================
+\titleformat{\section}
+  {\Large\bfseries\color{dayBanner}}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{4pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{wykFrame}}
+  {\thesubsection.}{0.5em}{}
+  [\vspace{-1.5pt}\color{wykFrame!40}\titlerule]
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+
+% ======================================================================
+% Makra matematyczne (spójne z az_wyk.tex, zbiorem zadań i ściągawką)
+% ======================================================================
+\newcommand{\mlr}{\leqslant}
+\newcommand{\wlr}{\geqslant}
+\newcommand{\subs}{\subseteq}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Cinf}{\widehat{\C}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\HH}{\mathbb{H}}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\setof}[2]{\left\{#1 \colon #2\right\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dz}{\,\mathrm{d}z}
+\newcommand{\dt}{\,\mathrm{d}t}
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\dy}{\,\mathrm{d}y}
+\newcommand{\dxi}{\,\mathrm{d}\zeta}
+\newcommand{\dtheta}{\,\mathrm{d}\theta}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ctg}{ctg}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pddv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdvmix}[3]{\frac{\partial^2 #1}{\partial #2 \partial #3}}
+\newcommand{\lapl}{\Delta}
+
+% Znaczniki
+\newcommand{\extratag}{\textcolor{extraFrame}{\scriptsize\bfseries$\bigstar$\,spoza wykładu}}
+\newcommand{\extramark}{\textcolor{extraFrame}{\bfseries$\bigstar$}}
+\newcommand{\zadref}[1]{\textcolor{black!55}{\scriptsize\normalfont[#1]}}
+
+% ======================================================================
+% Ramki i banery
+% ======================================================================
+\tcbuselibrary{skins,breakable}
+
+% Baner rozpoczynający każdy dzień nauki
+\newcommand{\dzienBaner}[5]{%
+  \clearpage
+  \refstepcounter{section}%
+  \setcounter{subsection}{0}%
+  \phantomsection
+  \label{dzien:#1}%
+  \addcontentsline{toc}{section}{Dzień #1: #2}%
+  \markboth{Dzień #1: #2}{Dzień #1: #2}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=dayBanner,
+    colframe=dayBanner,
+    coltext=white,
+    arc=3pt,
+    boxrule=0pt,
+    left=10pt,right=10pt,top=8pt,bottom=8pt,
+    before skip=0pt,after skip=8pt
+  ]
+    {\scriptsize\bfseries\color{white!80}\MakeUppercase{#5}}\\[2pt]
+    {\Large\bfseries Dzień #1 --- #2}\\[4pt]
+    {\small\color{white!92}\textbf{Zakres:} #3 \quad\textbar\quad \textbf{Zadania:} #4}
+  \end{tcolorbox}
+}
+
+% Ramki teorii (wykład vs spoza wykładu)
+\newtcolorbox{teoriabox}[1]{
+  enhanced,
+  breakable,
+  colback=teoriaBack,
+  colframe=teoriaFrame,
+  coltitle=teoriaFrame,
+  fonttitle=\bfseries\small,
+  title={#1},
+  attach title to upper={\par\vspace{2pt}},
+  boxrule=0.4pt,
+  leftrule=2.6pt,
+  arc=1.5pt,
+  left=7pt,right=6pt,top=4.5pt,bottom=4.5pt,
+  before skip=5pt,after skip=5pt
+}
+
+\newtcolorbox{teoriaextrabox}[1]{
+  enhanced,
+  breakable,
+  colback=extraBack,
+  colframe=extraFrame,
+  coltitle=extraFrame,
+  fonttitle=\bfseries\small,
+  title={$\bigstar$\; #1 \hfill {\scriptsize\normalfont[spoza wykładu]}},
+  attach title to upper={\par\vspace{2pt}},
+  boxrule=0.4pt,
+  leftrule=2.6pt,
+  arc=1.5pt,
+  left=7pt,right=6pt,top=4.5pt,bottom=4.5pt,
+  before skip=5pt,after skip=5pt
+}
+
+% Ramki wzorów do zapamiętania
+\newtcolorbox{wykbox}[1]{
+  enhanced,
+  breakable,
+  colback=wykBack,
+  colframe=wykFrame,
+  coltitle=wykFrame,
+  fonttitle=\bfseries\small,
+  title={#1},
+  attach title to upper={\par\vspace{1.5pt}},
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  left=6.5pt,right=5.5pt,top=4pt,bottom=4pt,
+  before skip=4pt,after skip=4pt
+}
+
+\newtcolorbox{extrabox}[1]{
+  enhanced,
+  breakable,
+  colback=extraBack,
+  colframe=extraFrame,
+  coltitle=extraFrame,
+  fonttitle=\bfseries\small,
+  title={$\bigstar$\; #1 \hfill {\scriptsize\normalfont[spoza wykładu]}},
+  attach title to upper={\par\vspace{1.5pt}},
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  left=6.5pt,right=5.5pt,top=4pt,bottom=4pt,
+  before skip=4pt,after skip=4pt
+}
+
+\newtcolorbox{tipbox}[1][Schemat rachunkowy]{
+  enhanced,
+  breakable,
+  colback=tipBack,
+  colframe=tipFrame,
+  coltitle=tipFrame,
+  fonttitle=\bfseries\small,
+  title={#1},
+  attach title to upper={\par\vspace{1.5pt}},
+  boxrule=0pt,
+  leftrule=2.3pt,
+  arc=0pt,
+  left=6.5pt,right=5.5pt,top=4pt,bottom=4pt,
+  before skip=4pt,after skip=4pt
+}
+
+% Ramki zadań, odpowiedzi i uwag (spójne ze zbiorem zadań)
+\newtcolorbox{zadbox}[2][]{
+  enhanced,
+  breakable,
+  colback=zadBack,
+  colframe=zadFrame,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  boxrule=0.6pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=7pt,after skip=5pt,
+  #1
+}
+
+\newtcolorbox{odpbox}[1][Odpowiedź]{
+  enhanced,
+  breakable,
+  colback=odpBack,
+  colframe=odpFrame,
+  coltitle=odpFrame,
+  fonttitle=\bfseries\small,
+  title={#1},
+  attach title to upper={\par\vspace{2pt}},
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  left=8pt,right=6pt,top=5pt,bottom=5pt,
+  before skip=5pt,after skip=9pt
+}
+
+\newtcolorbox{uwagabox}[1][Uwaga]{
+  enhanced,
+  breakable,
+  colback=uwagaBack,
+  colframe=uwagaFrame,
+  coltitle=uwagaFrame,
+  fonttitle=\bfseries\small,
+  title={#1},
+  attach title to upper={\par\vspace{2pt}},
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  left=8pt,right=6pt,top=5pt,bottom=5pt,
+  before skip=5pt,after skip=5pt
+}
+
+% Nagłówek rozwiązania zadania w sekcji 4 (z linkiem powrotnym do treści)
+\newcommand{\rozwNaglowek}[3]{%
+  \par\medskip
+  \phantomsection\label{#1}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=wykFrame!10,
+    colframe=wykFrame,
+    boxrule=0pt,leftrule=3.5pt,arc=1pt,
+    left=7pt,right=7pt,top=3.5pt,bottom=3.5pt,
+    before skip=8pt,after skip=4pt
+  ]
+    \textbf{\color{wykFrame}Rozwiązanie: #2}%
+    \hfill{\scriptsize\hyperref[#3]{\color{wykFrame}$\leftarrow$ Treść zadania}}%
+  \end{tcolorbox}
+  \nobreak
+}
+
+\newcommand{\krok}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak\smallskip}
+
+% ======================================================================
+% Nagłówki i stopki strony
+% ======================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Analiza zespolona --- nauka dzień po dniu}}
+\fancyhead[R]{\small\textit{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}

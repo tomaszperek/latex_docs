@@ -1,0 +1,133 @@
+% ======================================================================
+% DZIEŃ 1: Liczby zespolone, potęgowanie i pierwiastki
+% ======================================================================
+
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Ciało liczb zespolonych $\C$, moduł i sprzężenie}
+\textbf{Liczbą zespoloną} nazywamy wyrażenie postaci $z = x + iy$, gdzie $x, y \in \R$ oznaczają odpowiednio \emph{część rzeczywistą} ($x = \re z$) oraz \emph{część urojoną} ($y = \im z$). Zbiór $\C$ z dodawaniem po współrzędnych i mnożeniem wynikającym z relacji $i^2 = -1$:
+\[
+  (x + iy) + (x_1 + iy_1) = (x + x_1) + i(y + y_1), \qquad
+  (x + iy)(x_1 + iy_1) = (xx_1 - yy_1) + i(xy_1 + x_1 y)
+\]
+tworzy ciało. Geometrycznie liczbę $z = x + iy$ utożsamiamy z punktem (lub wektorem) $(x, y) \in \R^2$.
+
+Dla $z = x + iy$ definiujemy:
+\begin{itemize}
+  \item \textbf{moduł} $\abs{z} = \sqrt{x^2 + y^2} \wlr 0$ --- długość wektora $(x, y)$ (odległość od początku układu);
+  \item \textbf{sprzężenie zespolone} $\conj{z} = x - iy$ --- odbicie symetryczne względem osi rzeczywistej.
+\end{itemize}
+Kluczowa tożsamość $z\conj{z} = x^2 + y^2 = \abs{z}^2$ daje natychmiastowy wzór na odwrotność każdej liczby $z \neq 0$:
+\[
+  z^{-1} = \frac{1}{z} = \frac{\conj{z}}{\abs{z}^2} = \frac{x}{x^2 + y^2} - i\,\frac{y}{x^2 + y^2}.
+\]
+Sprzężenie jest automorfizmem ciała $\C$ ($\conj{z + w} = \conj{z} + \conj{w}$, $\conj{zw} = \conj{z}\conj{w}$, $\conj{\conj{z}} = z$), zaś moduł jest multiplikatywny ($\abs{zw} = \abs{z}\abs{w}$) i spełnia obie \textbf{nierówności trójkąta} $\bigl|\abs{z} - \abs{w}\bigr| \mlr \abs{z \pm w} \mlr \abs{z} + \abs{w}$.
+\end{teoriabox}
+
+\begin{teoriabox}{Symbol Eulera, postać trygonometryczna i wykładnicza}
+Dla każdego $\varphi \in \R$ wprowadzamy \textbf{symbol Eulera} $e^{i\varphi} := \cos\varphi + i\sin\varphi$. Spełnia on własności:
+\[
+  e^{i(\varphi + \psi)} = e^{i\varphi} e^{i\psi}, \qquad
+  e^{-i\varphi} = \bigl(e^{i\varphi}\bigr)^{-1} = \conj{e^{i\varphi}}, \qquad
+  \abs{e^{i\varphi}} = 1, \qquad
+  e^{i(\varphi + 2k\pi)} = e^{i\varphi} \quad (k \in \Z).
+\]
+Każdą niezerową liczbę zespoloną $z = x + iy \in \C \setminus \{0\}$ można zapisać w \textbf{postaci trygonometrycznej} oraz równoważnej \textbf{postaci wykładniczej}:
+\[
+  z = r(\cos\varphi + i\sin\varphi) = r e^{i\varphi}, \qquad r = \abs{z} > 0, \qquad \cos\varphi = \frac{x}{r},\quad \sin\varphi = \frac{y}{r}.
+\]
+Jedyną liczbę $\varphi \in [0, 2\pi)$ spełniającą ten układ nazywamy na wykładzie \textbf{argumentem głównym} $\Arg z$, natomiast zbiór wszystkich argumentów ma postać $\arg z = \setof{\Arg z + 2k\pi}{k \in \Z}$. Dla $z = 0$ argument nie jest określony.
+
+\emph{Intuicja geometryczna:} mnożenie $z_1 z_2 = (r_1 r_2) e^{i(\varphi_1 + \varphi_2)}$ polega na przemnożeniu długości wektorów i dodaniu ich kątów (jednokładność o skali $r_2$ złożona z obrotem o kąt $\varphi_2$). W szczególności mnożenie przez $i = e^{i\pi/2}$ jest obrotem o $\frac{\pi}{2}$ przeciwnie do ruchu wskazówek zegara.
+\end{teoriabox}
+
+\begin{teoriabox}{Wzór de Moivre'a i twierdzenie o pierwiastkach $n$-tego stopnia}
+Z własności symbolu Eulera dla każdej liczby $z = r e^{i\varphi} \neq 0$ i każdego wykładnika całkowitego $n \in \Z$ wynika \textbf{wzór de Moivre'a}:
+\[
+  z^n = r^n e^{in\varphi} = r^n\bigl(\cos(n\varphi) + i\sin(n\varphi)\bigr).
+\]
+\textbf{Twierdzenie (pierwiastki $n$-tego stopnia):} Niech $n \in \N$, $n \wlr 1$, oraz $z = r e^{i\varphi} \in \C \setminus \{0\}$ ($r = \abs{z} > 0$, $\varphi \in \R$). Zbiór wszystkich rozwiązań równania $w^n = z$ w $\C$ składa się z dokładnie $n$ parami różnych liczb zespolonych:
+\[
+  \sqrt[n]{z} = \setof{w_k = \sqrt[n]{r}\, e^{i\frac{\varphi + 2k\pi}{n}}}{k = 0, 1, \dots, n - 1},
+\]
+gdzie $\sqrt[n]{r} > 0$ jest pierwiastkiem arytmetycznym z liczby rzeczywistej dodatniej $r$. (Dla $z = 0$ jedynym rozwiązaniem równania $w^n = 0$ jest $w = 0$.)
+
+\emph{Interpretacja geometryczna:} wszystkie pierwiastki $w_0, \dots, w_{n-1}$ leżą na okręgu o środku w $0$ i promieniu $\sqrt[n]{r}$ i tworzą wierzchołki $n$-kąta foremnego (każdy kolejny powstaje z poprzedniego przez obrót o kąt $\frac{2\pi}{n}$, czyli mnożenie przez $e^{i 2\pi/n}$).
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Równanie kwadratowe w $\C$ i algebraiczne obliczanie $\sqrt{a + bi}$}
+W ciele $\C$ każde równanie kwadratowe $az^2 + bz + c = 0$ ($a, b, c \in \C$, $a \neq 0$) sprowadza się przez uzupełnienie do kwadratu do postaci $(2az + b)^2 = \Delta$, gdzie $\Delta = b^2 - 4ac \in \C$. Jeśli $w \in \C$ jest jednym z dwóch pierwiastków równania $w^2 = \Delta$, to oba rozwiązania zadaje klasyczny wzór $z_{1,2} = \frac{-b \pm w}{2a}$. Gdy $\Delta = a + bi$ ($a, b \in \R$) nie ma elementarnego argumentu (np.\ $\Delta = 3 + 4i$), zamiast postaci trygonometrycznej szukamy $w = u + iv$ ($u, v \in \R$) bezpośrednio z układu równań algebraicznych $u^2 - v^2 = a$, $2uv = b$ wspartego równaniem modułów $u^2 + v^2 = \sqrt{a^2 + b^2}$.
+\end{teoriaextrabox}
+
+\begin{uwagabox}[{Najczęstsza pułapka: ćwiartka argumentu i zapis $\sqrt[n]{z}$}]
+Argumentu $\varphi$ \textbf{nie wolno} wyznaczać ślepo wzorem $\operatorname{arctg}(y/x)$, ponieważ daje on kąty wyłącznie z przedziału $(-\frac{\pi}{2}, \frac{\pi}{2})$ (I i IV ćwiartka). Zawsze sprawdzaj znaki obu współrzędnych $x = \re z$ i $y = \im z$! Ponadto w $\C$ symbol $\sqrt[n]{z}$ dla $z \neq 0$ oznacza \emph{zbiór $n$ liczb}, a nie jedną liczbę.
+\end{uwagabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Postać algebraiczna, moduł, sprzężenie i nierówność trójkąta}
+Dla $z = x + iy \in \C$ ($x = \re z$, $y = \im z \in \R$):
+\[
+  \abs{z} = \sqrt{x^2 + y^2}, \qquad
+  \conj{z} = x - iy, \qquad
+  z\conj{z} = \abs{z}^2, \qquad
+  z^{-1} = \frac{1}{z} = \frac{\conj{z}}{\abs{z}^2} = \frac{x - iy}{x^2 + y^2} \quad (z \neq 0).
+\]
+\textbf{Własności:}
+$\re z = \frac{z + \conj{z}}{2}$,\quad
+$\im z = \frac{z - \conj{z}}{2i}$,\quad
+$\conj{z \pm w} = \conj{z} \pm \conj{w}$,\quad
+$\conj{zw} = \conj{z}\conj{w}$,\quad
+$\conj{(z^n)} = (\conj{z})^n$,\quad
+$\abs{zw} = \abs{z}\abs{w}$,\quad
+$\abs{\frac{z}{w}} = \frac{\abs{z}}{\abs{w}}$.\\
+\textbf{Nierówności trójkąta:}
+\[
+  \bigl|\abs{z} - \abs{w}\bigr| \mlr \abs{z \pm w} \mlr \abs{z} + \abs{w}.
+\]
+\end{wykbox}
+
+\begin{wykbox}{Postać trygonometryczna, wykładnicza, wzór de Moivre'a i pierwiastki \zadref{1.1--1.5, D1.1}}
+Symbol Eulera: $e^{i\varphi} := \cos\varphi + i\sin\varphi$ ($\abs{e^{i\varphi}} = 1$, $e^{-i\varphi} = \conj{e^{i\varphi}}$, $e^{i(\varphi+\psi)} = e^{i\varphi}e^{i\psi}$).
+Każde $z \neq 0$ zapisuje się jako
+\[
+  z = r(\cos\varphi + i\sin\varphi) = r e^{i\varphi}, \qquad r = \abs{z} > 0, \qquad \cos\varphi = \frac{x}{r},\quad \sin\varphi = \frac{y}{r}.
+\]
+\emph{Konwencja argumentu głównego:} na wykładzie $\Arg z \in [0, 2\pi)$, natomiast dla gałęzi głównej logarytmu $\Log z$ (Dzień~2) przyjmuje się $\Arg z \in (-\pi, \pi]$ (zawsze $\arg z = \setof{\Arg z + 2k\pi}{k \in \Z}$).
+\begin{itemize}
+  \item \textbf{Mnożenie i dzielenie:} $r_1 e^{i\varphi_1} \cdot r_2 e^{i\varphi_2} = (r_1 r_2) e^{i(\varphi_1 + \varphi_2)}$, \qquad $\dfrac{r_1 e^{i\varphi_1}}{r_2 e^{i\varphi_2}} = \dfrac{r_1}{r_2} e^{i(\varphi_1 - \varphi_2)}$.
+  \item \textbf{Wzór de Moivre'a ($n \in \Z$):} $z^n = r^n e^{in\varphi} = r^n\bigl(\cos(n\varphi) + i\sin(n\varphi)\bigr)$.
+  \item \textbf{Pierwiastki $n$-tego stopnia ($n \in \N_+$, $z = r e^{i\varphi} \neq 0$):}
+  \[
+    w_k = \sqrt[n]{r}\, e^{i\frac{\varphi + 2k\pi}{n}} = \sqrt[n]{r}\left(\cos\frac{\varphi + 2k\pi}{n} + i\sin\frac{\varphi + 2k\pi}{n}\right), \qquad k = 0, 1, \dots, n - 1.
+  \]
+\end{itemize}
+\vspace{2pt}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}c|ccccc|cccc@{}}
+\toprule
+$\varphi$ & $0$ & $\pi/6$ & $\pi/4$ & $\pi/3$ & $\pi/2$ & $\pi$ & $3\pi/2$ & $-\pi/3$ & $-\pi/4$ \\
+\midrule
+$\cos\varphi$ & $1$ & $\sqrt{3}/2$ & $\sqrt{2}/2$ & $1/2$ & $0$ & $-1$ & $0$ & $1/2$ & $\sqrt{2}/2$ \\
+$\sin\varphi$ & $0$ & $1/2$ & $\sqrt{2}/2$ & $\sqrt{3}/2$ & $1$ & $0$ & $-1$ & $-\sqrt{3}/2$ & $-\sqrt{2}/2$ \\
+\bottomrule
+\end{tabular}
+\end{wykbox}
+
+\begin{extrabox}{Równanie kwadratowe w $\C$ i algebraiczny wzór na $\sqrt{a + bi}$ \zadref{D1.2, D1.3}}
+Dla $az^2 + bz + c = 0$ ($a, b, c \in \C$, $a \neq 0$): $\Delta = b^2 - 4ac$, $z_{1,2} = \dfrac{-b \pm w}{2a}$, gdzie $w^2 = \Delta$.\\
+Dla $\Delta = a + bi$ ($a, b \in \R$) pierwiastek $w = u + iv$ ($u, v \in \R$) spełnia $u^2 - v^2 = a$, $2uv = b$, $u^2 + v^2 = \sqrt{a^2 + b^2}$, skąd:
+\[
+  u = \pm\sqrt{\frac{\sqrt{a^2 + b^2} + a}{2}}, \qquad v = \pm\sqrt{\frac{\sqrt{a^2 + b^2} - a}{2}}, \qquad \text{ze znakami takimi, aby } \sgn(uv) = \sgn(b).
+\]
+\end{extrabox}
+
+\begin{tipbox}[Schemat rachunkowy: potęgi, pierwiastki i równania]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Potęgowanie ułamków:} zamień licznik i mianownik osobno na postać $r e^{i\varphi}$, uprość iloraz, a dopiero na końcu zastosuj wzór de Moivre'a i zredukuj kąt modulo $2\pi$.
+  \item \textbf{Pierwiastki $w^n = z$:} wyznacz $w_0 = \sqrt[n]{r}\,e^{i\varphi/n}$, a kolejne otrzymuj, dodając $\frac{2\pi}{n}$ do kąta (lub mnożąc przez $e^{i 2\pi/n}$); dla $n = 2$ wystarczy znaleźć $w_0$, bo $w_1 = -w_0$.
+  \item \textbf{Równania z $z$ i $\conj{z}$ lub $\abs{z}$:} jeśli w równaniu występują jednocześnie $z$ i $\conj{z}$ albo $\abs{z}$, podstaw $z = x + iy$ (lub $z = r e^{i\varphi}$) i porównaj części rzeczywiste oraz urojone.
+\end{enumerate}
+\end{tipbox}

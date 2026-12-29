@@ -1,0 +1,106 @@
+% ======================================================================
+% DZIEŃ 2: Funkcje elementarne, logarytm, potęgi zespolone i konforemność
+% ======================================================================
+
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Funkcja wykładnicza $e^z$ i funkcje trygonometryczne w $\C$}
+\textbf{Zespoloną funkcję wykładniczą} definiujemy dla $z = x + iy \in \C$ wzorem
+\[
+  e^z = \exp(z) := e^x(\cos y + i\sin y).
+\]
+Jest ona holomorficzna na całej płaszczyźnie $\C$ (jest \emph{funkcją całkowitą}), spełnia $(e^z)' = e^z$, $e^{z_1 + z_2} = e^{z_1} e^{z_2}$ oraz nie przyjmuje wartości $0$ ($\abs{e^z} = e^x > 0$, $\arg(e^z) = y + 2k\pi$). W odróżnieniu od funkcji rzeczywistej $e^x$, zespolona funkcja $e^z$ jest \textbf{okresowa} o okresie podstawowym $2\pi i$: $e^{z + 2k\pi i} = e^z$ ($k \in \Z$).
+
+\emph{Intuicja geometryczna:} poziomy pas $0 \mlr \im z < 2\pi$ przechodzi bijektywnie na $\C \setminus \{0\}$. Proste poziome $y = y_0$ przechodzą na półproste wychodzące z $0$ pod kątem $y_0$, natomiast pionowe odcinki $x = x_0$, $y \in [0, 2\pi)$ na okręgi $\abs{w} = e^{x_0}$.
+
+\textbf{Funkcje trygonometryczne} definiujemy wzorami Eulera:
+\[
+  \cos z := \frac{e^{iz} + e^{-iz}}{2}, \qquad
+  \sin z := \frac{e^{iz} - e^{-iz}}{2i}, \qquad
+  \tg z := \frac{\sin z}{\cos z}, \qquad
+  \ctg z := \frac{\cos z}{\sin z}.
+\]
+Funkcje $\sin z$ i $\cos z$ są całkowite, $2\pi$-okresowe i mają wyłącznie zera rzeczywiste ($\sin z = 0 \iff z = k\pi$, $\cos z = 0 \iff z = \frac{\pi}{2} + k\pi$, $k \in \Z$). W przeciwieństwie do przypadku rzeczywistego są jednak \textbf{nieograniczone} na $\C$: wzdłuż osi urojonej $\cos(iy) = \cosh y \to +\infty$ oraz $\sin(iy) = i\sinh y$.
+\end{teoriabox}
+
+\begin{teoriabox}{Logarytm zespolony $\ln z$ i jego gałąź główna $\Log z$}
+Ponieważ $e^w$ jest $2\pi i$-okresowa, równanie $e^w = z$ dla ustalonego $z \in \C \setminus \{0\}$ ma nieskończenie wiele rozwiązań, tworzących \textbf{wieloznaczny logarytm zespolony}:
+\[
+  \ln z := \setof{\ln\abs{z} + i(\Arg z + 2k\pi)}{k \in \Z}.
+\]
+Aby uzyskać funkcję jednoznaczną i holomorficzną, rozcinamy płaszczyznę wzdłuż ujemnej półosi rzeczywistej (wraz z zerem), tworząc obszar $\Omega := \C \setminus (-\infty, 0]$, i przyjmujemy konwencję argumentu głównego $\Arg z \in (-\pi, \pi)$. Otrzymujemy wówczas \textbf{gałąź główną logarytmu}:
+\[
+  \Log z := \ln\abs{z} + i\Arg z, \qquad z \in \Omega = \C \setminus (-\infty, 0].
+\]
+Na $\Omega$ funkcja $\Log z$ jest holomorficzna oraz \extramark\; $(\Log z)' = \frac{1}{z}$. Na rozcięciu $(-\infty, 0)$ gałąź główna ma nieciągłość skokową równą $2\pi i$ (od góry granica ma część urojoną $+\pi$, od dołu $-\pi$).
+
+\textbf{Uwaga o logarytmie iloczynu:} równość $\ln(z_1 z_2) = \ln z_1 + \ln z_2$ zachodzi jako równość \emph{zbiorów}, natomiast dla gałęzi głównej może pojawić się przeskok o $\pm 2\pi i$:
+\[
+  \Log(z_1 z_2) = \Log z_1 + \Log z_2 + 2\pi i m, \qquad m \in \{-1, 0, 1\},
+\]
+gdyż suma $\Arg z_1 + \Arg z_2$ może wypaść poza przedział $(-\pi, \pi]$ (np.\ dla $z_1 = z_2 = -1 + i$ mamy $\Arg z_1 = \Arg z_2 = \frac{3\pi}{4}$, lecz $\Arg(z_1 z_2) = \Arg(-2i) = -\frac{\pi}{2} = \frac{3\pi}{2} - 2\pi$).
+\end{teoriabox}
+
+\begin{teoriabox}{Funkcja Żukowskiego i zasada konforemności}
+\textbf{Funkcja Żukowskiego} $f(z) = \frac{1}{2}\bigl(z + \frac{1}{z}\bigr)$ jest holomorficzna w $\C \setminus \{0\}$ z pochodną $f'(z) = \frac{1}{2}\bigl(1 - \frac{1}{z^2}\bigr)$, która zeruje się w punktach $z = \pm 1$. Rozpisując $z = r_0 e^{i\varphi}$, dostajemy $f(z) = \frac{1}{2}(r_0 + r_0^{-1})\cos\varphi + \frac{i}{2}(r_0 - r_0^{-1})\sin\varphi$, skąd wynika jej klasyczne działanie geometryczne: okrąg $\abs{z} = r_0 \neq 1$ przechodzi na elipsę o ogniskach $\pm 1$, okrąg jednostkowy $\abs{z} = 1$ spłaszcza się do odcinka $[-1, 1]$, a półprosta $\arg z = \varphi_0$ przechodzi na gałąź hiperboli współogniskowej.
+
+\textbf{Twierdzenie (zasada konforemności):} Niech $U \subs \C$ będzie zbiorem otwartym, $z_0 \in U$, a funkcja $f \colon U \to \C$ będzie holomorficzna w $U$ i spełnia warunek $f'(z_0) \neq 0$. Jeśli dwie krzywe gładkie $\gamma_1, \gamma_2$ (o niezerowych wektorach stycznych w $z_0$) przecinają się w $z_0$ pod kątem zorientowanym $\varphi$, to ich obrazy $f(\gamma_1), f(\gamma_2)$ przecinają się w $f(z_0)$ pod tym samym kątem zorientowanym $\varphi$.
+
+\emph{Intuicja lokalna:} ponieważ $f(z) \approx f(z_0) + f'(z_0)(z - z_0)$, odwzorowanie $f$ działa w nieskończenie małym otoczeniu $z_0$ jak złożenie obrotu o kąt $\alpha = \Arg f'(z_0)$ i jednokładności o skali $\lambda = \abs{f'(z_0)}$. Punkty, w których $f'(z_0) = 0$, nazywamy \textbf{punktami krytycznymi}: jeśli pierwszą niezerową pochodną w $z_0$ jest $f^{(k)}(z_0)$ ($k \wlr 2$), to konforemność się załamuje, a kąty między krzywymi wychodzącymi z $z_0$ mnożą się przez $k$.
+\end{teoriabox}
+
+\begin{teoriaextrabox}{Potęga zespolona ogólna $z^w$ i funkcje hiperboliczne}
+Dla dowolnych $z \in \C \setminus \{0\}$ i $w \in \C$ \textbf{ogólną potęgę zespoloną} definiuje się przez logarytm wieloznaczny jako
+\[
+  z^w := e^{w \ln z} = \setof{\exp\!\Bigl(w\bigl(\ln\abs{z} + i(\Arg z + 2k\pi)\bigr)\Bigr)}{k \in \Z},
+\]
+a jej \textbf{wartość główną} otrzymujemy dla $k = 0$ (przy $\Arg z \in (-\pi, \pi]$): $e^{w \Log z}$. Liczba różnych wartości $z^w$ wynosi $1$ dla $w \in \Z$, dokładnie $q$ dla nieskracalnego ułamka $w = p/q \in \Q \setminus \Z$ oraz nieskończenie wiele dla $w \notin \Q$.
+
+W rachunkach z funkcjami trygonometrycznymi używa się też \textbf{funkcji hiperbolicznych} $\cosh z = \frac{e^z + e^{-z}}{2}$ i $\sinh z = \frac{e^z - e^{-z}}{2}$, związanych z trygonometrycznymi tożsamościami $\cos(iz) = \cosh z$ oraz $\sin(iz) = i\sinh z$.
+\end{teoriaextrabox}
+
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Funkcja wykładnicza, trygonometryczne, logarytm i funkcja Żukowskiego \zadref{D2.1, D2.2}}
+\begin{itemize}
+  \item \textbf{Funkcja wykładnicza:} $e^z = e^{x+iy} = e^x(\cos y + i\sin y)$, $(e^z)' = e^z \neq 0$, $e^{z + 2\pi i} = e^z$, $\abs{e^z} = e^{\re z}$, $\arg(e^z) = \im z + 2k\pi$.
+  \item \textbf{Funkcje trygonometryczne:}
+  \[
+    \cos z = \frac{e^{iz} + e^{-iz}}{2}, \qquad \sin z = \frac{e^{iz} - e^{-iz}}{2i}, \qquad \tg z = \frac{\sin z}{\cos z}, \qquad \ctg z = \frac{\cos z}{\sin z}.
+  \]
+  Zera: $\sin z = 0 \iff z = k\pi$, $\cos z = 0 \iff z = \frac{\pi}{2} + k\pi$ ($k \in \Z$).
+  \extramark\; $(\sin z)' = \cos z$, $(\cos z)' = -\sin z$, $\sin^2 z + \cos^2 z = 1$, $\cos(iy) = \cosh y$, $\sin(iy) = i\sinh y$.
+  \item \textbf{Logarytm zespolony ($z \neq 0$):}
+  \[
+    \ln z = \ln\abs{z} + i(\Arg z + 2k\pi)\;\; (k \in \Z), \qquad
+    \Log z = \ln\abs{z} + i\Arg z \;\;\text{na } \C \setminus (-\infty, 0]\;\; (\Arg z \in (-\pi, \pi)).
+  \]
+  \extramark\; $(\Log z)' = \frac{1}{z}$ na $\C \setminus (-\infty, 0]$. Skok gałęzi: $\Log(z_1 z_2) = \Log z_1 + \Log z_2 + 2\pi i m$, $m \in \{-1, 0, 1\}$.
+  \item \textbf{Funkcja Żukowskiego:} $f(z) = \frac{1}{2}\bigl(z + \frac{1}{z}\bigr)$, $f'(z) = \frac{1}{2}\bigl(1 - \frac{1}{z^2}\bigr)$, punkty krytyczne $z = \pm 1$. Okrąg $\abs{z} = r_0 \neq 1 \mapsto$ elipsa o półosiach $a = \frac{1}{2}(r_0 + r_0^{-1})$, $b = \frac{1}{2}\abs{r_0 - r_0^{-1}}$ i ogniskach $\pm 1$; okrąg $\abs{z} = 1 \mapsto [-1, 1]$.
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Zasada konforemności i parametry lokalnego przekształcenia \zadref{D3.1}}
+Dla $f \in H(U)$ oraz $z_0 \in U$:
+\begin{itemize}
+  \item Jeśli $f'(z_0) \neq 0$, to $f$ jest \textbf{konforemne} w $z_0$: zachowuje kąty zorientowane, obraca styczne o kąt $\alpha = \Arg f'(z_0)$ i skaluje długości liniowo z czynnikiem $\lambda = \abs{f'(z_0)}$ (a pola powierzchni z czynnikiem $\abs{f'(z_0)}^2$).
+  \item Jeśli $f'(z_0) = 0$, to $z_0$ jest \textbf{punktem krytycznym}: gdy $f'(z_0) = \dots = f^{(k-1)}(z_0) = 0 \neq f^{(k)}(z_0)$, kąty w punkcie $z_0$ mnożą się przez $k$.
+\end{itemize}
+\end{wykbox}
+
+\begin{extrabox}{Potęga zespolona ogólna $z^w$ i rozkład $\sin(x+iy), \cos(x+iy)$ \zadref{D2.1, D2.3}}
+\begin{gather*}
+  z^w := e^{w \ln z} = \exp\!\Bigl(w\bigl(\ln\abs{z} + i(\Arg z + 2k\pi)\bigr)\Bigr) \quad (k \in \Z), \qquad
+  \text{wartość główna: } e^{w \Log z} \;\;(\Arg z \in (-\pi, \pi]), \\
+  \sin(x + iy) = \sin x \cosh y + i\cos x \sinh y, \qquad
+  \cos(x + iy) = \cos x \cosh y - i\sin x \sinh y.
+\end{gather*}
+\end{extrabox}
+
+\begin{tipbox}[Schemat rozwiązywania równań $e^z = a$, $\cos z = a$, $\sin z = a$]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Równanie $e^z = a$ ($a \neq 0$):} zapisz $a = \abs{a} e^{i\varphi}$, wówczas $z = \ln\abs{a} + i(\varphi + 2k\pi)$ ($k \in \Z$).
+  \item \textbf{Równania $\cos z = a$ lub $\sin z = a$:} podstaw $t = e^{iz}$, zamień na równanie kwadratowe względem $t$ (np.\ $\frac{t + t^{-1}}{2} = a \iff t^2 - 2at + 1 = 0$), wyznacz $t_{1,2} \neq 0$, a potem rozwiąż $e^{iz} = t_{1,2}$ przez logarytm: $z = -i\ln t_{1,2}$.
+  \item \textbf{Badanie konforemności:} oblicz $f'(z)$, wskaż punkty krytyczne ($f'(z) = 0$), a w zadanym punkcie $z_0$ odczytaj $\alpha = \Arg f'(z_0)$ oraz $\lambda = \abs{f'(z_0)}$.
+\end{enumerate}
+\end{tipbox}

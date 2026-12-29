@@ -1,0 +1,234 @@
+% === AUTOMATYCZNIE WYGENEROWANY PLIK: DZIEŃ 4 ===
+\dzienBaner{4}{Różniczkowalność zespolona i warunki Cauchy'ego--Riemanna}{Pochodna zespolona, holomorficzność, równania Cauchy'ego--Riemanna, operatory Wirtingera}{3.1--3.5 (5 zadań)}{Tydzień 1 --- Rachunek różniczkowy w C}
+
+\input{days_content/day04}
+
+\subsection{Zadania na dziś}
+
+\phantomsection\label{zad:zadanie_3_1}
+\begin{zadbox}{Zadanie 3.1 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_3_1]{\color{white!90}Rozwiązanie $\to$}}}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = x^3 - 3xy^2 - 2x + 1 + i(3x^2 y - y^3 - 2y).
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_3_2}
+\begin{zadbox}{Zadanie 3.2 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_3_2]{\color{white!90}Rozwiązanie $\to$}}}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = e^{2x}\cos(2y) - y + i\bigl(e^{2x}\sin(2y) + x\bigr).
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_3_3}
+\begin{zadbox}{Zadanie 3.3 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_3_3]{\color{white!90}Rozwiązanie $\to$}}}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = (x^2 - y^2 - 2x) + i(-2xy + 2y).
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_3_4}
+\begin{zadbox}{Zadanie 3.4 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_3_4]{\color{white!90}Rozwiązanie $\to$}}}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = x^2 + y^2 + 2x + i(2xy + 2y).
+\]
+\end{zadbox}
+
+\phantomsection\label{zad:zadanie_3_5}
+\begin{zadbox}{Zadanie 3.5 \hfill {\scriptsize\normalfont\hyperref[sol:zadanie_3_5]{\color{white!90}Rozwiązanie $\to$}}}
+Sprawdź, w jakich punktach poniższa funkcja jest różniczkowalna w sensie zespolonym oraz czy jest holomorficzna:
+\[
+  f(x + iy) = e^x \cos(y) - i e^x \sin(y).
+\]
+\end{zadbox}
+
+\clearpage
+\subsection{Rozwiązania zadań}
+
+\rozwNaglowek{sol:zadanie_3_1}{Zadanie 3.1}{zad:zadanie_3_1}
+\krok{Krok 1. Wyodrębnienie części rzeczywistej $u$ i urojonej $v$}
+Dla $z = x + iy$ ($x, y \in \R$) mamy:
+\[
+  u(x,y) = x^3 - 3xy^2 - 2x + 1, \qquad v(x,y) = 3x^2 y - y^3 - 2y.
+\]
+
+\krok{Krok 2. Sprawdzenie regularności $C^1$ i równań Cauchy'ego--Riemanna}
+Funkcje $u$ i $v$ są wielomianami dwóch zmiennych rzeczywistych, zatem są klasy $C^\infty(\R^2)$ (w szczególności klasy $C^1(\R^2)$, więc są różniczkowalne w sensie $\R^2$ w każdym punkcie płaszczyzny). Obliczamy pierwsze pochodne cząstkowe:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= 3x^2 - 3y^2 - 2, & \pdv{u}{y}(x,y) &= -6xy, \\
+  \pdv{v}{x}(x,y) &= 6xy, & \pdv{v}{y}(x,y) &= 3x^2 - 3y^2 - 2.
+\end{align*}
+Dla każdego $(x,y) \in \R^2$ zachodzą obie tożsamości Cauchy'ego--Riemanna:
+\[
+  \pdv{u}{x}(x,y) = 3x^2 - 3y^2 - 2 = \pdv{v}{y}(x,y), \qquad
+  \pdv{u}{y}(x,y) = -6xy = -\pdv{v}{x}(x,y).
+\]
+
+\krok{Krok 3. Wniosek o różniczkowalności i holomorficzności}
+Ponieważ $u, v \in C^1(\R^2)$ spełniają równania Cauchy'ego--Riemanna w każdym punkcie $\R^2$, na mocy twierdzenia o warunku wystarczającym różniczkowalności w sensie zespolonym funkcja $f$ jest różniczkowalna w sensie zespolonym w każdym punkcie $\C$, a więc jest \textbf{holomorficzna na całej płaszczyźnie $\C$} (jest funkcją całkowitą). Jej pochodna wynosi $f'(z) = u_x + iv_x = (3x^2 - 3y^2 - 2) + 6ixy = 3z^2 - 2$.
+
+\begin{uwagabox}[Postać jawna]
+Rozwijając $z^3 - 2z + 1 = (x + iy)^3 - 2(x + iy) + 1 = (x^3 - 3xy^2 - 2x + 1) + i(3x^2 y - y^3 - 2y)$, widzimy, że $f(z) = z^3 - 2z + 1$.
+\end{uwagabox}
+
+\begin{odpbox}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym w każdym punkcie $z \in \C$, a zatem jest \textbf{holomorficzna na całym $\C$} (zachodzi $f(z) = z^3 - 2z + 1$).
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_3_2}{Zadanie 3.2}{zad:zadanie_3_2}
+\krok{Krok 1. Wyodrębnienie $u(x,y)$ i $v(x,y)$ oraz sprawdzenie regularności}
+Dla $z = x + iy$ ($x, y \in \R$) mamy:
+\[
+  u(x,y) = e^{2x}\cos(2y) - y, \qquad v(x,y) = e^{2x}\sin(2y) + x.
+\]
+Obie funkcje są kombinacjami elementarnych funkcji gładkich na całym $\R^2$, zatem $u, v \in C^\infty(\R^2)$ (w szczególności $u, v \in C^1(\R^2)$).
+
+\krok{Krok 2. Obliczenie pochodnych cząstkowych i weryfikacja równań Cauchy'ego--Riemanna}
+Obliczamy pochodne pierwszego rzędu:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= 2e^{2x}\cos(2y), & \pdv{u}{y}(x,y) &= -2e^{2x}\sin(2y) - 1, \\
+  \pdv{v}{x}(x,y) &= 2e^{2x}\sin(2y) + 1, & \pdv{v}{y}(x,y) &= 2e^{2x}\cos(2y).
+\end{align*}
+Porównujemy odpowiadające sobie pochodne dla wszystkich $(x,y) \in \R^2$:
+\[
+  \pdv{u}{x}(x,y) = 2e^{2x}\cos(2y) = \pdv{v}{y}(x,y), \qquad
+  \pdv{u}{y}(x,y) = -\bigl(2e^{2x}\sin(2y) + 1\bigr) = -\pdv{v}{x}(x,y).
+\]
+Równania Cauchy'ego--Riemanna są spełnione tożsamościowo na całej płaszczyźnie $\R^2$.
+
+\krok{Krok 3. Wniosek}
+Ponieważ $u, v \in C^1(\R^2)$ i spełniają warunki Cauchy'ego--Riemanna w każdym punkcie $\R^2$, funkcja $f$ jest różniczkowalna w sensie zespolonym w całym $\C$, a więc jest \textbf{holomorficzna w całym $\C$}. Zauważmy też, że $e^{2z} + iz = e^{2x}(\cos 2y + i\sin 2y) + i(x + iy) = e^{2x}\cos(2y) - y + i(e^{2x}\sin(2y) + x) = f(z)$.
+
+\begin{odpbox}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym w każdym punkcie $\C$, zatem jest \textbf{holomorficzna na całym $\C$} (zachodzi $f(z) = e^{2z} + iz$).
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_3_3}{Zadanie 3.3}{zad:zadanie_3_3}
+\krok{Krok 1. Wyodrębnienie $u, v$ i sprawdzenie regularności}
+Mamy:
+\[
+  u(x,y) = x^2 - y^2 - 2x, \qquad v(x,y) = -2xy + 2y.
+\]
+Funkcje $u$ i $v$ są wielomianami, więc $u, v \in C^1(\R^2)$ (są różniczkowalne w sensie $\R^2$ w każdym punkcie płaszczyzny). Dzięki temu warunek Cauchy'ego--Riemanna w punkcie $(x,y)$ jest warunkiem \emph{koniecznym i wystarczającym} istnienia pochodnej zespolonej $f'(x+iy)$.
+
+\krok{Krok 2. Rozwiązanie układu równań Cauchy'ego--Riemanna}
+Obliczamy pierwsze pochodne cząstkowe:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= 2x - 2, & \pdv{u}{y}(x,y) &= -2y, \\
+  \pdv{v}{x}(x,y) &= -2y, & \pdv{v}{y}(x,y) &= -2x + 2.
+\end{align*}
+Zapisujemy układ równań Cauchy'ego--Riemanna:
+\[
+  \begin{cases}
+    u_x = v_y, \\
+    u_y = -v_x
+  \end{cases}
+  \iff
+  \begin{cases}
+    2x - 2 = -2x + 2, \\
+    -2y = 2y
+  \end{cases}
+  \iff
+  \begin{cases}
+    4x = 4, \\
+    4y = 0
+  \end{cases}
+  \iff
+  \begin{cases}
+    x = 1, \\
+    y = 0.
+  \end{cases}
+\]
+Układ ma dokładnie jedno rozwiązanie: $(x,y) = (1, 0)$, czyli $z_0 = 1$.
+
+\krok{Krok 3. Wniosek o różniczkowalności i holomorficzności}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym \textbf{wyłącznie} w punkcie $z_0 = 1$, gdzie jej pochodna wynosi $f'(1) = u_x(1,0) + i v_x(1,0) = 0 + 0i = 0$.
+
+Przypomnijmy definicję: funkcja $f$ jest holomorficzna w punkcie $z_0$ wtedy i tylko wtedy, gdy jest różniczkowalna w sensie zespolonym w pewnym otwartym otoczeniu $D(z_0, r)$ ($r > 0$) tego punktu. Ponieważ zbiór punktów różniczkowalności $\{1\}$ ma puste wnętrze (nie zawiera żadnego koła otwartego), funkcja $f$ \textbf{nie jest holomorficzna w żadnym punkcie} płaszczyzny zespolonej. (W zmiennej $z$ mamy $f(z) = \conj{z}^2 - 2\conj{z}$.)
+
+\begin{odpbox}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym wyłącznie w jednym punkcie $z_0 = 1$ (z pochodną $f'(1) = 0$). Funkcja $f$ \textbf{nie jest holomorficzna w żadnym punkcie $\C$}.
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_3_4}{Zadanie 3.4}{zad:zadanie_3_4}
+\krok{Krok 1. Wyodrębnienie $u, v$ i regularność $C^1$}
+Dla $z = x + iy$ mamy wielomianowe (więc klasy $C^1(\R^2)$) składowe:
+\[
+  u(x,y) = x^2 + y^2 + 2x, \qquad v(x,y) = 2xy + 2y.
+\]
+Ponieważ $u, v$ są różniczkowalne w sensie $\R^2$ w każdym punkcie, istnienie pochodnej zespolonej $f'(x+iy)$ jest równoważne spełnieniu równań Cauchy'ego--Riemanna w punkcie $(x,y)$.
+
+\krok{Krok 2. Sprawdzenie równań Cauchy'ego--Riemanna}
+Obliczamy pochodne cząstkowe pierwszego rzędu:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= 2x + 2, & \pdv{u}{y}(x,y) &= 2y, \\
+  \pdv{v}{x}(x,y) &= 2y, & \pdv{v}{y}(x,y) &= 2x + 2.
+\end{align*}
+Sprawdzamy układ równań Cauchy'ego--Riemanna:
+\[
+  \begin{cases}
+    u_x = v_y, \\
+    u_y = -v_x
+  \end{cases}
+  \iff
+  \begin{cases}
+    2x + 2 = 2x + 2, \\
+    2y = -2y
+  \end{cases}
+  \iff
+  \begin{cases}
+    x \in \R \text{ (dowolne)}, \\
+    4y = 0 \iff y = 0.
+  \end{cases}
+\]
+
+\krok{Krok 3. Wniosek o różniczkowalności i holomorficzności}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym dokładnie na osi rzeczywistej $\R = \setof{z \in \C}{\im(z) = 0}$ (w punkcie $z = x \in \R$ jej pochodna wynosi $f'(x) = u_x(x,0) + i v_x(x,0) = 2x + 2$).
+
+Ponieważ prosta $\R \subset \C$ nie zawiera żadnego otwartego koła $D(z_0, r)$ ($r > 0$), funkcja $f$ nie jest różniczkowalna na żadnym niepustym zbiorze otwartym, a zatem \textbf{nie jest holomorficzna w żadnym punkcie $\C$}.
+
+\begin{odpbox}
+Funkcja $f$ jest różniczkowalna w sensie zespolonym dokładnie dla $z \in \R$ (tj. na prostej $\im(z) = 0$, z pochodną $f'(x) = 2x + 2$), lecz \textbf{nie jest holomorficzna w żadnym punkcie $\C$}.
+\end{odpbox}
+
+\rozwNaglowek{sol:zadanie_3_5}{Zadanie 3.5}{zad:zadanie_3_5}
+\krok{Krok 1. Wyodrębnienie $u, v$ i obliczenie pochodnych cząstkowych}
+Mamy funkcje klasy $C^\infty(\R^2)$:
+\[
+  u(x,y) = e^x \cos(y), \qquad v(x,y) = -e^x \sin(y).
+\]
+Obliczamy ich pierwsze pochodne cząstkowe:
+\begin{align*}
+  \pdv{u}{x}(x,y) &= e^x \cos(y), & \pdv{u}{y}(x,y) &= -e^x \sin(y), \\
+  \pdv{v}{x}(x,y) &= -e^x \sin(y), & \pdv{v}{y}(x,y) &= -e^x \cos(y).
+\end{align*}
+
+\krok{Krok 2. Analiza układu równań Cauchy'ego--Riemanna}
+Warunkiem koniecznym różniczkowalności $f$ w sensie zespolonym w punkcie $(x,y)$ są równania Cauchy'ego--Riemanna:
+\[
+  \begin{cases}
+    u_x = v_y, \\
+    u_y = -v_x
+  \end{cases}
+  \iff
+  \begin{cases}
+    e^x \cos(y) = -e^x \cos(y), \\
+    -e^x \sin(y) = e^x \sin(y)
+  \end{cases}
+  \iff
+  \begin{cases}
+    2e^x \cos(y) = 0, \\
+    2e^x \sin(y) = 0.
+  \end{cases}
+\]
+Ponieważ $e^x > 0$ dla każdego $x \in \R$, układ redukuje się do $\cos(y) = 0$ oraz $\sin(y) = 0$. Jednak z jedynki trygonometrycznej $\sin^2(y) + \cos^2(y) = 1 \neq 0$, więc układ ten jest \textbf{sprzeczny} dla każdego $(x,y) \in \R^2$.
+
+\krok{Krok 3. Wniosek}
+Warunek konieczny różniczkowalności w sensie zespolonym nie jest spełniony w żadnym punkcie płaszczyzny. Funkcja $f(z) = e^{\conj{z}}$ jest zatem \textbf{nigdzie nieróżniczkowalna w sensie zespolonym}, a w szczególności nigdzie nie jest holomorficzna.
+
+\begin{odpbox}
+Funkcja $f$ \textbf{nie jest różniczkowalna w sensie zespolonym w żadnym punkcie $\C$}, a tym samym \textbf{nigdzie nie jest holomorficzna}.
+\end{odpbox}

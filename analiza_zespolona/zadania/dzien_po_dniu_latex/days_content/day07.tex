@@ -1,0 +1,88 @@
+% ======================================================================
+% DZIEŃ 7: Próbne Kolokwium I i podsumowanie Tygodnia 1
+% ======================================================================
+
+\subsection{Teoria (z wykładu)}
+
+\begin{teoriabox}{Synteza Tygodnia 1 --- mapa pojęć i powiązań (Dni 1--6)}
+Pierwszy tydzień kursu buduje fundamenty rachunkowe i geometryczne analizy zespolonej, prowadzące bezpośrednio do pięciu typów zadań z pierwszej części zestawu egzaminacyjnego (\texttt{propI+II}, Zad.~1--5):
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Algebra i geometria $\C$ (Dzień~1):} przechodzenie między postacią algebraiczną $x + iy$ a wykładniczą $r e^{i\varphi}$ pozwala błyskawicznie potęgować (wzór de Moivre'a) i wyznaczać dokładnie $n$ pierwiastków równania $w^n = z$ jako wierzchołki $n$-kąta foremnego.
+  \item \textbf{Funkcje elementarne i konforemność (Dzień~2):} funkcje $e^z, \sin z, \cos z$ rozszerzają znane funkcje rzeczywiste na całe $\C$ (z okresowością $2\pi i$ dla $e^z$ i nieograniczonością $\sin z, \cos z$), natomiast logarytm $\ln z$ wymusza rozcięcie płaszczyzny $\C \setminus (-\infty, 0]$ dla uzyskania holomorficznej gałęzi głównej $\Log z$. Funkcja holomorficzna z $f'(z_0) \neq 0$ jest lokalnie konforemna (obrót o $\Arg f'(z_0)$ i skala $\abs{f'(z_0)}$).
+  \item \textbf{Odwzorowania homograficzne (Dzień~3):} przekształcenia Möbiusa $f(z) = \frac{az+b}{cz+d}$ ($ad - bc \neq 0$) są konforemnymi bijekcjami sfery Riemanna $\Cinf$ zachowującymi rodzinę okręgów uogólnionych; o kształcie obrazu brzegu (prosta czy okrąg) decyduje położenie bieguna $-d/c$.
+  \item \textbf{Różniczkowalność zespolona i warunki C--R (Dzień~4):} istnienie pochodnej $f'(z_0)$ jest równoważne różniczkowalności $(u, v)$ w $\R^2$ wraz z równaniami Cauchy'ego--Riemanna $u_x = v_y$, $u_y = -v_x$ ($\pdv{f}{\conj{z}} = 0$). Holomorficzność w punkcie wymaga $\C$-różniczkowalności w całym \emph{otoczeniu} tego punktu.
+  \item \textbf{Funkcje harmoniczne (Dzień~5):} części rzeczywista i urojona funkcji holomorficznej spełniają równanie Laplace'a $\lapl u = 0$; odwrotnie, na obszarze \textbf{jednospójnym} każda funkcja harmoniczna ma (jedyną z dokładnością do stałej $+C$) funkcję harmonicznie sprzężoną.
+  \item \textbf{Całka krzywoliniowa i tw.\ Cauchy'ego (Dzień~6):} całkę $\int_\gamma f(z)\dz$ obliczamy z parametryzacji (zawsze obowiązkowej dla funkcji nieholomorficznych!), szacujemy nierównością Darboux ($ML$), a dla $f \in H(D)$ na obszarze jednospójnym mamy $\oint_\gamma f\dz = 0$ oraz niezależność od drogi przez funkcję pierwotną.
+\end{enumerate}
+\end{teoriabox}
+
+\begin{uwagabox}[Czerwona lista pułapek przed Próbnym Kolokwium I (Dni 1--6)]
+Przed oddaniem kartki sprawdź każdy z poniższych 6 punktów kontrolnych --- odpowiadają one najczęstszym utratom punktów na kolokwium:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Ćwiartka argumentu (Dzień~1):} nigdy nie używaj bezmyślnie $\varphi = \operatorname{arctg}(y/x)$ --- dla $x < 0$ wynik jest przesunięty o $\pi$! Zawsze sprawdź znaki $\cos\varphi = x/r$ i $\sin\varphi = y/r$ oraz zaznacz punkt na płaszczyźnie. Pamiętaj też o konwencji: $\Arg z \in [0, 2\pi)$ na wykładzie vs $(-\pi, \pi]$ dla $\Log z$.
+  \item \textbf{Rozcięcie i skok gałęzi $\Log z$ (Dzień~2):} $\Log(z_1 z_2)$ może różnić się od $\Log z_1 + \Log z_2$ o $\pm 2\pi i$; nie wolno całkować funkcji z $\Log z$ po drodze przecinającej ujemną półoś rzeczywistą $(-\infty, 0]$.
+  \item \textbf{Biegun $-d/c$ i obraz nieskończoności $f(\infty) = a/c$ w homografiach (Dzień~3):} jeśli biegun leży \emph{na brzegu} $\partial E$, obrazem brzegu jest prosta; jeśli biegun leży \emph{wewnątrz} $E$, obraz jest nieograniczony (zewnętrze okręgu lub półpłaszczyzna). Zawsze sprawdź, czy z obrazu $f(E)$ w $\C$ nie trzeba wykluczyć punktu $a/c$ (lub $-d/c$ z dziedziny)!
+  \item \textbf{Założenie klasy $C^1$ i różnica punkt vs otoczenie w C--R (Dzień~4):} samo zapisanie układu $u_x = v_y$, $u_y = -v_x$ nie wystarcza --- dopisz zdanie o ciągłości pochodnych cząstkowych (różniczkowalność w $\R^2$). Jeśli układ C--R zachodzi tylko w pojedynczym punkcie lub wzdłuż prostej/okręgu, funkcja \emph{nie jest nigdzie holomorficzna}.
+  \item \textbf{Jednospójność i znak minus przy funkcji sprzężonej (Dzień~5):} globalna funkcja sprzężona istnieje gwarantowanie na obszarze \emph{jednospójnym} (kontrprzykład: $\ln\abs{z}$ na $\C \setminus \{0\}$). W kroku różniczkowania sprawdź znak w $v_x = -u_y$ oraz dodaj stałą $C \in \R$ (lub wyznacz ją z warunku $f(z_0) = w_0$).
+  \item \textbf{Orientacja krzywej i znak w Darboux (Dzień~6):} sprawdź kierunek parametryzacji (przeciwnie vs zgodnie ze wskazówkami zegara zmienia znak całki!). Dla funkcji zawierających $\conj{z}, \re z, \im z, \abs{z}$ nie wolno stosować tw.\ Cauchy'ego ani wzoru Newtona--Leibniza. W oszacowaniu $ML$ mianownik zawsze szacuj \emph{z dołu} odwrotną nierównością trójkąta $\abs{a - b} \wlr \bigl|\abs{a} - \abs{b}\bigr|$.
+\end{enumerate}
+\end{uwagabox}
+
+\clearpage
+\subsection{Wzory do zapamiętania}
+
+\begin{wykbox}{Ściąga przed Próbnym Kolokwium I --- Dni 1--3 \zadref{propI+II: Zad.~1, Zad.~2}}
+\begin{itemize}
+  \item \textbf{Postać wykładnicza, de Moivre, pierwiastki:} dla $z = r e^{i\varphi} \neq 0$ ($r = \abs{z}$, $\cos\varphi = \frac{x}{r}$, $\sin\varphi = \frac{y}{r}$):
+  \[
+    z^n = r^n e^{in\varphi} \;\;(n \in \Z), \qquad
+    w_k = \sqrt[n]{r}\, e^{i\frac{\varphi + 2k\pi}{n}} \;\;(k = 0, \dots, n - 1), \qquad
+    \bigl|\abs{z} - \abs{w}\bigr| \mlr \abs{z \pm w} \mlr \abs{z} + \abs{w}.
+  \]
+  \item \textbf{Funkcje elementarne i konforemność:}
+  $e^{x+iy} = e^x(\cos y + i\sin y)$,\;
+  $\cos z = \frac{e^{iz}+e^{-iz}}{2}$,\;
+  $\sin z = \frac{e^{iz}-e^{-iz}}{2i}$,\;
+  $\Log z = \ln\abs{z} + i\Arg z$ na $\C \setminus (-\infty, 0]$;\;
+  \extramark\; $z^w = e^{w\ln z}$.\;
+  Dla $f'(z_0) \neq 0$: obrót $\alpha = \Arg f'(z_0)$, skala $\lambda = \abs{f'(z_0)}$.
+  \item \textbf{Homografia $f(z) = \frac{az+b}{cz+d}$ ($ad - bc \neq 0$):}
+  \[
+    f^{-1}(w) = \frac{dw - b}{-cw + a}, \qquad
+    f(-d/c) = \infty, \qquad f(\infty) = \frac{a}{c} \quad (c \neq 0).
+  \]
+  Okrąg uogólniony $\mathcal{O}$ przechodzi na \textbf{prostą} $\iff -\frac{d}{c} \in \mathcal{O}$ (inaczej na \textbf{okrąg}).\\
+  \extramark\; \textbf{Dwustosunek (3 punkty):} $\dfrac{(w - w_1)(w_2 - w_3)}{(w - w_3)(w_2 - w_1)} = \dfrac{(z - z_1)(z_2 - z_3)}{(z - z_3)(z_2 - z_1)}$;\;
+  \extramark\; \textbf{Cayley ($\HH_+ \to \DD$):} $f(z) = i\dfrac{z - i}{z + i}$.
+\end{itemize}
+\end{wykbox}
+
+\begin{wykbox}{Ściąga przed Próbnym Kolokwium I --- Dni 4--6 \zadref{propI+II: Zad.~3, Zad.~4, Zad.~5}}
+\begin{itemize}
+  \item \textbf{Cauchy--Riemann i Wirtinger} (przy $u, v$ różniczkowalnych w $\R^2$, np.\ $C^1$):
+  \[
+    u_x = v_y,\quad u_y = -v_x \;\iff\; \pdv{f}{\conj{z}} = \frac{1}{2}\!\left(\pdv{f}{x} + i\pdv{f}{y}\right) = 0, \qquad
+    f'(z) = \pdv{f}{z} = u_x + i v_x = v_y - i u_y.
+  \]
+  \item \textbf{Funkcje harmoniczne i sprzężone:} $\lapl u = u_{xx} + u_{yy} = 0$. Na obszarze \textbf{jednospójnym} $D$:
+  \[
+    v(x, y) = \int u_x(x, y)\dy + \varphi(x) \quad\text{z warunkiem } v_x = -u_y
+    \qquad \bigl(\text{dla } u \text{ z } v\colon\; u = \int v_y\dx + \psi(y),\; u_y = -v_x\bigr).
+  \]
+  \item \textbf{Całka krzywoliniowa, Darboux ($ML$) i tw.\ Cauchy'ego:}
+  \begin{gather*}
+    \int_\gamma f(z)\dz = \int_a^b f\bigl(\gamma(t)\bigr)\dot{\gamma}(t)\dt, \qquad
+    \abs{\int_\gamma f(z)\dz} \mlr M \cdot L(\gamma), \qquad
+    \oint_{\abs{z - z_0} = r} (z - z_0)^k \dz = \begin{cases} 2\pi i, & k = -1, \\ 0, & k \neq -1. \end{cases}
+  \end{gather*}
+  $D$ jednospójny, $f \in H(D)$, $\gamma \subs D$ zamknięta $\implies \oint_\gamma f\dz = 0$;\;
+  \extramark\; jeśli $F' = f$ w $D$, to $\int_\gamma f\dz = F(z_1) - F(z_0)$.
+\end{itemize}
+\end{wykbox}
+
+\begin{tipbox}[Strategia na Próbne Kolokwium I (60 minut, 5 zadań, 20 punktów)]
+\begin{itemize}
+  \item \textbf{Podział czasu:} Zad.~1 (potęgi/pierwiastki) $\approx 8$ min; Zad.~2 (homografia) $\approx 12$ min; Zad.~3 (C--R) $\approx 10$ min; Zad.~4 (harmoniczna + sprzężona) $\approx 15$ min; Zad.~5 (całka krzywoliniowa) $\approx 12$ min; zapas na kontrolę znaków i odpowiedzi $\approx 3$ min.
+  \item \textbf{Złota zasada weryfikacji:} wynik homografii sprawdź na 1 punkcie próbnym, wyznaczoną funkcję $f = u + iv$ sprawdź przez szybkie zróżniczkowanie (C--R i $f(z_0)$), a przy całce sprawdź znak orientacji parametryzacji.
+\end{itemize}
+\end{tipbox}
